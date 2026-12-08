@@ -38,8 +38,9 @@ Clustering (union-find over field occurrences):
      distinctFrom); `place` (field:book:<key>:zotero:<name key>, b) credits a
      Zotero-only book to the agent holding b, or to nobody when b is empty;
      `prefer` (lc:<id>) makes that id the LC id (so the URI and label) of an
-     agent holding several; `reject` (lc:<id>) says the fields citing that id
-     link another person's record, so their identifiers are not the agent's.
+     agent holding several; `reject` (lc:, viaf:, isni:, gnd: or field: key)
+     says that id, or that field's ids and dates, are another person's: they
+     are dropped before rule 1 (see the comment where they are applied).
      Keys are typed: lc:<id>, viaf:<id>, isni:<id>,
      gnd:<id>, name:<name key>, heading:<heading key>, and
      field:<source>:<canonicalKey>:<tag>:<name key> for one MARC field of one
@@ -162,6 +163,46 @@ def main():
     decisions = read(f"{D}/decisions.csv")
     review = []
 
+    # `reject` says an identifier is another person's: the MARC fields carrying
+    # it credit an agent here but link the wrong authority (or one
+    # undifferentiated record). It is applied before any clustering, one id at a
+    # time: a rejected id is taken out of the fields that carry it, so it links
+    # nothing (rule 1), anchors nothing (rule 3) and never becomes the agent's
+    # id, URI or label. A rejected LC id takes the VIAF and ISNI that LC links
+    # it to along with it. A field whose identifiers are all rejected also
+    # loses its $1 VIAF/ISNI (they came with the wrong $0) and its dates, which
+    # a controlled heading copies from the authority record; it is then read as
+    # an undated, uncontrolled name. A field: key does that to one field
+    # whatever it carries -- for a heading whose dates are another person's but
+    # which cites no id to reject. The rejected keys still name the fields in
+    # decisions, so a merge written against them keeps working.
+    reject_kinds = {"lc": "lcId", "viaf": "viaf", "isni": "isni", "gnd": "gnd"}
+
+    def reject_key(a):
+        """A reject row's key as the fields carry it ("lcId:n…", "field:…"),
+        or None if it isn't a key reject takes."""
+        kind, _, bare = a.partition(":")
+        if not bare or (kind != "field" and kind not in reject_kinds):
+            return None
+        if kind == "lc":
+            bare = lc_rec.get(bare, {}).get("lcId", bare)
+        return f"{reject_kinds.get(kind, kind)}:{bare}"
+
+    reject_ids, reject_fields, reject_used = set(), set(), set()
+    for d in decisions:
+        if d["action"] != "reject":
+            continue
+        k = reject_key(d["a"])
+        if k is None:
+            review.append({"issue": "bad-decision-key", "key": d["a"],
+                           "detail": "reject takes an lc:, viaf:, isni:, gnd: or field: key"})
+        elif k.startswith("field:"):
+            reject_fields.add(k)
+        else:
+            reject_ids.add(k)
+            rec = lc_rec.get(k[5:], {}) if k.startswith("lcId:") else {}
+            reject_ids.update(f"{f}:{rec[f]}" for f in ("viaf", "isni") if rec.get(f))
+
     uf = UF()
     for i, o in enumerate(occ):
         o["i"] = i
@@ -178,7 +219,31 @@ def main():
             rec = lc_rec.get(v, {})
             o["ids"] += [f"{f}:{rec[f]}" for f in ("viaf", "isni") if rec.get(f)]
         o["ids"] = sorted(set(o["ids"]))
+        # Every key the field carried before `reject`, for decisions.
+        o["keys"] = [k.replace("lcId:", "lc:") for k in o["ids"]]
+        o["keys"] += [f"heading:{o['headingKey']}"] if o["headingKey"] else []
+        o["field"] = f"field:{o['source']}:{o['canonicalKey']}:{o['tag']}:{o['nameKey']}"
+        o["label"] = o["heading"]
+        whole = o["field"] in reject_fields
+        kept = [] if whole else [k for k in o["ids"] if k not in reject_ids]
+        reject_used.update(k for k in o["ids"] if k in reject_ids)
+        reject_used.update({o["field"]} if whole else ())
+        drop_dates = whole and o["personal"]
+        if len(kept) < len(o["ids"]) and not any(
+                k.startswith(("lcId:", "gnd:", "wcEntity:")) for k in kept):
+            # No authority of the field's own is left: the VIAF/ISNI it still
+            # holds came with the rejected one, and so did its dates.
+            kept, drop_dates = [], o["personal"]
+        o["ids"] = kept
+        if drop_dates:
+            o["headingKey"] = ""
+            o["label"] = split_dates(o["heading"])[0]
         uf.find(("o", i))
+    for d in decisions:
+        k = reject_key(d["a"]) if d["action"] == "reject" else None
+        if k is not None and k not in reject_used:
+            review.append({"issue": "stale-decision", "key": d["a"],
+                           "detail": f"reject {d['a']}: key not found"})
 
     # 1. Identifiers.
     for o in occ:
@@ -255,7 +320,7 @@ def main():
             c["names"].add(o["nameKey"])
             # An "anchor" is an LC/VIAF/ISNI id. A GND or WorldCat Entity id
             # alone can't contradict an LC one, so it doesn't stop a name join.
-            c["ids"] |= any(o[f] for f in ("lcId", "viaf", "isni"))
+            c["ids"] |= any(k.startswith(("lcId:", "viaf:", "isni:")) for k in o["ids"])
             if o["personal"] and o["headingKey"]:
                 c["dated"] = True
                 c["years"].add(o["headingKey"].rsplit(":", 1)[1])
@@ -267,6 +332,10 @@ def main():
 
     def compatible(a, b):
         return not a["years"] or not b["years"] or bool(a["years"] & b["years"])
+
+    # A local agent the rules can't place among several candidates is reported
+    # after the hand merges below, unless they have since placed it.
+    ambiguous = []
 
     # Dated phase: a local dated agent joins the one anchored agent with its
     # name whose birth years don't contradict it.
@@ -284,8 +353,7 @@ def main():
             if len(cands) == 1:
                 uf.union(uf.find(r), next(iter(cands)))
             elif len(cands) > 1:
-                review.append({"issue": "ambiguous-dated-name", "key": f"name:{nk}",
-                               "detail": f"{len(cands)} candidate agents"})
+                ambiguous.append(("ambiguous-dated-name", nk, r, cands))
 
     # Undated phase: every local undated agent of one name (id-less or GND-only)
     # is pooled -- what the old name slug did -- and the pool joins the one
@@ -304,8 +372,7 @@ def main():
         if len(cands) == 1:
             uf.union(uf.find(pool[0]), next(iter(cands)))
         elif len(cands) > 1:
-            review.append({"issue": "ambiguous-undated-name", "key": f"name:{nk}",
-                           "detail": f"{len(cands)} candidate agents"})
+            ambiguous.append(("ambiguous-undated-name", nk, pool[0], cands))
 
     # 4. Hand merges.
     # A key can be held by occurrences in several clusters -- a name: key always
@@ -316,12 +383,10 @@ def main():
     key_occ = collections.defaultdict(list)
     for o in occ:
         r = ("o", o["i"])
-        for k in o["ids"]:
-            key_occ[k.replace("lcId:", "lc:")].append(r)
+        for k in o["keys"]:
+            key_occ[k].append(r)
         key_occ[f"name:{o['nameKey']}"].append(r)
-        key_occ[f"field:{o['source']}:{o['canonicalKey']}:{o['tag']}:{o['nameKey']}"].append(r)
-        if o["headingKey"]:
-            key_occ[f"heading:{o['headingKey']}"].append(r)
+        key_occ[o["field"]].append(r)
 
     def decision_root(k, d):
         """The one cluster holding key k, or None (reported to review)."""
@@ -342,6 +407,13 @@ def main():
             ra, rb = decision_root(d["a"], d), decision_root(d["b"], d)
             if ra is not None and rb is not None:
                 uf.union(ra, rb)
+
+    for issue, nk, local, cands in ambiguous:
+        cands = {uf.find(c) for c in cands}
+        n = len(cands)
+        if n > 1 and uf.find(local) not in cands:
+            review.append({"issue": issue, "key": f"name:{nk}",
+                           "detail": f"{n} candidate agents"})
 
     # `distinct` (a, b) records a reviewer's verdict that the agents holding a
     # and b are different people. It changes no clustering -- the rules have
@@ -377,32 +449,18 @@ def main():
         elif decision_root(d["a"], d) is not None:
             prefer_lc.add(d["a"][3:])
 
-    # `reject` (lc:<id>) says that id is another person's: the MARC fields
-    # citing it credit this agent but link the wrong authority. Those fields
-    # still cluster as before, but none of their identifiers (the $0 and the
-    # $1 VIAF/ISNI that came with it) is used for the agent's id, URI or label.
-    reject_lc = set()
+    # A `prefer` of an id that a `reject` row names is a contradiction.
     for d in decisions:
-        if d["action"] != "reject":
-            continue
-        if not d["a"].startswith("lc:"):
-            review.append({"issue": "bad-decision-key", "key": d["a"],
-                           "detail": "reject takes an lc: key"})
-        elif decision_root(d["a"], d) is not None:
-            reject_lc.add(d["a"][3:])
-    for d in decisions:
-        if d["action"] == "prefer" and d["a"][3:] in reject_lc:
+        if d["action"] == "prefer" and d["a"].startswith("lc:") \
+                and reject_key(d["a"]) in reject_ids:
             review.append({"issue": "conflicting-prefer", "key": d["a"],
                            "detail": "both prefer and reject name this id"})
-    for o in occ:
-        o["rejected"] = bool(reject_lc & set(o["lcId"].split(";")))
 
     agents = {}
     used_keys = collections.Counter()
     for root, os_ in sorted(clusters.items(), key=lambda kv: min(o["i"] for o in kv[1])):
-        trusted = [o for o in os_ if not o["rejected"]]
         def ids(field):
-            return collections.Counter(k.split(":", 1)[1] for o in trusted for k in o["ids"]
+            return collections.Counter(k.split(":", 1)[1] for o in os_ for k in o["ids"]
                                        if k.startswith(field + ":"))
         lc, viaf, isni = ids("lcId"), ids("viaf"), ids("isni")
         pick = lambda c: sorted(c.items(), key=lambda kv: (-kv[1], kv[0]))[0][0] if c else ""
@@ -434,9 +492,10 @@ def main():
                            "detail": "; ".join(sorted(viaf))})
         # Preferred label: the commonest heading among controlled occurrences,
         # else among dated ones, else overall; longer then alphabetical on ties.
-        pool = ([o for o in trusted if o["lcId"]]
-                or [o for o in trusted if o["headingKey"] and o["personal"]] or trusted or os_)
-        heads = collections.Counter(o["heading"] for o in pool)
+        # A field whose dates were rejected offers its heading without them.
+        pool = ([o for o in os_ if any(k.startswith("lcId:") for k in o["ids"])]
+                or [o for o in os_ if o["headingKey"] and o["personal"]] or os_)
+        heads = collections.Counter(o["label"] for o in pool)
         label = (label_override.get(root)
                  or lc_rec.get(lc_id, {}).get("label")
                  or sorted(heads.items(), key=lambda kv: (-kv[1], -len(kv[0]), kv[0]))[0][0])

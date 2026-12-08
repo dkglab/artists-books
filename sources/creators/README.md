@@ -95,14 +95,25 @@ place,field:book:X27XZCGK:zotero:douglashelen,lc:nb2006019729,
   then the alphabetically first id. Several `prefer` rows on one agent are
   reported as `conflicting-prefer`, and the same ranking picks among the
   preferred ids only.
-- `reject lc:<id>` — that LC record is another person's, though the MARC
-  fields citing it credit this agent: a cataloguer linked the wrong authority
-  (or an undifferentiated one). The fields still cluster where they did, but
-  none of their identifiers (the `$0`, and the `$1` VIAF/ISNI that came with
-  it) counts toward the agent's LC id, URI or label. When every id an agent
-  holds is rejected, it becomes a local `ab:creator/` agent (Kirby, Michael:
-  both LC records are actors). A `prefer` of a rejected id is reported as
-  `conflicting-prefer`.
+- `reject lc:<id>` (or `viaf:`, `isni:`, `gnd:`) — that authority is another
+  person's, though the MARC fields citing it credit an agent here: a
+  cataloguer linked the wrong record (or an undifferentiated one). The id is
+  taken out of every field that carries it before clustering, one id at a time,
+  so a field's other ids are kept. It links no fields (rule 1), anchors no
+  name join (rule 3), and is never the agent's LC id, URI or label. A rejected
+  LC id takes the VIAF and ISNI that LC links it to with it. A field left with
+  no authority of its own also loses the `$1` VIAF/ISNI that came with the
+  wrong `$0`, and its dates, which the heading copied from that record. It is
+  then an undated, uncontrolled name, so a later record that carries the other
+  person's id or dated heading stays a separate agent. When every id an agent
+  holds is rejected, it becomes a local `ab:creator/` agent with an undated
+  label (Kirby, Michael: both LC records are actors). The rejected id still
+  names its fields in other decisions, so a `merge` written against it keeps
+  working. A `prefer` of a rejected id is reported as `conflicting-prefer`.
+- `reject field:<source>:<canonicalKey>:<tag>:<name key>` — the same for one
+  field's identifiers and dates, whatever they are. Use it for a field merged
+  into an agent whose heading carries another person's dates but cites no id
+  to reject ("Phillips, Tom, 1927-2005").
 - `distinct a b` — record that the agents holding `a` and `b` are different
   people. It changes no clustering, because the rules have already left them
   apart. It is written to `authority.csv`'s `distinctFrom` column, so that a
@@ -165,7 +176,9 @@ id described under `prefer` above. Check the merged agent's URI, and add a
 When the reviewer's note says a record is a different person ("Record 2 LC is
 the wrong person"), the verdict is still "same person", because the credits
 are one person's. Add a `reject` row for that LC id instead, so its VIAF
-doesn't become the agent's URI either. These hand rows carry no
+doesn't become the agent's URI either. Likewise, when a merged field carries
+another person's GND id or dates (the 1936- Jan Voss), reject that id, or the
+field. These hand rows carry no
 `[review-page …]` prefix, so a later pull leaves them alone.
 
 ## Join mechanics

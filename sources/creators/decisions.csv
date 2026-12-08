@@ -48,3 +48,7 @@ prefer,lc:no2001064907,,"creator review (#226): Martin, Emily record 1 is the co
 prefer,lc:n99040673,,"creator review (#226): Rodríguez, Artemio record 1 is the correct LC"
 prefer,lc:no2010169360,,"creator review (#226): Roth, Andrew record 2 is the correct LC"
 prefer,lc:n80010995,,"creator review (#226): Stuart, Michelle record 2 is the correct LC"
+reject,gnd:118627902,,"creator review (#226): Voss, Jan: GND 118627902 is the 1936- Jan Voss, a different artist; Detour (KDULKFAS) is by the 1945- Jan Voss, so its 1936- dates go too"
+reject,gnd:121783421,,"creator review (#226): Shapiro, David: GND 121783421 is a David Shapiro born 1944; the reviewer merged AMNMVVCE into n79091147 (1947-2024), so its 1944- dates go too"
+reject,field:book:WX7V2R2A:100:phillipstom,,"creator review (#226): Phillips, Tom: this field's 1927-2005 dates are not n50011114's (1937-2022)"
+reject,field:book:RVUGMNC9:100:nonasrichard,,"creator review (#226): Nonas, Richard: this field's 1939- dates are not no2015059749's (1936-2021)"
