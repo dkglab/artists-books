@@ -1,0 +1,36 @@
+PREFIX ab:      <https://dkglab.github.io/ns/artists-books/>
+PREFIX bf:      <http://id.loc.gov/ontologies/bibframe/>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+
+# One row per LC language that at least one artists' book is in, carrying the
+# item keys of those books. Feeds the homepage's Language facet
+# (language-facet.json, #144). A book's languages are every bf:language it has:
+# the MARC 008 language, the 041 $a languages, and the Zotero fallback, which
+# artists-books.rq has already turned into the LC IRI where it names one.
+#
+# Left out: the Zotero strings that name no single language ("Text in English
+# and Japanese."), which are free-text notes rather than values to filter by,
+# and "und" (Undetermined), which says the language is unknown. The facet key
+# is the LC code ("fre"), so the URL reads ?language=fre,ger.
+SELECT
+  (REPLACE(STR(?language), "^.*/", "") AS ?conceptKey)
+  ?label
+  # Item keys are [A-Za-z0-9] only, so a space separates them safely and the
+  # template can split on it.
+  (GROUP_CONCAT(DISTINCT ?bookKey; separator=" ") AS ?bookKeys)
+WHERE {
+  ?book
+    a ab:ArtistsBook ;
+    bf:language ?language ;
+    ab:itemKey ?bookKey ;
+    .
+  FILTER(STRSTARTS(STR(?language), "http://id.loc.gov/vocabulary/languages/"))
+  FILTER(?language != <http://id.loc.gov/vocabulary/languages/und>)
+  # Every code the graph emits is labelled from sources/languages.csv; one that
+  # isn't shows as its bare code, as on the book page.
+  OPTIONAL { ?language rdfs:label ?languageLabel . }
+  BIND(COALESCE(?languageLabel, REPLACE(STR(?language), "^.*/", "")) AS ?label)
+}
+GROUP BY ?language ?label
+# Alphabetical; the facet re-sorts by book count itself.
+ORDER BY LCASE(?label)
