@@ -139,6 +139,6 @@ endif
 	# The facet indexes are rendered with text/template (views.yaml `unsafe: true`),
 	# which leaves JSON escaping to the template: fail the build if it slipped,
 	# removing the target so the next `make` rebuilds rather than looking done.
-	for f in construction-facet subject-facet language-facet; do \
+	for f in construction-facet subject-facet language-facet creator-facet; do \
 	  python3 -m json.tool web/site/$$f.json > /dev/null || { rm -f $@; exit 1; }; \
 	done

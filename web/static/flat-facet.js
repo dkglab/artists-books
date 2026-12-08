@@ -1,8 +1,9 @@
-// A single-level facet for a long tail of terms (#143): the Subject and Place
-// facets. The heading, chips, text box and rows come from Facet (facet.js);
-// this lays the rows out as one list, most-used first: ordered by the count
-// each row displays, so when other facets narrow the counts (the images facet
-// does by default) the list is re-sorted to match.
+// A single-level facet for a long tail of terms (#143): the Subject, Place,
+// Language (#144) and Creator (#145) facets. The heading, chips, text box and
+// rows come from Facet (facet.js); this lays the rows out as one list,
+// most-used first: ordered by the count each row displays, so when other
+// facets narrow the counts (the images facet does by default) the list is
+// re-sorted to match.
 //
 // Most subject terms are used by a single book, so listing them all would bury
 // the useful ones. With the text box empty, only the terms used by at least
@@ -47,20 +48,24 @@ export class FlatFacet extends Facet {
   }
 
   #filter() {
-    const q = this.query;
+    // Every typed word must occur in the label, in any order, so "johanna
+    // drucker" finds "Drucker, Johanna, 1952-".
+    const words = this.query.split(/[\s,]+/).filter(Boolean);
     const min = this.min;
     let shown = 0;
     let rest = 0;
     for (const row of this.rows.values()) {
-      const visible = !row.empty && (q
-        ? row.label.toLowerCase().includes(q)
+      const visible = !row.empty && (words.length
+        ? words.every((word) => row.label.toLowerCase().includes(word))
         : row.count >= min || row.box.checked);
       row.li.hidden = !visible;
       if (visible) shown += 1;
       else if (!row.empty) rest += 1;
     }
-    if (q) this.#hint.textContent = shown ? "" : "No matching terms.";
-    else this.#hint.textContent = rest ? `${rest} less-used terms: type above to find them.` : "";
+    // `data-noun` names the rows in the hint ("creators"); "terms" otherwise.
+    const noun = this.dataset.noun || "terms";
+    if (words.length) this.#hint.textContent = shown ? "" : `No matching ${noun}.`;
+    else this.#hint.textContent = rest ? `${rest} less-used ${noun}: type above to find them.` : "";
     this.#hint.hidden = !this.#hint.textContent;
   }
 }

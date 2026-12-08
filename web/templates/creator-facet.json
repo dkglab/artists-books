@@ -1,0 +1,16 @@
+{{- /* The homepage Creator facet's index (#145): every agent credited on at
+       least one book, each with the item keys of its books, as one category
+       (the facet is a flat list). Rendered with `unsafe: true` (text/template,
+       no HTML escaping), so this template is responsible for valid JSON
+       itself: keys are agentKeys ([a-z0-9-]) and need no escaping; labels go
+       through `printf "%q"`, as in subject-facet.json (the build validates the
+       output). */ -}}
+{"categories": [
+  {"key": "creators", "label": "Creators", "concepts": [
+{{- range $i, $r := . }}{{ if $i }},{{ end }}
+    {"key": "{{ $r.conceptKey }}", "label": {{ printf "%q" (printf "%s" $r.label) }}, "books": [
+{{- range $j, $k := split (printf "%s" $r.bookKeys) " " }}{{ if $j }}, {{ end }}"{{ $k }}"{{ end -}}
+]}
+{{- end }}
+  ]}
+]}
