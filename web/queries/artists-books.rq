@@ -118,7 +118,7 @@ WHERE {
   # The same creators as linkable tokens, for the detail page: each
   # "agentKey<TAB>name<TAB>roles", tokens newline-separated, one per
   # contribution with its roles aggregated (a contribution can carry several),
-  # sorted by name. The agentKey ends every contribution URI and is the
+  # sorted by name. The agent's ab:agentKey is the
   # creator's /creator/<agentKey> page slug (see creators.rq, which gives every
   # agent credited here a page). Built in per-work subqueries so the outer
   # cross product of OPTIONALs can't duplicate them; SAMPLE'd in the projection.
@@ -143,9 +143,10 @@ WHERE {
               }
               GROUP BY ?book ?lc ?lagent
             }
-            ?lagent rdfs:label ?lname .
+            ?lagent rdfs:label ?lname ;
+                    ab:agentKey ?lkey .
             BIND(REPLACE(REPLACE(?lrolesRaw, "(, ){2,}", ", "), "^, |, $", "") AS ?lroles)
-            BIND(CONCAT(REPLACE(STR(?lc), "^.*/contribution/", ""), "\t", ?lname, "\t", ?lroles) AS ?linkToken)
+            BIND(CONCAT(?lkey, "\t", ?lname, "\t", ?lroles) AS ?linkToken)
           }
           ORDER BY LCASE(?lname) ?linkToken
         }
@@ -172,9 +173,10 @@ WHERE {
               }
               GROUP BY ?book ?lc ?lagent
             }
-            ?lagent rdfs:label ?lname .
+            ?lagent rdfs:label ?lname ;
+                    ab:agentKey ?lkey .
             BIND(REPLACE(REPLACE(?lrolesRaw, "(, ){2,}", ", "), "^, |, $", "") AS ?lroles)
-            BIND(CONCAT(REPLACE(STR(?lc), "^.*/contribution/", ""), "\t", ?lname, "\t", ?lroles) AS ?linkToken)
+            BIND(CONCAT(?lkey, "\t", ?lname, "\t", ?lroles) AS ?linkToken)
           }
           ORDER BY LCASE(?lname) ?linkToken
         }

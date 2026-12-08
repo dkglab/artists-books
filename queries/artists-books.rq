@@ -103,6 +103,7 @@ CONSTRUCT {
 
   ?creator a bf:Agent, ?agentClass ;
     rdfs:label ?creator_label ;
+    ab:agentKey ?creator_key ;
     .
 
   # Zotero-creator fallback (#170): books with no MARC creator field.
@@ -113,6 +114,7 @@ CONSTRUCT {
 
   ?zoteroCreator a bf:Agent ;
     rdfs:label ?zotero_creator_label ;
+    ab:agentKey ?z_key ;
     .
 
   ?zoteroRole a bf:Role ;
@@ -1195,7 +1197,7 @@ WHERE {
   # bflc:PrimaryContribution, the equivalent of a 1xx, so cards credit them.
   OPTIONAL {
     SELECT ?canonical_key ?zoteroContribution ?zoteroContributionType ?zoteroCreator
-           ?zotero_creator_label ?zoteroRole ?zotero_role_term
+           ?z_key ?zotero_creator_label ?zoteroRole ?zotero_role_term
     WHERE {
       SERVICE <x-sparql-anything:location=sources/creators/agents.csv,csv.headers=true> {
         ?zRow xyz:source       "book" ;
