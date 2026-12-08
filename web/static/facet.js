@@ -61,6 +61,7 @@ export class Facet extends HTMLElement {
     for (const row of this.#rows.values()) {
       const n = counts ? (counts.get(row.key) ?? 0) : row.count;
       row.n.textContent = String(n);
+      row.shown = n;
       row.empty = n === 0 && !row.box.checked;
     }
     this.narrow();
@@ -79,7 +80,9 @@ export class Facet extends HTMLElement {
     const li = el("li", {},
       el("label", {}, box, " ", el("span", { className: "facet-label", textContent: concept.label }),
         " ", n));
-    this.#rows.set(concept.key, { li, box, n, empty: false, ...concept });
+    // `count` is the overall count, `shown` the one displayed (narrowed by the
+    // other facets' selections).
+    this.#rows.set(concept.key, { li, box, n, empty: false, shown: concept.count, ...concept });
     return li;
   }
 
