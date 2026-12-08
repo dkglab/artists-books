@@ -678,6 +678,10 @@ def select_record(cfg, key, probelist, rowmap, window=None):
     for keytype, value, count, recs in probelist:
         if not count or not recs:  # 0 hits, unanswered (None), or no record bytes
             continue
+        # A photograph of an artwork is never the book, whatever key found it.
+        recs = [rec for rec in recs if not is_artwork_reproduction(parse_record(cfg, rec))]
+        if not recs:
+            continue
         if keytype in IDENTIFIER_KEYS:
             review = f"{count} holdings; show picked first" if count > 1 else None
             return "ok", keytype, value, recs[0], count, review
@@ -1263,9 +1267,8 @@ def _subfields(rec, tag, codes):
     return out
 
 
-def decode_record(cfg, record_bytes):
-    """Parse one binary MARC record -> (full title, main title, authors, year),
-    titles and authors normalized.
+def parse_record(cfg, record_bytes):
+    """Parse one binary MARC record -> its MARCXML <record> Element, or None.
 
     yaz-marcdump reads a file (not stdin), so the record is written to a temp
     file in the harvest state dir first.
@@ -1280,8 +1283,34 @@ def decode_record(cfg, record_bytes):
     try:
         root = ET.fromstring(xml)
     except ET.ParseError:
-        return "", "", None
-    rec = root if root.tag.endswith("record") else root.find(f"{{{MARC_NS}}}record")
+        return None
+    return root if root.tag.endswith("record") else root.find(f"{{{MARC_NS}}}record")
+
+
+def is_artwork_reproduction(rec):
+    """True if a MARCXML <record> describes a reproduction of an artwork, not a
+    book: graphic material (leader/06 'k') with a 655 genre "Reproductions".
+
+    NYARC's catalogue includes the Frick Art Reference Library Photoarchive, a
+    record per photograph of a painting or drawing, titled with the artwork's
+    title. Short titles shared with an artists' book ("The Swimmer", "Jacob's
+    Ladder") pass the title check outright, and their 100 is the painter, so 34
+    books came to be credited to Degas, Courbet or Blake (#145). Both tests are
+    needed: other graphic-material records in the collection (trading cards, a
+    Fluxus box) are artists' books."""
+    if rec is None:
+        return False
+    leader = rec.find(f"{{{MARC_NS}}}leader")
+    if leader is None or (leader.text or "")[6:7] != "k":
+        return False
+    return any(v.strip().lower().startswith("reproductions")
+               for v in _subfields(rec, "655", ("a",)))
+
+
+def decode_record(cfg, record_bytes):
+    """Parse one binary MARC record -> (full title, main title, authors, year),
+    titles and authors normalized."""
+    rec = parse_record(cfg, record_bytes)
     if rec is None:
         return "", "", "", None
     title = norm(" ".join(_subfields(rec, "245", ("a", "b"))))
@@ -1467,6 +1496,7 @@ def combine(cfg):
         records = []
 
     harvested_keys = set()
+    n_reproductions = 0
     if records:
         # Manifest ok rows, in retrieval order, as (itemKey, server, keytype, value).
         # Current format is 5 cols (itemKey, server, keytype, value, status); tolerate
@@ -1489,6 +1519,13 @@ def combine(cfg):
             sys.exit(3)
 
         for rec, (key, server, keytype, value) in zip(records, ok_rows):
+            # Accepted before select_record learned to refuse photographs of
+            # artworks: drop it here, so a rebuild from older state doesn't
+            # bring the record back. The item then has no harvested record.
+            if is_artwork_reproduction(rec):
+                root.remove(rec)
+                n_reproductions += 1
+                continue
             harvested_keys.add(key)
             # Strip any pre-existing 999 the source catalogue stamped (999 is a
             # locally-defined field; NYARC populates it with staff data -- #95)
@@ -1523,7 +1560,10 @@ def combine(cfg):
     # per record, read by the construct queries via nested Folder -> XML
     # triplifiers. Diffable (a re-harvest that changes one record touches one file).
     n_archive, n_nokey = write_records(root.findall(f"{{{MARC_NS}}}record"), cfg["out"])
-    total = len(records) + n_premerged + n_manual
+    total = len(records) - n_reproductions + n_premerged + n_manual
+    if n_reproductions:
+        print(f"  dropped {n_reproductions} harvested records of artwork "
+              f"reproductions (is_artwork_reproduction)", file=sys.stderr)
     print(f"wrote {cfg['out']}: {len(records)} harvested + {n_premerged} premerged "
           f"+ {n_manual} manual = {total} records -> {n_archive} archive entries "
           f"(canonical key in 999 $a)")

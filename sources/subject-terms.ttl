@@ -6635,6 +6635,15 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
         skos:prefLabel   "Aerospace"@en;
         ab:matchKey      "astronautics" .
 
+<https://dkglab.github.io/ns/artists-books/subject/art-french>
+        rdf:type         skos:Concept;
+        rdfs:label       "Art, French"@en;
+        skos:broader     <https://dkglab.github.io/ns/artists-books/subject/category/topical>;
+        skos:exactMatch  <http://id.worldcat.org/fast/816279>;
+        skos:inScheme    ab:subject-terms;
+        skos:prefLabel   "Art, French"@en;
+        ab:matchKey      "art-french" .
+
 <https://dkglab.github.io/ns/artists-books/subject/art-cuban>
         rdf:type         skos:Concept;
         rdfs:label       "Art, Cuban"@en;
@@ -6643,6 +6652,15 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
         skos:inScheme    ab:subject-terms;
         skos:prefLabel   "Art, Cuban"@en;
         ab:matchKey      "art-cuban" .
+
+<https://dkglab.github.io/ns/artists-books/subject/art-british>
+        rdf:type         skos:Concept;
+        rdfs:label       "Art, British"@en;
+        skos:broader     <https://dkglab.github.io/ns/artists-books/subject/category/topical>;
+        skos:exactMatch  <http://id.worldcat.org/fast/816044>;
+        skos:inScheme    ab:subject-terms;
+        skos:prefLabel   "Art, British"@en;
+        ab:matchKey      "art-british" .
 
 <https://dkglab.github.io/ns/artists-books/subject/art-australian>
         rdf:type         skos:Concept;
@@ -9875,6 +9893,16 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
         skos:prefLabel   "Regret"@en;
         ab:matchKey      "regret" .
 
+<https://dkglab.github.io/ns/artists-books/subject/art-argentine>
+        rdf:type         skos:Concept;
+        rdfs:label       "Art, Argentine"@en;
+        skos:altLabel    "Arts, Argentine"@en;
+        skos:broader     <https://dkglab.github.io/ns/artists-books/subject/category/topical>;
+        skos:exactMatch  <http://id.worldcat.org/fast/817903> , <http://id.loc.gov/authorities/subjects/sh89006640>;
+        skos:inScheme    ab:subject-terms;
+        skos:prefLabel   "Art, Argentine"@en;
+        ab:matchKey      "arts-argentine" .
+
 <https://dkglab.github.io/ns/artists-books/subject/fossils>
         rdf:type         skos:Concept;
         rdfs:label       "Fossils"@en;
@@ -12425,15 +12453,6 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
         skos:prefLabel   "Art, Brazilian"@en;
         ab:matchKey      "art-brazilian" .
 
-<https://dkglab.github.io/ns/artists-books/subject/art-austrian>
-        rdf:type         skos:Concept;
-        rdfs:label       "Art, Austrian"@en;
-        skos:broader     <https://dkglab.github.io/ns/artists-books/subject/category/topical>;
-        skos:exactMatch  <http://id.loc.gov/authorities/subjects/sh85007558>;
-        skos:inScheme    ab:subject-terms;
-        skos:prefLabel   "Art, Austrian"@en;
-        ab:matchKey      "art-austrian" .
-
 <https://dkglab.github.io/ns/artists-books/subject/art-aboriginal-australian>
         rdf:type         skos:Concept;
         rdfs:label       "Art, Aboriginal Australian"@en;
@@ -12442,16 +12461,6 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
         skos:inScheme    ab:subject-terms;
         skos:prefLabel   "Art, Aboriginal Australian"@en;
         ab:matchKey      "art-aboriginal-australian" .
-
-<https://dkglab.github.io/ns/artists-books/subject/art-argentine>
-        rdf:type         skos:Concept;
-        rdfs:label       "Art, Argentine"@en;
-        skos:altLabel    "Arts, Argentine"@en;
-        skos:broader     <https://dkglab.github.io/ns/artists-books/subject/category/topical>;
-        skos:exactMatch  <http://id.worldcat.org/fast/817903> , <http://id.loc.gov/authorities/subjects/sh89006640> , <http://id.loc.gov/authorities/subjects/sh85007545>;
-        skos:inScheme    ab:subject-terms;
-        skos:prefLabel   "Art, Argentine"@en;
-        ab:matchKey      "arts-argentine" , "art-argentine" .
 
 <https://dkglab.github.io/ns/artists-books/subject/anatomy-animal>
         rdf:type         skos:Concept;
@@ -14988,12 +14997,12 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
 <https://dkglab.github.io/ns/artists-books/subject/birds>
         rdf:type         skos:Concept;
         rdfs:label       "Animals, Birds"@en;
-        skos:altLabel    "Animals: Birds"@en , "Birds"@en , "Birds in art"@en;
+        skos:altLabel    "Birds"@en , "Birds in art"@en;
         skos:broader     <https://dkglab.github.io/ns/artists-books/subject/category/topical>;
-        skos:exactMatch  <https://id.loc.gov/authorities/subjects/sh85014310> , <http://id.worldcat.org/fast/833087> , <http://id.worldcat.org/fast/832970> , <http://id.loc.gov/authorities/subjects/sh85014342>;
+        skos:exactMatch  <http://id.worldcat.org/fast/833087> , <http://id.worldcat.org/fast/832970> , <http://id.loc.gov/authorities/subjects/sh85014342>;
         skos:inScheme    ab:subject-terms;
         skos:prefLabel   "Animals, Birds"@en;
-        ab:matchKey      "animals-birds" , "birds" , "birds-in-art" .
+        ab:matchKey      "birds" , "birds-in-art" .
 
 <https://dkglab.github.io/ns/artists-books/subject/houses>
         rdf:type         skos:Concept;
@@ -15179,6 +15188,16 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
         skos:inScheme    ab:subject-terms;
         skos:prefLabel   "The Arts"@en;
         ab:matchKey      "art" , "arts" .
+
+<https://dkglab.github.io/ns/artists-books/subject/art-american>
+        rdf:type         skos:Concept;
+        rdfs:label       "Art, American"@en;
+        skos:altLabel    "Arts, American"@en;
+        skos:broader     <https://dkglab.github.io/ns/artists-books/subject/category/topical>;
+        skos:exactMatch  <http://id.loc.gov/authorities/subjects/sh85007537> , <http://id.loc.gov/authorities/subjects/sh85008337> , <http://id.worldcat.org/fast/817891> , <http://id.worldcat.org/fast/815895>;
+        skos:inScheme    ab:subject-terms;
+        skos:prefLabel   "Art, American"@en;
+        ab:matchKey      "arts-american" , "art-american" .
 
 <https://dkglab.github.io/ns/artists-books/subject/art-criticism>
         rdf:type         skos:Concept;
@@ -15632,15 +15651,6 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
         skos:prefLabel   "Dreams"@en;
         ab:matchKey      "dreams" , "dreams-in-art" .
 
-<https://dkglab.github.io/ns/artists-books/subject/art-flemish>
-        rdf:type         skos:Concept;
-        rdfs:label       "Art, Flemish"@en;
-        skos:broader     <https://dkglab.github.io/ns/artists-books/subject/category/topical>;
-        skos:exactMatch  <http://id.loc.gov/authorities/subjects/sh85007659>;
-        skos:inScheme    ab:subject-terms;
-        skos:prefLabel   "Art, Flemish"@en;
-        ab:matchKey      "art-flemish" .
-
 <https://dkglab.github.io/ns/artists-books/subject/reading>
         rdf:type         skos:Concept;
         rdfs:label       "Reading"@en;
@@ -15924,15 +15934,6 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
         skos:inScheme    ab:subject-terms;
         skos:prefLabel   "Clothing"@en;
         ab:matchKey      "clothing-and-dress-in-art" .
-
-<https://dkglab.github.io/ns/artists-books/subject/art-french>
-        rdf:type         skos:Concept;
-        rdfs:label       "Art, French"@en;
-        skos:broader     <https://dkglab.github.io/ns/artists-books/subject/category/topical>;
-        skos:exactMatch  <http://id.worldcat.org/fast/816279> , <http://id.loc.gov/authorities/subjects/sh85007662>;
-        skos:inScheme    ab:subject-terms;
-        skos:prefLabel   "Art, French"@en;
-        ab:matchKey      "art-french" .
 
 <https://dkglab.github.io/ns/artists-books/subject/archives>
         rdf:type         skos:Concept;
@@ -16327,15 +16328,6 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
         skos:prefLabel   "Philosophy"@en;
         ab:matchKey      "philosophy" .
 
-<https://dkglab.github.io/ns/artists-books/subject/art-british>
-        rdf:type         skos:Concept;
-        rdfs:label       "Art, British"@en;
-        skos:broader     <https://dkglab.github.io/ns/artists-books/subject/category/topical>;
-        skos:exactMatch  <http://id.worldcat.org/fast/816044> , <http://id.loc.gov/authorities/subjects/sh85007581>;
-        skos:inScheme    ab:subject-terms;
-        skos:prefLabel   "Art, British"@en;
-        ab:matchKey      "art-british" .
-
 <https://dkglab.github.io/ns/artists-books/subject/installations-art>
         rdf:type         skos:Concept;
         rdfs:label       "Installations (art)"@en;
@@ -16395,16 +16387,6 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
         skos:inScheme    ab:subject-terms;
         skos:prefLabel   "Women"@en;
         ab:matchKey      "kvinnor" , "women-in-art" , "women" .
-
-<https://dkglab.github.io/ns/artists-books/subject/art-american>
-        rdf:type         skos:Concept;
-        rdfs:label       "Art, American"@en;
-        skos:altLabel    "Arts, American"@en;
-        skos:broader     <https://dkglab.github.io/ns/artists-books/subject/category/topical>;
-        skos:exactMatch  <http://id.loc.gov/authorities/subjects/sh85008337> , <http://id.worldcat.org/fast/817891> , <http://id.worldcat.org/fast/815895> , <http://id.loc.gov/authorities/subjects/sh85007537>;
-        skos:inScheme    ab:subject-terms;
-        skos:prefLabel   "Art, American"@en;
-        ab:matchKey      "arts-american" , "art-american" .
 
 <https://dkglab.github.io/ns/artists-books/subject/artists>
         rdf:type         skos:Concept;

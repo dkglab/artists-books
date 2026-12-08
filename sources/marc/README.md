@@ -315,6 +315,28 @@ python3 marc/merge_archives.py --base marc/artists-books-marc \
     --add marc/harvest/scad-residual.zip --out marc/artists-books-marc
 ```
 
+### Photographs of artworks are never the book (#145)
+
+NYARC's catalogue includes the Frick Art Reference Library **Photoarchive**:
+one record per photograph of a painting or drawing, titled with the artwork's
+own title ("The Swimmer", "Jacob's Ladder", "At the Theater"). A short artist's
+book title matches such a record outright, in the strong title band, and the
+record's 100 is the painter. 34 books were harvested that way and came to be
+credited to Degas, Courbet, Blake and Hogarth, with Iconclass subjects for
+the painting and the Frick library as an added entry.
+
+`is_artwork_reproduction()` recognises them: graphic material (leader/06 `k`)
+*and* a 655 genre "Reproductions". Each test alone is too broad, since a few
+real artists' books in the collection are graphic material (trading cards, a
+Fluxus box). `select_record` drops such a candidate from every probe, whatever
+key found it, and `combine()` drops any that older local state still holds,
+so a rebuild of the record directory doesn't bring them back.
+
+The 34 books still count as resolved in their local manifest (by NYARC, the
+second server), so a resumed harvest won't try the servers after it for them.
+Giving them that chance means taking their `ok` rows *and* their records out of
+`combined.marc` together, since `combine()` pairs the two by position.
+
 ## Reference-work MARC harvest
 
 `marc_harvest.py` also harvests the reference works — the deduped canonical
