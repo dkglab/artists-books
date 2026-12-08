@@ -33,6 +33,10 @@
   {{/* The language (#144), a flat list like Subject: the languages of at
        least five works are listed, and the rest are found by typing. */}}
   <language-facet data-label="Language" data-search="Find a language" data-src="/language-facet.json" data-param="language" data-min="5"></language-facet>
+  {{/* How reference works cite a book (#161): discussed on a text page,
+       pictured, or cited with no page given. The rows are OR'd, so
+       ticking all three gives every cited book. */}}
+  <citation-facet data-label="Reference works" data-src="/citation-facet.json" data-param="cited"></citation-facet>
   {{/* The decade of publication (#22), from each card's data-year (the
        normalized bf:date), so like the images facet it needs no index. A book
        whose date gives no year ("19--", none) is in no decade. */}}
