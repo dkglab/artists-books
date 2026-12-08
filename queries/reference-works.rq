@@ -200,6 +200,9 @@ WHERE {
                   ?df fx:anySlot ?sft . ?sft xyz:code "t" .
                   FILTER NOT EXISTS { ?df xyz:ind2 "2" }
                 }
+                # A $5 makes it one institution's note on its own copy, not a
+                # credit for the work (#145), as in artists-books.rq.
+                FILTER NOT EXISTS { ?df fx:anySlot ?sf5 . ?sf5 xyz:code "5" . }
               }
 
               BIND(

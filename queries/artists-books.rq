@@ -615,6 +615,11 @@ WHERE {
                 ?df fx:anySlot ?sft . ?sft xyz:code "t" .
                 FILTER NOT EXISTS { ?df xyz:ind2 "2" }
               }
+              # A $5 makes the field one institution's note on its own copy (a
+              # signer, former owner, donor or the library's named collection),
+              # not a credit for the work (#145). sources/creators/mine.py skips
+              # these fields too.
+              FILTER NOT EXISTS { ?df fx:anySlot ?sf5 . ?sf5 xyz:code "5" . }
             }
 
           #binds the contribution type based on the tag of the datafield. 100, 110, and 111 are considered primary contributions, while 700, 710, and 711 are considered secondary contributions.
@@ -778,6 +783,8 @@ WHERE {
             ?record fx:anySlot ?df .
             ?df a marc:datafield ; xyz:tag ?ctag .
             FILTER(?ctag IN ("700", "710", "711"))
+            # Not a copy-specific field ($5), as in the creator branch above.
+            FILTER NOT EXISTS { ?df fx:anySlot ?sf5 . ?sf5 xyz:code "5" . }
 
             ?df fx:anySlot ?sfta .
             ?sfta xyz:code "a" ; rdf:_1 ?name_raw .
