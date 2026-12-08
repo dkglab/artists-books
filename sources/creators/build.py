@@ -38,7 +38,8 @@ Clustering (union-find over field occurrences):
      distinctFrom); `place` (field:book:<key>:zotero:<name key>, b) credits a
      Zotero-only book to the agent holding b, or to nobody when b is empty;
      `prefer` (lc:<id>) makes that id the LC id (so the URI and label) of an
-     agent holding several.
+     agent holding several; `reject` (lc:<id>) says the fields citing that id
+     link another person's record, so their identifiers are not the agent's.
      Keys are typed: lc:<id>, viaf:<id>, isni:<id>,
      gnd:<id>, name:<name key>, heading:<heading key>, and
      field:<source>:<canonicalKey>:<tag>:<name key> for one MARC field of one
@@ -376,11 +377,32 @@ def main():
         elif decision_root(d["a"], d) is not None:
             prefer_lc.add(d["a"][3:])
 
+    # `reject` (lc:<id>) says that id is another person's: the MARC fields
+    # citing it credit this agent but link the wrong authority. Those fields
+    # still cluster as before, but none of their identifiers (the $0 and the
+    # $1 VIAF/ISNI that came with it) is used for the agent's id, URI or label.
+    reject_lc = set()
+    for d in decisions:
+        if d["action"] != "reject":
+            continue
+        if not d["a"].startswith("lc:"):
+            review.append({"issue": "bad-decision-key", "key": d["a"],
+                           "detail": "reject takes an lc: key"})
+        elif decision_root(d["a"], d) is not None:
+            reject_lc.add(d["a"][3:])
+    for d in decisions:
+        if d["action"] == "prefer" and d["a"][3:] in reject_lc:
+            review.append({"issue": "conflicting-prefer", "key": d["a"],
+                           "detail": "both prefer and reject name this id"})
+    for o in occ:
+        o["rejected"] = bool(reject_lc & set(o["lcId"].split(";")))
+
     agents = {}
     used_keys = collections.Counter()
     for root, os_ in sorted(clusters.items(), key=lambda kv: min(o["i"] for o in kv[1])):
+        trusted = [o for o in os_ if not o["rejected"]]
         def ids(field):
-            return collections.Counter(k.split(":", 1)[1] for o in os_ for k in o["ids"]
+            return collections.Counter(k.split(":", 1)[1] for o in trusted for k in o["ids"]
                                        if k.startswith(field + ":"))
         lc, viaf, isni = ids("lcId"), ids("viaf"), ids("isni")
         pick = lambda c: sorted(c.items(), key=lambda kv: (-kv[1], kv[0]))[0][0] if c else ""
@@ -412,7 +434,8 @@ def main():
                            "detail": "; ".join(sorted(viaf))})
         # Preferred label: the commonest heading among controlled occurrences,
         # else among dated ones, else overall; longer then alphabetical on ties.
-        pool = [o for o in os_ if o["lcId"]] or [o for o in os_ if o["headingKey"] and o["personal"]] or os_
+        pool = ([o for o in trusted if o["lcId"]]
+                or [o for o in trusted if o["headingKey"] and o["personal"]] or trusted or os_)
         heads = collections.Counter(o["heading"] for o in pool)
         label = (label_override.get(root)
                  or lc_rec.get(lc_id, {}).get("label")

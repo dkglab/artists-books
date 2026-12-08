@@ -95,6 +95,14 @@ place,field:book:X27XZCGK:zotero:douglashelen,lc:nb2006019729,
   then the alphabetically first id. Several `prefer` rows on one agent are
   reported as `conflicting-prefer`, and the same ranking picks among the
   preferred ids only.
+- `reject lc:<id>` — that LC record is another person's, though the MARC
+  fields citing it credit this agent: a cataloguer linked the wrong authority
+  (or an undifferentiated one). The fields still cluster where they did, but
+  none of their identifiers (the `$0`, and the `$1` VIAF/ISNI that came with
+  it) counts toward the agent's LC id, URI or label. When every id an agent
+  holds is rejected, it becomes a local `ab:creator/` agent (Kirby, Michael:
+  both LC records are actors). A `prefer` of a rejected id is reported as
+  `conflicting-prefer`.
 - `distinct a b` — record that the agents holding `a` and `b` are different
   people. It changes no clustering, because the rules have already left them
   apart. It is written to `authority.csv`'s `distinctFrom` column, so that a
@@ -154,6 +162,11 @@ case's rows, delete them by hand. Rows without the prefix are never touched. An 
 writes nothing and has its note printed. A merge of two LC records keeps the
 id described under `prefer` above. Check the merged agent's URI, and add a
 `prefer` row if it kept the record you would report to NACO as the duplicate.
+When the reviewer's note says a record is a different person ("Record 2 LC is
+the wrong person"), the verdict is still "same person", because the credits
+are one person's. Add a `reject` row for that LC id instead, so its VIAF
+doesn't become the agent's URI either. These hand rows carry no
+`[review-page …]` prefix, so a later pull leaves them alone.
 
 ## Join mechanics
 
