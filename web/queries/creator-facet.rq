@@ -1,12 +1,26 @@
 PREFIX ab:      <https://dkglab.github.io/ns/artists-books/>
 PREFIX bf:      <http://id.loc.gov/ontologies/bibframe/>
+PREFIX bflc:    <http://id.loc.gov/ontologies/bflc/>
 PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rel:     <http://id.loc.gov/vocabulary/relators/>
 
-# One row per agent credited on at least one artists' book, carrying the item
-# keys of those books. Feeds the homepage's Creator facet (creator-facet.json,
-# #145). Every contribution counts, primary or not and whatever its role, as on
-# the creator pages: the facet answers "the works this person or body is
-# credited on", and its rows are the agents the book pages link to.
+# One row per agent credited as a *maker* of at least one artists' book,
+# carrying the item keys of those books. Feeds the homepage's Creator facet
+# (creator-facet.json, #145).
+#
+# Every contribution counts, primary or not and whatever its role, except a
+# publisher's: the press that issued a book is credited on it too (a 710 for
+# Nexus Press or Women's Studio Workshop is on a hundred-odd books each), and
+# would otherwise top the facet. Publishers belong to a publisher facet (#150).
+# A contribution is a publisher's when
+#   - all of its roles are publishing ones (publisher, issuing body,
+#     distributor), or
+#   - it has no role, its agent is an organization (a 110/710), and the agent's
+#     name matches a publisher of the same book's publication statement
+#     (bflc:simpleAgent, MARC 260/264 $b or the Zotero publisher): catalogues
+#     add the press as a role-less 710 as a matter of course.
+# Either way the credit stays on the book page and the agent keeps its creator
+# page; only the facet leaves it out.
 #
 # The facet key is the agentKey (LC name-authority id, else a name slug, so
 # [a-z0-9-]), the same key as the creator page's /creator/<key>/ path, so the
@@ -27,6 +41,30 @@ WHERE {
   ?contribution bf:agent ?creator .
   ?creator rdfs:label ?label .
   BIND(REPLACE(STR(?contribution), "^.*/contribution/", "") AS ?conceptKey)
+
+  # Not a publisher by role: it has a role, and every role is a publishing one.
+  FILTER NOT EXISTS {
+    ?contribution bf:role ?anyRole .
+    FILTER NOT EXISTS {
+      ?contribution bf:role ?otherRole .
+      FILTER(?otherRole NOT IN (rel:pbl, rel:isb, rel:dst))
+    }
+  }
+  # Not a publisher by name: a role-less organization named in the book's
+  # publication statement. Both names are compared lower-cased, without a
+  # parenthesized qualifier ("Granary Books (Firm)") and with only letters and
+  # digits kept, and match when either contains the other ("Women's Studio
+  # Workshop" in "Women's Studio Workshop, Inc."); four characters at least,
+  # so a stray initial can't match.
+  FILTER NOT EXISTS {
+    ?creator a bf:Organization .
+    FILTER NOT EXISTS { ?contribution bf:role ?someRole . }
+    ?book bf:provisionActivity/bflc:simpleAgent ?publisher .
+    BIND(REPLACE(LCASE(REPLACE(?label, "\\([^)]*\\)", "")), "[^\\p{L}\\p{N}]", "") AS ?agentName)
+    BIND(REPLACE(LCASE(REPLACE(STR(?publisher), "\\([^)]*\\)", "")), "[^\\p{L}\\p{N}]", "") AS ?publisherName)
+    FILTER(STRLEN(?agentName) >= 4 && STRLEN(?publisherName) >= 4
+           && (CONTAINS(?agentName, ?publisherName) || CONTAINS(?publisherName, ?agentName)))
+  }
 }
 GROUP BY ?conceptKey ?label
 # Alphabetical; the facet re-sorts by book count itself.
