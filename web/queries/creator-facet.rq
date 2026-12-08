@@ -24,8 +24,7 @@ PREFIX rel:     <http://id.loc.gov/vocabulary/relators/>
 #
 # The facet key is the agentKey (LC name-authority id, else a name slug, so
 # [a-z0-9-]), the same key as the creator page's /creator/<key>/ path, so the
-# URL reads ?creator=n81067311. As in creators.rq, the agent node doesn't carry
-# it; it ends every contribution URI, so it is read back from there.
+# URL reads ?creator=n81067311. It is the agent's ab:agentKey (#179).
 SELECT
   ?conceptKey
   ?label
@@ -39,8 +38,8 @@ WHERE {
     bf:contribution ?contribution ;
     .
   ?contribution bf:agent ?creator .
-  ?creator rdfs:label ?label .
-  BIND(REPLACE(STR(?contribution), "^.*/contribution/", "") AS ?conceptKey)
+  ?creator rdfs:label ?label ;
+           ab:agentKey ?conceptKey .
 
   # Not a publisher by role: it has a role, and every role is a publishing one.
   FILTER NOT EXISTS {

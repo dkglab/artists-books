@@ -56,6 +56,7 @@ CONSTRUCT {
 
   ?creator a bf:Agent, ?agentClass ;
     rdfs:label ?creator_label ;
+    ab:agentKey ?creator_key ;
     .
 
   ?refISBN a bf:Identifier ;

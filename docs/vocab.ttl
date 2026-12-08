@@ -45,6 +45,12 @@ ab:itemKey a rdf:Property ;
     rdfs:comment "The canonical Zotero item key identifying the record, as used to mint its URI. Applies to both ab:ArtistsBook and ab:ReferenceWork, so no rdfs:domain is asserted (an RDFS domain with two classes would be read as their intersection)." ;
     rdfs:range xsd:string .
 
+ab:agentKey a rdf:Property ;
+    rdfs:label "agent key" ;
+    rdfs:comment "The key of an agent cluster in sources/creators/agents.csv: its LC name-authority id, or a slug of its label when it has none. One-to-one with the agent URI and URL-safe, it is used to mint the agent's contribution URIs and as the slug of its creator page." ;
+    rdfs:domain bf:Agent ;
+    rdfs:range xsd:string .
+
 ab:Citation a rdfs:Class ;
     rdfs:label "Citation" ;
     rdfs:comment "A citation is a relationship between an Artist's Book and a Reference Book."  .

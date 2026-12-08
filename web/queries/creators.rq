@@ -16,11 +16,9 @@ PREFIX xsd:     <http://www.w3.org/2001/XMLSchema#>
 # and so one output file, per creator.
 SELECT
   ?creator
-  # The URL slug (…/creator/<creatorKey>), used for the output path. It is the
-  # agent's agentKey from agents.csv (LC name-authority id, else a name slug):
-  # 1:1 with the agent URI and URL-safe. The agent node doesn't carry it, but
-  # it ends every contribution URI the construct queries mint
-  # (…/work/<book>/contribution/<agentKey>), so it is read back from there.
+  # The URL slug (…/creator/<creatorKey>), used for the output path: the
+  # agent's ab:agentKey from agents.csv (LC name-authority id, else a name
+  # slug), 1:1 with the agent URI and URL-safe (#179).
   ?creatorKey
   ?label
   # The label's first letter, for the index's A–Z sections (see ?sortKey).
@@ -40,7 +38,8 @@ SELECT
   # Books + reference works, for the index's count.
   ?workCount
 WHERE {
-  ?creator rdfs:label ?label .
+  ?creator rdfs:label ?label ;
+           ab:agentKey ?creatorKey .
   # The sort key: the label lower-cased with leading punctuation dropped and
   # Latin accents folded ("Álvarez" -> "alvarez", "Øvstebø" -> "ovstebo"), so
   # accented labels sort among the unaccented ones and file under their base
@@ -79,7 +78,6 @@ WHERE {
   # keeping the build deterministic).
   {
     SELECT ?creator
-           (SAMPLE(?k) AS ?creatorKey)
            (SAMPLE(?bookList) AS ?books)
            (SAMPLE(?nBooks) AS ?bookCount)
            (SAMPLE(?refList) AS ?references)
@@ -87,24 +85,23 @@ WHERE {
            ((COALESCE(SAMPLE(?nBooks), 0) + COALESCE(SAMPLE(?nRefs), 0)) AS ?workCount)
     WHERE {
       {
-        SELECT ?creator (SAMPLE(?key) AS ?k)
+        SELECT ?creator
                (GROUP_CONCAT(?bookToken; separator="\n") AS ?bookList)
                (COUNT(DISTINCT ?book) AS ?nBooks)
         WHERE {
           {
-            SELECT ?creator ?key ?book ?bookToken
+            SELECT ?creator ?book ?bookToken
             WHERE {
               # One row per (agent, book), its roles aggregated: an agent can hold
               # several roles on one book, or both a 1xx and a 7xx, which would
               # otherwise yield near-duplicate cards.
               {
-                SELECT ?creator ?book (SAMPLE(?k) AS ?key)
+                SELECT ?creator ?book
                        (GROUP_CONCAT(DISTINCT COALESCE(?roleLabel, ""); separator=", ") AS ?rolesRaw)
                 WHERE {
                   ?book a ab:ArtistsBook ;
                         bf:contribution ?contribution .
                   ?contribution bf:agent ?creator .
-                  BIND(REPLACE(STR(?contribution), "^.*/contribution/", "") AS ?k)
                   OPTIONAL { ?contribution bf:role/rdfs:label ?roleLabel . }
                 }
                 GROUP BY ?creator ?book
@@ -189,21 +186,20 @@ WHERE {
       }
       UNION
       {
-        SELECT ?creator (SAMPLE(?key) AS ?k)
+        SELECT ?creator
                (GROUP_CONCAT(?refToken; separator="\n") AS ?refList)
                (COUNT(DISTINCT ?ref) AS ?nRefs)
         WHERE {
           {
-            SELECT ?creator ?key ?ref ?refToken
+            SELECT ?creator ?ref ?refToken
             WHERE {
               {
-                SELECT ?creator ?ref (SAMPLE(?k) AS ?key)
+                SELECT ?creator ?ref
                        (GROUP_CONCAT(DISTINCT COALESCE(?roleLabel, ""); separator=", ") AS ?rolesRaw)
                 WHERE {
                   ?ref a ab:ReferenceWork ;
                        bf:contribution ?contribution .
                   ?contribution bf:agent ?creator .
-                  BIND(REPLACE(STR(?contribution), "^.*/contribution/", "") AS ?k)
                   OPTIONAL { ?contribution bf:role/rdfs:label ?roleLabel . }
                 }
                 GROUP BY ?creator ?ref
