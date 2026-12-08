@@ -1,0 +1,16 @@
+{{- /* The homepage Reference works facet's index (#161): how reference works
+       cite the books (discussed, pictured, or with no page given), each
+       with the item keys of its books, as one category. Rendered with
+       `unsafe: true` (text/template, no HTML escaping), so this template is
+       responsible for valid JSON itself: keys are [a-z] and need no escaping;
+       labels go through `printf "%q"`, as in language-facet.json (the build
+       validates the output). */ -}}
+{"categories": [
+  {"key": "citations", "label": "Citations", "concepts": [
+{{- range $i, $r := . }}{{ if $i }},{{ end }}
+    {"key": "{{ $r.conceptKey }}", "label": {{ printf "%q" (printf "%s" $r.label) }}, "books": [
+{{- range $j, $k := split (printf "%s" $r.bookKeys) " " }}{{ if $j }}, {{ end }}"{{ $k }}"{{ end -}}
+]}
+{{- end }}
+  ]}
+]}

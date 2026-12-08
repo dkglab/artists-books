@@ -1,4 +1,4 @@
-// Page controller for the homepage filter sidebar (#138, #143, #144, #145).
+// Page controller for the homepage filter sidebar (#138, #143, #144, #145, #161).
 //
 // It owns the selection state, keeps it in the query string
 // (e.g. /?construction=accordion-fold,zine&place=mexico) and filters the grid
@@ -32,6 +32,9 @@ customElements.define("language-facet", class extends FlatFacet {});
 customElements.define("creator-facet", class extends FlatFacet {});
 customElements.define("image-facet", class extends BooleanFacet {});
 customElements.define("decade-facet", class extends DecadeFacet {});
+// The citation facet (#161) is three fixed rows, so it is laid out like the
+// decades: no text box, rows in the index's order.
+customElements.define("citation-facet", class extends DecadeFacet {});
 
 const sidebar = document.querySelector(".filters");
 const countLine = document.querySelector(".page-intro .count");

@@ -1,0 +1,43 @@
+PREFIX ab:      <https://dkglab.github.io/ns/artists-books/>
+
+# One row per way a reference work can cite an artists' book, carrying the item
+# keys of the books it applies to. Feeds the homepage's Reference works facet
+# (citation-facet.json, #161). The kind comes from the page properties of the
+# frozen ab:Citation edges (sources/citations.ttl):
+#
+#   discussed    the citation gives a text page (ab:onPageNumber)
+#   pictured     it gives a page with an image of the book (ab:imagesOnPageNumber)
+#   unpaged      it gives neither
+#
+# A citation can be both discussed and pictured, and a book cited by several
+# reference works can be in all three rows. "unpaged" is kept so that ticking
+# every row gives every cited book (the facet's rows are OR'd).
+SELECT
+  ?conceptKey
+  ?label
+  # Item keys are [A-Za-z0-9] only, so a space separates them safely and the
+  # template can split on it.
+  (GROUP_CONCAT(DISTINCT ?bookKey; separator=" ") AS ?bookKeys)
+WHERE {
+  VALUES (?conceptKey ?label ?order) {
+    ("discussed"   "Discussed"            1)
+    ("pictured"    "Pictured"             2)
+    ("unpaged"     "Cited, no page given" 3)
+  }
+  ?citation
+    a ab:Citation ;
+    ab:cites ?book ;
+    .
+  ?book
+    a ab:ArtistsBook ;
+    ab:itemKey ?bookKey ;
+    .
+  FILTER(
+    (?conceptKey = "discussed" && EXISTS { ?citation ab:onPageNumber ?page })
+    || (?conceptKey = "pictured" && EXISTS { ?citation ab:imagesOnPageNumber ?page })
+    || (?conceptKey = "unpaged"
+        && NOT EXISTS { ?citation ab:onPageNumber ?page }
+        && NOT EXISTS { ?citation ab:imagesOnPageNumber ?page }))
+}
+GROUP BY ?conceptKey ?label ?order
+ORDER BY ?order

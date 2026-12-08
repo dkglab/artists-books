@@ -39,6 +39,10 @@ views:
     query: "creator-facet.rq"
     template: "creator-facet.json"
     unsafe: true
+  - output: "citation-facet.json"
+    query: "citation-facet.rq"
+    template: "citation-facet.json"
+    unsafe: true
   - output: "creators.html"
     query: "creators.rq"
     template: "creators.html"
