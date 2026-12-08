@@ -332,10 +332,18 @@ Fluxus box). `select_record` drops such a candidate from every probe, whatever
 key found it, and `combine()` drops any that older local state still holds,
 so a rebuild of the record directory doesn't bring them back.
 
-The 34 books still count as resolved in their local manifest (by NYARC, the
-second server), so a resumed harvest won't try the servers after it for them.
-Giving them that chance means taking their `ok` rows *and* their records out of
-`combined.marc` together, since `combine()` pairs the two by position.
+The 34 books still count as resolved in the main run's local manifest (by
+NYARC, the second server), so a resumed main harvest won't try the servers
+after it for them. They were retried instead as a residual run
+(`harvest/frick-residual.csv`, every server but UW-Madison, which wasn't
+answering, and eHive, which needs credentials). It accepted 14 records, and
+reading them against Zotero kept **5**: Harvey's *As is*, Bodman's *How do I
+love thee?*, Christmastree's *The ballerina*, Graham and Pepper's *In the
+pasture*, and Lisle and Moore's *Aeroplane*. The other 9 were the same
+failure in a new form: a short title accepted on title alone for another
+author's work (Perry's *The swimmer* screenplay; one 1830s German toy, "[Jacob's
+ladder]", for all three *Jacob's Ladder* books) or another edition (Langland's
+*A dream of love*). The title-author probe doesn't check the author.
 
 ## Reference-work MARC harvest
 
