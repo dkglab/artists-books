@@ -19,7 +19,9 @@ provenance:
   kept only because interior images have no other known route.)
 - root (this file) — the committed graph inputs the construct queries read: the
   canonical `artists-books.csv` and `reference-works.csv` (the deduplicated
-  lib 1 ∪ 2 ∪ 3 lists) and the frozen `citations.ttl`, plus loose external
+  lib 1 ∪ 2 ∪ 3 lists), the frozen `citations.ttl`, and the hand-kept
+  `languages.csv` (LC language code → label, the labels of the MARC 008/041
+  languages and the Zotero language strings normalized onto them, #144), plus loose external
   reference data (the JSTOR collection dumps and `google_books_ids.csv`) and the
   regeneration `Makefile`.
 

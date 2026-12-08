@@ -57,6 +57,8 @@ graph/%.ttl: queries/%.rq | tools/sparql-anything/sparql-anything.jar
 # attach ab:constructedUsing (#86), and the subjects occurrences + decisions CSVs
 # to attach ab:hasSubject (#105): each occurrences.csv maps a book's canonical key
 # to its heading clusters, each decisions.csv maps included clusters to concepts.
+# sources/languages.csv labels the LC language IRIs and maps the Zotero language
+# strings onto them (#144).
 # It also reads sources/artstor-ssid.csv + sources/ssid-media.csv to attach the
 # JSTOR IIIF imagery (#9), joining canonical key -> SSID -> IIIF identifier.
 # The concept URIs it emits resolve against sources/construction-methods.ttl,
@@ -72,6 +74,7 @@ sources/construction/decisions.csv \
 sources/subjects/occurrences.csv \
 sources/subjects/decisions.csv \
 sources/titles/740-variant-titles.csv \
+sources/languages.csv \
 sources/artstor-ssid.csv \
 sources/ssid-media.csv
 
@@ -136,6 +139,6 @@ endif
 	# The facet indexes are rendered with text/template (views.yaml `unsafe: true`),
 	# which leaves JSON escaping to the template: fail the build if it slipped,
 	# removing the target so the next `make` rebuilds rather than looking done.
-	for f in construction-facet subject-facet; do \
+	for f in construction-facet subject-facet language-facet; do \
 	  python3 -m json.tool web/site/$$f.json > /dev/null || { rm -f $@; exit 1; }; \
 	done

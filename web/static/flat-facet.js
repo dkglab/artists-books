@@ -1,6 +1,8 @@
 // A single-level facet for a long tail of terms (#143): the Subject and Place
 // facets. The heading, chips, text box and rows come from Facet (facet.js);
-// this lays the rows out as one list, most-used first.
+// this lays the rows out as one list, most-used first: ordered by the count
+// each row displays, so when other facets narrow the counts (the images facet
+// does by default) the list is re-sorted to match.
 //
 // Most subject terms are used by a single book, so listing them all would bury
 // the useful ones. With the text box empty, only the terms used by at least
@@ -14,6 +16,7 @@ import { Facet, el } from "./facet.js";
 
 export class FlatFacet extends Facet {
   #hint;
+  #ul;
 
   get min() { return Number(this.dataset.min) || 0; }
 
@@ -22,12 +25,26 @@ export class FlatFacet extends Facet {
       .flatMap((category) => category.concepts)
       .sort((a, b) => b.count - a.count || a.label.localeCompare(b.label));
     this.#hint = el("p", { className: "facet-hint" });
-    list.append(el("ul", {}, ...concepts.map((concept) => this.row(concept))), this.#hint);
+    this.#ul = el("ul", {}, ...concepts.map((concept) => this.row(concept)));
+    list.append(this.#ul, this.#hint);
     list.classList.add("facet-list-flat");
   }
 
   syncList() { this.#filter(); }
-  narrow() { this.#filter(); }
+  narrow() {
+    this.#sort();
+    this.#filter();
+  }
+
+  // Most works first by the displayed count, then alphabetical. The rows are
+  // re-appended only when the order has changed, which keeps typing cheap.
+  #sort() {
+    const rows = [...this.rows.values()]
+      .sort((a, b) => b.shown - a.shown || a.label.localeCompare(b.label));
+    const current = this.#ul.children;
+    if (rows.every((row, i) => current[i] === row.li)) return;
+    this.#ul.append(...rows.map((row) => row.li));
+  }
 
   #filter() {
     const q = this.query;

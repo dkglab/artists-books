@@ -130,6 +130,7 @@ CONSTRUCT {
   ?originalLanguage a bf:Language .
 
   ?labelledLanguage rdfs:label ?language_label .
+  ?zoteroLanguageIri rdfs:label ?zotero_language_label .
 
   ?languageNote a bf:Note ;
     rdfs:label ?language_note ;
@@ -921,67 +922,20 @@ WHERE {
     )
 
     # Display labels for every language code the 008/041 reads emit, from one
-    # table. Matching any of the row's three codes can yield up to three label
-    # rows; CONSTRUCT collapses the duplicate triples. The lookup binds its own
-    # key and joins by FILTER (like the relator table below) so an unbound code
-    # matches nothing. A code missing here still gets its bf:language edge; the
-    # site then shows the bare code.
+    # table, sources/languages.csv (code,label), which the Zotero fallback
+    # below also matches against (#144). Matching any of the row's three codes
+    # can yield up to three label rows; CONSTRUCT collapses the duplicate
+    # triples. The lookup binds its own key and joins by FILTER (like the
+    # relator table below) so an unbound code matches nothing. A code missing
+    # from the table still gets its bf:language edge; the site then shows the
+    # bare code.
     OPTIONAL {
-      VALUES (?language_lookup ?language_label) {
-        ("ara" "Arabic")
-        ("ben" "Bengali")
-        ("bul" "Bulgarian")
-        ("cat" "Catalan")
-        ("chi" "Chinese")
-        ("cpe" "Creoles and pidgins, English-based")
-        ("cze" "Czech")
-        ("dan" "Danish")
-        ("dut" "Dutch")
-        ("eng" "English")
-        ("fil" "Filipino")
-        ("fin" "Finnish")
-        ("fre" "French")
-        ("ger" "German")
-        ("gle" "Irish")
-        ("gmh" "German, Middle High")
-        ("grc" "Greek, Ancient")
-        ("gre" "Greek")
-        ("heb" "Hebrew")
-        ("hit" "Hittite")
-        ("hrv" "Croatian")
-        ("hun" "Hungarian")
-        ("ice" "Icelandic")
-        ("ita" "Italian")
-        ("jpn" "Japanese")
-        ("kor" "Korean")
-        ("lat" "Latin")
-        ("mao" "Maori")
-        ("mul" "Multiple languages")
-        ("myn" "Mayan languages")
-        ("nah" "Nahuatl")
-        ("nav" "Navajo")
-        ("nor" "Norwegian")
-        ("oto" "Otomian languages")
-        ("pan" "Panjabi")
-        ("per" "Persian")
-        ("pli" "Pali")
-        ("pol" "Polish")
-        ("por" "Portuguese")
-        ("que" "Quechua")
-        ("rus" "Russian")
-        ("slv" "Slovenian")
-        ("spa" "Spanish")
-        ("swe" "Swedish")
-        ("ton" "Tongan")
-        ("tur" "Turkish")
-        ("ukr" "Ukrainian")
-        ("und" "Undetermined")
-        ("urd" "Urdu")
-        ("vie" "Vietnamese")
-        ("wel" "Welsh")
-        ("yid" "Yiddish")
-        ("zap" "Zapotec")
-        ("zxx" "No linguistic content")
+      {
+        SELECT ?language_lookup ?language_label WHERE {
+          SERVICE <x-sparql-anything:location=sources/languages.csv,csv.headers=true> {
+            ?languageRow xyz:code ?language_lookup ; xyz:label ?language_label .
+          }
+        }
       }
       FILTER(?language_lookup IN (?language_code, ?language041_code, ?original_language_code))
       BIND(IRI(CONCAT("http://id.loc.gov/vocabulary/languages/", ?language_lookup)) AS ?labelledLanguage)
@@ -1196,7 +1150,25 @@ WHERE {
   # MARC record carries no 008 language code -- or when the book has no MARC
   # record at all, as most non-held works don't until the harvest completes
   # (#99). Without this ~640 books would lose the language they had.
-  BIND(IF(BOUND(?language_code), ?sentinel, ?zotero_language) AS ?zoteroLanguage)
+  #
+  # A Zotero string that names a language in sources/languages.csv ("English",
+  # "No Linguistic Content"; case is ignored) becomes that LC language IRI, so
+  # it is the same language as the MARC-derived ones -- one entry in the
+  # homepage Language facet, not two (#144). Anything else ("Text in English
+  # and Japanese.") stays a literal. The join key is "" when there is nothing
+  # to match, which no label equals: an unbound shared variable would match
+  # every row of the table.
+  BIND(IF(BOUND(?language_code), "", LCASE(COALESCE(?zotero_language, ""))) AS ?zotero_language_key)
+  OPTIONAL {
+    SELECT ?zotero_language_key ?zoteroLanguageIri ?zotero_language_label WHERE {
+      SERVICE <x-sparql-anything:location=sources/languages.csv,csv.headers=true> {
+        ?zLanguageRow xyz:code ?zotero_language_code ; xyz:label ?zotero_language_label .
+      }
+      BIND(LCASE(?zotero_language_label) AS ?zotero_language_key)
+      BIND(IRI(CONCAT("http://id.loc.gov/vocabulary/languages/", ?zotero_language_code)) AS ?zoteroLanguageIri)
+    }
+  }
+  BIND(IF(BOUND(?language_code), ?sentinel, COALESCE(?zoteroLanguageIri, ?zotero_language)) AS ?zoteroLanguage)
 
   # Zotero-creator fallback (#170). A book with no MARC creator field -- most
   # often no MARC record at all -- is credited from its Zotero creators, which

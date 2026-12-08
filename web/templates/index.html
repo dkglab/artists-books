@@ -26,6 +26,9 @@
        is typed; the rest are reached through the facet's text box. */}}
   <subject-facet data-label="Subject" data-src="/subject-facet.json" data-category="topical" data-param="subject" data-min="5"></subject-facet>
   <place-facet data-label="Place" data-search="Find a place" data-src="/subject-facet.json" data-category="geographic" data-param="place" data-min="5"></place-facet>
+  {{/* The language (#144), a flat list like Subject: the languages of at
+       least five works are listed, and the rest are found by typing. */}}
+  <language-facet data-label="Language" data-search="Find a language" data-src="/language-facet.json" data-param="language" data-min="5"></language-facet>
   {{/* The decade of publication (#22), from each card's data-year (the
        normalized bf:date), so like the images facet it needs no index. A book
        whose date gives no year ("19--", none) is in no decade. */}}
