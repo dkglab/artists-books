@@ -678,18 +678,31 @@ def select_record(cfg, key, probelist, rowmap, window=None):
     for keytype, value, count, recs in probelist:
         if not count or not recs:  # 0 hits, unanswered (None), or no record bytes
             continue
+        # A photograph of an artwork is never the book, whatever key found it.
+        # Each record is parsed once here and the Element reused by verify_*,
+        # and each keeps the rank the server gave it: dropping a reproduction
+        # must not promote a candidate from below the trusted window into it.
+        cands = []
+        for rank, rec in enumerate(recs, 1):
+            el = parse_record(cfg, rec)
+            if not is_artwork_reproduction(el):
+                cands.append((rank, rec, el))
+        if not cands:
+            continue
+        # The server's hit count, less the reproductions that were among them.
+        count = max(count - (len(recs) - len(cands)), len(cands))
         if keytype in IDENTIFIER_KEYS:
             review = f"{count} holdings; show picked first" if count > 1 else None
-            return "ok", keytype, value, recs[0], count, review
+            return "ok", keytype, value, cands[0][1], count, review
         # title key: accept the first candidate that verifies, in rank order
-        for rank, rec in enumerate(recs, 1):
+        for rank, rec, el in cands:
             deep = window is not None and rank > window
             if deep:
-                if verify_deep(cfg, rec, rowmap[key]):
+                if verify_deep(cfg, el, rowmap[key]):
                     review = (f"{count} candidates; verified rank {rank} "
                               f"below show_n {window}")
                     return "ok", keytype, value, rec, count, review
-            elif verify_title(cfg, rec, rowmap[key]):
+            elif verify_title(cfg, el, rowmap[key]):
                 review = f"{count} candidates; verified one" if count > 1 else None
                 return "ok", keytype, value, rec, count, review
     if any(count is None for _kt, _v, count, _r in probelist):
@@ -1263,9 +1276,8 @@ def _subfields(rec, tag, codes):
     return out
 
 
-def decode_record(cfg, record_bytes):
-    """Parse one binary MARC record -> (full title, main title, authors, year),
-    titles and authors normalized.
+def parse_record(cfg, record_bytes):
+    """Parse one binary MARC record -> its MARCXML <record> Element, or None.
 
     yaz-marcdump reads a file (not stdin), so the record is written to a temp
     file in the harvest state dir first.
@@ -1280,8 +1292,36 @@ def decode_record(cfg, record_bytes):
     try:
         root = ET.fromstring(xml)
     except ET.ParseError:
-        return "", "", None
-    rec = root if root.tag.endswith("record") else root.find(f"{{{MARC_NS}}}record")
+        return None
+    return root if root.tag.endswith("record") else root.find(f"{{{MARC_NS}}}record")
+
+
+def is_artwork_reproduction(rec):
+    """True if a MARCXML <record> describes a reproduction of an artwork, not a
+    book: graphic material (leader/06 'k') with a 655 genre "Reproductions".
+
+    NYARC's catalogue includes the Frick Art Reference Library Photoarchive, a
+    record per photograph of a painting or drawing, titled with the artwork's
+    title. Short titles shared with an artists' book ("The Swimmer", "Jacob's
+    Ladder") pass the title check outright, and their 100 is the painter, so 34
+    books came to be credited to Degas, Courbet or Blake (#145). Both tests are
+    needed: other graphic-material records in the collection (trading cards, a
+    Fluxus box) are artists' books."""
+    if rec is None:
+        return False
+    leader = rec.find(f"{{{MARC_NS}}}leader")
+    if leader is None or (leader.text or "")[6:7] != "k":
+        return False
+    return any(v.strip().lower().startswith("reproductions")
+               for v in _subfields(rec, "655", ("a",)))
+
+
+def decode_record(cfg, record):
+    """Parse one MARC record -> (full title, main title, authors, year), titles
+    and authors normalized. record is binary MARC bytes or an Element that
+    parse_record already returned (None included), so a caller holding the
+    parse need not run yaz-marcdump again."""
+    rec = parse_record(cfg, record) if isinstance(record, bytes) else record
     if rec is None:
         return "", "", "", None
     title = norm(" ".join(_subfields(rec, "245", ("a", "b"))))
@@ -1303,14 +1343,14 @@ def decode_record(cfg, record_bytes):
     return title, main, authors, year
 
 
-def verify_title(cfg, record_bytes, row):
+def verify_title(cfg, record, row):
     """True if a title-keyed record plausibly describes the CSV item.
 
     A strong title match is taken on its own; in the weak band the publication
     year must corroborate. (Author surname is deliberately not used as a
     corroborator: corporate "surnames" like "Press" match unrelated records --
     e.g. "The artist publisher" wrongly matching "The artist in Edo".)"""
-    rtitle, rmain, _rauthors, ryear = decode_record(cfg, record_bytes)
+    rtitle, rmain, _rauthors, ryear = decode_record(cfg, record)
     ctitle = norm(row.get("title") or "")
     cmain = main_title(row.get("title") or "")
     if not rtitle or not ctitle:
@@ -1331,7 +1371,7 @@ def verify_title(cfg, record_bytes, row):
     return bool(cyear and ryear == cyear)
 
 
-def verify_deep(cfg, record_bytes, row):
+def verify_deep(cfg, record, row):
     """verify_title for a candidate ranked below the server's trusted window.
 
     Stricter on both sides of the band, without touching either threshold:
@@ -1340,7 +1380,7 @@ def verify_deep(cfg, record_bytes, row):
     "Perspectives IV"), and the record's year must be within DEEP_YEAR_SLACK of
     the CSV's (a strong title match alone accepts a 2010 "Sans titre" for every
     untitled book). A side with no year cannot corroborate, so it fails."""
-    rtitle, _rmain, _rauthors, ryear = decode_record(cfg, record_bytes)
+    rtitle, _rmain, _rauthors, ryear = decode_record(cfg, record)
     ctitle = norm(row.get("title") or "")
     cyear = year_of(row.get("date") or "")
     if not (rtitle and ctitle and ryear and cyear):
@@ -1467,6 +1507,7 @@ def combine(cfg):
         records = []
 
     harvested_keys = set()
+    n_reproductions = 0
     if records:
         # Manifest ok rows, in retrieval order, as (itemKey, server, keytype, value).
         # Current format is 5 cols (itemKey, server, keytype, value, status); tolerate
@@ -1489,6 +1530,13 @@ def combine(cfg):
             sys.exit(3)
 
         for rec, (key, server, keytype, value) in zip(records, ok_rows):
+            # Accepted before select_record learned to refuse photographs of
+            # artworks: drop it here, so a rebuild from older state doesn't
+            # bring the record back. The item then has no harvested record.
+            if is_artwork_reproduction(rec):
+                root.remove(rec)
+                n_reproductions += 1
+                continue
             harvested_keys.add(key)
             # Strip any pre-existing 999 the source catalogue stamped (999 is a
             # locally-defined field; NYARC populates it with staff data -- #95)
@@ -1523,8 +1571,12 @@ def combine(cfg):
     # per record, read by the construct queries via nested Folder -> XML
     # triplifiers. Diffable (a re-harvest that changes one record touches one file).
     n_archive, n_nokey = write_records(root.findall(f"{{{MARC_NS}}}record"), cfg["out"])
-    total = len(records) + n_premerged + n_manual
-    print(f"wrote {cfg['out']}: {len(records)} harvested + {n_premerged} premerged "
+    total = len(records) - n_reproductions + n_premerged + n_manual
+    if n_reproductions:
+        print(f"  dropped {n_reproductions} harvested records of artwork "
+              f"reproductions (is_artwork_reproduction)", file=sys.stderr)
+    print(f"wrote {cfg['out']}: {len(records) - n_reproductions} harvested "
+          f"+ {n_premerged} premerged "
           f"+ {n_manual} manual = {total} records -> {n_archive} archive entries "
           f"(canonical key in 999 $a)")
     if n_nokey:

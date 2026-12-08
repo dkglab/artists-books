@@ -35,6 +35,10 @@ views:
     query: "language-facet.rq"
     template: "language-facet.json"
     unsafe: true
+  - output: "creator-facet.json"
+    query: "creator-facet.rq"
+    template: "creator-facet.json"
+    unsafe: true
   - output: "creators.html"
     query: "creators.rq"
     template: "creators.html"

@@ -2,8 +2,9 @@
 """Mine every creator field from both MARC directories (issue #170, step 1).
 
 Walks the 1xx/7xx name fields (100/110/111/700/710/711 -- exactly the tags the
-construct queries read) of every record in sources/marc/artists-books-marc/ and
-sources/marc/reference-works-marc/, and writes one row per field occurrence to
+construct queries read, less the copy-specific ones with a $5) of every record
+in sources/marc/artists-books-marc/ and sources/marc/reference-works-marc/, and
+writes one row per field occurrence to
 sources/creators/occurrences.csv with the identifiers it carries:
 
   source        book | reference -- which MARC directory / construct query
@@ -109,6 +110,14 @@ def main():
                     sfs = [(sf.get("code"), sf.text or "") for sf in df.findall(NS + "subfield")]
                     a = [v for c, v in sfs if c == "a"]
                     if not a:
+                        continue
+                    # A $5 limits the field to one institution's copy: its
+                    # signer, inscriber, former owner or donor, or the
+                    # library's named collection ("Press Collection (Library
+                    # of Congress)"). Those say nothing about who made the
+                    # work, so they are not creator fields (#145). The
+                    # construct queries skip them too.
+                    if any(c == "5" for c, _ in sfs):
                         continue
                     personal = tag.endswith("00")
                     # Heading: the name part only (not $t/$e/$4 or a work title).

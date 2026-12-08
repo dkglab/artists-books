@@ -887,12 +887,12 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
 <https://dkglab.github.io/ns/artists-books/construction/game>
         rdf:type         skos:Concept;
         rdfs:label       "Game"@en;
-        skos:altLabel    "Genre: Games"@en , "Genre: Games."@en , "games"@en , "games."@en , "Games."@en;
+        skos:altLabel    "games"@en , "games."@en , "Games."@en;
         skos:broader     <https://dkglab.github.io/ns/artists-books/construction/category/structure-physical-format>;
         skos:exactMatch  <http://id.worldcat.org/fast/1726787>;
         skos:inScheme    ab:construction-methods;
         skos:prefLabel   "Game"@en;
-        ab:matchKey      "genre-games" , "games" .
+        ab:matchKey      "games" .
 
 <https://dkglab.github.io/ns/artists-books/construction/frontispiece>
         rdf:type        skos:Concept;
@@ -1253,12 +1253,12 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
 <https://dkglab.github.io/ns/artists-books/construction/sculpture>
         rdf:type         skos:Concept;
         rdfs:label       "Sculpture"@en;
-        skos:altLabel    "Sculpture (visual works)"@en , "Paper scupltors."@en , "Bas-reliefs (sculpture)"@en;
+        skos:altLabel    "Paper scupltors."@en , "Bas-reliefs (sculpture)"@en;
         skos:broader     <https://dkglab.github.io/ns/artists-books/construction/category/process-technique>;
         skos:exactMatch  <http://vocab.getty.edu/aat/300047090>;
         skos:inScheme    ab:construction-methods;
         skos:prefLabel   "Sculpture"@en;
-        ab:matchKey      "sculpture-visual-works" , "paper-scupltors" , "bas-reliefs-sculpture" .
+        ab:matchKey      "paper-scupltors" , "bas-reliefs-sculpture" .
 
 <https://dkglab.github.io/ns/artists-books/construction/screen-printing>
         rdf:type         skos:Concept;
@@ -1371,16 +1371,6 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
         skos:inScheme   ab:construction-methods;
         skos:prefLabel  "Palladium process"@en;
         ab:matchKey     "palladium-prints" .
-
-<https://dkglab.github.io/ns/artists-books/construction/painting>
-        rdf:type         skos:Concept;
-        rdfs:label       "Painting (process)"@en;
-        skos:altLabel    "Paintings (visual works)"@en;
-        skos:broader     <https://dkglab.github.io/ns/artists-books/construction/category/process-technique>;
-        skos:exactMatch  <http://vocab.getty.edu/aat/300033618>;
-        skos:inScheme    ab:construction-methods;
-        skos:prefLabel   "Painting (process)"@en;
-        ab:matchKey      "paintings-visual-works" .
 
 <https://dkglab.github.io/ns/artists-books/construction/overprinting>
         rdf:type         skos:Concept;
@@ -1624,12 +1614,12 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
 <https://dkglab.github.io/ns/artists-books/construction/drawing>
         rdf:type         skos:Concept;
         rdfs:label       "Drawing"@en;
-        skos:altLabel    "Drawings: Old Testament"@en , "Drawings: Old Testament."@en , "Drawings: Genre"@en , "Drawings: Genre."@en , "Drawings: Figures other than portraits: Men: Full length"@en , "Drawings: Figures other than portraits: Men: Full length."@en , "Drawings: Book illustrations, dramatizations, representations of legends, etc"@en , "Drawings: Book illustrations, dramatizations, representations of legends, etc."@en , "Drawings: Animals"@en , "Drawings: Animals."@en , "Drawings."@en , "Drawings"@en , "Drawings (visual works)"@en , "Line drawings"@en , "Zeichnung"@en , "Tekeningen."@en , "Tekeningen"@en;
+        skos:altLabel    "Drawings."@en , "Drawings"@en , "Drawings (visual works)"@en , "Line drawings"@en , "Zeichnung"@en , "Tekeningen."@en , "Tekeningen"@en;
         skos:broader     <https://dkglab.github.io/ns/artists-books/construction/category/process-technique>;
         skos:exactMatch  <http://vocab.getty.edu/aat/300033973>;
         skos:inScheme    ab:construction-methods;
         skos:prefLabel   "Drawing"@en;
-        ab:matchKey      "drawings-old-testament" , "drawings-genre" , "drawings-figures-other-than-portraits-men-full-length" , "drawings-book-illustrations-dramatizations-representations-of-legends-etc" , "drawings-animals" , "drawings" , "drawings-visual-works" , "line-drawings" , "zeichnung" , "tekeningen" .
+        ab:matchKey      "drawings" , "drawings-visual-works" , "line-drawings" , "zeichnung" , "tekeningen" .
 
 <https://dkglab.github.io/ns/artists-books/construction/digital-printing>
         rdf:type        skos:Concept;

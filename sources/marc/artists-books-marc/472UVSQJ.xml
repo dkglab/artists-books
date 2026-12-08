@@ -1,37 +1,49 @@
 <?xml version='1.0' encoding='utf-8'?>
 <collection xmlns="http://www.loc.gov/MARC21/slim"><record>
-  <leader>03212nkc a2200685 a 4500</leader>
-  <controlfield tag="001">991012959839707141</controlfield>
-  <controlfield tag="005">20260126114728.0</controlfield>
-  <controlfield tag="006">knnn |     |||||cn</controlfield>
-  <controlfield tag="007">kh mom</controlfield>
-  <controlfield tag="008">110428k19061954xx nnn |      |   cneng|d</controlfield>
+  <leader>01523nam a2200385ui 4500</leader>
+  <controlfield tag="001">991005508759707141</controlfield>
+  <controlfield tag="005">20260204130018.0</controlfield>
+  <controlfield tag="008">860804s1972    xx            000 0 eng d</controlfield>
   <datafield tag="035" ind1=" " ind2=" ">
-    <subfield code="a">(nynyarc)b10699806-01nya_inst</subfield>
+    <subfield code="a">(nynyarc)b578752x-01nya_inst</subfield>
   </datafield>
   <datafield tag="035" ind1=" " ind2=" ">
-    <subfield code="a">ark:/37624/fe4v4pxp0k76</subfield>
+    <subfield code="a">(OCoLC)7499968</subfield>
+    <subfield code="9">ExL</subfield>
+  </datafield>
+  <datafield tag="035" ind1=" " ind2=" ">
+    <subfield code="9">NYMX86-B3142</subfield>
   </datafield>
   <datafield tag="040" ind1=" " ind2=" ">
-    <subfield code="d">UtOrBLW</subfield>
+    <subfield code="a">NNMoMA</subfield>
+    <subfield code="c">NNMoMA</subfield>
+  </datafield>
+  <datafield tag="090" ind1=" " ind2=" ">
+    <subfield code="a">H2698 A12a</subfield>
+    <subfield code="f">RECON</subfield>
+    <subfield code="i">08/04/86 C  3:us  10:sl</subfield>
   </datafield>
   <datafield tag="100" ind1="1" ind2=" ">
-    <subfield code="a">Inukai, Kyohei,</subfield>
-    <subfield code="d">1886-1954.</subfield>
+    <subfield code="a">Harvey, Michael.</subfield>
+    <subfield code="0">http://id.loc.gov/authorities/names/n80035650</subfield>
+    <subfield code="1">http://viaf.org/viaf/304979760</subfield>
   </datafield>
   <datafield tag="245" ind1="1" ind2="0">
-    <subfield code="a">As Is.</subfield>
+    <subfield code="a">As is /</subfield>
+    <subfield code="c">Michael Harvey.</subfield>
   </datafield>
   <datafield tag="260" ind1=" " ind2=" ">
-    <subfield code="c">1931.</subfield>
+    <subfield code="a">[S.l. :</subfield>
+    <subfield code="b">s.n.,</subfield>
+    <subfield code="c">1972]</subfield>
   </datafield>
-  <datafield tag="300" ind1="1" ind2=" ">
-    <subfield code="e">Graphic reproduction(s) with documentation of a</subfield>
-    <subfield code="a">painting.</subfield>
+  <datafield tag="300" ind1=" " ind2=" ">
+    <subfield code="a">[32] p. ;</subfield>
+    <subfield code="c">16 x 32 cm.</subfield>
   </datafield>
   <datafield tag="336" ind1=" " ind2=" ">
-    <subfield code="a">still image</subfield>
-    <subfield code="b">sti</subfield>
+    <subfield code="a">text</subfield>
+    <subfield code="b">txt</subfield>
     <subfield code="2">rdacontent</subfield>
   </datafield>
   <datafield tag="337" ind1=" " ind2=" ">
@@ -40,206 +52,104 @@
     <subfield code="2">rdamedia</subfield>
   </datafield>
   <datafield tag="338" ind1=" " ind2=" ">
-    <subfield code="a">sheet</subfield>
-    <subfield code="b">nb</subfield>
+    <subfield code="a">volume</subfield>
+    <subfield code="b">nc</subfield>
     <subfield code="2">rdacarrier</subfield>
   </datafield>
-  <datafield tag="340" ind1=" " ind2=" ">
-    <subfield code="b">40 1/8 x 34 1/8 in.</subfield>
+  <datafield tag="500" ind1=" " ind2=" ">
+    <subfield code="a">Cover title.</subfield>
   </datafield>
-  <datafield tag="340" ind1=" " ind2=" ">
-    <subfield code="c">oil on canvas.</subfield>
+  <datafield tag="500" ind1=" " ind2=" ">
+    <subfield code="3">MoMA:</subfield>
+    <subfield code="a">MoMA's copy is unfolded and uncut.</subfield>
+    <subfield code="5">NNMoMA</subfield>
   </datafield>
-  <datafield tag="590" ind1="1" ind2=" ">
-    <subfield code="a">Joslyn Art Museum,</subfield>
-    <subfield code="b">Omaha,</subfield>
-    <subfield code="c">Nebraska,</subfield>
-    <subfield code="d">United States,</subfield>
-    <subfield code="e">Museum Purchase,</subfield>
-    <subfield code="f">1940.133,</subfield>
-    <subfield code="g">public.</subfield>
-  </datafield>
-  <datafield tag="590" ind1="7" ind2=" ">
-    <subfield code="a">A self-portrait of the artist, Kyohei Inukai.</subfield>
-  </datafield>
-  <datafield tag="590" ind1="9" ind2=" ">
-    <subfield code="a">Photograph,</subfield>
-    <subfield code="b">Joslyn Art Museum, Omaha photograph</subfield>
-    <subfield code="c">1940.133</subfield>
-    <subfield code="j">Purchase,</subfield>
-    <subfield code="k">Joslyn Art Museum, Omaha</subfield>
-    <subfield code="l">May 3, 1999.</subfield>
-    <subfield code="n">m</subfield>
-  </datafield>
-  <datafield tag="590" ind1="0" ind2=" ">
-    <subfield code="a">Digital image,</subfield>
-    <subfield code="g">3107100224634_001.tif</subfield>
-    <subfield code="h">(image).</subfield>
-  </datafield>
-  <datafield tag="590" ind1="0" ind2=" ">
-    <subfield code="a">Digital image,</subfield>
-    <subfield code="g">3107100224634_002.tif</subfield>
-    <subfield code="h">(documentation).</subfield>
-  </datafield>
-  <datafield tag="562" ind1=" " ind2=" ">
-    <subfield code="a">Signed and dated upper left.</subfield>
-  </datafield>
-  <datafield tag="556" ind1=" " ind2=" ">
-    <subfield code="a">Information from photograph purchased from the Joslyn Art Museum, May 3, 1999.</subfield>
-  </datafield>
-  <datafield tag="556" ind1=" " ind2=" ">
-    <subfield code="a">Catalog of American Portraits, National Portrait Gallery, Washington, Website, March 2013.</subfield>
-  </datafield>
-  <datafield tag="600" ind1="1" ind2="0">
-    <subfield code="a">Inukai, Kyohei,</subfield>
-    <subfield code="d">1886-1954.</subfield>
-  </datafield>
-  <datafield tag="650" ind1=" " ind2="0">
-    <subfield code="a">Art, American.</subfield>
-    <subfield code="0">http://id.loc.gov/authorities/subjects/sh85007537</subfield>
-  </datafield>
-  <datafield tag="650" ind1=" " ind2="7">
-    <subfield code="a">Portraits: Men: With hands (without hats): Head to right.</subfield>
-    <subfield code="2">local</subfield>
-  </datafield>
-  <datafield tag="655" ind1=" " ind2="7">
-    <subfield code="a">American</subfield>
-    <subfield code="b">School.</subfield>
-    <subfield code="2">local</subfield>
-  </datafield>
-  <datafield tag="655" ind1=" " ind2="7">
-    <subfield code="a">Paintings (visual works)</subfield>
-    <subfield code="2">aat</subfield>
-    <subfield code="0">http://vocab.getty.edu/aat/300033618.</subfield>
-  </datafield>
-  <datafield tag="655" ind1=" " ind2="7">
-    <subfield code="a">Reproductions.</subfield>
-    <subfield code="2">aat</subfield>
-    <subfield code="0">http://vocab.getty.edu/aat/300015643.</subfield>
-  </datafield>
-  <datafield tag="710" ind1="2" ind2=" ">
-    <subfield code="a">Joslyn Art Museum.</subfield>
-    <subfield code="0">http://id.loc.gov/authorities/names/n80084523</subfield>
-    <subfield code="1">http://viaf.org/viaf/127823994</subfield>
-  </datafield>
-  <datafield tag="710" ind1="2" ind2=" ">
-    <subfield code="a">Frick Art Research Library</subfield>
-    <subfield code="0">https://id.loc.gov/authorities/names/no2024106126</subfield>
-    <subfield code="1">http://viaf.org/viaf/123077421</subfield>
-  </datafield>
-  <datafield tag="792" ind1="1" ind2=" ">
-    <subfield code="a">Inukai, Kyohei,</subfield>
-    <subfield code="d">1886-1954.</subfield>
-  </datafield>
-  <datafield tag="852" ind1="8" ind2=" ">
-    <subfield code="a">NNFr</subfield>
-    <subfield code="h">Inukai, Kyohei, 100, As Is</subfield>
+  <datafield tag="510" ind1="3" ind2=" ">
+    <subfield code="a">Printed Matter catalog.</subfield>
   </datafield>
   <datafield tag="902" ind1=" " ind2=" ">
-    <subfield code="a">200723</subfield>
-    <subfield code="d">110503</subfield>
+    <subfield code="a">200722</subfield>
+    <subfield code="d">081121</subfield>
   </datafield>
   <datafield tag="902" ind1=" " ind2=" ">
-    <subfield code="d">110503</subfield>
-  </datafield>
-  <datafield tag="904" ind1=" " ind2=" ">
-    <subfield code="a">Resource created with funding from The</subfield>
-    <subfield code="b">Henry Luce Foundation.</subfield>
-  </datafield>
-  <datafield tag="906" ind1=" " ind2=" ">
-    <subfield code="a">Luce</subfield>
-  </datafield>
-  <datafield tag="906" ind1=" " ind2=" ">
-    <subfield code="a">RECON American 2018</subfield>
+    <subfield code="d">081205</subfield>
   </datafield>
   <datafield tag="910" ind1=" " ind2=" ">
-    <subfield code="a">.b10699806</subfield>
+    <subfield code="a">.b578752x</subfield>
   </datafield>
   <datafield tag="935" ind1=" " ind2=" ">
-    <subfield code="a">STAR11807</subfield>
-    <subfield code="b">WID11807</subfield>
+    <subfield code="a">15077 (NNMoMA)</subfield>
   </datafield>
   <datafield tag="945" ind1=" " ind2=" ">
-    <subfield code="a">Inukai, Kyohei, 100, As Is</subfield>
-    <subfield code="g">1</subfield>
-    <subfield code="i">3107100224634</subfield>
+    <subfield code="a">H2698 A12a</subfield>
+    <subfield code="g">0</subfield>
+    <subfield code="i">300330693</subfield>
     <subfield code="j">0</subfield>
-    <subfield code="l">fpw</subfield>
-    <subfield code="n">Item generated from STAR migration load. 4/11 lilyp</subfield>
-    <subfield code="o">x</subfield>
+    <subfield code="l">mma</subfield>
+    <subfield code="o">-</subfield>
     <subfield code="p">$0.00</subfield>
     <subfield code="q">-</subfield>
     <subfield code="r">-</subfield>
-    <subfield code="s">g</subfield>
-    <subfield code="t">10</subfield>
-    <subfield code="u">0</subfield>
+    <subfield code="s">-</subfield>
+    <subfield code="t">2</subfield>
+    <subfield code="u">1</subfield>
     <subfield code="v">0</subfield>
-    <subfield code="w">0</subfield>
+    <subfield code="w">1</subfield>
     <subfield code="x">0</subfield>
-    <subfield code="y">.i20860304</subfield>
-    <subfield code="z">110503</subfield>
+    <subfield code="y">.i14102146</subfield>
+    <subfield code="z">081205</subfield>
   </datafield>
   <datafield tag="948" ind1=" " ind2=" ">
     <subfield code="a">RDA ENRICHED</subfield>
   </datafield>
   <datafield tag="948" ind1=" " ind2=" ">
-    <subfield code="a">LTI 07/20/2012</subfield>
+    <subfield code="a">LTI 11/14/2008</subfield>
   </datafield>
   <datafield tag="948" ind1=" " ind2=" ">
     <subfield code="a">MARS</subfield>
   </datafield>
-  <datafield tag="949" ind1=" " ind2=" ">
-    <subfield code="b">3107100224634</subfield>
-  </datafield>
-  <datafield tag="949" ind1="/" ind2="/">
-    <subfield code="c">3107100366073</subfield>
-  </datafield>
-  <datafield tag="952" ind1="8" ind2=" ">
-    <subfield code="a">NNFr</subfield>
-    <subfield code="h">Inukai, Kyohei, 100, As Is</subfield>
-  </datafield>
-  <datafield tag="956" ind1="4" ind2="1">
-    <subfield code="u">http://digitalcollections.frick.org/digico/#/details/bibRecordNumber/b10699806/Photoarchive</subfield>
-    <subfield code="z">Photoarchive images and documentation</subfield>
-  </datafield>
-  <datafield tag="980" ind1="4" ind2=" ">
-    <subfield code="a">FARL Mounts File</subfield>
-  </datafield>
-  <datafield tag="980" ind1="5" ind2=" ">
-    <subfield code="a">STAR record stamp</subfield>
-    <subfield code="b">JAS</subfield>
-    <subfield code="c">1999 05 03</subfield>
-    <subfield code="d">JM3</subfield>
-    <subfield code="e">2011 01 05</subfield>
-  </datafield>
-  <datafield tag="983" ind1=" " ind2=" ">
-    <subfield code="a">1</subfield>
-    <subfield code="b">reproduction(s).</subfield>
+  <datafield tag="950" ind1=" " ind2=" ">
+    <subfield code="3">MoMA:</subfield>
+    <subfield code="l">AB</subfield>
+    <subfield code="u">leave as is, do not cut pages or fold book closed (per CP)</subfield>
+    <subfield code="i">08/04/86 N</subfield>
   </datafield>
   <datafield tag="996" ind1=" " ind2=" ">
     <subfield code="b">1</subfield>
-    <subfield code="c">110503</subfield>
-    <subfield code="d">d</subfield>
-    <subfield code="e">k</subfield>
+    <subfield code="c">081119</subfield>
+    <subfield code="d">m</subfield>
+    <subfield code="e">1</subfield>
     <subfield code="f">-</subfield>
     <subfield code="g">0</subfield>
-    <subfield code="l">fpw</subfield>
+    <subfield code="l">mm</subfield>
+  </datafield>
+  <datafield tag="998" ind1=" " ind2=" ">
+    <subfield code="3">MoMA:</subfield>
+    <subfield code="a">08/04/86</subfield>
+    <subfield code="t">c</subfield>
+    <subfield code="s">9924</subfield>
+    <subfield code="n">NNMoMA</subfield>
+    <subfield code="w">CJPA92B25108</subfield>
+    <subfield code="d">08/04/86</subfield>
+    <subfield code="c">DAS</subfield>
+    <subfield code="b">AMG</subfield>
+    <subfield code="l">NYMX</subfield>
   </datafield>
   <datafield tag="AVA" ind1=" " ind2=" ">
-    <subfield code="0">991012959839707141</subfield>
-    <subfield code="8">22105769510007141</subfield>
+    <subfield code="0">991005508759707141</subfield>
+    <subfield code="8">2284824110007141</subfield>
     <subfield code="a">01NYA_INST</subfield>
-    <subfield code="b">Frick</subfield>
-    <subfield code="c">Frick Photoarchive Item</subfield>
-    <subfield code="d">Inukai, Kyohei, 100, As Is</subfield>
+    <subfield code="b">MoMA</subfield>
+    <subfield code="c">MoMA Manhattan Artists' Books</subfield>
+    <subfield code="d">H2698 A12a</subfield>
     <subfield code="e">available</subfield>
     <subfield code="f">1</subfield>
     <subfield code="g">0</subfield>
-    <subfield code="i">frick</subfield>
-    <subfield code="j">fpw</subfield>
-    <subfield code="k">0</subfield>
+    <subfield code="i">moma</subfield>
+    <subfield code="j">mma</subfield>
+    <subfield code="k">1</subfield>
     <subfield code="p">1</subfield>
-    <subfield code="q">Frick Art Research Library</subfield>
+    <subfield code="q">Museum of Modern Art Library</subfield>
   </datafield>
 <datafield tag="999" ind1=" " ind2=" "><subfield code="a">472UVSQJ</subfield><subfield code="b">harvey / as is</subfield><subfield code="c">title-author</subfield><subfield code="d">nyarc</subfield></datafield></record>
 </collection>

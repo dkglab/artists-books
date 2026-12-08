@@ -101,7 +101,7 @@ CONSTRUCT {
     rdfs:label ?role_term ;
     .
 
-  ?creator a bf:Agent ;
+  ?creator a bf:Agent, ?agentClass ;
     rdfs:label ?creator_label ;
     .
 
@@ -615,6 +615,11 @@ WHERE {
                 ?df fx:anySlot ?sft . ?sft xyz:code "t" .
                 FILTER NOT EXISTS { ?df xyz:ind2 "2" }
               }
+              # A $5 makes the field one institution's note on its own copy (a
+              # signer, former owner, donor or the library's named collection),
+              # not a credit for the work (#145). sources/creators/mine.py skips
+              # these fields too.
+              FILTER NOT EXISTS { ?df fx:anySlot ?sf5 . ?sf5 xyz:code "5" . }
             }
 
           #binds the contribution type based on the tag of the datafield. 100, 110, and 111 are considered primary contributions, while 700, 710, and 711 are considered secondary contributions.
@@ -778,6 +783,8 @@ WHERE {
             ?record fx:anySlot ?df .
             ?df a marc:datafield ; xyz:tag ?ctag .
             FILTER(?ctag IN ("700", "710", "711"))
+            # Not a copy-specific field ($5), as in the creator branch above.
+            FILTER NOT EXISTS { ?df fx:anySlot ?sf5 . ?sf5 xyz:code "5" . }
 
             ?df fx:anySlot ?sfta .
             ?sfta xyz:code "a" ; rdf:_1 ?name_raw .
@@ -1087,6 +1094,14 @@ WHERE {
     # treats a row's unbound ?ctag/?creator_name as a wildcard, so a 740 or
     # 856 row can come out of it with a creator bound.
     BIND(IF(BOUND(?creator_key) && !BOUND(?name_title), fx:entity(ab:, "work/", ?canonical_key, "/contribution/", ?creator_key), ?sentinel) AS ?contribution)
+    # An organization (x10) or meeting (x11) field types its agent (#145);
+    # ?ctag is the agents.csv row's tag, so it is bound whenever ?creator is.
+    # There is no bf:Person from x00: catalogues enter a press in a 700 now and
+    # then (Flying Fish Press, Janus Press), so a person's field doesn't make
+    # its agent a person, while an organization's field is reliable. A
+    # Zotero-fallback creator stays a bare bf:Agent.
+    BIND(IF(BOUND(?creator) && STRENDS(?ctag, "10"), bf:Organization,
+         IF(BOUND(?creator) && STRENDS(?ctag, "11"), bf:Meeting, ?sentinel)) AS ?agentClass)
     # Related works (740, 730 and 7xx name/title, #32) are deliberately scoped per
     # book and left unreconciled for now: the same title on two books is two
     # bf:Work nodes, and one matching a book already in the collection is not

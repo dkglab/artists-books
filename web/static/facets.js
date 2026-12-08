@@ -1,4 +1,4 @@
-// Page controller for the homepage filter sidebar (#138, #143, #144).
+// Page controller for the homepage filter sidebar (#138, #143, #144, #145).
 //
 // It owns the selection state, keeps it in the query string
 // (e.g. /?construction=accordion-fold,zine&place=mexico) and filters the grid
@@ -29,6 +29,7 @@ customElements.define("construction-facet", class extends HierarchicalFacet {});
 customElements.define("subject-facet", class extends FlatFacet {});
 customElements.define("place-facet", class extends FlatFacet {});
 customElements.define("language-facet", class extends FlatFacet {});
+customElements.define("creator-facet", class extends FlatFacet {});
 customElements.define("image-facet", class extends BooleanFacet {});
 customElements.define("decade-facet", class extends DecadeFacet {});
 

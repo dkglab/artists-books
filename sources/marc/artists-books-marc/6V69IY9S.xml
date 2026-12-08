@@ -1,167 +1,277 @@
 <?xml version='1.0' encoding='utf-8'?>
 <collection xmlns="http://www.loc.gov/MARC21/slim"><record>
-  <leader>02100nkcaa2200481 a 4500</leader>
-  <controlfield tag="001">991012874049707141</controlfield>
-  <controlfield tag="005">20241230145726.0</controlfield>
-  <controlfield tag="006">knnn |||||||||||cn</controlfield>
-  <controlfield tag="007">kh mom</controlfield>
-  <controlfield tag="008">110428k18691935xx nnn |||||| ||||cneng|d</controlfield>
+  <leader>02795cam a2200625 a 4500</leader>
+  <controlfield tag="001">991003644879707141</controlfield>
+  <controlfield tag="005">20230215120816.0</controlfield>
+  <controlfield tag="008">920724s1984    xxu           000 0 eng d</controlfield>
   <datafield tag="035" ind1=" " ind2=" ">
-    <subfield code="a">(nynyarc)b10678529-01nya_inst</subfield>
+    <subfield code="a">(nynyarc)b8468308-01nya_inst</subfield>
   </datafield>
   <datafield tag="035" ind1=" " ind2=" ">
-    <subfield code="a">ark:/37624/fe4zfjz64r9p</subfield>
+    <subfield code="a">(OCoLC)78206035</subfield>
+    <subfield code="9">ExL</subfield>
+  </datafield>
+  <datafield tag="035" ind1=" " ind2=" ">
+    <subfield code="a">(CStRLIN)NYBA92-B4807</subfield>
+  </datafield>
+  <datafield tag="035" ind1=" " ind2=" ">
+    <subfield code="9">NYMX86-B1365</subfield>
+  </datafield>
+  <datafield tag="040" ind1=" " ind2=" ">
+    <subfield code="a">NN</subfield>
+    <subfield code="c">NN</subfield>
+    <subfield code="d">NNMoMA</subfield>
+  </datafield>
+  <datafield tag="043" ind1=" " ind2=" ">
+    <subfield code="a">n-us---</subfield>
+  </datafield>
+  <datafield tag="090" ind1=" " ind2=" ">
+    <subfield code="a">N200</subfield>
+    <subfield code="b">C4593 B21</subfield>
+    <subfield code="p">1</subfield>
+    <subfield code="i">07/24/92 C</subfield>
+  </datafield>
+  <datafield tag="090" ind1=" " ind2=" ">
+    <subfield code="a">C4698</subfield>
+    <subfield code="b">A12b</subfield>
+    <subfield code="i">04/01/86 C</subfield>
   </datafield>
   <datafield tag="100" ind1="1" ind2=" ">
-    <subfield code="a">Béraud, Jean,</subfield>
-    <subfield code="d">1849-1935.</subfield>
+    <subfield code="a">Christmastree, Lori.</subfield>
+    <subfield code="0">http://id.loc.gov/authorities/names/n87120401</subfield>
+    <subfield code="1">http://viaf.org/viaf/50734591</subfield>
   </datafield>
   <datafield tag="245" ind1="1" ind2="4">
-    <subfield code="a">The Ballerina.</subfield>
+    <subfield code="a">The ballerina /</subfield>
+    <subfield code="c">by Lori Christmastree.</subfield>
   </datafield>
-  <datafield tag="300" ind1="1" ind2=" ">
-    <subfield code="e">Graphic reproduction(s) with documentation of a</subfield>
-    <subfield code="a">painting.</subfield>
+  <datafield tag="260" ind1=" " ind2=" ">
+    <subfield code="a">[United States] :</subfield>
+    <subfield code="b">L. Christmastree,</subfield>
+    <subfield code="c">1984.</subfield>
   </datafield>
-  <datafield tag="340" ind1=" " ind2=" ">
-    <subfield code="b">22 x 18 in.</subfield>
+  <datafield tag="300" ind1=" " ind2=" ">
+    <subfield code="a">1 paper cutout ;</subfield>
+    <subfield code="c">17 x 60 cm. folded to 17 x 9 cm.</subfield>
   </datafield>
-  <datafield tag="340" ind1=" " ind2=" ">
-    <subfield code="b">55.9 x 45.7 cm.</subfield>
+  <datafield tag="336" ind1=" " ind2=" ">
+    <subfield code="a">text</subfield>
+    <subfield code="b">txt</subfield>
+    <subfield code="2">rdacontent</subfield>
   </datafield>
-  <datafield tag="340" ind1=" " ind2=" ">
-    <subfield code="c">oil on panel.</subfield>
+  <datafield tag="337" ind1=" " ind2=" ">
+    <subfield code="a">unmediated</subfield>
+    <subfield code="b">n</subfield>
+    <subfield code="2">rdamedia</subfield>
   </datafield>
-  <datafield tag="561" ind1=" " ind2=" ">
-    <subfield code="a">At one time prior to December 1997, with Daniel Grossman Gallery, Rancho Santa Fe, California.</subfield>
+  <datafield tag="338" ind1=" " ind2=" ">
+    <subfield code="a">unspecified</subfield>
+    <subfield code="b">nz</subfield>
+    <subfield code="2">rdacarrier</subfield>
   </datafield>
-  <datafield tag="590" ind1="1" ind2=" ">
-    <subfield code="g">unlocated.</subfield>
+  <datafield tag="500" ind1=" " ind2=" ">
+    <subfield code="a">"I really wanted to be a ballerina. The teacher always put me at the end of the row behind the curtain. So my mother made me quit."</subfield>
   </datafield>
-  <datafield tag="590" ind1="0" ind2=" ">
-    <subfield code="a">Digital image,</subfield>
-    <subfield code="g">20000410a</subfield>
-    <subfield code="h">(image)</subfield>
-    <subfield code="k">Gift, Daniel Grossman Gallery, Rancho Santa Fe, California, December 4, 1997</subfield>
-    <subfield code="l">8/24/1999</subfield>
+  <datafield tag="500" ind1=" " ind2=" ">
+    <subfield code="3">Brooklyn:</subfield>
+    <subfield code="a">ARL has copy no. 321/500.</subfield>
+    <subfield code="5">NBB</subfield>
   </datafield>
-  <datafield tag="562" ind1=" " ind2=" ">
-    <subfield code="a">Signed lower right: "Jean Beraud".</subfield>
-  </datafield>
-  <datafield tag="556" ind1=" " ind2=" ">
-    <subfield code="a">Information from reproduction.</subfield>
+  <datafield tag="500" ind1=" " ind2=" ">
+    <subfield code="3">MoMA:</subfield>
+    <subfield code="a">MoMA has copy no. 297/500.</subfield>
+    <subfield code="5">NNMoMA</subfield>
   </datafield>
   <datafield tag="600" ind1="1" ind2="0">
-    <subfield code="a">Béraud, Jean,</subfield>
-    <subfield code="d">1849-1935.</subfield>
-  </datafield>
-  <datafield tag="650" ind1=" " ind2="0">
-    <subfield code="a">Art, French.</subfield>
-  </datafield>
-  <datafield tag="650" ind1=" " ind2="7">
-    <subfield code="a">Genre: Ballet scenes: Single figures.</subfield>
-    <subfield code="2">local</subfield>
+    <subfield code="a">Christmastree, Lori.</subfield>
+    <subfield code="0">http://id.loc.gov/authorities/names/n87120401</subfield>
+    <subfield code="1">http://viaf.org/viaf/50734591</subfield>
   </datafield>
   <datafield tag="655" ind1=" " ind2="7">
-    <subfield code="a">French</subfield>
-    <subfield code="b">School.</subfield>
-    <subfield code="2">local</subfield>
-  </datafield>
-  <datafield tag="655" ind1=" " ind2="7">
-    <subfield code="a">Paintings (visual works)</subfield>
+    <subfield code="a">Artists' books</subfield>
+    <subfield code="y">1984.</subfield>
     <subfield code="2">aat</subfield>
-    <subfield code="0">http://vocab.getty.edu/aat/300033618</subfield>
   </datafield>
   <datafield tag="655" ind1=" " ind2="7">
-    <subfield code="a">Reproductions.</subfield>
+    <subfield code="a">Artists' books</subfield>
+    <subfield code="z">United States.</subfield>
     <subfield code="2">aat</subfield>
-    <subfield code="0">http://vocab.getty.edu/aat/300015643</subfield>
   </datafield>
-  <datafield tag="710" ind1="2" ind2=" ">
-    <subfield code="a">Frick Art Research Library.</subfield>
+  <datafield tag="752" ind1=" " ind2=" ">
+    <subfield code="a">North America.</subfield>
   </datafield>
-  <datafield tag="792" ind1=" " ind2=" ">
-    <subfield code="a">Béraud, Jean,</subfield>
-    <subfield code="d">1849-1935.</subfield>
+  <datafield tag="752" ind1=" " ind2=" ">
+    <subfield code="a">United States.</subfield>
   </datafield>
-  <datafield tag="852" ind1="8" ind2=" ">
-    <subfield code="a">NNFr</subfield>
-    <subfield code="h">Béraud, Jean, 500, The Ballerina (digital)</subfield>
+  <datafield tag="852" ind1=" " ind2=" ">
+    <subfield code="a">NNMoMA</subfield>
+    <subfield code="x">ABGEO2012</subfield>
+  </datafield>
+  <datafield tag="852" ind1=" " ind2=" ">
+    <subfield code="a">NNMoMA</subfield>
+    <subfield code="x">MO20120424 kl</subfield>
   </datafield>
   <datafield tag="902" ind1=" " ind2=" ">
-    <subfield code="a">200310</subfield>
-    <subfield code="d">110503</subfield>
+    <subfield code="a">200723</subfield>
+    <subfield code="d">081203</subfield>
   </datafield>
   <datafield tag="902" ind1=" " ind2=" ">
-    <subfield code="d">110503</subfield>
+    <subfield code="d">081209</subfield>
+  </datafield>
+  <datafield tag="902" ind1=" " ind2=" ">
+    <subfield code="d">081205</subfield>
+  </datafield>
+  <datafield tag="906" ind1=" " ind2=" ">
+    <subfield code="3">Brooklyn:</subfield>
+    <subfield code="a">2005 Updates</subfield>
   </datafield>
   <datafield tag="910" ind1=" " ind2=" ">
-    <subfield code="a">.b10678529</subfield>
+    <subfield code="a">.b8468308</subfield>
   </datafield>
   <datafield tag="935" ind1=" " ind2=" ">
-    <subfield code="a">STAR13935</subfield>
-    <subfield code="b">WID13935</subfield>
+    <subfield code="a">4459 (NBB)</subfield>
+  </datafield>
+  <datafield tag="935" ind1=" " ind2=" ">
+    <subfield code="a">13311 (NNMoMA)</subfield>
   </datafield>
   <datafield tag="945" ind1=" " ind2=" ">
-    <subfield code="a">Béraud, Jean, 500, The Ballerina (digital)</subfield>
-    <subfield code="g">1</subfield>
+    <subfield code="a">N200</subfield>
+    <subfield code="a">C4593 B21</subfield>
+    <subfield code="g">0</subfield>
     <subfield code="j">0</subfield>
-    <subfield code="l">fpw</subfield>
-    <subfield code="n">Item generated from STAR migration load. 4/11 lilyp</subfield>
-    <subfield code="o">x</subfield>
+    <subfield code="l">basa</subfield>
+    <subfield code="o">-</subfield>
     <subfield code="p">$0.00</subfield>
     <subfield code="q">-</subfield>
     <subfield code="r">-</subfield>
-    <subfield code="s">7</subfield>
-    <subfield code="t">10</subfield>
+    <subfield code="s">-</subfield>
+    <subfield code="t">2</subfield>
     <subfield code="u">0</subfield>
     <subfield code="v">0</subfield>
     <subfield code="w">0</subfield>
     <subfield code="x">0</subfield>
-    <subfield code="y">.i20838190</subfield>
-    <subfield code="z">110503</subfield>
+    <subfield code="y">.i17604941</subfield>
+    <subfield code="z">081209</subfield>
   </datafield>
-  <datafield tag="949" ind1=" " ind2=" ">
-    <subfield code="r">x</subfield>
+  <datafield tag="945" ind1=" " ind2=" ">
+    <subfield code="a">C4698</subfield>
+    <subfield code="a">A12b</subfield>
+    <subfield code="g">0</subfield>
+    <subfield code="j">0</subfield>
+    <subfield code="l">mma</subfield>
+    <subfield code="o">-</subfield>
+    <subfield code="p">$0.00</subfield>
+    <subfield code="q">-</subfield>
+    <subfield code="r">-</subfield>
+    <subfield code="s">-</subfield>
+    <subfield code="t">2</subfield>
+    <subfield code="u">0</subfield>
+    <subfield code="v">0</subfield>
+    <subfield code="w">0</subfield>
+    <subfield code="x">0</subfield>
+    <subfield code="y">.i14083309</subfield>
+    <subfield code="z">081205</subfield>
   </datafield>
-  <datafield tag="952" ind1="8" ind2=" ">
-    <subfield code="a">NNFr</subfield>
-    <subfield code="h">Béraud, Jean, 500, The Ballerina (digital)</subfield>
+  <datafield tag="948" ind1=" " ind2=" ">
+    <subfield code="a">RDA ENRICHED</subfield>
   </datafield>
-  <datafield tag="980" ind1="4" ind2=" ">
-    <subfield code="a">FARL Mounts File</subfield>
+  <datafield tag="948" ind1=" " ind2=" ">
+    <subfield code="a">LTI 11/14/2008</subfield>
   </datafield>
-  <datafield tag="980" ind1="5" ind2=" ">
-    <subfield code="a">STAR record stamp</subfield>
-    <subfield code="b">KC</subfield>
-    <subfield code="c">1999 08 24</subfield>
-    <subfield code="d">KS</subfield>
-    <subfield code="e">2010 12 17</subfield>
+  <datafield tag="948" ind1=" " ind2=" ">
+    <subfield code="a">MARS</subfield>
+  </datafield>
+  <datafield tag="950" ind1=" " ind2=" ">
+    <subfield code="3">Brooklyn:</subfield>
+    <subfield code="i">07/24/92 C</subfield>
+    <subfield code="5">0:</subfield>
+    <subfield code="l">1MAIN</subfield>
+  </datafield>
+  <datafield tag="950" ind1=" " ind2=" ">
+    <subfield code="3">MoMA:</subfield>
+    <subfield code="l">AB</subfield>
+    <subfield code="u">AB per CP</subfield>
+    <subfield code="i">04/01/86 C</subfield>
+  </datafield>
+  <datafield tag="952" ind1=" " ind2=" ">
+    <subfield code="a">NNMoMA</subfield>
+    <subfield code="x">ABGEO2012</subfield>
+  </datafield>
+  <datafield tag="952" ind1=" " ind2=" ">
+    <subfield code="a">NNMoMA</subfield>
+    <subfield code="x">MO20120424 kl</subfield>
+  </datafield>
+  <datafield tag="955" ind1=" " ind2=" ">
+    <subfield code="3">Brooklyn:</subfield>
+    <subfield code="s">09/86 Purchased by Tony Zwicker  $6.64</subfield>
+    <subfield code="i">07/24/92 C</subfield>
+    <subfield code="l">1MAIN</subfield>
   </datafield>
   <datafield tag="996" ind1=" " ind2=" ">
     <subfield code="b">1</subfield>
-    <subfield code="c">110503</subfield>
-    <subfield code="d">d</subfield>
-    <subfield code="e">k</subfield>
-    <subfield code="f">n</subfield>
-    <subfield code="g">0</subfield>
-    <subfield code="l">fpw</subfield>
+    <subfield code="c">081119</subfield>
+    <subfield code="d">m</subfield>
+    <subfield code="e">1</subfield>
+    <subfield code="f">-</subfield>
+    <subfield code="g">4</subfield>
+    <subfield code="l">(2)bas</subfield>
+    <subfield code="l">(2)mm</subfield>
+  </datafield>
+  <datafield tag="998" ind1=" " ind2=" ">
+    <subfield code="3">MoMA:</subfield>
+    <subfield code="a">04/01/86</subfield>
+    <subfield code="t">c</subfield>
+    <subfield code="s">9114</subfield>
+    <subfield code="n">NNMoMA</subfield>
+    <subfield code="w">NYPG85B21774</subfield>
+    <subfield code="d">04/01/86</subfield>
+    <subfield code="c">DAS</subfield>
+    <subfield code="b">CV</subfield>
+    <subfield code="l">NYMX</subfield>
+  </datafield>
+  <datafield tag="998" ind1=" " ind2=" ">
+    <subfield code="3">Brooklyn:</subfield>
+    <subfield code="a">07/24/92</subfield>
+    <subfield code="t">c</subfield>
+    <subfield code="s">9114</subfield>
+    <subfield code="n">NBB</subfield>
+    <subfield code="w">NYPG85B21774</subfield>
+    <subfield code="d">07/24/92</subfield>
+    <subfield code="c">LHW</subfield>
+    <subfield code="b">RET</subfield>
+    <subfield code="l">NYBA</subfield>
   </datafield>
   <datafield tag="AVA" ind1=" " ind2=" ">
-    <subfield code="0">991012874049707141</subfield>
-    <subfield code="8">2275124490007141</subfield>
+    <subfield code="0">991003644879707141</subfield>
+    <subfield code="8">2280304970007141</subfield>
     <subfield code="a">01NYA_INST</subfield>
-    <subfield code="b">Frick</subfield>
-    <subfield code="c">Frick Photoarchive Item</subfield>
-    <subfield code="d">Béraud, Jean, 500, The Ballerina (digital)</subfield>
+    <subfield code="b">Brooklyn</subfield>
+    <subfield code="c">Brooklyn Artists' Books</subfield>
+    <subfield code="d">SCR/AB N200 C4593 B21</subfield>
     <subfield code="e">available</subfield>
     <subfield code="f">1</subfield>
     <subfield code="g">0</subfield>
-    <subfield code="i">frick</subfield>
-    <subfield code="j">fpw</subfield>
+    <subfield code="i">brooklyn</subfield>
+    <subfield code="j">basa</subfield>
     <subfield code="k">0</subfield>
     <subfield code="p">1</subfield>
-    <subfield code="q">Frick Art Research Library</subfield>
+    <subfield code="q">Brooklyn Museum Libraries &amp; Archives</subfield>
+  </datafield>
+  <datafield tag="AVA" ind1=" " ind2=" ">
+    <subfield code="0">991003644879707141</subfield>
+    <subfield code="8">2280304940007141</subfield>
+    <subfield code="a">01NYA_INST</subfield>
+    <subfield code="b">MoMA</subfield>
+    <subfield code="c">MoMA Manhattan Artists' Books</subfield>
+    <subfield code="d">C4698 A12b</subfield>
+    <subfield code="e">available</subfield>
+    <subfield code="f">1</subfield>
+    <subfield code="g">0</subfield>
+    <subfield code="i">moma</subfield>
+    <subfield code="j">mma</subfield>
+    <subfield code="k">1</subfield>
+    <subfield code="p">2</subfield>
+    <subfield code="q">Museum of Modern Art Library</subfield>
   </datafield>
 <datafield tag="999" ind1=" " ind2=" "><subfield code="a">6V69IY9S</subfield><subfield code="b">christmastree / the ballerina</subfield><subfield code="c">title-author</subfield><subfield code="d">nyarc</subfield></datafield></record>
 </collection>

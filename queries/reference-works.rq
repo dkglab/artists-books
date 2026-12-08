@@ -54,7 +54,7 @@ CONSTRUCT {
     rdfs:label ?role_term ;
     .
 
-  ?creator a bf:Agent ;
+  ?creator a bf:Agent, ?agentClass ;
     rdfs:label ?creator_label ;
     .
 
@@ -200,6 +200,9 @@ WHERE {
                   ?df fx:anySlot ?sft . ?sft xyz:code "t" .
                   FILTER NOT EXISTS { ?df xyz:ind2 "2" }
                 }
+                # A $5 makes it one institution's note on its own copy, not a
+                # credit for the work (#145), as in artists-books.rq.
+                FILTER NOT EXISTS { ?df fx:anySlot ?sf5 . ?sf5 xyz:code "5" . }
               }
 
               BIND(
@@ -276,6 +279,14 @@ WHERE {
       }
     }
     BIND(IF(BOUND(?creator_key), fx:entity(ab:, "work/", ?canonical_key, "/contribution/", ?creator_key), ?sentinel) AS ?contribution)
+    # An organization (x10) or meeting (x11) field types its agent (#145);
+    # ?ctag is the agents.csv row's tag, so it is bound whenever ?creator is.
+    # There is no bf:Person from x00: catalogues enter a press in a 700 now and
+    # then (Flying Fish Press, Janus Press), so a person's field doesn't make
+    # its agent a person, while an organization's field is reliable. A
+    # Zotero-fallback creator stays a bare bf:Agent.
+    BIND(IF(BOUND(?creator) && STRENDS(?ctag, "10"), bf:Organization,
+         IF(BOUND(?creator) && STRENDS(?ctag, "11"), bf:Meeting, ?sentinel)) AS ?agentClass)
 
     # Map the relator term to its LC relator URI, falling back to a minted
     # ab:role/ URI. Joined via FILTER on a separate key variable so an unbound

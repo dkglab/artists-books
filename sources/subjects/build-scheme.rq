@@ -2,14 +2,19 @@
 # against the mined occurrences.csv. For every include=y cluster the matching
 # occurrences contribute their raw heading variants (as skos:altLabel + a
 # normalized ab:matchKey) and their $0 authority URIs (as skos:exactMatch);
-# decisions.csv may add a manual exactMatch for a cluster whose records carried
-# no $0. Concepts are minted in the ab: namespace under two category top concepts
-# (topical / geographic), which partition the scheme.
+# decisions.csv may pin a manual exactMatch on a concept. Concepts are minted in
+# the ab: namespace under two category top concepts (topical / geographic),
+# which partition the scheme.
 #
-# This mirrors ../construction/build-scheme.rq exactly, with one addition: the
-# manual `exactMatch` column (issue #105) -- because the hard case for subjects is
-# bare headings with no $0, and this is where the curator records the authority
-# URI they reconciled it to.
+# This mirrors ../construction/build-scheme.rq. The manual `exactMatch` column
+# (issue #105) matters most here, because the hard case for subjects is bare
+# headings with no $0, and this is where the curator records the authority URI
+# they reconciled it to. A pin belongs to the concept, not to its row's cluster:
+# it is emitted whenever the concept is, from whichever clusters still occur.
+# Keyed by cluster, it would vanish with the one record set that carried the
+# heading -- as "Animals: Birds" did when the Frick Photoarchive records were
+# dropped (#145) -- and a pin is there precisely so the link does not depend on
+# which records happen to carry it.
 #
 # Both inputs are small local CSVs, so this join is cheap. occurrences.csv is the
 # MARC extract materialized once by mine-occurrences.rq -- reading the MARC
@@ -48,6 +53,7 @@ CONSTRUCT {
     ab:matchKey ?matchKey .
 }
 WHERE {
+ {
   # ---- curated decisions (include = y only) ----
   SERVICE <x-sparql-anything:location=sources/subjects/decisions.csv,csv.headers=true> {
     ?drow xyz:cluster ?cluster ;
@@ -55,10 +61,6 @@ WHERE {
           xyz:conceptId ?conceptId ;
           xyz:category  ?category ;
           xyz:prefLabel ?prefLabel .
-    # manual exactMatch: an authority URI hand-assigned to a cluster that had no
-    # $0 in any record. Blank/absent when the occurrences already supply one; must
-    # be an absolute http(s) URI (guarded like the mined authority below).
-    OPTIONAL { ?drow xyz:exactMatch ?exactRaw . FILTER(STRSTARTS(STR(?exactRaw), "http")) BIND(?exactRaw AS ?exactMatch) }
   }
   VALUES (?category ?catSlug ?catLabel) {
     ("topical"    "topical"    "Topical subjects"@en)
@@ -67,7 +69,6 @@ WHERE {
   BIND(fx:entity(ab:, "subject/", ?conceptId)          AS ?concept)
   BIND(fx:entity(ab:, "subject/category/", ?catSlug)   AS ?catConcept)
   BIND(STRLANG(?prefLabel, "en") AS ?prefLabelLang)
-  BIND(IF(BOUND(?exactMatch), IRI(?exactMatch), ?unbound) AS ?manualIRI)
 
   # ---- mined MARC occurrences (materialized once by mine-occurrences.rq) ----
   # One row per distinct (cluster, raw heading, authority URI). Natural-join to the
@@ -92,4 +93,29 @@ WHERE {
   BIND(?normLabel AS ?matchKey)
   BIND(IF(STR(?rawLabel) != ?prefLabel, STRLANG(?rawLabel, "en"), ?unbound) AS ?altLabelLang)
   BIND(IF(BOUND(?authority), IRI(?authority), ?unbound) AS ?matchIRI)
+ } UNION {
+  # ---- manual exactMatch pins ----
+  # An authority URI the curator assigned to a concept, on any of its include=y
+  # rows; it must be an absolute http(s) URI (guarded like the mined authority
+  # above). Emitted only when the concept itself is -- some include=y row of the
+  # same conceptId has a cluster that occurs -- so a pin never creates a concept
+  # or a dangling link. Shared variables (?conceptId, then ?cluster) keep both
+  # joins hash joins.
+  SERVICE <x-sparql-anything:location=sources/subjects/decisions.csv,csv.headers=true> {
+    ?prow xyz:include "y" ;
+          xyz:conceptId ?conceptId ;
+          xyz:exactMatch ?exactRaw .
+    FILTER(STRSTARTS(STR(?exactRaw), "http"))
+  }
+  SERVICE <x-sparql-anything:location=sources/subjects/decisions.csv,csv.headers=true> {
+    ?drow xyz:cluster ?cluster ;
+          xyz:include "y" ;
+          xyz:conceptId ?conceptId .
+  }
+  SERVICE <x-sparql-anything:location=sources/subjects/occurrences.csv,csv.headers=true> {
+    ?orow xyz:cluster ?cluster .
+  }
+  BIND(fx:entity(ab:, "subject/", ?conceptId) AS ?concept)
+  BIND(IRI(?exactRaw) AS ?manualIRI)
+ }
 }
