@@ -26,7 +26,8 @@ text. Instead we build one concept per idea that records **all** of it:
 - every **variant label** seen in the MARC (`skos:altLabel`), plus a normalized
   `ab:matchKey` for each — this is how a record with no `$0` still matches;
 - every **authority URI** seen (`skos:exactMatch`) — this matches records that
-  *do* carry a `$0`, and future records whose label we haven't seen before;
+  *do* carry a `$0`, and future records whose label we haven't seen before —
+  plus any pinned by hand in the `exactMatch` decision column;
 - one **preferred label** and a **category** (`skos:broader`).
 
 Variant headings that mean the same thing — across vocabularies — collapse into
@@ -101,6 +102,10 @@ ignored by the build (`build-scheme.rq` reads columns by name and only touches
   **dropped silently** by `build-scheme.rq` — it joins the category against a
   fixed list, so a typo costs you the whole row (labels and URIs included).
 - **prefLabel** — the preferred display label for the concept.
+- **exactMatch** — an authority URI to pin on the concept, so it doesn't depend
+  on which records happen to carry it as a `$0`. It holds as long as any of the
+  concept's clusters occurs. (Drawing's and Sculpture's AAT links came only from
+  Frick Photoarchive records until those were dropped, #145.) Usually blank.
 - **note** — free text; used to flag borderline calls for review.
 
 A row may also claim a cluster from the **subjects** track

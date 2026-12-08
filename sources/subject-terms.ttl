@@ -6639,7 +6639,7 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
         rdf:type         skos:Concept;
         rdfs:label       "Art, French"@en;
         skos:broader     <https://dkglab.github.io/ns/artists-books/subject/category/topical>;
-        skos:exactMatch  <http://id.worldcat.org/fast/816279>;
+        skos:exactMatch  <http://id.loc.gov/authorities/subjects/sh85007662> , <http://id.worldcat.org/fast/816279>;
         skos:inScheme    ab:subject-terms;
         skos:prefLabel   "Art, French"@en;
         ab:matchKey      "art-french" .
@@ -6657,7 +6657,7 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
         rdf:type         skos:Concept;
         rdfs:label       "Art, British"@en;
         skos:broader     <https://dkglab.github.io/ns/artists-books/subject/category/topical>;
-        skos:exactMatch  <http://id.worldcat.org/fast/816044>;
+        skos:exactMatch  <http://id.loc.gov/authorities/subjects/sh85007581> , <http://id.worldcat.org/fast/816044>;
         skos:inScheme    ab:subject-terms;
         skos:prefLabel   "Art, British"@en;
         ab:matchKey      "art-british" .
@@ -9898,7 +9898,7 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
         rdfs:label       "Art, Argentine"@en;
         skos:altLabel    "Arts, Argentine"@en;
         skos:broader     <https://dkglab.github.io/ns/artists-books/subject/category/topical>;
-        skos:exactMatch  <http://id.worldcat.org/fast/817903> , <http://id.loc.gov/authorities/subjects/sh89006640>;
+        skos:exactMatch  <http://id.loc.gov/authorities/subjects/sh85007545> , <http://id.worldcat.org/fast/817903> , <http://id.loc.gov/authorities/subjects/sh89006640>;
         skos:inScheme    ab:subject-terms;
         skos:prefLabel   "Art, Argentine"@en;
         ab:matchKey      "arts-argentine" .
@@ -13448,7 +13448,7 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
         rdfs:label       "Animals, Apes"@en;
         skos:altLabel    "Apes in art"@en;
         skos:broader     <https://dkglab.github.io/ns/artists-books/subject/category/topical>;
-        skos:exactMatch  <http://id.loc.gov/authorities/subjects/sh96012267> , <http://id.worldcat.org/fast/811260>;
+        skos:exactMatch  <http://id.worldcat.org/fast/811260> , <http://id.loc.gov/authorities/subjects/sh96012267>;
         skos:inScheme    ab:subject-terms;
         skos:prefLabel   "Animals, Apes"@en;
         ab:matchKey      "apes-in-art" .
@@ -13468,7 +13468,7 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
         rdfs:label       "Abstraction"@en;
         skos:altLabel    "Abstraction -- Catalogs"@en;
         skos:broader     <https://dkglab.github.io/ns/artists-books/subject/category/topical>;
-        skos:exactMatch  <http://id.worldcat.org/fast/794769> , <http://id.loc.gov/authorities/subjects/sh85000258> , <https://id.worldcat.org/fast/794769>;
+        skos:exactMatch  <https://id.worldcat.org/fast/794769> , <http://id.worldcat.org/fast/794769> , <http://id.loc.gov/authorities/subjects/sh85000258>;
         skos:inScheme    ab:subject-terms;
         skos:prefLabel   "Abstraction"@en;
         ab:matchKey      "abstraction-catalogs" , "abstraction" .
@@ -13873,10 +13873,10 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
         rdfs:label       "African American Women"@en;
         skos:altLabel    "African American young women -- Portraits"@en , "African American women -- Social conditions -- Pictorial works"@en , "African American women -- Portraits"@en , "African American women -- Pictorial works"@en , "African American women"@en , "African American young women"@en , "African American women -- Social conditions"@en , "African American women -- Fiction"@en;
         skos:broader     <https://dkglab.github.io/ns/artists-books/subject/category/topical>;
-        skos:exactMatch  <https://id.loc.gov/authorities/subjects/sh2007007704> , <https://id.loc.gov/authorities/subjects/sh2007100753> , <https://id.loc.gov/authorities/subjects/sh85001923> , <http://id.worldcat.org/fast/799438> , <http://id.worldcat.org/fast/1743822> , <http://id.worldcat.org/fast/799467> , <https://id.loc.gov/authorities/subjects/sh2007100489.html>;
+        skos:exactMatch  <https://id.loc.gov/authorities/subjects/sh2007007704> , <https://id.loc.gov/authorities/subjects/sh2007100753> , <https://id.loc.gov/authorities/subjects/sh85001923> , <https://id.loc.gov/authorities/subjects/sh2007100489.html> , <http://id.worldcat.org/fast/799438> , <http://id.worldcat.org/fast/1743822> , <http://id.worldcat.org/fast/799467>;
         skos:inScheme    ab:subject-terms;
         skos:prefLabel   "African American Women"@en;
-        ab:matchKey      "african-american-young-women-portraits" , "african-american-women-social-conditions-pictorial-works" , "african-american-women-portraits" , "african-american-women-pictorial-works" , "african-american-women-fiction" , "african-american-women" , "african-american-young-women" , "african-american-women-social-conditions" .
+        ab:matchKey      "african-american-young-women-portraits" , "african-american-women-social-conditions-pictorial-works" , "african-american-women-portraits" , "african-american-women-pictorial-works" , "african-american-women" , "african-american-young-women" , "african-american-women-social-conditions" , "african-american-women-fiction" .
 
 <https://dkglab.github.io/ns/artists-books/subject/illegal-immigration>
         rdf:type         skos:Concept;
@@ -14999,7 +14999,7 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
         rdfs:label       "Animals, Birds"@en;
         skos:altLabel    "Birds"@en , "Birds in art"@en;
         skos:broader     <https://dkglab.github.io/ns/artists-books/subject/category/topical>;
-        skos:exactMatch  <http://id.worldcat.org/fast/833087> , <http://id.worldcat.org/fast/832970> , <http://id.loc.gov/authorities/subjects/sh85014342>;
+        skos:exactMatch  <https://id.loc.gov/authorities/subjects/sh85014310> , <http://id.worldcat.org/fast/833087> , <http://id.worldcat.org/fast/832970> , <http://id.loc.gov/authorities/subjects/sh85014342>;
         skos:inScheme    ab:subject-terms;
         skos:prefLabel   "Animals, Birds"@en;
         ab:matchKey      "birds" , "birds-in-art" .
@@ -15009,7 +15009,7 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
         rdfs:label       "Houses"@en;
         skos:altLabel    "Apartment houses -- France -- Marseille -- Pictorial works"@en , "Apartment houses"@en , "Apartment houses -- California -- Los Angeles -- Pictorial works"@en;
         skos:broader     <https://dkglab.github.io/ns/artists-books/subject/category/topical>;
-        skos:exactMatch  <https://id.loc.gov/authorities/subjects/sh85005919> , <http://id.worldcat.org/fast/811132.> , <http://id.worldcat.org/fast/811132> , <https://id.loc.gov/authorities/subjects/sh2016001450>;
+        skos:exactMatch  <https://id.loc.gov/authorities/subjects/sh85005919> , <http://id.worldcat.org/fast/811132.> , <https://id.loc.gov/authorities/subjects/sh2016001450> , <http://id.worldcat.org/fast/811132>;
         skos:inScheme    ab:subject-terms;
         skos:prefLabel   "Houses"@en;
         ab:matchKey      "apartment-houses-france-marseille-pictorial-works" , "apartment-houses" , "apartment-houses-california-los-angeles-pictorial-works" .
@@ -15019,7 +15019,7 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
         rdfs:label       "Alchemy"@en;
         skos:altLabel    "Alchemy in art"@en;
         skos:broader     <https://dkglab.github.io/ns/artists-books/subject/category/topical>;
-        skos:exactMatch  <https://id.nlm.nih.gov/mesh/K01.672.148> , <http://id.loc.gov/authorities/subjects/sh96012229> , <https://id.loc.gov/authorities/subjects/sh85003265.html>;
+        skos:exactMatch  <https://id.nlm.nih.gov/mesh/K01.672.148> , <https://id.loc.gov/authorities/subjects/sh85003265.html> , <http://id.loc.gov/authorities/subjects/sh96012229>;
         skos:inScheme    ab:subject-terms;
         skos:prefLabel   "Alchemy"@en;
         ab:matchKey      "alchemy-in-art" , "alchemy" .
@@ -15224,10 +15224,10 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
         rdfs:label       "Animals"@en;
         skos:altLabel    "Animals -- Obituaries"@en , "Animals -- India -- Pictorial works"@en , "Animals -- Humor"@en , "Animals in art"@en , "Animals in art -- Exhibitions"@en , "Animals -- Fiction"@en;
         skos:broader     <https://dkglab.github.io/ns/artists-books/subject/category/topical>;
-        skos:exactMatch  <https://id.loc.gov/authorities/subjects/sh85005249> , <https://id.loc.gov/authorities/subjects/sh85005256> , <http://id.worldcat.org/fast/809573> , <http://id.loc.gov/authorities/subjects/sh85005283> , <http://id.worldcat.org/fast/809468> , <http://id.loc.gov/authorities/subjects/sh2007101134> , <https://id.loc.gov/authorities/subjects/sh2004003267>;
+        skos:exactMatch  <https://id.loc.gov/authorities/subjects/sh85005249> , <https://id.loc.gov/authorities/subjects/sh85005256> , <https://id.loc.gov/authorities/subjects/sh2004003267> , <http://id.worldcat.org/fast/809573> , <http://id.loc.gov/authorities/subjects/sh85005283> , <http://id.worldcat.org/fast/809468> , <http://id.loc.gov/authorities/subjects/sh2007101134>;
         skos:inScheme    ab:subject-terms;
         skos:prefLabel   "Animals"@en;
-        ab:matchKey      "animals-obituaries" , "animals-india-pictorial-works" , "animals-humor" , "animals-fiction" , "animals-in-art" , "animals" , "animals-in-art-exhibitions" .
+        ab:matchKey      "animals-obituaries" , "animals-india-pictorial-works" , "animals-humor" , "animals-in-art" , "animals" , "animals-in-art-exhibitions" , "animals-fiction" .
 
 <https://dkglab.github.io/ns/artists-books/subject/air>
         rdf:type         skos:Concept;
@@ -15753,7 +15753,7 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
         rdfs:label       "Disease, Hiv/aids"@en;
         skos:altLabel    "AIDS (Disease) and the arts"@en , "AIDS (Disease)"@en , "AIDS (Disease) in art"@en , "AIDS (Disease) and art"@en;
         skos:broader     <https://dkglab.github.io/ns/artists-books/subject/category/topical>;
-        skos:exactMatch  <http://id.loc.gov/authorities/subjects/sh92006266> , <http://id.worldcat.org/fast/793991> , <http://id.worldcat.org/fast/793808> , <http://id.loc.gov/authorities/subjects/sh96011083.> , <http://id.loc.gov/authorities/subjects/sh2002004688> , <http://id.loc.gov/authorities/subjects/sh96011083> , <http://id.worldcat.org/fast/793981>;
+        skos:exactMatch  <http://id.loc.gov/authorities/subjects/sh92006266> , <http://id.loc.gov/authorities/subjects/sh96011083.> , <http://id.worldcat.org/fast/793808> , <http://id.loc.gov/authorities/subjects/sh2002004688> , <http://id.loc.gov/authorities/subjects/sh96011083> , <http://id.worldcat.org/fast/793981> , <http://id.worldcat.org/fast/793991>;
         skos:inScheme    ab:subject-terms;
         skos:prefLabel   "Disease, Hiv/aids"@en;
         ab:matchKey      "aids-disease-and-the-arts" , "aids-disease" , "aids-disease-in-art" , "aids-disease-and-art" .
@@ -15960,7 +15960,7 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
         rdfs:label       "Poetry, American"@en;
         skos:altLabel    "American poetry"@en , "American poetry -- 21st century"@en , "American poetry -- 20th century -- Periodicals"@en , "American poetry -- 20th century"@en;
         skos:broader     <https://dkglab.github.io/ns/artists-books/subject/category/topical>;
-        skos:exactMatch  <http://id.loc.gov/authorities/subjects/sh85004387.> , <http://id.loc.gov/authorities/subjects/sh85004387> , <http://id.worldcat.org/fast/807348> , <http://id.loc.gov/authorities/subjects/sh2007100768> , <http://id.loc.gov/authorities/subjects/sh2007101066> , <http://id.loc.gov/authorities/subjects/sh85004382>;
+        skos:exactMatch  <http://id.loc.gov/authorities/subjects/sh85004387.> , <http://id.loc.gov/authorities/subjects/sh2007101066> , <http://id.worldcat.org/fast/807348> , <http://id.loc.gov/authorities/subjects/sh2007100768> , <http://id.loc.gov/authorities/subjects/sh85004382> , <http://id.loc.gov/authorities/subjects/sh85004387>;
         skos:inScheme    ab:subject-terms;
         skos:prefLabel   "Poetry, American"@en;
         ab:matchKey      "american-poetry-20th-century" , "american-poetry" , "american-poetry-21st-century" , "american-poetry-20th-century-periodicals" .
@@ -16030,7 +16030,7 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
         rdfs:label       "Alphabets"@en;
         skos:altLabel    "Alphabets (Décoration)"@en , "Alphabet"@en , "Alphabet in art"@en;
         skos:broader     <https://dkglab.github.io/ns/artists-books/subject/category/topical>;
-        skos:exactMatch  <https://id.loc.gov/authorities/childrensSubjects/sj96004729> , <http://id.loc.gov/authorities/subjects/sh85003819> , <http://id.worldcat.org/fast/805974.> , <http://id.loc.gov/authorities/subjects/sh85003826.> , <http://id.worldcat.org/fast/805945> , <http://id.loc.gov/authorities/subjects/sh98000405> , <http://id.loc.gov/authorities/subjects/sh85003826> , <http://id.worldcat.org/fast/805965> , <http://id.worldcat.org/fast/805974>;
+        skos:exactMatch  <https://id.loc.gov/authorities/childrensSubjects/sj96004729> , <http://id.worldcat.org/fast/805974.> , <http://id.loc.gov/authorities/subjects/sh85003826.> , <http://id.worldcat.org/fast/805945> , <http://id.loc.gov/authorities/subjects/sh85003826> , <http://id.loc.gov/authorities/subjects/sh98000405> , <http://id.worldcat.org/fast/805965> , <http://id.worldcat.org/fast/805974> , <http://id.loc.gov/authorities/subjects/sh85003819>;
         skos:inScheme    ab:subject-terms;
         skos:prefLabel   "Alphabets"@en;
         ab:matchKey      "alphabets-de-coration" , "alphabets" , "alphabet" , "alphabet-in-art" .
@@ -16295,7 +16295,7 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
         rdfs:label       "Architecture"@en;
         skos:altLabel    "Architecture, Domestic"@en , "Architecture, Industrial"@en , "Architecture, Greek"@en , "Architecture in art"@en , "Architecture and society"@en , "Architectural Space"@en;
         skos:broader     <https://dkglab.github.io/ns/artists-books/subject/category/topical>;
-        skos:exactMatch  <http://id.loc.gov/authorities/subjects/sh85006905.> , <http://id.worldcat.org/fast/813786> , <http://id.worldcat.org/fast/813766> , <http://id.worldcat.org/fast/813666> , <http://id.loc.gov/authorities/subjects/sh85006803> , <http://id.loc.gov/authorities/subjects/sh85006795> , <http://id.loc.gov/authorities/subjects/sh85006611> , <http://id.worldcat.org/fast/813346.> , <http://id.worldcat.org/fast/813346> , <http://id.loc.gov/authorities/subjects/sh85006905> , <http://id.worldcat.org/fast/813596> , <http://id.loc.gov/authorities/subjects/sh85006894> , <http://id.worldcat.org/fast/813574>;
+        skos:exactMatch  <http://id.loc.gov/authorities/subjects/sh85006905.> , <http://id.worldcat.org/fast/813346.> , <http://id.worldcat.org/fast/813786> , <http://id.worldcat.org/fast/813766> , <http://id.worldcat.org/fast/813666> , <http://id.loc.gov/authorities/subjects/sh85006803> , <http://id.loc.gov/authorities/subjects/sh85006795> , <http://id.loc.gov/authorities/subjects/sh85006611> , <http://id.worldcat.org/fast/813346> , <http://id.loc.gov/authorities/subjects/sh85006905> , <http://id.worldcat.org/fast/813596> , <http://id.loc.gov/authorities/subjects/sh85006894> , <http://id.worldcat.org/fast/813574>;
         skos:inScheme    ab:subject-terms;
         skos:prefLabel   "Architecture"@en;
         ab:matchKey      "architecture-domestic" , "architecture-industrial" , "architecture-greek" , "architectural-space" , "architecture" , "architecture-in-art" , "architecture-and-society" .
@@ -16353,7 +16353,7 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
         rdfs:label       "African Americans"@en;
         skos:altLabel    "African Americans -- Washington (D.C.)"@en , "African Americans -- Virginia -- Fiction"@en , "African Americans -- Travel -- Washington (D.C.)"@en , "African Americans -- Social life and customs"@en , "African Americans -- Social conditions -- Anecdotes"@en , "African Americans -- North Carolina -- Raleigh -- Portraits"@en , "African Americans -- Portraits"@en , "African Americans -- Poetry"@en , "African Americans -- Social conditions -- Pictorial works"@en , "African Americans in art"@en , "African Americans -- Social conditions"@en , "African Americans -- Biography"@en , "African Americans -- Pictorial works"@en;
         skos:broader     <https://dkglab.github.io/ns/artists-books/subject/category/topical>;
-        skos:exactMatch  <https://id.loc.gov/authorities/subjects/sh2009114063.html> , <http://id.loc.gov/authorities/subjects/sh2007100334> , <http://id.loc.gov/authorities/subjects/sh85001987> , <http://id.loc.gov/authorities/subjects/sh2007100202.> , <http://id.loc.gov/authorities/subjects/sh2009114048.> , <http://id.loc.gov/authorities/subjects/sh2009114058.> , <http://id.worldcat.org/fast/799722> , <http://id.worldcat.org/fast/799661> , <http://id.loc.gov/authorities/subjects/sh85002006> , <http://id.loc.gov/authorities/subjects/sh2009114058> , <http://id.loc.gov/authorities/subjects/sh2007100202> , <http://id.worldcat.org/fast/799558.> , <https://id.loc.gov/authorities/subjects/sh85001983> , <http://id.loc.gov/authorities/subjects/sh85002006.> , <http://id.worldcat.org/fast/799570> , <http://id.worldcat.org/fast/799558> , <http://id.worldcat.org/fast/799698> , <http://id.loc.gov/authorities/subjects/sh2007100197> , <http://id.loc.gov/authorities/subjects/sh2009114048>;
+        skos:exactMatch  <https://id.loc.gov/authorities/subjects/sh2009114063.html> , <http://id.loc.gov/authorities/subjects/sh2007100334> , <http://id.loc.gov/authorities/subjects/sh85001987> , <http://id.loc.gov/authorities/subjects/sh2007100202.> , <http://id.loc.gov/authorities/subjects/sh2009114048.> , <http://id.loc.gov/authorities/subjects/sh2009114058.> , <http://id.worldcat.org/fast/799558.> , <https://id.loc.gov/authorities/subjects/sh85001983> , <http://id.loc.gov/authorities/subjects/sh85002006.> , <http://id.worldcat.org/fast/799722> , <http://id.worldcat.org/fast/799661> , <http://id.loc.gov/authorities/subjects/sh85002006> , <http://id.loc.gov/authorities/subjects/sh2009114058> , <http://id.loc.gov/authorities/subjects/sh2007100202> , <http://id.worldcat.org/fast/799570> , <http://id.worldcat.org/fast/799558> , <http://id.worldcat.org/fast/799698> , <http://id.loc.gov/authorities/subjects/sh2007100197> , <http://id.loc.gov/authorities/subjects/sh2009114048>;
         skos:inScheme    ab:subject-terms;
         skos:prefLabel   "African Americans"@en;
         ab:matchKey      "african-americans-washington-d-c" , "african-americans-virginia-fiction" , "african-americans-travel-washington-d-c" , "african-americans-social-life-and-customs" , "african-americans-social-conditions-anecdotes" , "african-americans-north-carolina-raleigh-portraits" , "african-americans-portraits" , "african-americans-poetry" , "african-americans-social-conditions-pictorial-works" , "african-americans-in-art" , "african-americans" , "african-americans-social-conditions" , "african-americans-biography" , "african-americans-pictorial-works" .

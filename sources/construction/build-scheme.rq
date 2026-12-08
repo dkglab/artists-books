@@ -1,8 +1,10 @@
 # Build the SKOS construction-methods scheme from the curated decisions.csv
 # joined against the mined occurrences.csv. For every include=y cluster the
 # matching occurrences contribute their raw $a variants (as skos:altLabel + a
-# normalized ab:matchKey) and their $0 authority URIs (as skos:exactMatch).
-# Concepts are minted in the ab: namespace and grouped under the category top
+# normalized ab:matchKey) and their $0 authority URIs (as skos:exactMatch);
+# decisions.csv may pin a manual exactMatch on a concept, which is emitted
+# whenever the concept is, whichever records still carry its headings (see the
+# same column in ../subjects/build-scheme.rq). Concepts are minted in the ab: namespace and grouped under the category top
 # concepts of the Book Arts Research Database glossary (see the VALUES block).
 #
 # Both inputs are small local CSVs, so this join is cheap. occurrences.csv is
@@ -40,9 +42,11 @@ CONSTRUCT {
     rdfs:label ?prefLabelLang ;
     skos:altLabel ?altLabelLang ;
     skos:exactMatch ?matchIRI ;
+    skos:exactMatch ?manualIRI ;
     ab:matchKey ?matchKey .
 }
 WHERE {
+ {
   # ---- curated decisions (include = y only) ----
   SERVICE <x-sparql-anything:location=sources/construction/decisions.csv,csv.headers=true> {
     ?drow xyz:cluster ?cluster ;
@@ -120,4 +124,40 @@ WHERE {
   BIND(?normLabel AS ?matchKey)
   BIND(IF(STR(?rawLabel) != ?prefLabel, STRLANG(?rawLabel, "en"), ?unbound) AS ?altLabelLang)
   BIND(IF(BOUND(?authority), IRI(?authority), ?unbound) AS ?matchIRI)
+ } UNION {
+  # ---- manual exactMatch pins ----
+  # An authority URI the curator assigned to a concept, on any of its include=y
+  # rows (an absolute http(s) URI, guarded like the mined authority above).
+  # Emitted only when the concept itself is -- some include=y row of the same
+  # conceptId, in one of the six categories, has a cluster that occurs -- so a
+  # pin never creates a concept or a dangling link. Drawing's and Sculpture's
+  # AAT links came only from Frick Photoarchive records until those were dropped
+  # (#145), which is what the pins are for. Shared variables (?conceptId, then
+  # ?cluster) keep both joins hash joins.
+  SERVICE <x-sparql-anything:location=sources/construction/decisions.csv,csv.headers=true> {
+    ?prow xyz:include "y" ;
+          xyz:conceptId ?conceptId ;
+          xyz:exactMatch ?exactRaw .
+    FILTER(STRSTARTS(STR(?exactRaw), "http"))
+  }
+  SERVICE <x-sparql-anything:location=sources/construction/decisions.csv,csv.headers=true> {
+    ?drow xyz:cluster ?cluster ;
+          xyz:include "y" ;
+          xyz:conceptId ?conceptId ;
+          xyz:category ?category .
+  }
+  VALUES ?category { "material" "process-technique" "hand-papermaking-traditions"
+                     "structure-physical-format" "enclosure" "genre-form" }
+  {
+    SERVICE <x-sparql-anything:location=sources/construction/occurrences.csv,csv.headers=true> {
+      ?orow xyz:cluster ?cluster .
+    }
+  } UNION {
+    SERVICE <x-sparql-anything:location=sources/subjects/occurrences.csv,csv.headers=true> {
+      ?orow xyz:cluster ?cluster .
+    }
+  }
+  BIND(fx:entity(ab:, "construction/", ?conceptId) AS ?concept)
+  BIND(IRI(?exactRaw) AS ?manualIRI)
+ }
 }

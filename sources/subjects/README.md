@@ -24,8 +24,9 @@ build one concept per idea that records **all** of it:
 
 - every **variant heading** seen in the MARC (`skos:altLabel`), plus a normalized
   `ab:matchKey` for each — this is how a bare heading with no `$0` still matches;
-- every **authority URI** seen (`skos:exactMatch`), plus a manually-assigned one
-  (the `exactMatch` decision column) for a concept whose records carried none;
+- every **authority URI** seen (`skos:exactMatch`), plus any manually-assigned
+  one (the `exactMatch` decision column), for a concept whose records carried
+  none or to pin one its records might stop carrying;
 - one **preferred label** and a **category** — `topical` or `geographic`
   (`skos:broader`), the two `skos:topConceptOf` the scheme.
 
@@ -98,9 +99,13 @@ clusters. Fill in the rest by hand:
 - **category** — `topical` (from `650`) or `geographic` (from `651`); the one
   axis not carried by a tag, so the site can group them. Auto-seeded from the tag.
 - **prefLabel** — the preferred display label for the concept.
-- **exactMatch** — an authority URI you hand-assign to a cluster that carried no
-  `$0` in any record (the reconciliation work). Leave blank when the occurrences
-  already supply one.
+- **exactMatch** — an authority URI you hand-assign to the concept: for a
+  heading that carried no `$0` in any record (the reconciliation work), or to
+  pin a link the occurrences supply now but might stop supplying. A pin belongs
+  to the concept, not the row's cluster, so it holds as long as any of the
+  concept's clusters occurs. (Drawing, Sculpture and three "Art, …" headings
+  lost their links when the Frick Photoarchive records that alone carried them
+  were dropped, #145.) Leave blank otherwise.
 - **note** — free text; flag borderline calls, `→ construction`, etc.
 
 Rows left `include=n` need no other columns.

@@ -1251,13 +1251,14 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
         ab:matchKey     "side-stitching" .
 
 <https://dkglab.github.io/ns/artists-books/construction/sculpture>
-        rdf:type        skos:Concept;
-        rdfs:label      "Sculpture"@en;
-        skos:altLabel   "Paper scupltors."@en , "Bas-reliefs (sculpture)"@en;
-        skos:broader    <https://dkglab.github.io/ns/artists-books/construction/category/process-technique>;
-        skos:inScheme   ab:construction-methods;
-        skos:prefLabel  "Sculpture"@en;
-        ab:matchKey     "paper-scupltors" , "bas-reliefs-sculpture" .
+        rdf:type         skos:Concept;
+        rdfs:label       "Sculpture"@en;
+        skos:altLabel    "Paper scupltors."@en , "Bas-reliefs (sculpture)"@en;
+        skos:broader     <https://dkglab.github.io/ns/artists-books/construction/category/process-technique>;
+        skos:exactMatch  <http://vocab.getty.edu/aat/300047090>;
+        skos:inScheme    ab:construction-methods;
+        skos:prefLabel   "Sculpture"@en;
+        ab:matchKey      "paper-scupltors" , "bas-reliefs-sculpture" .
 
 <https://dkglab.github.io/ns/artists-books/construction/screen-printing>
         rdf:type         skos:Concept;
@@ -1611,13 +1612,14 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
         ab:matchKey      "drypoint-printing-process" .
 
 <https://dkglab.github.io/ns/artists-books/construction/drawing>
-        rdf:type        skos:Concept;
-        rdfs:label      "Drawing"@en;
-        skos:altLabel   "Drawings."@en , "Drawings"@en , "Drawings (visual works)"@en , "Line drawings"@en , "Zeichnung"@en , "Tekeningen."@en , "Tekeningen"@en;
-        skos:broader    <https://dkglab.github.io/ns/artists-books/construction/category/process-technique>;
-        skos:inScheme   ab:construction-methods;
-        skos:prefLabel  "Drawing"@en;
-        ab:matchKey     "drawings" , "drawings-visual-works" , "line-drawings" , "zeichnung" , "tekeningen" .
+        rdf:type         skos:Concept;
+        rdfs:label       "Drawing"@en;
+        skos:altLabel    "Drawings."@en , "Drawings"@en , "Drawings (visual works)"@en , "Line drawings"@en , "Zeichnung"@en , "Tekeningen."@en , "Tekeningen"@en;
+        skos:broader     <https://dkglab.github.io/ns/artists-books/construction/category/process-technique>;
+        skos:exactMatch  <http://vocab.getty.edu/aat/300033973>;
+        skos:inScheme    ab:construction-methods;
+        skos:prefLabel   "Drawing"@en;
+        ab:matchKey      "drawings" , "drawings-visual-works" , "line-drawings" , "zeichnung" , "tekeningen" .
 
 <https://dkglab.github.io/ns/artists-books/construction/digital-printing>
         rdf:type        skos:Concept;
