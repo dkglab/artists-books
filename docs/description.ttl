@@ -12,9 +12,12 @@
 @prefix ab: <https://dkglab.github.io/ns/artists-books/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-ulan:500024159 rdfs:label "Ed Ruscha" .
-wd:Q18763908 rdfs:label "Stephen J. Bury" .
-wd:Q121300358 rdfs:label "The Cunningham Press" .
+ulan:500024159 rdfs:label "Ed Ruscha" ;
+    ab:agentKey "n50022260" .
+wd:Q18763908 rdfs:label "Stephen J. Bury" ;
+    ab:agentKey "n95044365" .
+wd:Q121300358 rdfs:label "The Cunningham Press" ;
+    ab:agentKey "cunningham-press" .
 wd:Q752681 rdfs:label "Alhambra, CA, USA" .
 aat:300192896 rdfs:label "offset lithographs" .
 wd:Q128302279 rdfs:label "gas station" .
@@ -23,15 +26,18 @@ aat:300192339 rdfs:label "sequences" .
 wd:Q111885808 rdfs:label "illustrated works" .
 aat:300054225 rdfs:label "photography (process)" .
 wd:Q18763908 rdfs:label "Stephen J. Bury" .
-wd:Q65034936 rdfs:label "Bernard Quaritch Ltd" .
+wd:Q65034936 rdfs:label "Bernard Quaritch Ltd" ;
+    ab:agentKey "bernard-quaritch-ltd" .
 wd:Q84 rdfs:label "London, UK" .
 wd:Q1062404 rdfs:label "artists' book" .
 wd:Q309 rdfs:label "history" .
 aat:300247962 rdfs:label "polychromy" .
 wd:Q1631107 rdfs:label "bibliography" .
 wd:Q13136 rdfs:label "reference work" .
-ulan:500098671 rdfs:label "Jerry McMillan" .
-wd:Q121300405 rdfs:label "Heavy Industry Publications" .
+ulan:500098671 rdfs:label "Jerry McMillan" ;
+    ab:agentKey "n82069457" .
+wd:Q121300405 rdfs:label "Heavy Industry Publications" ;
+    ab:agentKey "heavy-industry-publications" .
 wd:Q34006 rdfs:label "Hollywood, CA, USA" .
 wd:Q1333350 rdfs:label "album cover" .
 rel:bka rdfs:label "book artist" .
