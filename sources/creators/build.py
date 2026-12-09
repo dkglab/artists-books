@@ -30,6 +30,9 @@ Clustering (union-find over field occurrences):
      it; then an undated one joins the single other agent with that name. None
      -> it stays a local agent of its own; several -> review, and it stays
      local.
+     A local personal agent whose name may be another form of an anchored
+     one's (same surname, one forename a prefix of the other, birth years not
+     contradicting) is reported as possible-variant (#180); it changes nothing.
   4. decisions.csv: `merge` (a, b) unions the agents holding two keys;
      `separate` (a) exempts a heading: key from rule 2, or a name: key from
      rule 3; `label`
@@ -189,6 +192,84 @@ class UF:
             self.p[max(a, b)] = min(a, b)
 
 
+def name_parts(heading):
+    """(surname key, forename key) of an inverted personal heading, else None:
+    ('king', 'ronald') from 'King, Ronald, 1932-'."""
+    name = split_dates(heading)[0]
+    if "," not in name:
+        return None
+    sn, fn = (fold(p) for p in name.split(",", 1))
+    return (sn, fn) if sn and fn else None
+
+
+def possible_variants(agents, key_occ, lc_rec, find):
+    """`possible-variant` review rows (#180): a local personal agent (no LC,
+    VIAF or ISNI) whose name may be another form of an anchored agent's -- same
+    surname, one forename a prefix of the other ("Ed"/"Edward", "F."/"François",
+    "Mark"/"Mark (Artist)") -- and whose birth years don't contradict it. The
+    name keys differ, so rule 3 never compares them. Each pair is one row; a
+    `merge` settles it by joining them, a `distinct` by recording that they are
+    different people. Corporate names aren't compared."""
+    def names_years(a):
+        names, years = set(), set()
+        heads = [o["clean"] for o in a["occ"] if o["personal"]]
+        if a["lcId"]:
+            heads.append(lc_rec.get(a["lcId"], {}).get("label", ""))
+        for h in heads:
+            p = name_parts(h)
+            if p:
+                names.add(p)
+        for o in a["occ"]:
+            if o["personal"] and o["headingKey"]:
+                years.add(o["headingKey"].rsplit(":", 1)[1])
+        y = YEAR.search(split_dates(lc_rec.get(a["lcId"], {}).get("label", ""))[1])
+        if y:
+            years.add(y.group(0))
+        return names, years
+
+    anchored = collections.defaultdict(list)
+    local = []
+    for a in agents.values():
+        if not a["personal"]:
+            continue
+        names, years = names_years(a)
+        if a["lcId"] or a["viaf"] or a["isni"]:
+            for sn, fn in names:
+                anchored[sn].append((fn, a, years))
+        else:
+            local.append((a, names, years))
+
+    def decision_key(a):
+        """A key a decision can name this agent by: its name key if no other
+        agent holds it, else the field: key of one of its occurrences."""
+        for nk in sorted(a["nameKeys"]):
+            if {find(r) for r in key_occ[f"name:{nk}"]} == {a["root"]}:
+                return f"name:{nk}"
+        return a["occ"][0]["field"]
+
+    def works(a):
+        return f"{a['works']} work" + ("" if a["works"] == 1 else "s")
+
+    rows = []
+    for a, names, years in local:
+        seen = set()
+        for sn, fn in sorted(names):
+            for afn, b, byears in anchored.get(sn, []):
+                if b["agentKey"] in seen or b["agentKey"] in a["distinct"] or fn == afn:
+                    continue
+                if not (fn.startswith(afn) or afn.startswith(fn)):
+                    continue
+                if years and byears and not years & byears:
+                    continue
+                seen.add(b["agentKey"])
+                bkey = f"lc:{b['lcId']}" if b["lcId"] else (
+                    f"viaf:{b['viaf']}" if b["viaf"] else f"isni:{b['isni']}")
+                rows.append({"issue": "possible-variant", "key": decision_key(a),
+                             "detail": f"{a['label']} ({works(a)}) may be {bkey} "
+                                       f"{b['label']} ({works(b)})"})
+    return rows
+
+
 def main():
     occ = read(f"{D}/occurrences.csv")
     # The frozen id.loc.gov lookups (reconcile.py). A deprecated id is read as
@@ -263,6 +344,7 @@ def main():
         o["keys"] = [k.replace("lcId:", "lc:") for k in o["ids"]]
         o["keys"] += [f"heading:{o['headingKey']}"] if o["headingKey"] else []
         o["field"] = f"field:{o['source']}:{o['canonicalKey']}:{o['tag']}:{o['nameKey']}"
+        o["clean"] = clean
         o["label"] = clean
         whole = o["field"] in reject_fields
         kept = [] if whole else [k for k in o["ids"] if k not in reject_ids]
@@ -552,6 +634,7 @@ def main():
                         "lcId": lc_id, "viaf": viaf_id, "isni": isni_id,
                         "personal": any(o["personal"] for o in os_),
                         "nameKeys": {o["nameKey"] for o in os_},
+                        "root": root, "occ": os_,
                         "headings": " | ".join(sorted(collections.Counter(o["heading"] for o in os_))),
                         "occurrences": len(os_),
                         "works": len({(o["source"], o["canonicalKey"]) for o in os_})}
@@ -566,8 +649,10 @@ def main():
             continue
         aa["distinct"].add(ab["agentKey"])
         ab["distinct"].add(aa["agentKey"])
+    review += possible_variants(agents, key_occ, lc_rec, uf.find)
     for a in agents.values():
         a["distinctFrom"] = " ".join(sorted(a.pop("distinct")))
+        del a["root"], a["occ"]
 
     rows = {}
     for o in occ:
