@@ -81,9 +81,12 @@ YEAR = re.compile(r"\d{3,4}")
 # in $e: "Chen, Julie, artist", "Bytheriver, Marylee author", "Xu, Bing, 1955-
 # author", "Trautwein, Paul, author, book artist, printer" (#180). They follow
 # the construct queries' relator table (the personal-name terms of it). Only the
-# comma or space form is stripped. A parenthesized qualifier, as in "Wagner,
-# Mark (Artist)", can be LC's own authorized heading, where it tells namesakes
-# apart, so it stays.
+# comma or space form is stripped, and the space form only in lower case: a
+# capitalized word after a space is more likely a name ("Fisher, Mary Binder").
+# Further terms may follow with a comma, "and", "&" or "/" ("author &
+# illustrator", "author/illustrator"). A parenthesized qualifier, as in
+# "Wagner, Mark (Artist)", can be LC's own authorized heading, where it tells
+# namesakes apart, so it stays.
 ROLE_TERMS = sorted([
     "artist", "author", "publisher", "photographer", "book artist", "book designer",
     "illustrator", "editor", "printer", "translator", "papermaker", "contributor",
@@ -94,7 +97,9 @@ ROLE_TERMS = sorted([
     "cover designer", "calligrapher", "engraver",
 ], key=len, reverse=True)
 _ROLE = "(?:" + "|".join(re.escape(t) for t in ROLE_TERMS) + ")"
-ROLE_TAIL = re.compile(rf"(?:,\s*|\s+){_ROLE}(?:(?:,\s*|\s+and\s+|\s+){_ROLE})*\s*[.,]?\s*$", re.I)
+ROLE_TAIL = re.compile(
+    rf"(?:,\s*(?i:{_ROLE})|\s+{_ROLE})"
+    rf"(?:(?:,\s*|\s+(?i:and)\s+|\s*[&/]\s*|\s+)(?i:{_ROLE}))*\s*[.,]?\s*$")
 
 # Zotero creator type -> (LC relator code, relator term). The terms match the
 # ones the construct queries' relator table labels MARC $e roles with.
@@ -142,8 +147,7 @@ def strip_roles(heading):
 
 def personal_heading(tag, heading):
     """The heading build.py clusters a field on: role words stripped from a
-    personal (x00) heading, a corporate or meeting heading as it is, since
-    "Peter Koch, Printer" is an imprint's name."""
+    personal (x00) heading, a corporate or meeting heading as it is."""
     return strip_roles(heading) if tag.endswith("00") else heading
 
 
@@ -245,7 +249,10 @@ def possible_variants(agents, key_occ, lc_rec, find):
         for nk in sorted(a["nameKeys"]):
             if {find(r) for r in key_occ[f"name:{nk}"]} == {a["root"]}:
                 return f"name:{nk}"
-        return a["occ"][0]["field"]
+        for o in a["occ"]:
+            if {find(r) for r in key_occ[o["field"]]} == {a["root"]}:
+                return o["field"]
+        return ""
 
     def works(a):
         return f"{a['works']} work" + ("" if a["works"] == 1 else "s")

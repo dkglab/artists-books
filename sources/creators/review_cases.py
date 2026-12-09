@@ -152,7 +152,7 @@ def main():
         return ""
 
     def year_of(heading):
-        m = re.search(r"\d{4}", split_dates(heading)[1])
+        m = re.search(r"\d{4}", split_dates(strip_roles(heading))[1])
         return m.group(0) if m else ""
 
     cases, n_settled = [], 0

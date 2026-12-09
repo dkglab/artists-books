@@ -66,10 +66,16 @@ instead of in `$e` (#180): `Chen, Julie, artist`, `Bytheriver, Marylee author`,
 `Xu, Bing, 1955-`. The dates are read only after that, and the label too comes
 from the stripped heading. The terms are a closed list (`ROLE_TERMS` in
 `build.py`, the personal-name terms of the construct queries' relator table),
-and only the comma or space form is stripped. A parenthesized qualifier such
-as `Wagner, Mark (Artist)` can be LC's own authorized heading, where it tells
-namesakes apart, so it stays. Corporate headings are never stripped, because
-`Peter Koch, Printer` is an imprint's name. The stripping touches only the keys
+and only the comma or space form is stripped, the space form only in lower
+case, since a capitalized word after a space is more likely part of the name
+(`Fisher, Mary Binder`). Further terms may follow after a comma, `and`, `&` or
+`/`. A parenthesized qualifier such as `Wagner, Mark (Artist)` can be LC's own
+authorized heading, where it tells namesakes apart, so it stays. Only an
+inverted name is stripped (one with a comma before the role words), so `Peter
+Koch, Printer`, an imprint's name entered direct, keeps its last word; a press
+entered inverted in a 100 (`Koch, Peter, printer`) would lose it, and needs a
+`distinct` decision if that joins it to the person. Corporate and meeting
+headings are never stripped. The stripping touches only the keys
 and the label, never `name`, which must still match the queries' `?creator_name`
 (see *Join mechanics*).
 
@@ -245,7 +251,7 @@ person whose headings give *different* name keys, which #180 measured:
 | | before | after |
 |---|---|---|
 | agents | 6,214 | 6,183 |
-| headings with a role word stuck on (`, artist`, ` author`) split from their agent | 29 | 0 (stripped, joined) |
+| headings with a role word stuck on (`, artist`, ` author`) split from their agent | 30 (29 names) | 0 (stripped, joined) |
 | name-variant pairs (local vs anchored) reported | 0 | 26 `possible-variant` rows |
 
 Ruscha (`Ruscha, Ed, 1937-`, 7 works) was merged by hand into `n50022260`.
