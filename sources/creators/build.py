@@ -79,39 +79,43 @@ YEAR = re.compile(r"\d{3,4}")
 
 # Relator terms a cataloguer sometimes leaves in a personal heading itself, not
 # in $e: "Chen, Julie, artist", "Bytheriver, Marylee author", "Xu, Bing, 1955-
-# author", "Trautwein, Paul, author, book artist, printer" (#180). They follow
-# the construct queries' relator table (the personal-name terms of it). Only the
-# comma or space form is stripped, and the space form only in lower case: a
-# capitalized word after a space is more likely a name ("Fisher, Mary Binder").
-# Further terms may follow with a comma, "and", "&" or "/" ("author &
+# author", "Trautwein, Paul, author, book artist, printer" (#180). They are the
+# terms of the relator table sources/relators.csv (#183), less the ones with a
+# comma in them, which the separators below would split, and less
+# ROLE_EXCLUDED, plus ROLE_EXTRAS. ROLE_EXCLUDED are terms for a body or for
+# someone a work is merely about or belongs to, not a role a person writes into
+# their own heading; ROLE_EXTRAS are terms met in headings that no $e uses, so
+# the table has no code for them. Every term added to the table becomes a role
+# word here, changing the clustering keys, unless it is excluded.
+# Only the comma or space form is stripped, and the space form only in lower
+# case: a capitalized word after a space is more likely a name ("Fisher, Mary
+# Binder"). Further terms may follow with a comma, "and", "&" or "/" ("author &
 # illustrator", "author/illustrator"). A parenthesized qualifier, as in
 # "Wagner, Mark (Artist)", can be LC's own authorized heading, where it tells
 # namesakes apart, so it stays.
-ROLE_TERMS = sorted([
-    "artist", "author", "publisher", "photographer", "book artist", "book designer",
-    "illustrator", "editor", "printer", "translator", "papermaker", "contributor",
-    "writer of added text", "interviewer", "interviewee", "binder", "bookbinder",
-    "designer", "composer", "compiler", "book producer", "writer of introduction",
-    "writer of added commentary", "writer of supplementary textual content",
-    "curator", "typographer", "researcher", "printmaker", "organizer", "creator",
-    "cover designer", "calligrapher", "engraver",
-], key=len, reverse=True)
+RELATORS_CSV = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "relators.csv")
+with open(RELATORS_CSV, newline="", encoding="utf-8") as f:
+    RELATORS = {r["term"]: r["code"] for r in csv.DictReader(f)}
+ROLE_EXCLUDED = {"collector", "distributor", "honouree", "host institution",
+                 "issuing body", "sponsor"}
+ROLE_EXTRAS = {"bookbinder", "calligrapher", "engraver"}
+ROLE_TERMS = sorted({t for t in RELATORS if "," not in t} - ROLE_EXCLUDED | ROLE_EXTRAS,
+                    key=len, reverse=True)
 _ROLE = "(?:" + "|".join(re.escape(t) for t in ROLE_TERMS) + ")"
 ROLE_TAIL = re.compile(
     rf"(?:,\s*(?i:{_ROLE})|\s+{_ROLE})"
     rf"(?:(?:,\s*|\s+(?i:and)\s+|\s*[&/]\s*|\s+)(?i:{_ROLE}))*\s*[.,]?\s*$")
 
-# Zotero creator type -> (LC relator code, relator term). The terms match the
-# ones the construct queries' relator table labels MARC $e roles with.
+# Zotero creator type -> relator term. The term's LC relator code comes from
+# sources/relators.csv (#183), the one table the construct queries also map
+# MARC $e roles with, so a role reads the same whichever source credited it.
 ZOTERO_ROLES = {
-    "artist": ("art", "artist"), "author": ("aut", "author"),
-    "bookAuthor": ("aut", "author"), "creator": ("cre", "creator"),
-    "editor": ("edt", "editor"), "seriesEditor": ("edt", "editor"),
-    "contributor": ("ctb", "contributor"), "translator": ("trl", "translator"),
-    "organizer": ("orm", "organizer"), "sponsor": ("spn", "sponsor"),
-    "cosponsor": ("spn", "sponsor"), "interviewee": ("ive", "interviewee"),
-    "interviewer": ("ivr", "interviewer"), "composer": ("cmp", "composer"),
-    "commenter": ("wac", "writer of added commentary"),
+    "artist": "artist", "author": "author", "bookAuthor": "author",
+    "creator": "creator", "editor": "editor", "seriesEditor": "editor",
+    "contributor": "contributor", "translator": "translator",
+    "organizer": "organizer", "sponsor": "sponsor", "cosponsor": "sponsor",
+    "interviewee": "interviewee", "interviewer": "interviewer",
+    "composer": "composer", "commenter": "writer of added commentary",
 }
 # Creator types that make a Zotero creator a principal one -- the equivalent of
 # a MARC 1xx, emitted as bflc:PrimaryContribution so the book's cards credit it.
@@ -287,6 +291,9 @@ def main():
             lc_rec[r["lcId"]] = dict(lc_rec[r["replacedBy"]], lcId=r["replacedBy"])
     decisions = read(f"{D}/decisions.csv")
     review = []
+    missing = sorted(set(ZOTERO_ROLES.values()) - RELATORS.keys())
+    if missing:
+        sys.exit(f"sources/relators.csv has no code for Zotero role term(s): {', '.join(missing)}")
 
     # `reject` says an identifier is another person's: the MARC fields carrying
     # it credit an agent here but link the wrong authority (or one
@@ -739,7 +746,8 @@ def main():
         else:
             zstats["matched"] += 1
         a = agents[next(iter(cands))]
-        code, term = ZOTERO_ROLES.get(z["creatorType"], ("", ""))
+        term = ZOTERO_ROLES.get(z["creatorType"], "")
+        code = RELATORS.get(term, "")
         rows[("book", z["canonicalKey"], "zotero", nk, a["agentKey"])] = {
             "source": "book", "canonicalKey": z["canonicalKey"], "tag": "zotero",
             "name": nk, "agentKey": a["agentKey"], "agentUri": a["agentUri"], "label": a["label"],
