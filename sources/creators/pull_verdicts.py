@@ -23,7 +23,7 @@ A Wikidata case (#187) is decided the same way, with its own question:
     answered as above, and when they are more than one person, `owner` names
     the record whose person keeps `qid` (a `wikidata` row for it, which
     settles the group) or is "none" (a `wikidata` row with an empty QID for
-    each person, so nobody is linked). One person needs no row: the merged
+    each person and each record left unanswered, so nobody is linked). One person needs no row: the merged
     agent's ids find the QID by themselves;
   - `wikidata-conflict` (one record whose ids find several QIDs): `choice` is
     the QID it keeps, or "none", as one `wikidata` row.
@@ -97,13 +97,23 @@ def rows_for(case, v, warnings):
         for q in reps[i + 1:]:
             out.append({"action": "distinct", "a": dkey[p], "b": dkey[q], "note": note})
     if v.get("kind") == "wikidata-shared" and len(order) > 1:
-        owner, qid = v.get("owner"), v.get("qid") or ""
-        if owner == "none":
+        owner = v.get("owner")
+        # The case id is "wd-shared-<QID>"; a verdict's own qid must agree.
+        qid = v.get("qid") or case.removeprefix("wd-shared-")
+        if not re.fullmatch(r"Q[1-9]\d*", qid) or not case.endswith(f"-{qid}"):
+            warnings.append(f"{case}: verdict's QID {qid!r} is not the case's, no wikidata row")
+        elif owner == "none":
+            # Every record, answered or not: a record left at "?" would
+            # otherwise keep its claim, and as the last claimant get the QID.
             out += [{"action": "wikidata", "a": dkey[p], "b": "", "note": note} for p in reps]
+            out += [{"action": "wikidata", "a": dkey[a["key"]], "b": "", "note": note}
+                    for a in agents if a["key"] not in person and dkey[a["key"]]]
         elif owner in person and dkey.get(person[owner]):
             out.append({"action": "wikidata", "a": dkey[person[owner]], "b": qid, "note": note})
         else:
             warnings.append(f"{case}: no record chosen to keep {qid}, no wikidata row")
+    if v.get("kind") == "wikidata-shared" and not out:
+        warnings.append(f"{case}: decided, but no records answered, no rows")
     places = v.get("places") or {}
     for book, choice in sorted((v.get("zotero") or {}).items()):
         if choice in ("?", "", None):

@@ -10,7 +10,8 @@ verdict is meant to become rows in decisions.csv (merge, distinct, place).
 
 It also writes review.csv's Wikidata cases (#187): `wikidata-shared` (one QID
 found for several agents) and `wikidata-conflict` (one agent whose ids find
-several QIDs), each agent with the ids that found each QID in wikidata.csv.
+several QIDs), each agent with the ids that found each QID (authority.csv's
+wikidataFound).
 Their verdicts become merge/distinct/wikidata rows.
 
 A name drops off once it is settled: every pair of its agents is recorded as
@@ -18,7 +19,7 @@ A name drops off once it is settled: every pair of its agents is recorded as
 unplaced. Merges make a name drop off by themselves, by leaving one agent.
 
 Pure local read: agents.csv, authority.csv, occurrences.csv, lc-viaf.csv,
-zotero-creators.csv, review.csv, wikidata.csv, the two canonical CSVs, both MARC record
+zotero-creators.csv, review.csv, the two canonical CSVs, both MARC record
 directories (for 245 $c) and, when the site has been built, web/site (to say
 which works have a page).
 
@@ -160,29 +161,13 @@ def main():
         m = re.search(r"\d{4}", split_dates(strip_roles(heading))[1])
         return m.group(0) if m else ""
 
-    # Each Wikidata QID that one of an agent's ids finds, with those ids: the
-    # MARC fields' LC ids, VIAFs, ISNIs and GND ids, and the VIAF and ISNI LC
-    # links each LC id to, as build.py looks them up (its rejected ids aside).
-    wd = collections.defaultdict(set)
-    wd_path = os.path.join(HERE, "wikidata.csv")
-    if os.path.exists(wd_path):
-        for r in read(wd_path):
-            wd[(r["property"], r["id"])].add(r["qid"])
-
-    def evidence(rows):
-        held = set()
-        for a in rows:
-            o = occ.get((a["source"], a["canonicalKey"], a["tag"], a["position"]), {})
-            for kind, col in (("lc", "lcId"), ("viaf", "viaf"), ("isni", "isni"), ("gnd", "gnd")):
-                held |= {(kind, v) for v in (o.get(col) or "").split(";") if v}
-        for kind, v in list(held):
-            if kind == "lc":
-                held |= {(f, lc[v][f]) for f in ("viaf", "isni") if lc.get(v, {}).get(f)}
-        found = collections.defaultdict(list)
-        for kind, v in sorted(held):
-            for q in wd.get((kind, v), ()):
-                found[q].append(f"{kind}:{v}")
-        return [{"qid": q, "via": via} for q, via in sorted(found.items())]
+    # Each Wikidata QID that one of an agent's ids finds, with those ids, as
+    # build.py found them (authority.csv's wikidataFound: rejected ids left
+    # out, a deprecated LC id read as its replacement's VIAF and ISNI).
+    def evidence(ak):
+        found = authority.get(ak, {}).get("wikidataFound") or ""
+        return [{"qid": q, "via": via} for q, *via in
+                (part.split() for part in found.split("; ") if part)]
 
     def agent_entry(ak, nk):
         """One agent as the page shows it: ids, headings, works and the MARC
@@ -229,7 +214,7 @@ def main():
             "lcReplacedBy": rec.get("replacedBy", ""),
             "headings": headings,
             "works": sorted(ws.values(), key=lambda w: (w["date"] or "9999", w["key"])),
-            "wikidata": evidence(rows),
+            "wikidata": evidence(ak),
         }
 
     cases, n_settled = [], 0
@@ -257,33 +242,43 @@ def main():
 
     # The Wikidata cases (#187): review.csv's wikidata-shared rows (one QID
     # found for several agents) and wikidata-conflict rows (one agent whose
-    # ids find several QIDs). build.py names an agent there by its LC, VIAF or
-    # ISNI key, else its agent key. A case drops off once decisions settle it,
-    # since build.py then writes no row for it.
-    by_akey = {}
-    for k, au in authority.items():
-        for prefix, f in (("lc", "lcId"), ("viaf", "viaf"), ("isni", "isni")):
-            if au.get(f):
-                by_akey.setdefault(f"{prefix}:{au[f]}", k)
-        by_akey.setdefault(k, k)
+    # ids find several QIDs). build.py names each agent by its agentKey. A
+    # case drops off once decisions settle it, since build.py then writes no
+    # row for it.
+    def shared_agents(detail):
+        """The agent keys of a wikidata-shared detail, "<key> <label> | ...".
+        A part starts an agent only if it is "<key> <that agent's label>", so
+        a label holding " | " stays whole; None if the detail doesn't parse."""
+        keys, rest = [], detail
+        while rest:
+            for i in [j for j in range(len(rest)) if rest.startswith(" | ", j)] + [len(rest)]:
+                k, _, label = rest[:i].partition(" ")
+                if k in authority and authority[k]["label"] == label:
+                    keys.append(k)
+                    rest = rest[i + 3:]
+                    break
+            else:
+                return None
+        return keys
+
     for r in read(os.path.join(HERE, "review.csv")):
         if r["issue"] == "wikidata-shared":
-            keys = [by_akey.get(part.split(" ", 1)[0]) for part in r["detail"].split(" | ")]
-            if None in keys:
-                print(f"warning: {r['key']}: an agent of {r['detail']!r} not found", file=sys.stderr)
+            keys = shared_agents(r["detail"])
+            if not keys:
+                print(f"warning: {r['key']}: agents of {r['detail']!r} not found", file=sys.stderr)
                 continue
             agents = [agent_entry(k, None) for k in keys]
             agents.sort(key=lambda a: (-len(a["works"]), a["key"]))
             cases.append({"id": f"wd-shared-{r['key']}", "kind": "wikidata-shared", "qid": r["key"],
                           "name": agents[0]["label"], "agents": agents, "unresolved": []})
         elif r["issue"] == "wikidata-conflict":
-            k = by_akey.get(r["key"])
-            if k is None:
+            if r["key"] not in authority:
                 print(f"warning: {r['key']}: agent not found", file=sys.stderr)
                 continue
-            a = agent_entry(k, None)
+            a = agent_entry(r["key"], None)
+            # The QIDs build.py reported, "Q1 (lc+viaf); Q2 (isni)".
             cases.append({"id": f"wd-conflict-{a['key']}", "kind": "wikidata-conflict",
-                          "qids": [e["qid"] for e in a["wikidata"]],
+                          "qids": re.findall(r"(Q[1-9]\d*) \(", r["detail"]),
                           "name": a["label"], "agents": [a], "unresolved": []})
 
     with open(args.out, "w", encoding="utf-8") as fh:
