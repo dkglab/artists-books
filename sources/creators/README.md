@@ -65,7 +65,7 @@ instead of in `$e` (#180): `Chen, Julie, artist`, `Bytheriver, Marylee author`,
 `Xu, Bing, 1955- author` cluster as `Chen, Julie`, `Bytheriver, Marylee` and
 `Xu, Bing, 1955-`. The dates are read only after that, and the label too comes
 from the stripped heading. The terms are a closed list (`ROLE_TERMS` in
-`build.py`, the personal-name terms of the construct queries' relator table),
+`build.py`, the personal-name terms of the relator table `sources/relators.csv`),
 and only the comma or space form is stripped, the space form only in lower
 case, since a capitalized word after a space is more likely part of the name
 (`Fisher, Mary Binder`). Further terms may follow after a comma, `and`, `&` or

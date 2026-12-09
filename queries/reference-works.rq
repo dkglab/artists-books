@@ -290,49 +290,17 @@ WHERE {
          IF(BOUND(?creator) && STRENDS(?ctag, "11"), bf:Meeting, ?sentinel)) AS ?agentClass)
 
     # Map the relator term to its LC relator URI, falling back to a minted
-    # ab:role/ URI. Joined via FILTER on a separate key variable so an unbound
-    # ?role_term doesn't match every row. Keep this table in sync with the one
-    # in artists-books.rq.
+    # ab:role/ URI. The table is sources/relators.csv (#183), shared with
+    # artists-books.rq and sources/creators/build.py. Joined via FILTER on a
+    # separate key variable so an unbound ?role_term doesn't match every row.
     OPTIONAL {
-      VALUES (?relator_term ?relator) {
-        ("artist"                                       <http://id.loc.gov/vocabulary/relators/art>)
-        ("author"                                       <http://id.loc.gov/vocabulary/relators/aut>)
-        ("publisher"                                    <http://id.loc.gov/vocabulary/relators/pbl>)
-        ("photographer"                                 <http://id.loc.gov/vocabulary/relators/pht>)
-        ("book artist"                                  <http://id.loc.gov/vocabulary/relators/bka>)
-        ("book designer"                                <http://id.loc.gov/vocabulary/relators/bkd>)
-        ("illustrator"                                  <http://id.loc.gov/vocabulary/relators/ill>)
-        ("editor"                                       <http://id.loc.gov/vocabulary/relators/edt>)
-        ("printer"                                      <http://id.loc.gov/vocabulary/relators/prt>)
-        ("translator"                                   <http://id.loc.gov/vocabulary/relators/trl>)
-        ("host institution"                             <http://id.loc.gov/vocabulary/relators/his>)
-        ("papermaker"                                   <http://id.loc.gov/vocabulary/relators/ppm>)
-        ("issuing body"                                 <http://id.loc.gov/vocabulary/relators/isb>)
-        ("contributor"                                  <http://id.loc.gov/vocabulary/relators/ctb>)
-        ("writer of added text"                         <http://id.loc.gov/vocabulary/relators/wat>)
-        ("interviewer"                                  <http://id.loc.gov/vocabulary/relators/ivr>)
-        ("interviewee"                                  <http://id.loc.gov/vocabulary/relators/ive>)
-        ("binder"                                       <http://id.loc.gov/vocabulary/relators/bnd>)
-        ("designer"                                     <http://id.loc.gov/vocabulary/relators/dsr>)
-        ("composer"                                     <http://id.loc.gov/vocabulary/relators/cmp>)
-        ("compiler"                                     <http://id.loc.gov/vocabulary/relators/com>)
-        ("book producer"                                <http://id.loc.gov/vocabulary/relators/bkp>)
-        ("writer of introduction"                       <http://id.loc.gov/vocabulary/relators/win>)
-        ("writer of added commentary"                   <http://id.loc.gov/vocabulary/relators/wac>)
-        ("writer of supplementary textual content"      <http://id.loc.gov/vocabulary/relators/wst>)
-        ("curator"                                      <http://id.loc.gov/vocabulary/relators/cur>)
-        ("distributor"                                  <http://id.loc.gov/vocabulary/relators/dst>)
-        ("author of introduction, etc"                  <http://id.loc.gov/vocabulary/relators/aui>)
-        ("author of afterword, colophon, etc"           <http://id.loc.gov/vocabulary/relators/aft>)
-        ("typographer"                                  <http://id.loc.gov/vocabulary/relators/tyg>)
-        ("sponsor"                                      <http://id.loc.gov/vocabulary/relators/spn>)
-        ("researcher"                                   <http://id.loc.gov/vocabulary/relators/res>)
-        ("printmaker"                                   <http://id.loc.gov/vocabulary/relators/prm>)
-        ("organizer"                                    <http://id.loc.gov/vocabulary/relators/orm>)
-        ("honouree"                                     <http://id.loc.gov/vocabulary/relators/hnr>)
-        ("creator"                                      <http://id.loc.gov/vocabulary/relators/cre>)
-        ("cover designer"                               <http://id.loc.gov/vocabulary/relators/cov>)
-        ("collector"                                    <http://id.loc.gov/vocabulary/relators/col>)
+      {
+        SELECT ?relator_term ?relator WHERE {
+          SERVICE <x-sparql-anything:location=sources/relators.csv,csv.headers=true> {
+            ?relatorRow xyz:term ?relator_term ; xyz:code ?relator_code .
+          }
+          BIND(IRI(CONCAT("http://id.loc.gov/vocabulary/relators/", ?relator_code)) AS ?relator)
+        }
       }
       FILTER(?relator_term = ?role_term)
     }

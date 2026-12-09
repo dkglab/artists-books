@@ -21,7 +21,9 @@ provenance:
   canonical `artists-books.csv` and `reference-works.csv` (the deduplicated
   lib 1 ∪ 2 ∪ 3 lists), the frozen `citations.ttl`, and the hand-kept
   `languages.csv` (LC language code → label, the labels of the MARC 008/041
-  languages and the Zotero language strings normalized onto them, #144), plus loose external
+  languages and the Zotero language strings normalized onto them, #144) and
+  `relators.csv` (MARC `$e` relator term → LC relator code, read by both
+  construct queries and by `creators/build.py`, #183), plus loose external
   reference data (the JSTOR collection dumps and `google_books_ids.csv`) and the
   regeneration `Makefile`.
 

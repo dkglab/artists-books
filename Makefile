@@ -64,11 +64,13 @@ graph/%.ttl: queries/%.rq | tools/sparql-anything/sparql-anything.jar
 # The concept URIs it emits resolve against sources/construction-methods.ttl,
 # sources/subject-terms.ttl and sources/image-view-types.ttl, which Fuseki loads
 # separately. Creator identity comes from sources/creators/agents.csv (#170),
-# the corpus-wide authority join table both construct queries read.
+# the corpus-wide authority join table both construct queries read, and their
+# roles from sources/relators.csv (#183), the one MARC $e relator table.
 graph/artists-books.ttl: \
 sources/artists-books.csv \
 $(wildcard sources/marc/artists-books-marc/*.xml) \
 sources/creators/agents.csv \
+sources/relators.csv \
 sources/construction/occurrences.csv \
 sources/construction/decisions.csv \
 sources/subjects/occurrences.csv \
@@ -81,7 +83,8 @@ sources/ssid-media.csv
 graph/reference-works.ttl: \
 sources/reference-works.csv \
 $(wildcard sources/marc/reference-works-marc/*.xml) \
-sources/creators/agents.csv
+sources/creators/agents.csv \
+sources/relators.csv
 
 # The publication statement of both tracks (#21): one query over both
 # canonical lists and both MARC directories, so the MARC 264/260 + 008 reading
