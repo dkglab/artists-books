@@ -203,7 +203,11 @@ h3 { font-size: 1.25rem; margin: 2rem 0 1rem; }
 .ref-list li { margin-bottom: 2.5rem; font-size: 1.5rem; }
 .ref-list .subtitle { display: block; }
 .ref-list .ref-meta { display: block; margin-top: .25rem; font-size: 1rem; color: var(--muted); }
-.ref-list .cites { display: inline-block; margin-top: .75rem; text-decoration: none; }
+/* display: block, not a <br> after the block .ref-meta (which opened a blank
+   line above the link): a small top margin keeps the count with its own entry,
+   well inside the li's 2.5rem gap to the next one (#182). width: fit-content
+   keeps the link's hit area to its text. */
+.ref-list .cites { display: block; width: fit-content; margin-top: .375rem; text-decoration: none; }
 .ref-list .cites:hover { text-decoration: underline; }
 
 /* --- Term lists (subjects, construction methods) ----------------------- */

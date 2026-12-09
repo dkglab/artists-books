@@ -247,6 +247,7 @@ flowchart TD
     cmttl["sources/construction-methods.ttl"]
     smttl["sources/subject-terms.ttl"]
     ivttl["sources/image-view-types.ttl"]
+    abttl & refttl & pubttl & citttl & cmttl & smttl & ivttl -.-> sortrq
 
     abttl --> fuseki[["Apache Fuseki<br/>(SPARQL endpoint)"]]
     refttl --> fuseki
@@ -255,6 +256,8 @@ flowchart TD
     cmttl -->|"loaded as-is (no query)"| fuseki
     smttl -->|"loaded as-is (no query)"| fuseki
     ivttl -->|"loaded as-is (no query)"| fuseki
+    sortrq{{"sort-keys.rq<br/>(arq CONSTRUCT over the seven files)"}} --> sortttl["graph/sort-keys.ttl"]
+    sortttl --> fuseki
 
     fuseki --> snowman{{"Snowman<br/>(SELECT queries + Go templates)"}}
     selects["web/queries/*.rq"] --> snowman
@@ -265,8 +268,8 @@ flowchart TD
     class site output;
 ```
 
-Fuseki merges the three constructed graphs, the frozen citations, and the three
-SKOS schemes into a single dataset, so the web SELECT queries join across all of
+Fuseki merges the three constructed graphs, the frozen citations, the three
+SKOS schemes and the sort keys into a single dataset, so the web SELECT queries join across all of
 them without any per-graph plumbing — a book page resolves the reference works
 that cite it, the construction/subject concepts its headings map to, and the
 label for what its image depicts, all from one endpoint.

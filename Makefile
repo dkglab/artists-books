@@ -8,7 +8,7 @@ START_FUSEKI ?= true
 .DELETE_ON_ERROR:
 .DEFAULT_GOAL := all
 
-all: graph/artists-books.ttl graph/reference-works.ttl graph/publications.ttl web/site/index.html
+all: graph/artists-books.ttl graph/reference-works.ttl graph/publications.ttl graph/sort-keys.ttl web/site/index.html
 
 clean:
 	rm -rf graph site .snowman web/site web/.snowman
@@ -93,17 +93,30 @@ sources/dates/decisions.csv \
 $(wildcard sources/marc/artists-books-marc/*.xml) \
 $(wildcard sources/marc/reference-works-marc/*.xml)
 
-# sources/citations.ttl is a committed frozen graph (issue #82, task 3) — no
-# recipe; Fuseki loads it alongside the two constructed graphs, so the site
-# rebuilds when it changes.
-web/site/index.html: \
+# The sort keys (#182) are computed from the graphs themselves, not from the
+# sources: queries/sort-keys.rq runs with arq over the files Fuseki loads and
+# gives every labelled node an ab:sortKey, the one copy of the folding the
+# index pages order by. This explicit rule overrides the SPARQL-Anything
+# pattern rule above.
+SORT_KEY_INPUTS := \
 graph/artists-books.ttl \
 graph/reference-works.ttl \
 graph/publications.ttl \
 sources/citations.ttl \
 sources/construction-methods.ttl \
 sources/subject-terms.ttl \
-sources/image-view-types.ttl \
+sources/image-view-types.ttl
+
+graph/sort-keys.ttl: queries/sort-keys.rq $(SORT_KEY_INPUTS) | tools/jena/bin/riot
+	@mkdir -p graph
+	./tools/jena/bin/arq --query $< --results=TTL $(addprefix --data ,$(SORT_KEY_INPUTS)) > $@
+
+# sources/citations.ttl is a committed frozen graph (issue #82, task 3) — no
+# recipe; Fuseki loads it alongside the two constructed graphs, so the site
+# rebuilds when it changes.
+web/site/index.html: \
+$(SORT_KEY_INPUTS) \
+graph/sort-keys.ttl \
 $(wildcard web/*.yaml) \
 $(wildcard web/queries/*.rq) \
 $(wildcard web/templates/*.html) \

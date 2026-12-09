@@ -51,6 +51,11 @@ ab:agentKey a rdf:Property ;
     rdfs:domain bf:Agent ;
     rdfs:range xsd:string .
 
+ab:sortKey a rdf:Property ;
+    rdfs:label "sort key" ;
+    rdfs:comment "The key an index orders a node by: its label (skos:prefLabel, else rdfs:label) lower-cased, with leading characters that are neither letters nor digits removed and Latin accents folded to their base letters, so that \"<Usus>, typography, and artists' books\" files under U and \"Álvarez\" among the A's. Compare keys by plain code point, not by a locale collation, which would ignore spaces and so lose word-by-word order. Computed for every labelled node by queries/sort-keys.rq into graph/sort-keys.ttl." ;
+    rdfs:range xsd:string .
+
 ab:Citation a rdfs:Class ;
     rdfs:label "Citation" ;
     rdfs:comment "A citation is a relationship between an Artist's Book and a Reference Book."  .
