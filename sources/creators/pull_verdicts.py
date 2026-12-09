@@ -18,6 +18,15 @@ A decided verdict becomes:
     "Can't tell" are left out, so the case stays on the page);
   - `place` for each Zotero-only book: credited to the chosen record, or to
     nobody ("none").
+A Wikidata case (#187) is decided the same way, with its own question:
+  - `wikidata-shared` (one QID found for several records): the records are
+    answered as above, and when they are more than one person, `owner` names
+    the record whose person keeps `qid` (a `wikidata` row for it, which
+    settles the group) or is "none" (a `wikidata` row with an empty QID for
+    each person, so nobody is linked). One person needs no row: the merged
+    agent's ids find the QID by themselves;
+  - `wikidata-conflict` (one record whose ids find several QIDs): `choice` is
+    the QID it keeps, or "none", as one `wikidata` row.
 An unsure verdict writes no rows; its note is printed.
 
 Each row's note is "[review-page <case>] <reviewer's note>". Rows with that
@@ -51,6 +60,17 @@ def rows_for(case, v, warnings):
     notes = (v.get("notes") or "").strip()
     note = f"[review-page {case}] {notes}".strip()
     agents = v.get("agents") or []
+    if v.get("kind") == "wikidata-conflict":
+        choice = v.get("choice")
+        a = agents[0] if agents else {}
+        if not a.get("decisionKey"):
+            warnings.append(f"{case}: record has no decision key, skipped")
+            return []
+        if choice != "none" and not re.fullmatch(r"Q[1-9]\d*", choice or ""):
+            warnings.append(f"{case}: no QID chosen, skipped")
+            return []
+        return [{"action": "wikidata", "a": a["decisionKey"],
+                 "b": "" if choice == "none" else choice, "note": note}]
     dkey = {a["key"]: a.get("decisionKey") or "" for a in agents}
     for a in agents:
         if not dkey[a["key"]]:
@@ -76,6 +96,14 @@ def rows_for(case, v, warnings):
     for i, p in enumerate(reps):
         for q in reps[i + 1:]:
             out.append({"action": "distinct", "a": dkey[p], "b": dkey[q], "note": note})
+    if v.get("kind") == "wikidata-shared" and len(order) > 1:
+        owner, qid = v.get("owner"), v.get("qid") or ""
+        if owner == "none":
+            out += [{"action": "wikidata", "a": dkey[p], "b": "", "note": note} for p in reps]
+        elif owner in person and dkey.get(person[owner]):
+            out.append({"action": "wikidata", "a": dkey[person[owner]], "b": qid, "note": note})
+        else:
+            warnings.append(f"{case}: no record chosen to keep {qid}, no wikidata row")
     places = v.get("places") or {}
     for book, choice in sorted((v.get("zotero") or {}).items()):
         if choice in ("?", "", None):

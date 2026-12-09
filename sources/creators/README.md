@@ -227,6 +227,20 @@ page once it is settled. A merge settles it by leaving one agent, and so do
 Zotero credit of the name is still unplaced. "Can't tell" writes no row, so
 that name stays on the page.
 
+The page also carries the Wikidata cases from `review.csv` (#187), with the
+ids that found each QID:
+
+- **One Wikidata item, several records** (`wikidata-shared`). The records are
+  answered like a name's. If they are one person, the verdict is a `merge`
+  and the merged agent finds the QID by itself. If they are several, the
+  reviewer also picks the record that keeps the QID, which becomes a
+  `wikidata` row (or "none of them", an empty-QID `wikidata` row for each),
+  next to the `distinct` rows.
+- **One record, several Wikidata items** (`wikidata-conflict`). The reviewer
+  picks the item that is this person, or none, as one `wikidata` row.
+
+Either case leaves the page when `build.py` stops reporting it.
+
 ```sh
 python3 sources/creators/review_cases.py --out cases.json   # after make creators/agents.csv
 ```

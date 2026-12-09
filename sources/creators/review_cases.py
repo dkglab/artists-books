@@ -8,12 +8,17 @@ matches the name but that build.py could not place (review.csv's
 ambiguous-zotero rows). The review page reads this as cases.json; a reviewer's
 verdict is meant to become rows in decisions.csv (merge, distinct, place).
 
+It also writes review.csv's Wikidata cases (#187): `wikidata-shared` (one QID
+found for several agents) and `wikidata-conflict` (one agent whose ids find
+several QIDs), each agent with the ids that found each QID in wikidata.csv.
+Their verdicts become merge/distinct/wikidata rows.
+
 A name drops off once it is settled: every pair of its agents is recorded as
 `distinct` (authority.csv's distinctFrom) and no Zotero credit of it is still
 unplaced. Merges make a name drop off by themselves, by leaving one agent.
 
 Pure local read: agents.csv, authority.csv, occurrences.csv, lc-viaf.csv,
-zotero-creators.csv, review.csv, the two canonical CSVs, both MARC record
+zotero-creators.csv, review.csv, wikidata.csv, the two canonical CSVs, both MARC record
 directories (for 245 $c) and, when the site has been built, web/site (to say
 which works have a page).
 
@@ -155,6 +160,78 @@ def main():
         m = re.search(r"\d{4}", split_dates(strip_roles(heading))[1])
         return m.group(0) if m else ""
 
+    # Each Wikidata QID that one of an agent's ids finds, with those ids: the
+    # MARC fields' LC ids, VIAFs, ISNIs and GND ids, and the VIAF and ISNI LC
+    # links each LC id to, as build.py looks them up (its rejected ids aside).
+    wd = collections.defaultdict(set)
+    wd_path = os.path.join(HERE, "wikidata.csv")
+    if os.path.exists(wd_path):
+        for r in read(wd_path):
+            wd[(r["property"], r["id"])].add(r["qid"])
+
+    def evidence(rows):
+        held = set()
+        for a in rows:
+            o = occ.get((a["source"], a["canonicalKey"], a["tag"], a["position"]), {})
+            for kind, col in (("lc", "lcId"), ("viaf", "viaf"), ("isni", "isni"), ("gnd", "gnd")):
+                held |= {(kind, v) for v in (o.get(col) or "").split(";") if v}
+        for kind, v in list(held):
+            if kind == "lc":
+                held |= {(f, lc[v][f]) for f in ("viaf", "isni") if lc.get(v, {}).get(f)}
+        found = collections.defaultdict(list)
+        for kind, v in sorted(held):
+            for q in wd.get((kind, v), ()):
+                found[q].append(f"{kind}:{v}")
+        return [{"qid": q, "via": via} for q, via in sorted(found.items())]
+
+    def agent_entry(ak, nk):
+        """One agent as the page shows it: ids, headings, works and the MARC
+        fields that credit it there. nk is the case's name key, for the Zotero
+        name shown on a Zotero credit; None shows none."""
+        au = authority.get(ak, {})
+        lc_id = au.get("lcId", "")
+        rec = lc.get(lc_id, {})
+        rows = [a for a in agents_rows if a["agentKey"] == ak]
+        ws = {}
+        for a in rows:
+            w = ws.setdefault((a["source"], a["canonicalKey"]),
+                              dict(work(a["source"], a["canonicalKey"]),
+                                   zotero=False, fields=[]))
+            if a["tag"] == "zotero":
+                w["zotero"] = True
+                z = zotero_name(a["canonicalKey"], nk) if nk else None
+                if z:
+                    w["zoteroName"] = f"{split_dates(z['firstName'])[0]} {z['lastName']}".strip()
+                continue
+            o = occ.get((a["source"], a["canonicalKey"], a["tag"], a["position"]), {})
+            w["fields"].append({"tag": a["tag"], "heading": o.get("heading", a["name"]),
+                                "role": o.get("role", ""), "lcId": o.get("lcId", ""),
+                                "viaf": o.get("viaf", "")})
+        fields = [(a["source"], a["canonicalKey"], a["tag"],
+                   occ.get((a["source"], a["canonicalKey"], a["tag"], a["position"]), {}).get("heading", a["name"]))
+                  for a in rows if a["tag"] != "zotero"]
+        headings = [h for h in au.get("headings", "").split(" | ") if h]
+        # A heading whose dates LC's record doesn't carry: the catalogue
+        # linked a dated heading to an undated (or differently dated) LC
+        # record, so the id may not be the person the heading names.
+        notes = []
+        if rec.get("label"):
+            lc_year = year_of(rec["label"])
+            for h in headings:
+                if year_of(h) and year_of(h) != lc_year:
+                    notes.append(f"Catalogued as \u201c{h}\u201d, but LC's heading for "
+                                 f"{lc_id} is \u201c{rec['label']}\u201d.")
+        return {
+            "key": ak, "decisionKey": decision_key(au, fields), "notes": notes, "label": au.get("label", rows[0]["label"] if rows else ak),
+            "uri": au.get("agentUri", rows[0]["agentUri"] if rows else ""),
+            "lcId": lc_id, "viaf": au.get("viaf", ""), "isni": au.get("isni", ""),
+            "lcLabel": rec.get("label", ""), "lcStatus": rec.get("status", ""),
+            "lcReplacedBy": rec.get("replacedBy", ""),
+            "headings": headings,
+            "works": sorted(ws.values(), key=lambda w: (w["date"] or "9999", w["key"])),
+            "wikidata": evidence(rows),
+        }
+
     cases, n_settled = [], 0
     for nk, keys in sorted(by_name.items()):
         if len(keys) < 2:
@@ -162,50 +239,7 @@ def main():
         if settled(nk, keys):
             n_settled += 1
             continue
-        agents = []
-        for ak in keys:
-            au = authority.get(ak, {})
-            lc_id = au.get("lcId", "")
-            rec = lc.get(lc_id, {})
-            rows = [a for a in agents_rows if a["agentKey"] == ak]
-            ws = {}
-            for a in rows:
-                w = ws.setdefault((a["source"], a["canonicalKey"]),
-                                  dict(work(a["source"], a["canonicalKey"]),
-                                       zotero=False, fields=[]))
-                if a["tag"] == "zotero":
-                    w["zotero"] = True
-                    z = zotero_name(a["canonicalKey"], nk)
-                    if z:
-                        w["zoteroName"] = f"{split_dates(z['firstName'])[0]} {z['lastName']}".strip()
-                    continue
-                o = occ.get((a["source"], a["canonicalKey"], a["tag"], a["position"]), {})
-                w["fields"].append({"tag": a["tag"], "heading": o.get("heading", a["name"]),
-                                    "role": o.get("role", ""), "lcId": o.get("lcId", ""),
-                                    "viaf": o.get("viaf", "")})
-            fields = [(a["source"], a["canonicalKey"], a["tag"],
-                       occ.get((a["source"], a["canonicalKey"], a["tag"], a["position"]), {}).get("heading", a["name"]))
-                      for a in rows if a["tag"] != "zotero"]
-            headings = [h for h in au.get("headings", "").split(" | ") if h]
-            # A heading whose dates LC's record doesn't carry: the catalogue
-            # linked a dated heading to an undated (or differently dated) LC
-            # record, so the id may not be the person the heading names.
-            notes = []
-            if rec.get("label"):
-                lc_year = year_of(rec["label"])
-                for h in headings:
-                    if year_of(h) and year_of(h) != lc_year:
-                        notes.append(f"Catalogued as \u201c{h}\u201d, but LC's heading for "
-                                     f"{lc_id} is \u201c{rec['label']}\u201d.")
-            agents.append({
-                "key": ak, "decisionKey": decision_key(au, fields), "notes": notes, "label": au.get("label", rows[0]["label"] if rows else ak),
-                "uri": au.get("agentUri", rows[0]["agentUri"] if rows else ""),
-                "lcId": lc_id, "viaf": au.get("viaf", ""), "isni": au.get("isni", ""),
-                "lcLabel": rec.get("label", ""), "lcStatus": rec.get("status", ""),
-                "lcReplacedBy": rec.get("replacedBy", ""),
-                "headings": headings,
-                "works": sorted(ws.values(), key=lambda w: (w["date"] or "9999", w["key"])),
-            })
+        agents = [agent_entry(ak, nk) for ak in keys]
         # Record 1 is the anchor: the agent credited on the most works.
         agents.sort(key=lambda a: (-len(a["works"]), a["key"]))
         unresolved = []
@@ -217,13 +251,46 @@ def main():
             w["zoteroName"] = (f"{split_dates(z['firstName'])[0]} {z['lastName']}".strip()
                                if z else "")
             unresolved.append(w)
-        cases.append({"id": nk, "name": display[nk], "agents": agents,
+        cases.append({"id": nk, "kind": "name", "name": display[nk], "agents": agents,
                       "unresolved": unresolved})
+    n_names = len(cases)
+
+    # The Wikidata cases (#187): review.csv's wikidata-shared rows (one QID
+    # found for several agents) and wikidata-conflict rows (one agent whose
+    # ids find several QIDs). build.py names an agent there by its LC, VIAF or
+    # ISNI key, else its agent key. A case drops off once decisions settle it,
+    # since build.py then writes no row for it.
+    by_akey = {}
+    for k, au in authority.items():
+        for prefix, f in (("lc", "lcId"), ("viaf", "viaf"), ("isni", "isni")):
+            if au.get(f):
+                by_akey.setdefault(f"{prefix}:{au[f]}", k)
+        by_akey.setdefault(k, k)
+    for r in read(os.path.join(HERE, "review.csv")):
+        if r["issue"] == "wikidata-shared":
+            keys = [by_akey.get(part.split(" ", 1)[0]) for part in r["detail"].split(" | ")]
+            if None in keys:
+                print(f"warning: {r['key']}: an agent of {r['detail']!r} not found", file=sys.stderr)
+                continue
+            agents = [agent_entry(k, None) for k in keys]
+            agents.sort(key=lambda a: (-len(a["works"]), a["key"]))
+            cases.append({"id": f"wd-shared-{r['key']}", "kind": "wikidata-shared", "qid": r["key"],
+                          "name": agents[0]["label"], "agents": agents, "unresolved": []})
+        elif r["issue"] == "wikidata-conflict":
+            k = by_akey.get(r["key"])
+            if k is None:
+                print(f"warning: {r['key']}: agent not found", file=sys.stderr)
+                continue
+            a = agent_entry(k, None)
+            cases.append({"id": f"wd-conflict-{a['key']}", "kind": "wikidata-conflict",
+                          "qids": [e["qid"] for e in a["wikidata"]],
+                          "name": a["label"], "agents": [a], "unresolved": []})
 
     with open(args.out, "w", encoding="utf-8") as fh:
         json.dump({"generated": datetime.date.today().isoformat(), "cases": cases},
                   fh, ensure_ascii=False, indent=1)
-    print(f"{len(cases)} cases -> {args.out} ({n_settled} settled names left out)")
+    print(f"{len(cases)} cases -> {args.out} ({n_names} names, {n_settled} settled names "
+          f"left out; {len(cases) - n_names} Wikidata)")
 
 
 if __name__ == "__main__":
