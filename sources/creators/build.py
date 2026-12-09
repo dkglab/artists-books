@@ -79,23 +79,21 @@ YEAR = re.compile(r"\d{3,4}")
 
 # Relator terms a cataloguer sometimes leaves in a personal heading itself, not
 # in $e: "Chen, Julie, artist", "Bytheriver, Marylee author", "Xu, Bing, 1955-
-# author", "Trautwein, Paul, author, book artist, printer" (#180). They follow
-# the relator table sources/relators.csv (the personal-name terms of it). Only the
-# comma or space form is stripped, and the space form only in lower case: a
-# capitalized word after a space is more likely a name ("Fisher, Mary Binder").
-# Further terms may follow with a comma, "and", "&" or "/" ("author &
+# author", "Trautwein, Paul, author, book artist, printer" (#180). They are the
+# terms of the relator table sources/relators.csv (#183), less the ones with a
+# comma in them, which the separators below would split, plus ROLE_EXTRAS:
+# terms met in headings that no $e uses, so the table has no code for them.
+# Only the comma or space form is stripped, and the space form only in lower
+# case: a capitalized word after a space is more likely a name ("Fisher, Mary
+# Binder"). Further terms may follow with a comma, "and", "&" or "/" ("author &
 # illustrator", "author/illustrator"). A parenthesized qualifier, as in
 # "Wagner, Mark (Artist)", can be LC's own authorized heading, where it tells
 # namesakes apart, so it stays.
-ROLE_TERMS = sorted([
-    "artist", "author", "publisher", "photographer", "book artist", "book designer",
-    "illustrator", "editor", "printer", "translator", "papermaker", "contributor",
-    "writer of added text", "interviewer", "interviewee", "binder", "bookbinder",
-    "designer", "composer", "compiler", "book producer", "writer of introduction",
-    "writer of added commentary", "writer of supplementary textual content",
-    "curator", "typographer", "researcher", "printmaker", "organizer", "creator",
-    "cover designer", "calligrapher", "engraver",
-], key=len, reverse=True)
+RELATORS_CSV = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "relators.csv")
+ROLE_EXTRAS = ["bookbinder", "calligrapher", "engraver"]
+with open(RELATORS_CSV, newline="", encoding="utf-8") as f:
+    ROLE_TERMS = sorted({r["term"] for r in csv.DictReader(f) if "," not in r["term"]}
+                        | set(ROLE_EXTRAS), key=len, reverse=True)
 _ROLE = "(?:" + "|".join(re.escape(t) for t in ROLE_TERMS) + ")"
 ROLE_TAIL = re.compile(
     rf"(?:,\s*(?i:{_ROLE})|\s+{_ROLE})"
