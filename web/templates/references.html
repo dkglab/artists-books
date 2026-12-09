@@ -33,7 +33,7 @@
     {{- if and $credit .date }} · {{ end }}{{ with .date }}{{ . }}{{ end -}}
   </span>
   {{- end }}
-  <br><a class="cites arrow" href="/reference/{{ .itemKey }}">{{ .citationCount }} artists' books cited</a>
+  <a class="cites arrow" href="/reference/{{ .itemKey }}">{{ .citationCount }} artists' books cited</a>
 </li>
 {{- end }}
 </ol>

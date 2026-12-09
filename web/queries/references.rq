@@ -63,6 +63,10 @@ WHERE {
     a ab:ReferenceWork ;
     rdfs:label ?title ;
     ab:itemKey ?itemKey ;
+    # The sort key (#182), from queries/sort-keys.rq: the title lower-cased,
+    # leading punctuation dropped and accents folded, so "<Usus>, typography,
+    # and artists' books" files under U rather than ahead of every letter.
+    ab:sortKey ?sortKey ;
     .
 
   # Creators from MARC 1xx (primary) and 7xx (other), as in artists-books.rq.
@@ -314,5 +318,7 @@ WHERE {
 
   BIND(COALESCE(?citedBookLabel, ?citedBookKey) AS ?citedTitle)
 }
-GROUP BY ?reference ?title ?itemKey ?publisher ?place ?imprints ?imprint ?date ?language
-ORDER BY LCASE(?title)
+GROUP BY ?reference ?title ?itemKey ?sortKey ?publisher ?place ?imprints ?imprint ?date ?language
+# Plain code-point order on the folded key; the item key breaks ties between
+# identically titled works, keeping the build deterministic.
+ORDER BY ?sortKey ?itemKey
