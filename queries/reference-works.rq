@@ -121,7 +121,7 @@ WHERE {
              (SAMPLE(?control_number_raw) AS ?control_number)
              (SAMPLE(?control_source_raw) AS ?control_source)
              (SAMPLE(?oclc035_x) AS ?oclc035)
-             (SAMPLE(?name_x)  AS ?creator_name)
+             (SAMPLE(?position_x) AS ?field_position)
       WHERE {
         SERVICE <x-sparql-anything:location=sources/marc/reference-works-marc/> {
           fxe:properties fxe:archive.matches ".*\\.xml" .
@@ -194,6 +194,9 @@ WHERE {
                 ?record fx:anySlot ?df .
                 ?df a marc:datafield ; xyz:tag ?ctag .
                 FILTER(?ctag IN ("100", "110", "111", "700", "710", "711"))
+                # The field's slot under the record: its position, which
+                # finds it in agents.csv (#184; see ?position_x below).
+                ?record ?cslot ?df .
                 # A $t makes it a name/title entry for a related work, whose
                 # $a is that work's creator, not this one's (#32) -- unless
                 # ind2 is 2, an analytical entry for a work this one contains.
@@ -213,10 +216,9 @@ WHERE {
                 ) AS ?contributionType
               )
 
-              # $a — name. Strip trailing cataloguing punctuation.
-              ?df fx:anySlot ?sfa .
-              ?sfa xyz:code "a" ; rdf:_1 ?name_raw .
-              BIND(REPLACE(?name_raw, "^\\s+|[\\s.,;:/]+$", "") AS ?name_x)
+              # A creator field without a $a names nobody; mine.py skips it
+              # too. Who it names comes from agents.csv, found by position.
+              FILTER EXISTS { ?df fx:anySlot ?sfa . ?sfa xyz:code "a" . }
 
               # $e — relator term (role), lower-cased to match the lookup table.
               OPTIONAL {
@@ -227,6 +229,9 @@ WHERE {
             }
           }  # end inner per-record SERVICE
         }  # end folder-listing SERVICE
+        # The creator field's position from its rdf:_N slot, as in
+        # artists-books.rq (#184). Bound outside the SERVICEs.
+        BIND(STRAFTER(STR(?cslot), "#_") AS ?position_x)
       }
       GROUP BY ?canonical_key ?df ?ctag ?role_term ?contributionType
     }
@@ -263,15 +268,15 @@ WHERE {
     # artists-books.rq reads (sources/creators/agents.csv, rows with source
     # "reference"), so a person who both made a book in the collection and
     # wrote about artists' books is one node with one label across the two
-    # graphs. Joined on shared variables inside a sub-SELECT so the CSV is read
-    # once and hash-joined. All unbound for a row with no creator field.
+    # graphs. Joined on shared variables -- the record, tag and field position
+    # (#184) -- inside a sub-SELECT so the CSV is read once and hash-joined. All unbound for a row with no creator field.
     OPTIONAL {
-      SELECT ?canonical_key ?ctag ?creator_name ?creator ?creator_key ?creator_label WHERE {
+      SELECT ?canonical_key ?ctag ?field_position ?creator ?creator_key ?creator_label WHERE {
         SERVICE <x-sparql-anything:location=sources/creators/agents.csv,csv.headers=true> {
           ?agentRow xyz:source       "reference" ;
                     xyz:canonicalKey ?canonical_key ;
                     xyz:tag          ?ctag ;
-                    xyz:name         ?creator_name ;
+                    xyz:position     ?field_position ;
                     xyz:agentKey     ?creator_key ;
                     xyz:agentUri     ?agent_uri ;
                     xyz:label        ?creator_label .

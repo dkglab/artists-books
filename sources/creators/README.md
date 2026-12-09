@@ -21,12 +21,12 @@ Regenerate with `make -C sources <target>` (GNU Make ≥ 4.3).
 
 | File | Made by | What |
 |---|---|---|
-| `occurrences.csv` | `mine.py` | Every 100/110/111/700/710/711 field of both MARC directories, except those with a `$5` (one institution's copy: signer, inscriber, former owner, donor, its named collection; #145): source (`book`/`reference`), canonical key, tag, the `$a` exactly as the queries see it (`name`), full heading, dates, and its LC id / VIAF / ISNI / GND / WorldCat Entity ids. `work` marks a name/title field (`$t`, #32): `contained` for ind2 2 (the record contains the work, and its creator is credited on the record), `related` otherwise (the creator made only the related work, and is credited on it, not on the record). |
+| `occurrences.csv` | `mine.py` | Every 100/110/111/700/710/711 field of both MARC directories, except those with a `$5` (one institution's copy: signer, inscriber, former owner, donor, its named collection; #145): source (`book`/`reference`), canonical key, tag, the field's `position` in its record (#184, see *Join mechanics*), the `$a` with trailing punctuation stripped (`name`), full heading, dates, and its LC id / VIAF / ISNI / GND / WorldCat Entity ids. `work` marks a name/title field (`$t`, #32): `contained` for ind2 2 (the record contains the work, and its creator is credited on the record), `related` otherwise (the creator made only the related work, and is credited on it, not on the record). |
 | `zotero-creators.csv` | `mine.py` | The structured Zotero creators (last, first, single-field mode, creator type) of every canonical artists' book. |
 | `lc-viaf.csv` | `reconcile.py` | **Frozen** id.loc.gov lookup per LC id: VIAF, ISNI, authorized label, and the successor of a deprecated id. External and resumable, like the MARC harvest; committed. |
 | `decisions.csv` | a person | Hand overrides (below). Not generated. |
 | `authority.csv` | `build.py` | One row per resolved agent: key, URI, label, ids, work/occurrence counts, every heading seen. For reading and review. |
-| `agents.csv` | `build.py` | **The join table both construct queries read**: `(source, canonicalKey, tag, name) → agentKey, agentUri, label`, plus `tag = zotero` rows for the fallback. |
+| `agents.csv` | `build.py` | **The join table both construct queries read**: `(source, canonicalKey, tag, position) → agentKey, agentUri, label` (with `name` for reading), plus `tag = zotero` rows for the fallback. |
 | `review.csv` | `build.py` | What the rules declined to decide. |
 
 `mine.py` reads the MARC directories, `zotero.sqlite` and `artists-books.csv`,
@@ -79,8 +79,7 @@ Koch, Printer`, an imprint's name entered direct, keeps its last word; a press
 entered inverted in a 100 (`Koch, Peter, printer`) would lose it, and needs a
 `distinct` decision if that joins it to the person. Corporate and meeting
 headings are never stripped. The stripping touches only the keys
-and the label, never `name`, which must still match the queries' `?creator_name`
-(see *Join mechanics*).
+and the label, never `name`.
 
 **URI**: VIAF (LC's current one when the agent has an LC id — VIAF renumbers
 merged clusters, so a MARC `$1` can be stale), else ISNI, else
@@ -221,16 +220,20 @@ field. These hand rows carry no
 
 ## Join mechanics
 
-The queries join `agents.csv` on `?canonical_key ?ctag ?creator_name` inside a
-sub-SELECT (one CSV read, hash join — see `docs/QUERY-PERFORMANCE.md`).
-`name` must therefore be byte-identical to the query's `?creator_name`.
-`mine.py`'s `query_name()` mirrors the queries' cleanup of `$a` (strip leading
-whitespace and trailing cataloguing punctuation). Before SPARQL-Anything 1.3.0
-it also had to mirror a reader bug — each text chunk was trimmed and an entity
-split the chunks, so `Peter &amp; Donna Thomas` reached SPARQL as
-`Peter&Donna Thomas` — but 1.3.0 reads the text intact.
-A record with two same-tag fields that share `$a` but differ in `$b`/`$d`
-(`Scripps College` / `Scripps College. Press`) joins both agents.
+The queries join `agents.csv` on `?canonical_key ?ctag ?field_position` inside
+a sub-SELECT (one CSV read, hash join — see `docs/QUERY-PERFORMANCE.md`).
+`position` is the field's place among its record's child elements, counted
+from 1 with the leader and control fields included and whitespace ignored:
+`mine.py` counts it with `enumerate(record, 1)`, and the queries read it from
+the field's `rdf:_N` slot under the record (`?record ?cslot ?df`, the number
+taken from the slot IRI outside the SERVICE). The two were checked equal on
+every creator field of both directories (#184). Joining on position rather
+than on the cleaned `$a` means no name cleanup has to be copied between
+Python and SPARQL, and two same-tag fields that share `$a` but differ in
+`$b` (`Scripps College` / `Scripps College. Press`) each get their own agent;
+the old name join gave both fields both agents, and so crossed their roles.
+The positions change whenever a record is re-harvested, so `occurrences.csv`
+and `agents.csv` must be rebuilt with it, as they already had to be.
 
 ## Results (at #170)
 

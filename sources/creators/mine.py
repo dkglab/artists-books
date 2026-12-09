@@ -10,9 +10,13 @@ sources/creators/occurrences.csv with the identifiers it carries:
   source        book | reference -- which MARC directory / construct query
   canonicalKey  the record's 999 $a
   tag           the MARC tag
-  name          $a with trailing cataloguing punctuation stripped, *exactly* as
-                the construct queries compute ?creator_name -- it is half of the
-                join key they use to look the field up in agents.csv
+  position      the field's position among the record's child elements,
+                counting from 1 with the leader and control fields included
+                (#184). It is exactly the rdf:_N slot SPARQL-Anything gives the
+                field under the record, so the construct queries look the field
+                up in agents.csv on (canonicalKey, tag, position)
+  name          $a with leading whitespace and trailing cataloguing
+                punctuation stripped
   heading       $a $b $c $q $d joined, trailing punctuation tidied: the field's
                 full heading, e.g. "Drucker, Johanna, 1952-"
   dates         $d (personal names only), tidied
@@ -53,18 +57,11 @@ DIRS = [("book", "sources/marc/artists-books-marc"),
         ("reference", "sources/marc/reference-works-marc")]
 
 
-def query_name(raw):
-    """The string the construct queries see as ?creator_name, so agents.csv can
-    be joined on it exactly: the queries' REPLACE(?name_raw,
-    "^\\s+|[\\s.,;:/]+$", ""). (Java's \\s is ASCII whitespace only, so the
-    class is spelled out: Python's \\s would also eat NBSP.)
-
-    Before SPARQL-Anything 1.3.0 the XML reader trimmed each text chunk, and an
-    entity reference split the chunks, so "Peter &amp; Donna Thomas" arrived as
-    "Peter&Donna Thomas" and this function had to mirror that. 1.3.0 reads the
-    text intact."""
-    ws = " \t\n\x0B\f\r"
-    return re.sub(f"^[{ws}]+|[{ws}.,;:/]+$", "", raw)
+def clean_name(raw):
+    """$a with leading whitespace and trailing cataloguing punctuation stripped.
+    Only a label for the field now: the construct queries find a field in
+    agents.csv by its position (#184), not by this string."""
+    return re.sub(r"^\s+|[\s.,;:/]+$", "", raw)
 
 
 def tidy(s):
@@ -103,7 +100,12 @@ def main():
                                 key = (sf.text or "").strip()
                 if not key:
                     continue
-                for df in rec.findall(NS + "datafield"):
+                # Position among the record's child elements, from 1: the
+                # leader and control fields count, whitespace doesn't. This is
+                # the rdf:_N slot the queries read (#184).
+                for pos, df in enumerate(rec, 1):
+                    if df.tag != NS + "datafield":
+                        continue
                     tag = df.get("tag")
                     if tag not in TAGS:
                         continue
@@ -168,14 +170,15 @@ def main():
                         "source": source,
                         "canonicalKey": key,
                         "tag": tag,
-                        "name": query_name(a[0]),
+                        "position": pos,
+                        "name": clean_name(a[0]),
                         "heading": tidy(head),
                         "dates": " ".join(dates),
                         **{k: ";".join(sorted(v)) for k, v in rec_ids.items()},
                         "role": ";".join(roles),
                         "work": ("contained" if df.get("ind2") == "2" else "related") if is_work else "",
                     })
-    fields = ["source", "canonicalKey", "tag", "name", "heading", "dates",
+    fields = ["source", "canonicalKey", "tag", "position", "name", "heading", "dates",
               "lcId", "viaf", "isni", "gnd", "wcEntity", "role", "work"]
     with open(out, "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=fields, lineterminator="\n")
