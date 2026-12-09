@@ -81,8 +81,12 @@ YEAR = re.compile(r"\d{3,4}")
 # in $e: "Chen, Julie, artist", "Bytheriver, Marylee author", "Xu, Bing, 1955-
 # author", "Trautwein, Paul, author, book artist, printer" (#180). They are the
 # terms of the relator table sources/relators.csv (#183), less the ones with a
-# comma in them, which the separators below would split, plus ROLE_EXTRAS:
-# terms met in headings that no $e uses, so the table has no code for them.
+# comma in them, which the separators below would split, and less
+# ROLE_EXCLUDED, plus ROLE_EXTRAS. ROLE_EXCLUDED are terms for a body or for
+# someone a work is merely about or belongs to, not a role a person writes into
+# their own heading; ROLE_EXTRAS are terms met in headings that no $e uses, so
+# the table has no code for them. Every term added to the table becomes a role
+# word here, changing the clustering keys, unless it is excluded.
 # Only the comma or space form is stripped, and the space form only in lower
 # case: a capitalized word after a space is more likely a name ("Fisher, Mary
 # Binder"). Further terms may follow with a comma, "and", "&" or "/" ("author &
@@ -90,10 +94,13 @@ YEAR = re.compile(r"\d{3,4}")
 # "Wagner, Mark (Artist)", can be LC's own authorized heading, where it tells
 # namesakes apart, so it stays.
 RELATORS_CSV = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "relators.csv")
-ROLE_EXTRAS = ["bookbinder", "calligrapher", "engraver"]
 with open(RELATORS_CSV, newline="", encoding="utf-8") as f:
-    ROLE_TERMS = sorted({r["term"] for r in csv.DictReader(f) if "," not in r["term"]}
-                        | set(ROLE_EXTRAS), key=len, reverse=True)
+    RELATORS = {r["term"]: r["code"] for r in csv.DictReader(f)}
+ROLE_EXCLUDED = {"collector", "distributor", "honouree", "host institution",
+                 "issuing body", "sponsor"}
+ROLE_EXTRAS = {"bookbinder", "calligrapher", "engraver"}
+ROLE_TERMS = sorted({t for t in RELATORS if "," not in t} - ROLE_EXCLUDED | ROLE_EXTRAS,
+                    key=len, reverse=True)
 _ROLE = "(?:" + "|".join(re.escape(t) for t in ROLE_TERMS) + ")"
 ROLE_TAIL = re.compile(
     rf"(?:,\s*(?i:{_ROLE})|\s+{_ROLE})"
@@ -284,8 +291,7 @@ def main():
             lc_rec[r["lcId"]] = dict(lc_rec[r["replacedBy"]], lcId=r["replacedBy"])
     decisions = read(f"{D}/decisions.csv")
     review = []
-    relators = {r["term"]: r["code"] for r in read("sources/relators.csv")}
-    missing = sorted(set(ZOTERO_ROLES.values()) - relators.keys())
+    missing = sorted(set(ZOTERO_ROLES.values()) - RELATORS.keys())
     if missing:
         sys.exit(f"sources/relators.csv has no code for Zotero role term(s): {', '.join(missing)}")
 
@@ -741,7 +747,7 @@ def main():
             zstats["matched"] += 1
         a = agents[next(iter(cands))]
         term = ZOTERO_ROLES.get(z["creatorType"], "")
-        code = relators.get(term, "")
+        code = RELATORS.get(term, "")
         rows[("book", z["canonicalKey"], "zotero", nk, a["agentKey"])] = {
             "source": "book", "canonicalKey": z["canonicalKey"], "tag": "zotero",
             "name": nk, "agentKey": a["agentKey"], "agentUri": a["agentUri"], "label": a["label"],

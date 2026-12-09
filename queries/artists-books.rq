@@ -1025,8 +1025,9 @@ WHERE {
 
     # Map the relator term to its LC relator URI, from the one relator table
     # sources/relators.csv (term,code; #183), which reference-works.rq and
-    # sources/creators/build.py read too. The lookup binds its own key variable (?relator_term) and joins via FILTER
-    # rather than sharing ?role_term directly: a shared variable would match
+    # sources/creators/build.py read too. The lookup binds its own key
+    # variable (?relator_term) and joins via FILTER rather than sharing
+    # ?role_term directly: a shared variable would match
     # every row of the table when ?role_term is unbound (creator field with no
     # $e), exploding into all relators. Terms without a confident code (e.g.
     # "sponsoring body", "poet") fall back to a minted ab:role/ URI so no role
