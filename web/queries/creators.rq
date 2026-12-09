@@ -58,7 +58,8 @@ WHERE {
   # SAMPLE (and COUNT) skip unbound rows. A branch with no rows for an agent
   # leaves its list and count unbound, which the template's {{ with }} hides.
   #
-  # Within each branch an ordered SELECT sorts the works by title:
+  # Within each branch an ordered SELECT sorts the works by title, on the
+  # title's ab:sortKey (#182; leading punctuation dropped, accents folded):
   # GROUP_CONCAT keeps its input order, and only a scope *below* the grouping
   # can be ordered (item key breaks ties between identically titled works,
   # keeping the build deterministic).
@@ -97,7 +98,8 @@ WHERE {
               # GROUP_CONCAT, which an unbound row would. Tidy its separator away.
               BIND(REPLACE(REPLACE(?rolesRaw, "(, ){2,}", ", "), "^, |, $", "") AS ?roles)
               ?book ab:itemKey ?bookKey ;
-                    rdfs:label ?title .
+                    rdfs:label ?title ;
+                    ab:sortKey ?titleSortKey .
 
               # Card details for each book. Creators and the imprint are aggregated per
               # book in their own subqueries so a book with two primary creators (or two
@@ -165,7 +167,7 @@ WHERE {
                      COALESCE(?roles, "")
                    ) AS ?bookToken)
             }
-            ORDER BY LCASE(?title) ?bookKey
+            ORDER BY ?titleSortKey ?bookKey
           }
         }
         GROUP BY ?creator
@@ -201,7 +203,8 @@ WHERE {
                           ab:cites/ab:itemKey ?citedBookKey .
               }
               ?ref ab:itemKey ?refKey ;
-                   rdfs:label ?refTitle .
+                   rdfs:label ?refTitle ;
+                   ab:sortKey ?refSortKey .
               OPTIONAL {
                 {
                   SELECT ?ref (SAMPLE(?d) AS ?refDate)
@@ -215,7 +218,7 @@ WHERE {
                      COALESCE(?roles, "")
                    ) AS ?refToken)
             }
-            ORDER BY LCASE(?refTitle) ?refKey
+            ORDER BY ?refSortKey ?refKey
           }
         }
         GROUP BY ?creator
