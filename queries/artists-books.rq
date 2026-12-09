@@ -1007,10 +1007,10 @@ WHERE {
     # build.py clusters every 1xx/7xx field of both MARC directories (shared
     # ids, identical dated headings, unambiguous names, a frozen id.loc.gov
     # reconciliation and hand decisions) and writes agents.csv: one row per
-    # creator field (record, tag, position) with the agent's URI (VIAF, else ISNI, else
-    # ab:creator/<lcId>, else ab:creator/<slug>), key and single preferred
-    # label. reference-works.rq reads the same file, so a creator shared with a
-    # reference work is one node.
+    # creator field (record, tag, position) with the agent's URI (VIAF, else
+    # ISNI, else ab:creator/<lcId>, else ab:creator/<slug>), key and single
+    # preferred label. reference-works.rq reads the same file, so a creator
+    # shared with a reference work is one node.
     #
     # The join is on shared variables -- ?canonical_key ?ctag ?field_position
     # -- inside a sub-SELECT, so the CSV is triplified once and hash-joined

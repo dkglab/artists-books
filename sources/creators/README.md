@@ -233,7 +233,15 @@ Python and SPARQL, and two same-tag fields that share `$a` but differ in
 `$b` (`Scripps College` / `Scripps College. Press`) each get their own agent;
 the old name join gave both fields both agents, and so crossed their roles.
 The positions change whenever a record is re-harvested, so `occurrences.csv`
-and `agents.csv` must be rebuilt with it, as they already had to be.
+and `agents.csv` must be rebuilt with it. Skipping that is now worse than it
+was: a stale name used to fail to join and drop the credit, but a stale
+position can land on another field with the same tag and credit the wrong
+agent, with no error. Two things guard against it. In `sources/Makefile`,
+`occurrences.csv` depends on every record file, so `make -C sources
+creators/agents.csv` reruns the mine after a re-harvest. And the top-level
+build runs `check_positions.py` before either graph is built: it re-mines
+the records (~2 s) and fails if the `(source, canonicalKey, tag, position,
+name)` rows in `agents.csv` differ from what the records give now.
 
 ## Results (at #170)
 

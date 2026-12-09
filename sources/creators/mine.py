@@ -85,8 +85,8 @@ def lc_id(value):
     return None
 
 
-def main():
-    out = sys.argv[1] if len(sys.argv) > 1 else "sources/creators/occurrences.csv"
+def mine_rows():
+    """One dict per creator-field occurrence of both MARC directories."""
     rows = []
     for source, d in DIRS:
         for path in sorted(glob.glob(os.path.join(d, "*.xml"))):
@@ -178,6 +178,12 @@ def main():
                         "role": ";".join(roles),
                         "work": ("contained" if df.get("ind2") == "2" else "related") if is_work else "",
                     })
+    return rows
+
+
+def main():
+    out = sys.argv[1] if len(sys.argv) > 1 else "sources/creators/occurrences.csv"
+    rows = mine_rows()
     fields = ["source", "canonicalKey", "tag", "position", "name", "heading", "dates",
               "lcId", "viaf", "isni", "gnd", "wcEntity", "role", "work"]
     with open(out, "w", newline="", encoding="utf-8") as fh:

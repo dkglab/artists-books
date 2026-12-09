@@ -269,7 +269,8 @@ WHERE {
     # "reference"), so a person who both made a book in the collection and
     # wrote about artists' books is one node with one label across the two
     # graphs. Joined on shared variables -- the record, tag and field position
-    # (#184) -- inside a sub-SELECT so the CSV is read once and hash-joined. All unbound for a row with no creator field.
+    # (#184) -- inside a sub-SELECT so the CSV is read once and hash-joined.
+    # All unbound for a row with no creator field.
     OPTIONAL {
       SELECT ?canonical_key ?ctag ?field_position ?creator ?creator_key ?creator_label WHERE {
         SERVICE <x-sparql-anything:location=sources/creators/agents.csv,csv.headers=true> {

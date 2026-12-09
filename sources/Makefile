@@ -296,11 +296,15 @@ subject-terms.ttl: subjects/build-scheme.rq subjects/decisions.csv subjects/occu
 #
 #   1. creators/occurrences.csv + creators/zotero-creators.csv -- every
 #      1xx/7xx field of both MARC directories with its identifiers, and the
-#      structured Zotero creators of every book. Pure local read; the MARC
-#      directories, zotero.sqlite and artists-books.csv are read but
+#      structured Zotero creators of every book. Pure local read. The record
+#      files of both MARC directories are prerequisites, because agents.csv
+#      is joined on each field's position in its record (#184): a stale
+#      position silently credits the wrong agent, not just drops a credit.
+#      They are listed file by file, so no harvest rule is triggered. The
+#      directories themselves, zotero.sqlite and artists-books.csv are
 #      deliberately NOT prerequisites (as for the mining targets above), so a
 #      rebuild here never triggers a re-harvest or a re-dedup. Rerun with -B
-#      after either changes.
+#      after a Zotero change.
 #   2. creators/lc-viaf.csv -- a frozen id.loc.gov lookup per LC id (VIAF,
 #      ISNI, authorized label, successor of a deprecated id). An external,
 #      resumable job like the MARC harvest: the script is order-only, so this
@@ -312,7 +316,8 @@ subject-terms.ttl: subjects/build-scheme.rq subjects/decisions.csv subjects/occu
 #      agents.csv is the join table both construct queries read. The Zotero
 #      fallback's role codes come from relators.csv (#183), the relator table
 #      the construct queries read too.
-creators/occurrences.csv creators/zotero-creators.csv &: creators/mine.py
+creators/occurrences.csv creators/zotero-creators.csv &: creators/mine.py \
+		$(wildcard marc/artists-books-marc/*.xml marc/reference-works-marc/*.xml)
 	cd .. && python3 sources/creators/mine.py
 
 creators/lc-viaf.csv: | creators/reconcile.py
