@@ -4,6 +4,7 @@ PREFIX fxe: <http://sparql.xyz/facade-x/engine/>
 PREFIX ab: <https://dkglab.github.io/ns/artists-books/>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
 PREFIX bf: <http://id.loc.gov/ontologies/bibframe/>
 PREFIX bflc: <http://id.loc.gov/ontologies/bflc/>
 PREFIX wd: <http://www.wikidata.org/entity/>
@@ -57,6 +58,7 @@ CONSTRUCT {
   ?creator a bf:Agent, ?agentClass ;
     rdfs:label ?creator_label ;
     ab:agentKey ?creator_key ;
+    owl:sameAs ?creator_wikidata ;
     .
 
   ?refISBN a bf:Identifier ;
@@ -272,7 +274,8 @@ WHERE {
     # (#184) -- inside a sub-SELECT so the CSV is read once and hash-joined.
     # All unbound for a row with no creator field.
     OPTIONAL {
-      SELECT ?canonical_key ?ctag ?field_position ?creator ?creator_key ?creator_label WHERE {
+      SELECT ?canonical_key ?ctag ?field_position ?creator ?creator_key ?creator_label
+             ?creator_wikidata WHERE {
         SERVICE <x-sparql-anything:location=sources/creators/agents.csv,csv.headers=true> {
           ?agentRow xyz:source       "reference" ;
                     xyz:canonicalKey ?canonical_key ;
@@ -281,8 +284,15 @@ WHERE {
                     xyz:agentKey     ?creator_key ;
                     xyz:agentUri     ?agent_uri ;
                     xyz:label        ?creator_label .
+          OPTIONAL { ?agentRow xyz:wikidata ?wd_id }
         }
         BIND(IRI(?agent_uri) AS ?creator)
+        # The agent's Wikidata item (#187), found by build.py from its LC id,
+        # VIAF, ISNI or GND id in the frozen sources/creators/wikidata.csv. The agent
+        # URI is the person (a VIAF or ISNI real-world-object URI, or our own
+        # ab:creator/), and so is a Wikidata entity, hence owl:sameAs. Empty
+        # cells arrive as "", so test the value.
+        BIND(IF(COALESCE(?wd_id, "") != "", IRI(CONCAT(STR(wd:), ?wd_id)), ?sentinel) AS ?creator_wikidata)
       }
     }
     BIND(IF(BOUND(?creator_key), fx:entity(ab:, "work/", ?canonical_key, "/contribution/", ?creator_key), ?sentinel) AS ?contribution)

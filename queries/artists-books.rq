@@ -5,6 +5,7 @@ PREFIX ab: <https://dkglab.github.io/ns/artists-books/>
 PREFIX dcterms: <http://purl.org/dc/terms/>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
 PREFIX bf: <http://id.loc.gov/ontologies/bibframe/>
 PREFIX bflc: <http://id.loc.gov/ontologies/bflc/>
 PREFIX wd: <http://www.wikidata.org/entity/>
@@ -104,6 +105,7 @@ CONSTRUCT {
   ?creator a bf:Agent, ?agentClass ;
     rdfs:label ?creator_label ;
     ab:agentKey ?creator_key ;
+    owl:sameAs ?creator_wikidata ;
     .
 
   # Zotero-creator fallback (#170): books with no MARC creator field.
@@ -115,6 +117,7 @@ CONSTRUCT {
   ?zoteroCreator a bf:Agent ;
     rdfs:label ?zotero_creator_label ;
     ab:agentKey ?z_key ;
+    owl:sameAs ?zotero_creator_wikidata ;
     .
 
   ?zoteroRole a bf:Role ;
@@ -1019,7 +1022,8 @@ WHERE {
     # no copy of any name cleanup, and two same-tag fields sharing an $a (e.g.
     # "Scripps College" and "Scripps College. Press") each find their own agent.
     OPTIONAL {
-      SELECT ?canonical_key ?ctag ?field_position ?creator ?creator_key ?creator_label WHERE {
+      SELECT ?canonical_key ?ctag ?field_position ?creator ?creator_key ?creator_label
+             ?creator_wikidata WHERE {
         SERVICE <x-sparql-anything:location=sources/creators/agents.csv,csv.headers=true> {
           ?agentRow xyz:source       "book" ;
                     xyz:canonicalKey ?canonical_key ;
@@ -1028,8 +1032,15 @@ WHERE {
                     xyz:agentKey     ?creator_key ;
                     xyz:agentUri     ?agent_uri ;
                     xyz:label        ?creator_label .
+          OPTIONAL { ?agentRow xyz:wikidata ?wd_id }
         }
         BIND(IRI(?agent_uri) AS ?creator)
+        # The agent's Wikidata item (#187), found by build.py from its LC id,
+        # VIAF, ISNI or GND id in the frozen sources/creators/wikidata.csv. The agent
+        # URI is the person (a VIAF or ISNI real-world-object URI, or our own
+        # ab:creator/), and so is a Wikidata entity, hence owl:sameAs. Empty
+        # cells arrive as "", so test the value.
+        BIND(IF(COALESCE(?wd_id, "") != "", IRI(CONCAT(STR(wd:), ?wd_id)), ?sentinel) AS ?creator_wikidata)
       }
     }
 
@@ -1177,7 +1188,7 @@ WHERE {
   # bflc:PrimaryContribution, the equivalent of a 1xx, so cards credit them.
   OPTIONAL {
     SELECT ?canonical_key ?zoteroContribution ?zoteroContributionType ?zoteroCreator
-           ?z_key ?zotero_creator_label ?zoteroRole ?zotero_role_term
+           ?z_key ?zotero_creator_label ?zotero_creator_wikidata ?zoteroRole ?zotero_role_term
     WHERE {
       SERVICE <x-sparql-anything:location=sources/creators/agents.csv,csv.headers=true> {
         ?zRow xyz:source       "book" ;
@@ -1189,7 +1200,9 @@ WHERE {
         OPTIONAL { ?zRow xyz:primary  ?z_primary }
         OPTIONAL { ?zRow xyz:roleUri  ?z_role_uri }
         OPTIONAL { ?zRow xyz:roleTerm ?z_role_term }
+        OPTIONAL { ?zRow xyz:wikidata ?z_wd_id }
       }
+      BIND(IF(COALESCE(?z_wd_id, "") != "", IRI(CONCAT(STR(wd:), ?z_wd_id)), ?sentinel) AS ?zotero_creator_wikidata)
       BIND(IF(COALESCE(?z_role_term, "") != "", ?z_role_term, ?sentinel) AS ?zotero_role_term)
       BIND(IRI(?z_uri) AS ?zoteroCreator)
       # Empty cells arrive as "" (no csv.null-string here), so test the value.
