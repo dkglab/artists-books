@@ -288,7 +288,7 @@ WHERE {
         }
         BIND(IRI(?agent_uri) AS ?creator)
         # The agent's Wikidata item (#187), found by build.py from its LC id,
-        # VIAF or ISNI in the frozen sources/creators/wikidata.csv. The agent
+        # VIAF, ISNI or GND id in the frozen sources/creators/wikidata.csv. The agent
         # URI is the person (a VIAF or ISNI real-world-object URI, or our own
         # ab:creator/), and so is a Wikidata entity, hence owl:sameAs. Empty
         # cells arrive as "", so test the value.

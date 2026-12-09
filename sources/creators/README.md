@@ -113,7 +113,8 @@ its name. It writes `wikidata-candidates.csv`: `candidate` rows (the agent has
 no QID) and `differs` rows (the agent has another). At #187, of 2,376
 reconciled creators, 859 agreed, 585 were candidates, 8 differed and 832 found
 no single agent. Copy a row worth keeping into `decisions.csv` as
-`wikidata,<decisionKey>,<QID>`.
+`wikidata,<decisionKey>,<reconciledQid>`. An agent whose creators were
+reconciled to several QIDs has one row per QID: keep one at most.
 
 **Zotero fallback.** A book with no MARC creator field is credited from its
 Zotero creators, matched by name key to an agent only when exactly one agent
@@ -168,7 +169,10 @@ wikidata,lc:n79007035,Q909,
 - `wikidata a Q…` — set the Wikidata QID of the agent holding `a`, overriding
   what its ids find, or settling a `wikidata-conflict`. An empty QID leaves the
   agent unlinked on purpose. In a `wikidata-shared` group, an agent with a
-  decision keeps its QID and the others lose theirs. Two `wikidata` rows that
+  decision keeps its QID and the others lose theirs, which settles the group
+  and drops its review row. Decisions giving one QID to several agents are
+  all kept but reported as `wikidata-decided-shared`, since `owl:sameAs` from
+  each then says they are one person. Two `wikidata` rows that
   disagree on one agent are reported as `conflicting-wikidata`, and it is left
   unlinked.
 - `distinct a b` — record that the agents holding `a` and `b` are different

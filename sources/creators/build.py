@@ -8,7 +8,7 @@ Reads
                                        VIAF, ISNI, authorized label, successor
                                        (reconcile.py; optional)
   sources/creators/wikidata.csv        frozen Wikidata lookups: LC id / VIAF /
-                                       ISNI -> QID (wikidata.py; optional)
+                                       ISNI / GND id -> QID (wikidata.py; optional)
   sources/creators/decisions.csv       hand overrides (optional)
 and writes
   sources/creators/authority.csv       one row per resolved agent
@@ -292,7 +292,7 @@ def wikidata_links(agents, decisions, decision_root, find, review):
     "decision".
 
     The QIDs come from the frozen wikidata.csv (wikidata.py), keyed by LC id,
-    VIAF and ISNI. An agent whose ids find several QIDs, and a QID that
+    VIAF, ISNI and GND id. An agent whose ids find several QIDs, and a QID that
     several agents' ids find, go to review.csv unlinked: either may be a
     cataloguing error on our side or a duplicate item on Wikidata's, and a
     wrong link would claim two people are one. `wikidata` (a, Q…) decisions
@@ -352,9 +352,16 @@ def wikidata_links(agents, decisions, decision_root, find, review):
     for q, roots in claims.items():
         if len(roots) < 2:
             continue
-        review.append({"issue": "wikidata-shared", "key": q,
-                       "detail": " | ".join(f"{akey(agents[r])} {agents[r]['label']}"
-                                            for r in sorted(roots, key=lambda r: agents[r]["agentKey"]))})
+        # A decision for one of the agents settles the group: it keeps the
+        # QID and the others lose it, with no review row. Decisions giving
+        # the same QID to several agents are kept, since a person made them,
+        # but reported, as owl:sameAs from both says the two are one person.
+        kept = [r for r in roots if r in decided]
+        if len(kept) != 1:
+            review.append({"issue": "wikidata-decided-shared" if kept else "wikidata-shared",
+                           "key": q,
+                           "detail": " | ".join(f"{akey(agents[r])} {agents[r]['label']}"
+                                                for r in sorted(roots, key=lambda r: agents[r]["agentKey"]))})
         for r in roots:
             if r not in decided:
                 agents[r]["wikidata"] = agents[r]["wikidataMatchedOn"] = ""

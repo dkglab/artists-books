@@ -12,8 +12,10 @@ words all found in the longer one's) is the match; none or several and the
 creator is counted as unplaced.
 
 Writes sources/creators/wikidata-candidates.csv, for review: one row per agent
-whose QID differs from the reconciled one (`differs`) or which has none
-(`candidate`). A row worth keeping becomes a decision:
+and reconciled QID that is not the agent's own, `differs` when the agent has
+another QID and `candidate` when it has none. An agent whose Zotero creators
+were reconciled to several QIDs gets a row for each, so pick one. A row worth
+keeping becomes a decision:
 
     wikidata,<key>,<QID>
 
@@ -81,7 +83,9 @@ def main():
         return field_key[a["agentKey"]]
 
     stats = collections.Counter()
-    found = collections.defaultdict(lambda: {"qids": set(), "ids": set(), "names": set()})
+    # agent -> reconciled QID -> the Zotero creators that gave it
+    found = collections.defaultdict(lambda: collections.defaultdict(
+        lambda: {"ids": set(), "names": set()}))
     for r in read(f"{Z}/all-creators-reconciled.csv"):
         q = r["wikidata identifiers"].strip()
         if not q:
@@ -97,30 +101,31 @@ def main():
         if len(matches) != 1:
             stats["no agent" if not matches else "several agents"] += 1
             continue
-        f = found[matches.pop()]
-        f["qids"].add(q)
+        f = found[matches.pop()][q]
         f["ids"].add(r["creatorID"])
         f["names"].add(r["name"])
 
     rows = []
-    for key, f in found.items():
+    for key, qids in found.items():
         a = authority[key]
-        if a["wikidata"] in f["qids"] and len(f["qids"]) == 1:
+        if a["wikidata"] in qids and len(qids) == 1:
             stats["agrees"] += 1
             continue
         status = "differs" if a["wikidata"] else "candidate"
         stats[status] += 1
-        rows.append({"status": status, "decisionKey": decision_key(a), "agentKey": key,
-                     "label": a["label"], "agentQid": a["wikidata"],
-                     "reconciledQid": ";".join(sorted(f["qids"])),
-                     "zoteroNames": " | ".join(sorted(f["names"])),
-                     "creatorIDs": ";".join(sorted(f["ids"], key=int))})
+        for q, f in sorted(qids.items()):
+            if q == a["wikidata"]:
+                continue
+            rows.append({"status": status, "decisionKey": decision_key(a), "agentKey": key,
+                         "label": a["label"], "agentQid": a["wikidata"], "reconciledQid": q,
+                         "zoteroNames": " | ".join(sorted(f["names"])),
+                         "creatorIDs": ";".join(sorted(f["ids"], key=int))})
 
     with open(OUT, "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0]) if rows else ["status"],
                            lineterminator="\n")
         w.writeheader()
-        w.writerows(sorted(rows, key=lambda r: (r["status"], r["label"])))
+        w.writerows(sorted(rows, key=lambda r: (r["status"], r["label"], r["reconciledQid"])))
     print(f"{dict(stats)}; {len(rows)} rows -> {OUT}", file=sys.stderr)
 
 
