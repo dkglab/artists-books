@@ -74,6 +74,25 @@ DATE_TAIL = re.compile(
     r"\d{1,2}(?:st|nd|rd|th) cent)\s*)?\d{3,4}\??(?:-\S*)?\)?\s*$", re.I)
 YEAR = re.compile(r"\d{3,4}")
 
+# Relator terms a cataloguer sometimes leaves in a personal heading itself, not
+# in $e: "Chen, Julie, artist", "Bytheriver, Marylee author", "Xu, Bing, 1955-
+# author", "Trautwein, Paul, author, book artist, printer" (#180). They follow
+# the construct queries' relator table (the personal-name terms of it). Only the
+# comma or space form is stripped. A parenthesized qualifier, as in "Wagner,
+# Mark (Artist)", can be LC's own authorized heading, where it tells namesakes
+# apart, so it stays.
+ROLE_TERMS = sorted([
+    "artist", "author", "publisher", "photographer", "book artist", "book designer",
+    "illustrator", "editor", "printer", "translator", "papermaker", "contributor",
+    "writer of added text", "interviewer", "interviewee", "binder", "bookbinder",
+    "designer", "composer", "compiler", "book producer", "writer of introduction",
+    "writer of added commentary", "writer of supplementary textual content",
+    "curator", "typographer", "researcher", "printmaker", "organizer", "creator",
+    "cover designer", "calligrapher", "engraver",
+], key=len, reverse=True)
+_ROLE = "(?:" + "|".join(re.escape(t) for t in ROLE_TERMS) + ")"
+ROLE_TAIL = re.compile(rf"(?:,\s*|\s+){_ROLE}(?:(?:,\s*|\s+and\s+|\s+){_ROLE})*\s*[.,]?\s*$", re.I)
+
 # Zotero creator type -> (LC relator code, relator term). The terms match the
 # ones the construct queries' relator table labels MARC $e roles with.
 ZOTERO_ROLES = {
@@ -108,11 +127,29 @@ def split_dates(heading):
     return heading[:m.start()].rstrip(" ,"), heading[m.start():].strip(" ,")
 
 
+def strip_roles(heading):
+    """A personal heading without relator terms stuck on its end: 'Chen, Julie'
+    from 'Chen, Julie, artist'. Only an inverted name (one with a comma left)
+    is stripped, so the forename is never mistaken for a role."""
+    m = ROLE_TAIL.search(heading)
+    if not m or "," not in heading[:m.start()]:
+        return heading
+    return heading[:m.start()].rstrip(" ,")
+
+
+def personal_heading(tag, heading):
+    """The heading build.py clusters a field on: role words stripped from a
+    personal (x00) heading, a corporate or meeting heading as it is, since
+    "Peter Koch, Printer" is an imprint's name."""
+    return strip_roles(heading) if tag.endswith("00") else heading
+
+
 def name_key(tag, heading):
     """The name key of one MARC field: a personal heading's name without its
-    dates, a corporate or meeting heading whole. review_cases.py uses it too,
-    so the field: keys it offers are the ones built here."""
-    return fold(split_dates(heading)[0] if tag.endswith("00") else heading)
+    dates or stuck-on role words, a corporate or meeting heading whole.
+    review_cases.py uses it too, so the field: keys it offers are the ones
+    built here."""
+    return fold(split_dates(strip_roles(heading))[0] if tag.endswith("00") else heading)
 
 
 def slug(s):
@@ -207,7 +244,10 @@ def main():
     for i, o in enumerate(occ):
         o["i"] = i
         o["personal"] = o["tag"].endswith("00")
-        dates = split_dates(o["heading"])[1] if o["personal"] else ""
+        # The heading with stuck-on role words stripped: its dates, keys and
+        # label are read from this, never from the raw heading (#180).
+        clean = personal_heading(o["tag"], o["heading"])
+        dates = split_dates(clean)[1] if o["personal"] else ""
         o["nameKey"] = name_key(o["tag"], o["heading"])
         year = YEAR.search(dates)
         o["headingKey"] = (f"{o['nameKey']}:{year.group(0)}" if year else "") if o["personal"] \
@@ -223,7 +263,7 @@ def main():
         o["keys"] = [k.replace("lcId:", "lc:") for k in o["ids"]]
         o["keys"] += [f"heading:{o['headingKey']}"] if o["headingKey"] else []
         o["field"] = f"field:{o['source']}:{o['canonicalKey']}:{o['tag']}:{o['nameKey']}"
-        o["label"] = o["heading"]
+        o["label"] = clean
         whole = o["field"] in reject_fields
         kept = [] if whole else [k for k in o["ids"] if k not in reject_ids]
         reject_used.update(k for k in o["ids"] if k in reject_ids)
@@ -237,7 +277,7 @@ def main():
         o["ids"] = kept
         if drop_dates:
             o["headingKey"] = ""
-            o["label"] = split_dates(o["heading"])[0]
+            o["label"] = split_dates(clean)[0]
         uf.find(("o", i))
     for d in decisions:
         k = reject_key(d["a"]) if d["action"] == "reject" else None

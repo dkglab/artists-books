@@ -58,6 +58,18 @@ Union-find over field occurrences:
 
 Name keys drop accents, case, punctuation and spacing, so `Di Palma`/`DiPalma`
 and `Van Abbe-Museum`/`Van Abbemuseum` meet; the letters must still agree.
+A personal heading first loses any relator terms a cataloguer left at its end
+instead of in `$e` (#180): `Chen, Julie, artist`, `Bytheriver, Marylee author`,
+`Xu, Bing, 1955- author` cluster as `Chen, Julie`, `Bytheriver, Marylee` and
+`Xu, Bing, 1955-`. The dates are read only after that, and the label too comes
+from the stripped heading. The terms are a closed list (`ROLE_TERMS` in
+`build.py`, the personal-name terms of the construct queries' relator table),
+and only the comma or space form is stripped. A parenthesized qualifier such
+as `Wagner, Mark (Artist)` can be LC's own authorized heading, where it tells
+namesakes apart, so it stays. Corporate headings are never stripped, because
+`Peter Koch, Printer` is an imprint's name. The stripping touches only the keys
+and the label, never `name`, which must still match the queries' `?creator_name`
+(see *Join mechanics*).
 
 **URI**: VIAF (LC's current one when the agent has an LC id — VIAF renumbers
 merged clusters, so a MARC `$1` can be stale), else ISNI, else

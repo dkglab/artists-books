@@ -30,7 +30,7 @@ import sys
 import xml.etree.ElementTree as ET
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from build import fold, name_key, split_dates  # the same keys build.py clusters on
+from build import fold, name_key, split_dates, strip_roles  # the same keys build.py clusters on
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SOURCES = os.path.dirname(HERE)
@@ -94,7 +94,7 @@ def main():
         o = occ.get((a["source"], a["canonicalKey"], a["tag"], a["name"]))
         if not o:
             continue
-        name_part, _dates = split_dates(o["heading"])
+        name_part, _dates = split_dates(strip_roles(o["heading"]))
         nk = fold(name_part)
         by_name[nk].add(a["agentKey"])
         display.setdefault(nk, name_part.rstrip(" ,."))
