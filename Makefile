@@ -70,6 +70,7 @@ graph/artists-books.ttl: \
 sources/artists-books.csv \
 $(wildcard sources/marc/artists-books-marc/*.xml) \
 sources/creators/agents.csv \
+graph/.agents-checked \
 sources/relators.csv \
 sources/construction/occurrences.csv \
 sources/construction/decisions.csv \
@@ -84,6 +85,7 @@ graph/reference-works.ttl: \
 sources/reference-works.csv \
 $(wildcard sources/marc/reference-works-marc/*.xml) \
 sources/creators/agents.csv \
+graph/.agents-checked \
 sources/relators.csv
 
 # The publication statement of both tracks (#21): one query over both
@@ -95,6 +97,24 @@ sources/reference-works.csv \
 sources/dates/decisions.csv \
 $(wildcard sources/marc/artists-books-marc/*.xml) \
 $(wildcard sources/marc/reference-works-marc/*.xml)
+
+# agents.csv is joined on each creator field's position in its record (#184),
+# and a re-harvest shifts positions. A stale agents.csv doesn't fail to join: a
+# shifted position can match another field with the same tag and credit the
+# wrong agent. This top-level build doesn't rebuild agents.csv itself (that
+# needs GNU Make >= 4.3, via sources/Makefile), so before either graph is built,
+# check_positions.py re-mines the records (~2 s) and fails if the table no
+# longer matches them. The stamp's mtime only saves rerunning the check; the
+# check itself looks at the files' contents, not their mtimes.
+graph/.agents-checked: \
+sources/creators/agents.csv \
+sources/creators/check_positions.py \
+sources/creators/mine.py \
+$(wildcard sources/marc/artists-books-marc/*.xml) \
+$(wildcard sources/marc/reference-works-marc/*.xml)
+	@mkdir -p graph
+	python3 sources/creators/check_positions.py
+	@touch $@
 
 # The sort keys (#182) are computed from the graphs themselves, not from the
 # sources: queries/sort-keys.rq runs with arq over the files Fuseki loads and

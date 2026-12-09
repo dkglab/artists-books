@@ -78,7 +78,7 @@ def main():
     lc = {r["lcId"]: r for r in read(os.path.join(HERE, "lc-viaf.csv"))}
     authority = {r["agentKey"]: r for r in read(os.path.join(HERE, "authority.csv"))}
     occ_rows = read(os.path.join(HERE, "occurrences.csv"))
-    occ = {(o["source"], o["canonicalKey"], o["tag"], o["name"]): o for o in occ_rows}
+    occ = {(o["source"], o["canonicalKey"], o["tag"], o["position"]): o for o in occ_rows}
     zotero = collections.defaultdict(list)
     for z in read(os.path.join(HERE, "zotero-creators.csv")):
         zotero[z["canonicalKey"]].append(z)
@@ -91,7 +91,7 @@ def main():
     for a in agents_rows:
         if a["tag"] == "zotero" or not a["tag"].endswith("00"):
             continue
-        o = occ.get((a["source"], a["canonicalKey"], a["tag"], a["name"]))
+        o = occ.get((a["source"], a["canonicalKey"], a["tag"], a["position"]))
         if not o:
             continue
         name_part, _dates = split_dates(strip_roles(o["heading"]))
@@ -179,12 +179,12 @@ def main():
                     if z:
                         w["zoteroName"] = f"{split_dates(z['firstName'])[0]} {z['lastName']}".strip()
                     continue
-                o = occ.get((a["source"], a["canonicalKey"], a["tag"], a["name"]), {})
+                o = occ.get((a["source"], a["canonicalKey"], a["tag"], a["position"]), {})
                 w["fields"].append({"tag": a["tag"], "heading": o.get("heading", a["name"]),
                                     "role": o.get("role", ""), "lcId": o.get("lcId", ""),
                                     "viaf": o.get("viaf", "")})
             fields = [(a["source"], a["canonicalKey"], a["tag"],
-                       occ.get((a["source"], a["canonicalKey"], a["tag"], a["name"]), {}).get("heading", a["name"]))
+                       occ.get((a["source"], a["canonicalKey"], a["tag"], a["position"]), {}).get("heading", a["name"]))
                       for a in rows if a["tag"] != "zotero"]
             headings = [h for h in au.get("headings", "").split(" | ") if h]
             # A heading whose dates LC's record doesn't carry: the catalogue

@@ -11,8 +11,9 @@ Reads
 and writes
   sources/creators/authority.csv       one row per resolved agent
   sources/creators/agents.csv          the join table both construct queries
-                                       read: (source, canonicalKey, tag, name)
-                                       -> agent URI, key and preferred label
+                                       read: (source, canonicalKey, tag,
+                                       position) -> agent URI, key and
+                                       preferred label (#184)
   sources/creators/review.csv          what the rules declined to decide
 
 Clustering (union-find over field occurrences):
@@ -671,10 +672,10 @@ def main():
     rows = {}
     for o in occ:
         a = agents[uf.find(("o", o["i"]))]
-        k = (o["source"], o["canonicalKey"], o["tag"], o["name"], a["agentKey"])
+        k = (o["source"], o["canonicalKey"], o["tag"], o["position"], a["agentKey"])
         rows[k] = {"source": o["source"], "canonicalKey": o["canonicalKey"], "tag": o["tag"],
-                   "name": o["name"], "agentKey": a["agentKey"], "agentUri": a["agentUri"],
-                   "label": a["label"]}
+                   "position": o["position"], "name": o["name"], "agentKey": a["agentKey"],
+                   "agentUri": a["agentUri"], "label": a["label"]}
 
     # 6. Zotero fallback for books with no MARC creator field. A "related"
     # name/title field (#32: $t, ind2 not 2) credits the related work, not the
@@ -760,9 +761,10 @@ def main():
             review.append({"issue": "stale-decision", "key": d["a"],
                            "detail": f"place {d['a']} {d['b']}: no Zotero-only credit with that name"})
 
-    write(f"{D}/agents.csv", ["source", "canonicalKey", "tag", "name", "agentKey", "agentUri", "label",
-                              "primary", "roleUri", "roleTerm"],
-          sorted(rows.values(), key=lambda r: (r["source"], r["canonicalKey"], r["tag"], r["name"], r["agentKey"])))
+    write(f"{D}/agents.csv", ["source", "canonicalKey", "tag", "position", "name", "agentKey", "agentUri",
+                              "label", "primary", "roleUri", "roleTerm"],
+          sorted(rows.values(), key=lambda r: (r["source"], r["canonicalKey"], r["tag"],
+                                               int(r.get("position") or 0), r["name"], r["agentKey"])))
     write(f"{D}/authority.csv", ["agentKey", "agentUri", "label", "lcId", "viaf", "isni", "works", "occurrences", "headings", "distinctFrom"],
           sorted(agents.values(), key=lambda a: a["agentKey"]))
     seen = set()

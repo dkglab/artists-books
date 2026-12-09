@@ -273,7 +273,8 @@ WHERE {
              (SAMPLE(?variant_part_number_x) AS ?variant_part_number)
              (SAMPLE(?variant_part_name_x) AS ?variant_part_name)
              (SAMPLE(?variant_type_x) AS ?variant_type)
-             (SAMPLE(?name_x)  AS ?creator_name)
+             (SAMPLE(?name_x)  AS ?related_creator_name)
+             (SAMPLE(?position_x) AS ?field_position)
       WHERE {
         SERVICE <x-sparql-anything:location=sources/marc/artists-books-marc/> {
           # Per-record MARC directory (#81): one MARCXML document per record. The
@@ -613,6 +614,9 @@ WHERE {
               ?record fx:anySlot ?df .
               ?df a marc:datafield ; xyz:tag ?ctag .
               FILTER(?ctag IN ("100", "110", "111", "700", "710", "711"))
+              # The field's slot under the record: its position, which finds
+              # it in agents.csv (#184; see ?position_x below).
+              ?record ?cslot ?df .
               FILTER NOT EXISTS {
                 ?df fx:anySlot ?sft . ?sft xyz:code "t" .
                 FILTER NOT EXISTS { ?df xyz:ind2 "2" }
@@ -632,10 +636,9 @@ WHERE {
             ) AS ?contributionType
             )
 
-          # $a — name. Strip trailing cataloguing punctuation.
-          ?df fx:anySlot ?sfa .
-          ?sfa xyz:code "a" ; rdf:_1 ?name_raw .
-          BIND(REPLACE(?name_raw, "^\\s+|[\\s.,;:/]+$", "") AS ?name_x)
+          # A creator field without a $a names nobody; mine.py skips it too.
+          # Who it names comes from agents.csv, found by position (#184).
+          FILTER EXISTS { ?df fx:anySlot ?sfa . ?sfa xyz:code "a" . }
 
           # $e — relator term (role). A creator field may carry several; each
           # becomes its own group below so every role survives. Lower-cased to
@@ -776,15 +779,17 @@ WHERE {
             # Related works from name/title added entries (#32): a 700/710/711
             # with a $t names a work the book is related to (inspired by, an
             # adaptation of, a container of ...) and, in $a, that work's
-            # creator. One row per field, grouped on its ?df like the 740s. The
-            # $a is read exactly as the creator branch reads it, so ?ctag +
-            # ?creator_name find the creator's agent in agents.csv -- but no
-            # contribution to the *book* is minted for it (see ?contribution
-            # below); the agent is credited on the related work instead. The
-            # $t alone is the title: $l/$s/$f/$k describe the expression.
+            # creator. One row per field, grouped on its ?df like the 740s. Its
+            # position, read as in the creator branch, finds the creator's
+            # agent in agents.csv -- but no contribution to the *book* is
+            # minted for it (see ?contribution below); the agent is credited on
+            # the related work instead. The cleaned $a goes only into the
+            # related work's URI. The $t alone is the title: $l/$s/$f/$k
+            # describe the expression.
             ?record fx:anySlot ?df .
             ?df a marc:datafield ; xyz:tag ?ctag .
             FILTER(?ctag IN ("700", "710", "711"))
+            ?record ?cslot ?df .
             # Not a copy-specific field ($5), as in the creator branch above.
             FILTER NOT EXISTS { ?df fx:anySlot ?sf5 . ?sf5 xyz:code "5" . }
 
@@ -910,6 +915,11 @@ WHERE {
           }  # end OPTIONAL creator/related-title/images-at/variant-title extraction
         }  # end inner per-record SERVICE
       }  # end folder-listing SERVICE
+      # A creator field's position among the record's child elements, from its
+      # rdf:_N slot (#184): the leader and control fields count, as they do in
+      # mine.py's count, which writes the same number to agents.csv. Bound
+      # outside the SERVICEs, where reading the slot IRI is safe.
+      BIND(STRAFTER(STR(?cslot), "#_") AS ?position_x)
       }
       GROUP BY ?canonical_key ?df ?ctag ?role_term ?contributionType
                ?illustrative_content_x
@@ -997,24 +1007,24 @@ WHERE {
     # build.py clusters every 1xx/7xx field of both MARC directories (shared
     # ids, identical dated headings, unambiguous names, a frozen id.loc.gov
     # reconciliation and hand decisions) and writes agents.csv: one row per
-    # (record, tag, $a name) with the agent's URI (VIAF, else ISNI, else
-    # ab:creator/<lcId>, else ab:creator/<slug>), key and single preferred
-    # label. reference-works.rq reads the same file, so a creator shared with a
-    # reference work is one node.
+    # creator field (record, tag, position) with the agent's URI (VIAF, else
+    # ISNI, else ab:creator/<lcId>, else ab:creator/<slug>), key and single
+    # preferred label. reference-works.rq reads the same file, so a creator
+    # shared with a reference work is one node.
     #
-    # The join is on shared variables -- ?canonical_key ?ctag ?creator_name --
-    # inside a sub-SELECT, so the CSV is triplified once and hash-joined rather
-    # than re-read per creator field. ?creator_name is the very string
-    # mine.py computes (the $a with trailing punctuation stripped). A record
-    # with two same-tag fields sharing an $a but differing in $b/$d (e.g.
-    # "Scripps College" and "Scripps College. Press") joins both agents.
+    # The join is on shared variables -- ?canonical_key ?ctag ?field_position
+    # -- inside a sub-SELECT, so the CSV is triplified once and hash-joined
+    # rather than re-read per creator field. The position is the field's
+    # rdf:_N slot, which mine.py counts from the XML (#184), so the join needs
+    # no copy of any name cleanup, and two same-tag fields sharing an $a (e.g.
+    # "Scripps College" and "Scripps College. Press") each find their own agent.
     OPTIONAL {
-      SELECT ?canonical_key ?ctag ?creator_name ?creator ?creator_key ?creator_label WHERE {
+      SELECT ?canonical_key ?ctag ?field_position ?creator ?creator_key ?creator_label WHERE {
         SERVICE <x-sparql-anything:location=sources/creators/agents.csv,csv.headers=true> {
           ?agentRow xyz:source       "book" ;
                     xyz:canonicalKey ?canonical_key ;
                     xyz:tag          ?ctag ;
-                    xyz:name         ?creator_name ;
+                    xyz:position     ?field_position ;
                     xyz:agentKey     ?creator_key ;
                     xyz:agentUri     ?agent_uri ;
                     xyz:label        ?creator_label .
@@ -1062,8 +1072,8 @@ WHERE {
     # work, so it is credited there. (A contained work's creator, ind2 2, also
     # has a creator-branch row of the same field, which credits the book.)
     # Tested on the branch's
-    # own ?name_title flag, not on ?creator_name: the agents.csv join above
-    # treats a row's unbound ?ctag/?creator_name as a wildcard, so a 740 or
+    # own ?name_title flag, not on ?field_position: the agents.csv join above
+    # treats a row's unbound ?ctag/?field_position as a wildcard, so a 740 or
     # 856 row can come out of it with a creator bound.
     BIND(IF(BOUND(?creator_key) && !BOUND(?name_title), fx:entity(ab:, "work/", ?canonical_key, "/contribution/", ?creator_key), ?sentinel) AS ?contribution)
     # An organization (x10) or meeting (x11) field types its agent (#145);
@@ -1101,7 +1111,7 @@ WHERE {
       }
     }
     BIND(IF(BOUND(?v740_hit), fx:entity(ab:, "work/", ?canonical_key, "/variant-title/", SHA256(CONCAT(?related_title, "|", COALESCE(?v740_type, "")))), ?sentinel) AS ?variant740Title)
-    BIND(IF(BOUND(?related_title) && !BOUND(?v740_hit), fx:entity(ab:, "work/", ?canonical_key, "/related-work/", SHA256(IF(BOUND(?name_title), CONCAT(?creator_name, "|", ?related_title), STR(?related_title)))), ?sentinel) AS ?relatedWork)
+    BIND(IF(BOUND(?related_title) && !BOUND(?v740_hit), fx:entity(ab:, "work/", ?canonical_key, "/related-work/", SHA256(IF(BOUND(?name_title), CONCAT(?related_creator_name, "|", ?related_title), STR(?related_title)))), ?sentinel) AS ?relatedWork)
     # The relation (#32) hangs off the related work's own URI, which is already
     # per book, and is keyed by its relationship too: one work can be the
     # target of two designators (Oe's "Map" is entered both as a contained
