@@ -30,7 +30,7 @@ import sys
 import xml.etree.ElementTree as ET
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from build import fold, name_key, split_dates  # the same keys build.py clusters on
+from build import fold, name_key, split_dates, strip_roles  # the same keys build.py clusters on
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SOURCES = os.path.dirname(HERE)
@@ -94,7 +94,7 @@ def main():
         o = occ.get((a["source"], a["canonicalKey"], a["tag"], a["name"]))
         if not o:
             continue
-        name_part, _dates = split_dates(o["heading"])
+        name_part, _dates = split_dates(strip_roles(o["heading"]))
         nk = fold(name_part)
         by_name[nk].add(a["agentKey"])
         display.setdefault(nk, name_part.rstrip(" ,."))
@@ -152,7 +152,7 @@ def main():
         return ""
 
     def year_of(heading):
-        m = re.search(r"\d{4}", split_dates(heading)[1])
+        m = re.search(r"\d{4}", split_dates(strip_roles(heading))[1])
         return m.group(0) if m else ""
 
     cases, n_settled = [], 0

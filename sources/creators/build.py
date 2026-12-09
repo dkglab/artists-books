@@ -30,6 +30,9 @@ Clustering (union-find over field occurrences):
      it; then an undated one joins the single other agent with that name. None
      -> it stays a local agent of its own; several -> review, and it stays
      local.
+     A local personal agent whose name may be another form of an anchored
+     one's (same surname, one forename a prefix of the other, birth years not
+     contradicting) is reported as possible-variant (#180); it changes nothing.
   4. decisions.csv: `merge` (a, b) unions the agents holding two keys;
      `separate` (a) exempts a heading: key from rule 2, or a name: key from
      rule 3; `label`
@@ -74,6 +77,30 @@ DATE_TAIL = re.compile(
     r"\d{1,2}(?:st|nd|rd|th) cent)\s*)?\d{3,4}\??(?:-\S*)?\)?\s*$", re.I)
 YEAR = re.compile(r"\d{3,4}")
 
+# Relator terms a cataloguer sometimes leaves in a personal heading itself, not
+# in $e: "Chen, Julie, artist", "Bytheriver, Marylee author", "Xu, Bing, 1955-
+# author", "Trautwein, Paul, author, book artist, printer" (#180). They follow
+# the construct queries' relator table (the personal-name terms of it). Only the
+# comma or space form is stripped, and the space form only in lower case: a
+# capitalized word after a space is more likely a name ("Fisher, Mary Binder").
+# Further terms may follow with a comma, "and", "&" or "/" ("author &
+# illustrator", "author/illustrator"). A parenthesized qualifier, as in
+# "Wagner, Mark (Artist)", can be LC's own authorized heading, where it tells
+# namesakes apart, so it stays.
+ROLE_TERMS = sorted([
+    "artist", "author", "publisher", "photographer", "book artist", "book designer",
+    "illustrator", "editor", "printer", "translator", "papermaker", "contributor",
+    "writer of added text", "interviewer", "interviewee", "binder", "bookbinder",
+    "designer", "composer", "compiler", "book producer", "writer of introduction",
+    "writer of added commentary", "writer of supplementary textual content",
+    "curator", "typographer", "researcher", "printmaker", "organizer", "creator",
+    "cover designer", "calligrapher", "engraver",
+], key=len, reverse=True)
+_ROLE = "(?:" + "|".join(re.escape(t) for t in ROLE_TERMS) + ")"
+ROLE_TAIL = re.compile(
+    rf"(?:,\s*(?i:{_ROLE})|\s+{_ROLE})"
+    rf"(?:(?:,\s*|\s+(?i:and)\s+|\s*[&/]\s*|\s+)(?i:{_ROLE}))*\s*[.,]?\s*$")
+
 # Zotero creator type -> (LC relator code, relator term). The terms match the
 # ones the construct queries' relator table labels MARC $e roles with.
 ZOTERO_ROLES = {
@@ -108,11 +135,28 @@ def split_dates(heading):
     return heading[:m.start()].rstrip(" ,"), heading[m.start():].strip(" ,")
 
 
+def strip_roles(heading):
+    """A personal heading without relator terms stuck on its end: 'Chen, Julie'
+    from 'Chen, Julie, artist'. Only an inverted name (one with a comma left)
+    is stripped, so the forename is never mistaken for a role."""
+    m = ROLE_TAIL.search(heading)
+    if not m or "," not in heading[:m.start()]:
+        return heading
+    return heading[:m.start()].rstrip(" ,")
+
+
+def personal_heading(tag, heading):
+    """The heading build.py clusters a field on: role words stripped from a
+    personal (x00) heading, a corporate or meeting heading as it is."""
+    return strip_roles(heading) if tag.endswith("00") else heading
+
+
 def name_key(tag, heading):
     """The name key of one MARC field: a personal heading's name without its
-    dates, a corporate or meeting heading whole. review_cases.py uses it too,
-    so the field: keys it offers are the ones built here."""
-    return fold(split_dates(heading)[0] if tag.endswith("00") else heading)
+    dates or stuck-on role words, a corporate or meeting heading whole.
+    review_cases.py uses it too, so the field: keys it offers are the ones
+    built here."""
+    return fold(split_dates(strip_roles(heading))[0] if tag.endswith("00") else heading)
 
 
 def slug(s):
@@ -150,6 +194,87 @@ class UF:
         a, b = self.find(a), self.find(b)
         if a != b:
             self.p[max(a, b)] = min(a, b)
+
+
+def name_parts(heading):
+    """(surname key, forename key) of an inverted personal heading, else None:
+    ('king', 'ronald') from 'King, Ronald, 1932-'."""
+    name = split_dates(heading)[0]
+    if "," not in name:
+        return None
+    sn, fn = (fold(p) for p in name.split(",", 1))
+    return (sn, fn) if sn and fn else None
+
+
+def possible_variants(agents, key_occ, lc_rec, find):
+    """`possible-variant` review rows (#180): a local personal agent (no LC,
+    VIAF or ISNI) whose name may be another form of an anchored agent's -- same
+    surname, one forename a prefix of the other ("Ed"/"Edward", "F."/"François",
+    "Mark"/"Mark (Artist)") -- and whose birth years don't contradict it. The
+    name keys differ, so rule 3 never compares them. Each pair is one row; a
+    `merge` settles it by joining them, a `distinct` by recording that they are
+    different people. Corporate names aren't compared."""
+    def names_years(a):
+        names, years = set(), set()
+        heads = [o["clean"] for o in a["occ"] if o["personal"]]
+        if a["lcId"]:
+            heads.append(lc_rec.get(a["lcId"], {}).get("label", ""))
+        for h in heads:
+            p = name_parts(h)
+            if p:
+                names.add(p)
+        for o in a["occ"]:
+            if o["personal"] and o["headingKey"]:
+                years.add(o["headingKey"].rsplit(":", 1)[1])
+        y = YEAR.search(split_dates(lc_rec.get(a["lcId"], {}).get("label", ""))[1])
+        if y:
+            years.add(y.group(0))
+        return names, years
+
+    anchored = collections.defaultdict(list)
+    local = []
+    for a in agents.values():
+        if not a["personal"]:
+            continue
+        names, years = names_years(a)
+        if a["lcId"] or a["viaf"] or a["isni"]:
+            for sn, fn in names:
+                anchored[sn].append((fn, a, years))
+        else:
+            local.append((a, names, years))
+
+    def decision_key(a):
+        """A key a decision can name this agent by: its name key if no other
+        agent holds it, else the field: key of one of its occurrences."""
+        for nk in sorted(a["nameKeys"]):
+            if {find(r) for r in key_occ[f"name:{nk}"]} == {a["root"]}:
+                return f"name:{nk}"
+        for o in a["occ"]:
+            if {find(r) for r in key_occ[o["field"]]} == {a["root"]}:
+                return o["field"]
+        return ""
+
+    def works(a):
+        return f"{a['works']} work" + ("" if a["works"] == 1 else "s")
+
+    rows = []
+    for a, names, years in local:
+        seen = set()
+        for sn, fn in sorted(names):
+            for afn, b, byears in anchored.get(sn, []):
+                if b["agentKey"] in seen or b["agentKey"] in a["distinct"] or fn == afn:
+                    continue
+                if not (fn.startswith(afn) or afn.startswith(fn)):
+                    continue
+                if years and byears and not years & byears:
+                    continue
+                seen.add(b["agentKey"])
+                bkey = f"lc:{b['lcId']}" if b["lcId"] else (
+                    f"viaf:{b['viaf']}" if b["viaf"] else f"isni:{b['isni']}")
+                rows.append({"issue": "possible-variant", "key": decision_key(a),
+                             "detail": f"{a['label']} ({works(a)}) may be {bkey} "
+                                       f"{b['label']} ({works(b)})"})
+    return rows
 
 
 def main():
@@ -207,7 +332,10 @@ def main():
     for i, o in enumerate(occ):
         o["i"] = i
         o["personal"] = o["tag"].endswith("00")
-        dates = split_dates(o["heading"])[1] if o["personal"] else ""
+        # The heading with stuck-on role words stripped: its dates, keys and
+        # label are read from this, never from the raw heading (#180).
+        clean = personal_heading(o["tag"], o["heading"])
+        dates = split_dates(clean)[1] if o["personal"] else ""
         o["nameKey"] = name_key(o["tag"], o["heading"])
         year = YEAR.search(dates)
         o["headingKey"] = (f"{o['nameKey']}:{year.group(0)}" if year else "") if o["personal"] \
@@ -223,7 +351,8 @@ def main():
         o["keys"] = [k.replace("lcId:", "lc:") for k in o["ids"]]
         o["keys"] += [f"heading:{o['headingKey']}"] if o["headingKey"] else []
         o["field"] = f"field:{o['source']}:{o['canonicalKey']}:{o['tag']}:{o['nameKey']}"
-        o["label"] = o["heading"]
+        o["clean"] = clean
+        o["label"] = clean
         whole = o["field"] in reject_fields
         kept = [] if whole else [k for k in o["ids"] if k not in reject_ids]
         reject_used.update(k for k in o["ids"] if k in reject_ids)
@@ -237,7 +366,7 @@ def main():
         o["ids"] = kept
         if drop_dates:
             o["headingKey"] = ""
-            o["label"] = split_dates(o["heading"])[0]
+            o["label"] = split_dates(clean)[0]
         uf.find(("o", i))
     for d in decisions:
         k = reject_key(d["a"]) if d["action"] == "reject" else None
@@ -512,6 +641,7 @@ def main():
                         "lcId": lc_id, "viaf": viaf_id, "isni": isni_id,
                         "personal": any(o["personal"] for o in os_),
                         "nameKeys": {o["nameKey"] for o in os_},
+                        "root": root, "occ": os_,
                         "headings": " | ".join(sorted(collections.Counter(o["heading"] for o in os_))),
                         "occurrences": len(os_),
                         "works": len({(o["source"], o["canonicalKey"]) for o in os_})}
@@ -526,8 +656,10 @@ def main():
             continue
         aa["distinct"].add(ab["agentKey"])
         ab["distinct"].add(aa["agentKey"])
+    review += possible_variants(agents, key_occ, lc_rec, uf.find)
     for a in agents.values():
         a["distinctFrom"] = " ".join(sorted(a.pop("distinct")))
+        del a["root"], a["occ"]
 
     rows = {}
     for o in occ:

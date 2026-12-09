@@ -55,9 +55,29 @@ Union-find over field occurrences:
    - then every *undated* one of that name is pooled and joins the single other
      agent carrying the name.
    Several candidates → `review.csv`, and it stays a local agent of its own.
+   None → it stays local too, and if its name may be another form of an
+   anchored agent's, `review.csv` says so (`possible-variant`, below).
 
 Name keys drop accents, case, punctuation and spacing, so `Di Palma`/`DiPalma`
 and `Van Abbe-Museum`/`Van Abbemuseum` meet; the letters must still agree.
+A personal heading first loses any relator terms a cataloguer left at its end
+instead of in `$e` (#180): `Chen, Julie, artist`, `Bytheriver, Marylee author`,
+`Xu, Bing, 1955- author` cluster as `Chen, Julie`, `Bytheriver, Marylee` and
+`Xu, Bing, 1955-`. The dates are read only after that, and the label too comes
+from the stripped heading. The terms are a closed list (`ROLE_TERMS` in
+`build.py`, the personal-name terms of the construct queries' relator table),
+and only the comma or space form is stripped, the space form only in lower
+case, since a capitalized word after a space is more likely part of the name
+(`Fisher, Mary Binder`). Further terms may follow after a comma, `and`, `&` or
+`/`. A parenthesized qualifier such as `Wagner, Mark (Artist)` can be LC's own
+authorized heading, where it tells namesakes apart, so it stays. Only an
+inverted name is stripped (one with a comma before the role words), so `Peter
+Koch, Printer`, an imprint's name entered direct, keeps its last word; a press
+entered inverted in a 100 (`Koch, Peter, printer`) would lose it, and needs a
+`distinct` decision if that joins it to the person. Corporate and meeting
+headings are never stripped. The stripping touches only the keys
+and the label, never `name`, which must still match the queries' `?creator_name`
+(see *Join mechanics*).
 
 **URI**: VIAF (LC's current one when the agent has an LC id — VIAF renumbers
 merged clusters, so a MARC `$1` can be stale), else ISNI, else
@@ -139,6 +159,21 @@ that is split is exactly what review.csv flags. A `merge` on it would otherwise
 union whichever occurrence happened to come last. To place one credit of a
 split name, use its `field:` key.
 
+### Possible variants
+
+Rule 3 compares only agents with the *same* name key, so one person catalogued
+under two forms of a name (`Ruscha, Ed, 1937-` / `Ruscha, Edward`) used to stay
+split without any report (#180). `build.py` now writes a `possible-variant`
+row for each local personal agent and anchored agent that share a surname,
+where one forename is a prefix of the other (`Ed`/`Edward`, `F.`/`François`,
+`Mark`/`Mark (Artist)`) and the birth years don't contradict each other. The
+row's key names the local agent, by its `name:` key when no other agent holds
+it, else by a `field:` key. The detail gives the anchored agent's `lc:` (or
+`viaf:`/`isni:`) key. Settle a pair with `merge,<key>,lc:<id>` when they are
+one person, or `distinct,<key>,lc:<id>` when they are not. Either way, the pair
+stops being reported. Corporate names aren't compared, and nor are two anchored
+agents, which the review page covers.
+
 ### The review page
 
 The names still split over several agents are reviewed on a shared page. Its
@@ -207,3 +242,16 @@ A record with two same-tag fields that share `$a` but differ in `$b`/`$d`
 The residue is mostly pairs of *distinct* LC records with one name (homonyms
 such as Margaret Randall 1919-/1936-, or LC duplicates such as Helen Douglas
 `n86821635`/`nb2006019729`) — for `decisions.csv`, not for a rule.
+
+### One person, several names (at #180)
+
+The figures above count one name key spread over several agents. They miss a
+person whose headings give *different* name keys, which #180 measured:
+
+| | before | after |
+|---|---|---|
+| agents | 6,214 | 6,183 |
+| headings with a role word stuck on (`, artist`, ` author`) split from their agent | 30 (29 names) | 0 (stripped, joined) |
+| name-variant pairs (local vs anchored) reported | 0 | 26 `possible-variant` rows |
+
+Ruscha (`Ruscha, Ed, 1937-`, 7 works) was merged by hand into `n50022260`.
