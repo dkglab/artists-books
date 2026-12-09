@@ -7,13 +7,15 @@ Reads
   sources/creators/lc-viaf.csv         frozen id.loc.gov lookups: LC id ->
                                        VIAF, ISNI, authorized label, successor
                                        (reconcile.py; optional)
+  sources/creators/wikidata.csv        frozen Wikidata lookups: LC id / VIAF /
+                                       ISNI -> QID (wikidata.py; optional)
   sources/creators/decisions.csv       hand overrides (optional)
 and writes
   sources/creators/authority.csv       one row per resolved agent
   sources/creators/agents.csv          the join table both construct queries
                                        read: (source, canonicalKey, tag,
-                                       position) -> agent URI, key and
-                                       preferred label (#184)
+                                       position) -> agent URI, key, preferred
+                                       label (#184) and Wikidata QID (#187)
   sources/creators/review.csv          what the rules declined to decide
 
 Clustering (union-find over field occurrences):
@@ -44,7 +46,9 @@ Clustering (union-find over field occurrences):
      `prefer` (lc:<id>) makes that id the LC id (so the URI and label) of an
      agent holding several; `reject` (lc:, viaf:, isni:, gnd: or field: key)
      says that id, or that field's ids and dates, are another person's: they
-     are dropped before rule 1 (see the comment where they are applied).
+     are dropped before rule 1 (see the comment where they are applied);
+     `wikidata` (a, Q…) sets the agent's Wikidata QID, or with an empty QID
+     leaves it unlinked (see wikidata_links).
      Keys are typed: lc:<id>, viaf:<id>, isni:<id>,
      gnd:<id>, name:<name key>, heading:<heading key>, and
      field:<source>:<canonicalKey>:<tag>:<name key> for one MARC field of one
@@ -280,6 +284,80 @@ def possible_variants(agents, key_occ, lc_rec, find):
                              "detail": f"{a['label']} ({works(a)}) may be {bkey} "
                                        f"{b['label']} ({works(b)})"})
     return rows
+
+
+def wikidata_links(agents, decisions, decision_root, find, review):
+    """Give each agent at most one Wikidata QID (#187), as a["wikidata"], with
+    a["wikidataMatchedOn"] naming the ids that found it ("lc+viaf") or
+    "decision".
+
+    The QIDs come from the frozen wikidata.csv (wikidata.py), keyed by LC id,
+    VIAF and ISNI. An agent whose ids find several QIDs, and a QID that
+    several agents' ids find, go to review.csv unlinked: either may be a
+    cataloguing error on our side or a duplicate item on Wikidata's, and a
+    wrong link would claim two people are one. `wikidata` (a, Q…) decisions
+    settle both, and also carry over a QID the ids don't find; an empty QID
+    leaves the agent unlinked on purpose."""
+    by_id = collections.defaultdict(set)
+    for r in read(f"{D}/wikidata.csv"):
+        by_id[(r["property"], r["id"])].add(r["qid"])
+
+    decided, conflicted = {}, set()
+    for d in decisions:
+        if d["action"] != "wikidata":
+            continue
+        if d["b"] and not re.fullmatch(r"Q[1-9]\d*", d["b"]):
+            review.append({"issue": "bad-decision-key", "key": d["a"],
+                           "detail": f"wikidata {d['b']}: not a QID"})
+            continue
+        r = decision_root(d["a"], d)
+        if r is None:
+            continue
+        root = find(r)
+        if root in decided and decided[root] != d["b"]:
+            conflicted.add(root)
+            review.append({"issue": "conflicting-wikidata", "key": d["a"],
+                           "detail": f"wikidata {decided[root] or '(none)'} vs {d['b'] or '(none)'}"})
+        decided[root] = d["b"]
+
+    def akey(a):
+        return (f"lc:{a['lcId']}" if a["lcId"] else f"viaf:{a['viaf']}" if a["viaf"]
+                else f"isni:{a['isni']}" if a["isni"] else a["agentKey"])
+
+    for root, a in agents.items():
+        a["wikidata"] = a["wikidataMatchedOn"] = ""
+        if root in conflicted:
+            continue
+        if root in decided:
+            a["wikidata"] = decided[root]
+            a["wikidataMatchedOn"] = "decision" if decided[root] else ""
+            continue
+        found = collections.defaultdict(set)
+        for kind, v in a["authIds"]:
+            for q in by_id.get((kind, v), ()):
+                found[q].add(kind)
+        if len(found) == 1:
+            (q, kinds), = found.items()
+            a["wikidata"] = q
+            a["wikidataMatchedOn"] = "+".join(k for k in ("lc", "viaf", "isni", "gnd") if k in kinds)
+        elif found:
+            review.append({"issue": "wikidata-conflict", "key": akey(a),
+                           "detail": "; ".join(f"{q} ({'+'.join(sorted(k))})"
+                                               for q, k in sorted(found.items()))})
+
+    claims = collections.defaultdict(list)
+    for root, a in agents.items():
+        if a["wikidata"]:
+            claims[a["wikidata"]].append(root)
+    for q, roots in claims.items():
+        if len(roots) < 2:
+            continue
+        review.append({"issue": "wikidata-shared", "key": q,
+                       "detail": " | ".join(f"{akey(agents[r])} {agents[r]['label']}"
+                                            for r in sorted(roots, key=lambda r: agents[r]["agentKey"]))})
+        for r in roots:
+            if r not in decided:
+                agents[r]["wikidata"] = agents[r]["wikidataMatchedOn"] = ""
 
 
 def main():
@@ -593,6 +671,20 @@ def main():
             review.append({"issue": "conflicting-prefer", "key": d["a"],
                            "detail": "both prefer and reject name this id"})
 
+    def held_ids(lc, viaf, isni, gnd):
+        """Every LC id, VIAF, ISNI and GND id an agent holds, with the VIAF and
+        ISNI that LC links each LC id to: the ids its Wikidata QID is looked up
+        by. GND counts here though it anchors no name join (rule 3): it can't
+        contradict an LC id in clustering, but Wikidata can say both are one
+        item, and a wikidata-shared row then shows the split."""
+        held = ({("lc", v) for v in lc} | {("viaf", v) for v in viaf}
+                | {("isni", v) for v in isni} | {("gnd", v) for v in gnd})
+        for v in lc:
+            rec = lc_rec.get(v, {})
+            held |= {(f, rec[f]) for f in ("viaf", "isni")
+                     if rec.get(f) and f"{f}:{rec[f]}" not in reject_ids}
+        return held
+
     agents = {}
     used_keys = collections.Counter()
     for root, os_ in sorted(clusters.items(), key=lambda kv: min(o["i"] for o in kv[1])):
@@ -649,6 +741,7 @@ def main():
                         "lcId": lc_id, "viaf": viaf_id, "isni": isni_id,
                         "personal": any(o["personal"] for o in os_),
                         "nameKeys": {o["nameKey"] for o in os_},
+                        "authIds": held_ids(lc, viaf, isni, ids("gnd")),
                         "root": root, "occ": os_,
                         "headings": " | ".join(sorted(collections.Counter(o["heading"] for o in os_))),
                         "occurrences": len(os_),
@@ -665,9 +758,10 @@ def main():
         aa["distinct"].add(ab["agentKey"])
         ab["distinct"].add(aa["agentKey"])
     review += possible_variants(agents, key_occ, lc_rec, uf.find)
+    wikidata_links(agents, decisions, decision_root, uf.find, review)
     for a in agents.values():
         a["distinctFrom"] = " ".join(sorted(a.pop("distinct")))
-        del a["root"], a["occ"]
+        del a["root"], a["occ"], a["authIds"]
 
     rows = {}
     for o in occ:
@@ -675,7 +769,7 @@ def main():
         k = (o["source"], o["canonicalKey"], o["tag"], o["position"], a["agentKey"])
         rows[k] = {"source": o["source"], "canonicalKey": o["canonicalKey"], "tag": o["tag"],
                    "position": o["position"], "name": o["name"], "agentKey": a["agentKey"],
-                   "agentUri": a["agentUri"], "label": a["label"]}
+                   "agentUri": a["agentUri"], "label": a["label"], "wikidata": a["wikidata"]}
 
     # 6. Zotero fallback for books with no MARC creator field. A "related"
     # name/title field (#32: $t, ind2 not 2) credits the related work, not the
@@ -752,6 +846,7 @@ def main():
         rows[("book", z["canonicalKey"], "zotero", nk, a["agentKey"])] = {
             "source": "book", "canonicalKey": z["canonicalKey"], "tag": "zotero",
             "name": nk, "agentKey": a["agentKey"], "agentUri": a["agentUri"], "label": a["label"],
+            "wikidata": a["wikidata"],
             "primary": "y" if z["creatorType"] in ZOTERO_PRIMARY else "",
             "roleUri": f"http://id.loc.gov/vocabulary/relators/{code}" if code else "",
             "roleTerm": term}
@@ -762,17 +857,20 @@ def main():
                            "detail": f"place {d['a']} {d['b']}: no Zotero-only credit with that name"})
 
     write(f"{D}/agents.csv", ["source", "canonicalKey", "tag", "position", "name", "agentKey", "agentUri",
-                              "label", "primary", "roleUri", "roleTerm"],
+                              "label", "wikidata", "primary", "roleUri", "roleTerm"],
           sorted(rows.values(), key=lambda r: (r["source"], r["canonicalKey"], r["tag"],
                                                int(r.get("position") or 0), r["name"], r["agentKey"])))
-    write(f"{D}/authority.csv", ["agentKey", "agentUri", "label", "lcId", "viaf", "isni", "works", "occurrences", "headings", "distinctFrom"],
+    write(f"{D}/authority.csv", ["agentKey", "agentUri", "label", "lcId", "viaf", "isni",
+                                 "wikidata", "wikidataMatchedOn", "works", "occurrences",
+                                 "headings", "distinctFrom"],
           sorted(agents.values(), key=lambda a: a["agentKey"]))
     seen = set()
     review = [r for r in review if not (tuple(r.values()) in seen or seen.add(tuple(r.values())))]
     write(f"{D}/review.csv", ["issue", "key", "detail"], sorted(review, key=lambda r: (r["issue"], r["key"])))
     print(f"{len(occ)} occurrences -> {len(agents)} agents; "
           f"{sum(1 for a in agents.values() if a['viaf'])} with VIAF, "
-          f"{sum(1 for a in agents.values() if a['lcId'] and not a['viaf'])} LC-only; "
+          f"{sum(1 for a in agents.values() if a['lcId'] and not a['viaf'])} LC-only, "
+          f"{sum(1 for a in agents.values() if a['wikidata'])} with Wikidata; "
           f"Zotero fallback {dict(zstats)}; {len(review)} review rows", file=sys.stderr)
 
 

@@ -24,10 +24,12 @@ Regenerate with `make -C sources <target>` (GNU Make ≥ 4.3).
 | `occurrences.csv` | `mine.py` | Every 100/110/111/700/710/711 field of both MARC directories, except those with a `$5` (one institution's copy: signer, inscriber, former owner, donor, its named collection; #145): source (`book`/`reference`), canonical key, tag, the field's `position` in its record (#184, see *Join mechanics*), the `$a` with trailing punctuation stripped (`name`), full heading, dates, and its LC id / VIAF / ISNI / GND / WorldCat Entity ids. `work` marks a name/title field (`$t`, #32): `contained` for ind2 2 (the record contains the work, and its creator is credited on the record), `related` otherwise (the creator made only the related work, and is credited on it, not on the record). |
 | `zotero-creators.csv` | `mine.py` | The structured Zotero creators (last, first, single-field mode, creator type) of every canonical artists' book. |
 | `lc-viaf.csv` | `reconcile.py` | **Frozen** id.loc.gov lookup per LC id: VIAF, ISNI, authorized label, and the successor of a deprecated id. External and resumable, like the MARC harvest; committed. |
+| `wikidata.csv` | `wikidata.py` | **Frozen** Wikidata Query Service lookup (#187): every LC id (`wdt:P244`), VIAF (`P214`), ISNI (`P213`) and GND id (`P227`) above, as `property,id,qid`. Keyed by id, not by agent, so it holds when the clustering changes. External; committed. |
 | `decisions.csv` | a person | Hand overrides (below). Not generated. |
 | `authority.csv` | `build.py` | One row per resolved agent: key, URI, label, ids, work/occurrence counts, every heading seen. For reading and review. |
 | `agents.csv` | `build.py` | **The join table both construct queries read**: `(source, canonicalKey, tag, position) → agentKey, agentUri, label` (with `name` for reading), plus `tag = zotero` rows for the fallback. |
 | `review.csv` | `build.py` | What the rules declined to decide. |
+| `wikidata-candidates.csv` | `wikidata_crosscheck.py` | QIDs from the #2 reconciliation that the id lookup misses or contradicts, for review (see *Wikidata*). |
 
 `mine.py` reads the MARC directories, `zotero.sqlite` and `artists-books.csv`,
 none of which is a make prerequisite (as for the other mining targets), so after
@@ -87,6 +89,32 @@ merged clusters, so a MARC `$1` can be stale), else ISNI, else
 authorized heading when the agent has an LC id, else its commonest controlled,
 then dated, then any heading — exactly one `rdfs:label` per agent.
 
+**Wikidata** (#187). An agent's QID is the one its ids find in
+`wikidata.csv`: all its LC ids, VIAFs, ISNIs and GND ids, and the VIAF and
+ISNI LC links each LC id to, less rejected ones. GND matters most for agents
+from German (K10plus) records, which often carry nothing else: it gave 496
+agents their only QID (Nan Goldin, Tacita Dean, Piero Manzoni). `authority.csv` names the ids that found it
+(`wikidataMatchedOn`, e.g. `lc+viaf`). Two cases are left unlinked and go to
+`review.csv`, because a wrong link would claim two people are one:
+`wikidata-conflict`, an agent whose ids find several QIDs (an ISNI that is
+another person's, Wikidata duplicates, the ISNI Gilbert & George share), and
+`wikidata-shared`, a QID found for several agents (often one person split
+between an LC agent and a local name variant: settle it with a `merge`). GND
+makes this a merge-candidate list, since a GND id anchors no name join (rule 3)
+but Wikidata may hold it on the same item as an LC id: `Lisickij, Lazarʹ
+Markovič` / `Lissitzky, El`, `General Idea` / `General Idea (Firm)`. The
+construct queries emit the QID as `owl:sameAs` on the agent node, since both
+name the person. An agent with none of these ids gets a QID only by decision.
+
+`wikidata_crosscheck.py` compares the result with the QIDs reconciled for the
+Zotero creators in #2 (`sources/zotero/all-creators-reconciled.csv`), tracing
+each creator to an agent through the works it is credited on and the words of
+its name. It writes `wikidata-candidates.csv`: `candidate` rows (the agent has
+no QID) and `differs` rows (the agent has another). At #187, of 2,376
+reconciled creators, 859 agreed, 585 were candidates, 8 differed and 832 found
+no single agent. Copy a row worth keeping into `decisions.csv` as
+`wikidata,<decisionKey>,<QID>`.
+
 **Zotero fallback.** A book with no MARC creator field is credited from its
 Zotero creators, matched by name key to an agent only when exactly one agent
 carries the name. Unmatched Zotero names are not minted as new agents. Artist,
@@ -102,6 +130,7 @@ separate,name:phillipstom,,the undated "Phillips, Tom" is not resolvable
 label,lc:n81067311,"Drucker, Johanna, 1952-",
 distinct,lc:n2004085296,lc:n81017964,homonyms: Margaret Randall 1919- and 1936-
 place,field:book:X27XZCGK:zotero:douglashelen,lc:nb2006019729,
+wikidata,lc:n79007035,Q909,
 ```
 
 - `merge a b` — union the agents holding keys `a` and `b`.
@@ -136,6 +165,12 @@ place,field:book:X27XZCGK:zotero:douglashelen,lc:nb2006019729,
   field's identifiers and dates, whatever they are. Use it for a field merged
   into an agent whose heading carries another person's dates but cites no id
   to reject ("Phillips, Tom, 1927-2005").
+- `wikidata a Q…` — set the Wikidata QID of the agent holding `a`, overriding
+  what its ids find, or settling a `wikidata-conflict`. An empty QID leaves the
+  agent unlinked on purpose. In a `wikidata-shared` group, an agent with a
+  decision keeps its QID and the others lose theirs. Two `wikidata` rows that
+  disagree on one agent are reported as `conflicting-wikidata`, and it is left
+  unlinked.
 - `distinct a b` — record that the agents holding `a` and `b` are different
   people. It changes no clustering, because the rules have already left them
   apart. It is written to `authority.csv`'s `distinctFrom` column, so that a
