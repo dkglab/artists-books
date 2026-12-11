@@ -361,7 +361,9 @@ def union_by_identifier(uf, records, keys_of, label, splits, review, max_bucket)
     """union_by_signal for an identifier, with a title check on each merge (#262).
 
     Within a bucket, each node joins the first earlier cluster it is compatible
-    with (see _id_verdict), and every earlier cluster it is not compatible with
+    with (see _id_verdict), trying first the clusters a hand 'same' pairs it
+    with, and then every other earlier cluster a hand 'same' pairs it with. If
+    it joins none, every earlier cluster it is not compatible with
     is recorded in uf.refused, so no later identifier joins the two through a third
     record. Each refused (or 'same'-forced) pair of clusters goes to the review."""
     buckets = defaultdict(list)
@@ -382,18 +384,47 @@ def union_by_identifier(uf, records, keys_of, label, splits, review, max_bucket)
             if any(uf.find(m) == uf.find(n) for m in earlier):
                 continue
             verdicts = [(m, _id_verdict(uf, records, m, n, splits)) for m in earlier]
+            # A hand 'same' goes first, so a title-compatible earlier cluster
+            # can't take n before the cluster a person paired it with.
+            verdicts.sort(key=lambda v: v[1][2] != "same")
+            joined = False
             for m, (ok, sim, decision) in verdicts:
+                if joined:
+                    # n has joined a cluster; a further hand 'same' still applies,
+                    # weighed again against the cluster n is now in.
+                    if decision == "same":
+                        _apply_same(uf, records, m, n, label, k, splits, review)
+                    continue
                 if ok:
                     if decision == "same" or (sim is not None and sim < ID_TITLE_FLOOR):
                         _log_pair(uf, records, m, n, label, k, sim, decision, review)
                     uf.union(m, n)  # _id_verdict already weighed both constraint lists
-                    break
-            else:
+                    joined = True
+            if not joined:
                 for m, (ok, sim, decision) in verdicts:
                     _log_pair(uf, records, m, n, label, k, sim, decision, review)
+                    if decision == "same":
+                        _warn_unapplied(m, n, label, k)
                     if not uf.spans(uf.cannot, m, n) and not uf.spans(uf.refused, m, n):
                         uf.refused.append((m, n))
     return skipped
+
+
+def _apply_same(uf, records, m, n, label, ident, splits, review):
+    """Apply a hand 'same' between m and n after n has already joined a cluster."""
+    if uf.find(m) == uf.find(n):
+        return
+    ok, sim, decision = _id_verdict(uf, records, m, n, splits)
+    _log_pair(uf, records, m, n, label, ident, sim, decision, review)
+    if ok:
+        uf.union(m, n)
+    else:
+        _warn_unapplied(m, n, label, ident)
+
+
+def _warn_unapplied(m, n, label, ident):
+    print(f"  'same' decision not applied ({label} {ident}): {node_token(m)} / "
+          f"{node_token(n)} are held apart by a 'no' or 'unsure' decision", file=sys.stderr)
 
 
 def _cluster_titles(uf, records, n):
