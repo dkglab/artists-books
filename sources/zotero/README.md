@@ -54,6 +54,11 @@ citation-indexing workflow existed — rather than gaps in data entry. See
 
 ## SQLite database
 
+> [!NOTE]
+> The database is a frozen historical record and is never edited. A value
+> found to be wrong is corrected in the overlay `corrections.csv` beside it,
+> which the dedup applies as it reads the database (see `../README.md`, #264).
+
 The database is the primary source of value. It contains structured
 metadata for the full collection — far more than what's in the storage
 directories.

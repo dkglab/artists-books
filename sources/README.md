@@ -170,6 +170,22 @@ because lib 1 carries almost no `sameAs` (just 7 of its 1,341 books).
   `marc/artists-books-manual.xml` under the new key (`999 $b manual $c manual`).
   Its hit is still filed under the old key in the harvest state, so a rebuild
   would otherwise drop it.
+- `zotero/corrections.csv` — the **hand-owned** overlay for wrong Zotero values
+  (#264). `zotero.sqlite` is frozen as the historical record and is never
+  edited, so a value found to be wrong (most often an ISBN that belongs to
+  another book, which makes the harvest fetch that book's MARC and can merge two
+  works) is corrected here instead: `sourceKey, field, was, value, note`, one row
+  per source record (`libN:KEY`) and field. `dedup.py` replaces the field as it
+  reads the record, before any signal is computed, so the ISBN/OCLC/title
+  merges, the canonical lists and everything built from them (the MARC
+  harvest's ISBN search, the construct queries' Zotero fallbacks) see the
+  corrected value. An empty `value` drops the field. `was` must be Zotero's
+  value exactly: a row whose `was` no longer matches is reported as stale and
+  not applied, and a row for a record in neither scope is reported as unused.
+  Creators can't be corrected here, since `creators/mine.py` reads them from
+  the database on its own. Correct every source record of a book that carries
+  the wrong value, or the dedup can still merge on the other one. Dates have
+  their own, earlier overlay, `dates/decisions.csv`, applied in the queries.
 - `artists-books-oclc-review.csv` — the **generated** review surface for the
   duplicates the dedup misses because it doesn't merge on the OCLC number (#70):
   one row per book node whose MARC `001` OCLC number is shared with another node,

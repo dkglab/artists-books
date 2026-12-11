@@ -32,6 +32,14 @@ gives a book a sibling title's ISBN. A second hand-owned overlay
 (artists-books-split-decisions.csv) overrides that check with 'same', or keeps
 two records apart against every signal, sameAs included, with 'no'/'unsure'.
 
+`zotero.sqlite` itself is a frozen historical record and is never edited. Where
+a Zotero value is wrong (most often an ISBN that belongs to another book, #264),
+the hand-owned overlay `sources/zotero/corrections.csv` replaces it as the record
+is read, so the dedup signals, the canonical lists and everything built from them
+see the corrected value. Each row names a source record and field, the value
+Zotero has (`was`, checked, so a row can't silently apply to a changed record)
+and the value to use instead (empty to drop it).
+
 Unlike the old `match.py` (a pairwise lib-1 -> lib-3-cited bridge), this produces
 one node per work across all three libraries; it *replaces* the crosswalk rather
 than extending it. Reads `zotero.sqlite` directly -- no intermediate export CSVs,
@@ -91,6 +99,9 @@ FIELD_COLS = [
     "extra", "shortTitle", "creators",
 ]
 OUT_COLS = ["canonicalKey", "canonicalLib", "held", "sourceKeys"] + FIELD_COLS
+# Fields the corrections overlay may change. Creators are left out: the creator
+# authority (sources/creators/mine.py) reads them from zotero.sqlite on its own.
+CORRECTABLE = [f for f in FIELD_COLS if f != "creators"]
 
 
 # --------------------------------------------------------------------------- #
@@ -165,8 +176,13 @@ def _scope_predicate(collections_by_lib):
     return " OR ".join(clauses)
 
 
-def load_scope(conn, collections_by_lib, exclude=None, extra_include=None):
+def load_scope(conn, collections_by_lib, exclude=None, extra_include=None,
+               corrections=None):
     """Return {(lib, key): record dict} for book items in scope.
+
+    `corrections` is the overlay from load_corrections(); each row for a record
+    in scope replaces its field before any signal is computed from it, and is
+    marked used (or stale, if Zotero's value is no longer the row's `was`).
 
     `exclude` is an optional (collectionName, libraryID) whose members are dropped
     (used to keep the reference works out of the artists'-book set).
@@ -222,6 +238,15 @@ def load_scope(conn, collections_by_lib, exclude=None, extra_include=None):
     for row in conn.execute(sql):
         r = dict(row)
         node = (r["libraryID"], r["itemKey"])
+        for c in (corrections or {}).get(node, ()):
+            have = r.get(c["field"]) or ""
+            if have != c["was"]:
+                c["status"] = "stale"
+                print(f"  correction {c['sourceKey']} {c['field']} not applied: Zotero has "
+                      f"{have!r}, the row expects {c['was']!r}", file=sys.stderr)
+            else:
+                r[c["field"]] = c["value"]
+                c["status"] = "applied"
         r["ntitle"] = norm_title(r.get("title") or "")
         r["isbns"] = isbn_set(r.get("ISBN") or "")
         r["oclcs"] = oclc_set_from_extra(r.get("extra") or "")
@@ -281,6 +306,51 @@ def load_decisions(path):
             if d:
                 decisions[r["lib1Key"]] = (d, (r.get("twin") or "").strip())
     return decisions
+
+
+def load_corrections(path):
+    """Load the hand-owned Zotero corrections overlay (sources/zotero/corrections.csv).
+
+    Each row is `sourceKey` (`libN:KEY`), `field` (a FIELD_COLS name other than
+    creators), `was` (Zotero's value, exactly), `value` (the value to use; empty
+    drops it) and `note`. Returns {node: [row dict]}; a missing file is no
+    corrections. Two rows for one record's field are refused."""
+    corrections = defaultdict(list)
+    if not path:
+        return corrections
+    try:
+        fh = open(path, newline="", encoding="utf-8")
+    except FileNotFoundError:
+        return corrections
+    seen = set()
+    with fh:
+        for r in csv.DictReader(fh):
+            field = (r.get("field") or "").strip()
+            if field not in CORRECTABLE:
+                sys.exit(f"{path}: {r.get('sourceKey')}: field {field!r} can't be corrected "
+                         f"here (one of {', '.join(CORRECTABLE)})")
+            node = parse_node(r["sourceKey"])
+            if (node, field) in seen:
+                sys.exit(f"{path}: two rows correct {r['sourceKey']} {field}")
+            seen.add((node, field))
+            corrections[node].append({"sourceKey": r["sourceKey"].strip(), "field": field,
+                                      "was": r.get("was") or "", "value": r.get("value") or "",
+                                      "status": None})
+    return corrections
+
+
+def report_corrections(corrections):
+    rows = [c for cs in corrections.values() for c in cs]
+    if not rows:
+        return
+    applied = sum(c["status"] == "applied" for c in rows)
+    stale = sum(c["status"] == "stale" for c in rows)
+    for c in rows:
+        if c["status"] is None:
+            print(f"  correction {c['sourceKey']} {c['field']} not applied: the record is "
+                  f"in neither scope", file=sys.stderr)
+    print(f"  Zotero corrections: {applied} applied, {stale} stale, "
+          f"{len(rows) - applied - stale} unused", file=sys.stderr)
 
 
 def parse_node(token):
@@ -625,8 +695,9 @@ def canonical_row(members, allnodes, records):
 
 # --------------------------------------------------------------------------- #
 def dedup(conn, scope_collections, exclude, do_fuzzy, extra_include=None, decisions=None,
-          splits=None):
-    records = load_scope(conn, scope_collections, exclude=exclude, extra_include=extra_include)
+          splits=None, corrections=None):
+    records = load_scope(conn, scope_collections, exclude=exclude, extra_include=extra_include,
+                         corrections=corrections)
     provenance = defaultdict(set)
     uf = UnionFind()
     splits = splits or {}
@@ -713,6 +784,8 @@ def main():
                     help="identifier unions refused on their titles (generated)")
     ap.add_argument("--split-decisions", help="hand-owned shared-identifier overlay "
                     "(artists-books-split-decisions.csv); optional")
+    ap.add_argument("--corrections", help="hand-owned Zotero corrections overlay "
+                    "(zotero/corrections.csv); optional")
     args = ap.parse_args()
 
     conn = sqlite3.connect(f"file:{args.db}?mode=ro", uri=True)
@@ -720,11 +793,13 @@ def main():
 
     decisions = load_decisions(args.decisions)
     splits = load_split_decisions(args.split_decisions)
+    corrections = load_corrections(args.corrections)
     books, review, split_review, stats = dedup(
         conn, AB_COLLECTIONS, exclude=REF_COLLECTION, do_fuzzy=True,
-        extra_include=CITED_NOTE_INCLUDE, decisions=decisions, splits=splits)
+        extra_include=CITED_NOTE_INCLUDE, decisions=decisions, splits=splits,
+        corrections=corrections)
     refs, _, ref_split_review, ref_stats = dedup(conn, {3: [REF_COLLECTION[0]]}, exclude=None,
-                                      do_fuzzy=False, splits=splits)
+                                      do_fuzzy=False, splits=splits, corrections=corrections)
 
     write_csv(args.out_books, OUT_COLS, books)
     write_csv(args.out_refs, OUT_COLS, refs)
@@ -745,6 +820,7 @@ def main():
     summarize_splits(split_review, stats)
     summarize("reference-works", refs, [])
     summarize_splits(ref_split_review, ref_stats)
+    report_corrections(corrections)
 
 
 def summarize_splits(split_review, stats):

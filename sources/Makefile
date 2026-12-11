@@ -61,10 +61,13 @@ FUZZY := ../tools/fuzzy-match
 # (keyA, keyB) source keys, says 'same' (merge after all) or 'no'/'unsure'
 # (distinct). A 'no' also holds against sameAs and every other signal, so it is
 # how to split any wrong merge, not only an identifier one.
+# zotero/corrections.csv (hand-owned, #264) replaces wrong Zotero values (an
+# ISBN that is another book's) as each record is read, since zotero.sqlite stays
+# frozen as the historical record: sourceKey,field,was,value,note.
 artists-books.csv reference-works.csv artists-books-dedup-review.csv \
 		artists-books-split-review.csv &: \
 		$(FUZZY)/dedup.py $(FUZZY)/match.py artists-books-dedup-decisions.csv \
-		artists-books-split-decisions.csv | $(FUZZY)/venv/bin/python
+		artists-books-split-decisions.csv zotero/corrections.csv | $(FUZZY)/venv/bin/python
 	$(FUZZY)/venv/bin/python $(FUZZY)/dedup.py \
 		--db zotero/zotero.sqlite \
 		--out-books artists-books.csv \
@@ -72,7 +75,8 @@ artists-books.csv reference-works.csv artists-books-dedup-review.csv \
 		--review artists-books-dedup-review.csv \
 		--decisions artists-books-dedup-decisions.csv \
 		--split-review artists-books-split-review.csv \
-		--split-decisions artists-books-split-decisions.csv
+		--split-decisions artists-books-split-decisions.csv \
+		--corrections zotero/corrections.csv
 
 # Frozen citations (issue #82, Phase 0, task 3). Reads the Zotero "Cited:" notes
 # and emits one ab:Citation per (reference work, artist's book) against the
