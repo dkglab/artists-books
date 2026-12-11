@@ -15,9 +15,11 @@ wikidataFound).
 Their verdicts become merge/distinct/wikidata rows.
 
 And review.csv's `possible-variant` rows (#243): a local agent whose name may
-be another form of an anchored agent's. Each local agent is one case, id
-`variant-<agentKey>`, with its anchored candidates; "same person" becomes a
-merge, "different" a distinct, and either drops the pair from review.csv.
+be another form of an anchored agent's. Each pair is one case, id
+`variant-<agentKey>` (`variant-<agentKey>--<anchoredKey>` when the local agent
+has several candidates), the anchored record first and the local one last;
+"same person" becomes a merge, "different" a distinct, and either drops the
+pair from review.csv. A local agent already in a name case waits for it.
 
 A name drops off once it is settled: every pair of its agents is recorded as
 `distinct` (authority.csv's distinctFrom) and no Zotero credit of it is still
@@ -244,14 +246,19 @@ def main():
         cases.append({"id": nk, "kind": "name", "name": display[nk], "agents": agents,
                       "unresolved": unresolved})
     n_names = len(cases)
+    in_name_case = {a["key"] for c in cases for a in c["agents"]}
 
     # Possible name variants (#243): review.csv's possible-variant rows, each a
     # local personal agent whose name may be another form of an anchored
     # agent's ("Ruscha, Ed" / "Ruscha, Edward"). The name keys differ, so no
-    # name case above holds them. One case per local agent, with every
-    # anchored candidate build.py named for it. The id is the local agent's
-    # key, which has hyphens where a name key has none. A case drops off once
-    # a merge or distinct settles each pair, since build.py then writes no row.
+    # name case above holds them. Each pair is its own case, the anchored
+    # record first and the local one last, so a verdict only ever judges the
+    # local record against one authority, never two authorities against each
+    # other. The id is the local agent's key, which has hyphens where a name
+    # key has none; a local agent with several candidates gets one case per
+    # candidate, `variant-<local>--<anchored>` (no agent key holds "--"). A
+    # case drops off once a merge or distinct settles the pair, since build.py
+    # then writes no row.
     def agents_of_key(key):
         """The agent keys a review.csv decision key names."""
         kind, _, rest = key.partition(":")
@@ -271,36 +278,55 @@ def main():
                 found.add(a["agentKey"])
         return found
 
-    def one_agent(key, what):
-        found = agents_of_key(key)
+    def local_of_label(label):
+        """The local agents (no LC, VIAF or ISNI) labelled `label`: build.py
+        writes an empty key for a local agent no name: or field: key names
+        alone, so its row names it only by label."""
+        return {k for k, au in authority.items() if au.get("label") == label
+                and not (au.get("lcId") or au.get("viaf") or au.get("isni"))}
+
+    n_variant_skipped, n_variant_deferred = 0, 0
+    def one_agent(key, found, what):
+        nonlocal n_variant_skipped
         if len(found) != 1:
-            print(f"warning: possible-variant {what} {key}: "
+            print(f"warning: possible-variant {what} {key or '(no key)'}: "
                   f"{len(found)} agents, not 1; skipped", file=sys.stderr)
+            n_variant_skipped += 1
             return None
-        return found.pop()
+        return next(iter(found))
 
     variants = {}  # local agent key -> [anchored agent key]
     for r in read(os.path.join(HERE, "review.csv")):
         if r["issue"] != "possible-variant":
             continue
-        m = re.search(r" may be ((?:lc|viaf|isni):\S+) ", r["detail"])
+        m = re.match(r"(.*) \(\d+ works?\) may be ((?:lc|viaf|isni):\S+) ", r["detail"])
         if not m:
             print(f"warning: possible-variant {r['key']}: no anchored key in "
                   f"{r['detail']!r}; skipped", file=sys.stderr)
+            n_variant_skipped += 1
             continue
-        local, anchor = one_agent(r["key"], "local"), one_agent(m.group(1), "anchored")
-        if local and anchor and anchor not in variants.setdefault(local, []):
+        local = one_agent(r["key"], agents_of_key(r["key"]) if r["key"]
+                          else local_of_label(m.group(1)), "local")
+        anchor = local and one_agent(m.group(2), agents_of_key(m.group(2)), "anchored")
+        if not (local and anchor):
+            continue
+        if local in in_name_case:
+            # Its name is split over several agents, so it is already on the
+            # page as a name case. Asking about it twice could get "same" in
+            # one case and "different" in the other; the pair comes back once
+            # that case is settled.
+            print(f"note: possible-variant {local} is in a name case; its pair with "
+                  f"{m.group(2)} waits until that is settled", file=sys.stderr)
+            n_variant_deferred += 1
+            continue
+        if anchor not in variants.setdefault(local, []):
             variants[local].append(anchor)
     for local, anchors in sorted(variants.items()):
-        if not anchors:
-            continue
-        # The anchored records come first, the commonest as record 1, and
-        # the local one last: is it another form of an authority's name?
-        agents = sorted((agent_entry(k, None) for k in anchors),
-                        key=lambda a: (-len(a["works"]), a["key"]))
-        agents.append(agent_entry(local, None))
-        cases.append({"id": f"variant-{local}", "kind": "variant",
-                      "name": agents[-1]["label"], "agents": agents, "unresolved": []})
+        for anchor in sorted(anchors):
+            agents = [agent_entry(anchor, None), agent_entry(local, None)]
+            cid = f"variant-{local}" if len(anchors) == 1 else f"variant-{local}--{anchor}"
+            cases.append({"id": cid, "kind": "variant",
+                          "name": agents[-1]["label"], "agents": agents, "unresolved": []})
     n_variants = len(cases) - n_names
 
     # The Wikidata cases (#187): review.csv's wikidata-shared rows (one QID
@@ -348,7 +374,8 @@ def main():
         json.dump({"generated": datetime.date.today().isoformat(), "cases": cases},
                   fh, ensure_ascii=False, indent=1)
     print(f"{len(cases)} cases -> {args.out} ({n_names} names, {n_settled} settled names "
-          f"left out; {n_variants} possible variants; "
+          f"left out; {n_variants} possible variants, {n_variant_deferred} waiting on "
+          f"a name case, {n_variant_skipped} skipped; "
           f"{len(cases) - n_names - n_variants} Wikidata)")
 
 
