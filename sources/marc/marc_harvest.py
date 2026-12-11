@@ -297,10 +297,12 @@ DEEP_YEAR_SLACK = 1
 # title-matches every catalogue record called "Untitled" ("Untitled 2" clears
 # TITLE_STRONG against "untitled"), and a title-only SRU probe returns them in
 # any order. One Harvard record was accepted for 47 different books this way.
-# Matched against a normalized title, trailing numbers and volume words allowed
-# ("Untitled 3", "Untitled, 9.03", "Untitled (v.2)"), so a numbered untitled
-# book can't take "Untitled 2" on the strong band either. For such a title the
-# record's main title must be generic too, with the same numbers, and the record
+# Matched against a normalized title, trailing numbers (Arabic or Roman), volume
+# words and "book" allowed ("Untitled 3", "Untitled, 9.03", "Untitled (v.2)",
+# "Untitled II", "Untitled (Book)"), so a numbered untitled book can't take
+# "Untitled 2" on the strong band either. For such a title the record's full
+# title (245 $a $b) must be generic too, with the same numbers (title_numbers:
+# "II" is 2), and the record
 # must name the CSV creator in a personal-name 100/700 (surname, and forename
 # initial where both sides give one) and agree on the year within
 # DEEP_YEAR_SLACK. The same holds when it is the *record's* title that is
@@ -309,9 +311,35 @@ DEEP_YEAR_SLACK = 1
 # all") is judged on the full title alone, since its generic main title
 # corroborates nothing, and a generic record title never matches a CSV title
 # that names a work.
+# A Roman numeral up to 99 as a whole token. Kept short of d/m, so a word such
+# as "mix" or "dim" is not read as a number.
+ROMAN = r"(?=[ivxlc])(?:xc|xl|l?x{0,3})(?:ix|iv|v?i{0,3})"
 GENERIC_TITLE = re.compile(
     r"^(untitled|sans titre|ohne titel|senza titolo|sin titulo|sin título|"
-    r"no title|without title|title)( (\d+|v|vol|no|nr|pt|part|bd|t))*$")
+    r"no title|without title|title)"
+    r"( (\d+|" + ROMAN + r"|v|vol|no|nr|pt|part|bd|t|book|books))*$")
+_ROMAN_TOKEN = re.compile(ROMAN + r"$")
+_ROMAN_VALUES = {"i": 1, "v": 5, "x": 10, "l": 50, "c": 100}
+VOLUME_WORDS = {"v", "vol", "no", "nr", "pt", "part", "bd", "t"}
+
+
+def title_numbers(title):
+    """The numbers in a normalized generic title, Roman numerals as integers,
+    so "untitled ii" and "untitled 2" agree. A "v" before another number is the
+    volume word ("v 2"), not five."""
+    toks = title.split()
+    out = []
+    for i, tok in enumerate(toks):
+        if tok.isdigit():
+            out.append(int(tok))
+        elif _ROMAN_TOKEN.match(tok):
+            nxt = toks[i + 1] if i + 1 < len(toks) else ""
+            if tok in VOLUME_WORDS and (nxt.isdigit() or _ROMAN_TOKEN.match(nxt)):
+                continue
+            vals = [_ROMAN_VALUES[c] for c in tok]
+            out.append(sum(-v if j + 1 < len(vals) and v < vals[j + 1] else v
+                           for j, v in enumerate(vals)))
+    return out
 
 
 def probe_depth(server, keytype, show_n=None):
@@ -377,14 +405,31 @@ def main_title(title):
     return norm((title or "").split(":")[0])
 
 
+# Generational suffixes, which a "Forenames Surname" creator may end in.
+NAME_SUFFIXES = {"jr", "sr", "ii", "iii", "iv"}
+
+
+def creator_words(creators):
+    """The primary creator's words from the CSV 'creators' column, less any
+    trailing generational suffix ("Sam Francis, Jr." -> Sam, Francis,)."""
+    toks = (creators or "").split(";")[0].split()
+    while len(toks) > 1 and norm(toks[-1]) in NAME_SUFFIXES:
+        toks.pop()
+    return toks
+
+
 def author_surname(creators):
-    """Surname of the primary creator from the CSV 'creators' column (last token),
-    for an author search key. Empty when there is no creator."""
-    if not creators:
-        return ""
-    first = creators.split(";")[0].strip()
-    toks = first.split()
+    """Surname of the primary creator from the CSV 'creators' column (last token
+    after any "Jr."-style suffix), for an author search key. Empty when there is
+    no creator."""
+    toks = creator_words(creators)
     return toks[-1] if toks else ""
+
+
+def fold(s):
+    """norm() with accents removed, for comparing names ("Müller" = "Muller")."""
+    s = unicodedata.normalize("NFKD", norm(s))
+    return "".join(c for c in s if not unicodedata.combining(c))
 
 
 def year_of(date):
@@ -1572,15 +1617,17 @@ def names_creator(rec, creators):
     comma) ends in the CSV surname as words -- norm() splits "O'Keeffe" and
     "Smith-Jones", and "Van der Zee, James" ends in "zee" -- and, where both
     sides give a forename, the initials agree. The initial is what keeps Sam
-    Francis off Michelle Francis's book, and Norman Lewis off Perry Lewis's."""
-    words = (creators or "").split(";")[0].split()
-    surname = norm(author_surname(creators))
+    Francis off Michelle Francis's book, and Norman Lewis off Perry Lewis's.
+    A "Jr."-style suffix is dropped from the CSV name, and accents are folded
+    on both sides (fold)."""
+    words = creator_words(creators)
+    surname = fold(author_surname(creators))
     if not surname:
         return False
-    initial = norm(words[0])[:1] if len(words) > 1 else ""
+    initial = fold(words[0])[:1] if len(words) > 1 else ""
     for heading in _subfields(rec, "100", ("a",)) + _subfields(rec, "700", ("a",)):
         sur, _, fore = heading.partition(",")
-        sur, fore = norm(sur), norm(fore)
+        sur, fore = fold(sur), fold(fore)
         if not re.search(rf"(^| ){re.escape(surname)}$", sur):
             continue
         if initial and fore and fore[0] != initial:
@@ -1591,8 +1638,8 @@ def names_creator(rec, creators):
 
 def generic_title_ok(cfg, record, row):
     """For a CSV title or record title GENERIC_TITLE matches as a whole: True
-    if the CSV's full title and the record's main title are both generic, with
-    the same numbers, the record names the CSV creator in a 100/700
+    if the CSV's full title and the record's full title (245 $a $b) are both
+    generic, with the same numbers (title_numbers), the record names the CSV creator in a 100/700
     (names_creator), and its year is within DEEP_YEAR_SLACK of the CSV's. A
     generic record never matches a CSV title that names a work, subtitle
     included: "Untitled" by Ruscha, 1963, is not *Twentysix gasoline stations*,
@@ -1603,11 +1650,11 @@ def generic_title_ok(cfg, record, row):
     rec = parse_record(cfg, record) if isinstance(record, bytes) else record
     if rec is None:
         return False
-    _rtitle, rmain, _rauthors, ryear = decode_record(cfg, rec)
+    rtitle, _rmain, _rauthors, ryear = decode_record(cfg, rec)
     ctitle = norm(row.get("title") or "")
-    if not (GENERIC_TITLE.match(ctitle) and GENERIC_TITLE.match(rmain)):
+    if not (GENERIC_TITLE.match(ctitle) and GENERIC_TITLE.match(rtitle)):
         return False
-    if re.findall(r"\d+", rmain) != re.findall(r"\d+", ctitle):
+    if title_numbers(rtitle) != title_numbers(ctitle):
         return False
     cyear = year_of(row.get("date") or "")
     if not (ryear and cyear):

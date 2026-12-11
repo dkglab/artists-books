@@ -286,13 +286,16 @@ audited. eHive opts out (`title_show_n: 5` = its `show_n`), because each of its
 candidates costs a full-record re-fetch.
 
 A title that names no work ("Untitled", "Sans titre", "Ohne Titel", …, with
-any trailing numbers or volume words, as in "Untitled 3" or "Untitled (v.2)":
-the `GENERIC_TITLE` pattern) is judged by neither band (#193), and neither is a
-record whose title is generic, since "[Untitled poem]" clears the weak band
-against a bare "Untitled". The record's main title must be generic too, with the
-same numbers, and the record must name the CSV creator in a personal name
-(100/700; a corporate "Press" proves nothing): the surname, and the forename
-initial where both sides give one, so Sam Francis is not Michelle Francis. It
+any trailing numbers, Arabic or Roman, volume words or "book", as in "Untitled
+3", "Untitled (v.2)", "Untitled II" or "Untitled (Book)": the `GENERIC_TITLE`
+pattern) is judged by neither band (#193), and neither is a record whose title
+is generic, since "[Untitled poem]" clears the weak band against a bare
+"Untitled". The record's full title (245 `$a $b`) must be generic too, with the
+same numbers ("II" is 2, and a number in `$b`, "Untitled : 2", counts), and the
+record must name the CSV creator in a personal name (100/700; a corporate
+"Press" proves nothing): the surname, and the forename initial where both sides
+give one, so Sam Francis is not Michelle Francis. A "Jr."-style suffix on the
+CSV name is dropped and accents are folded, so "Hans Müller" is "Muller, Hans". It
 must **also** give a year within one of the CSV's, at any rank. A title with a real subtitle ("Untitled: after,
 after ; after all") is judged on the full title only: agreeing on "Untitled"
 does not open the weak band. A generic record title never matches a CSV title
