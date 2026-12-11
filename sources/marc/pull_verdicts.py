@@ -33,9 +33,11 @@ Whatever the verdict, each correction becomes a row of
 sources/zotero/corrections.csv for every source record of the book
 (`sourceKey,field,was,value,note`): zotero.sqlite stays frozen as the
 historical record, and dedup.py applies the overlay as it reads it. A source
-record already holding the value gets no row, and a hand row for the same
-record and field wins (over a page row of another case, too). Two corrections
-of one record's field keep the last, since dedup.py refuses two rows for it.
+record already holding the value gets no row. dedup.py refuses two rows for
+one record's field, so a correction that a hand row, a kept page row of a case
+not in this pull, or an earlier case of this pull already makes with another
+value skips its case whole (with the same value, the existing row stands for
+it). A hand row also wins over a page row of a case not in this pull.
 Every decided verdict is also written back to match-review.csv (`verdict`,
 `note`), which takes the case off the page. An unsure verdict writes nothing;
 its note is printed.
@@ -51,7 +53,8 @@ no record or with a record that has neither a server nor an 001 (an empty pair
 would reject every record for the book), a title verdict with no main title
 or for a book with a hand display-title row, a merge verdict without its pair or
 whose pair has no split-decision row, or a status that is neither "decided"
-nor "unsure". Its case stays on the page. Rows without the prefix are never touched,
+nor "unsure", or whose correction clashes with another row (above). Its case
+stays on the page. Rows without the prefix are never touched,
 except a merge case's split-decision row, which the verdict owns. An empty
 folder is refused.
 
@@ -61,8 +64,10 @@ Save the collection first (one <key>.json per document), then run:
 
 and then whichever follow-ups it prints (the dedup for a correction or a split,
 marc-prune for rejects, a site rebuild). A reject changed to another verdict
-removes its row, but the record an earlier marc-prune deleted stays deleted, so
-the pull also prints the git command that puts it back.
+removes its row, but the record an earlier marc-prune deleted (or wrote the
+book's premerged or manual record over) stays gone, so the pull also prints the
+git command that puts back the one the reject named, found in git by its server
+and 001.
 """
 import csv
 import glob
@@ -71,6 +76,7 @@ import os
 import re
 import subprocess
 import sys
+import xml.etree.ElementTree as ET
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SOURCES = os.path.dirname(HERE)
@@ -124,18 +130,47 @@ def replace_rows(path, col, owned, new, label, changes, drop=lambda r: False):
         changes.append((label, "- " + ",".join(r)))
 
 
-def restore(key):
-    """The command that puts back the committed record of `key` that a
-    marc-prune deleted."""
+MARC_NS = {"m": "http://www.loc.gov/MARC21/slim"}
+
+
+def ident(xml):
+    """A MARC record's (server, 001): its 999 $d and control number."""
+    try:
+        rec = ET.fromstring(xml).find("m:record", MARC_NS)
+    except ET.ParseError:
+        return None
+    if rec is None:
+        return None
+    cn = next((c.text or "" for c in rec.findall("m:controlfield", MARC_NS)
+               if c.get("tag") == "001"), "")
+    server = next((sf.text or "" for d in rec.findall("m:datafield", MARC_NS) if d.get("tag") == "999"
+                   for sf in d.findall("m:subfield", MARC_NS) if sf.get("code") == "d"), "")
+    return server.strip(), cn.strip()
+
+
+def restore(key, want):
+    """The command that puts back `key`'s record (server, 001) `want`, the one
+    a withdrawn reject named, which a marc-prune deleted or wrote another
+    record (the book's premerged or manual one) over."""
     here = f"artists-books-marc/{key}.xml"  # git runs in HERE
     rel = os.path.relpath(os.path.join(HERE, here))  # printed for the user's cwd
-    git = lambda *a: subprocess.run(["git", *a], cwd=HERE, capture_output=True, text=True)
-    gone = git("log", "-1", "--format=%H", "--diff-filter=D", "--", here).stdout.strip()
-    if gone and not os.path.exists(os.path.join(HERE, here)):
-        return f"git restore --source={gone[:12]}^ -- {rel}"
-    if git("cat-file", "-e", f"HEAD:./{here}").returncode == 0:
-        return f"git restore --source=HEAD -- {rel}"
-    return f"# no committed record for {key}; retry it as a residual harvest (sources/marc/README.md)"
+    git = lambda *a: subprocess.run(["git", *a], cwd=HERE, capture_output=True)
+    matches = lambda x: x is not None and all(
+        not w or w == h for w, h in zip(want, x))  # an empty half matches any value
+    path = os.path.join(HERE, here)
+    if os.path.exists(path):
+        with open(path, "rb") as fh:
+            if matches(ident(fh.read())):
+                return f"# {key}'s rejected record is still in place; nothing to put back"
+    # an uncommitted prune, then the last commit that deleted or replaced it
+    sources = ["HEAD"] + [h + "^" for h in git(
+        "log", "--format=%H", "--diff-filter=DM", "--", here).stdout.decode().split()]
+    for src in sources:
+        old = git("show", f"{src}:./{here}")
+        if old.returncode == 0 and matches(ident(old.stdout)):
+            return f"git restore --source={src if src == 'HEAD' else src[:12] + '^'} -- {rel}"
+    return (f"# no committed copy of {key}'s record {want[0]} {want[1]}; "
+            "retry it as a residual harvest (sources/marc/README.md)")
 
 
 def main(folder):
@@ -153,11 +188,11 @@ def main(folder):
     _, correction_rows = read(CORRECTIONS)
     _, split_rows = read(SPLITS)
     split_pairs = {(r["keyA"], r["keyB"]) for r in split_rows}
-    hand_corrections = {(r["sourceKey"].strip(), r["field"].strip()) for r in correction_rows
-                        if not TAG.match(r["note"] or "")}
+    hand_corrections = {(r["sourceKey"].strip(), r["field"].strip()): r["value"].strip()
+                        for r in correction_rows if not TAG.match(r["note"] or "")}
 
     warnings, changes = [], []
-    rejects, titles, splits, fixes = [], [], {}, {}
+    plans = {}  # a decided case's rows, written once its corrections are settled
     owned = set(verdicts)  # cases whose page rows this pull replaces
     for key, v in sorted(verdicts.items()):
         c = by_key.get(key)
@@ -184,6 +219,7 @@ def main(folder):
             owned.discard(key)
             continue
         rec = v.get("record")
+        plan = {"rejects": [], "titles": [], "splits": {}, "fixes": {}, "verdict": verdict, "notes": notes}
         skip = None  # why the verdict writes no row; its case stays as it was
         if verdict == "reject":
             if not rec:
@@ -201,8 +237,8 @@ def main(folder):
                                         f"rejects every record for the book "
                                         f"{'with 001 ' + cn if cn else 'from ' + server}")
                     why = notes or f"not this book: {rec.get('title', '')}"
-                    rejects.append({"canonicalKey": key, "server": server,
-                                    "controlNumber": cn, "reason": tagged(why, key)})
+                    plan["rejects"].append({"canonicalKey": key, "server": server,
+                                            "controlNumber": cn, "reason": tagged(why, key)})
         elif verdict == "title":
             main_title = (v.get("mainTitle") or "").strip()
             if not main_title:
@@ -212,9 +248,9 @@ def main(folder):
                 # dropped below, or the book would have two display titles)
                 skip = "display-titles.csv has a hand row for the book"
             else:
-                titles.append({"canonicalKey": key, "mainTitle": main_title,
-                               "subtitle": (v.get("subtitle") or "").strip(),
-                               "note": tagged(notes or "the catalogue titles the book differently", key)})
+                plan["titles"].append({"canonicalKey": key, "mainTitle": main_title,
+                                       "subtitle": (v.get("subtitle") or "").strip(),
+                                       "note": tagged(notes or "the catalogue titles the book differently", key)})
         elif verdict in ("same", "different"):
             pair = v.get("pair") or {}
             pair = (pair.get("keyA"), pair.get("keyB"))
@@ -223,7 +259,7 @@ def main(folder):
             elif pair not in split_pairs:
                 skip = f"no row for pair {pair[0]},{pair[1]} in the split decisions"
             else:
-                splits[pair] = ("same" if verdict == "same" else "no", tagged(notes, key))
+                plan["splits"][pair] = ("same" if verdict == "same" else "no", tagged(notes, key))
         if skip:
             warnings.append(f"{key}: {skip}; verdict skipped, its corrections too, and the "
                             "case keeps its earlier rows and verdict")
@@ -239,38 +275,72 @@ def main(folder):
                 was = (src.get("values") or {}).get(field)
                 if was is None:
                     warnings.append(f"{key}: no saved Zotero {field} for {src.get('key')}, skipped")
-                elif was == value:
-                    pass
-                elif (src["key"], field) in hand_corrections:
-                    warnings.append(f"{key}: corrections.csv has a hand row for {src['key']} {field}, skipped")
-                else:
+                elif was != value:
                     k = (src["key"].strip(), field)
-                    if k in fixes and fixes[k][1]["value"] != value:
+                    if k in plan["fixes"] and plan["fixes"][k]["value"] != value:
                         warnings.append(f"{key}: two corrections of {k[0]} {field}, "
                                         f"kept the last ({value!r})")
-                    fixes[k] = (key, {"sourceKey": k[0], "field": field, "was": was,
-                                      "value": value, "note": tagged(notes, key)})
-        c.update(verdict=verdict, note=notes)
+                    plan["fixes"][k] = {"sourceKey": k[0], "field": field, "was": was,
+                                        "value": value, "note": tagged(notes, key)}
+        plans[key] = plan
 
-    # dedup.py refuses two rows for one record's field: a hand row wins over a
-    # kept page row of a case not in this pull, and a kept page row over a new
-    # one (its case must be re-pulled to change it)
-    other = {}
-    for r in correction_rows:
-        case = case_of(r["note"])
-        if case and case not in owned:
-            k = (r["sourceKey"].strip(), r["field"].strip())
-            if k in hand_corrections:
-                warnings.append(f"{case}: corrections.csv has a hand row for {k[0]} {k[1]}, "
-                                "the page's row is dropped")
-            else:
-                other[k] = case
-    for k in sorted(set(fixes) & set(other)):
-        warnings.append(f"{fixes.pop(k)[0]}: {other[k]}'s page row "
-                        f"already corrects {k[0]} {k[1]}, skipped")
+    # dedup.py refuses two rows for one record's field, so a correction that
+    # another row already makes with another value would be lost: a hand row,
+    # a kept page row of a case not in this pull (its case must be re-pulled to
+    # change it), or an earlier case of this pull. Such a case is skipped whole,
+    # like any verdict that can't write its rows, and stays on the page. A
+    # skipped case keeps its page rows, which may clash with another case in
+    # turn, so this repeats until nothing clashes.
+    page_fixes = [(case_of(r["note"]), (r["sourceKey"].strip(), r["field"].strip()), r["value"].strip())
+                  for r in correction_rows if case_of(r["note"])]
+    while True:
+        other = {k: (case, value) for case, k, value in page_fixes
+                 if case not in owned and k not in hand_corrections}
+        first, clash = {}, None
+        for key in sorted(plans):
+            for k, row in plans[key]["fixes"].items():
+                value, by = row["value"], None
+                if k in hand_corrections and hand_corrections[k] != value:
+                    by = "a hand row", hand_corrections[k]
+                elif k in other and other[k][1] != value:
+                    by = f"{other[k][0]}'s page row", other[k][1]
+                elif k in first and first[k][1] != value:
+                    by = f"{first[k][0]}'s verdict in this pull", first[k][1]
+                if by:
+                    clash = key, f"{by[0]} already corrects {k[0]} {k[1]} to {by[1]!r}, not {value!r}"
+                    break
+                first.setdefault(k, (key, value))
+            if clash:
+                break
+        if not clash:
+            break
+        key, why = clash
+        warnings.append(f"{key}: {why}; verdict skipped, its corrections too, and the "
+                        "case keeps its earlier rows and verdict")
+        owned.discard(key)
+        del plans[key]
+
+    for case, k, _ in page_fixes:
+        if k in hand_corrections and case not in owned:
+            warnings.append(f"{case}: corrections.csv has a hand row for {k[0]} {k[1]}, "
+                            "the page's row is dropped")
+
+    rejects, titles, splits, fixes = [], [], {}, []
+    for key, plan in sorted(plans.items()):
+        rejects += plan["rejects"]
+        titles += plan["titles"]
+        splits.update(plan["splits"])
+        # a row that says what another row already says is left out
+        fixes += [row for k, row in plan["fixes"].items()
+                  if k not in hand_corrections and k not in other and first[k][0] == key]
+        by_key[key].update(verdict=plan["verdict"], note=plan["notes"])
     shadowed = lambda r: (case_of(r["note"]) not in owned and bool(case_of(r["note"]))
                           and (r["sourceKey"].strip(), r["field"].strip()) in hand_corrections)
 
+    # the reject a withdrawn page row named, to find its record in git
+    _, reject_rows = read(REJECTED)
+    named = {r["canonicalKey"]: (r["server"].strip(), r["controlNumber"].strip())
+             for r in reject_rows if case_of(r["reason"]) in owned}
     replace_rows(REJECTED, "reason", owned, rejects, "reject", changes)
     # a removed reject row doesn't bring back the record an earlier prune deleted
     _, reject_rows = read(REJECTED)
@@ -280,7 +350,7 @@ def main(folder):
     # a hand row wins over a page row, even one of a case not in this pull
     replace_rows(DISPLAY, "note", owned, titles, "display", changes,
                  drop=lambda r: bool(case_of(r["note"])) and r["canonicalKey"] in hand_display)
-    replace_rows(CORRECTIONS, "note", owned, [row for _, row in fixes.values()], "zotero", changes,
+    replace_rows(CORRECTIONS, "note", owned, fixes, "zotero", changes,
                  drop=shadowed)
     if splits:
         cols, rows = read(SPLITS)
@@ -300,13 +370,15 @@ def main(folder):
     follow = []
     if kinds & {"split", "zotero"}:
         follow.append("make -C sources artists-books.csv   # re-run the dedup with the corrections and splits")
-    if "split" in kinds:
-        follow.append("# re-key the split books' MARC (#262)")
+    if kinds & {"split", "zotero"}:
+        # a corrected ISBN can undo a merge too, and a book split off from its
+        # canonical member gets another key
+        follow.append("# re-key the MARC of any book whose canonical key the dedup changed (#262)")
     if "zotero" in kinds:
         follow.append("# a book whose ISBN changed can be retried as a residual harvest (sources/marc/README.md)")
     for key in withdrawn:
-        follow.append(f"# {key}'s reject was withdrawn: put back the record marc-prune deleted")
-        follow.append(restore(key))
+        follow.append(f"# {key}'s reject was withdrawn: put back the record it named")
+        follow.append(restore(key, named.get(key, ("", ""))))
     if "reject" in kinds:
         follow.append("make -C sources marc-prune   # re-mines the occurrences too")
     if kinds & {"reject", "display", "split", "zotero"}:
