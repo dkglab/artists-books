@@ -447,7 +447,10 @@ the note go back into `match-review.csv`, which takes the case off the page the
 next time `cases.json` is generated. The script prints the follow-ups to run:
 the dedup for a correction or a split, `make -C sources marc-prune` for
 rejects, then `make all`. A book whose ISBN was corrected can then be retried
-as a residual harvest. Each row it writes starts its
+as a residual harvest. A reject changed to another verdict removes its row, but
+the record an earlier prune deleted stays deleted, so for such a book the
+script also prints the `git restore` that puts the committed record back
+(`marc-prune` then re-mines its headings). Each row it writes starts its
 note with `[review-page <key>]`. A pull replaces those rows for every case in
 the folder, so it can be rerun, and a verdict changed on the page changes its
 rows. Hand rows are never touched, except the split-decision row of a `merge`

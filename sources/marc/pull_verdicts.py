@@ -48,7 +48,8 @@ verdict the pull skips, whose case stays as it was (its verdict and its
 corrections are not pulled). A verdict is skipped, with a warning, when it is
 not a case, doesn't fit the case's kind, or would write no row: a reject with
 no record or with a record that has neither a server nor an 001 (an empty pair
-would reject every record for the book), a title verdict with no main title, a merge verdict without its pair or
+would reject every record for the book), a title verdict with no main title
+or for a book with a hand display-title row, a merge verdict without its pair or
 whose pair has no split-decision row, or a status that is neither "decided"
 nor "unsure". Its case stays on the page. Rows without the prefix are never touched,
 except a merge case's split-decision row, which the verdict owns. An empty
@@ -59,13 +60,16 @@ Save the collection first (one <key>.json per document), then run:
   python3 sources/marc/pull_verdicts.py <out_dir>/verdicts
 
 and then whichever follow-ups it prints (the dedup for a correction or a split,
-marc-prune for rejects, a site rebuild).
+marc-prune for rejects, a site rebuild). A reject changed to another verdict
+removes its row, but the record an earlier marc-prune deleted stays deleted, so
+the pull also prints the git command that puts it back.
 """
 import csv
 import glob
 import json
 import os
 import re
+import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -118,6 +122,20 @@ def replace_rows(path, col, owned, new, label, changes, drop=lambda r: False):
         changes.append((label, "+ " + ",".join(r)))
     for r in sorted(set(map(key, old)) - set(map(key, new))):
         changes.append((label, "- " + ",".join(r)))
+
+
+def restore(key):
+    """The command that puts back the committed record of `key` that a
+    marc-prune deleted."""
+    here = f"artists-books-marc/{key}.xml"  # git runs in HERE
+    rel = os.path.relpath(os.path.join(HERE, here))  # printed for the user's cwd
+    git = lambda *a: subprocess.run(["git", *a], cwd=HERE, capture_output=True, text=True)
+    gone = git("log", "-1", "--format=%H", "--diff-filter=D", "--", here).stdout.strip()
+    if gone and not os.path.exists(os.path.join(HERE, here)):
+        return f"git restore --source={gone[:12]}^ -- {rel}"
+    if git("cat-file", "-e", f"HEAD:./{here}").returncode == 0:
+        return f"git restore --source=HEAD -- {rel}"
+    return f"# no committed record for {key}; retry it as a residual harvest (sources/marc/README.md)"
 
 
 def main(folder):
@@ -190,10 +208,9 @@ def main(folder):
             if not main_title:
                 skip = "show-own-title verdict with no main title"
             elif key in hand_display:
-                # the hand row wins; the page's earlier row for the book goes,
-                # or the book would have two display titles
-                warnings.append(f"{key}: display-titles.csv has a hand row for the book, "
-                                "the page's title is not used")
+                # the hand row wins (the page's earlier row for the book is
+                # dropped below, or the book would have two display titles)
+                skip = "display-titles.csv has a hand row for the book"
             else:
                 titles.append({"canonicalKey": key, "mainTitle": main_title,
                                "subtitle": (v.get("subtitle") or "").strip(),
@@ -255,6 +272,11 @@ def main(folder):
                           and (r["sourceKey"].strip(), r["field"].strip()) in hand_corrections)
 
     replace_rows(REJECTED, "reason", owned, rejects, "reject", changes)
+    # a removed reject row doesn't bring back the record an earlier prune deleted
+    _, reject_rows = read(REJECTED)
+    still = {r["canonicalKey"] for r in reject_rows}
+    withdrawn = sorted({line[2:].split(",", 1)[0] for label, line in changes
+                        if label == "reject" and line.startswith("- ")} - still)
     # a hand row wins over a page row, even one of a case not in this pull
     replace_rows(DISPLAY, "note", owned, titles, "display", changes,
                  drop=lambda r: bool(case_of(r["note"])) and r["canonicalKey"] in hand_display)
@@ -282,8 +304,11 @@ def main(folder):
         follow.append("# re-key the split books' MARC (#262)")
     if "zotero" in kinds:
         follow.append("# a book whose ISBN changed can be retried as a residual harvest (sources/marc/README.md)")
+    for key in withdrawn:
+        follow.append(f"# {key}'s reject was withdrawn: put back the record marc-prune deleted")
+        follow.append(restore(key))
     if "reject" in kinds:
-        follow.append("make -C sources marc-prune")
+        follow.append("make -C sources marc-prune   # re-mines the occurrences too")
     if kinds & {"reject", "display", "split", "zotero"}:
         follow.append("make all")
     if follow:
