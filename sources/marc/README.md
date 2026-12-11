@@ -398,7 +398,9 @@ record from harvested, premerged and manual records alike.
 
 Both lists are read on every run, whatever `--csv` and `--out` name, so a
 residual run skips the rejects too, and `merge_archives.py` drops a listed
-record (or an unconfirmed identifier hit) from every store it merges. A key
+record (or an unconfirmed identifier hit, or a generic-title hit that fails the
+#193 guard against the `--csv` row, by default the `<stem>.csv` beside `marc/`)
+from every store it merges. A key
 left with no record gets its `--premerged` record, else its manual one (by
 default the `<stem>-manual.xml` beside `--out`), as `--combine` and `--prune`
 give it, so pass `--premerged` to a merge of the artists' books.

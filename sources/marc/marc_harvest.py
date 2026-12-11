@@ -387,8 +387,12 @@ def author_surname(creators):
 
 
 def year_of(date):
-    m = re.search(r"\d{4}", date or "")
-    return m.group(0) if m else None
+    """The first four-digit year in a CSV date, skipping Zotero's "0000" for an
+    unparsed date: "0000-00-00 c2012" is 2012, which the free text records."""
+    for m in re.finditer(r"\d{4}", date or ""):
+        if m.group(0) != "0000":
+            return m.group(0)
+    return None
 
 
 # A real OCLC number in the Zotero url/extra columns, for the uwmad `oclc` key.
