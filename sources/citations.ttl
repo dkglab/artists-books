@@ -4203,12 +4203,6 @@
     rdfs:label "Bury, Stephen. Artists’ Books : the Book as a Work of Art 1963-2000. London: Bernard Quaritch Ltd, 2015. p.193." ;
     ab:onPageNumber "193" .
 
-<https://dkglab.github.io/ns/artists-books/work/A5RE4482/citation/G2YKJ5V6> a ab:Citation ;
-    ab:citedBy <https://dkglab.github.io/ns/artists-books/work/A5RE4482> ;
-    ab:cites <https://dkglab.github.io/ns/artists-books/work/G2YKJ5V6> ;
-    rdfs:label "Bury, Stephen. Artists’ Books : the Book as a Work of Art 1963-2000. London: Bernard Quaritch Ltd, 2015. p.200." ;
-    ab:onPageNumber "200" .
-
 <https://dkglab.github.io/ns/artists-books/work/A5RE4482/citation/G4J4EV8V> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/A5RE4482> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/G4J4EV8V> ;
@@ -6071,6 +6065,13 @@
     rdfs:label "Bury, Stephen. Artists’ Books : the Book as a Work of Art 1963-2000. London: Bernard Quaritch Ltd, 2015. p.194." ;
     ab:onPageNumber "194" .
 
+<https://dkglab.github.io/ns/artists-books/work/A5RE4482/citation/XDM3F5AE> a ab:Citation ;
+    ab:citedBy <https://dkglab.github.io/ns/artists-books/work/A5RE4482> ;
+    ab:cites <https://dkglab.github.io/ns/artists-books/work/XDM3F5AE> ;
+    rdfs:label "Bury, Stephen. Artists’ Books : the Book as a Work of Art 1963-2000. London: Bernard Quaritch Ltd, 2015. pp.142, 233." ;
+    ab:onPageNumber "233" ;
+    ab:imagesOnPageNumber "142" .
+
 <https://dkglab.github.io/ns/artists-books/work/A5RE4482/citation/XDPTLZ37> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/A5RE4482> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/XDPTLZ37> ;
@@ -6303,6 +6304,12 @@
     ab:cites <https://dkglab.github.io/ns/artists-books/work/ZNBT6DW6> ;
     rdfs:label "Bury, Stephen. Artists’ Books : the Book as a Work of Art 1963-2000. London: Bernard Quaritch Ltd, 2015. p.232." ;
     ab:onPageNumber "232" .
+
+<https://dkglab.github.io/ns/artists-books/work/A5RE4482/citation/ZUBAKSXP> a ab:Citation ;
+    ab:citedBy <https://dkglab.github.io/ns/artists-books/work/A5RE4482> ;
+    ab:cites <https://dkglab.github.io/ns/artists-books/work/ZUBAKSXP> ;
+    rdfs:label "Bury, Stephen. Artists’ Books : the Book as a Work of Art 1963-2000. London: Bernard Quaritch Ltd, 2015. p.200." ;
+    ab:onPageNumber "200" .
 
 <https://dkglab.github.io/ns/artists-books/work/A5RE4482/citation/ZUYRHIMK> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/A5RE4482> ;
@@ -6611,13 +6618,6 @@
     ab:cites <https://dkglab.github.io/ns/artists-books/work/6GDVNFUX> ;
     rdfs:label "Drucker, Johanna. The Century of Artists’ Books. 2nd ed. New York City: Granary Books, 2004. p.74." ;
     ab:onPageNumber "74" .
-
-<https://dkglab.github.io/ns/artists-books/work/BCG5FURQ/citation/6NZ6I6GG> a ab:Citation ;
-    ab:citedBy <https://dkglab.github.io/ns/artists-books/work/BCG5FURQ> ;
-    ab:cites <https://dkglab.github.io/ns/artists-books/work/6NZ6I6GG> ;
-    rdfs:label "Drucker, Johanna. The Century of Artists’ Books. 2nd ed. New York City: Granary Books, 2004. pp.299-300, 299." ;
-    ab:onPageNumber "299-300" ;
-    ab:imagesOnPageNumber "299" .
 
 <https://dkglab.github.io/ns/artists-books/work/BCG5FURQ/citation/6SDGMQ4N> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/BCG5FURQ> ;
@@ -6976,6 +6976,13 @@
     ab:cites <https://dkglab.github.io/ns/artists-books/work/DCE7F2RF> ;
     rdfs:label "Drucker, Johanna. The Century of Artists’ Books. 2nd ed. New York City: Granary Books, 2004. pp.277-278." ;
     ab:onPageNumber "277-278" .
+
+<https://dkglab.github.io/ns/artists-books/work/BCG5FURQ/citation/DHZKGBTM> a ab:Citation ;
+    ab:citedBy <https://dkglab.github.io/ns/artists-books/work/BCG5FURQ> ;
+    ab:cites <https://dkglab.github.io/ns/artists-books/work/DHZKGBTM> ;
+    rdfs:label "Drucker, Johanna. The Century of Artists’ Books. 2nd ed. New York City: Granary Books, 2004. pp.299-300, 299." ;
+    ab:onPageNumber "299-300" ;
+    ab:imagesOnPageNumber "299" .
 
 <https://dkglab.github.io/ns/artists-books/work/BCG5FURQ/citation/DJV7C4T2> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/BCG5FURQ> ;
@@ -10565,12 +10572,6 @@
     rdfs:label "Moeglin-Delcroix, Anne. Livres D’artistes. Paris: BPI, Centre Georges Pompidou, 1985. p.120." ;
     ab:imagesOnPageNumber "120" .
 
-<https://dkglab.github.io/ns/artists-books/work/DHC5ATH7/citation/G2YKJ5V6> a ab:Citation ;
-    ab:citedBy <https://dkglab.github.io/ns/artists-books/work/DHC5ATH7> ;
-    ab:cites <https://dkglab.github.io/ns/artists-books/work/G2YKJ5V6> ;
-    rdfs:label "Moeglin-Delcroix, Anne. Livres D’artistes. Paris: BPI, Centre Georges Pompidou, 1985. p.38." ;
-    ab:imagesOnPageNumber "38" .
-
 <https://dkglab.github.io/ns/artists-books/work/DHC5ATH7/citation/G5HB9SRE> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/DHC5ATH7> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/G5HB9SRE> ;
@@ -11390,6 +11391,12 @@
     ab:cites <https://dkglab.github.io/ns/artists-books/work/ZSAW6D9B> ;
     rdfs:label "Moeglin-Delcroix, Anne. Livres D’artistes. Paris: BPI, Centre Georges Pompidou, 1985. p.23." ;
     ab:imagesOnPageNumber "23" .
+
+<https://dkglab.github.io/ns/artists-books/work/DHC5ATH7/citation/ZUBAKSXP> a ab:Citation ;
+    ab:citedBy <https://dkglab.github.io/ns/artists-books/work/DHC5ATH7> ;
+    ab:cites <https://dkglab.github.io/ns/artists-books/work/ZUBAKSXP> ;
+    rdfs:label "Moeglin-Delcroix, Anne. Livres D’artistes. Paris: BPI, Centre Georges Pompidou, 1985. p.38." ;
+    ab:imagesOnPageNumber "38" .
 
 <https://dkglab.github.io/ns/artists-books/work/E8MAPXUI/citation/24YJ4MQA> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/E8MAPXUI> ;
@@ -14372,9 +14379,9 @@
 <https://dkglab.github.io/ns/artists-books/work/GDNNXY63/citation/3ZUC8TKN> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/GDNNXY63> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/3ZUC8TKN> ;
-    rdfs:label "Lyons, Joan. Artists' Books : Visual Studies Workshop Press. Rochester: Visual Studies Workshop Press, 2009. pp.117, 163." ;
-    ab:onPageNumber "162" , "163" ;
-    ab:imagesOnPageNumber "90" , "117" .
+    rdfs:label "Lyons, Joan. Artists' Books : Visual Studies Workshop Press. Rochester: Visual Studies Workshop Press, 2009. pp.90, 162." ;
+    ab:onPageNumber "162" ;
+    ab:imagesOnPageNumber "90" .
 
 <https://dkglab.github.io/ns/artists-books/work/GDNNXY63/citation/4GPZBCMI> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/GDNNXY63> ;
@@ -14545,7 +14552,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/GDNNXY63> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/6NZ6I6GG> ;
     rdfs:label "Lyons, Joan. Artists' Books : Visual Studies Workshop Press. Rochester: Visual Studies Workshop Press, 2009. pp.42, 158." ;
-    ab:onPageNumber "96" , "158" ;
+    ab:onPageNumber "158" ;
     ab:imagesOnPageNumber "42" .
 
 <https://dkglab.github.io/ns/artists-books/work/GDNNXY63/citation/6PLIZ9GD> a ab:Citation ;
@@ -14970,6 +14977,12 @@
     ab:cites <https://dkglab.github.io/ns/artists-books/work/DBX4NKQG> ;
     rdfs:label "Lyons, Joan. Artists' Books : Visual Studies Workshop Press. Rochester: Visual Studies Workshop Press, 2009. pp.151." ;
     ab:onPageNumber "151" .
+
+<https://dkglab.github.io/ns/artists-books/work/GDNNXY63/citation/DHZKGBTM> a ab:Citation ;
+    ab:citedBy <https://dkglab.github.io/ns/artists-books/work/GDNNXY63> ;
+    ab:cites <https://dkglab.github.io/ns/artists-books/work/DHZKGBTM> ;
+    rdfs:label "Lyons, Joan. Artists' Books : Visual Studies Workshop Press. Rochester: Visual Studies Workshop Press, 2009. pp.96, 158." ;
+    ab:onPageNumber "96" , "158" .
 
 <https://dkglab.github.io/ns/artists-books/work/GDNNXY63/citation/DVTLLFTC> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/GDNNXY63> ;
@@ -16766,6 +16779,13 @@
     ab:onPageNumber "159" ;
     ab:imagesOnPageNumber "41" .
 
+<https://dkglab.github.io/ns/artists-books/work/GDNNXY63/citation/ZWNW6KQR> a ab:Citation ;
+    ab:citedBy <https://dkglab.github.io/ns/artists-books/work/GDNNXY63> ;
+    ab:cites <https://dkglab.github.io/ns/artists-books/work/ZWNW6KQR> ;
+    rdfs:label "Lyons, Joan. Artists' Books : Visual Studies Workshop Press. Rochester: Visual Studies Workshop Press, 2009. pp.117, 163." ;
+    ab:onPageNumber "163" ;
+    ab:imagesOnPageNumber "117" .
+
 <https://dkglab.github.io/ns/artists-books/work/GDNNXY63/citation/ZYIM55XE> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/GDNNXY63> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/ZYIM55XE> ;
@@ -17479,8 +17499,8 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/JV2JKULL> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/GKHBC5FN> ;
     rdfs:label "Taylor, Phil. Various Small Books: Referencing Various Small Books by Ed Ruscha. Cambridge, Massachusetts: MIT Press, 2013. pp.26, 176, 192-195, 196, 286." ;
-    ab:onPageNumber "124" , "176" , "196" , "286" ;
-    ab:imagesOnPageNumber "26" , "160-161" , "192-195" .
+    ab:onPageNumber "176" , "196" , "286" ;
+    ab:imagesOnPageNumber "26" , "192-195" .
 
 <https://dkglab.github.io/ns/artists-books/work/JV2JKULL/citation/GPFBSRFX> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/JV2JKULL> ;
@@ -17574,6 +17594,13 @@
     rdfs:label "Taylor, Phil. Various Small Books: Referencing Various Small Books by Ed Ruscha. Cambridge, Massachusetts: MIT Press, 2013. pp.17, 25, 27, 135, 272, 283 n.27." ;
     ab:onPageNumber "17" , "135" , "283" ;
     ab:imagesOnPageNumber "25" , "27" , "272" .
+
+<https://dkglab.github.io/ns/artists-books/work/JV2JKULL/citation/IMP4TRYE> a ab:Citation ;
+    ab:citedBy <https://dkglab.github.io/ns/artists-books/work/JV2JKULL> ;
+    ab:cites <https://dkglab.github.io/ns/artists-books/work/IMP4TRYE> ;
+    rdfs:label "Taylor, Phil. Various Small Books: Referencing Various Small Books by Ed Ruscha. Cambridge, Massachusetts: MIT Press, 2013. pp.124, 160-161, 286." ;
+    ab:onPageNumber "124" , "286" ;
+    ab:imagesOnPageNumber "160-161" .
 
 <https://dkglab.github.io/ns/artists-books/work/JV2JKULL/citation/IRAM95ZX> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/JV2JKULL> ;
@@ -22873,13 +22900,6 @@
     ab:onPageNumber "37" ;
     ab:imagesOnPageNumber "117" , "257" .
 
-<https://dkglab.github.io/ns/artists-books/work/Q77Q8HL7/citation/U3F38GW8> a ab:Citation ;
-    ab:citedBy <https://dkglab.github.io/ns/artists-books/work/Q77Q8HL7> ;
-    ab:cites <https://dkglab.github.io/ns/artists-books/work/U3F38GW8> ;
-    rdfs:label "Downsbrough, Peter. Peter Downsbrough : the Book(s). Germany: Hatje Cantz, 2011. pp.37, 155, 276." ;
-    ab:onPageNumber "37" ;
-    ab:imagesOnPageNumber "155" , "276" .
-
 <https://dkglab.github.io/ns/artists-books/work/Q77Q8HL7/citation/U8BYATKG> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/Q77Q8HL7> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/U8BYATKG> ;
@@ -22927,6 +22947,13 @@
     rdfs:label "Downsbrough, Peter. Peter Downsbrough : the Book(s).Germany: Hatje Cantz, 2011. pp.39, 157, 277." ;
     ab:onPageNumber "39" ;
     ab:imagesOnPageNumber "157" , "277" .
+
+<https://dkglab.github.io/ns/artists-books/work/Q77Q8HL7/citation/WAMK6VG2> a ab:Citation ;
+    ab:citedBy <https://dkglab.github.io/ns/artists-books/work/Q77Q8HL7> ;
+    ab:cites <https://dkglab.github.io/ns/artists-books/work/WAMK6VG2> ;
+    rdfs:label "Downsbrough, Peter. Peter Downsbrough : the Book(s). Germany: Hatje Cantz, 2011. pp.37, 155, 276." ;
+    ab:onPageNumber "37" ;
+    ab:imagesOnPageNumber "155" , "276" .
 
 <https://dkglab.github.io/ns/artists-books/work/Q77Q8HL7/citation/WPXHPX42> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/Q77Q8HL7> ;

@@ -94,10 +94,14 @@ authority**, so a weaker signal never overrides a stronger one:
 | # | Signal | Scope | Why it's trusted at this rank |
 |---|---|---|---|
 | 1 | `owl:sameAs` | all libs | Editorially asserted in Zotero; the dense lib 3 → lib 2 bridge (10,677 links) that supersession is built on. |
-| 2 | ISBN (10/13 cross-checked) | all libs | A work-level identifier; near-zero false collisions. Catches duplicates `sameAs` missed — e.g. two lib-2 records of one work where only one carries the lib-3 link. |
-| 3 | OCLC | all libs | Same, from the `extra` field. |
+| 2 | ISBN (10/13 cross-checked), **if the titles agree** | all libs | A work-level identifier. Catches duplicates `sameAs` missed — e.g. two lib-2 records of one work where only one carries the lib-3 link. But Zotero sometimes gives a book a sibling title's ISBN (same artist or press), so two clusters merge on it only when their best title pair scores ≥ 60 (rapidfuzz `token_set_ratio`), or a person has said `same` (#262). |
+| 3 | OCLC | all libs | Same, from the `extra` field, with the same title check. |
 | 4 | title + author + **year** | all libs | The no-ISBN fallback. Year keeps distinct **editions** apart (the 1980–2016 editions of *A Humument*; Moeglin-Delcroix 1985 vs 2012) — they collapse only if #1–#3 link them. High-precision default for a frozen set, where a wrong merge is harder to undo than a missed one. |
 | 5 | fuzzy title (rapidfuzz), author+year re-ranked | lib 1 → lib 2/3 only | Reused from `match.py`. Only lib-1 books with no exact twin reach here; every attach is written to the review CSV, low-confidence ones flagged `review=yes`, and the hand-owned decisions overlay can veto the merge (`no`/`unsure`). |
+
+A hand `no` or `unsure` in `artists-books-split-decisions.csv` (below) holds
+against **every** signal, `sameAs` included: no union may put the two records in
+one cluster, however it is reached. It is how to split any wrong merge.
 
 Signals 1–4 run globally over all three libraries (the fix that makes it a true
 three-way dedup, not the old pairwise lib-1 → lib-3 bridge). Signal 5 exists only
@@ -128,6 +132,23 @@ because lib 1 carries almost no `sameAs` (just 7 of its 1,341 books).
   rather than collapsing into its twin; `same` and unreviewed keys attach as
   before. This is the conservative default for a frozen set — a wrong merge is
   harder to undo than a missed one.
+- `artists-books-split-review.csv` — the **generated** review surface for the
+  identifier check (#262): one row per pair of clusters a shared ISBN or OCLC
+  number would have joined but the titles kept apart, or a decision forced
+  (`keyA, titleA, keyB, titleB, identifier, similarity, decision`). Each key is
+  the cluster's would-be canonical record as a `libN:KEY` token. When the check
+  was added, every pair it refused scored under 57 and every pair it let through
+  over 85.
+- `artists-books-split-decisions.csv` — its **hand-owned** overlay (`keyA, keyB,
+  titleA, titleB, decision, notes`, keys as `libN:KEY` tokens, in either order;
+  `decision` ∈ `same` / `no` / `unsure`, blank = not reviewed). `same` merges two
+  clusters that share an identifier despite their titles (*Truisms and essays* is
+  catalogued as *Abuse of power comes as no surprise* too). `no` and `unsure`
+  keep them apart against every signal. A pair needn't come from the review: any
+  two source keys a person finds wrongly merged can be listed `no`. A split
+  doesn't move the MARC: a Sloane record may be filed under the wrong half (fix
+  it in `marc/artists-books-held-marc.xml` by its `999 $b` bib, #212), and a
+  harvested one needs a row in `marc/artists-books-rejected.csv`.
 - `artists-books-oclc-review.csv` — the **generated** review surface for the
   duplicates the dedup misses because it doesn't merge on the OCLC number (#70):
   one row per book node whose MARC `001` OCLC number is shared with another node,

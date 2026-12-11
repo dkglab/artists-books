@@ -26,6 +26,12 @@ Two reconciliation signals, in order of authority:
      the hand-owned decisions overlay (artists-books-dedup-decisions.csv) gates
      it: a lib-1 key marked 'no' or 'unsure' is left as its own canonical node.
 
+Between them run the exact ISBN / OCLC / title+author signals. An identifier
+joins two clusters only if their titles agree (#262), since Zotero sometimes
+gives a book a sibling title's ISBN. A second hand-owned overlay
+(artists-books-split-decisions.csv) overrides that check with 'same', or keeps
+two records apart against every signal, sameAs included, with 'no'/'unsure'.
+
 Unlike the old `match.py` (a pairwise lib-1 -> lib-3-cited bridge), this produces
 one node per work across all three libraries; it *replaces* the crosswalk rather
 than extending it. Reads `zotero.sqlite` directly -- no intermediate export CSVs,
@@ -91,11 +97,23 @@ OUT_COLS = ["canonicalKey", "canonicalLib", "held", "sourceKeys"] + FIELD_COLS
 # Union-Find over (libraryID, itemKey) nodes
 # --------------------------------------------------------------------------- #
 class UnionFind:
+    """Union-find with cannot-link constraints (#262).
+
+    `cannot` holds node pairs that must never share a cluster: a hand 'no' from
+    the split decisions overlay, or an identifier union refused on its titles.
+    union() refuses (returns False) any merge that would join such a pair, whatever
+    signal asks for it -- sameAs, a shared identifier, title+author or fuzzy."""
+
     def __init__(self):
         self.parent = {}
+        self.members = {}
+        self.cannot = []
+        self.logged = set()  # identifier refusals already written to the review
 
     def find(self, x):
-        self.parent.setdefault(x, x)
+        if x not in self.parent:
+            self.parent[x] = x
+            self.members[x] = {x}
         root = x
         while self.parent[root] != root:
             root = self.parent[root]
@@ -103,10 +121,26 @@ class UnionFind:
             self.parent[x], x = root, self.parent[x]
         return root
 
+    def component(self, x):
+        return self.members[self.find(x)]
+
+    def spans(self, pairs, a, b):
+        """True if some (x, y) in pairs has one end in a's cluster, one in b's."""
+        ra, rb = self.find(a), self.find(b)
+        for x, y in pairs:
+            if {self.find(x), self.find(y)} == {ra, rb}:
+                return True
+        return False
+
     def union(self, a, b):
         ra, rb = self.find(a), self.find(b)
-        if ra != rb:
-            self.parent[ra] = rb
+        if ra == rb:
+            return True
+        if self.spans(self.cannot, a, b):
+            return False
+        self.parent[ra] = rb
+        self.members[rb] |= self.members.pop(ra)
+        return True
 
 
 # --------------------------------------------------------------------------- #
@@ -236,6 +270,37 @@ def load_decisions(path):
     return decisions
 
 
+def parse_node(token):
+    """'3:WUACA34S' (a sourceKeys token) -> (3, 'WUACA34S')."""
+    lib, key = token.strip().split(":", 1)
+    return int(lib), key.strip()
+
+
+def load_split_decisions(path):
+    """Load the hand-owned shared-identifier overlay (#262), keyed by node pair.
+
+    Each row names two source keys (`keyA`, `keyB`, as `libN:KEY`) and a
+    `decision`: 'same' merges their clusters even though their titles differ;
+    'no' (distinct works) or 'unsure' keeps them apart, against every signal.
+    Returns {frozenset({nodeA, nodeB}): decision}; blank rows and a missing file
+    yield nothing, so every identifier union falls back to the title check."""
+    decisions = {}
+    if not path:
+        return decisions
+    try:
+        fh = open(path, newline="")
+    except FileNotFoundError:
+        print(f"  no split decisions at {path}; identifier unions use the title check alone",
+              file=sys.stderr)
+        return decisions
+    with fh:
+        for r in csv.DictReader(fh):
+            d = (r.get("decision") or "").strip().lower()
+            if d:
+                decisions[frozenset((parse_node(r["keyA"]), parse_node(r["keyB"])))] = d
+    return decisions
+
+
 # --------------------------------------------------------------------------- #
 # Clustering
 # --------------------------------------------------------------------------- #
@@ -264,6 +329,100 @@ def union_by_signal(uf, records, keys_of, max_bucket=None):
         for m in nodes[1:]:
             uf.union(nodes[0], m)
     return skipped
+
+
+# Two clusters that share an ISBN or OCLC number but whose titles score below this
+# (rapidfuzz token_set_ratio, best pair across the two clusters) are not merged
+# (#262). A wrong ISBN in Zotero is usually a sibling title from the same artist
+# or press, and nothing else stops it collapsing two works into one. When this was
+# set, every refused pair scored under 57 and every merged one over 85; a subtitle,
+# a "Name : title" form or a title inside a longer one scores 100.
+ID_TITLE_FLOOR = 60
+
+
+def precedence(n):
+    """Canonical precedence: lib 3 > lib 2 > lib 1, then lowest key."""
+    return (-n[0], n[1])
+
+
+def node_token(n):
+    return f"{n[0]}:{n[1]}"
+
+
+def union_by_identifier(uf, records, keys_of, label, splits, review, max_bucket):
+    """union_by_signal for an identifier, with a title check on each merge (#262).
+
+    Within a bucket, each node joins the first earlier cluster it is compatible
+    with (see _id_verdict), and every earlier cluster it is not compatible with
+    becomes a cannot-link, so no later bucket or pass joins the two through a third
+    record. Each refused (or 'same'-forced) pair of clusters goes to the review."""
+    buckets = defaultdict(list)
+    for n, rec in records.items():
+        for k in keys_of(rec):
+            buckets[k].append(n)
+    skipped = []
+    for k in sorted(buckets):
+        nodes = sorted(buckets[k], key=precedence)
+        if len(nodes) > max_bucket:
+            skipped.append((k, len(nodes)))
+            continue
+        for i, n in enumerate(nodes):
+            earlier = []  # one node per distinct earlier cluster, in precedence order
+            for m in nodes[:i]:
+                if uf.find(m) not in {uf.find(x) for x in earlier}:
+                    earlier.append(m)
+            if any(uf.find(m) == uf.find(n) for m in earlier):
+                continue
+            verdicts = [(m, _id_verdict(uf, records, m, n, splits)) for m in earlier]
+            for m, (ok, sim, decision) in verdicts:
+                if ok:
+                    if decision == "same" or (sim is not None and sim < ID_TITLE_FLOOR):
+                        _log_pair(uf, records, m, n, label, k, sim, decision, review)
+                    uf.union(m, n)
+                    break
+            else:
+                for m, (ok, sim, decision) in verdicts:
+                    _log_pair(uf, records, m, n, label, k, sim, decision, review)
+                    if not uf.spans(uf.cannot, m, n):
+                        uf.cannot.append((m, n))
+    return skipped
+
+
+def _cluster_titles(uf, records, n):
+    return {records[x]["ntitle"] for x in uf.component(n) if x in records and records[x]["ntitle"]}
+
+
+def _id_verdict(uf, records, m, n, splits):
+    """May m's and n's clusters merge on a shared identifier? -> (ok, sim, decision)
+
+    A hand 'no'/'unsure' (already in uf.cannot) wins over everything; a hand 'same'
+    wins over the title check; failing both, the best title similarity across the
+    two clusters must reach ID_TITLE_FLOOR. An untitled cluster carries no evidence
+    against the identifier (sim None)."""
+    decision = next((d for p, d in splits.items() if uf.spans([tuple(p)], m, n)), "")
+    ta, tb = _cluster_titles(uf, records, m), _cluster_titles(uf, records, n)
+    sim = max(fuzz.token_set_ratio(x, y) for x in ta for y in tb) if ta and tb else None
+    if uf.spans(uf.cannot, m, n):
+        return False, sim, decision
+    if decision == "same":
+        return True, sim, decision
+    return sim is None or sim >= ID_TITLE_FLOOR, sim, decision
+
+
+def _log_pair(uf, records, m, n, label, ident, sim, decision, review):
+    ra = min(uf.component(m), key=precedence)
+    rb = min(uf.component(n), key=precedence)
+    pair = frozenset((ra, rb))
+    if pair in uf.logged:
+        return
+    uf.logged.add(pair)
+    review.append({
+        "keyA": node_token(ra), "titleA": records[ra].get("title") or "",
+        "keyB": node_token(rb), "titleB": records[rb].get("title") or "",
+        "identifier": f"{label} {ident}",
+        "similarity": "" if sim is None else f"{sim:.0f}",
+        "decision": decision,
+    })
 
 
 def title_author_key(rec):
@@ -374,10 +533,15 @@ def canonical_row(members, allnodes, records):
 
 
 # --------------------------------------------------------------------------- #
-def dedup(conn, scope_collections, exclude, do_fuzzy, extra_include=None, decisions=None):
+def dedup(conn, scope_collections, exclude, do_fuzzy, extra_include=None, decisions=None,
+          splits=None):
     records = load_scope(conn, scope_collections, exclude=exclude, extra_include=extra_include)
     provenance = defaultdict(set)
     uf = UnionFind()
+    splits = splits or {}
+    # 0. a hand 'no'/'unsure' on a pair of records holds against every signal below.
+    uf.cannot = [tuple(sorted(p)) for p, d in splits.items() if d in BLOCK_DECISIONS]
+    split_review = []
     # 1. sameAs -- authoritative, DB-recorded same-work links (mostly lib3<->lib2).
     for a, b in load_sameas(conn):
         provenance[a].add(b)
@@ -386,8 +550,10 @@ def dedup(conn, scope_collections, exclude, do_fuzzy, extra_include=None, decisi
             uf.union(a, b)
     # 2-4. high-precision bibliographic dedup across all libraries (catches the
     # duplicates sameAs misses, e.g. two lib-2 records of one work).
-    skipped = union_by_signal(uf, records, lambda r: r["isbns"], ISBN_MAX_BUCKET)
-    skipped += union_by_signal(uf, records, lambda r: r["oclcs"], ISBN_MAX_BUCKET)
+    skipped = union_by_identifier(uf, records, lambda r: r["isbns"], "ISBN",
+                                  splits, split_review, ISBN_MAX_BUCKET)
+    skipped += union_by_identifier(uf, records, lambda r: r["oclcs"], "OCLC",
+                                   splits, split_review, ISBN_MAX_BUCKET)
     union_by_signal(uf, records, title_author_key)
     for k, size in skipped:
         print(f"  skipped junk identifier {k!r} shared by {size} records", file=sys.stderr)
@@ -403,7 +569,7 @@ def dedup(conn, scope_collections, exclude, do_fuzzy, extra_include=None, decisi
     rows = [canonical_row(c["members"], c["allnodes"], records)
             for c in clusters.values() if c["members"]]
     rows.sort(key=lambda r: (r["title"] or "").casefold())
-    return rows, review
+    return rows, review, split_review
 
 
 def write_csv(path, cols, rows):
@@ -442,23 +608,39 @@ def main():
     ap.add_argument("--review", required=True, help="lib-1 attach review CSV (generated)")
     ap.add_argument("--decisions", help="hand-owned review-decisions overlay "
                     "(artists-books-dedup-decisions.csv); optional")
+    ap.add_argument("--split-review", required=True,
+                    help="identifier unions refused on their titles (generated)")
+    ap.add_argument("--split-decisions", help="hand-owned shared-identifier overlay "
+                    "(artists-books-split-decisions.csv); optional")
     args = ap.parse_args()
 
     conn = sqlite3.connect(f"file:{args.db}?mode=ro", uri=True)
     conn.row_factory = sqlite3.Row
 
     decisions = load_decisions(args.decisions)
-    books, review = dedup(conn, AB_COLLECTIONS, exclude=REF_COLLECTION, do_fuzzy=True,
-                          extra_include=CITED_NOTE_INCLUDE, decisions=decisions)
-    refs, _ = dedup(conn, {3: [REF_COLLECTION[0]]}, exclude=None, do_fuzzy=False)
+    splits = load_split_decisions(args.split_decisions)
+    books, review, split_review = dedup(
+        conn, AB_COLLECTIONS, exclude=REF_COLLECTION, do_fuzzy=True,
+        extra_include=CITED_NOTE_INCLUDE, decisions=decisions, splits=splits)
+    refs, _, ref_split_review = dedup(conn, {3: [REF_COLLECTION[0]]}, exclude=None,
+                                      do_fuzzy=False)
 
     write_csv(args.out_books, OUT_COLS, books)
     write_csv(args.out_refs, OUT_COLS, refs)
     write_csv(args.review,
               ["lib1Key", "twinKey", "twinLib", "method", "confidence", "review",
                "lib1Title", "twinTitle"], review)
+    write_csv(args.split_review,
+              ["keyA", "titleA", "keyB", "titleB", "identifier", "similarity", "decision"],
+              split_review)
+    if ref_split_review:
+        print(f"  reference works: {len(ref_split_review)} identifier union(s) refused "
+              "on titles", file=sys.stderr)
 
     summarize("artists-books", books, review)
+    refused = sum(1 for r in split_review if r["decision"] != "same")
+    print(f"  identifier unions refused on titles or by decision: {refused}; "
+          f"merged by a 'same' decision: {len(split_review) - refused}", file=sys.stderr)
     summarize("reference-works", refs, [])
 
 
