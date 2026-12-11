@@ -115,6 +115,8 @@ class UnionFind:
         self.cannot = []
         self.refused = []
         self.logged = set()  # identifier refusals already written to the review
+        self.same_merged = 0  # identifier unions a hand 'same' made
+        self.same_blocked = set()  # cluster pairs whose 'same' a 'no'/'unsure' held apart
 
     def find(self, x):
         if x not in self.parent:
@@ -398,13 +400,13 @@ def union_by_identifier(uf, records, keys_of, label, splits, review, max_bucket)
                 if ok:
                     if decision == "same" or (sim is not None and sim < ID_TITLE_FLOOR):
                         _log_pair(uf, records, m, n, label, k, sim, decision, review)
-                    uf.union(m, n)  # _id_verdict already weighed both constraint lists
+                    _union_on_id(uf, m, n, decision)
                     joined = True
             if not joined:
                 for m, (ok, sim, decision) in verdicts:
                     _log_pair(uf, records, m, n, label, k, sim, decision, review)
                     if decision == "same":
-                        _warn_unapplied(m, n, label, k)
+                        _warn_unapplied(uf, m, n, label, k)
                     if not uf.spans(uf.cannot, m, n) and not uf.spans(uf.refused, m, n):
                         uf.refused.append((m, n))
     return skipped
@@ -417,12 +419,23 @@ def _apply_same(uf, records, m, n, label, ident, splits, review):
     ok, sim, decision = _id_verdict(uf, records, m, n, splits)
     _log_pair(uf, records, m, n, label, ident, sim, decision, review)
     if ok:
-        uf.union(m, n)
+        _union_on_id(uf, m, n, decision)
     else:
-        _warn_unapplied(m, n, label, ident)
+        _warn_unapplied(uf, m, n, label, ident)
 
 
-def _warn_unapplied(m, n, label, ident):
+def _union_on_id(uf, m, n, decision):
+    merged = uf.find(m) != uf.find(n) and uf.union(m, n)  # _id_verdict weighed both constraint lists
+    if merged and decision == "same":
+        uf.same_merged += 1
+
+
+def _warn_unapplied(uf, m, n, label, ident):
+    pair = frozenset((min(uf.component(m), key=precedence),
+                      min(uf.component(n), key=precedence)))
+    if pair in uf.same_blocked:  # the same pair again, on another identifier
+        return
+    uf.same_blocked.add(pair)
     print(f"  'same' decision not applied ({label} {ident}): {node_token(m)} / "
           f"{node_token(n)} are held apart by a 'no' or 'unsure' decision", file=sys.stderr)
 
@@ -624,7 +637,8 @@ def dedup(conn, scope_collections, exclude, do_fuzzy, extra_include=None, decisi
     rows = [canonical_row(c["members"], c["allnodes"], records)
             for c in clusters.values() if c["members"]]
     rows.sort(key=lambda r: (r["title"] or "").casefold())
-    return rows, review, split_review
+    stats = {"merged": uf.same_merged, "blocked": len(uf.same_blocked)}
+    return rows, review, split_review, stats
 
 
 def write_csv(path, cols, rows):
@@ -676,10 +690,10 @@ def main():
 
     decisions = load_decisions(args.decisions)
     splits = load_split_decisions(args.split_decisions)
-    books, review, split_review = dedup(
+    books, review, split_review, stats = dedup(
         conn, AB_COLLECTIONS, exclude=REF_COLLECTION, do_fuzzy=True,
         extra_include=CITED_NOTE_INCLUDE, decisions=decisions, splits=splits)
-    refs, _, ref_split_review = dedup(conn, {3: [REF_COLLECTION[0]]}, exclude=None,
+    refs, _, ref_split_review, ref_stats = dedup(conn, {3: [REF_COLLECTION[0]]}, exclude=None,
                                       do_fuzzy=False, splits=splits)
 
     write_csv(args.out_books, OUT_COLS, books)
@@ -698,13 +712,18 @@ def main():
                "track"], split_review + ref_split_review)
 
     summarize("artists-books", books, review)
+    summarize_splits(split_review, stats)
+    summarize("reference-works", refs, [])
+    summarize_splits(ref_split_review, ref_stats)
+
+
+def summarize_splits(split_review, stats):
+    """Count from what the identifier pass did, not from the review rows: a row's
+    decision column says what a person asked for, which a 'no' can override."""
     refused = sum(1 for r in split_review if r["decision"] != "same")
     print(f"  identifier unions refused on titles or by decision: {refused}; "
-          f"merged by a 'same' decision: {len(split_review) - refused}", file=sys.stderr)
-    summarize("reference-works", refs, [])
-    refused = sum(1 for r in ref_split_review if r["decision"] != "same")
-    print(f"  identifier unions refused on titles or by decision: {refused}; "
-          f"merged by a 'same' decision: {len(ref_split_review) - refused}", file=sys.stderr)
+          f"merged by a 'same' decision: {stats['merged']}; "
+          f"'same' decisions not applied: {stats['blocked']}", file=sys.stderr)
 
 
 if __name__ == "__main__":
