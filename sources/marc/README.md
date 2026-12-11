@@ -345,6 +345,52 @@ author's work (Perry's *The swimmer* screenplay; one 1830s German toy, "[Jacob's
 ladder]", for all three *Jacob's Ladder* books) or another edition (Langland's
 *A dream of love*). The title-author probe doesn't check the author.
 
+### Rejecting a wrong record (#261)
+
+Two rules keep a record from being harvested, or from coming back once it has
+been dropped.
+
+**An identifier hit must carry the identifier.** `select_record` trusts an ISBN
+hit without checking the title, which is only safe if the server actually
+matched the ISBN. LC sometimes doesn't. It answered ISBN `1893125564` (*Deus ex
+machina*, `IHA96SJC`) with Melissa Albert's 2026 novel *The children*, and the
+reference work *Australian artists books* (`96JND7YD`) with a photograph,
+"New street cleaner, Vienna". Neither record carries the ISBN.
+`identifier_confirmed()` now requires the searched ISBN in the record's 020
+(`$a`, `$z` or K10plus's `$9`, compared as ISBN-13). Before this check, 2 of the
+791 ISBN-matched records in the two directories failed it, and they were the
+two above. A failing hit is passed over like any miss, so the next candidate,
+probe or server gets its turn.
+
+**The reject list.** `artists-books-rejected.csv` (and `reference-works-rejected.csv`,
+if one is needed; a missing file means no rejects) is kept by hand. Each row
+names a record a person has found to describe another work:
+
+| column | meaning |
+|---|---|
+| `canonicalKey` | the book |
+| `server` | the record's `999 $d`; empty matches any server (the held records have no `$d`) |
+| `controlNumber` | the record's `001`; empty matches any (eHive records have none) |
+| `reason` | why, for the next person, e.g. "Zotero ISBN is *Refex*'s, not *Raum*'s" |
+
+`select_record` passes over a listed candidate, and `combine()` drops a listed
+record from harvested, premerged and manual records alike.
+
+To apply a new row to the committed directory, run
+`make -C sources marc-prune`. It only deletes files (`marc_harvest.py --prune`):
+the records the list names, plus any identifier hit that fails the check above.
+It needs no harvest state. Don't rebuild the directory with `--combine` for this,
+because a rebuild from stale local state loses records (see *Adding a server's
+reach* above). After pruning, rerun
+`make -C sources -B creators/occurrences.csv creators/agents.csv` before the top-level
+build, or the creator position check fails.
+
+A pruned book is still "ok" in the local manifest, so a resumed harvest won't
+look for a better record. Retry it as a residual run, as for the Frick
+photographs above. Where the record was found by a wrong Zotero ISBN, fix the
+ISBN in Zotero first. Otherwise the reject list just leaves the book with no
+record.
+
 ## Reference-work MARC harvest
 
 `marc_harvest.py` also harvests the reference works — the deduped canonical

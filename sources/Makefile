@@ -162,6 +162,16 @@ YAZ := ../tools/yaz-client
 # marc/artists-books-held-marc.xml (a one-time artifact of marc/rekey_held.py, so
 # an order-only prerequisite) via --premerged, and only the ~6,619 non-held books
 # hit the Z39.50/SRU servers here.
+# Apply the hand-kept reject lists (marc/*-rejected.csv, #261) to the committed
+# record directories: delete the records they name, and any ISBN hit whose record
+# doesn't carry the ISBN. Only deletes files and needs no harvest state, unlike a
+# --combine rebuild. The reject lists are deliberately not prerequisites of the
+# harvest targets, so editing one never triggers a re-harvest.
+.PHONY: marc-prune
+marc-prune: | marc/marc_harvest.py
+	python3 marc/marc_harvest.py --csv artists-books.csv --out marc/artists-books-marc --prune
+	python3 marc/marc_harvest.py --csv reference-works.csv --out marc/reference-works-marc --prune
+
 marc/artists-books-marc: artists-books.csv \
 		| marc/artists-books-held-marc.xml marc/marc_harvest.py \
 		  $(YAZ)/bin/yaz-client $(YAZ)/bin/zoomfetch
