@@ -24,7 +24,8 @@ A decided verdict becomes:
     warning, since the empty half matches any value;
   - "title": a row in titles/display-titles.csv with the reviewer's main title
     and subtitle (the record is right, but the book is shown by its own title).
-    A hand row for the same book wins;
+    A hand row for the same book wins: the page's row for it is dropped, and
+    the verdict is still recorded;
   - "keep": no row (the record and its 245 are right);
   - "same" / "different" (a merge case): the pair's row in
     artists-books-split-decisions.csv gets `same` or `no`.
@@ -47,9 +48,9 @@ verdict the pull skips, whose case stays as it was (its verdict and its
 corrections are not pulled). A verdict is skipped, with a warning, when it is
 not a case, doesn't fit the case's kind, or would write no row: a reject with
 no record or with a record that has neither a server nor an 001 (an empty pair
-would reject every record for the book), a title verdict with no main title or
-for a book with a hand display-title row, a merge verdict without its pair or
-whose pair has no split-decision row. Its case stays on the page. Rows without the prefix are never touched,
+would reject every record for the book), a title verdict with no main title, a merge verdict without its pair or
+whose pair has no split-decision row, or a status that is neither "decided"
+nor "unsure". Its case stays on the page. Rows without the prefix are never touched,
 except a merge case's split-decision row, which the verdict owns. An empty
 folder is refused.
 
@@ -147,11 +148,16 @@ def main(folder):
             owned.discard(key)
             continue
         notes = (v.get("notes") or "").strip()
-        if v.get("status") != "decided":
-            if v.get("status") == "unsure":
-                print(f"unsure  {key}: {notes or '(no note)'}")
+        status = v.get("status")
+        if status == "unsure":
+            print(f"unsure  {key}: {notes or '(no note)'}")
             if c["verdict"]:  # a decided case changed back to unsure reopens it
                 c.update(verdict="", note="")
+            continue
+        if status != "decided":
+            warnings.append(f"{key}: status {status!r} is neither decided nor unsure, "
+                            "skipped; its earlier rows and verdict are kept")
+            owned.discard(key)
             continue
         verdict = v.get("verdict")
         if verdict not in VERDICTS.get(c["kind"], ()):
@@ -184,7 +190,10 @@ def main(folder):
             if not main_title:
                 skip = "show-own-title verdict with no main title"
             elif key in hand_display:
-                skip = "display-titles.csv already has a hand row for the book"
+                # the hand row wins; the page's earlier row for the book goes,
+                # or the book would have two display titles
+                warnings.append(f"{key}: display-titles.csv has a hand row for the book, "
+                                "the page's title is not used")
             else:
                 titles.append({"canonicalKey": key, "mainTitle": main_title,
                                "subtitle": (v.get("subtitle") or "").strip(),
@@ -246,7 +255,9 @@ def main(folder):
                           and (r["sourceKey"].strip(), r["field"].strip()) in hand_corrections)
 
     replace_rows(REJECTED, "reason", owned, rejects, "reject", changes)
-    replace_rows(DISPLAY, "note", owned, titles, "display", changes)
+    # a hand row wins over a page row, even one of a case not in this pull
+    replace_rows(DISPLAY, "note", owned, titles, "display", changes,
+                 drop=lambda r: bool(case_of(r["note"])) and r["canonicalKey"] in hand_display)
     replace_rows(CORRECTIONS, "note", owned, [row for _, row in fixes.values()], "zotero", changes,
                  drop=shadowed)
     if splits:

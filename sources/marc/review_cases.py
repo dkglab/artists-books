@@ -35,10 +35,14 @@ import json
 import os
 import re
 import sqlite3
+import sys
 import xml.etree.ElementTree as ET
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SOURCES = os.path.dirname(HERE)
+# the one copy of the construct queries' OCLC rule (#222) outside SPARQL
+sys.path.insert(0, os.path.join(os.path.dirname(SOURCES), "tools", "fuzzy-match"))
+from marc_oclc import oclc_number  # noqa: E402
 NS = {"m": "http://www.loc.gov/MARC21/slim"}
 CASES = os.path.join(HERE, "match-review.csv")
 ZOTERO = os.path.join(SOURCES, "zotero", "zotero.sqlite")
@@ -82,20 +86,6 @@ def text(df, codes):
     return clean(" ".join(re.sub(r"\s+", " ", t).strip() for _, t in subs(df, codes)))
 
 
-def oclc_of(c001, c003, dfs):
-    """The OCLC number by the construct queries' rule (#222)."""
-    m = re.fullmatch(r"(on|ocn|ocm)?(\d{1,10})", c001)
-    if m and (m.group(1) or c003 == "OCoLC"):
-        return m.group(2)
-    for d in dfs:
-        if d.get("tag") == "035":
-            for _, x in subs(d, "a"):
-                mm = re.match(r"\(OCoLC\)\D*(\d{1,10})\b", x.strip())
-                if mm:
-                    return mm.group(1)
-    return ""
-
-
 def marc(key):
     path = os.path.join(HERE, "artists-books-marc", f"{key}.xml")
     if not os.path.exists(path):
@@ -124,7 +114,7 @@ def marc(key):
         "file": f"sources/marc/artists-books-marc/{key}.xml",
         "server": s999.get("d", ""),
         "controlNumber": c001,
-        "oclc": oclc_of(c001, cf.get("003", "").strip(), dfs),
+        "oclc": oclc_number(rec),
         "title": text(t245[0], "abnp") if t245 else "",
         "responsibility": text(t245[0], "c") if t245 else "",
         "names": names,
