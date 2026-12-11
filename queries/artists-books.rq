@@ -1152,7 +1152,7 @@ WHERE {
     # Variant titles (#20), scoped per book like the related works. Hashed on the
     # label *and* the kind, so a title that appears both on the cover and on the
     # spine is two nodes, each with one bf:variantType.
-    BIND(IF(BOUND(?variant_label), fx:entity(ab:, "work/", ?canonical_key, "/variant-title/", SHA256(CONCAT(?variant_label, "|", COALESCE(?variant_type, "")))), ?sentinel) AS ?variantTitle)
+    BIND(IF(BOUND(?variant_label), fx:entity(ab:, "work/", ?canonical_key, "/variant-title/", SHA256(CONCAT(?variant_label, "|", COALESCE(?variant_type, "")))), ?sentinel) AS ?variant246Title)
   }
 
   # Display titles set by hand (#263): where the record is the right one but
@@ -1182,6 +1182,11 @@ WHERE {
   BIND(IF(BOUND(?display_main), ?display_subtitle, ?subtitle) AS ?title_subtitle)
   BIND(IF(BOUND(?display_main), ?sentinel, ?part_number) AS ?title_part_number)
   BIND(IF(BOUND(?display_main), ?sentinel, ?part_name) AS ?title_part_name)
+  # A 246 whose text is the hand-set display title is not a variant of it:
+  # the row took its title from the record's own 246, and the book page would
+  # list the title again under "Variant titles". ?display_title is unbound for
+  # most books, so the comparison is COALESCEd rather than left to error.
+  BIND(IF(COALESCE(?variant_label = ?display_title, false), ?sentinel, ?variant246Title) AS ?variantTitle)
   BIND(IF(BOUND(?display_main) && BOUND(?marc_title), fx:entity(ab:, "work/", ?canonical_key, "/variant-title/", SHA256(CONCAT(?marc_title, "|"))), ?sentinel) AS ?marc245Title)
   BIND(fx:entity(ab:, "work/", ?canonical_key, "/title") AS ?bookTitle)
   # A group filter, so it runs after every OPTIONAL: it only drops a book with
