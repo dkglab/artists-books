@@ -94,12 +94,15 @@ then dated, then any heading — exactly one `rdfs:label` per agent.
 ISNI LC links each LC id to, less rejected ones. GND matters most for agents
 from German (K10plus) records, which often carry nothing else: it gave 496
 agents their only QID (Nan Goldin, Tacita Dean, Piero Manzoni). `authority.csv` names the ids that found it
-(`wikidataMatchedOn`, e.g. `lc+viaf`). Two cases are left unlinked and go to
+(`wikidataMatchedOn`, e.g. `lc+viaf`), and every QID the agent's ids find,
+each with the ids that found it (`wikidataFound`, `Q1 lc:n… viaf:…; Q2
+isni:…`), which the review page shows. Two cases are left unlinked and go to
 `review.csv`, because a wrong link would claim two people are one:
 `wikidata-conflict`, an agent whose ids find several QIDs (an ISNI that is
 another person's, Wikidata duplicates, the ISNI Gilbert & George share), and
 `wikidata-shared`, a QID found for several agents (often one person split
-between an LC agent and a local name variant: settle it with a `merge`). GND
+between an LC agent and a local name variant: settle it with a `merge`).
+Both name each agent by its `agentKey`, since two agents can share an LC id. GND
 makes this a merge-candidate list, since a GND id anchors no name join (rule 3)
 but Wikidata may hold it on the same item as an LC id: `Lisickij, Lazarʹ
 Markovič` / `Lissitzky, El`, `General Idea` / `General Idea (Firm)`. The
@@ -226,6 +229,21 @@ page once it is settled. A merge settles it by leaving one agent, and so do
 `distinct` rows covering every remaining pair of its agents, as long as no
 Zotero credit of the name is still unplaced. "Can't tell" writes no row, so
 that name stays on the page.
+
+The page also carries the Wikidata cases from `review.csv` (#187), with the
+ids that found each QID:
+
+- **One Wikidata item, several records** (`wikidata-shared`). The records are
+  answered like a name's. If they are one person, the verdict is a `merge`
+  and the merged agent finds the QID by itself. If they are several, the
+  reviewer also picks the record that keeps the QID, which becomes a
+  `wikidata` row (or "none of them", an empty-QID `wikidata` row for each
+  person and for each record left at "Can't tell"),
+  next to the `distinct` rows.
+- **One record, several Wikidata items** (`wikidata-conflict`). The reviewer
+  picks the item that is this person, or none, as one `wikidata` row.
+
+Either case leaves the page when `build.py` stops reporting it.
 
 ```sh
 python3 sources/creators/review_cases.py --out cases.json   # after make creators/agents.csv

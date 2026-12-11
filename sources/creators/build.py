@@ -320,28 +320,31 @@ def wikidata_links(agents, decisions, decision_root, find, review):
                            "detail": f"wikidata {decided[root] or '(none)'} vs {d['b'] or '(none)'}"})
         decided[root] = d["b"]
 
-    def akey(a):
-        return (f"lc:{a['lcId']}" if a["lcId"] else f"viaf:{a['viaf']}" if a["viaf"]
-                else f"isni:{a['isni']}" if a["isni"] else a["agentKey"])
-
+    # The review rows name an agent by its agentKey, the one key that names
+    # exactly one agent (two can share an LC id, as n123 and n123-2).
     for root, a in agents.items():
         a["wikidata"] = a["wikidataMatchedOn"] = ""
+        found = collections.defaultdict(set)
+        via = collections.defaultdict(list)
+        for kind, v in sorted(a["authIds"]):
+            for q in by_id.get((kind, v), ()):
+                found[q].add(kind)
+                via[q].append(f"{kind}:{v}")
+        # Every QID the agent's ids find, with those ids, decided or not:
+        # authority.csv's wikidataFound, which the review page shows.
+        a["wikidataFound"] = "; ".join(f"{q} {' '.join(via[q])}" for q in sorted(via))
         if root in conflicted:
             continue
         if root in decided:
             a["wikidata"] = decided[root]
             a["wikidataMatchedOn"] = "decision" if decided[root] else ""
             continue
-        found = collections.defaultdict(set)
-        for kind, v in a["authIds"]:
-            for q in by_id.get((kind, v), ()):
-                found[q].add(kind)
         if len(found) == 1:
             (q, kinds), = found.items()
             a["wikidata"] = q
             a["wikidataMatchedOn"] = "+".join(k for k in ("lc", "viaf", "isni", "gnd") if k in kinds)
         elif found:
-            review.append({"issue": "wikidata-conflict", "key": akey(a),
+            review.append({"issue": "wikidata-conflict", "key": a["agentKey"],
                            "detail": "; ".join(f"{q} ({'+'.join(sorted(k))})"
                                                for q, k in sorted(found.items()))})
 
@@ -360,7 +363,7 @@ def wikidata_links(agents, decisions, decision_root, find, review):
         if len(kept) != 1:
             review.append({"issue": "wikidata-decided-shared" if kept else "wikidata-shared",
                            "key": q,
-                           "detail": " | ".join(f"{akey(agents[r])} {agents[r]['label']}"
+                           "detail": " | ".join(f"{agents[r]['agentKey']} {agents[r]['label']}"
                                                 for r in sorted(roots, key=lambda r: agents[r]["agentKey"]))})
         for r in roots:
             if r not in decided:
@@ -868,7 +871,7 @@ def main():
           sorted(rows.values(), key=lambda r: (r["source"], r["canonicalKey"], r["tag"],
                                                int(r.get("position") or 0), r["name"], r["agentKey"])))
     write(f"{D}/authority.csv", ["agentKey", "agentUri", "label", "lcId", "viaf", "isni",
-                                 "wikidata", "wikidataMatchedOn", "works", "occurrences",
+                                 "wikidata", "wikidataMatchedOn", "wikidataFound", "works", "occurrences",
                                  "headings", "distinctFrom"],
           sorted(agents.values(), key=lambda a: a["agentKey"]))
     seen = set()
