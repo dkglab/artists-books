@@ -8,4 +8,4 @@
 # (#139). The archive keeps every release; it is slower, but this is a
 # one-time fetch.
 JENA_HOST := https://archive.apache.org/dist/jena/binaries
-JENA_VERSION := 6.2.0
+JENA_VERSION := 6.3.0
