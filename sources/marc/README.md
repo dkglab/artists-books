@@ -454,10 +454,15 @@ rows. Hand rows are never touched, except the split-decision row of a `merge`
 case, which the verdict owns. A display-title verdict or a correction that a
 hand row already covers is skipped with a warning, and a hand row also drops an
 earlier page row for the same record and field. A verdict that doesn't fit its
-case is skipped and its earlier rows are kept. A reject whose record has neither
-a server nor an `001` writes no row and leaves the case open, since an empty
-pair would reject every record for the book; one with only one of them writes a
-row and warns that the empty half matches anything. An unsure verdict writes nothing and
+case, or that would write no row, is skipped with a warning: its corrections
+are not pulled, and the case keeps its earlier rows and verdict, so it stays on
+the page if it had none. A verdict writes no row when it is a reject with no
+saved record or with a record that has neither a server nor an `001` (an empty
+pair would reject every record for the book), a display-title verdict with no
+main title or for a book with a hand display-title row, or a `merge` verdict
+without its pair or whose pair has no split-decision row. A reject whose record
+has only one of server and `001` writes a row and warns that the empty half
+matches anything. An unsure verdict writes nothing and
 has its note printed. A verdict saved again as unsure clears the case's
 `verdict` and `note` in `match-review.csv` and removes its reject,
 display-title and correction rows, but leaves a `merge` case's split row as it was.

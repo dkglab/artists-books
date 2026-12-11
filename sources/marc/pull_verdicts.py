@@ -20,13 +20,11 @@ corrected field.
 
 A decided verdict becomes:
   - "reject": a row in artists-books-rejected.csv naming that record's server
-    (999 $d) and 001. A book with no record left gets no row, and nor does a
-    record with neither, since an empty pair would reject every record for the
-    book (its case stays open on the page); a record with only one of them gets a row and a warning, since the
-    empty half matches any value;
+    (999 $d) and 001. A record with only one of them gets a row and a
+    warning, since the empty half matches any value;
   - "title": a row in titles/display-titles.csv with the reviewer's main title
     and subtitle (the record is right, but the book is shown by its own title).
-    A hand row for the same book wins and the verdict's row is skipped;
+    A hand row for the same book wins;
   - "keep": no row (the record and its 245 are right);
   - "same" / "different" (a merge case): the pair's row in
     artists-books-split-decisions.csv gets `same` or `no`.
@@ -45,8 +43,13 @@ Each row's note (`reason` in the reject list, `note`, `notes`) starts
 "[review-page <key>]". A pull replaces the page's rows of every case it has a
 verdict file for, so pulling is idempotent and a changed verdict changes its
 rows. Rows of a case with no file in the folder are kept, and so are those of a
-verdict the pull skips (not a case, or a verdict that doesn't fit the case's
-kind), whose case stays as it was. Rows without the prefix are never touched,
+verdict the pull skips, whose case stays as it was (its verdict and its
+corrections are not pulled). A verdict is skipped, with a warning, when it is
+not a case, doesn't fit the case's kind, or would write no row: a reject with
+no record or with a record that has neither a server nor an 001 (an empty pair
+would reject every record for the book), a title verdict with no main title or
+for a book with a hand display-title row, a merge verdict without its pair or
+whose pair has no split-decision row. Its case stays on the page. Rows without the prefix are never touched,
 except a merge case's split-decision row, which the verdict owns. An empty
 folder is refused.
 
@@ -129,6 +132,8 @@ def main(folder):
     _, display_rows = read(DISPLAY)
     hand_display = {r["canonicalKey"] for r in display_rows if not TAG.match(r["note"] or "")}
     _, correction_rows = read(CORRECTIONS)
+    _, split_rows = read(SPLITS)
+    split_pairs = {(r["keyA"], r["keyB"]) for r in split_rows}
     hand_corrections = {(r["sourceKey"].strip(), r["field"].strip()) for r in correction_rows
                         if not TAG.match(r["note"] or "")}
 
@@ -155,19 +160,16 @@ def main(folder):
             owned.discard(key)
             continue
         rec = v.get("record")
-        stays_open = False
+        skip = None  # why the verdict writes no row; its case stays as it was
         if verdict == "reject":
             if not rec:
-                warnings.append(f"{key}: rejected, but the page showed no record; no reject row")
+                skip = "rejected, but the page showed no record, so there is no reject row"
             else:
                 server = (rec.get("server") or "").strip()
                 cn = (rec.get("controlNumber") or "").strip()
                 if not server and not cn:
-                    warnings.append(f"{key}: rejected record has neither a server (999 $d) nor "
-                                    "an 001, and an empty pair would reject every record for "
-                                    "the book; no reject row and the case stays open, add "
-                                    "one by hand")
-                    stays_open = True
+                    skip = ("rejected record has neither a server (999 $d) nor an 001, and an "
+                            "empty pair would reject every record for the book; add a row by hand")
                 else:
                     if not server or not cn:
                         warnings.append(f"{key}: rejected record has no "
@@ -180,20 +182,27 @@ def main(folder):
         elif verdict == "title":
             main_title = (v.get("mainTitle") or "").strip()
             if not main_title:
-                warnings.append(f"{key}: show-own-title verdict with no main title, no display-title row")
+                skip = "show-own-title verdict with no main title"
             elif key in hand_display:
-                warnings.append(f"{key}: display-titles.csv already has a hand row, verdict's title skipped")
+                skip = "display-titles.csv already has a hand row for the book"
             else:
                 titles.append({"canonicalKey": key, "mainTitle": main_title,
                                "subtitle": (v.get("subtitle") or "").strip(),
                                "note": tagged(notes or "the catalogue titles the book differently", key)})
         elif verdict in ("same", "different"):
             pair = v.get("pair") or {}
-            if not pair.get("keyA") or not pair.get("keyB"):
-                warnings.append(f"{key}: merge verdict without its pair, skipped")
+            pair = (pair.get("keyA"), pair.get("keyB"))
+            if not all(pair):
+                skip = "merge verdict saved without its pair"
+            elif pair not in split_pairs:
+                skip = f"no row for pair {pair[0]},{pair[1]} in the split decisions"
             else:
-                splits[(pair["keyA"], pair["keyB"])] = (
-                    "same" if verdict == "same" else "no", tagged(notes, key))
+                splits[pair] = ("same" if verdict == "same" else "no", tagged(notes, key))
+        if skip:
+            warnings.append(f"{key}: {skip}; verdict skipped, its corrections too, and the "
+                            "case keeps its earlier rows and verdict")
+            owned.discard(key)
+            continue
         sources = v.get("sources") or []
         for fix in v.get("corrections") or []:
             field, value = fix.get("field"), (fix.get("value") or "").strip()
@@ -215,8 +224,7 @@ def main(folder):
                                         f"kept the last ({value!r})")
                     fixes[k] = (key, {"sourceKey": k[0], "field": field, "was": was,
                                       "value": value, "note": tagged(notes, key)})
-        if not stays_open:
-            c.update(verdict=verdict, note=notes)
+        c.update(verdict=verdict, note=notes)
 
     # dedup.py refuses two rows for one record's field: a hand row wins over a
     # kept page row of a case not in this pull, and a kept page row over a new
@@ -248,8 +256,6 @@ def main(folder):
             if d and (r["decision"], r["notes"]) != d:
                 changes.append(("split", f"~ {r['keyA']},{r['keyB']}: {r['decision']} -> {d[0]}"))
                 r["decision"], r["notes"] = d
-        for (a, b), d in splits.items():
-            warnings.append(f"no row for pair {a},{b} in the split decisions, nothing changed")
         write(SPLITS, cols, rows)
     write(CASES, case_cols, cases)
 
