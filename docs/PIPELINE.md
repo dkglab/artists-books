@@ -288,7 +288,7 @@ to gate the step.
 
 | decisions file | keyed by | gates | effect of a call |
 |---|---|---|---|
-| `artists-books-dedup-decisions.csv` | lib-1 key | `dedup.py`'s fuzzy merge | `same` collapses two records into one canonical node; `no`/`unsure` keeps the lib-1 record as its own node instead of merging into its twin |
+| `artists-books-dedup-decisions.csv` | lib-1 key (and the twin it was decided against) | `dedup.py`'s fuzzy merge | `same` collapses two records into one canonical node; `no`/`unsure` keeps the lib-1 record as its own node instead of merging into its twin |
 | `citations-decisions.csv` | (refKey, bookKey) | `freeze_citations.py`'s emission | `yes` blesses an uncertain paragraph→work match; `no`/`unsure` suppresses the citation edge |
 | `construction/decisions.csv` | heading cluster | `construction/build-scheme.rq` + the `ab:constructedUsing` join | `include=y` rows define a concept and drive the per-book links; others are dropped |
 | `subjects/decisions.csv` | heading cluster | `subjects/build-scheme.rq` + the `ab:hasSubject` join | `include=y` rows define a concept and drive the per-book links; others are dropped |

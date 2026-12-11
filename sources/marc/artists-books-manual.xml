@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<collection xmlns:ns0="http://www.loc.gov/MARC21/slim" xmlns="http://www.loc.gov/MARC21/slim"><ns0:record>
+<ns0:collection xmlns:ns0="http://www.loc.gov/MARC21/slim"><ns0:record>
   <ns0:leader>02006crm a2200421Ma 4500</ns0:leader>
   <ns0:controlfield tag="001">ocm39089302</ns0:controlfield>
   <ns0:controlfield tag="003">OCoLC</ns0:controlfield>
@@ -1244,4 +1244,389 @@ animated sequence, of stretched face, transformation, flip book</ns0:subfield>
     <ns0:subfield code="a">perfect bound - Blue cover, collage of found photos, text, diagrams, and photocopies. Group signatures in back include Laura Blacklow, John Kennard, and others.</ns0:subfield>
   </ns0:datafield>
 <ns0:datafield tag="999" ind1=" " ind2=" "><ns0:subfield code="a">G7PIKUD9</ns0:subfield><ns0:subfield code="b">manual</ns0:subfield><ns0:subfield code="c">manual</ns0:subfield><ns0:subfield code="d">ehive</ns0:subfield></ns0:datafield></ns0:record>
-</collection>
+<ns0:record>
+  <ns0:leader>00810cam a2200277 c 4500</ns0:leader>
+  <ns0:controlfield tag="001">595401058</ns0:controlfield>
+  <ns0:controlfield tag="003">DE-627</ns0:controlfield>
+  <ns0:controlfield tag="005">20130108043418.0</ns0:controlfield>
+  <ns0:controlfield tag="007">tu</ns0:controlfield>
+  <ns0:controlfield tag="008">090401s1986    xxu|||||      00| ||eng c</ns0:controlfield>
+  <ns0:datafield tag="020" ind1=" " ind2=" ">
+    <ns0:subfield code="a">0898220483</ns0:subfield>
+    <ns0:subfield code="9">0-89822-048-3</ns0:subfield>
+  </ns0:datafield>
+  <ns0:datafield tag="035" ind1=" " ind2=" ">
+    <ns0:subfield code="a">(DE-627)595401058</ns0:subfield>
+  </ns0:datafield>
+  <ns0:datafield tag="035" ind1=" " ind2=" ">
+    <ns0:subfield code="a">(DE-599)GBV595401058</ns0:subfield>
+  </ns0:datafield>
+  <ns0:datafield tag="035" ind1=" " ind2=" ">
+    <ns0:subfield code="a">(OCoLC)17277422</ns0:subfield>
+  </ns0:datafield>
+  <ns0:datafield tag="040" ind1=" " ind2=" ">
+    <ns0:subfield code="a">DE-627</ns0:subfield>
+    <ns0:subfield code="b">ger</ns0:subfield>
+    <ns0:subfield code="c">DE-627</ns0:subfield>
+    <ns0:subfield code="e">rakwb</ns0:subfield>
+  </ns0:datafield>
+  <ns0:datafield tag="041" ind1=" " ind2=" ">
+    <ns0:subfield code="a">eng</ns0:subfield>
+  </ns0:datafield>
+  <ns0:datafield tag="044" ind1=" " ind2=" ">
+    <ns0:subfield code="c">XD-US</ns0:subfield>
+  </ns0:datafield>
+  <ns0:datafield tag="100" ind1="1" ind2=" ">
+    <ns0:subfield code="a">Rutkovsky, Paul</ns0:subfield>
+    <ns0:subfield code="4">aut</ns0:subfield>
+  </ns0:datafield>
+  <ns0:datafield tag="245" ind1="1" ind2="0">
+    <ns0:subfield code="a">Get more</ns0:subfield>
+    <ns0:subfield code="c">Paul Rutkovsky</ns0:subfield>
+  </ns0:datafield>
+  <ns0:datafield tag="264" ind1=" " ind2="1">
+    <ns0:subfield code="a">Rochester, N.Y.</ns0:subfield>
+    <ns0:subfield code="b">Visual Studies Workshop Press</ns0:subfield>
+    <ns0:subfield code="c">1986</ns0:subfield>
+  </ns0:datafield>
+  <ns0:datafield tag="300" ind1=" " ind2=" ">
+    <ns0:subfield code="a">[72] S</ns0:subfield>
+    <ns0:subfield code="b">Ill</ns0:subfield>
+  </ns0:datafield>
+  <ns0:datafield tag="336" ind1=" " ind2=" ">
+    <ns0:subfield code="a">Text</ns0:subfield>
+    <ns0:subfield code="b">txt</ns0:subfield>
+    <ns0:subfield code="2">rdacontent</ns0:subfield>
+  </ns0:datafield>
+  <ns0:datafield tag="337" ind1=" " ind2=" ">
+    <ns0:subfield code="a">ohne Hilfsmittel zu benutzen</ns0:subfield>
+    <ns0:subfield code="b">n</ns0:subfield>
+    <ns0:subfield code="2">rdamedia</ns0:subfield>
+  </ns0:datafield>
+  <ns0:datafield tag="338" ind1=" " ind2=" ">
+    <ns0:subfield code="a">Band</ns0:subfield>
+    <ns0:subfield code="b">nc</ns0:subfield>
+    <ns0:subfield code="2">rdacarrier</ns0:subfield>
+  </ns0:datafield>
+  <ns0:datafield tag="924" ind1="0" ind2=" ">
+    <ns0:subfield code="a">927861321</ns0:subfield>
+    <ns0:subfield code="b">DE-B11</ns0:subfield>
+    <ns0:subfield code="9">B 11</ns0:subfield>
+    <ns0:subfield code="c">GBV</ns0:subfield>
+    <ns0:subfield code="d">d</ns0:subfield>
+    <ns0:subfield code="g">NB 8 2009 2177</ns0:subfield>
+    <ns0:subfield code="g">NB::8:2009:2177:</ns0:subfield>
+    <ns0:subfield code="h">KB NB</ns0:subfield>
+  </ns0:datafield>
+  <ns0:datafield tag="951" ind1=" " ind2=" ">
+    <ns0:subfield code="a">BO</ns0:subfield>
+  </ns0:datafield>
+<ns0:datafield tag="999" ind1=" " ind2=" "><ns0:subfield code="a">DHZKGBTM</ns0:subfield><ns0:subfield code="b">manual</ns0:subfield><ns0:subfield code="c">manual</ns0:subfield><ns0:subfield code="d">k10plus</ns0:subfield></ns0:datafield></ns0:record>
+<ns0:record>
+  <ns0:leader>02550cam a2200481 c 4500</ns0:leader>
+  <ns0:controlfield tag="001">1620046385</ns0:controlfield>
+  <ns0:controlfield tag="003">DE-627</ns0:controlfield>
+  <ns0:controlfield tag="005">20211106112912.0</ns0:controlfield>
+  <ns0:controlfield tag="007">tu</ns0:controlfield>
+  <ns0:controlfield tag="008">090615s2008    xx |||||      00| ||ger c</ns0:controlfield>
+  <ns0:datafield tag="020" ind1=" " ind2=" ">
+    <ns0:subfield code="a">9783981228496</ns0:subfield>
+    <ns0:subfield code="9">978-3-9812284-9-6</ns0:subfield>
+  </ns0:datafield>
+  <ns0:datafield tag="024" ind1="3" ind2=" ">
+    <ns0:subfield code="a">9783981228496</ns0:subfield>
+  </ns0:datafield>
+  <ns0:datafield tag="035" ind1=" " ind2=" ">
+    <ns0:subfield code="a">(DE-627)1620046385</ns0:subfield>
+  </ns0:datafield>
+  <ns0:datafield tag="035" ind1=" " ind2=" ">
+    <ns0:subfield code="a">(DE-576)307480615</ns0:subfield>
+  </ns0:datafield>
+  <ns0:datafield tag="035" ind1=" " ind2=" ">
+    <ns0:subfield code="a">(DE-599)BSZ307480615</ns0:subfield>
+  </ns0:datafield>
+  <ns0:datafield tag="035" ind1=" " ind2=" ">
+    <ns0:subfield code="a">(OCoLC)463858831</ns0:subfield>
+  </ns0:datafield>
+  <ns0:datafield tag="040" ind1=" " ind2=" ">
+    <ns0:subfield code="a">DE-627</ns0:subfield>
+    <ns0:subfield code="b">ger</ns0:subfield>
+    <ns0:subfield code="c">DE-627</ns0:subfield>
+    <ns0:subfield code="e">rakwb</ns0:subfield>
+  </ns0:datafield>
+  <ns0:datafield tag="041" ind1=" " ind2=" ">
+    <ns0:subfield code="a">ger</ns0:subfield>
+    <ns0:subfield code="a">eng</ns0:subfield>
+  </ns0:datafield>
+  <ns0:datafield tag="084" ind1=" " ind2=" ">
+    <ns0:subfield code="a">9,11</ns0:subfield>
+    <ns0:subfield code="2">ssgn</ns0:subfield>
+  </ns0:datafield>
+  <ns0:datafield tag="084" ind1=" " ind2=" ">
+    <ns0:subfield code="a">LI 99999</ns0:subfield>
+    <ns0:subfield code="2">rvk</ns0:subfield>
+    <ns0:subfield code="0">(DE-625)rvk/97471:</ns0:subfield>
+  </ns0:datafield>
+  <ns0:datafield tag="084" ind1=" " ind2=" ">
+    <ns0:subfield code="a">LI 77180</ns0:subfield>
+    <ns0:subfield code="2">rvk</ns0:subfield>
+    <ns0:subfield code="0">(DE-625)rvk/97002:</ns0:subfield>
+  </ns0:datafield>
+  <ns0:datafield tag="100" ind1="1" ind2=" ">
+    <ns0:subfield code="a">Ruscha, Ed</ns0:subfield>
+    <ns0:subfield code="d">1937-</ns0:subfield>
+    <ns0:subfield code="0">(DE-588)119255588</ns0:subfield>
+    <ns0:subfield code="0">(DE-627)080058574</ns0:subfield>
+    <ns0:subfield code="0">(DE-576)211808865</ns0:subfield>
+    <ns0:subfield code="4">aut</ns0:subfield>
+  </ns0:datafield>
+  <ns0:datafield tag="245" ind1="1" ind2="0">
+    <ns0:subfield code="a">Colored people</ns0:subfield>
+    <ns0:subfield code="c">Edward Ruscha</ns0:subfield>
+  </ns0:datafield>
+  <ns0:datafield tag="246" ind1="1" ind2=" ">
+    <ns0:subfield code="i">Auf dem Einband</ns0:subfield>
+    <ns0:subfield code="a">Coloured people in black and white /Jonathan Monk</ns0:subfield>
+  </ns0:datafield>
+  <ns0:datafield tag="250" ind1=" " ind2=" ">
+    <ns0:subfield code="a">Limit. Ausg. / Auflage: 500</ns0:subfield>
+  </ns0:datafield>
+  <ns0:datafield tag="264" ind1=" " ind2="1">
+    <ns0:subfield code="a">Berlin</ns0:subfield>
+    <ns0:subfield code="b">Argobooks</ns0:subfield>
+    <ns0:subfield code="c">1972 [erschienen] 2008</ns0:subfield>
+  </ns0:datafield>
+  <ns0:datafield tag="300" ind1=" " ind2=" ">
+    <ns0:subfield code="a">[17] Bl.</ns0:subfield>
+    <ns0:subfield code="b">nur Ill.</ns0:subfield>
+  </ns0:datafield>
+  <ns0:datafield tag="336" ind1=" " ind2=" ">
+    <ns0:subfield code="a">Text</ns0:subfield>
+    <ns0:subfield code="b">txt</ns0:subfield>
+    <ns0:subfield code="2">rdacontent</ns0:subfield>
+  </ns0:datafield>
+  <ns0:datafield tag="337" ind1=" " ind2=" ">
+    <ns0:subfield code="a">ohne Hilfsmittel zu benutzen</ns0:subfield>
+    <ns0:subfield code="b">n</ns0:subfield>
+    <ns0:subfield code="2">rdamedia</ns0:subfield>
+  </ns0:datafield>
+  <ns0:datafield tag="338" ind1=" " ind2=" ">
+    <ns0:subfield code="a">Band</ns0:subfield>
+    <ns0:subfield code="b">nc</ns0:subfield>
+    <ns0:subfield code="2">rdacarrier</ns0:subfield>
+  </ns0:datafield>
+  <ns0:datafield tag="490" ind1="1" ind2=" ">
+    <ns0:subfield code="a">Kunst und Theorie</ns0:subfield>
+    <ns0:subfield code="v">6</ns0:subfield>
+  </ns0:datafield>
+  <ns0:datafield tag="505" ind1="8" ind2="0">
+    <ns0:subfield code="t">Jonathan Monks Arbeitsfeld ist die Konzeptkunst der 1960er und 70er Jahre. Er nähert sich der Kunstgeschichte und konterkariert deren Thesen mit Humor und Eigensinn. Ed Ruschas Künstlerbuch mit 15 Photographien von prachtvollen Kakteeen, Colored People (1972), sollte eigentlich “People in Color” heißen. Mindestens gemeinsam haben Jonathan Monk und Ed Ruscha ihr Gespür für Titel, die eine zusätzliche Bedeutungsebene andeuten</ns0:subfield>
+  </ns0:datafield>
+  <ns0:datafield tag="583" ind1="1" ind2=" ">
+    <ns0:subfield code="a">Archivierung prüfen</ns0:subfield>
+    <ns0:subfield code="c">20200919</ns0:subfield>
+    <ns0:subfield code="f">DE-640</ns0:subfield>
+    <ns0:subfield code="z">1</ns0:subfield>
+    <ns0:subfield code="2">pdager</ns0:subfield>
+  </ns0:datafield>
+  <ns0:datafield tag="583" ind1="1" ind2=" ">
+    <ns0:subfield code="a">Archivierung/Langzeitarchivierung gewährleistet</ns0:subfield>
+    <ns0:subfield code="c">20211027</ns0:subfield>
+    <ns0:subfield code="f">SLG</ns0:subfield>
+    <ns0:subfield code="z">Rara</ns0:subfield>
+    <ns0:subfield code="2">pdager</ns0:subfield>
+    <ns0:subfield code="5">DE-25</ns0:subfield>
+  </ns0:datafield>
+  <ns0:datafield tag="600" ind1="1" ind2="7">
+    <ns0:subfield code="0">(DE-588)122417658</ns0:subfield>
+    <ns0:subfield code="0">(DE-627)081930836</ns0:subfield>
+    <ns0:subfield code="0">(DE-576)182802671</ns0:subfield>
+    <ns0:subfield code="a">Monk, Jonathan</ns0:subfield>
+    <ns0:subfield code="d">1969-</ns0:subfield>
+    <ns0:subfield code="2">gnd</ns0:subfield>
+  </ns0:datafield>
+  <ns0:datafield tag="700" ind1="1" ind2=" ">
+    <ns0:subfield code="a">Monk, Jonathan</ns0:subfield>
+    <ns0:subfield code="d">1969-</ns0:subfield>
+    <ns0:subfield code="0">(DE-588)122417658</ns0:subfield>
+    <ns0:subfield code="0">(DE-627)081930836</ns0:subfield>
+    <ns0:subfield code="0">(DE-576)182802671</ns0:subfield>
+    <ns0:subfield code="4">oth</ns0:subfield>
+  </ns0:datafield>
+  <ns0:datafield tag="830" ind1=" " ind2="0">
+    <ns0:subfield code="a">Kunst und Theorie</ns0:subfield>
+    <ns0:subfield code="v">6</ns0:subfield>
+    <ns0:subfield code="9">6</ns0:subfield>
+    <ns0:subfield code="w">(DE-627)559776675</ns0:subfield>
+    <ns0:subfield code="w">(DE-576)281693188</ns0:subfield>
+    <ns0:subfield code="w">(DE-600)2417797-0</ns0:subfield>
+    <ns0:subfield code="7">am</ns0:subfield>
+  </ns0:datafield>
+  <ns0:datafield tag="924" ind1="0" ind2=" ">
+    <ns0:subfield code="a">322971167X</ns0:subfield>
+    <ns0:subfield code="b">DE-25</ns0:subfield>
+    <ns0:subfield code="9">25</ns0:subfield>
+    <ns0:subfield code="c">BSZ</ns0:subfield>
+    <ns0:subfield code="d">d</ns0:subfield>
+    <ns0:subfield code="g">RA 2010/256</ns0:subfield>
+  </ns0:datafield>
+  <ns0:datafield tag="924" ind1="0" ind2=" ">
+    <ns0:subfield code="a">3229711726</ns0:subfield>
+    <ns0:subfield code="b">DE-14</ns0:subfield>
+    <ns0:subfield code="9">14</ns0:subfield>
+    <ns0:subfield code="c">BSZ</ns0:subfield>
+    <ns0:subfield code="d">c</ns0:subfield>
+  </ns0:datafield>
+  <ns0:datafield tag="924" ind1="0" ind2=" ">
+    <ns0:subfield code="a">3229711793</ns0:subfield>
+    <ns0:subfield code="b">DE-Ks17</ns0:subfield>
+    <ns0:subfield code="9">Ks 17</ns0:subfield>
+    <ns0:subfield code="c">BSZ</ns0:subfield>
+    <ns0:subfield code="d">c</ns0:subfield>
+  </ns0:datafield>
+  <ns0:datafield tag="936" ind1="r" ind2="v">
+    <ns0:subfield code="a">LI 99999</ns0:subfield>
+    <ns0:subfield code="b">Sonstige</ns0:subfield>
+    <ns0:subfield code="k">Kunstgeschichte</ns0:subfield>
+    <ns0:subfield code="k">Künstler-Monografien</ns0:subfield>
+    <ns0:subfield code="k">Sonstige</ns0:subfield>
+    <ns0:subfield code="0">(DE-627)1270635948</ns0:subfield>
+    <ns0:subfield code="0">(DE-625)rvk/97471:</ns0:subfield>
+    <ns0:subfield code="0">(DE-576)200635948</ns0:subfield>
+  </ns0:datafield>
+  <ns0:datafield tag="936" ind1="r" ind2="v">
+    <ns0:subfield code="a">LI 77180</ns0:subfield>
+    <ns0:subfield code="b">Ruscha, Edward</ns0:subfield>
+    <ns0:subfield code="k">Kunstgeschichte</ns0:subfield>
+    <ns0:subfield code="k">Künstler-Monografien</ns0:subfield>
+    <ns0:subfield code="k">Alphabetische Künstlerliste</ns0:subfield>
+    <ns0:subfield code="k">Künstler R</ns0:subfield>
+    <ns0:subfield code="k">Ruscha, Edward</ns0:subfield>
+    <ns0:subfield code="0">(DE-627)1270703897</ns0:subfield>
+    <ns0:subfield code="0">(DE-625)rvk/97002:</ns0:subfield>
+    <ns0:subfield code="0">(DE-576)200703897</ns0:subfield>
+  </ns0:datafield>
+  <ns0:datafield tag="951" ind1=" " ind2=" ">
+    <ns0:subfield code="a">BO</ns0:subfield>
+  </ns0:datafield>
+<ns0:datafield tag="999" ind1=" " ind2=" "><ns0:subfield code="a">IMP4TRYE</ns0:subfield><ns0:subfield code="b">manual</ns0:subfield><ns0:subfield code="c">manual</ns0:subfield><ns0:subfield code="d">k10plus</ns0:subfield></ns0:datafield></ns0:record>
+<ns0:record>
+  <ns0:leader>01604cam a2200373 c 4500</ns0:leader>
+  <ns0:controlfield tag="001">160883848X</ns0:controlfield>
+  <ns0:controlfield tag="003">DE-627</ns0:controlfield>
+  <ns0:controlfield tag="005">20180725101526.0</ns0:controlfield>
+  <ns0:controlfield tag="007">tu</ns0:controlfield>
+  <ns0:controlfield tag="008">031218s1996    xx |||||      00| ||eng c</ns0:controlfield>
+  <ns0:datafield tag="020" ind1=" " ind2=" ">
+    <ns0:subfield code="a">1888636092</ns0:subfield>
+    <ns0:subfield code="9">1-888636-09-2</ns0:subfield>
+  </ns0:datafield>
+  <ns0:datafield tag="035" ind1=" " ind2=" ">
+    <ns0:subfield code="a">(DE-627)160883848X</ns0:subfield>
+  </ns0:datafield>
+  <ns0:datafield tag="035" ind1=" " ind2=" ">
+    <ns0:subfield code="a">(DE-576)108887251</ns0:subfield>
+  </ns0:datafield>
+  <ns0:datafield tag="035" ind1=" " ind2=" ">
+    <ns0:subfield code="a">(DE-599)BSZ108887251</ns0:subfield>
+  </ns0:datafield>
+  <ns0:datafield tag="035" ind1=" " ind2=" ">
+    <ns0:subfield code="a">(OCoLC)39129039</ns0:subfield>
+  </ns0:datafield>
+  <ns0:datafield tag="040" ind1=" " ind2=" ">
+    <ns0:subfield code="a">DE-627</ns0:subfield>
+    <ns0:subfield code="b">ger</ns0:subfield>
+    <ns0:subfield code="c">DE-627</ns0:subfield>
+    <ns0:subfield code="e">rakwb</ns0:subfield>
+  </ns0:datafield>
+  <ns0:datafield tag="041" ind1=" " ind2=" ">
+    <ns0:subfield code="a">eng</ns0:subfield>
+  </ns0:datafield>
+  <ns0:datafield tag="084" ind1=" " ind2=" ">
+    <ns0:subfield code="a">9,11</ns0:subfield>
+    <ns0:subfield code="2">ssgn</ns0:subfield>
+  </ns0:datafield>
+  <ns0:datafield tag="084" ind1=" " ind2=" ">
+    <ns0:subfield code="a">LH 81450</ns0:subfield>
+    <ns0:subfield code="2">rvk</ns0:subfield>
+    <ns0:subfield code="0">(DE-625)rvk/95159:</ns0:subfield>
+  </ns0:datafield>
+  <ns0:datafield tag="245" ind1="0" ind2="0">
+    <ns0:subfield code="a">Legendary, lexical, loquacious love</ns0:subfield>
+    <ns0:subfield code="c">Karen Reimer writing as Eve Rhymer. Ed., comp. &amp; designed by Sally Alatalo</ns0:subfield>
+  </ns0:datafield>
+  <ns0:datafield tag="250" ind1=" " ind2=" ">
+    <ns0:subfield code="a">1. print.</ns0:subfield>
+  </ns0:datafield>
+  <ns0:datafield tag="264" ind1=" " ind2="1">
+    <ns0:subfield code="a">Chicago</ns0:subfield>
+    <ns0:subfield code="b">Ranchouse</ns0:subfield>
+    <ns0:subfield code="c">1996</ns0:subfield>
+  </ns0:datafield>
+  <ns0:datafield tag="300" ind1=" " ind2=" ">
+    <ns0:subfield code="a">343 S.</ns0:subfield>
+  </ns0:datafield>
+  <ns0:datafield tag="336" ind1=" " ind2=" ">
+    <ns0:subfield code="a">Text</ns0:subfield>
+    <ns0:subfield code="b">txt</ns0:subfield>
+    <ns0:subfield code="2">rdacontent</ns0:subfield>
+  </ns0:datafield>
+  <ns0:datafield tag="337" ind1=" " ind2=" ">
+    <ns0:subfield code="a">ohne Hilfsmittel zu benutzen</ns0:subfield>
+    <ns0:subfield code="b">n</ns0:subfield>
+    <ns0:subfield code="2">rdamedia</ns0:subfield>
+  </ns0:datafield>
+  <ns0:datafield tag="338" ind1=" " ind2=" ">
+    <ns0:subfield code="a">Band</ns0:subfield>
+    <ns0:subfield code="b">nc</ns0:subfield>
+    <ns0:subfield code="2">rdacarrier</ns0:subfield>
+  </ns0:datafield>
+  <ns0:datafield tag="490" ind1="0" ind2=" ">
+    <ns0:subfield code="a">Romance series</ns0:subfield>
+  </ns0:datafield>
+  <ns0:datafield tag="689" ind1="0" ind2="0">
+    <ns0:subfield code="D">s</ns0:subfield>
+    <ns0:subfield code="0">(DE-588)4188425-5</ns0:subfield>
+    <ns0:subfield code="0">(DE-627)105264660</ns0:subfield>
+    <ns0:subfield code="0">(DE-576)210052732</ns0:subfield>
+    <ns0:subfield code="a">Visuelle Poesie</ns0:subfield>
+    <ns0:subfield code="2">gnd</ns0:subfield>
+  </ns0:datafield>
+  <ns0:datafield tag="689" ind1="0" ind2=" ">
+    <ns0:subfield code="5">(DE-627)</ns0:subfield>
+  </ns0:datafield>
+  <ns0:datafield tag="700" ind1="1" ind2=" ">
+    <ns0:subfield code="a">Reimer, Karen</ns0:subfield>
+    <ns0:subfield code="0">(DE-627)1254868097</ns0:subfield>
+    <ns0:subfield code="0">(DE-576)184868092</ns0:subfield>
+    <ns0:subfield code="4">oth</ns0:subfield>
+  </ns0:datafield>
+  <ns0:datafield tag="700" ind1="1" ind2=" ">
+    <ns0:subfield code="a">Alatalo, Sally</ns0:subfield>
+    <ns0:subfield code="e">Hrsg.</ns0:subfield>
+    <ns0:subfield code="4">edt</ns0:subfield>
+  </ns0:datafield>
+  <ns0:datafield tag="924" ind1="0" ind2=" ">
+    <ns0:subfield code="a">3139880464</ns0:subfield>
+    <ns0:subfield code="b">DE-14</ns0:subfield>
+    <ns0:subfield code="9">14</ns0:subfield>
+    <ns0:subfield code="c">BSZ</ns0:subfield>
+    <ns0:subfield code="d">c</ns0:subfield>
+  </ns0:datafield>
+  <ns0:datafield tag="936" ind1="r" ind2="v">
+    <ns0:subfield code="a">LH 81450</ns0:subfield>
+    <ns0:subfield code="b">Zeichen, Geheimzeichen, Signale; Labyrinth und Labyrinth-Darstellung; Buchstabe als Bild, Inschriften u.ä.</ns0:subfield>
+    <ns0:subfield code="k">Kunstgeschichte</ns0:subfield>
+    <ns0:subfield code="k">Allgemeines. Allgemeine Kunstgeschichte</ns0:subfield>
+    <ns0:subfield code="k">Kunstgeschichte einzelner Gattungen der Kunst</ns0:subfield>
+    <ns0:subfield code="k">Ikonographie, Ikonologie</ns0:subfield>
+    <ns0:subfield code="k">Zeichen, Geheimzeichen, Signale; Labyrinth und Labyrinth-Darstellung; Buchstabe als Bild, Inschriften u.ä.</ns0:subfield>
+    <ns0:subfield code="0">(DE-627)1270635921</ns0:subfield>
+    <ns0:subfield code="0">(DE-625)rvk/95159:</ns0:subfield>
+    <ns0:subfield code="0">(DE-576)200635921</ns0:subfield>
+  </ns0:datafield>
+  <ns0:datafield tag="951" ind1=" " ind2=" ">
+    <ns0:subfield code="a">BO</ns0:subfield>
+  </ns0:datafield>
+<ns0:datafield tag="999" ind1=" " ind2=" "><ns0:subfield code="a">XDM3F5AE</ns0:subfield><ns0:subfield code="b">manual</ns0:subfield><ns0:subfield code="c">manual</ns0:subfield><ns0:subfield code="d">k10plus</ns0:subfield></ns0:datafield></ns0:record>
+</ns0:collection>

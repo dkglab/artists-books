@@ -52,15 +52,27 @@ FUZZY := ../tools/fuzzy-match
 # prerequisite because dedup.py reads it back to gate the fuzzy merge -- a lib-1
 # key marked 'no' or 'unsure' is kept as its own canonical node instead of
 # collapsing into its twin.
-artists-books.csv reference-works.csv artists-books-dedup-review.csv &: \
+#
+# A shared ISBN or OCLC number merges two records only when their titles agree
+# too (#262): a wrong ISBN in Zotero is usually a sibling title from the same
+# artist or press. artists-books-split-review.csv is GENERATED, one row per pair
+# of clusters an identifier would have joined but the titles (or a decision)
+# kept apart. The hand-owned overlay artists-books-split-decisions.csv, keyed by
+# (keyA, keyB) source keys, says 'same' (merge after all) or 'no'/'unsure'
+# (distinct). A 'no' also holds against sameAs and every other signal, so it is
+# how to split any wrong merge, not only an identifier one.
+artists-books.csv reference-works.csv artists-books-dedup-review.csv \
+		artists-books-split-review.csv &: \
 		$(FUZZY)/dedup.py $(FUZZY)/match.py artists-books-dedup-decisions.csv \
-		| $(FUZZY)/venv/bin/python
+		artists-books-split-decisions.csv | $(FUZZY)/venv/bin/python
 	$(FUZZY)/venv/bin/python $(FUZZY)/dedup.py \
 		--db zotero/zotero.sqlite \
 		--out-books artists-books.csv \
 		--out-refs reference-works.csv \
 		--review artists-books-dedup-review.csv \
-		--decisions artists-books-dedup-decisions.csv
+		--decisions artists-books-dedup-decisions.csv \
+		--split-review artists-books-split-review.csv \
+		--split-decisions artists-books-split-decisions.csv
 
 # Frozen citations (issue #82, Phase 0, task 3). Reads the Zotero "Cited:" notes
 # and emits one ab:Citation per (reference work, artist's book) against the

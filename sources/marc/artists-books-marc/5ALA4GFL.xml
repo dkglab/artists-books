@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <collection xmlns="http://www.loc.gov/MARC21/slim"><record>
-  <leader>01677nam a2200349Ii 4500</leader>
-  <controlfield tag="001">ocn958849973</controlfield>
+  <leader>01602nam a2200349Ii 4500</leader>
+  <controlfield tag="001">ocn958849814</controlfield>
   <controlfield tag="003">OCoLC</controlfield>
   <controlfield tag="005">20260127115009.0</controlfield>
   <controlfield tag="008">160920s2015    pe a          000 u spa d</controlfield>
@@ -12,7 +12,7 @@
     <subfield code="a">6124192608</subfield>
   </datafield>
   <datafield tag="035" ind1=" " ind2=" ">
-    <subfield code="a">(OCoLC)958849973</subfield>
+    <subfield code="a">(OCoLC)958849814</subfield>
   </datafield>
   <datafield tag="040" ind1=" " ind2=" ">
     <subfield code="a">NOC</subfield>
@@ -24,11 +24,6 @@
   <datafield tag="049" ind1=" " ind2=" ">
     <subfield code="a">NOCC</subfield>
   </datafield>
-  <datafield tag="050" ind1=" " ind2="4">
-    <subfield code="a">PN6790.P43</subfield>
-    <subfield code="b">A667 2015</subfield>
-    <subfield code="0">http://id.loc.gov/authorities/classification/PN6010-PN6790</subfield>
-  </datafield>
   <datafield tag="100" ind1="1" ind2=" ">
     <subfield code="a">Alvarado, Sheila,</subfield>
     <subfield code="e">author,</subfield>
@@ -37,9 +32,9 @@
     <subfield code="1">http://viaf.org/viaf/169110794</subfield>
     <subfield code="1">http://isni.org/isni/0000000118129206.</subfield>
   </datafield>
-  <datafield tag="245" ind1="1" ind2="3">
-    <subfield code="a">La maga /</subfield>
-    <subfield code="c">escrito e ilustrada por Sheila Alvarado.</subfield>
+  <datafield tag="245" ind1="1" ind2="0">
+    <subfield code="a">Bocadito al amanecer /</subfield>
+    <subfield code="c">Sheila Alvarado.</subfield>
   </datafield>
   <datafield tag="264" ind1=" " ind2="1">
     <subfield code="a">Lima :</subfield>
@@ -49,7 +44,7 @@
   <datafield tag="300" ind1=" " ind2=" ">
     <subfield code="a">24 unnumbered pages :</subfield>
     <subfield code="b">illustrations ;</subfield>
-    <subfield code="c">13 cm.</subfield>
+    <subfield code="c">17 cm.</subfield>
   </datafield>
   <datafield tag="336" ind1=" " ind2=" ">
     <subfield code="a">still image</subfield>
@@ -80,6 +75,9 @@
     <subfield code="2">rdaill</subfield>
     <subfield code="0">http://rdaregistry.info/termList/IllusContent/1014.</subfield>
   </datafield>
+  <datafield tag="500" ind1=" " ind2=" ">
+    <subfield code="a">Title from cover.</subfield>
+  </datafield>
   <datafield tag="655" ind1=" " ind2="7">
     <subfield code="a">Zines</subfield>
     <subfield code="z">Peru.</subfield>
@@ -97,7 +95,7 @@
   </datafield>
   <datafield tag="856" ind1="4" ind2="2">
     <subfield code="3">Photos of the artist’s book's cover and interior.</subfield>
-    <subfield code="u">https://library.artstor.org/public/SS33469_33469_42529047</subfield>
+    <subfield code="u">https://library.artstor.org/public/SS33469_33469_42529039</subfield>
     <subfield code="x">chk artlib</subfield>
   </datafield>
   <datafield tag="915" ind1=" " ind2=" ">
@@ -117,8 +115,8 @@
     <subfield code="e">-</subfield>
     <subfield code="f">spa</subfield>
     <subfield code="g">pe </subfield>
-    <subfield code="h">3</subfield>
+    <subfield code="h">0</subfield>
     <subfield code="i">0</subfield>
   </datafield>
-<datafield tag="999" ind1=" " ind2=" "><subfield code="a">5ALA4GFL</subfield><subfield code="b">b8553803</subfield><subfield code="c">bib</subfield></datafield></record>
+<datafield tag="999" ind1=" " ind2=" "><subfield code="a">5ALA4GFL</subfield><subfield code="b">b8553804</subfield><subfield code="c">bib</subfield></datafield></record>
 </collection>
