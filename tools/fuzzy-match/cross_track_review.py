@@ -111,7 +111,7 @@ def isbn13(raw):
     d = re.sub(r"[^0-9X]", "", raw.upper())
     if len(d) == 13 and d.isdigit():
         return d
-    if len(d) == 10:
+    if re.fullmatch(r"\d{9}[\dX]", d):  # an X only as the check digit
         core = "978" + d[:9]
         check = (10 - sum((1 if i % 2 == 0 else 3) * int(c) for i, c in enumerate(core)) % 10) % 10
         return core + str(check)
