@@ -99,15 +99,21 @@ OUT_COLS = ["canonicalKey", "canonicalLib", "held", "sourceKeys"] + FIELD_COLS
 class UnionFind:
     """Union-find with cannot-link constraints (#262).
 
-    `cannot` holds node pairs that must never share a cluster: a hand 'no' from
-    the split decisions overlay, or an identifier union refused on its titles.
-    union() refuses (returns False) any merge that would join such a pair, whatever
-    signal asks for it -- sameAs, a shared identifier, title+author or fuzzy."""
+    `cannot` holds node pairs a person said must never share a cluster (a 'no' or
+    'unsure' in the split decisions overlay). union() refuses (returns False) any
+    merge that would join such a pair, whatever signal asks for it -- sameAs, a
+    shared identifier, title+author or fuzzy.
+
+    `refused` holds the pairs an identifier union was refused on their titles. That
+    is the machine's judgement, not a person's, so it only stops a later identifier
+    union joining the same two clusters through a third record; a hand 'same' and
+    every other signal still pass it (union(..., identifier=True) checks it)."""
 
     def __init__(self):
         self.parent = {}
         self.members = {}
         self.cannot = []
+        self.refused = []
         self.logged = set()  # identifier refusals already written to the review
 
     def find(self, x):
@@ -132,11 +138,13 @@ class UnionFind:
                 return True
         return False
 
-    def union(self, a, b):
+    def union(self, a, b, identifier=False):
         ra, rb = self.find(a), self.find(b)
         if ra == rb:
             return True
         if self.spans(self.cannot, a, b):
+            return False
+        if identifier and self.spans(self.refused, a, b):
             return False
         self.parent[ra] = rb
         self.members[rb] |= self.members.pop(ra)
@@ -354,7 +362,7 @@ def union_by_identifier(uf, records, keys_of, label, splits, review, max_bucket)
 
     Within a bucket, each node joins the first earlier cluster it is compatible
     with (see _id_verdict), and every earlier cluster it is not compatible with
-    becomes a cannot-link, so no later bucket or pass joins the two through a third
+    is recorded in uf.refused, so no later identifier joins the two through a third
     record. Each refused (or 'same'-forced) pair of clusters goes to the review."""
     buckets = defaultdict(list)
     for n, rec in records.items():
@@ -378,13 +386,13 @@ def union_by_identifier(uf, records, keys_of, label, splits, review, max_bucket)
                 if ok:
                     if decision == "same" or (sim is not None and sim < ID_TITLE_FLOOR):
                         _log_pair(uf, records, m, n, label, k, sim, decision, review)
-                    uf.union(m, n)
+                    uf.union(m, n)  # _id_verdict already weighed both constraint lists
                     break
             else:
                 for m, (ok, sim, decision) in verdicts:
                     _log_pair(uf, records, m, n, label, k, sim, decision, review)
-                    if not uf.spans(uf.cannot, m, n):
-                        uf.cannot.append((m, n))
+                    if not uf.spans(uf.cannot, m, n) and not uf.spans(uf.refused, m, n):
+                        uf.refused.append((m, n))
     return skipped
 
 
@@ -396,8 +404,9 @@ def _id_verdict(uf, records, m, n, splits):
     """May m's and n's clusters merge on a shared identifier? -> (ok, sim, decision)
 
     A hand 'no'/'unsure' (already in uf.cannot) wins over everything; a hand 'same'
-    wins over the title check; failing both, the best title similarity across the
-    two clusters must reach ID_TITLE_FLOOR. An untitled cluster carries no evidence
+    wins over the title check and over an earlier title refusal (uf.refused);
+    failing both, the clusters must not have been refused already, and the best
+    title similarity across them must reach ID_TITLE_FLOOR. An untitled cluster carries no evidence
     against the identifier (sim None)."""
     decision = next((d for p, d in splits.items() if uf.spans([tuple(p)], m, n)), "")
     ta, tb = _cluster_titles(uf, records, m), _cluster_titles(uf, records, n)
@@ -406,6 +415,8 @@ def _id_verdict(uf, records, m, n, splits):
         return False, sim, decision
     if decision == "same":
         return True, sim, decision
+    if uf.spans(uf.refused, m, n):
+        return False, sim, decision
     return sim is None or sim >= ID_TITLE_FLOOR, sim, decision
 
 
@@ -441,6 +452,7 @@ def title_author_key(rec):
 
 
 BLOCK_DECISIONS = {"no", "unsure"}  # human says distinct / unconfirmed -> don't merge
+SPLIT_BLOCKED = "split"  # fuzzy attach refused by a split-decisions 'no'/'unsure'
 
 
 def fuzzy_residual(uf, records, review, decisions):
@@ -467,8 +479,8 @@ def fuzzy_residual(uf, records, review, decisions):
         if cand is None:
             continue
         decision = decisions.get(n[1], "")
-        if decision not in BLOCK_DECISIONS:
-            uf.union(n, cand)
+        if decision not in BLOCK_DECISIONS and not uf.union(n, cand):
+            decision = SPLIT_BLOCKED  # a hand split decision keeps the two apart
         review.append({
             "lib1Key": n[1], "twinKey": cand[1], "twinLib": cand[0],
             "method": "fuzzy", "confidence": f"{conf:.3f}",
@@ -512,9 +524,21 @@ def build_clusters(uf, records, provenance):
         clusters[uf.find(n)]["members"].append(n)
         clusters[uf.find(n)]["allnodes"].add(n)
     # Fold in sameAs neighbours (even out-of-scope) as provenance-only source keys.
-    for n in list(records):
+    # An in-scope neighbour is a record and already sits in its own cluster: when a
+    # split decision kept the two apart, it must not be listed in both (#262). An
+    # out-of-scope neighbour linked to records in several clusters goes to the one
+    # holding its highest-precedence neighbour, so each source key has one row.
+    claims = defaultdict(set)
+    for n in records:
         for nb in provenance.get(n, ()):
-            clusters[uf.find(n)]["allnodes"].add(nb)
+            if nb not in records:
+                claims[nb].add(n)
+    for nb, ns in claims.items():
+        roots = {uf.find(n) for n in ns}
+        if len(roots) > 1:
+            print(f"  sameAs neighbour {node_token(nb)} links records in {len(roots)} "
+                  f"clusters; kept with {node_token(min(ns, key=precedence))}", file=sys.stderr)
+        clusters[uf.find(min(ns, key=precedence))]["allnodes"].add(nb)
     return clusters
 
 
@@ -589,15 +613,17 @@ def summarize(label, rows, review):
           file=sys.stderr)
     if review:
         by_method = defaultdict(int)
-        flagged = blocked = 0
+        flagged = blocked = split = 0
         for r in review:
             by_method[r["method"]] += 1
             flagged += r["review"] == "yes"
             blocked += r.get("decision") in BLOCK_DECISIONS
+            split += r.get("decision") == SPLIT_BLOCKED
         methods = " ".join(f"{m}={n}" for m, n in sorted(by_method.items()))
         print(f"  lib-1 fuzzy candidates: {len(review)} ({methods}); "
-              f"attached: {len(review) - blocked}, blocked by review decision: {blocked}; "
-              f"flagged for review: {flagged}", file=sys.stderr)
+              f"attached: {len(review) - blocked - split}, blocked by review decision: "
+              f"{blocked}, by split decision: {split}; flagged for review: {flagged}",
+              file=sys.stderr)
 
 
 def main():
@@ -623,25 +649,31 @@ def main():
         conn, AB_COLLECTIONS, exclude=REF_COLLECTION, do_fuzzy=True,
         extra_include=CITED_NOTE_INCLUDE, decisions=decisions, splits=splits)
     refs, _, ref_split_review = dedup(conn, {3: [REF_COLLECTION[0]]}, exclude=None,
-                                      do_fuzzy=False)
+                                      do_fuzzy=False, splits=splits)
 
     write_csv(args.out_books, OUT_COLS, books)
     write_csv(args.out_refs, OUT_COLS, refs)
     write_csv(args.review,
               ["lib1Key", "twinKey", "twinLib", "method", "confidence", "review",
                "lib1Title", "twinTitle"], review)
+    # One review for both tracks: the decisions overlay is keyed by source keys,
+    # so a row decided here applies to whichever track the pair is in.
+    for r in split_review:
+        r["track"] = "artists-books"
+    for r in ref_split_review:
+        r["track"] = "reference-works"
     write_csv(args.split_review,
-              ["keyA", "titleA", "keyB", "titleB", "identifier", "similarity", "decision"],
-              split_review)
-    if ref_split_review:
-        print(f"  reference works: {len(ref_split_review)} identifier union(s) refused "
-              "on titles", file=sys.stderr)
+              ["keyA", "titleA", "keyB", "titleB", "identifier", "similarity", "decision",
+               "track"], split_review + ref_split_review)
 
     summarize("artists-books", books, review)
     refused = sum(1 for r in split_review if r["decision"] != "same")
     print(f"  identifier unions refused on titles or by decision: {refused}; "
           f"merged by a 'same' decision: {len(split_review) - refused}", file=sys.stderr)
     summarize("reference-works", refs, [])
+    refused = sum(1 for r in ref_split_review if r["decision"] != "same")
+    print(f"  identifier unions refused on titles or by decision: {refused}; "
+          f"merged by a 'same' decision: {len(ref_split_review) - refused}", file=sys.stderr)
 
 
 if __name__ == "__main__":

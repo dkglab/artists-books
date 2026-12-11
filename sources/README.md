@@ -101,7 +101,10 @@ authority**, so a weaker signal never overrides a stronger one:
 
 A hand `no` or `unsure` in `artists-books-split-decisions.csv` (below) holds
 against **every** signal, `sameAs` included: no union may put the two records in
-one cluster, however it is reached. It is how to split any wrong merge.
+one cluster, however it is reached. It is how to split any wrong merge. A
+refusal on titles alone is weaker: it only stops a later ISBN or OCLC number
+joining the same two clusters through a third record, so a person's `same`, an
+exact title+author+year match and the fuzzy lib-1 attach still go through.
 
 Signals 1–4 run globally over all three libraries (the fix that makes it a true
 three-way dedup, not the old pairwise lib-1 → lib-3 bridge). Signal 5 exists only
@@ -135,8 +138,10 @@ because lib 1 carries almost no `sameAs` (just 7 of its 1,341 books).
 - `artists-books-split-review.csv` — the **generated** review surface for the
   identifier check (#262): one row per pair of clusters a shared ISBN or OCLC
   number would have joined but the titles kept apart, or a decision forced
-  (`keyA, titleA, keyB, titleB, identifier, similarity, decision`). Each key is
-  the cluster's would-be canonical record as a `libN:KEY` token. When the check
+  (`keyA, titleA, keyB, titleB, identifier, similarity, decision, track`). Each
+  key is the cluster's would-be canonical record as a `libN:KEY` token. `track`
+  is `artists-books` or `reference-works`: the reference list gets the same check,
+  and the same decisions file overrides it. When the check
   was added, every pair it refused scored under 57 and every pair it let through
   over 85.
 - `artists-books-split-decisions.csv` — its **hand-owned** overlay (`keyA, keyB,
@@ -148,7 +153,11 @@ because lib 1 carries almost no `sameAs` (just 7 of its 1,341 books).
   two source keys a person finds wrongly merged can be listed `no`. A split
   doesn't move the MARC: a Sloane record may be filed under the wrong half (fix
   it in `marc/artists-books-held-marc.xml` by its `999 $b` bib, #212), and a
-  harvested one needs a row in `marc/artists-books-rejected.csv`.
+  harvested one needs a row in `marc/artists-books-rejected.csv` for its old key.
+  If the record belongs to the other half, also copy it into
+  `marc/artists-books-manual.xml` under the new key (`999 $b manual $c manual`).
+  Its hit is still filed under the old key in the harvest state, so a rebuild
+  would otherwise drop it.
 - `artists-books-oclc-review.csv` — the **generated** review surface for the
   duplicates the dedup misses because it doesn't merge on the OCLC number (#70):
   one row per book node whose MARC `001` OCLC number is shared with another node,
