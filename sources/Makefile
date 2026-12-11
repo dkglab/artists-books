@@ -166,11 +166,18 @@ YAZ := ../tools/yaz-client
 # record directories: delete the records they name, and any ISBN hit whose record
 # doesn't carry the ISBN. Only deletes files and needs no harvest state, unlike a
 # --combine rebuild. The reject lists are deliberately not prerequisites of the
-# harvest targets, so editing one never triggers a re-harvest.
+# harvest targets, so editing one never triggers a re-harvest. Then re-mine
+# everything read from the records: the construction and subject occurrences
+# join to the graph on the canonical key alone, so a stale row keeps a deleted
+# record's headings on the book, and a stale creator position fails the build.
 .PHONY: marc-prune
 marc-prune: | marc/marc_harvest.py
 	python3 marc/marc_harvest.py --csv artists-books.csv --out marc/artists-books-marc --prune
 	python3 marc/marc_harvest.py --csv reference-works.csv --out marc/reference-works-marc --prune
+	$(MAKE) -B construction/occurrences.csv
+	$(MAKE) -B subjects/occurrences.csv
+	$(MAKE) -B creators/occurrences.csv creators/agents.csv
+	$(MAKE) construction-methods.ttl subject-terms.ttl
 
 marc/artists-books-marc: artists-books.csv \
 		| marc/artists-books-held-marc.xml marc/marc_harvest.py \

@@ -87,6 +87,11 @@ import zipfile
 
 HERE        = os.path.dirname(os.path.abspath(__file__))
 MARC_DIR    = os.path.join(HERE, "harvest")  # gitignored harvest state, per-CSV subdir
+# The committed reject lists (#261), one per track. Both are read for every
+# run: canonical keys are unique across the tracks, so a row can only ever
+# match its own book. A missing file is no rejects.
+REJECT_LISTS = [os.path.join(HERE, f"{t}-rejected.csv")
+                for t in ("artists-books", "reference-works")]
 
 # YAZ is built under tools/yaz-client/ (see tools/yaz-client/Makefile), not
 # installed system-wide. Resolve the binaries from there so the harvest uses our
@@ -321,9 +326,12 @@ def make_cfg(csv_path, out_xml, premerged=None):
         # Optional pre-keyed MARC (records already carrying their 999 $a) to skip
         # during harvest and merge in combine() -- e.g. the re-keyed held records.
         "premerged": os.path.abspath(premerged) if premerged else None,
-        # Committed, hand-kept list of records found to describe another work
+        # Committed, hand-kept lists of records found to describe another work
         # (#261); select_record() and combine() both skip them. See load_rejects.
-        "rejected": os.path.join(os.path.dirname(out_xml), base + "-rejected.csv"),
+        # Always the committed lists, never ones named after --csv/--out: a
+        # residual run reads harvest/residual-*.csv and writes a scratch zip, and
+        # must still skip what a person has rejected.
+        "rejected": REJECT_LISTS,
     }
 
 
@@ -1351,14 +1359,27 @@ def isbn13(raw):
 
 def record_isbns(rec):
     """Every ISBN a MARCXML <record> carries in 020 ($a, the cancelled $z, and
-    K10plus's hyphenated $9), as ISBN-13s. The first token of a subfield is the
-    ISBN; the rest is a qualifier ("(pbk.)", ":")."""
+    K10plus's hyphenated $9), as ISBN-13s. Every ISBN-shaped run in a subfield
+    counts, wherever it sits: catalogues put a label before it ("ISBN
+    1893125564"), space its groups ("0 87130 339 3") or attach a qualifier
+    ("0871303393(v.2)"), and reading only the first token would fail a correct
+    record and let --prune delete it."""
     out = set()
     for v in _subfields(rec, "020", ("a", "z", "9")):
-        tok = v.split()
-        if tok and (i := isbn13(tok[0])):
-            out.add(i)
+        for m in _ISBN_RUN.finditer((v or "").upper()):
+            # The whole run, for spaced groups; each spaced piece, for two
+            # ISBNs side by side ("0871303393 9780871303397").
+            run = m.group()
+            for cand in [run] + (run.split() if " " in run else []):
+                if i := isbn13(cand):
+                    out.add(i)
     return out
+
+
+# A digit, then digits, hyphens or single spaces before a digit, then a digit
+# or X: an ISBN-10 or -13 with its separators. isbn13() keeps only candidates
+# of exactly 10 or 13 characters once the separators are gone.
+_ISBN_RUN = re.compile(r"[0-9](?:[0-9-]| (?=[0-9]))*[0-9X]")
 
 
 def identifier_confirmed(rec, keytype, value):
@@ -1390,23 +1411,25 @@ def record_999(rec, code):
     return (v[0] or "").strip() if v else ""
 
 
-def load_rejects(path):
-    """The hand-kept reject list (#261): {canonicalKey: [(server, controlNumber)]}.
+def load_rejects(paths):
+    """The hand-kept reject lists (#261): {canonicalKey: [(server, controlNumber)]}.
 
     A row names a record a person has found to describe another work. `server`
     is the record's 999 $d (the server it came from), `controlNumber` its 001;
     either may be left empty to match any value, so an empty pair rejects every
-    record for that key. Missing file: no rejects."""
+    record for that key. `paths` is one path or a list; a missing file is no
+    rejects."""
     rejects = {}
-    if not path or not os.path.exists(path):
-        return rejects
-    with open(path, newline="", encoding="utf-8") as fh:
-        for r in csv.DictReader(fh):
-            key = (r.get("canonicalKey") or "").strip()
-            if key:
-                rejects.setdefault(key, []).append(
-                    ((r.get("server") or "").strip(),
-                     (r.get("controlNumber") or "").strip()))
+    for path in [paths] if isinstance(paths, str) else (paths or ()):
+        if not os.path.exists(path):
+            continue
+        with open(path, newline="", encoding="utf-8") as fh:
+            for r in csv.DictReader(fh):
+                key = (r.get("canonicalKey") or "").strip()
+                if key:
+                    rejects.setdefault(key, []).append(
+                        ((r.get("server") or "").strip(),
+                         (r.get("controlNumber") or "").strip()))
     return rejects
 
 
@@ -1730,7 +1753,7 @@ def combine(cfg):
               f"reproductions (is_artwork_reproduction)", file=sys.stderr)
     if n_rejected:
         print(f"  dropped {n_rejected} records on the reject list "
-              f"({os.path.basename(cfg['rejected'])})", file=sys.stderr)
+              f"({', '.join(os.path.basename(p) for p in cfg['rejected'])})", file=sys.stderr)
     if n_unconfirmed:
         print(f"  dropped {n_unconfirmed} identifier hits that don't carry "
               f"the identifier (identifier_confirmed)", file=sys.stderr)

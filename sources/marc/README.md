@@ -376,14 +376,20 @@ names a record a person has found to describe another work:
 `select_record` passes over a listed candidate, and `combine()` drops a listed
 record from harvested, premerged and manual records alike.
 
+Both lists are read on every run, whatever `--csv` and `--out` name, so a
+residual run skips the rejects too, and `merge_archives.py` drops a listed
+record (or an unconfirmed identifier hit) from every store it merges.
+
 To apply a new row to the committed directory, run
-`make -C sources marc-prune`. It only deletes files (`marc_harvest.py --prune`):
+`make -C sources marc-prune`. It deletes files (`marc_harvest.py --prune`):
 the records the list names, plus any identifier hit that fails the check above.
 It needs no harvest state. Don't rebuild the directory with `--combine` for this,
 because a rebuild from stale local state loses records (see *Adding a server's
-reach* above). After pruning, rerun
-`make -C sources -B creators/occurrences.csv creators/agents.csv` before the top-level
-build, or the creator position check fails.
+reach* above). It then re-mines everything read from the records: the
+construction and subject `occurrences.csv` (which join to the graph on the
+canonical key alone, so a stale row keeps the deleted record's headings on the
+book), the two SKOS schemes built from them, and the creators'
+`occurrences.csv`/`agents.csv` (or the creator position check fails the build).
 
 A pruned book is still "ok" in the local manifest, so a resumed harvest won't
 look for a better record. Retry it as a residual run, as for the Frick

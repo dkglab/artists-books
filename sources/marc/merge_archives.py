@@ -17,6 +17,10 @@ collisions are reported, since for a residual harvest (a run targeting only the
 books still missing MARC) the expected overlap is zero and anything else is worth
 a look before committing.
 
+A record the reject lists name (#261), or an identifier hit that doesn't carry
+its identifier, is left out of the merge whichever store it comes from, so a
+residual run can't bring back a record --prune removed.
+
 Output goes through marc_harvest.write_records, so record serialization is
 identical to what the harvester writes -- a merge that changes nothing produces
 no git churn.
@@ -29,7 +33,9 @@ import argparse
 import sys
 import xml.etree.ElementTree as ET
 
-from marc_harvest import MARC_NS, iter_record_files, record_key, write_records
+from marc_harvest import (MARC_NS, REJECT_LISTS, identifier_confirmed,
+                          is_rejected, iter_record_files, load_rejects,
+                          record_999, record_key, write_records)
 
 
 def read_archive(path):
@@ -65,6 +71,16 @@ def main():
             print(f"    overwrites {name}")
         if len(clash) > 20:
             print(f"    ... and {len(clash) - 20} more")
+
+    # The same two rules combine() and --prune apply (#261).
+    rejects = load_rejects(REJECT_LISTS)
+    dropped = sorted(
+        name for name, rec in merged.items()
+        if is_rejected(rejects, record_key(rec), record_999(rec, "d"), rec)
+        or not identifier_confirmed(rec, record_999(rec, "c"), record_999(rec, "b")))
+    for name in dropped:
+        del merged[name]
+        print(f"    drops {name} (reject list, or identifier not in the record)")
 
     # Every record is already in memory, so --out == --base is safe: a zip is
     # written whole, and a directory is built beside the target and swapped in.
