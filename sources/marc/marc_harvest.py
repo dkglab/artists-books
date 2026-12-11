@@ -297,11 +297,16 @@ DEEP_YEAR_SLACK = 1
 # title-matches every catalogue record called "Untitled" ("Untitled 2" clears
 # TITLE_STRONG against "untitled"), and a title-only SRU probe returns them in
 # any order. One Harvard record was accepted for 47 different books this way.
-# For such a title, the title match counts for nothing: the record must name the
-# CSV creator's surname in a 1xx/7xx and agree on the year within DEEP_YEAR_SLACK.
+# Matched against a normalized title, a trailing number allowed ("Untitled 3",
+# "Untitled, 9.03"), so a numbered untitled book can't take "Untitled 2" on the
+# strong band either. For such a title the record's main title must be generic
+# too, with the same numbers, and the record must name the CSV creator's surname
+# in a personal-name 100/700 and agree on the year within DEEP_YEAR_SLACK. A CSV
+# title with a real subtitle ("Untitled: after, after ; after all") is judged on
+# the full title alone, since its generic main title corroborates nothing.
 GENERIC_TITLE = re.compile(
     r"^(untitled|sans titre|ohne titel|senza titolo|sin titulo|sin título|"
-    r"no title|without title|title)$")
+    r"no title|without title|title)( \d+)*$")
 
 
 def probe_depth(server, keytype, show_n=None):
@@ -1467,10 +1472,11 @@ def load_fallbacks(rejects, premerged, manual):
 
 def prune(cfg):
     """Delete from the committed record directory every record the reject list
-    names, or whose identifier hit doesn't carry the identifier, putting in its
-    place the key's --premerged or manual record where it has one.
+    names, whose identifier hit doesn't carry the identifier, or whose title hit
+    on a generic title fails the #193 guard (generic_title_refused), putting in
+    its place the key's --premerged or manual record where it has one.
 
-    combine() applies the same two rules when it rebuilds the directory, but a
+    combine() applies the same three rules when it rebuilds the directory, but a
     rebuild needs the gitignored harvest state, and rebuilding from stale state
     loses records. prune() only touches the files it must, so it is the safe way
     to apply a new reject-list row to the committed directory. It falls back as
@@ -1484,6 +1490,7 @@ def prune(cfg):
     rejects = load_rejects(cfg["rejected"])
     ET.register_namespace("", MARC_NS)
     fallbacks = load_fallbacks(rejects, cfg.get("premerged"), cfg["manual"])
+    rowmap = {row_key(r): r for r in read_rows(cfg)}
     removed, replaced = [], []
     for name, data in iter_record_files(out):
         rec = ET.fromstring(data).find(f"{{{MARC_NS}}}record")
@@ -1494,6 +1501,8 @@ def prune(cfg):
             why = "on the reject list"
         elif not identifier_confirmed(rec, record_999(rec, "c"), record_999(rec, "b")):
             why = f"{record_999(rec, 'c')} {record_999(rec, 'b')} not in the record"
+        elif generic_title_refused(cfg, rec, rowmap.get(key), record_999(rec, "c")):
+            why = "generic title fails the #193 guard"
         else:
             continue
         path = os.path.join(out, name)
@@ -1543,16 +1552,47 @@ def decode_record(cfg, record):
     return title, main, authors, year
 
 
+def generic_main_title(row):
+    """True if the CSV row's main title names no work (GENERIC_TITLE, #193)."""
+    return bool(GENERIC_TITLE.match(main_title(row.get("title") or "")))
+
+
 def generic_title_ok(cfg, record, row):
-    """For a CSV title GENERIC_TITLE matches: True if the record names the CSV
-    creator's surname and its year is within DEEP_YEAR_SLACK of the CSV's. A side
-    with no creator or no year cannot corroborate, so it fails."""
-    _rtitle, _rmain, rauthors, ryear = decode_record(cfg, record)
+    """For a CSV title GENERIC_TITLE matches as a whole: True if the record's
+    main title is generic too, with the same numbers, the record names the CSV
+    creator's surname in a 100/700, and its year is within DEEP_YEAR_SLACK of the
+    CSV's. Only personal names count: a corporate "surname" such as "Press"
+    matches unrelated records (see verify_title). A side with no title, creator
+    or year cannot corroborate, so it fails."""
+    rec = parse_record(cfg, record) if isinstance(record, bytes) else record
+    if rec is None:
+        return False
+    _rtitle, rmain, _rauthors, ryear = decode_record(cfg, rec)
+    ctitle = norm(row.get("title") or "")
+    if not GENERIC_TITLE.match(rmain):
+        return False
+    if re.findall(r"\d+", rmain) != re.findall(r"\d+", ctitle):
+        return False
+    personal = norm(" ".join(
+        _subfields(rec, "100", ("a",)) + _subfields(rec, "700", ("a",))))
+    # norm() turns "O'Keeffe" and "Smith-Jones" into two words, so match the
+    # surname as a word sequence, not as one token.
     surname = norm(author_surname(row.get("creators") or ""))
     cyear = year_of(row.get("date") or "")
-    if not (surname and ryear and cyear) or surname not in rauthors.split():
+    if not (surname and ryear and cyear):
+        return False
+    if not re.search(rf"(^| ){re.escape(surname)}( |$)", personal):
         return False
     return abs(int(ryear) - int(cyear)) <= DEEP_YEAR_SLACK
+
+
+def generic_title_refused(cfg, rec, row, keytype):
+    """True if a title-keyed record for a CSV row with a generic main title fails
+    verify_title. combine() and prune() drop such a record, so one accepted
+    before the #193 guard doesn't survive a rebuild. Identifier hits and
+    pre-keyed records are not judged by title, so they are left alone."""
+    return (keytype in TITLE_KEYS and row is not None and generic_main_title(row)
+            and not verify_title(cfg, rec, row))
 
 
 def verify_title(cfg, record, row):
@@ -1567,11 +1607,15 @@ def verify_title(cfg, record, row):
     cmain = main_title(row.get("title") or "")
     if not rtitle or not ctitle:
         return False
-    if GENERIC_TITLE.match(cmain):
+    if GENERIC_TITLE.match(ctitle):
         return generic_title_ok(cfg, record, row)
     full = difflib.SequenceMatcher(None, rtitle, ctitle).ratio()
     if full >= TITLE_STRONG:
         return True
+    # A generic main title with a real subtitle: only the full title can tell
+    # two "Untitled: ..." works apart, so the main-title weak band is off.
+    if GENERIC_TITLE.match(cmain):
+        return False
     # Weak band: the publication year must corroborate. Main-title agreement
     # (CSV title vs record 245 $a sans subtitle) may satisfy the weak band -- this
     # reaches exhibition catalogs whose 245 carries a long subtitle the CSV omits
@@ -1599,7 +1643,7 @@ def verify_deep(cfg, record, row):
     cyear = year_of(row.get("date") or "")
     if not (rtitle and ctitle and ryear and cyear):
         return False
-    if GENERIC_TITLE.match(main_title(row.get("title") or "")):
+    if GENERIC_TITLE.match(ctitle):
         return generic_title_ok(cfg, record, row)
     if difflib.SequenceMatcher(None, rtitle, ctitle).ratio() < TITLE_STRONG:
         return False
@@ -1726,7 +1770,8 @@ def combine(cfg):
     harvested_keys = set()
     n_reproductions = 0
     rejects = load_rejects(cfg["rejected"])
-    n_rejected = n_harvest_rejected = n_unconfirmed = 0
+    n_rejected = n_harvest_rejected = n_unconfirmed = n_generic = 0
+    rowmap = {row_key(r): r for r in read_rows(cfg)}
     if records:
         # Manifest ok rows, in retrieval order, as (itemKey, server, keytype, value).
         # Current format is 5 cols (itemKey, server, keytype, value, status); tolerate
@@ -1766,6 +1811,11 @@ def combine(cfg):
             if not identifier_confirmed(rec, keytype, value):
                 root.remove(rec)
                 n_unconfirmed += 1
+                continue
+            # And a title hit on a generic title accepted before the #193 guard.
+            if generic_title_refused(cfg, rec, rowmap.get(key), keytype):
+                root.remove(rec)
+                n_generic += 1
                 continue
             harvested_keys.add(key)
             # Strip any pre-existing 999 the source catalogue stamped (999 is a
@@ -1807,7 +1857,8 @@ def combine(cfg):
     # per record, read by the construct queries via nested Folder -> XML
     # triplifiers. Diffable (a re-harvest that changes one record touches one file).
     n_archive, n_nokey = write_records(root.findall(f"{{{MARC_NS}}}record"), cfg["out"])
-    n_harvested = len(records) - n_reproductions - n_harvest_rejected - n_unconfirmed
+    n_harvested = (len(records) - n_reproductions - n_harvest_rejected
+                   - n_unconfirmed - n_generic)
     total = n_harvested + n_premerged + n_manual
     if n_reproductions:
         print(f"  dropped {n_reproductions} harvested records of artwork "
@@ -1815,6 +1866,9 @@ def combine(cfg):
     if n_rejected:
         print(f"  dropped {n_rejected} records on the reject list "
               f"({', '.join(os.path.basename(p) for p in cfg['rejected'])})", file=sys.stderr)
+    if n_generic:
+        print(f"  dropped {n_generic} title hits on a generic title that fail "
+              f"the #193 guard (generic_title_ok)", file=sys.stderr)
     if n_unconfirmed:
         print(f"  dropped {n_unconfirmed} identifier hits that don't carry "
               f"the identifier (identifier_confirmed)", file=sys.stderr)
