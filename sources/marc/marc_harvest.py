@@ -293,6 +293,16 @@ TITLE_WEAK      = 0.60
 TITLE_SHOW_N    = 10
 DEEP_YEAR_SLACK = 1
 
+# A main title that names no work (#193): every "Untitled" in the collection
+# title-matches every catalogue record called "Untitled" ("Untitled 2" clears
+# TITLE_STRONG against "untitled"), and a title-only SRU probe returns them in
+# any order. One Harvard record was accepted for 47 different books this way.
+# For such a title, the title match counts for nothing: the record must name the
+# CSV creator's surname in a 1xx/7xx and agree on the year within DEEP_YEAR_SLACK.
+GENERIC_TITLE = re.compile(
+    r"^(untitled|sans titre|ohne titel|senza titolo|sin titulo|sin título|"
+    r"no title|without title|title)$")
+
 
 def probe_depth(server, keytype, show_n=None):
     """Records to fetch for one probe. An explicit show_n (adjudicate_review's
@@ -1533,6 +1543,18 @@ def decode_record(cfg, record):
     return title, main, authors, year
 
 
+def generic_title_ok(cfg, record, row):
+    """For a CSV title GENERIC_TITLE matches: True if the record names the CSV
+    creator's surname and its year is within DEEP_YEAR_SLACK of the CSV's. A side
+    with no creator or no year cannot corroborate, so it fails."""
+    _rtitle, _rmain, rauthors, ryear = decode_record(cfg, record)
+    surname = norm(author_surname(row.get("creators") or ""))
+    cyear = year_of(row.get("date") or "")
+    if not (surname and ryear and cyear) or surname not in rauthors.split():
+        return False
+    return abs(int(ryear) - int(cyear)) <= DEEP_YEAR_SLACK
+
+
 def verify_title(cfg, record, row):
     """True if a title-keyed record plausibly describes the CSV item.
 
@@ -1545,6 +1567,8 @@ def verify_title(cfg, record, row):
     cmain = main_title(row.get("title") or "")
     if not rtitle or not ctitle:
         return False
+    if GENERIC_TITLE.match(cmain):
+        return generic_title_ok(cfg, record, row)
     full = difflib.SequenceMatcher(None, rtitle, ctitle).ratio()
     if full >= TITLE_STRONG:
         return True
@@ -1575,6 +1599,8 @@ def verify_deep(cfg, record, row):
     cyear = year_of(row.get("date") or "")
     if not (rtitle and ctitle and ryear and cyear):
         return False
+    if GENERIC_TITLE.match(main_title(row.get("title") or "")):
+        return generic_title_ok(cfg, record, row)
     if difflib.SequenceMatcher(None, rtitle, ctitle).ratio() < TITLE_STRONG:
         return False
     return abs(int(ryear) - int(cyear)) <= DEEP_YEAR_SLACK

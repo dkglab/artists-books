@@ -285,6 +285,13 @@ The thresholds themselves are unchanged. A deep acceptance is logged in
 audited. eHive opts out (`title_show_n: 5` = its `show_n`), because each of its
 candidates costs a full-record re-fetch.
 
+A title that names no work ("Untitled", "Sans titre", "Ohne Titel", …, the
+`GENERIC_TITLE` pattern) is judged by neither band (#193). The title match counts
+for nothing there: the record must name the CSV creator's surname in a 1xx/7xx
+**and** give a year within one of the CSV's, at any rank. Without that guard one
+Harvard record, BlackMass Publishing's "Untitled 2" (2022), was accepted for 47
+different untitled books, and those records are now in the reject list.
+
 The guard is there because a wider window fed to plain `verify_title` mostly
 *hurts*. Its strong band accepts on title alone. The deeper a query reaches into
 the 400 hits a title like "Sans titre" returns, the more **other works with the
