@@ -21,6 +21,7 @@ CONSTRUCT {
     bf:title ?bookTitle ;
     bf:title ?variantTitle ;
     bf:title ?variant740Title ;
+    bf:title ?marc245Title ;
     ab:itemKey ?canonical_key ;
     ab:heldBySloane ?held_flag ;
     bf:contribution ?contribution ;
@@ -51,10 +52,21 @@ CONSTRUCT {
 
   # Title (#11, #20): the main title as a bf:Title node, read from MARC 245
   # where the book has a record and from the Zotero title otherwise. The same
-  # composed string is the book's rdfs:label, which the site displays.
+  # composed string is the book's rdfs:label, which the site displays. A title
+  # set by hand in sources/titles/display-titles.csv (#263) wins over both.
   ?bookTitle a bf:Title ;
     rdfs:label ?title ;
     bf:mainTitle ?main_title ;
+    bf:subtitle ?title_subtitle ;
+    bf:partNumber ?title_part_number ;
+    bf:partName ?title_part_name ;
+    .
+
+  # The MARC 245 of a book whose display title is set by hand (#263): kept,
+  # as a variant title, so the catalogue's title is not lost.
+  ?marc245Title a bf:VariantTitle ;
+    rdfs:label ?marc_title ;
+    bf:mainTitle ?marc_main_title ;
     bf:subtitle ?subtitle ;
     bf:partNumber ?part_number ;
     bf:partName ?part_name ;
@@ -1143,12 +1155,34 @@ WHERE {
     BIND(IF(BOUND(?variant_label), fx:entity(ab:, "work/", ?canonical_key, "/variant-title/", SHA256(CONCAT(?variant_label, "|", COALESCE(?variant_type, "")))), ?sentinel) AS ?variantTitle)
   }
 
-  # The title (#11, #20) comes from MARC 245 where the book has a record, and
-  # falls back to the Zotero title otherwise -- whole, as the main title, since
-  # Zotero does not separate the subtitle. Every row of a book's MARC match
-  # carries the same 245, so this never yields two labels for one book.
-  BIND(COALESCE(?marc_title, ?zotero_title) AS ?title)
-  BIND(COALESCE(?marc_main_title, ?zotero_title) AS ?main_title)
+  # Display titles set by hand (#263): where the record is the right one but
+  # the catalogue titles the book differently from the artist (an exhibition
+  # or series title, the artist's name, a devised title in brackets, a
+  # translation). Joined on the canonical key, which every row here binds.
+  OPTIONAL {
+    SELECT ?canonical_key ?display_main ?display_subtitle WHERE {
+      SERVICE <x-sparql-anything:location=sources/titles/display-titles.csv,csv.headers=true> {
+        ?displayRow xyz:canonicalKey ?canonical_key ;
+                    xyz:mainTitle    ?display_main .
+        OPTIONAL { ?displayRow xyz:subtitle ?display_subtitle_raw }
+      }
+      BIND(IF(COALESCE(?display_subtitle_raw, "") != "", ?display_subtitle_raw, ?sentinel) AS ?display_subtitle)
+    }
+  }
+
+  # The title (#11, #20) is the hand-set display title where there is one, else
+  # MARC 245 where the book has a record, and falls back to the Zotero title
+  # otherwise -- whole, as the main title, since Zotero does not separate the
+  # subtitle. Every row of a book's MARC match carries the same 245, so this
+  # never yields two labels for one book. A hand-set title replaces the 245's
+  # subtitle and parts too, and the 245 becomes a variant title.
+  BIND(IF(BOUND(?display_main), CONCAT(?display_main, COALESCE(CONCAT(": ", ?display_subtitle), "")), ?sentinel) AS ?display_title)
+  BIND(COALESCE(?display_title, ?marc_title, ?zotero_title) AS ?title)
+  BIND(COALESCE(?display_main, ?marc_main_title, ?zotero_title) AS ?main_title)
+  BIND(IF(BOUND(?display_main), ?display_subtitle, ?subtitle) AS ?title_subtitle)
+  BIND(IF(BOUND(?display_main), ?sentinel, ?part_number) AS ?title_part_number)
+  BIND(IF(BOUND(?display_main), ?sentinel, ?part_name) AS ?title_part_name)
+  BIND(IF(BOUND(?display_main) && BOUND(?marc_title), fx:entity(ab:, "work/", ?canonical_key, "/variant-title/", SHA256(CONCAT(?marc_title, "|"))), ?sentinel) AS ?marc245Title)
   BIND(fx:entity(ab:, "work/", ?canonical_key, "/title") AS ?bookTitle)
   # A group filter, so it runs after every OPTIONAL: it only drops a book with
   # neither a MARC nor a Zotero title.
