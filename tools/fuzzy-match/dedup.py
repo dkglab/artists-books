@@ -257,11 +257,14 @@ def load_sameas(conn):
 def load_decisions(path):
     """Load the hand-owned review-decisions overlay, keyed by lib1Key.
 
-    Returns {lib1Key: decision} for rows carrying a recorded decision
-    ('same' / 'no' / 'unsure'); blank/unreviewed rows -- and a missing or
-    unspecified file -- yield no override, so every fuzzy attach auto-merges as
-    before. Keyed by lib1Key alone: the libraries are frozen and the matcher is
-    deterministic, so the (lib1Key -> twin) pairing does not drift between runs.
+    Returns {lib1Key: (decision, twin)} for rows carrying a recorded decision
+    ('same' / 'no' / 'unsure'), where twin is the `twin` column, the record the
+    decision was made against as `twinLib:twinKey`. Blank/unreviewed rows -- and
+    a missing or unspecified file -- yield no override, so every fuzzy attach
+    auto-merges as before. A decision is about one pairing, and the pairing can
+    change (a record edited in Zotero, a split decision moving the lib-1 book out
+    of an identifier cluster, #262), so fuzzy_residual applies it only while the
+    matcher still picks that twin.
     """
     decisions = {}
     if not path:
@@ -276,7 +279,7 @@ def load_decisions(path):
         for r in csv.DictReader(fh):
             d = (r.get("decision") or "").strip().lower()
             if d:
-                decisions[r["lib1Key"]] = d
+                decisions[r["lib1Key"]] = (d, (r.get("twin") or "").strip())
     return decisions
 
 
@@ -497,6 +500,7 @@ def title_author_key(rec):
 
 BLOCK_DECISIONS = {"no", "unsure"}  # human says distinct / unconfirmed -> don't merge
 SPLIT_BLOCKED = "split"  # fuzzy attach refused by a split-decisions 'no'/'unsure'
+STALE = "stale"  # a decision recorded against another twin: held apart until re-reviewed
 
 
 def fuzzy_residual(uf, records, review, decisions):
@@ -509,7 +513,9 @@ def fuzzy_residual(uf, records, review, decisions):
     work) or 'unsure' (unconfirmed) is recorded as a candidate but NOT unioned,
     so it stays its own canonical node -- consistent with the frozen set's safe
     default that a wrong merge is harder to undo than a missed one. 'same' and
-    unreviewed keys attach as before."""
+    unreviewed keys attach as before. A decision whose recorded twin is not the
+    candidate the matcher picks now is stale: it is not applied, and the book is
+    held apart (as 'unsure' would) until a person reviews the new pairing."""
     group_nodes = [n for n in records if n[0] in (2, 3)]
     group_recs = [records[n] for n in group_nodes]
     title_choices = [rec["ntitle"] for rec in group_recs]  # index-aligned
@@ -522,8 +528,13 @@ def fuzzy_residual(uf, records, review, decisions):
         cand, conf = _fuzzy(abc, group_nodes, group_recs, title_choices)
         if cand is None:
             continue
-        decision = decisions.get(n[1], "")
-        if decision not in BLOCK_DECISIONS and not uf.union(n, cand):
+        decision, twin = decisions.get(n[1], ("", ""))
+        if decision and twin != node_token(cand):
+            print(f"  decision {decision!r} for lib-1 {n[1]} was made against twin "
+                  f"{twin or '(none recorded)'}, but the matcher now picks "
+                  f"{node_token(cand)}; held apart until re-reviewed", file=sys.stderr)
+            decision = STALE
+        if decision not in BLOCK_DECISIONS | {STALE} and not uf.union(n, cand):
             decision = SPLIT_BLOCKED  # a hand split decision keeps the two apart
         review.append({
             "lib1Key": n[1], "twinKey": cand[1], "twinLib": cand[0],
@@ -569,20 +580,32 @@ def build_clusters(uf, records, provenance):
         clusters[uf.find(n)]["allnodes"].add(n)
     # Fold in sameAs neighbours (even out-of-scope) as provenance-only source keys.
     # An in-scope neighbour is a record and already sits in its own cluster: when a
-    # split decision kept the two apart, it must not be listed in both (#262). An
-    # out-of-scope neighbour linked to records in several clusters goes to the one
-    # holding its highest-precedence neighbour, so each source key has one row.
+    # split decision kept the two apart, it must not be listed in both (#262).
+    # sourceKeys maps each token to one canonical row (freeze_citations.py,
+    # rekey_held.py), so an out-of-scope neighbour linked to records in several
+    # clusters goes only where a person placed it: a 'no' row pairing it with a
+    # record rules out that record's cluster. Left with more than one, it is kept
+    # out of every row, since nothing says which work it is.
     claims = defaultdict(set)
     for n in records:
         for nb in provenance.get(n, ()):
             if nb not in records:
                 claims[nb].add(n)
-    for nb, ns in claims.items():
-        roots = {uf.find(n) for n in ns}
-        if len(roots) > 1:
-            print(f"  sameAs neighbour {node_token(nb)} links records in {len(roots)} "
-                  f"clusters; kept with {node_token(min(ns, key=precedence))}", file=sys.stderr)
-        clusters[uf.find(min(ns, key=precedence))]["allnodes"].add(nb)
+    for nb in sorted(claims, key=precedence):
+        roots = {uf.find(n) for n in claims[nb]}
+        linked = len(roots)
+        if linked > 1:
+            ruled_out = {uf.find(y) for x, y in uf.cannot if x == nb and y in records}
+            ruled_out |= {uf.find(x) for x, y in uf.cannot if y == nb and x in records}
+            roots -= ruled_out
+        if len(roots) != 1:
+            print(f"  sameAs neighbour {node_token(nb)} links records in {linked} "
+                  f"clusters and is left out of all of them: add a 'no' split decision "
+                  f"pairing it with "
+                  f"{', '.join(node_token(n) for n in sorted(claims[nb], key=precedence))} "
+                  f"for each work it is not", file=sys.stderr)
+            continue
+        clusters[roots.pop()]["allnodes"].add(nb)
     return clusters
 
 
@@ -611,11 +634,17 @@ def dedup(conn, scope_collections, exclude, do_fuzzy, extra_include=None, decisi
     uf.cannot = [tuple(sorted(p)) for p, d in splits.items() if d in BLOCK_DECISIONS]
     split_review = []
     # 1. sameAs -- authoritative, DB-recorded same-work links (mostly lib3<->lib2).
-    for a, b in load_sameas(conn):
+    # Edges go in a fixed order (by precedence, not the database's row order), so
+    # when a 'no' cuts a chain of sameAs links the same edge is refused every run;
+    # each refused edge is reported, and a further 'no' row says which side a
+    # record in the middle of the chain belongs to.
+    edges = {tuple(sorted(e, key=precedence)) for e in load_sameas(conn)}
+    for a, b in sorted(edges, key=lambda e: (precedence(e[0]), precedence(e[1]))):
         provenance[a].add(b)
         provenance[b].add(a)
-        if a in records and b in records:  # union only in-scope <-> in-scope
-            uf.union(a, b)
+        if a in records and b in records and not uf.union(a, b):  # in-scope <-> in-scope
+            print(f"  sameAs {node_token(a)} = {node_token(b)} not followed: a 'no' or "
+                  f"'unsure' split decision keeps their clusters apart", file=sys.stderr)
     # 2-4. high-precision bibliographic dedup across all libraries (catches the
     # duplicates sameAs misses, e.g. two lib-2 records of one work).
     skipped = union_by_identifier(uf, records, lambda r: r["isbns"], "ISBN",
@@ -658,17 +687,18 @@ def summarize(label, rows, review):
           file=sys.stderr)
     if review:
         by_method = defaultdict(int)
-        flagged = blocked = split = 0
+        flagged = blocked = split = stale = 0
         for r in review:
             by_method[r["method"]] += 1
             flagged += r["review"] == "yes"
             blocked += r.get("decision") in BLOCK_DECISIONS
             split += r.get("decision") == SPLIT_BLOCKED
+            stale += r.get("decision") == STALE
         methods = " ".join(f"{m}={n}" for m, n in sorted(by_method.items()))
         print(f"  lib-1 fuzzy candidates: {len(review)} ({methods}); "
-              f"attached: {len(review) - blocked - split}, blocked by review decision: "
-              f"{blocked}, by split decision: {split}; flagged for review: {flagged}",
-              file=sys.stderr)
+              f"attached: {len(review) - blocked - split - stale}, blocked by review "
+              f"decision: {blocked}, by split decision: {split}, by a stale decision: "
+              f"{stale}; flagged for review: {flagged}", file=sys.stderr)
 
 
 def main():

@@ -5,6 +5,8 @@ The page (index.html, published as a claude.ai artifact) keeps one document
 per item in its `decisions` collection:
 
   dedup.<lib1Key>  {decision, notes, ...}       -> artists-books-dedup-decisions.csv
+                                                   (twin set from the current
+                                                   artists-books-dedup-review.csv)
   oclc.<groupId>   {nodes: {key: decision}, notes, ...}
                                                 -> artists-books-oclc-decisions.csv
                                                    (notes go on every row of the group;
@@ -30,6 +32,7 @@ import os
 import sys
 
 DEDUP = "sources/artists-books-dedup-decisions.csv"
+DEDUP_REVIEW = "sources/artists-books-dedup-review.csv"  # for the twin a decision was made on
 OCLC = "sources/artists-books-oclc-decisions.csv"
 OCLC_REVIEW = "sources/artists-books-oclc-review.csv"  # for a new node's row
 XTRACK = "sources/cross-track-decisions.csv"
@@ -67,6 +70,11 @@ def main(folder):
     changes, warnings = [], []
 
     cols, rows = load(DEDUP)
+    # The page shows the pairing in the current review sheet, so a decision made
+    # there is about that twin: record it, and dedup.py applies the decision only
+    # while the matcher still picks the same twin (#262).
+    with open(DEDUP_REVIEW, newline="", encoding="utf-8") as f:
+        twins = {r["lib1Key"]: f"{r['twinLib']}:{r['twinKey']}" for r in csv.DictReader(f)}
     for r in rows:
         d = docs.pop("dedup." + r["lib1Key"], None)
         if d is None:
@@ -75,10 +83,12 @@ def main(folder):
         if dec not in VALID["dedup"]:
             warnings.append(f"dedup {r['lib1Key']}: unknown decision {dec!r}, skipped")
             continue
-        if (r["decision"], r["notes"]) != (dec, notes):
+        twin = twins.get(r["lib1Key"], r["twin"]) if dec else r["twin"]
+        if (r["decision"], r["notes"], r["twin"]) != (dec, notes, twin):
             changes.append(f"dedup {r['lib1Key']}: {r['decision'] or '-'} -> {dec or '-'}"
-                           + (" (notes changed)" if r["notes"] != notes else ""))
-            r["decision"], r["notes"] = dec, notes
+                           + (" (notes changed)" if r["notes"] != notes else "")
+                           + (f" (twin {r['twin'] or '-'} -> {twin})" if r["twin"] != twin else ""))
+            r["decision"], r["notes"], r["twin"] = dec, notes, twin
     save(DEDUP, cols, rows)
 
     cols, rows = load(OCLC)
