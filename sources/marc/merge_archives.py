@@ -50,6 +50,19 @@ def read_archive(path):
     return out
 
 
+def drop_unwanted(name, records, rejects):
+    """Remove from `records` (in place) every record a reject list names (#261),
+    or whose identifier hit doesn't carry that identifier: the same two rules
+    combine() and --prune apply."""
+    dropped = sorted(
+        entry for entry, rec in records.items()
+        if is_rejected(rejects, record_key(rec), record_999(rec, "d"), rec)
+        or not identifier_confirmed(rec, record_999(rec, "c"), record_999(rec, "b")))
+    for entry in dropped:
+        del records[entry]
+        print(f"    {name}: drops {entry} (reject list, or identifier not in the record)")
+
+
 def main():
     ap = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -59,28 +72,25 @@ def main():
     ap.add_argument("--out", required=True, help="output store: a directory, or a .zip (may equal --base)")
     args = ap.parse_args()
 
+    # Each store is filtered before it is merged, not the union after: an add
+    # store's rejected record would otherwise first overwrite the base's good
+    # record for the same key and then be dropped, leaving the key with none.
+    rejects = load_rejects(REJECT_LISTS)
     merged = read_archive(args.base)
     print(f"{args.base}: {len(merged)} records")
+    drop_unwanted(args.base, merged, rejects)
 
     for path in args.add:
         add = read_archive(path)
+        print(f"{path}: {len(add)} records")
+        drop_unwanted(path, add, rejects)
         clash = sorted(set(merged) & set(add))
         merged.update(add)
-        print(f"{path}: {len(add)} records, {len(clash)} already present")
+        print(f"{path}: {len(add)} kept, {len(clash)} already present")
         for name in clash[:20]:
             print(f"    overwrites {name}")
         if len(clash) > 20:
             print(f"    ... and {len(clash) - 20} more")
-
-    # The same two rules combine() and --prune apply (#261).
-    rejects = load_rejects(REJECT_LISTS)
-    dropped = sorted(
-        name for name, rec in merged.items()
-        if is_rejected(rejects, record_key(rec), record_999(rec, "d"), rec)
-        or not identifier_confirmed(rec, record_999(rec, "c"), record_999(rec, "b")))
-    for name in dropped:
-        del merged[name]
-        print(f"    drops {name} (reject list, or identifier not in the record)")
 
     # Every record is already in memory, so --out == --base is safe: a zip is
     # written whole, and a directory is built beside the target and swapped in.

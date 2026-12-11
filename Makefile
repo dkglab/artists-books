@@ -68,6 +68,7 @@ graph/%.ttl: queries/%.rq | tools/sparql-anything/sparql-anything.jar
 # roles from sources/relators.csv (#183), the one MARC $e relator table.
 graph/artists-books.ttl: \
 sources/artists-books.csv \
+sources/marc/artists-books-marc \
 $(wildcard sources/marc/artists-books-marc/*.xml) \
 sources/creators/agents.csv \
 graph/.agents-checked \
@@ -83,6 +84,7 @@ sources/ssid-media.csv
 
 graph/reference-works.ttl: \
 sources/reference-works.csv \
+sources/marc/reference-works-marc \
 $(wildcard sources/marc/reference-works-marc/*.xml) \
 sources/creators/agents.csv \
 graph/.agents-checked \
@@ -91,10 +93,18 @@ sources/relators.csv
 # The publication statement of both tracks (#21): one query over both
 # canonical lists and both MARC directories, so the MARC 264/260 + 008 reading
 # and the Zotero fallback are written once.
+#
+# Each graph also lists its record directories themselves, not just the files
+# in them: deleting a record (`make -C sources marc-prune`, #261) leaves every
+# remaining file's mtime alone and only drops one from the wildcard, so without
+# the directory, whose mtime a deletion does change, the graph wouldn't rebuild
+# and the deleted record's data would stay in it.
 graph/publications.ttl: \
 sources/artists-books.csv \
 sources/reference-works.csv \
 sources/dates/decisions.csv \
+sources/marc/artists-books-marc \
+sources/marc/reference-works-marc \
 $(wildcard sources/marc/artists-books-marc/*.xml) \
 $(wildcard sources/marc/reference-works-marc/*.xml)
 
