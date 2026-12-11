@@ -383,6 +383,8 @@ record (or an unconfirmed identifier hit) from every store it merges.
 To apply a new row to the committed directory, run
 `make -C sources marc-prune`. It deletes files (`marc_harvest.py --prune`):
 the records the list names, plus any identifier hit that fails the check above.
+Where the key has a `--premerged` or manual record that isn't rejected too, that
+record takes the removed one's place, as it would in `--combine`.
 It needs no harvest state. Don't rebuild the directory with `--combine` for this,
 because a rebuild from stale local state loses records (see *Adding a server's
 reach* above). It then re-mines everything read from the records: the

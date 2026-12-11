@@ -36,8 +36,8 @@ BATCH = 10
 
 
 def reject_keys():
-    """Keys whose only review reason at SERVER is a failed title verification --
-    the true rejects. Rows reading "N candidates; verified one" were accepted. A
+    """Keys with a failed title verification among their review reasons at
+    SERVER -- the true rejects. select_record joins several reasons with "; ". Rows reading "N candidates; verified one" were accepted. A
     multi-server run's review.tsv mixes every server's rows, hence the filter."""
     have = ({f[:-4] for f in os.listdir(HAVE) if f.endswith(".xml")}
             if HAVE else set())
@@ -46,7 +46,7 @@ def reject_keys():
         for line in fh:
             parts = line.rstrip("\n").split("\t")
             if (len(parts) >= 5 and parts[1] == SERVER
-                    and parts[4] == "title hits failed verification"
+                    and "title hits failed verification" in parts[4].split("; ")
                     and parts[0] not in have):
                 keys.append(parts[0])
     return keys

@@ -1442,17 +1442,28 @@ def is_rejected(rejects, key, server, rec):
 
 def prune(cfg):
     """Delete from the committed record directory every record the reject list
-    names, or whose identifier hit doesn't carry the identifier.
+    names, or whose identifier hit doesn't carry the identifier, putting in its
+    place the key's --premerged or manual record where it has one.
 
     combine() applies the same two rules when it rebuilds the directory, but a
     rebuild needs the gitignored harvest state, and rebuilding from stale state
-    loses records. prune() only removes files, so it is the safe way to apply a
-    new reject-list row to the committed directory."""
+    loses records. prune() only touches the files it must, so it is the safe way
+    to apply a new reject-list row to the committed directory. It falls back as
+    combine() does: a key whose harvested record is dropped gets its premerged
+    record, else its manual one, unless that is rejected too. A fallback that is
+    the very record on disk is kept, since combine() doesn't check identifiers
+    on pre-keyed records."""
     out = cfg["out"].rstrip("/")
     if not os.path.isdir(out):
         sys.exit(f"--prune needs a record directory, not {out}")
     rejects = load_rejects(cfg["rejected"])
-    removed = []
+    ET.register_namespace("", MARC_NS)
+    fallbacks = {}
+    for path in (cfg.get("premerged"), cfg["manual"]):
+        for key, rec in read_keyed_records(path):
+            if not is_rejected(rejects, key, record_999(rec, "d"), rec):
+                fallbacks.setdefault(key, rec)  # premerged before manual
+    removed, replaced = [], []
     for name, data in iter_record_files(out):
         rec = ET.fromstring(data).find(f"{{{MARC_NS}}}record")
         if rec is None:
@@ -1464,11 +1475,24 @@ def prune(cfg):
             why = f"{record_999(rec, 'c')} {record_999(rec, 'b')} not in the record"
         else:
             continue
-        os.remove(os.path.join(out, name))
-        removed.append((key, why))
+        path = os.path.join(out, name)
+        fallback = fallbacks.get(key)
+        if fallback is None:
+            os.remove(path)
+            removed.append((key, why))
+            continue
+        doc = record_document(fallback)
+        if doc == data.decode("utf-8"):
+            continue
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write(doc)
+        replaced.append((key, why))
     for key, why in removed:
         print(f"  removed {key}: {why}")
-    print(f"pruned {len(removed)} records from {out}")
+    for key, why in replaced:
+        print(f"  replaced {key} with its premerged/manual record: {why}")
+    print(f"pruned {len(removed)} records from {out}, "
+          f"replaced {len(replaced)} with a fallback")
 
 
 def decode_record(cfg, record):

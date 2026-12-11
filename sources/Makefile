@@ -170,14 +170,17 @@ YAZ := ../tools/yaz-client
 # everything read from the records: the construction and subject occurrences
 # join to the graph on the canonical key alone, so a stale row keeps a deleted
 # record's headings on the book, and a stale creator position fails the build.
+# A deleted record changes no other file's mtime, so the miners are touched to
+# force the re-mine. Not `$(MAKE) -B`: that also remakes order-only
+# prerequisites, which re-downloads SPARQL-Anything ($(SA)) and reruns the
+# id.loc.gov reconciliation (creators/lc-viaf.csv).
 .PHONY: marc-prune
 marc-prune: | marc/marc_harvest.py
-	python3 marc/marc_harvest.py --csv artists-books.csv --out marc/artists-books-marc --prune
+	python3 marc/marc_harvest.py --csv artists-books.csv --out marc/artists-books-marc \
+		--premerged marc/artists-books-held-marc.xml --prune
 	python3 marc/marc_harvest.py --csv reference-works.csv --out marc/reference-works-marc --prune
-	$(MAKE) -B construction/occurrences.csv
-	$(MAKE) -B subjects/occurrences.csv
-	$(MAKE) -B creators/occurrences.csv creators/agents.csv
-	$(MAKE) construction-methods.ttl subject-terms.ttl
+	touch construction/mine-occurrences.rq subjects/mine-occurrences.rq creators/mine.py
+	$(MAKE) construction-methods.ttl subject-terms.ttl creators/agents.csv
 
 marc/artists-books-marc: artists-books.csv \
 		| marc/artists-books-held-marc.xml marc/marc_harvest.py \
