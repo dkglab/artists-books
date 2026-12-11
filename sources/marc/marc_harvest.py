@@ -297,16 +297,20 @@ DEEP_YEAR_SLACK = 1
 # title-matches every catalogue record called "Untitled" ("Untitled 2" clears
 # TITLE_STRONG against "untitled"), and a title-only SRU probe returns them in
 # any order. One Harvard record was accepted for 47 different books this way.
-# Matched against a normalized title, a trailing number allowed ("Untitled 3",
-# "Untitled, 9.03"), so a numbered untitled book can't take "Untitled 2" on the
-# strong band either. For such a title the record's main title must be generic
-# too, with the same numbers, and the record must name the CSV creator's surname
-# in a personal-name 100/700 and agree on the year within DEEP_YEAR_SLACK. A CSV
-# title with a real subtitle ("Untitled: after, after ; after all") is judged on
-# the full title alone, since its generic main title corroborates nothing.
+# Matched against a normalized title, trailing numbers and volume words allowed
+# ("Untitled 3", "Untitled, 9.03", "Untitled (v.2)"), so a numbered untitled
+# book can't take "Untitled 2" on the strong band either. For such a title the
+# record's main title must be generic too, with the same numbers, and the record
+# must name the CSV creator in a personal-name 100/700 (surname, and forename
+# initial where both sides give one) and agree on the year within
+# DEEP_YEAR_SLACK. The same holds when it is the *record's* title that is
+# generic, since "[Untitled poem]" clears the weak band against a bare
+# "Untitled". A CSV title with a real subtitle ("Untitled: after, after ; after
+# all") is judged on the full title alone, since its generic main title
+# corroborates nothing.
 GENERIC_TITLE = re.compile(
     r"^(untitled|sans titre|ohne titel|senza titolo|sin titulo|sin título|"
-    r"no title|without title|title)( \d+)*$")
+    r"no title|without title|title)( (\d+|v|vol|no|nr|pt|part|bd|t))*$")
 
 
 def probe_depth(server, keytype, show_n=None):
@@ -1557,13 +1561,36 @@ def generic_main_title(row):
     return bool(GENERIC_TITLE.match(main_title(row.get("title") or "")))
 
 
+def names_creator(rec, creators):
+    """True if a personal-name 100/700 $a names the CSV's first creator: its
+    surname part ("Surname, Forenames", or the whole heading when there is no
+    comma) ends in the CSV surname as words -- norm() splits "O'Keeffe" and
+    "Smith-Jones", and "Van der Zee, James" ends in "zee" -- and, where both
+    sides give a forename, the initials agree. The initial is what keeps Sam
+    Francis off Michelle Francis's book, and Norman Lewis off Perry Lewis's."""
+    words = (creators or "").split(";")[0].split()
+    surname = norm(author_surname(creators))
+    if not surname:
+        return False
+    initial = norm(words[0])[:1] if len(words) > 1 else ""
+    for heading in _subfields(rec, "100", ("a",)) + _subfields(rec, "700", ("a",)):
+        sur, _, fore = heading.partition(",")
+        sur, fore = norm(sur), norm(fore)
+        if not re.search(rf"(^| ){re.escape(surname)}$", sur):
+            continue
+        if initial and fore and fore[0] != initial:
+            continue
+        return True
+    return False
+
+
 def generic_title_ok(cfg, record, row):
-    """For a CSV title GENERIC_TITLE matches as a whole: True if the record's
-    main title is generic too, with the same numbers, the record names the CSV
-    creator's surname in a 100/700, and its year is within DEEP_YEAR_SLACK of the
-    CSV's. Only personal names count: a corporate "surname" such as "Press"
-    matches unrelated records (see verify_title). A side with no title, creator
-    or year cannot corroborate, so it fails."""
+    """For a CSV title or record title GENERIC_TITLE matches as a whole: True
+    if the record's main title is generic, with the CSV title's numbers, the
+    record names the CSV creator in a 100/700 (names_creator), and its year is
+    within DEEP_YEAR_SLACK of the CSV's. Only personal names count: a corporate
+    "surname" such as "Press" matches unrelated records (see verify_title). A
+    side with no title, creator or year cannot corroborate, so it fails."""
     rec = parse_record(cfg, record) if isinstance(record, bytes) else record
     if rec is None:
         return False
@@ -1573,25 +1600,28 @@ def generic_title_ok(cfg, record, row):
         return False
     if re.findall(r"\d+", rmain) != re.findall(r"\d+", ctitle):
         return False
-    personal = norm(" ".join(
-        _subfields(rec, "100", ("a",)) + _subfields(rec, "700", ("a",))))
-    # norm() turns "O'Keeffe" and "Smith-Jones" into two words, so match the
-    # surname as a word sequence, not as one token.
-    surname = norm(author_surname(row.get("creators") or ""))
     cyear = year_of(row.get("date") or "")
-    if not (surname and ryear and cyear):
+    if not (ryear and cyear):
         return False
-    if not re.search(rf"(^| ){re.escape(surname)}( |$)", personal):
+    if not names_creator(rec, row.get("creators") or ""):
         return False
     return abs(int(ryear) - int(cyear)) <= DEEP_YEAR_SLACK
 
 
+def generic_record_title(cfg, record):
+    """True if a record's full title names no work (GENERIC_TITLE, #193)."""
+    rec = parse_record(cfg, record) if isinstance(record, bytes) else record
+    return rec is not None and bool(GENERIC_TITLE.match(decode_record(cfg, rec)[0]))
+
+
 def generic_title_refused(cfg, rec, row, keytype):
-    """True if a title-keyed record for a CSV row with a generic main title fails
-    verify_title. combine() and prune() drop such a record, so one accepted
-    before the #193 guard doesn't survive a rebuild. Identifier hits and
-    pre-keyed records are not judged by title, so they are left alone."""
-    return (keytype in TITLE_KEYS and row is not None and generic_main_title(row)
+    """True if a title-keyed record fails verify_title where the CSV row's main
+    title or the record's title is generic. combine() and prune() drop such a
+    record, so one accepted before the #193 guard doesn't survive a rebuild.
+    Identifier hits and pre-keyed records are not judged by title, so they are
+    left alone."""
+    return (keytype in TITLE_KEYS and row is not None
+            and (generic_main_title(row) or generic_record_title(cfg, rec))
             and not verify_title(cfg, rec, row))
 
 
@@ -1607,7 +1637,7 @@ def verify_title(cfg, record, row):
     cmain = main_title(row.get("title") or "")
     if not rtitle or not ctitle:
         return False
-    if GENERIC_TITLE.match(ctitle):
+    if GENERIC_TITLE.match(ctitle) or GENERIC_TITLE.match(rtitle):
         return generic_title_ok(cfg, record, row)
     full = difflib.SequenceMatcher(None, rtitle, ctitle).ratio()
     if full >= TITLE_STRONG:
@@ -1643,7 +1673,7 @@ def verify_deep(cfg, record, row):
     cyear = year_of(row.get("date") or "")
     if not (rtitle and ctitle and ryear and cyear):
         return False
-    if GENERIC_TITLE.match(ctitle):
+    if GENERIC_TITLE.match(ctitle) or GENERIC_TITLE.match(rtitle):
         return generic_title_ok(cfg, record, row)
     if difflib.SequenceMatcher(None, rtitle, ctitle).ratio() < TITLE_STRONG:
         return False
