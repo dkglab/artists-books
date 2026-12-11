@@ -401,9 +401,61 @@ book), the two SKOS schemes built from them, and the creators'
 
 A pruned book is still "ok" in the local manifest, so a resumed harvest won't
 look for a better record. Retry it as a residual run, as for the Frick
-photographs above. Where the record was found by a wrong Zotero ISBN, fix the
-ISBN in Zotero first. Otherwise the reject list just leaves the book with no
-record.
+photographs above. Where the record was found by a wrong Zotero ISBN, first
+correct the ISBN in `sources/zotero/corrections.csv` (Zotero itself stays
+frozen) and re-run the dedup. Otherwise the reject list just leaves the book
+with no record.
+
+### The match review page (#264)
+
+Records a person has to judge (a possibly wrong match, a title call, a dedup
+merge to check) are reviewed on a shared page, the way the creators are (see
+`sources/creators/README.md`). The cases are listed by hand in
+`match-review.csv` (`canonicalKey,kind,issue,question,matchedBy`, plus
+`verdict,note`, which the pull fills in). `kind` is `wrong`,
+`uncertain`, `title` or `merge`. `review_cases.py` turns the unsettled rows
+into the page's `cases.json`. Each case carries the book's Zotero fields and
+the record now in `artists-books-marc/`, with its `999 $d` and `001`:
+
+```sh
+python3 sources/marc/review_cases.py --out cases.json
+```
+
+The page saves one verdict per book in its `verdicts` collection, with the
+record the reviewer saw. Save the collection as one `<key>.json` per document,
+then:
+
+```sh
+python3 sources/marc/pull_verdicts.py <saved verdicts folder>
+```
+
+A decided verdict becomes rows in the hand-kept CSVs:
+
+| verdict | row |
+|---|---|
+| wrong record | `artists-books-rejected.csv`: the saved record's server and `001` |
+| right record, keep its title | none |
+| right record, show the book's own title | `titles/display-titles.csv`, with the title the reviewer typed |
+| one book / two works (`merge`) | the pair's `artists-books-split-decisions.csv` row becomes `same` / `no` |
+| any verdict, with corrections | `../zotero/corrections.csv`: one row per source record and corrected field |
+
+A wrong Zotero value (an ISBN that is another book's) is corrected on the page,
+not in Zotero, which stays frozen: each case carries its source records' own
+Zotero values, read from `zotero.sqlite`, and the page saves them with the
+correction as each row's `was`. An empty value drops the field. The verdict and
+the note go back into `match-review.csv`, which takes the case off the page the
+next time `cases.json` is generated. The script prints the follow-ups to run:
+the dedup for a correction or a split, `make -C sources marc-prune` for
+rejects, then `make all`. A book whose ISBN was corrected can then be retried
+as a residual harvest. Each row it writes starts its
+note with `[review-page <key>]`. A pull replaces those rows for every case in
+the folder, so it can be rerun, and a verdict changed on the page changes its
+rows. Hand rows are never touched, except the split-decision row of a `merge`
+case, which the verdict owns. A display-title verdict or a correction that a
+hand row already covers is skipped with a warning. An unsure verdict writes nothing and
+has its note printed. A verdict saved again as unsure clears the case's
+`verdict` and `note` in `match-review.csv` and removes its reject,
+display-title and correction rows, but leaves a `merge` case's split row as it was.
 
 ## Reference-work MARC harvest
 
