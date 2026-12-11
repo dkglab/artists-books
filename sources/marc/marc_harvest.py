@@ -1347,9 +1347,11 @@ def isbn13(raw):
     """An ISBN-10 or ISBN-13 as its ISBN-13, check digit recomputed, or None.
     Comparing in one form lets a record's ISBN-10 confirm a CSV's ISBN-13."""
     d = re.sub(r"[^0-9X]", "", (raw or "").upper())
-    if len(d) == 10:
+    # An X is only ever an ISBN-10's check digit: anywhere else the value is
+    # malformed (a Zotero typo), and must not reach int() and stop the run.
+    if re.fullmatch(r"\d{9}[\dX]", d):
         body = "978" + d[:9]
-    elif len(d) == 13 and "X" not in d:
+    elif re.fullmatch(r"\d{13}", d):
         body = d[:12]
     else:
         return None
