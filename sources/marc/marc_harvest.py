@@ -307,7 +307,8 @@ DEEP_YEAR_SLACK = 1
 # generic, since "[Untitled poem]" clears the weak band against a bare
 # "Untitled". A CSV title with a real subtitle ("Untitled: after, after ; after
 # all") is judged on the full title alone, since its generic main title
-# corroborates nothing.
+# corroborates nothing, and a generic record title never matches a CSV title
+# that names a work.
 GENERIC_TITLE = re.compile(
     r"^(untitled|sans titre|ohne titel|senza titolo|sin titulo|sin título|"
     r"no title|without title|title)( (\d+|v|vol|no|nr|pt|part|bd|t))*$")
@@ -1590,17 +1591,21 @@ def names_creator(rec, creators):
 
 def generic_title_ok(cfg, record, row):
     """For a CSV title or record title GENERIC_TITLE matches as a whole: True
-    if the record's main title is generic, with the CSV title's numbers, the
-    record names the CSV creator in a 100/700 (names_creator), and its year is
-    within DEEP_YEAR_SLACK of the CSV's. Only personal names count: a corporate
-    "surname" such as "Press" matches unrelated records (see verify_title). A
-    side with no title, creator or year cannot corroborate, so it fails."""
+    if the CSV's full title and the record's main title are both generic, with
+    the same numbers, the record names the CSV creator in a 100/700
+    (names_creator), and its year is within DEEP_YEAR_SLACK of the CSV's. A
+    generic record never matches a CSV title that names a work, subtitle
+    included: "Untitled" by Ruscha, 1963, is not *Twentysix gasoline stations*,
+    nor "Untitled: after, after ; after all". Only personal names count: a
+    corporate "surname" such as "Press" matches unrelated records (see
+    verify_title). A side with no title, creator or year cannot corroborate, so
+    it fails."""
     rec = parse_record(cfg, record) if isinstance(record, bytes) else record
     if rec is None:
         return False
     _rtitle, rmain, _rauthors, ryear = decode_record(cfg, rec)
     ctitle = norm(row.get("title") or "")
-    if not GENERIC_TITLE.match(rmain):
+    if not (GENERIC_TITLE.match(ctitle) and GENERIC_TITLE.match(rmain)):
         return False
     if re.findall(r"\d+", rmain) != re.findall(r"\d+", ctitle):
         return False

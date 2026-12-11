@@ -295,7 +295,9 @@ same numbers, and the record must name the CSV creator in a personal name
 initial where both sides give one, so Sam Francis is not Michelle Francis. It
 must **also** give a year within one of the CSV's, at any rank. A title with a real subtitle ("Untitled: after,
 after ; after all") is judged on the full title only: agreeing on "Untitled"
-does not open the weak band. Without that guard one Harvard record,
+does not open the weak band. A generic record title never matches a CSV title
+that names a work, subtitle included, however well the creator and year agree:
+Ruscha's "Untitled" of 1963 is not *Twentysix gasoline stations*. Without that guard one Harvard record,
 BlackMass Publishing's "Untitled 2" (2022), was accepted for 47 different
 untitled books, and those records are now in the reject list. `combine()` and
 `marc-prune` re-apply the guard to every title-keyed record, so a record
