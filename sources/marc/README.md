@@ -155,7 +155,8 @@ python3 marc/residual_csv.py --csv artists-books.csv \
 python3 marc/marc_harvest.py --csv marc/harvest/residual-all.csv \
     --out marc/harvest/uwmad-residual.zip --servers uwmad
 python3 marc/merge_archives.py --base marc/artists-books-marc \
-    --add marc/harvest/uwmad-residual.zip --out marc/artists-books-marc
+    --add marc/harvest/uwmad-residual.zip --out marc/artists-books-marc \
+    --premerged marc/artists-books-held-marc.xml
 ```
 
 That pass took the committed records from **5,623 to 5,716** records (71.0% →
@@ -232,7 +233,8 @@ python3 marc/residual_csv.py --csv artists-books.csv \
 python3 marc/marc_harvest.py --csv marc/harvest/vsw-residual.csv \
     --out marc/harvest/vsw-ehive.zip --servers ehive
 python3 marc/merge_archives.py --base marc/artists-books-marc \
-    --add marc/harvest/vsw-ehive.zip --out marc/artists-books-marc
+    --add marc/harvest/vsw-ehive.zip --out marc/artists-books-marc \
+    --premerged marc/artists-books-held-marc.xml
 ```
 
 Probe the API directly (discovering paging, or reading a record's fields) with:
@@ -312,7 +314,8 @@ python3 measure_show_n.py harvest/artists-books-nyarc-candidates.jsonl
 ```sh
 # from sources/, after harvesting a residual into its own .zip:
 python3 marc/merge_archives.py --base marc/artists-books-marc \
-    --add marc/harvest/scad-residual.zip --out marc/artists-books-marc
+    --add marc/harvest/scad-residual.zip --out marc/artists-books-marc \
+    --premerged marc/artists-books-held-marc.xml
 ```
 
 ### Photographs of artworks are never the book (#145)
@@ -344,6 +347,63 @@ failure in a new form: a short title accepted on title alone for another
 author's work (Perry's *The swimmer* screenplay; one 1830s German toy, "[Jacob's
 ladder]", for all three *Jacob's Ladder* books) or another edition (Langland's
 *A dream of love*). The title-author probe doesn't check the author.
+
+### Rejecting a wrong record (#261)
+
+Two rules keep a record from being harvested, or from coming back once it has
+been dropped.
+
+**An identifier hit must carry the identifier.** `select_record` trusts an ISBN
+hit without checking the title, which is only safe if the server actually
+matched the ISBN. LC sometimes doesn't. It answered ISBN `1893125564` (*Deus ex
+machina*, `IHA96SJC`) with Melissa Albert's 2026 novel *The children*, and the
+reference work *Australian artists books* (`96JND7YD`) with a photograph,
+"New street cleaner, Vienna". Neither record carries the ISBN.
+`identifier_confirmed()` now requires the searched ISBN in the record's 020
+(`$a`, `$z` or K10plus's `$9`, compared as ISBN-13). Before this check, 2 of the
+791 ISBN-matched records in the two directories failed it, and they were the
+two above. A failing hit is passed over like any miss, so the next candidate,
+probe or server gets its turn.
+
+**The reject list.** `artists-books-rejected.csv` (and `reference-works-rejected.csv`,
+if one is needed; a missing file means no rejects) is kept by hand. Each row
+names a record a person has found to describe another work:
+
+| column | meaning |
+|---|---|
+| `canonicalKey` | the book |
+| `server` | the record's `999 $d`; empty matches any server (the held records have no `$d`) |
+| `controlNumber` | the record's `001`; empty matches any (eHive records have none) |
+| `reason` | why, for the next person, e.g. "Zotero ISBN is *Refex*'s, not *Raum*'s" |
+
+`select_record` passes over a listed candidate, and `combine()` drops a listed
+record from harvested, premerged and manual records alike.
+
+Both lists are read on every run, whatever `--csv` and `--out` name, so a
+residual run skips the rejects too, and `merge_archives.py` drops a listed
+record (or an unconfirmed identifier hit) from every store it merges. A key
+left with no record gets its `--premerged` record, else its manual one (by
+default the `<stem>-manual.xml` beside `--out`), as `--combine` and `--prune`
+give it, so pass `--premerged` to a merge of the artists' books.
+
+To apply a new row to the committed directory, run
+`make -C sources marc-prune`. It deletes files (`marc_harvest.py --prune`):
+the records the list names, plus any identifier hit that fails the check above.
+Where the key has a `--premerged` or manual record that isn't rejected too, that
+record takes the removed one's place, as it would in `--combine`.
+It needs no harvest state. Don't rebuild the directory with `--combine` for this,
+because a rebuild from stale local state loses records (see *Adding a server's
+reach* above). It then re-mines everything read from the records: the
+construction and subject `occurrences.csv` (which join to the graph on the
+canonical key alone, so a stale row keeps the deleted record's headings on the
+book), the two SKOS schemes built from them, and the creators'
+`occurrences.csv`/`agents.csv` (or the creator position check fails the build).
+
+A pruned book is still "ok" in the local manifest, so a resumed harvest won't
+look for a better record. Retry it as a residual run, as for the Frick
+photographs above. Where the record was found by a wrong Zotero ISBN, fix the
+ISBN in Zotero first. Otherwise the reject list just leaves the book with no
+record.
 
 ## Reference-work MARC harvest
 

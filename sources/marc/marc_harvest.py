@@ -87,6 +87,11 @@ import zipfile
 
 HERE        = os.path.dirname(os.path.abspath(__file__))
 MARC_DIR    = os.path.join(HERE, "harvest")  # gitignored harvest state, per-CSV subdir
+# The committed reject lists (#261), one per track. Both are read for every
+# run: canonical keys are unique across the tracks, so a row can only ever
+# match its own book. A missing file is no rejects.
+REJECT_LISTS = [os.path.join(HERE, f"{t}-rejected.csv")
+                for t in ("artists-books", "reference-works")]
 
 # YAZ is built under tools/yaz-client/ (see tools/yaz-client/Makefile), not
 # installed system-wide. Resolve the binaries from there so the harvest uses our
@@ -321,6 +326,12 @@ def make_cfg(csv_path, out_xml, premerged=None):
         # Optional pre-keyed MARC (records already carrying their 999 $a) to skip
         # during harvest and merge in combine() -- e.g. the re-keyed held records.
         "premerged": os.path.abspath(premerged) if premerged else None,
+        # Committed, hand-kept lists of records found to describe another work
+        # (#261); select_record() and combine() both skip them. See load_rejects.
+        # Always the committed lists, never ones named after --csv/--out: a
+        # residual run reads harvest/residual-*.csv and writes a scratch zip, and
+        # must still skip what a person has rejected.
+        "rejected": REJECT_LISTS,
     }
 
 
@@ -662,12 +673,14 @@ def run_zoom(cfg, server, batch, show_n=None):
     return results
 
 
-def select_record(cfg, key, probelist, rowmap, window=None):
+def select_record(cfg, key, probelist, rowmap, window=None, server=None):
     """Choose a record for one item from its probe results, in precedence order.
     Identifier-key hits are trusted; title-key hits are verified against the CSV.
     window is the server's trusted show_n: a title candidate ranked within it is
     judged by verify_title, one ranked below it by the stricter verify_deep
     (issue #98). None judges every rank by verify_title.
+    server is the server's name, matched against the reject list's server
+    column (#261); a candidate the list names is passed over, whatever the key.
     Returns (status, keytype, value, record_or_None, ncands, review_or_None).
 
     status is "ok" (a record was chosen), "miss" (every probe was tested and none
@@ -675,6 +688,7 @@ def select_record(cfg, key, probelist, rowmap, window=None):
     the connection died before the driver reached it -- and nothing else resolved
     the item, so it is left unattempted to retry rather than recorded as a false
     miss)."""
+    unconfirmed = False
     for keytype, value, count, recs in probelist:
         if not count or not recs:  # 0 hits, unanswered (None), or no record bytes
             continue
@@ -682,18 +696,29 @@ def select_record(cfg, key, probelist, rowmap, window=None):
         # Each record is parsed once here and the Element reused by verify_*,
         # and each keeps the rank the server gave it: dropping a reproduction
         # must not promote a candidate from below the trusted window into it.
+        # A record on the reject list (#261) is dropped the same way.
+        if "_rejects" not in cfg:
+            cfg["_rejects"] = load_rejects(cfg.get("rejected"))
         cands = []
         for rank, rec in enumerate(recs, 1):
             el = parse_record(cfg, rec)
+            if el is not None and is_rejected(cfg["_rejects"], key, server or "", el):
+                continue
             if not is_artwork_reproduction(el):
                 cands.append((rank, rec, el))
         if not cands:
             continue
-        # The server's hit count, less the reproductions that were among them.
+        # The server's hit count, less the candidates dropped above.
         count = max(count - (len(recs) - len(cands)), len(cands))
         if keytype in IDENTIFIER_KEYS:
+            # Trusted without verify_title, but only if the record really carries
+            # the identifier: LC has answered an ISBN with an unrelated record.
+            confirmed = [c for c in cands if identifier_confirmed(c[2], keytype, value)]
+            if not confirmed:
+                unconfirmed = True
+                continue
             review = f"{count} holdings; show picked first" if count > 1 else None
-            return "ok", keytype, value, cands[0][1], count, review
+            return "ok", keytype, value, confirmed[0][1], count, review
         # title key: accept the first candidate that verifies, in rank order
         for rank, rec, el in cands:
             deep = window is not None and rank > window
@@ -708,8 +733,10 @@ def select_record(cfg, key, probelist, rowmap, window=None):
     if any(count is None for _kt, _v, count, _r in probelist):
         return "defer", "", "", None, 0, None
     failed = any(kt in TITLE_KEYS and c > 0 for kt, _v, c, _r in probelist)
-    return ("miss", "", "", None, 0,
-            "title hits failed verification" if failed else None)
+    reasons = [r for r, hit in (("title hits failed verification", failed),
+                                ("identifier hits lacked the identifier", unconfirmed))
+               if hit]
+    return "miss", "", "", None, 0, "; ".join(reasons) or None
 
 
 SLIM = "{http://www.loc.gov/MARC21/slim}"
@@ -1316,6 +1343,167 @@ def is_artwork_reproduction(rec):
                for v in _subfields(rec, "655", ("a",)))
 
 
+def isbn13(raw):
+    """An ISBN-10 or ISBN-13 as its ISBN-13, check digit recomputed, or None.
+    Comparing in one form lets a record's ISBN-10 confirm a CSV's ISBN-13."""
+    d = re.sub(r"[^0-9X]", "", (raw or "").upper())
+    if len(d) == 10:
+        body = "978" + d[:9]
+    elif len(d) == 13 and "X" not in d:
+        body = d[:12]
+    else:
+        return None
+    s = sum(int(c) * (1 if i % 2 == 0 else 3) for i, c in enumerate(body))
+    return body + str((10 - s % 10) % 10)
+
+
+def record_isbns(rec):
+    """Every ISBN a MARCXML <record> carries in 020 ($a, the cancelled $z, and
+    K10plus's hyphenated $9), as ISBN-13s. Every ISBN-shaped run in a subfield
+    counts, wherever it sits: catalogues put a label before it ("ISBN
+    1893125564"), space its groups ("0 87130 339 3") or attach a qualifier
+    ("0871303393(v.2)"), and reading only the first token would fail a correct
+    record and let --prune delete it."""
+    out = set()
+    for v in _subfields(rec, "020", ("a", "z", "9")):
+        for m in _ISBN_RUN.finditer((v or "").upper()):
+            # The whole run, for spaced groups; each spaced piece, for two
+            # ISBNs side by side ("0871303393 9780871303397").
+            run = m.group()
+            for cand in [run] + (run.split() if " " in run else []):
+                if i := isbn13(cand):
+                    out.add(i)
+    return out
+
+
+# A digit, then digits, hyphens or single spaces before a digit, then a digit
+# or X: an ISBN-10 or -13 with its separators. isbn13() keeps only candidates
+# of exactly 10 or 13 characters once the separators are gone.
+_ISBN_RUN = re.compile(r"[0-9](?:[0-9-]| (?=[0-9]))*[0-9X]")
+
+
+def identifier_confirmed(rec, keytype, value):
+    """False if an identifier hit is a record that doesn't carry the identifier.
+
+    An identifier hit skips verify_title, which is only safe if the server
+    really matched the identifier. LC doesn't always: it answered ISBN
+    1893125564 (*Deus ex machina*) with a 2026 novel whose record has neither
+    that ISBN nor its ISBN-13 (#261). Only ISBNs are checked. A UNC bib number
+    is the record's own id, and uwmad already confirms an OCLC number against
+    the record it fetches (uw_confirms)."""
+    if keytype != "isbn":
+        return True
+    if rec is None:  # a record yaz couldn't parse can't show its ISBN
+        return False
+    want = isbn13(value)
+    return want is None or want in record_isbns(rec)
+
+
+def control_number(rec):
+    """A MARCXML <record>'s 001, stripped, or "" (eHive records have none)."""
+    cf = rec.find(f"{{{MARC_NS}}}controlfield[@tag='001']")
+    return (cf.text or "").strip() if cf is not None else ""
+
+
+def record_999(rec, code):
+    """One subfield of a record's 999 (our stamp), or ""."""
+    v = _subfields(rec, "999", (code,))
+    return (v[0] or "").strip() if v else ""
+
+
+def load_rejects(paths):
+    """The hand-kept reject lists (#261): {canonicalKey: [(server, controlNumber)]}.
+
+    A row names a record a person has found to describe another work. `server`
+    is the record's 999 $d (the server it came from), `controlNumber` its 001;
+    either may be left empty to match any value, so an empty pair rejects every
+    record for that key. `paths` is one path or a list; a missing file is no
+    rejects."""
+    rejects = {}
+    for path in [paths] if isinstance(paths, str) else (paths or ()):
+        if not os.path.exists(path):
+            continue
+        with open(path, newline="", encoding="utf-8") as fh:
+            for r in csv.DictReader(fh):
+                key = (r.get("canonicalKey") or "").strip()
+                if key:
+                    rejects.setdefault(key, []).append(
+                        ((r.get("server") or "").strip(),
+                         (r.get("controlNumber") or "").strip()))
+    return rejects
+
+
+def is_rejected(rejects, key, server, rec):
+    """True if the reject list names this record for this key."""
+    cn = control_number(rec)
+    return any((not s or s == server) and (not c or c == cn)
+               for s, c in rejects.get(key, ()))
+
+
+def load_fallbacks(rejects, premerged, manual):
+    """{key: record} of the pre-keyed records that stand in for a key whose
+    harvested record is dropped: its --premerged record, else its manual one,
+    leaving out any the reject lists name. combine() merges them in the same
+    order; prune() and merge_archives.py put one in a dropped record's place."""
+    fallbacks = {}
+    for path in (premerged, manual):
+        for key, rec in read_keyed_records(path):
+            if not is_rejected(rejects, key, record_999(rec, "d"), rec):
+                fallbacks.setdefault(key, rec)  # premerged before manual
+    return fallbacks
+
+
+def prune(cfg):
+    """Delete from the committed record directory every record the reject list
+    names, or whose identifier hit doesn't carry the identifier, putting in its
+    place the key's --premerged or manual record where it has one.
+
+    combine() applies the same two rules when it rebuilds the directory, but a
+    rebuild needs the gitignored harvest state, and rebuilding from stale state
+    loses records. prune() only touches the files it must, so it is the safe way
+    to apply a new reject-list row to the committed directory. It falls back as
+    combine() does: a key whose harvested record is dropped gets its premerged
+    record, else its manual one, unless that is rejected too. A fallback that is
+    the very record on disk is kept, since combine() doesn't check identifiers
+    on pre-keyed records."""
+    out = cfg["out"].rstrip("/")
+    if not os.path.isdir(out):
+        sys.exit(f"--prune needs a record directory, not {out}")
+    rejects = load_rejects(cfg["rejected"])
+    ET.register_namespace("", MARC_NS)
+    fallbacks = load_fallbacks(rejects, cfg.get("premerged"), cfg["manual"])
+    removed, replaced = [], []
+    for name, data in iter_record_files(out):
+        rec = ET.fromstring(data).find(f"{{{MARC_NS}}}record")
+        if rec is None:
+            continue
+        key = record_key(rec)
+        if is_rejected(rejects, key, record_999(rec, "d"), rec):
+            why = "on the reject list"
+        elif not identifier_confirmed(rec, record_999(rec, "c"), record_999(rec, "b")):
+            why = f"{record_999(rec, 'c')} {record_999(rec, 'b')} not in the record"
+        else:
+            continue
+        path = os.path.join(out, name)
+        fallback = fallbacks.get(key)
+        if fallback is None:
+            os.remove(path)
+            removed.append((key, why))
+            continue
+        doc = record_document(fallback)
+        if doc == data.decode("utf-8"):
+            continue
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write(doc)
+        replaced.append((key, why))
+    for key, why in removed:
+        print(f"  removed {key}: {why}")
+    for key, why in replaced:
+        print(f"  replaced {key} with its premerged/manual record: {why}")
+    print(f"pruned {len(removed)} records from {out}, "
+          f"replaced {len(replaced)} with a fallback")
+
+
 def decode_record(cfg, record):
     """Parse one MARC record -> (full title, main title, authors, year), titles
     and authors normalized. record is binary MARC bytes or an Element that
@@ -1439,7 +1627,8 @@ def harvest(cfg, limit=None, servers=None):
             accepted, rows_out, reviews = [], [], []
             for key, probelist in results:
                 status, kt, value, rec, _n, review = select_record(
-                    cfg, key, probelist, rowmap, window=server["show_n"])
+                    cfg, key, probelist, rowmap, window=server["show_n"],
+                    server=name)
                 if status == "defer":
                     continue
                 rows_out.append((key, kt, value, status))
@@ -1508,6 +1697,8 @@ def combine(cfg):
 
     harvested_keys = set()
     n_reproductions = 0
+    rejects = load_rejects(cfg["rejected"])
+    n_rejected = n_harvest_rejected = n_unconfirmed = 0
     if records:
         # Manifest ok rows, in retrieval order, as (itemKey, server, keytype, value).
         # Current format is 5 cols (itemKey, server, keytype, value, status); tolerate
@@ -1537,6 +1728,17 @@ def combine(cfg):
                 root.remove(rec)
                 n_reproductions += 1
                 continue
+            # Likewise a record a person has rejected (#261), and an identifier
+            # hit accepted before select_record checked the record carries it.
+            if is_rejected(rejects, key, server, rec):
+                root.remove(rec)
+                n_rejected += 1
+                n_harvest_rejected += 1
+                continue
+            if not identifier_confirmed(rec, keytype, value):
+                root.remove(rec)
+                n_unconfirmed += 1
+                continue
             harvested_keys.add(key)
             # Strip any pre-existing 999 the source catalogue stamped (999 is a
             # locally-defined field; NYARC populates it with staff data -- #95)
@@ -1556,12 +1758,18 @@ def combine(cfg):
     # for the same key wins (freshly verified), so skip keys already present.
     n_premerged = 0
     for key, rec in read_keyed_records(cfg.get("premerged")):
+        if is_rejected(rejects, key, record_999(rec, "d"), rec):
+            n_rejected += 1
+            continue
         if key not in harvested_keys:
             root.append(rec)
             harvested_keys.add(key)
             n_premerged += 1
     n_manual = 0
     for key, mrec in read_keyed_records(cfg["manual"]):
+        if is_rejected(rejects, key, record_999(mrec, "d"), mrec):
+            n_rejected += 1
+            continue
         if key not in harvested_keys:
             root.append(mrec)
             harvested_keys.add(key)
@@ -1571,11 +1779,18 @@ def combine(cfg):
     # per record, read by the construct queries via nested Folder -> XML
     # triplifiers. Diffable (a re-harvest that changes one record touches one file).
     n_archive, n_nokey = write_records(root.findall(f"{{{MARC_NS}}}record"), cfg["out"])
-    total = len(records) - n_reproductions + n_premerged + n_manual
+    n_harvested = len(records) - n_reproductions - n_harvest_rejected - n_unconfirmed
+    total = n_harvested + n_premerged + n_manual
     if n_reproductions:
         print(f"  dropped {n_reproductions} harvested records of artwork "
               f"reproductions (is_artwork_reproduction)", file=sys.stderr)
-    print(f"wrote {cfg['out']}: {len(records) - n_reproductions} harvested "
+    if n_rejected:
+        print(f"  dropped {n_rejected} records on the reject list "
+              f"({', '.join(os.path.basename(p) for p in cfg['rejected'])})", file=sys.stderr)
+    if n_unconfirmed:
+        print(f"  dropped {n_unconfirmed} identifier hits that don't carry "
+              f"the identifier (identifier_confirmed)", file=sys.stderr)
+    print(f"wrote {cfg['out']}: {n_harvested} harvested "
           f"+ {n_premerged} premerged "
           f"+ {n_manual} manual = {total} records -> {n_archive} archive entries "
           f"(canonical key in 999 $a)")
@@ -1592,6 +1807,10 @@ if __name__ == "__main__":
     ap.add_argument("--limit", type=int, help="only process first N pending per server")
     ap.add_argument("--combine", action="store_true",
                     help="just (re)build the output XML from existing harvest state")
+    ap.add_argument("--prune", action="store_true",
+                    help="only delete from the committed --out directory the records "
+                    "the reject list names or whose identifier hit doesn't carry the "
+                    "identifier; needs no harvest state (#261)")
     ap.add_argument("--premerged", help="MARCXML of pre-keyed records (999 $a) to "
                     "skip during harvest and merge on combine (e.g. re-keyed held MARC)")
     ap.add_argument("--servers", help="comma-separated server names to query, in the "
@@ -1609,7 +1828,9 @@ if __name__ == "__main__":
             ap.error(f"unknown server(s): {', '.join(unknown)}; "
                      f"known: {', '.join(by_name)}")
         servers = [by_name[n] for n in names]
-    if args.combine:
+    if args.prune:
+        prune(cfg)
+    elif args.combine:
         combine(cfg)
     else:
         harvest(cfg, limit=args.limit, servers=servers)
