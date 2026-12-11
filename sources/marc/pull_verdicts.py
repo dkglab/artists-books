@@ -20,7 +20,10 @@ corrected field.
 
 A decided verdict becomes:
   - "reject": a row in artists-books-rejected.csv naming that record's server
-    (999 $d) and 001. A book with no record left gets no row;
+    (999 $d) and 001. A book with no record left gets no row, and nor does a
+    record with neither, since an empty pair would reject every record for the
+    book (its case stays open on the page); a record with only one of them gets a row and a warning, since the
+    empty half matches any value;
   - "title": a row in titles/display-titles.csv with the reviewer's main title
     and subtitle (the record is right, but the book is shown by its own title).
     A hand row for the same book wins and the verdict's row is skipped;
@@ -32,7 +35,8 @@ sources/zotero/corrections.csv for every source record of the book
 (`sourceKey,field,was,value,note`): zotero.sqlite stays frozen as the
 historical record, and dedup.py applies the overlay as it reads it. A source
 record already holding the value gets no row, and a hand row for the same
-record and field wins.
+record and field wins (over a page row of another case, too). Two corrections
+of one record's field keep the last, since dedup.py refuses two rows for it.
 Every decided verdict is also written back to match-review.csv (`verdict`,
 `note`), which takes the case off the page. An unsure verdict writes nothing;
 its note is printed.
@@ -40,9 +44,11 @@ its note is printed.
 Each row's note (`reason` in the reject list, `note`, `notes`) starts
 "[review-page <key>]". A pull replaces the page's rows of every case it has a
 verdict file for, so pulling is idempotent and a changed verdict changes its
-rows. Rows of a case with no file in the folder are kept, and rows without the
-prefix are never touched, except a merge case's split-decision row, which the
-verdict owns. An empty folder is refused.
+rows. Rows of a case with no file in the folder are kept, and so are those of a
+verdict the pull skips (not a case, or a verdict that doesn't fit the case's
+kind), whose case stays as it was. Rows without the prefix are never touched,
+except a merge case's split-decision row, which the verdict owns. An empty
+folder is refused.
 
 Save the collection first (one <key>.json per document), then run:
 
@@ -90,13 +96,18 @@ def tagged(note, key):
     return f"[review-page {key}] {note}".strip()
 
 
-def replace_rows(path, col, verdicts, new, label, changes):
-    """Drop the page's rows of every case in `verdicts` from `path`, add `new`,
-    and note what was added or removed."""
+def case_of(note):
+    m = TAG.match(note or "")
+    return m and m[1]
+
+
+def replace_rows(path, col, owned, new, label, changes, drop=lambda r: False):
+    """Drop the page's rows of every case in `owned` (and any row `drop`
+    names) from `path`, add `new`, and note what was added or removed."""
     cols, rows = read(path)
-    case = lambda r: (TAG.match(r.get(col) or "") or [None, None])[1]
-    old = [r for r in rows if case(r) in verdicts]
-    kept = [r for r in rows if case(r) not in verdicts]
+    gone = lambda r: case_of(r.get(col)) in owned or drop(r)
+    old = [r for r in rows if gone(r)]
+    kept = [r for r in rows if not gone(r)]
     write(path, cols, kept + new)
     key = lambda r: tuple(r.get(c, "") for c in cols)
     for r in sorted(set(map(key, new)) - set(map(key, old))):
@@ -118,15 +129,17 @@ def main(folder):
     _, display_rows = read(DISPLAY)
     hand_display = {r["canonicalKey"] for r in display_rows if not TAG.match(r["note"] or "")}
     _, correction_rows = read(CORRECTIONS)
-    hand_corrections = {(r["sourceKey"], r["field"]) for r in correction_rows
+    hand_corrections = {(r["sourceKey"].strip(), r["field"].strip()) for r in correction_rows
                         if not TAG.match(r["note"] or "")}
 
     warnings, changes = [], []
-    rejects, titles, splits, fixes = [], [], {}, []
+    rejects, titles, splits, fixes = [], [], {}, {}
+    owned = set(verdicts)  # cases whose page rows this pull replaces
     for key, v in sorted(verdicts.items()):
         c = by_key.get(key)
         if c is None:
             warnings.append(f"{key}: not a case in match-review.csv, skipped")
+            owned.discard(key)
             continue
         notes = (v.get("notes") or "").strip()
         if v.get("status") != "decided":
@@ -137,17 +150,33 @@ def main(folder):
             continue
         verdict = v.get("verdict")
         if verdict not in VERDICTS.get(c["kind"], ()):
-            warnings.append(f"{key}: verdict {verdict!r} doesn't fit a {c['kind']} case, skipped")
+            warnings.append(f"{key}: verdict {verdict!r} doesn't fit a {c['kind']} case, "
+                            "skipped; its earlier rows and verdict are kept")
+            owned.discard(key)
             continue
         rec = v.get("record")
+        stays_open = False
         if verdict == "reject":
             if not rec:
                 warnings.append(f"{key}: rejected, but the page showed no record; no reject row")
             else:
-                why = notes or f"not this book: {rec.get('title', '')}"
-                rejects.append({"canonicalKey": key, "server": rec.get("server", ""),
-                                "controlNumber": rec.get("controlNumber", ""),
-                                "reason": tagged(why, key)})
+                server = (rec.get("server") or "").strip()
+                cn = (rec.get("controlNumber") or "").strip()
+                if not server and not cn:
+                    warnings.append(f"{key}: rejected record has neither a server (999 $d) nor "
+                                    "an 001, and an empty pair would reject every record for "
+                                    "the book; no reject row and the case stays open, add "
+                                    "one by hand")
+                    stays_open = True
+                else:
+                    if not server or not cn:
+                        warnings.append(f"{key}: rejected record has no "
+                                        f"{'server (999 $d)' if not server else '001'}; the row "
+                                        f"rejects every record for the book "
+                                        f"{'with 001 ' + cn if cn else 'from ' + server}")
+                    why = notes or f"not this book: {rec.get('title', '')}"
+                    rejects.append({"canonicalKey": key, "server": server,
+                                    "controlNumber": cn, "reason": tagged(why, key)})
         elif verdict == "title":
             main_title = (v.get("mainTitle") or "").strip()
             if not main_title:
@@ -180,13 +209,38 @@ def main(folder):
                 elif (src["key"], field) in hand_corrections:
                     warnings.append(f"{key}: corrections.csv has a hand row for {src['key']} {field}, skipped")
                 else:
-                    fixes.append({"sourceKey": src["key"], "field": field, "was": was,
-                                  "value": value, "note": tagged(notes, key)})
-        c.update(verdict=verdict, note=notes)
+                    k = (src["key"].strip(), field)
+                    if k in fixes and fixes[k][1]["value"] != value:
+                        warnings.append(f"{key}: two corrections of {k[0]} {field}, "
+                                        f"kept the last ({value!r})")
+                    fixes[k] = (key, {"sourceKey": k[0], "field": field, "was": was,
+                                      "value": value, "note": tagged(notes, key)})
+        if not stays_open:
+            c.update(verdict=verdict, note=notes)
 
-    replace_rows(REJECTED, "reason", verdicts, rejects, "reject", changes)
-    replace_rows(DISPLAY, "note", verdicts, titles, "display", changes)
-    replace_rows(CORRECTIONS, "note", verdicts, fixes, "zotero", changes)
+    # dedup.py refuses two rows for one record's field: a hand row wins over a
+    # kept page row of a case not in this pull, and a kept page row over a new
+    # one (its case must be re-pulled to change it)
+    other = {}
+    for r in correction_rows:
+        case = case_of(r["note"])
+        if case and case not in owned:
+            k = (r["sourceKey"].strip(), r["field"].strip())
+            if k in hand_corrections:
+                warnings.append(f"{case}: corrections.csv has a hand row for {k[0]} {k[1]}, "
+                                "the page's row is dropped")
+            else:
+                other[k] = case
+    for k in sorted(set(fixes) & set(other)):
+        warnings.append(f"{fixes.pop(k)[0]}: {other[k]}'s page row "
+                        f"already corrects {k[0]} {k[1]}, skipped")
+    shadowed = lambda r: (case_of(r["note"]) not in owned and bool(case_of(r["note"]))
+                          and (r["sourceKey"].strip(), r["field"].strip()) in hand_corrections)
+
+    replace_rows(REJECTED, "reason", owned, rejects, "reject", changes)
+    replace_rows(DISPLAY, "note", owned, titles, "display", changes)
+    replace_rows(CORRECTIONS, "note", owned, [row for _, row in fixes.values()], "zotero", changes,
+                 drop=shadowed)
     if splits:
         cols, rows = read(SPLITS)
         for r in rows:
@@ -213,7 +267,7 @@ def main(folder):
         follow.append("# a book whose ISBN changed can be retried as a residual harvest (sources/marc/README.md)")
     if "reject" in kinds:
         follow.append("make -C sources marc-prune")
-    if kinds & {"reject", "display", "split"}:
+    if kinds & {"reject", "display", "split", "zotero"}:
         follow.append("make all")
     if follow:
         print("\nThen run:\n  " + "\n  ".join(follow))

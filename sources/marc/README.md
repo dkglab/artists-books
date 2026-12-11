@@ -452,7 +452,12 @@ note with `[review-page <key>]`. A pull replaces those rows for every case in
 the folder, so it can be rerun, and a verdict changed on the page changes its
 rows. Hand rows are never touched, except the split-decision row of a `merge`
 case, which the verdict owns. A display-title verdict or a correction that a
-hand row already covers is skipped with a warning. An unsure verdict writes nothing and
+hand row already covers is skipped with a warning, and a hand row also drops an
+earlier page row for the same record and field. A verdict that doesn't fit its
+case is skipped and its earlier rows are kept. A reject whose record has neither
+a server nor an `001` writes no row and leaves the case open, since an empty
+pair would reject every record for the book; one with only one of them writes a
+row and warns that the empty half matches anything. An unsure verdict writes nothing and
 has its note printed. A verdict saved again as unsure clears the case's
 `verdict` and `note` in `match-review.csv` and removes its reject,
 display-title and correction rows, but leaves a `merge` case's split row as it was.
