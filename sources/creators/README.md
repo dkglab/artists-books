@@ -216,7 +216,7 @@ it, else by a `field:` key. The detail gives the anchored agent's `lc:` (or
 `viaf:`/`isni:`) key. Settle a pair with `merge,<key>,lc:<id>` when they are
 one person, or `distinct,<key>,lc:<id>` when they are not. Either way, the pair
 stops being reported. Corporate names aren't compared, and nor are two anchored
-agents, which the review page covers.
+agents. The pairs are on the review page too (below).
 
 ### The review page
 
@@ -229,6 +229,19 @@ page once it is settled. A merge settles it by leaving one agent, and so do
 `distinct` rows covering every remaining pair of its agents, as long as no
 Zotero credit of the name is still unplaced. "Can't tell" writes no row, so
 that name stays on the page.
+
+The page also carries the `possible-variant` pairs from `review.csv` (#243),
+labelled "possible name variant", since their names differ on purpose. Each
+pair is one case, `variant-<agentKey>`, the anchored record first and the
+local one last. A local agent with several anchored candidates gets one case
+per candidate, `variant-<agentKey>--<anchoredKey>`, so a verdict never compares
+two authority records with each other. They are answered like a name's, so
+"same person" writes a `merge` and "different" a `distinct`, and either makes
+`build.py` stop reporting the pair, which takes it off the page. A local agent
+that is already in a name case is left out until that case is settled, so it
+isn't asked about twice. A row whose key is empty (no `name:` or `field:` key
+names the agent alone) is matched to the agent by its label; rows that still
+can't be matched are counted as skipped in the script's summary line.
 
 The page also carries the Wikidata cases from `review.csv` (#187), with the
 ids that found each QID:

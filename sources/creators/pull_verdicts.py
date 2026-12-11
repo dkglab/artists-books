@@ -18,6 +18,9 @@ A decided verdict becomes:
     "Can't tell" are left out, so the case stays on the page);
   - `place` for each Zotero-only book: credited to the chosen record, or to
     nobody ("none").
+A possible-variant case (#243, id `variant-<agentKey>`: a local record
+whose name may be another form of an authority's) is answered and decided
+exactly as a name, so "same person" is a `merge` and "different" a `distinct`.
 A Wikidata case (#187) is decided the same way, with its own question:
   - `wikidata-shared` (one QID found for several records): the records are
     answered as above, and when they are more than one person, `owner` names
