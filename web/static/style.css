@@ -138,22 +138,6 @@ h3 { font-size: 1.25rem; margin: 2rem 0 1rem; }
 .book-grid-role { display: block; margin-top: .25rem; font-size: .8rem; font-style: italic; }
 
 
-/* Placeholder for books with no image (most of the collection). */
-.no-image {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  gap: .5rem;
-  border: 1px solid var(--rule);
-  padding: .5rem;
-  font-size: .8rem;
-  color: var(--muted);
-  width: 100%;
-  height: 100%;
-}
-
 /* --- Arrowed link lists ------------------------------------------------ */
 
 .chevron-list { list-style: none; padding: 0 0 0 2rem; margin: 0; }
@@ -170,6 +154,8 @@ h3 { font-size: 1.25rem; margin: 2rem 0 1rem; }
   padding: 2rem var(--gutter);
 }
 .record > * { min-width: 0; }
+/* Above both columns, so the metadata starts level with the title (#189). */
+.record > .back { grid-column: 1 / -1; justify-self: start; margin-bottom: 0; }
 @media (max-width: 800px) {
   :root { --gutter: 1rem; }
   .record { grid-template-columns: minmax(0, 1fr); }
@@ -191,7 +177,6 @@ h3 { font-size: 1.25rem; margin: 2rem 0 1rem; }
 .images img { max-height: 600px; width: auto; }
 .images figcaption { font-size: .875rem; color: var(--muted); }
 .images-hint { font-size: .875rem; color: var(--muted); margin: 0 0 .5rem; }
-.record .no-image { aspect-ratio: 2 / 3; max-width: 424px; font-size: 1.125rem; }
 
 .fields { margin: 0; }
 .fields dt { margin: 0; }
