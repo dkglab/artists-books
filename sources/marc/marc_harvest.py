@@ -1440,6 +1440,19 @@ def is_rejected(rejects, key, server, rec):
                for s, c in rejects.get(key, ()))
 
 
+def load_fallbacks(rejects, premerged, manual):
+    """{key: record} of the pre-keyed records that stand in for a key whose
+    harvested record is dropped: its --premerged record, else its manual one,
+    leaving out any the reject lists name. combine() merges them in the same
+    order; prune() and merge_archives.py put one in a dropped record's place."""
+    fallbacks = {}
+    for path in (premerged, manual):
+        for key, rec in read_keyed_records(path):
+            if not is_rejected(rejects, key, record_999(rec, "d"), rec):
+                fallbacks.setdefault(key, rec)  # premerged before manual
+    return fallbacks
+
+
 def prune(cfg):
     """Delete from the committed record directory every record the reject list
     names, or whose identifier hit doesn't carry the identifier, putting in its
@@ -1458,11 +1471,7 @@ def prune(cfg):
         sys.exit(f"--prune needs a record directory, not {out}")
     rejects = load_rejects(cfg["rejected"])
     ET.register_namespace("", MARC_NS)
-    fallbacks = {}
-    for path in (cfg.get("premerged"), cfg["manual"]):
-        for key, rec in read_keyed_records(path):
-            if not is_rejected(rejects, key, record_999(rec, "d"), rec):
-                fallbacks.setdefault(key, rec)  # premerged before manual
+    fallbacks = load_fallbacks(rejects, cfg.get("premerged"), cfg["manual"])
     removed, replaced = [], []
     for name, data in iter_record_files(out):
         rec = ET.fromstring(data).find(f"{{{MARC_NS}}}record")

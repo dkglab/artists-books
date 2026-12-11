@@ -155,7 +155,8 @@ python3 marc/residual_csv.py --csv artists-books.csv \
 python3 marc/marc_harvest.py --csv marc/harvest/residual-all.csv \
     --out marc/harvest/uwmad-residual.zip --servers uwmad
 python3 marc/merge_archives.py --base marc/artists-books-marc \
-    --add marc/harvest/uwmad-residual.zip --out marc/artists-books-marc
+    --add marc/harvest/uwmad-residual.zip --out marc/artists-books-marc \
+    --premerged marc/artists-books-held-marc.xml
 ```
 
 That pass took the committed records from **5,623 to 5,716** records (71.0% →
@@ -232,7 +233,8 @@ python3 marc/residual_csv.py --csv artists-books.csv \
 python3 marc/marc_harvest.py --csv marc/harvest/vsw-residual.csv \
     --out marc/harvest/vsw-ehive.zip --servers ehive
 python3 marc/merge_archives.py --base marc/artists-books-marc \
-    --add marc/harvest/vsw-ehive.zip --out marc/artists-books-marc
+    --add marc/harvest/vsw-ehive.zip --out marc/artists-books-marc \
+    --premerged marc/artists-books-held-marc.xml
 ```
 
 Probe the API directly (discovering paging, or reading a record's fields) with:
@@ -312,7 +314,8 @@ python3 measure_show_n.py harvest/artists-books-nyarc-candidates.jsonl
 ```sh
 # from sources/, after harvesting a residual into its own .zip:
 python3 marc/merge_archives.py --base marc/artists-books-marc \
-    --add marc/harvest/scad-residual.zip --out marc/artists-books-marc
+    --add marc/harvest/scad-residual.zip --out marc/artists-books-marc \
+    --premerged marc/artists-books-held-marc.xml
 ```
 
 ### Photographs of artworks are never the book (#145)
@@ -378,7 +381,10 @@ record from harvested, premerged and manual records alike.
 
 Both lists are read on every run, whatever `--csv` and `--out` name, so a
 residual run skips the rejects too, and `merge_archives.py` drops a listed
-record (or an unconfirmed identifier hit) from every store it merges.
+record (or an unconfirmed identifier hit) from every store it merges. A key
+left with no record gets its `--premerged` record, else its manual one (by
+default the `<stem>-manual.xml` beside `--out`), as `--combine` and `--prune`
+give it, so pass `--premerged` to a merge of the artists' books.
 
 To apply a new row to the committed directory, run
 `make -C sources marc-prune`. It deletes files (`marc_harvest.py --prune`):

@@ -19,7 +19,9 @@ a look before committing.
 
 A record the reject lists name (#261), or an identifier hit that doesn't carry
 its identifier, is left out of the merge whichever store it comes from, so a
-residual run can't bring back a record --prune removed.
+residual run can't bring back a record --prune removed. A key left with no
+record that way gets its --premerged record, else its manual one, as combine()
+and --prune give it.
 
 Output goes through marc_harvest.write_records, so record serialization is
 identical to what the harvester writes -- a merge that changes nothing produces
@@ -27,15 +29,17 @@ no git churn.
 
 Run (from sources/):
     python3 marc/merge_archives.py --base marc/artists-books-marc \
-        --add marc/harvest/scad-residual.zip --out marc/artists-books-marc
+        --add marc/harvest/scad-residual.zip --out marc/artists-books-marc \
+        --premerged marc/artists-books-held-marc.xml
 """
 import argparse
+import os
 import sys
 import xml.etree.ElementTree as ET
 
 from marc_harvest import (MARC_NS, REJECT_LISTS, identifier_confirmed,
-                          is_rejected, iter_record_files, load_rejects,
-                          record_999, record_key, write_records)
+                          is_rejected, iter_record_files, load_fallbacks,
+                          load_rejects, record_999, record_key, write_records)
 
 
 def read_archive(path):
@@ -50,17 +54,29 @@ def read_archive(path):
     return out
 
 
+def default_manual(out):
+    """The hand-supplied manual file beside a committed store, as make_cfg names
+    it: marc/artists-books-marc -> marc/artists-books-manual.xml."""
+    out = os.path.abspath(out.rstrip("/"))
+    stem = os.path.splitext(os.path.basename(out))[0]
+    if stem.endswith("-marc"):
+        stem = stem[:-len("-marc")]
+    return os.path.join(os.path.dirname(out), stem + "-manual.xml")
+
+
 def drop_unwanted(name, records, rejects):
     """Remove from `records` (in place) every record a reject list names (#261),
     or whose identifier hit doesn't carry that identifier: the same two rules
-    combine() and --prune apply."""
+    combine() and --prune apply. Returns the dropped records' keys."""
     dropped = sorted(
         entry for entry, rec in records.items()
         if is_rejected(rejects, record_key(rec), record_999(rec, "d"), rec)
         or not identifier_confirmed(rec, record_999(rec, "c"), record_999(rec, "b")))
+    keys = set()
     for entry in dropped:
-        del records[entry]
+        keys.add(record_key(records.pop(entry)))
         print(f"    {name}: drops {entry} (reject list, or identifier not in the record)")
+    return keys
 
 
 def main():
@@ -70,7 +86,13 @@ def main():
     ap.add_argument("--add", required=True, action="append",
                     help="store whose records to add (repeatable; later wins)")
     ap.add_argument("--out", required=True, help="output store: a directory, or a .zip (may equal --base)")
+    ap.add_argument("--premerged", help="pre-keyed MARCXML (as marc_harvest.py --premerged, "
+                    "e.g. marc/artists-books-held-marc.xml) to fall back on for a key "
+                    "whose record is dropped")
+    ap.add_argument("--manual", help="hand-supplied MARCXML to fall back on after --premerged "
+                    "(default: the <stem>-manual.xml beside --out)")
     args = ap.parse_args()
+    manual = args.manual or default_manual(args.out)
 
     # Each store is filtered before it is merged, not the union after: an add
     # store's rejected record would otherwise first overwrite the base's good
@@ -78,12 +100,12 @@ def main():
     rejects = load_rejects(REJECT_LISTS)
     merged = read_archive(args.base)
     print(f"{args.base}: {len(merged)} records")
-    drop_unwanted(args.base, merged, rejects)
+    dropped = drop_unwanted(args.base, merged, rejects)
 
     for path in args.add:
         add = read_archive(path)
         print(f"{path}: {len(add)} records")
-        drop_unwanted(path, add, rejects)
+        dropped |= drop_unwanted(path, add, rejects)
         clash = sorted(set(merged) & set(add))
         merged.update(add)
         print(f"{path}: {len(add)} kept, {len(clash)} already present")
@@ -91,6 +113,21 @@ def main():
             print(f"    overwrites {name}")
         if len(clash) > 20:
             print(f"    ... and {len(clash) - 20} more")
+
+    # A key whose every record was dropped gets its premerged, else its manual
+    # record, as combine() and --prune give it; without this the merge would
+    # leave it with no record at all. A fallback can be the dropped record
+    # itself (a premerged record that fails the identifier check): combine()
+    # doesn't check identifiers on pre-keyed records, so it is kept here too.
+    if dropped:
+        fallbacks = load_fallbacks(rejects, args.premerged, manual)
+        present = {record_key(rec) for rec in merged.values()}
+        for key in sorted(dropped - present):
+            if key in fallbacks:
+                merged[f"{key}.xml"] = fallbacks[key]
+                print(f"    {key}: replaced with its premerged/manual record")
+            else:
+                print(f"    {key}: no record left (no premerged or manual record)")
 
     # Every record is already in memory, so --out == --base is safe: a zip is
     # written whole, and a directory is built beside the target and swapped in.
