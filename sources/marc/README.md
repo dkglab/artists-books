@@ -290,13 +290,16 @@ any trailing numbers, Arabic or Roman, volume words or "book", as in "Untitled
 3", "Untitled (v.2)", "Untitled II" or "Untitled (Book)": the `GENERIC_TITLE`
 pattern) is judged by neither band (#193), and neither is a record whose title
 is generic, since "[Untitled poem]" clears the weak band against a bare
-"Untitled". The record's full title (245 `$a $b`) must be generic too, with the
-same numbers ("II" is 2, and a number in `$b`, "Untitled : 2", counts), and the
+"Untitled". The record's full title (245 `$a $b $n $p`) must be generic too, with the
+same numbers ("II" is 2, and a number in `$b` or the part number `$n`, "Untitled : 2" or
+"Untitled. $n v. 2", counts), and the
 record must name the CSV creator in a personal name (100/700; a corporate
 "Press" proves nothing): the surname, and the forename initial where both sides
 give one, so Sam Francis is not Michelle Francis. A "Jr."-style suffix on the
 CSV name is dropped and accents are folded, so "Hans Müller" is "Muller, Hans". It
-must **also** give a year within one of the CSV's, at any rank. A title with a real subtitle ("Untitled: after,
+must **also** give a year within one of the CSV's, at any rank. The record's year is the
+first 260/264 `$c` that gives one, else its 008 date1, and a decade on either side
+("199-?", 008 "199u") counts as its ten years; a Zotero "0199-00-00" is no year. A title with a real subtitle ("Untitled: after,
 after ; after all") is judged on the full title only: agreeing on "Untitled"
 does not open the weak band. A generic record title never matches a CSV title
 that names a work, subtitle included, however well the creator and year agree:

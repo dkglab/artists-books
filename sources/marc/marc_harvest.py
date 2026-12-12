@@ -433,12 +433,36 @@ def fold(s):
 
 
 def year_of(date):
-    """The first four-digit year in a CSV date, skipping Zotero's "0000" for an
-    unparsed date: "0000-00-00 c2012" is 2012, which the free text records."""
+    """The first four-digit year in a CSV date, skipping Zotero's zero-padded
+    stand-ins for a date it could not parse: "0000-00-00 c2012" is 2012, which
+    the free text records, and "0199-00-00 199-?" is no year at all (a decade,
+    which year_span reads)."""
     for m in re.finditer(r"\d{4}", date or ""):
-        if m.group(0) != "0000":
+        if not m.group(0).startswith("0"):
             return m.group(0)
     return None
+
+
+# A decade with its last digit unknown: "199-?", "[199-]", 008 "199u".
+DECADE = re.compile(r"(?<!\d)([12]\d\d)[-u?]")
+
+
+def year_span(text):
+    """(first, last) year a date allows: a year as itself (year_of), else a
+    decade such as "199-?" or 008's "199u" as 1990-1999. None for no date, or
+    one vaguer than a decade ("19--", "19uu")."""
+    year = year_of(text)
+    if year:
+        return int(year), int(year)
+    m = DECADE.search(text or "")
+    if m:
+        return int(m.group(1)) * 10, int(m.group(1)) * 10 + 9
+    return None
+
+
+def spans_agree(a, b, slack):
+    """True if two year spans (year_span) come within slack years of each other."""
+    return a[0] - slack <= b[1] and b[0] - slack <= a[1]
 
 
 # A real OCLC number in the Zotero url/extra columns, for the uwmad `oclc` key.
@@ -1657,11 +1681,35 @@ def names_creator(rec, creators):
     return False
 
 
+def generic_full_title(rec):
+    """A record's 245 $a $b $n $p, normalized, in field order. The generic
+    guard reads the part number and name too, which decode_record's title
+    leaves out: "Untitled. $n v. 2" is volume 2, not the plain "Untitled"."""
+    return norm(" ".join(_subfields(rec, "245", ("a", "b", "n", "p"))))
+
+
+def record_year_span(rec):
+    """The record's year span (year_span): the first 260/264 $c that gives
+    one, else the 008 date1 (bytes 7-10), which a record dated only there, or
+    with a $c such as "[19--?]", still carries."""
+    for tag in ("260", "264"):
+        for c in _subfields(rec, tag, ("c",)):
+            span = year_span(c)
+            if span:
+                return span
+    for cf in rec.findall(f"{{{MARC_NS}}}controlfield"):
+        if cf.get("tag") == "008":
+            return year_span((cf.text or "")[7:11])
+    return None
+
+
 def generic_title_ok(cfg, record, row):
     """For a CSV title or record title GENERIC_TITLE matches as a whole: True
-    if the CSV's full title and the record's full title (245 $a $b) are both
-    generic, with the same numbers (title_numbers), the record names a CSV
-    creator in a 100/700 (names_creator), and its year is within DEEP_YEAR_SLACK of the CSV's. A
+    if the CSV's full title and the record's full title (245 $a $b $n $p,
+    generic_full_title) are both generic, with the same numbers
+    (title_numbers), the record names a CSV creator in a 100/700
+    (names_creator), and its year span (record_year_span) comes within
+    DEEP_YEAR_SLACK of the CSV's (year_span, so a "199-?" date is the 1990s). A
     generic record never matches a CSV title that names a work, subtitle
     included: "Untitled" by Ruscha, 1963, is not *Twentysix gasoline stations*,
     nor "Untitled: after, after ; after all". Only personal names count: a
@@ -1671,18 +1719,19 @@ def generic_title_ok(cfg, record, row):
     rec = parse_record(cfg, record) if isinstance(record, bytes) else record
     if rec is None:
         return False
-    rtitle, _rmain, _rauthors, ryear = decode_record(cfg, rec)
+    rtitle = generic_full_title(rec)
     ctitle = norm(row.get("title") or "")
     if not (GENERIC_TITLE.match(ctitle) and GENERIC_TITLE.match(rtitle)):
         return False
     if title_numbers(rtitle) != title_numbers(ctitle):
         return False
-    cyear = year_of(row.get("date") or "")
-    if not (ryear and cyear):
+    rspan = record_year_span(rec)
+    cspan = year_span(row.get("date") or "")
+    if not (rspan and cspan):
         return False
     if not names_creator(rec, row.get("creators") or ""):
         return False
-    return abs(int(ryear) - int(cyear)) <= DEEP_YEAR_SLACK
+    return spans_agree(rspan, cspan, DEEP_YEAR_SLACK)
 
 
 def generic_record_title(cfg, record):
@@ -1748,10 +1797,12 @@ def verify_deep(cfg, record, row):
     rtitle, _rmain, _rauthors, ryear = decode_record(cfg, record)
     ctitle = norm(row.get("title") or "")
     cyear = year_of(row.get("date") or "")
+    if rtitle and ctitle and (GENERIC_TITLE.match(ctitle)
+                              or GENERIC_TITLE.match(rtitle)):
+        # The guard reads the year itself, from 008 and decades too.
+        return generic_title_ok(cfg, record, row)
     if not (rtitle and ctitle and ryear and cyear):
         return False
-    if GENERIC_TITLE.match(ctitle) or GENERIC_TITLE.match(rtitle):
-        return generic_title_ok(cfg, record, row)
     if difflib.SequenceMatcher(None, rtitle, ctitle).ratio() < TITLE_STRONG:
         return False
     return abs(int(ryear) - int(cyear)) <= DEEP_YEAR_SLACK
