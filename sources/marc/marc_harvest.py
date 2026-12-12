@@ -293,6 +293,54 @@ TITLE_WEAK      = 0.60
 TITLE_SHOW_N    = 10
 DEEP_YEAR_SLACK = 1
 
+# A main title that names no work (#193): every "Untitled" in the collection
+# title-matches every catalogue record called "Untitled" ("Untitled 2" clears
+# TITLE_STRONG against "untitled"), and a title-only SRU probe returns them in
+# any order. One Harvard record was accepted for 47 different books this way.
+# Matched against a normalized title, trailing numbers (Arabic or Roman), volume
+# words and "book" allowed ("Untitled 3", "Untitled, 9.03", "Untitled (v.2)",
+# "Untitled II", "Untitled (Book)"), so a numbered untitled book can't take
+# "Untitled 2" on the strong band either. For such a title the record's full
+# title (245 $a $b) must be generic too, with the same numbers (title_numbers:
+# "II" is 2), and the record
+# must name the CSV creator in a personal-name 100/700 (surname, and forename
+# initial where both sides give one) and agree on the year within
+# DEEP_YEAR_SLACK. The same holds when it is the *record's* title that is
+# generic, since "[Untitled poem]" clears the weak band against a bare
+# "Untitled". A CSV title with a real subtitle ("Untitled: after, after ; after
+# all") is judged on the full title alone, since its generic main title
+# corroborates nothing, and a generic record title never matches a CSV title
+# that names a work.
+# A Roman numeral up to 99 as a whole token. Kept short of d/m, so a word such
+# as "mix" or "dim" is not read as a number.
+ROMAN = r"(?=[ivxlc])(?:xc|xl|l?x{0,3})(?:ix|iv|v?i{0,3})"
+GENERIC_TITLE = re.compile(
+    r"^(untitled|sans titre|ohne titel|senza titolo|sin titulo|sin título|"
+    r"no title|without title|title)"
+    r"( (\d+|" + ROMAN + r"|v|vol|no|nr|pt|part|bd|t|book|books))*$")
+_ROMAN_TOKEN = re.compile(ROMAN + r"$")
+_ROMAN_VALUES = {"i": 1, "v": 5, "x": 10, "l": 50, "c": 100}
+VOLUME_WORDS = {"v", "vol", "no", "nr", "pt", "part", "bd", "t"}
+
+
+def title_numbers(title):
+    """The numbers in a normalized generic title, Roman numerals as integers,
+    so "untitled ii" and "untitled 2" agree. A "v" before another number is the
+    volume word ("v 2"), not five."""
+    toks = title.split()
+    out = []
+    for i, tok in enumerate(toks):
+        if tok.isdigit():
+            out.append(int(tok))
+        elif _ROMAN_TOKEN.match(tok):
+            nxt = toks[i + 1] if i + 1 < len(toks) else ""
+            if tok in VOLUME_WORDS and (nxt.isdigit() or _ROMAN_TOKEN.match(nxt)):
+                continue
+            vals = [_ROMAN_VALUES[c] for c in tok]
+            out.append(sum(-v if j + 1 < len(vals) and v < vals[j + 1] else v
+                           for j, v in enumerate(vals)))
+    return out
+
 
 def probe_depth(server, keytype, show_n=None):
     """Records to fetch for one probe. An explicit show_n (adjudicate_review's
@@ -357,19 +405,64 @@ def main_title(title):
     return norm((title or "").split(":")[0])
 
 
+# Generational suffixes, which a "Forenames Surname" creator may end in.
+NAME_SUFFIXES = {"jr", "sr", "ii", "iii", "iv"}
+
+
+def creator_words(creators):
+    """The primary creator's words from the CSV 'creators' column, less any
+    trailing generational suffix ("Sam Francis, Jr." -> Sam, Francis,)."""
+    toks = (creators or "").split(";")[0].split()
+    while len(toks) > 1 and norm(toks[-1]) in NAME_SUFFIXES:
+        toks.pop()
+    return toks
+
+
 def author_surname(creators):
-    """Surname of the primary creator from the CSV 'creators' column (last token),
-    for an author search key. Empty when there is no creator."""
-    if not creators:
-        return ""
-    first = creators.split(";")[0].strip()
-    toks = first.split()
+    """Surname of the primary creator from the CSV 'creators' column (last token
+    after any "Jr."-style suffix), for an author search key. Empty when there is
+    no creator."""
+    toks = creator_words(creators)
     return toks[-1] if toks else ""
 
 
+def fold(s):
+    """norm() with accents removed, for comparing names ("Müller" = "Muller")."""
+    s = unicodedata.normalize("NFKD", norm(s))
+    return "".join(c for c in s if not unicodedata.combining(c))
+
+
 def year_of(date):
-    m = re.search(r"\d{4}", date or "")
-    return m.group(0) if m else None
+    """The first four-digit year in a CSV date, skipping Zotero's zero-padded
+    stand-ins for a date it could not parse: "0000-00-00 c2012" is 2012, which
+    the free text records, and "0199-00-00 199-?" is no year at all (a decade,
+    which year_span reads)."""
+    for m in re.finditer(r"\d{4}", date or ""):
+        if not m.group(0).startswith("0"):
+            return m.group(0)
+    return None
+
+
+# A decade with its last digit unknown: "199-?", "[199-]", 008 "199u".
+DECADE = re.compile(r"(?<!\d)([12]\d\d)[-u?]")
+
+
+def year_span(text):
+    """(first, last) year a date allows: a year as itself (year_of), else a
+    decade such as "199-?" or 008's "199u" as 1990-1999. None for no date, or
+    one vaguer than a decade ("19--", "19uu")."""
+    year = year_of(text)
+    if year:
+        return int(year), int(year)
+    m = DECADE.search(text or "")
+    if m:
+        return int(m.group(1)) * 10, int(m.group(1)) * 10 + 9
+    return None
+
+
+def spans_agree(a, b, slack):
+    """True if two year spans (year_span) come within slack years of each other."""
+    return a[0] - slack <= b[1] and b[0] - slack <= a[1]
 
 
 # A real OCLC number in the Zotero url/extra columns, for the uwmad `oclc` key.
@@ -1457,10 +1550,11 @@ def load_fallbacks(rejects, premerged, manual):
 
 def prune(cfg):
     """Delete from the committed record directory every record the reject list
-    names, or whose identifier hit doesn't carry the identifier, putting in its
-    place the key's --premerged or manual record where it has one.
+    names, whose identifier hit doesn't carry the identifier, or whose title hit
+    on a generic title fails the #193 guard (generic_title_refused), putting in
+    its place the key's --premerged or manual record where it has one.
 
-    combine() applies the same two rules when it rebuilds the directory, but a
+    combine() applies the same three rules when it rebuilds the directory, but a
     rebuild needs the gitignored harvest state, and rebuilding from stale state
     loses records. prune() only touches the files it must, so it is the safe way
     to apply a new reject-list row to the committed directory. It falls back as
@@ -1474,6 +1568,7 @@ def prune(cfg):
     rejects = load_rejects(cfg["rejected"])
     ET.register_namespace("", MARC_NS)
     fallbacks = load_fallbacks(rejects, cfg.get("premerged"), cfg["manual"])
+    rowmap = {row_key(r): r for r in read_rows(cfg)}
     removed, replaced = [], []
     for name, data in iter_record_files(out):
         rec = ET.fromstring(data).find(f"{{{MARC_NS}}}record")
@@ -1484,6 +1579,8 @@ def prune(cfg):
             why = "on the reject list"
         elif not identifier_confirmed(rec, record_999(rec, "c"), record_999(rec, "b")):
             why = f"{record_999(rec, 'c')} {record_999(rec, 'b')} not in the record"
+        elif generic_title_refused(cfg, rec, rowmap.get(key), record_999(rec, "c")):
+            why = "generic title fails the #193 guard"
         else:
             continue
         path = os.path.join(out, name)
@@ -1533,6 +1630,127 @@ def decode_record(cfg, record):
     return title, main, authors, year
 
 
+def generic_main_title(row):
+    """True if the CSV row's main title names no work (GENERIC_TITLE, #193)."""
+    return bool(GENERIC_TITLE.match(main_title(row.get("title") or "")))
+
+
+def creator_names(creators):
+    """(surname, initial) for each creator in the CSV 'creators' column, folded
+    (fold). A name with a comma is "Surname, Forenames" ("Chen, Julie",
+    "Van der Zee, James"); one without is "Forenames Surname", its surname the
+    last word. A trailing "Jr."-style suffix is dropped first, so "Sam
+    Francis, Jr." is not read as surname "Sam Francis". The initial is empty
+    when the name gives no forename. Names with no surname are skipped."""
+    out = []
+    for name in (creators or "").split(";"):
+        toks = name.split()
+        while len(toks) > 1 and norm(toks[-1]) in NAME_SUFFIXES:
+            toks.pop()
+        name = " ".join(toks).strip(" ,")
+        if "," in name:
+            sur, _, fore = name.partition(",")
+        else:
+            *fore, sur = name.split() or [""]
+            fore = " ".join(fore)
+        sur, fore = fold(sur), fold(fore)
+        if sur:
+            out.append((sur, fore[:1]))
+    return out
+
+
+def names_creator(rec, creators):
+    """True if a personal-name 100/700 $a names any of the CSV's creators
+    (creator_names), not just the first: the artist is not always listed
+    first. The heading's surname part ("Surname, Forenames", or the whole
+    heading when there is no comma) must end in the CSV surname as words --
+    norm() splits "O'Keeffe" and "Smith-Jones", and "Van der Zee, James" ends
+    in "zee" -- and, where both sides give a forename, the initials agree. The
+    initial is what keeps Sam Francis off Michelle Francis's book, and Norman
+    Lewis off Perry Lewis's. Accents are folded on both sides (fold)."""
+    names = creator_names(creators)
+    for heading in _subfields(rec, "100", ("a",)) + _subfields(rec, "700", ("a",)):
+        sur, _, fore = heading.partition(",")
+        sur, fore = fold(sur), fold(fore)
+        for surname, initial in names:
+            if not re.search(rf"(^| ){re.escape(surname)}$", sur):
+                continue
+            if initial and fore and fore[0] != initial:
+                continue
+            return True
+    return False
+
+
+def generic_full_title(rec):
+    """A record's 245 $a $b $n $p, normalized, in field order. The generic
+    guard reads the part number and name too, which decode_record's title
+    leaves out: "Untitled. $n v. 2" is volume 2, not the plain "Untitled"."""
+    return norm(" ".join(_subfields(rec, "245", ("a", "b", "n", "p"))))
+
+
+def record_year_span(rec):
+    """The record's year span (year_span): the first 260/264 $c that gives
+    one, else the 008 date1 (bytes 7-10), which a record dated only there, or
+    with a $c such as "[19--?]", still carries."""
+    for tag in ("260", "264"):
+        for c in _subfields(rec, tag, ("c",)):
+            span = year_span(c)
+            if span:
+                return span
+    for cf in rec.findall(f"{{{MARC_NS}}}controlfield"):
+        if cf.get("tag") == "008":
+            return year_span((cf.text or "")[7:11])
+    return None
+
+
+def generic_title_ok(cfg, record, row):
+    """For a CSV title or record title GENERIC_TITLE matches as a whole: True
+    if the CSV's full title and the record's full title (245 $a $b $n $p,
+    generic_full_title) are both generic, with the same numbers
+    (title_numbers), the record names a CSV creator in a 100/700
+    (names_creator), and its year span (record_year_span) comes within
+    DEEP_YEAR_SLACK of the CSV's (year_span, so a "199-?" date is the 1990s). A
+    generic record never matches a CSV title that names a work, subtitle
+    included: "Untitled" by Ruscha, 1963, is not *Twentysix gasoline stations*,
+    nor "Untitled: after, after ; after all". Only personal names count: a
+    corporate "surname" such as "Press" matches unrelated records (see
+    verify_title). A side with no title, creator or year cannot corroborate, so
+    it fails."""
+    rec = parse_record(cfg, record) if isinstance(record, bytes) else record
+    if rec is None:
+        return False
+    rtitle = generic_full_title(rec)
+    ctitle = norm(row.get("title") or "")
+    if not (GENERIC_TITLE.match(ctitle) and GENERIC_TITLE.match(rtitle)):
+        return False
+    if title_numbers(rtitle) != title_numbers(ctitle):
+        return False
+    rspan = record_year_span(rec)
+    cspan = year_span(row.get("date") or "")
+    if not (rspan and cspan):
+        return False
+    if not names_creator(rec, row.get("creators") or ""):
+        return False
+    return spans_agree(rspan, cspan, DEEP_YEAR_SLACK)
+
+
+def generic_record_title(cfg, record):
+    """True if a record's full title names no work (GENERIC_TITLE, #193)."""
+    rec = parse_record(cfg, record) if isinstance(record, bytes) else record
+    return rec is not None and bool(GENERIC_TITLE.match(decode_record(cfg, rec)[0]))
+
+
+def generic_title_refused(cfg, rec, row, keytype):
+    """True if a title-keyed record fails verify_title where the CSV row's main
+    title or the record's title is generic. combine() and prune() drop such a
+    record, so one accepted before the #193 guard doesn't survive a rebuild.
+    Identifier hits and pre-keyed records are not judged by title, so they are
+    left alone."""
+    return (keytype in TITLE_KEYS and row is not None
+            and (generic_main_title(row) or generic_record_title(cfg, rec))
+            and not verify_title(cfg, rec, row))
+
+
 def verify_title(cfg, record, row):
     """True if a title-keyed record plausibly describes the CSV item.
 
@@ -1545,9 +1763,15 @@ def verify_title(cfg, record, row):
     cmain = main_title(row.get("title") or "")
     if not rtitle or not ctitle:
         return False
+    if GENERIC_TITLE.match(ctitle) or GENERIC_TITLE.match(rtitle):
+        return generic_title_ok(cfg, record, row)
     full = difflib.SequenceMatcher(None, rtitle, ctitle).ratio()
     if full >= TITLE_STRONG:
         return True
+    # A generic main title with a real subtitle: only the full title can tell
+    # two "Untitled: ..." works apart, so the main-title weak band is off.
+    if GENERIC_TITLE.match(cmain):
+        return False
     # Weak band: the publication year must corroborate. Main-title agreement
     # (CSV title vs record 245 $a sans subtitle) may satisfy the weak band -- this
     # reaches exhibition catalogs whose 245 carries a long subtitle the CSV omits
@@ -1573,6 +1797,10 @@ def verify_deep(cfg, record, row):
     rtitle, _rmain, _rauthors, ryear = decode_record(cfg, record)
     ctitle = norm(row.get("title") or "")
     cyear = year_of(row.get("date") or "")
+    if rtitle and ctitle and (GENERIC_TITLE.match(ctitle)
+                              or GENERIC_TITLE.match(rtitle)):
+        # The guard reads the year itself, from 008 and decades too.
+        return generic_title_ok(cfg, record, row)
     if not (rtitle and ctitle and ryear and cyear):
         return False
     if difflib.SequenceMatcher(None, rtitle, ctitle).ratio() < TITLE_STRONG:
@@ -1700,7 +1928,8 @@ def combine(cfg):
     harvested_keys = set()
     n_reproductions = 0
     rejects = load_rejects(cfg["rejected"])
-    n_rejected = n_harvest_rejected = n_unconfirmed = 0
+    n_rejected = n_harvest_rejected = n_unconfirmed = n_generic = 0
+    rowmap = {row_key(r): r for r in read_rows(cfg)}
     if records:
         # Manifest ok rows, in retrieval order, as (itemKey, server, keytype, value).
         # Current format is 5 cols (itemKey, server, keytype, value, status); tolerate
@@ -1740,6 +1969,11 @@ def combine(cfg):
             if not identifier_confirmed(rec, keytype, value):
                 root.remove(rec)
                 n_unconfirmed += 1
+                continue
+            # And a title hit on a generic title accepted before the #193 guard.
+            if generic_title_refused(cfg, rec, rowmap.get(key), keytype):
+                root.remove(rec)
+                n_generic += 1
                 continue
             harvested_keys.add(key)
             # Strip any pre-existing 999 the source catalogue stamped (999 is a
@@ -1781,7 +2015,8 @@ def combine(cfg):
     # per record, read by the construct queries via nested Folder -> XML
     # triplifiers. Diffable (a re-harvest that changes one record touches one file).
     n_archive, n_nokey = write_records(root.findall(f"{{{MARC_NS}}}record"), cfg["out"])
-    n_harvested = len(records) - n_reproductions - n_harvest_rejected - n_unconfirmed
+    n_harvested = (len(records) - n_reproductions - n_harvest_rejected
+                   - n_unconfirmed - n_generic)
     total = n_harvested + n_premerged + n_manual
     if n_reproductions:
         print(f"  dropped {n_reproductions} harvested records of artwork "
@@ -1789,6 +2024,9 @@ def combine(cfg):
     if n_rejected:
         print(f"  dropped {n_rejected} records on the reject list "
               f"({', '.join(os.path.basename(p) for p in cfg['rejected'])})", file=sys.stderr)
+    if n_generic:
+        print(f"  dropped {n_generic} title hits on a generic title that fail "
+              f"the #193 guard (generic_title_ok)", file=sys.stderr)
     if n_unconfirmed:
         print(f"  dropped {n_unconfirmed} identifier hits that don't carry "
               f"the identifier (identifier_confirmed)", file=sys.stderr)

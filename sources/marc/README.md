@@ -285,6 +285,31 @@ The thresholds themselves are unchanged. A deep acceptance is logged in
 audited. eHive opts out (`title_show_n: 5` = its `show_n`), because each of its
 candidates costs a full-record re-fetch.
 
+A title that names no work ("Untitled", "Sans titre", "Ohne Titel", …, with
+any trailing numbers, Arabic or Roman, volume words or "book", as in "Untitled
+3", "Untitled (v.2)", "Untitled II" or "Untitled (Book)": the `GENERIC_TITLE`
+pattern) is judged by neither band (#193), and neither is a record whose title
+is generic, since "[Untitled poem]" clears the weak band against a bare
+"Untitled". The record's full title (245 `$a $b $n $p`) must be generic too, with the
+same numbers ("II" is 2, and a number in `$b` or the part number `$n`, "Untitled : 2" or
+"Untitled. $n v. 2", counts), and the
+record must name the CSV creator in a personal name (100/700; a corporate
+"Press" proves nothing): the surname, and the forename initial where both sides
+give one, so Sam Francis is not Michelle Francis. A "Jr."-style suffix on the
+CSV name is dropped and accents are folded, so "Hans Müller" is "Muller, Hans". It
+must **also** give a year within one of the CSV's, at any rank. The record's year is the
+first 260/264 `$c` that gives one, else its 008 date1, and a decade on either side
+("199-?", 008 "199u") counts as its ten years; a Zotero "0199-00-00" is no year. A title with a real subtitle ("Untitled: after,
+after ; after all") is judged on the full title only: agreeing on "Untitled"
+does not open the weak band. A generic record title never matches a CSV title
+that names a work, subtitle included, however well the creator and year agree:
+Ruscha's "Untitled" of 1963 is not *Twentysix gasoline stations*. Without that guard one Harvard record,
+BlackMass Publishing's "Untitled 2" (2022), was accepted for 47 different
+untitled books, and those records are now in the reject list. `combine()` and
+`marc-prune` re-apply the guard to every title-keyed record, so a record
+accepted before it (Sam Francis's [Untitled] of 1963 on Michelle Francis's 2004
+book) is dropped on the next prune or rebuild without a reject row.
+
 The guard is there because a wider window fed to plain `verify_title` mostly
 *hurts*. Its strong band accepts on title alone. The deeper a query reaches into
 the 400 hits a title like "Sans titre" returns, the more **other works with the
@@ -381,7 +406,9 @@ record from harvested, premerged and manual records alike.
 
 Both lists are read on every run, whatever `--csv` and `--out` name, so a
 residual run skips the rejects too, and `merge_archives.py` drops a listed
-record (or an unconfirmed identifier hit) from every store it merges. A key
+record (or an unconfirmed identifier hit, or a generic-title hit that fails the
+#193 guard against the `--csv` row, by default the `<stem>.csv` beside `marc/`)
+from every store it merges. A key
 left with no record gets its `--premerged` record, else its manual one (by
 default the `<stem>-manual.xml` beside `--out`), as `--combine` and `--prune`
 give it, so pass `--premerged` to a merge of the artists' books.

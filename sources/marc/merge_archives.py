@@ -17,9 +17,11 @@ collisions are reported, since for a residual harvest (a run targeting only the
 books still missing MARC) the expected overlap is zero and anything else is worth
 a look before committing.
 
-A record the reject lists name (#261), or an identifier hit that doesn't carry
-its identifier, is left out of the merge whichever store it comes from, so a
-residual run can't bring back a record --prune removed. A key left with no
+A record the reject lists name (#261), an identifier hit that doesn't carry
+its identifier, or a title hit on a generic title that fails the #193 guard
+(generic_title_refused, judged against the --csv row), is left out of the merge
+whichever store it comes from, so a residual run can't bring back a record
+--prune removed. A key left with no
 record that way gets its --premerged record, else its manual one, as combine()
 and --prune give it.
 
@@ -37,9 +39,10 @@ import os
 import sys
 import xml.etree.ElementTree as ET
 
-from marc_harvest import (MARC_NS, REJECT_LISTS, identifier_confirmed,
-                          is_rejected, iter_record_files, load_fallbacks,
-                          load_rejects, record_999, record_key, write_records)
+from marc_harvest import (MARC_NS, REJECT_LISTS, generic_title_refused,
+                          identifier_confirmed, is_rejected, iter_record_files,
+                          load_fallbacks, load_rejects, make_cfg, read_rows,
+                          record_999, record_key, row_key, write_records)
 
 
 def read_archive(path):
@@ -64,18 +67,35 @@ def default_manual(out):
     return os.path.join(os.path.dirname(out), stem + "-manual.xml")
 
 
-def drop_unwanted(name, records, rejects):
+def default_csv(out):
+    """The canonical CSV a committed store is harvested from, as the Makefile
+    pairs them: marc/artists-books-marc -> artists-books.csv beside marc/."""
+    out = os.path.abspath(out.rstrip("/"))
+    stem = os.path.splitext(os.path.basename(out))[0]
+    if stem.endswith("-marc"):
+        stem = stem[:-len("-marc")]
+    return os.path.join(os.path.dirname(os.path.dirname(out)), stem + ".csv")
+
+
+def drop_unwanted(name, records, rejects, cfg, rowmap):
     """Remove from `records` (in place) every record a reject list names (#261),
-    or whose identifier hit doesn't carry that identifier: the same two rules
-    combine() and --prune apply. Returns the dropped records' keys."""
-    dropped = sorted(
-        entry for entry, rec in records.items()
-        if is_rejected(rejects, record_key(rec), record_999(rec, "d"), rec)
-        or not identifier_confirmed(rec, record_999(rec, "c"), record_999(rec, "b")))
+    whose identifier hit doesn't carry that identifier, or whose title hit on a
+    generic title fails the #193 guard: the same three rules combine() and
+    --prune apply. Returns the dropped records' keys."""
     keys = set()
-    for entry in dropped:
-        keys.add(record_key(records.pop(entry)))
-        print(f"    {name}: drops {entry} (reject list, or identifier not in the record)")
+    for entry, rec in sorted(records.items()):
+        key = record_key(rec)
+        if is_rejected(rejects, key, record_999(rec, "d"), rec):
+            why = "on the reject list"
+        elif not identifier_confirmed(rec, record_999(rec, "c"), record_999(rec, "b")):
+            why = "identifier not in the record"
+        elif generic_title_refused(cfg, rec, rowmap.get(key), record_999(rec, "c")):
+            why = "generic title fails the #193 guard"
+        else:
+            continue
+        del records[entry]
+        keys.add(key)
+        print(f"    {name}: drops {entry} ({why})")
     return keys
 
 
@@ -91,8 +111,16 @@ def main():
                     "whose record is dropped")
     ap.add_argument("--manual", help="hand-supplied MARCXML to fall back on after --premerged "
                     "(default: the <stem>-manual.xml beside --out)")
+    ap.add_argument("--csv", help="canonical CSV whose rows the #193 generic-title guard "
+                    "judges records against (default: the <stem>.csv beside marc/, "
+                    "e.g. artists-books.csv for marc/artists-books-marc)")
     args = ap.parse_args()
     manual = args.manual or default_manual(args.out)
+    csv_path = args.csv or default_csv(args.out)
+    if not os.path.isfile(csv_path):
+        sys.exit(f"no CSV for the #193 guard at {csv_path}; pass --csv")
+    cfg = make_cfg(csv_path, args.out)
+    rowmap = {row_key(r): r for r in read_rows(cfg)}
 
     # Each store is filtered before it is merged, not the union after: an add
     # store's rejected record would otherwise first overwrite the base's good
@@ -100,12 +128,12 @@ def main():
     rejects = load_rejects(REJECT_LISTS)
     merged = read_archive(args.base)
     print(f"{args.base}: {len(merged)} records")
-    dropped = drop_unwanted(args.base, merged, rejects)
+    dropped = drop_unwanted(args.base, merged, rejects, cfg, rowmap)
 
     for path in args.add:
         add = read_archive(path)
         print(f"{path}: {len(add)} records")
-        dropped |= drop_unwanted(path, add, rejects)
+        dropped |= drop_unwanted(path, add, rejects, cfg, rowmap)
         clash = sorted(set(merged) & set(add))
         merged.update(add)
         print(f"{path}: {len(add)} kept, {len(clash)} already present")
