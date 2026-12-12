@@ -1611,36 +1611,57 @@ def generic_main_title(row):
     return bool(GENERIC_TITLE.match(main_title(row.get("title") or "")))
 
 
+def creator_names(creators):
+    """(surname, initial) for each creator in the CSV 'creators' column, folded
+    (fold). A name with a comma is "Surname, Forenames" ("Chen, Julie",
+    "Van der Zee, James"); one without is "Forenames Surname", its surname the
+    last word. A trailing "Jr."-style suffix is dropped first, so "Sam
+    Francis, Jr." is not read as surname "Sam Francis". The initial is empty
+    when the name gives no forename. Names with no surname are skipped."""
+    out = []
+    for name in (creators or "").split(";"):
+        toks = name.split()
+        while len(toks) > 1 and norm(toks[-1]) in NAME_SUFFIXES:
+            toks.pop()
+        name = " ".join(toks).strip(" ,")
+        if "," in name:
+            sur, _, fore = name.partition(",")
+        else:
+            *fore, sur = name.split() or [""]
+            fore = " ".join(fore)
+        sur, fore = fold(sur), fold(fore)
+        if sur:
+            out.append((sur, fore[:1]))
+    return out
+
+
 def names_creator(rec, creators):
-    """True if a personal-name 100/700 $a names the CSV's first creator: its
-    surname part ("Surname, Forenames", or the whole heading when there is no
-    comma) ends in the CSV surname as words -- norm() splits "O'Keeffe" and
-    "Smith-Jones", and "Van der Zee, James" ends in "zee" -- and, where both
-    sides give a forename, the initials agree. The initial is what keeps Sam
-    Francis off Michelle Francis's book, and Norman Lewis off Perry Lewis's.
-    A "Jr."-style suffix is dropped from the CSV name, and accents are folded
-    on both sides (fold)."""
-    words = creator_words(creators)
-    surname = fold(author_surname(creators))
-    if not surname:
-        return False
-    initial = fold(words[0])[:1] if len(words) > 1 else ""
+    """True if a personal-name 100/700 $a names any of the CSV's creators
+    (creator_names), not just the first: the artist is not always listed
+    first. The heading's surname part ("Surname, Forenames", or the whole
+    heading when there is no comma) must end in the CSV surname as words --
+    norm() splits "O'Keeffe" and "Smith-Jones", and "Van der Zee, James" ends
+    in "zee" -- and, where both sides give a forename, the initials agree. The
+    initial is what keeps Sam Francis off Michelle Francis's book, and Norman
+    Lewis off Perry Lewis's. Accents are folded on both sides (fold)."""
+    names = creator_names(creators)
     for heading in _subfields(rec, "100", ("a",)) + _subfields(rec, "700", ("a",)):
         sur, _, fore = heading.partition(",")
         sur, fore = fold(sur), fold(fore)
-        if not re.search(rf"(^| ){re.escape(surname)}$", sur):
-            continue
-        if initial and fore and fore[0] != initial:
-            continue
-        return True
+        for surname, initial in names:
+            if not re.search(rf"(^| ){re.escape(surname)}$", sur):
+                continue
+            if initial and fore and fore[0] != initial:
+                continue
+            return True
     return False
 
 
 def generic_title_ok(cfg, record, row):
     """For a CSV title or record title GENERIC_TITLE matches as a whole: True
     if the CSV's full title and the record's full title (245 $a $b) are both
-    generic, with the same numbers (title_numbers), the record names the CSV creator in a 100/700
-    (names_creator), and its year is within DEEP_YEAR_SLACK of the CSV's. A
+    generic, with the same numbers (title_numbers), the record names a CSV
+    creator in a 100/700 (names_creator), and its year is within DEEP_YEAR_SLACK of the CSV's. A
     generic record never matches a CSV title that names a work, subtitle
     included: "Untitled" by Ruscha, 1963, is not *Twentysix gasoline stations*,
     nor "Untitled: after, after ; after all". Only personal names count: a
