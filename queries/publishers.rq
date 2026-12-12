@@ -1,0 +1,57 @@
+PREFIX xyz: <http://sparql.xyz/facade-x/data/>
+PREFIX fx: <http://sparql.xyz/facade-x/ns/>
+PREFIX fxe: <http://sparql.xyz/facade-x/engine/>
+PREFIX ab: <https://dkglab.github.io/ns/artists-books/>
+PREFIX bf: <http://id.loc.gov/ontologies/bibframe/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+
+# The publishers (#197): a bf:agent on every bf:Publication whose publisher
+# credit (bflc:simpleAgent, from publications.rq) has been resolved to an
+# agent. The literal stays as catalogued; this only adds the entity.
+#
+# The resolution is done in Python, by sources/publishers/build.py, into the
+# join table sources/publishers/publishers.csv: one row per credit, the
+# credit being one publisher of a publication group's simpleAgent (a "; "
+# list names several). The table is mined from graph/publications.ttl itself
+# (sources/publishers/mine.py), so this is a plain CSV-to-RDF transform and
+# publications.rq needn't know about it. The top-level Makefile checks the
+# table against the graph before this runs.
+#
+# An agent is one of three kinds, by its URI:
+#   - a creator agent from sources/creators/agents.csv (a press credited in
+#     a 710 as well, or a book's own artist as its publisher), with the very
+#     label and key that artists-books.rq gives it, so the triples merge;
+#   - a Wikidata entity, for a publisher reconciled there;
+#   - an ab:publisher/<slug>, minted for the rest.
+# A creator agent with a Wikidata QID carries it as owl:sameAs, as the
+# creator queries emit it; a Wikidata entity needs none.
+CONSTRUCT {
+  ?publication bf:agent ?agent .
+  ?agent a bf:Agent ;
+    rdfs:label ?label ;
+    ab:agentKey ?agentKey ;
+    owl:sameAs ?sameAs .
+}
+WHERE {
+  SERVICE <x-sparql-anything:> {
+    fxe:properties
+      fxe:location "sources/publishers/publishers.csv" ;
+      fxe:csv.headers "true" ;
+      fxe:csv.null-string "" ;
+      .
+    ?row xyz:canonicalKey ?canonical_key ;
+         xyz:group ?group ;
+         xyz:agentUri ?agent_uri ;
+         xyz:agentKey ?agentKey ;
+         xyz:label ?label .
+    OPTIONAL { ?row xyz:wikidata ?qid }
+  }
+  BIND(IF(?group = "1",
+          fx:entity(ab:, "work/", ?canonical_key, "/publication"),
+          fx:entity(ab:, "work/", ?canonical_key, "/publication/", ?group))
+       AS ?publication)
+  BIND(IRI(?agent_uri) AS ?agent)
+  BIND(IRI(CONCAT("http://www.wikidata.org/entity/", ?qid)) AS ?wd)
+  BIND(IF(BOUND(?qid) && ?wd != ?agent, ?wd, ?unbound) AS ?sameAs)
+}

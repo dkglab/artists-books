@@ -8,7 +8,7 @@ START_FUSEKI ?= true
 .DELETE_ON_ERROR:
 .DEFAULT_GOAL := all
 
-all: graph/artists-books.ttl graph/reference-works.ttl graph/publications.ttl graph/sort-keys.ttl web/site/index.html
+all: graph/artists-books.ttl graph/reference-works.ttl graph/publications.ttl graph/publishers.ttl graph/sort-keys.ttl web/site/index.html
 
 clean:
 	rm -rf graph site .snowman web/site web/.snowman
@@ -109,6 +109,29 @@ sources/marc/reference-works-marc \
 $(wildcard sources/marc/artists-books-marc/*.xml) \
 $(wildcard sources/marc/reference-works-marc/*.xml)
 
+# The publishers (#197): a bf:agent on each publication, from the join table
+# sources/publishers/publishers.csv, which sources/publishers/build.py resolves
+# from the credits mined out of graph/publications.ttl itself. That table is
+# committed and rebuilt by sources/Makefile (GNU Make >= 4.3), not here, so
+# before this graph is built, mine.py --check re-reads the publication graph
+# (~8 s) and fails if the table no longer has exactly its credits, or names a
+# creator agent as agents.csv no longer does. A stale table would otherwise
+# drop new publishers silently, or give a relabelled agent two labels.
+graph/publishers.ttl: \
+sources/publishers/publishers.csv \
+graph/.publishers-checked
+
+graph/.publishers-checked: \
+sources/publishers/publishers.csv \
+sources/publishers/mine.py \
+sources/creators/agents.csv \
+sources/artists-books.csv \
+graph/publications.ttl \
+| tools/jena/bin/riot
+	@mkdir -p graph
+	python3 sources/publishers/mine.py --check
+	@touch $@
+
 # agents.csv is joined on each creator field's position in its record (#184),
 # and a re-harvest shifts positions. A stale agents.csv doesn't fail to join: a
 # shifted position can match another field with the same tag and credit the
@@ -136,6 +159,7 @@ SORT_KEY_INPUTS := \
 graph/artists-books.ttl \
 graph/reference-works.ttl \
 graph/publications.ttl \
+graph/publishers.ttl \
 sources/citations.ttl \
 sources/construction-methods.ttl \
 sources/subject-terms.ttl \

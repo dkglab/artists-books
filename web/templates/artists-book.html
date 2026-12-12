@@ -48,9 +48,11 @@
   <dd>{{ template "creator-links" . }}</dd>
   {{ end }}
 
-  {{ with .publisher }}
+  {{- /* The publisher, linked to its page (#197): publisherToken is bound
+         exactly when the work has one publication group with a publisher. */}}
+  {{ with .publisherToken }}
   <dt>Publisher</dt>
-  <dd>{{ . }}</dd>
+  <dd>{{ template "publisher-links" . }}</dd>
   {{ end }}
 
   {{ with .place }}
@@ -60,10 +62,10 @@
 
   {{- /* Co-published from several places (#196): one "place: publisher"
          line per group, so each publisher stays with its place. */}}
-  {{- with .imprints }}
+  {{- with .imprintTokens }}
   <dt>Imprint</dt>
-  {{ range (split . "\n") }}<dd>{{ . }}</dd>
-  {{ end }}
+  {{ range (split . "\n") }}{{ if ne . "\t\t\t" }}<dd>{{ template "publisher-links" . }}</dd>
+  {{ end }}{{ end }}
   {{- end }}
 
   {{ with .date }}

@@ -32,11 +32,14 @@ flowchart TD
     abg --> abttl["graph/artists-books.ttl<br/>+ SKOS schemes"]
     refg --> refttl["graph/reference-works.ttl"]
     pubg --> pubttl["graph/publications.ttl"]
+    pubttl --> pubag{{"Resolve publishers<br/>(publishers/build.py)"}}
+    pubag --> publttl["graph/publishers.ttl"]
     cit --> citttl["sources/citations.ttl"]
 
     abttl --> web{{"④ Generate website"}}
     refttl --> web
     pubttl --> web
+    publttl --> web
     citttl --> web
     web --> site["Static HTML website (web/site/)<br/>cross-linked by citations"]
 
@@ -195,6 +198,45 @@ and its `bf:Publication` node — is built by its own query,
 Zotero fallback are written once rather than in each construct query. A work co-published from several places gets one `bf:Publication` per
 place/publisher group (#196).
 
+### Publishers
+
+The `bflc:simpleAgent` literals stay as catalogued. The publisher authority
+(#197, `sources/publishers/`, see its README) gives each credit a `bf:agent`.
+It reads the credits back out of `graph/publications.ttl`, so its names are
+exactly what `publications.rq` emits, and writes the join table
+`publishers.csv` that `queries/publishers.rq` turns into
+`graph/publishers.ttl`. Like the creator authority it is
+mine → reconcile → decide → build, and it reuses the creator agents where a
+press is also credited in a 710, or a book's artist is its own publisher.
+
+```mermaid
+flowchart TD
+    pubttl["graph/publications.ttl"]
+    agents["creators/agents.csv<br/>(see ①)"]
+    wd[("Wikidata<br/>(WDQS)")]
+
+    pubttl -->|"publishers/mine.py"| pocc["publishers/occurrences.csv<br/>(one row per publisher credit)"]
+    pocc --> pbuild{{"publishers/build.py<br/>(cluster · reuse creator agents · Wikidata)"}}
+    agents --> pbuild
+    wd -->|"publishers/wikidata.py<br/>(frozen, resumable)"| pwd["publishers/wikidata.csv"]
+    pwd --> pbuild
+    pdec["publishers/decisions.csv<br/>(hand-curated: merge / move / agent / wikidata / label)"] --> pbuild
+    pbuild --> ptab["publishers/publishers.csv<br/>(join table)"]
+    pbuild -.->|"declined cases"| prev["publishers/review.csv<br/>(generated — for review)"]
+    prev -.->|"curator reviews & edits"| pdec
+    ptab --> prq{{"publishers.rq<br/>(SPARQL-Anything CONSTRUCT)"}}
+    prq --> publttl["graph/publishers.ttl"]
+
+    classDef input fill:#e8f0fe,stroke:#4285f4,stroke-width:2px;
+    classDef output fill:#e6f4ea,stroke:#34a853,stroke-width:2px;
+    classDef curation fill:#fef7e0,stroke:#f9ab00,stroke-width:2px;
+    classDef review fill:#f1f3f4,stroke:#9aa0a6,stroke-width:1px,stroke-dasharray:4 3;
+    class wd input;
+    class pdec curation;
+    class prev review;
+    class publttl output;
+```
+
 `*` `reference-works-marc/` is read only for the creators (every 1xx/7xx
 field with its roles, as for the books — #40 — their identity looked up in the
 shared `creators/agents.csv`, #170) and the OCLC
@@ -243,26 +285,28 @@ flowchart TD
     abttl["graph/artists-books.ttl"]
     refttl["graph/reference-works.ttl"]
     pubttl["graph/publications.ttl"]
+    publttl["graph/publishers.ttl"]
     citttl["sources/citations.ttl"]
     cmttl["sources/construction-methods.ttl"]
     smttl["sources/subject-terms.ttl"]
     ivttl["sources/image-view-types.ttl"]
-    abttl & refttl & pubttl & citttl & cmttl & smttl & ivttl -.-> sortrq
+    abttl & refttl & pubttl & publttl & citttl & cmttl & smttl & ivttl -.-> sortrq
 
     abttl --> fuseki[["Apache Fuseki<br/>(SPARQL endpoint)"]]
     refttl --> fuseki
     pubttl --> fuseki
+    publttl --> fuseki
     citttl -->|"loaded as-is (no query)"| fuseki
     cmttl -->|"loaded as-is (no query)"| fuseki
     smttl -->|"loaded as-is (no query)"| fuseki
     ivttl -->|"loaded as-is (no query)"| fuseki
-    sortrq{{"sort-keys.rq<br/>(arq CONSTRUCT over the seven files)"}} --> sortttl["graph/sort-keys.ttl"]
+    sortrq{{"sort-keys.rq<br/>(arq CONSTRUCT over the eight files)"}} --> sortttl["graph/sort-keys.ttl"]
     sortttl --> fuseki
 
     fuseki --> snowman{{"Snowman<br/>(SELECT queries + Go templates)"}}
     selects["web/queries/*.rq"] --> snowman
     templates["web/templates/*.html"] --> snowman
-    snowman --> site["Static HTML website (web/site/)<br/>book index + pages · reference index + pages<br/>cross-linked by citations"]
+    snowman --> site["Static HTML website (web/site/)<br/>book index + pages · reference index + pages<br/>creator and publisher pages<br/>cross-linked by citations"]
 
     classDef output fill:#e6f4ea,stroke:#34a853,stroke-width:2px;
     class site output;

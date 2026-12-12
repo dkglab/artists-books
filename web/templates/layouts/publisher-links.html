@@ -1,0 +1,30 @@
+{{/* A publication group's publisher on the book and reference detail pages,
+     linked to its /publisher/ page (#197). Expects one token from
+     artists-books.rq / references.rq:
+       prefix <TAB> publisher <TAB> agentKeys <TAB> agentLabels
+     The prefix is the group's "place: " on an Imprint line, and empty for the
+     Publisher row. The publisher is the group's bflc:simpleAgent as
+     catalogued (several names "; "-joined). The keys are space-separated and
+     the labels U+001F-separated, in the same order. The graph says which
+     agents a group has, not which name is which agent, so the catalogued
+     string is linked as a whole only when it names one publisher and has one
+     agent. When there is one agent per name, the agents' own links replace
+     it; otherwise it is shown as it is, its agents' links after it. */}}
+{{ define "publisher-links" }}
+{{- $f := split . "\t" }}
+{{- $name := index $f 1 }}
+{{- index $f 0 }}
+{{- if eq (index $f 2) "" }}{{ $name }}
+{{- else }}
+{{- $keys := split (index $f 2) " " }}
+{{- $labels := split (index $f 3) "\x1f" }}
+{{- $n := len (split $name ";") }}
+{{- if and (eq $n 1) (eq (len $keys) 1) }}<a href="/publisher/{{ index $keys 0 }}">{{ $name }}</a>
+{{- else if eq $n (len $keys) }}
+{{- range $i, $k := $keys }}{{ if $i }}; {{ end }}<a href="/publisher/{{ $k }}">{{ index $labels $i }}</a>{{ end }}
+{{- else }}{{ $name }} (
+{{- range $i, $k := $keys }}{{ if $i }}; {{ end }}<a href="/publisher/{{ $k }}">{{ index $labels $i }}</a>{{ end -}}
+)
+{{- end }}
+{{- end }}
+{{- end }}

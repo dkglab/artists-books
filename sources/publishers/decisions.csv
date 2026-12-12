@@ -1,0 +1,37 @@
+action,a,b,note
+merge,name:visualstudiesworshop,name:visualstudiesworkshop,typo
+move,field:book:LR83XJ7L:1:1,name:visualstudiesworkshop,"The Loft Press at Visual Studies Workshop: the issue (#197) counts it among VSW's forms"
+move,field:book:ALZLVYLR:1:2,name:visualstudiesworkshop,"Distributed by the Book Bus, Visual Studies Workshop: the Book Bus was VSW's distribution arm"
+move,field:book:W4JPSXBU:1:2,name:visualstudiesworkshop,Printed at the Visual Studies Workshop : Distributed by the Book Bus
+move,field:book:65Z6PHNR:1:1,name:islandcinemaresources name:visualstudiesworkshop,two co-publishers in one $b
+label,name:islandcinemaresources,Island Cinema Resources,
+move,field:book:6LFE7IHP:1:1,name:granary name:visualstudiesworkshop,"Granary Books, in association with Visual Studies Workshop"
+move,field:book:HVTMEX5V:1:1,name:granary name:druckwerk,Granary and Druckwerk
+merge,name:atlantacollegeart30309,name:atlantacollegeart,a ZIP code run on
+merge,name:hmayer,name:hansjorgmayer,Edition Hansjörg Mayer
+merge,name:mayer,name:hansjorgmayer,"Edition Hansjörg Mayer (Stuttgart, Reykjavik, Hellnar/Köln: Dieter Roth's publisher)"
+merge,name:hjmayer,name:hansjorgmayer,Edition Hansjörg Mayer
+merge,name:hansjorgmeyer,name:hansjorgmayer,typo
+merge,name:reykjavikhansjorgmayer,name:hansjorgmayer,the place run into the name
+merge,name:koenig,name:konig,"Walther König (Koenig Books, London)"
+merge,name:konigwalther,name:konig,Walther König
+merge,name:wkonig,name:konig,Walther König
+merge,name:konigbros,name:gebrkonig,"Gebr. König, the König brothers' Cologne firm, which has its own Wikidata item"
+merge,name:waltherkonig,name:konig,"Walther König: Verlag der Buchhandlung Walther König"
+merge,name:pintedmatter,name:printedmatter,typo
+merge,name:printedmatters,name:printedmatter,typo
+merge,name:mutiples,name:multiples,typo
+merge,name:wildhawthorne,name:wildhawthorn,typo
+merge,name:webproductions,name:weproductions,typo
+merge,name:artmetrople,name:artmetropole,typo
+move,field:book:4T6JN287:1:1,name:hansjorgmayer name:eatonhouse,two publishers in one $b
+merge,name:derbuchhandlungwaltherkonig,name:konig,Verlag der Buchhandlung Walther König
+merge,name:buchhandlungwaltherkonig,name:konig,Verlag der Buchhandlung Walther König
+merge,name:dbuchhkonig,name:konig,"Verl. d. Buchh. König, abbreviated"
+wikidata,name:appel,Q1179733,"De Appel, Amsterdam"
+wikidata,name:arnolfini,Q4795363,"Arnolfini, Bristol"
+wikidata,name:deichtorhallen,Q1183156,Deichtorhallen Hamburg
+wikidata,name:vleeshal,Q597597,"De Vleeshal, Middelburg"
+merge,name:deappel,name:appel,De Appel
+merge,name:appelfoundation,name:appel,De Appel
+merge,name:foundationdeappel,name:appel,De Appel
