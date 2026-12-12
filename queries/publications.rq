@@ -253,8 +253,8 @@ WHERE {
             # (publisher only) a trailing "." unless it ends an abbreviation.
             # Words of under four letters ("Ed.", "Co.") are never stripped.
             # Longer ones ("Publ.", "Univ.") are listed. Before that, a $b
-            # that runs on into the $c ("Cranky Pants Press, c1999") loses
-            # the year (#194). A place keeps its
+            # that runs on into the $c ("Cranky Pants Press, c1999", "Ice
+            # House Press 1995.") loses the year (#194). A place keeps its
             # trailing ".": it is nearly always abbreviated ("Calif.", "N.Y.").
             # A place that opens with a placeholder is a whole statement
             # pasted into one $a ("s. l. : s. n., 1979.") and is dropped too.
@@ -313,7 +313,7 @@ WHERE {
                      "^[\\s:;,]+|[\\s:;,/]+$", "")
                    AS ?g_clean)
               BIND(IF(?g_code = "b",
-                      REPLACE(REPLACE(?g_clean, "(,\\s*[c©]?[0-9]{4}\\??)+\\.?$", ""), "(?i)(\\b(?!publ|corp|assoc|dept|univ|bros|verl|inst|internat|intl|natl|soc)\\w{4,})\\.$", "$1"),
+                      REPLACE(REPLACE(?g_clean, "((,\\s*|\\s+)(ca\\.\\s*|[c©])?[0-9]{4}\\??)+\\.?$", ""), "(?i)(\\b(?!publ|corp|assoc|dept|univ|bros|verl|inst|internat|intl|natl|soc)\\w{4,})\\.$", "$1"),
                       ?g_clean)
                    AS ?g_val)
               FILTER(?g_val != "")
@@ -430,17 +430,19 @@ WHERE {
   # Philadelphia, PA", "[s.n.] : Borowsky Center") is removed with its
   # separator, so the rest survives. A placeholder must be a whole part: in
   # "S.L. McCarney" or "RM Verlag, S.L." the letters are a name and a company
-  # form. A publisher also loses the year a pasted 260 $b ... $c leaves on its
-  # end (", c1999", ", 2010, ©2009"). A value that is then empty or only a
+  # form. A publisher first loses the year a pasted 260 $b ... $c leaves on its
+  # end, after a comma or a space and bracketed or not (", c1999", ", 2010,
+  # ©2009", " 1995.", " [1982]", " [ca. 1970?]"), so the bracket rule below
+  # doesn't turn it into "(1982)". A value that is then empty or only a
   # placeholder is dropped. Whole pasted publication statements and values in
   # the wrong field are corrected by hand in sources/zotero/corrections.csv.
   BIND("(?i)(^|[;:])\\s*\\[?\\s*(s\\.\\s*[ln]\\.?|sine (nomine|loco)|place of publication not identified|publisher (name )?not identified|unk?n?own)\\s*\\]?\\s*(?=[;:]|$)" AS ?placeholder_part)
   BIND(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(?zotero_publisher,
+         "((,\\s*|\\s+)\\[?(ca\\.\\s*|[c©])?[0-9]{4}\\??\\]?)+\\.?\\]?$", ""),
          "\\[?\\b(u\\.\\s*a|et al|etc)\\.\\]?", ""),
          ?placeholder_part, "$1"),
          "([^\\s\\[\\];:,]) \\[([^\\[\\]]+)(\\]|$)", "$1 ($2)"),
          "[\\[\\]]", ""),
-         "(,\\s*[c©]?[0-9]{4}\\??)+\\.?$", ""),
          "^[\\s:;,]+|[\\s:;,/]+$", "")
        AS ?zotero_publisher_c)
   BIND(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(?zotero_place,
