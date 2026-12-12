@@ -205,7 +205,8 @@ WHERE {
               BIND(CONCAT(COALESCE(STR(?pl), ""), IF(BOUND(?pl) && BOUND(?pb), ": ", ""), "\t",
                           COALESCE(STR(?pb), ""), "\t",
                           COALESCE(?agentKeys, ""), "\t",
-                          COALESCE(?agentLabels, "")) AS ?partToken)
+                          COALESCE(?agentLabels, ""), "\t",
+                          IF(EXISTS { ?pub ab:agentPerName true }, "y", "")) AS ?partToken)
             }
             ORDER BY ?reference ?n
           }

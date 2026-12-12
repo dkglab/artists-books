@@ -10,7 +10,8 @@ sources/publishers/decisions.csv, and writes
                   credit (source, canonicalKey, group, position, name) with the
                   agent it resolves to (agentKey, agentUri, label, wikidata)
                   and how (basis). A credit with no agent has the agent
-                  columns empty.
+                  columns empty. perName is y on every row of a publication
+                  group whose names each resolved to one agent of their own.
   authority.csv   one row per publisher agent, for reading and review
   review.csv      what the rules declined to decide
 
@@ -254,6 +255,20 @@ def main():
     uf = UnionFind()
     for a, b in merges:
         uf.union(a, b)
+    # After a merge any of a cluster's keys names it, but a cluster is filed
+    # under its root key, so a label or QID decision is filed there too. Two
+    # differing decisions on one cluster are a conflict, left for review.
+    for dec, act in ((label_dec, "label"), (wd_dec, "wikidata")):
+        rooted = {}
+        for k, v in dec.items():
+            r = uf.find(k)
+            if r in rooted and rooted[r] != v:
+                review.append({"kind": "conflicting-decision", "key": f"name:{r}",
+                               "detail": f"{act}: {rooted[r]!r} / {v!r}"})
+                continue
+            rooted[r] = v
+        dec.clear()
+        dec.update(rooted)
     out = []           # (credit, agentKey or None, basis)
     clusters = collections.defaultdict(list)
     for o in occ:
@@ -432,9 +447,21 @@ def main():
             a = agents[agent]
             agent = {"agentKey": agent, "agentUri": a["agentUri"], "label": a["label"], "wikidata": a["wikidata"]}
         rows.append({**o, **(agent or {}), "basis": basis})
+    # A group whose every name resolved to exactly one agent, each a
+    # different one, so that its agents can stand in for its names on a page
+    # (layouts/publisher-links.html). Counting names and agents is not
+    # enough: a self credit ("The artists") can take two agents while another
+    # name takes none.
+    by_group = collections.defaultdict(lambda: collections.defaultdict(set))
+    for r in rows:
+        by_group[(r["source"], r["canonicalKey"], r["group"])][r["position"]].add(r.get("agentKey", ""))
+    for r in rows:
+        pos = by_group[(r["source"], r["canonicalKey"], r["group"])]
+        keys = [next(iter(v)) for v in pos.values() if len(v) == 1]
+        r["perName"] = "y" if len(keys) == len(pos) and all(keys) and len(set(keys)) == len(keys) else ""
     rows.sort(key=lambda r: (r["source"], r["canonicalKey"], int(r["group"]), int(r["position"]), r.get("agentKey", "")))
     write(f"{D}/publishers.csv", ["source", "canonicalKey", "group", "position", "name",
-                                   "agentKey", "agentUri", "label", "wikidata", "basis"], rows)
+                                   "agentKey", "agentUri", "label", "wikidata", "basis", "perName"], rows)
     write(f"{D}/authority.csv", ["agentKey", "agentUri", "label", "wikidata", "basis", "clusterKey",
                                   "search", "works", "credits", "variants"],
           sorted(authority, key=lambda r: (-r["credits"], r["clusterKey"])))

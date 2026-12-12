@@ -67,7 +67,7 @@ graph can't read it.
 
 Build `graph/publications.ttl` first (top-level `make graph/publications.ttl`).
 After it changes, rebuild with
-`make -C sources -B publishers/occurrences.csv publishers/publishers.csv`.
+`make -C sources publishers-rebuild`.
 The top-level build runs `mine.py --check` before `graph/publishers.ttl`. It
 fails if `publishers.csv` no longer has exactly the graph's credits, or names
 a creator agent with a URI, key or label `agents.csv` no longer gives it.

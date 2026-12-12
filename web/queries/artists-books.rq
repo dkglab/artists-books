@@ -219,9 +219,10 @@ WHERE {
                           COALESCE(STR(?pb), "")) AS ?part)
               BIND(COALESCE(xsd:integer(STRAFTER(STR(?pub), "/publication/")), 1) AS ?n)
               # The group's publishers' pages (#197), for layouts/publisher-links.html:
-              #   place prefix <TAB> publisher <TAB> agent keys <TAB> agent labels
+              #   place prefix <TAB> publisher <TAB> agent keys <TAB> agent labels <TAB> per name
               # the keys space-separated, the labels U+001F-separated, both in
-              # the same row order (one GROUP_CONCAT pass over the same rows).
+              # the same row order (one GROUP_CONCAT pass over the same rows),
+              # and "y" when each name has an agent of its own (ab:agentPerName).
               OPTIONAL {
                 {
                   SELECT ?pub (GROUP_CONCAT(?ak; separator=" ") AS ?agentKeys)
@@ -233,7 +234,8 @@ WHERE {
               BIND(CONCAT(COALESCE(STR(?pl), ""), IF(BOUND(?pl) && BOUND(?pb), ": ", ""), "\t",
                           COALESCE(STR(?pb), ""), "\t",
                           COALESCE(?agentKeys, ""), "\t",
-                          COALESCE(?agentLabels, "")) AS ?partToken)
+                          COALESCE(?agentLabels, ""), "\t",
+                          IF(EXISTS { ?pub ab:agentPerName true }, "y", "")) AS ?partToken)
             }
             ORDER BY ?book ?n
           }

@@ -35,7 +35,7 @@
          line per group, so each publisher stays with its place. */}}
   {{- with .imprintTokens }}
   <dt>Imprint</dt>
-  {{ range (split . "\n") }}{{ if ne . "\t\t\t" }}<dd>{{ template "publisher-links" . }}</dd>
+  {{ range (split . "\n") }}{{ if ne . "\t\t\t\t" }}<dd>{{ template "publisher-links" . }}</dd>
   {{ end }}{{ end }}
   {{- end }}
 

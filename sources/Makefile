@@ -406,7 +406,16 @@ creators/agents.csv creators/authority.csv creators/review.csv &: creators/build
 #   4. publishers/publishers.csv (+ authority.csv, review.csv) -- the join
 #      table queries/publishers.rq reads. It reuses creator agents
 #      (creators/agents.csv), so a creator rebuild rebuilds it too.
-publishers/occurrences.csv: publishers/mine.py ../graph/publications.ttl artists-books.csv
+#
+# mine.py also reads artists-books.csv (to tell a book from a reference work),
+# but as for the creator rules it is deliberately NOT a prerequisite: the
+# graph already changes with it, and a rebuild here must never trigger a
+# re-dedup. Nor is `-B` the way to force a rebuild, since it remakes every
+# prerequisite too (the dedup, the creator mine and reconcile.py's
+# id.loc.gov lookup). When mine.py --check reports a stale table, run
+# `make -C sources publishers-rebuild`, which reruns just the two publisher
+# steps.
+publishers/occurrences.csv: publishers/mine.py ../graph/publications.ttl
 	cd .. && python3 sources/publishers/mine.py
 
 publishers/wikidata.csv: | publishers/wikidata.py
@@ -417,6 +426,11 @@ publishers/wikidata.csv: | publishers/wikidata.py
 publishers/publishers.csv publishers/authority.csv publishers/review.csv &: publishers/build.py \
 		publishers/occurrences.csv publishers/wikidata.csv publishers/decisions.csv \
 		creators/build.py creators/agents.csv creators/occurrences.csv
+	cd .. && python3 sources/publishers/build.py
+
+.PHONY: publishers-rebuild
+publishers-rebuild:
+	cd .. && python3 sources/publishers/mine.py
 	cd .. && python3 sources/publishers/build.py
 
 .PHONY: publishers-wikidata

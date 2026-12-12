@@ -26,8 +26,14 @@ PREFIX owl: <http://www.w3.org/2002/07/owl#>
 #   - an ab:publisher/<slug>, minted for the rest.
 # A creator agent with a Wikidata QID carries it as owl:sameAs, as the
 # creator queries emit it; a Wikidata entity needs none.
+#
+# The graph doesn't say which of a literal's names is which agent, so a
+# publication whose every name resolved to one agent of its own (the table's
+# perName column) says so with ab:agentPerName, and only then may a page show
+# the agents in place of the names.
 CONSTRUCT {
-  ?publication bf:agent ?agent .
+  ?publication bf:agent ?agent ;
+    ab:agentPerName ?perName .
   ?agent a bf:Agent ;
     rdfs:label ?label ;
     ab:agentKey ?agentKey ;
@@ -46,6 +52,7 @@ WHERE {
          xyz:agentKey ?agentKey ;
          xyz:label ?label .
     OPTIONAL { ?row xyz:wikidata ?qid }
+    OPTIONAL { ?row xyz:perName ?per_name }
   }
   BIND(IF(?group = "1",
           fx:entity(ab:, "work/", ?canonical_key, "/publication"),
@@ -54,4 +61,5 @@ WHERE {
   BIND(IRI(?agent_uri) AS ?agent)
   BIND(IRI(CONCAT("http://www.wikidata.org/entity/", ?qid)) AS ?wd)
   BIND(IF(BOUND(?qid) && ?wd != ?agent, ?wd, ?unbound) AS ?sameAs)
+  BIND(IF(?per_name = "y", true, ?unbound) AS ?perName)
 }

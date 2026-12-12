@@ -26,11 +26,13 @@ root:
 
 --check writes nothing: it compares the graph's credits with the
 (source, canonicalKey, group, position, name) rows of
-sources/publishers/publishers.csv, and the creator agents the table names with
+sources/publishers/publishers.csv, and the creator agents the table names
+(every agent neither a Wikidata entity nor a minted ab:publisher/) with
 sources/creators/agents.csv, and exits 1 if either differs, so that the build
 never joins a stale table (see the top-level Makefile).
 """
 import argparse
+import collections
 import csv
 import io
 import os
@@ -48,6 +50,8 @@ PREFIX bflc: <http://id.loc.gov/ontologies/bflc/>
 SELECT ?pub ?agent WHERE { ?work bf:provisionActivity ?pub . ?pub bflc:simpleAgent ?agent }
 """
 PUB = re.compile(r"/work/([^/]+)/publication(?:/(\d+))?$")
+WD = "http://www.wikidata.org/entity/"
+MINTED = "https://dkglab.github.io/ns/artists-books/publisher/"
 FIELDS = ["source", "canonicalKey", "group", "position", "name"]
 
 
@@ -83,19 +87,32 @@ def main():
             published = list(csv.DictReader(fh))
         table = keys(published)
         now = keys(rows)
-        # A creator agent is emitted with the label and key it has in
-        # agents.csv, so that its triples merge with artists-books.ttl's. If
-        # agents.csv has since relabelled it, the node would get two labels.
+        # A creator agent is emitted with the URI, key, label and QID it has
+        # in agents.csv, so that its triples merge with artists-books.ttl's.
+        # Every agent of the table that is neither a Wikidata entity nor a
+        # minted ab:publisher/ is a creator agent, so it must still be in
+        # agents.csv exactly: one re-identified there (it gained a VIAF) or
+        # dropped would otherwise split into a second node, and a relabelled
+        # one get two labels. A Wikidata agent whose QID a creator agent now
+        # carries should have become that creator agent.
         with open("sources/creators/agents.csv", newline="", encoding="utf-8") as fh:
-            creators = {(r["agentUri"], r["agentKey"], r["label"]) for r in csv.DictReader(fh)}
-        creator_uris = {u for u, _, _ in creators}
-        drift = sorted({(r["agentUri"], r["agentKey"], r["label"]) for r in published
-                        if r["agentUri"] in creator_uris} - creators)
+            agent_rows = list(csv.DictReader(fh))
+        creators = {(r["agentUri"], r["agentKey"], r["label"], r["wikidata"]) for r in agent_rows}
+        # (build.py makes that swap only when one creator agent has the QID.)
+        qid_agents = collections.defaultdict(set)
+        for r in agent_rows:
+            if r["wikidata"]:
+                qid_agents[r["wikidata"]].add(r["agentKey"])
+        creator_qids = {q for q, ks in qid_agents.items() if len(ks) == 1}
+        drift = sorted({(r["agentUri"], r["agentKey"], r["label"], r["wikidata"]) for r in published
+                        if r["agentUri"] and not r["agentUri"].startswith((WD, MINTED))} - creators)
+        drift += sorted({(r["agentUri"], r["agentKey"], r["label"], r["wikidata"]) for r in published
+                         if r["agentUri"].startswith(WD) and r["wikidata"] in creator_qids})
         for d in drift[:10]:
             print(f"  creator agent changed in agents.csv: {d}", file=sys.stderr)
         if drift:
             sys.exit(f"{D}/publishers.csv names {len(drift)} creator agents as agents.csv no "
-                     f"longer does: rerun make -C sources -B publishers/publishers.csv")
+                     f"longer does: rerun make -C sources publishers-rebuild")
         if table != now:
             for k in sorted(now - table)[:10]:
                 print(f"  not in publishers.csv: {k}", file=sys.stderr)
@@ -103,7 +120,7 @@ def main():
                 print(f"  stale in publishers.csv: {k}", file=sys.stderr)
             sys.exit(f"{D}/publishers.csv no longer matches {GRAPH} "
                      f"({len(now - table)} new, {len(table - now)} stale credits): "
-                     f"rerun make -C sources -B publishers/publishers.csv")
+                     f"rerun make -C sources publishers-rebuild")
         return
     with open(OUT + ".tmp", "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, FIELDS, lineterminator="\n")
