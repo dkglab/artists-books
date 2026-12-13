@@ -12,6 +12,8 @@ sources/publishers/decisions.csv, and writes
                   and how (basis). A credit with no agent has the agent
                   columns empty. perName is y on every row of a publication
                   group whose names each resolved to one agent of their own.
+                  cluster is the cluster key a credit was pooled in, if any
+                  (for review; the query doesn't read it).
   authority.csv   one row per publisher agent, for reading and review
   review.csv      what the rules declined to decide
 
@@ -213,7 +215,7 @@ def main():
     # --- Decisions, checked for keys that no longer exist.
     name_keys = {match_key(o["name"]) for o in occ}
     field_keys = {field_key(o): o for o in occ}
-    moves, agent_dec, wd_dec, label_dec, merges = {}, {}, {}, {}, []
+    moves, agent_dec, wd_dec, label_dec, merges, distincts = {}, {}, {}, {}, [], []
     # A move may name a cluster of its own ("Island Cinema Resources", met
     # only in "Island cinema Resources and Visual Studies Workshop"), which
     # other decisions can then name too.
@@ -230,6 +232,14 @@ def main():
                 review.append({"kind": "stale-decision", "key": b, "detail": f"{act},{a},{b}"})
                 continue
             merges.append((a[5:], b[5:]))
+        elif act == "distinct":
+            # Two clusters judged different presses (the review page's
+            # near-duplicate pairs): changes no agent, only stops the page
+            # asking again (authority.csv's distinctFrom).
+            if not (a.startswith("name:") and b.startswith("name:") and b[5:] in name_keys):
+                review.append({"kind": "stale-decision", "key": b, "detail": f"{act},{a},{b}"})
+                continue
+            distincts.append((a[5:], b[5:]))
         elif act == "move" and a.startswith("field:"):
             targets = b.split()
             bad = [t for t in targets if not (t.startswith("name:") and t[5:] in name_keys)]
@@ -269,6 +279,15 @@ def main():
             rooted[r] = v
         dec.clear()
         dec.update(rooted)
+    distinct_from = collections.defaultdict(set)
+    for a, b in distincts:
+        ra, rb = uf.find(a), uf.find(b)
+        if ra == rb:
+            review.append({"kind": "conflicting-decision", "key": f"name:{ra}",
+                           "detail": f"distinct name:{a} name:{b}, but they are merged"})
+            continue
+        distinct_from[ra].add(rb)
+        distinct_from[rb].add(ra)
     out = []           # (credit, agentKey or None, basis)
     clusters = collections.defaultdict(list)
     for o in occ:
@@ -416,12 +435,13 @@ def main():
             minted_keys.add(s)
             row = {"agentKey": s, "agentUri": f"{AB}publisher/{s}", "label": label, "wikidata": ""}
         for o in members:
-            out.append((o, row, basis))
+            out.append((o, row, basis, ck))
         authority.append({"clusterKey": ck, "basis": basis, "search": label,
                           **(row or {"agentKey": "", "agentUri": "", "label": label, "wikidata": ""}),
                           "works": len({(o["source"], o["canonicalKey"]) for o in members}),
                           "credits": len(members),
-                          "variants": "; ".join(f"{v} ({n})" for v, n in variants.most_common())})
+                          "variants": "; ".join(f"{v} ({n})" for v, n in variants.most_common()),
+                          "distinctFrom": " ".join(sorted(distinct_from.get(ck, ())))})
 
     # --- One label per agent: clusters reconciled to one QID are one agent,
     # labelled as its largest cluster is.
@@ -434,7 +454,7 @@ def main():
             best = max(rs, key=lambda r: r["credits"])
             review.append({"kind": "wikidata-shared", "key": uri.rsplit("/", 1)[-1],
                            "detail": "; ".join(f"name:{r['clusterKey']} ({r['label']})" for r in rs)})
-            for o, row, basis in out:
+            for o, row, basis, *_ in out:
                 if isinstance(row, dict) and row.get("agentUri") == uri:
                     row["label"] = best["label"]
             for r in rs:
@@ -442,11 +462,11 @@ def main():
 
     # --- The join table.
     rows = []
-    for o, agent, basis in out:
+    for o, agent, basis, *cluster in out:
         if isinstance(agent, str):
             a = agents[agent]
             agent = {"agentKey": agent, "agentUri": a["agentUri"], "label": a["label"], "wikidata": a["wikidata"]}
-        rows.append({**o, **(agent or {}), "basis": basis})
+        rows.append({**o, **(agent or {}), "basis": basis, "cluster": cluster[0] if cluster else ""})
     # A group whose every name resolved to exactly one agent, each a
     # different one, so that its agents can stand in for its names on a page
     # (layouts/publisher-links.html). Counting names and agents is not
@@ -461,9 +481,9 @@ def main():
         r["perName"] = "y" if len(keys) == len(pos) and all(keys) and len(set(keys)) == len(keys) else ""
     rows.sort(key=lambda r: (r["source"], r["canonicalKey"], int(r["group"]), int(r["position"]), r.get("agentKey", "")))
     write(f"{D}/publishers.csv", ["source", "canonicalKey", "group", "position", "name",
-                                   "agentKey", "agentUri", "label", "wikidata", "basis", "perName"], rows)
+                                   "agentKey", "agentUri", "label", "wikidata", "basis", "perName", "cluster"], rows)
     write(f"{D}/authority.csv", ["agentKey", "agentUri", "label", "wikidata", "basis", "clusterKey",
-                                  "search", "works", "credits", "variants"],
+                                  "search", "works", "credits", "variants", "distinctFrom"],
           sorted(authority, key=lambda r: (-r["credits"], r["clusterKey"])))
     write(f"{D}/review.csv", ["kind", "key", "detail"], sorted(review, key=lambda r: (r["kind"], r["key"])))
 

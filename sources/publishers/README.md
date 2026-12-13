@@ -47,7 +47,7 @@ Regenerate with `make -C sources <target>` (GNU Make ≥ 4.3).
 | `occurrences.csv` | `mine.py` | Every publisher credit: `source` (`book`/`reference`), `canonicalKey`, publication `group` (1 for `/publication`, n for `/publication/n`), the name's `position` in its literal, and the `name`. |
 | `wikidata.csv` | `wikidata.py` | **Frozen** Wikidata candidates for the cluster labels: `search,qid,label,classes,human`. External; committed. |
 | `decisions.csv` | a person | Hand merges, moves, agents, QIDs and labels (below). Not generated. |
-| `publishers.csv` | `build.py` | **The join table `queries/publishers.rq` reads**: one row per credit and agent, `(source, canonicalKey, group, position, name) → agentKey, agentUri, label, wikidata, basis`. A credit with no agent has the agent columns empty. |
+| `publishers.csv` | `build.py` | **The join table `queries/publishers.rq` reads**: one row per credit and agent, `(source, canonicalKey, group, position, name) → agentKey, agentUri, label, wikidata, basis`, plus `perName` (every name of the group has an agent of its own, read as `ab:agentPerName`) and `cluster` (the cluster the credit was pooled in, for review). A credit with no agent has the agent columns empty. |
 | `authority.csv` | `build.py` | One row per cluster, with its agent, basis, work and credit counts, and every variant seen. For reading and review. |
 | `review.csv` | `build.py` | What the rules declined to decide. |
 
@@ -204,8 +204,58 @@ and `field:<source>:<canonicalKey>:<group>:<position>`, naming one credit.
 - `wikidata name:… Q…`: set the cluster's QID, overriding the lookup. An empty
   QID says it has none, and the cluster is minted.
 - `label name:… text`: the cluster's label (not for a creator agent's).
+- `distinct name:… name:…`: two clusters judged different presses. It changes
+  no agent; it only stops the review page offering the pair as a merge again
+  (`authority.csv`'s `distinctFrom`). Naming two clusters already merged is a
+  `conflicting-decision`.
 
 A decision whose key no longer exists is reported as `stale-decision`.
+
+### The review page
+
+Decisions are made on a shared review page, *Publisher review*
+(https://claude.ai/artifact/8YmsxAro1BPVCfBRJHMQNd, files `index.html` and
+`cases.json`, verdicts in its `verdicts` collection). Its cases come in three
+sections:
+
+- **Review sheet**: every `review.csv` row a decision can settle. A cluster's
+  Wikidata candidates, two clusters on one QID, a cluster matching several
+  creator agents, and the single credits left without an agent (too generic,
+  self-published with no primary creator, no name, a `several-people`
+  credit matching nobody). A credit can also be given another publisher's
+  name by typing it.
+- **Wikidata checks**: every cluster `build.py` reconciled on a single search
+  hit (basis `wikidata`), busiest first, to confirm, reject or correct.
+- **Possible merges**: each minted cluster whose name is close to another
+  cluster's: the same distinctive words, one set of words inside the other
+  with a rare word among them, or a key one typo away. The reviewer says
+  *Same press*, *Different* or *Can't tell* for each candidate.
+
+`review_cases.py` writes `cases.json` from this directory's CSVs, the
+canonical lists, the creator authority and `graph/publications.ttl` (for the
+imprints). Each option carries the `decisions.csv` rows it stands for, and the
+page saves them with the verdict, so a verdict is read as it was made, even
+after later decisions have changed the case. A case leaves the page once
+`build.py`'s output settles it: its review row is gone, its QID is a decision,
+or its pairs are merged or `distinct`.
+
+```sh
+python3 sources/publishers/review_cases.py --out cases.json   # after build.py; republish with index.html
+python3 sources/publishers/pull_verdicts.py <saved verdicts folder>
+make -C sources publishers-rebuild
+```
+
+`pull_verdicts.py` takes a folder of `<case id>.json` files, one per verdict
+document. It writes the picked option's rows. A typed publisher name becomes a
+`move` of the credit to that name's match key, plus a `label` when no cluster
+has the key yet. A typed QID becomes a `wikidata` row. A merge case becomes a
+`merge` per *Same press* and a `distinct` per *Different*. The rows carry the
+note prefix `[review-page <case>]`. A pull replaces the rows of each case it
+has a verdict for and keeps every other row, hand-written ones included. An
+unsure verdict writes nothing and has its note printed. When a reviewer says a
+`several-creator-agents` case's creator records are one body, the pull prints
+that as a follow-up: it is a merge in `sources/creators/decisions.csv`, which
+the pull doesn't write.
 
 ## Results (at #197)
 
