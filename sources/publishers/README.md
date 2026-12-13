@@ -252,7 +252,14 @@ has the key yet. A typed QID becomes a `wikidata` row. A merge case becomes a
 `merge` per *Same press* and a `distinct` per *Different*. The rows carry the
 note prefix `[review-page <case>]`. A pull replaces the rows of each case it
 has a verdict for and keeps every other row, hand-written ones included. An
-unsure verdict writes nothing and has its note printed. When a reviewer says a
+unsure verdict writes nothing and has its note printed.
+
+No answer is final. Each verdict keeps a copy of its case, so a case that has
+left `cases.json` because its rows were applied (a merged pair is one
+cluster) is still on the page, under *Only cases still to review* unticked.
+Change its answer there, or withdraw it. The next pull rewrites or removes
+the case's rows, and a withdrawn case comes back into `cases.json` at the
+next `review_cases.py` run once the rebuild has unmerged it. When a reviewer says a
 `several-creator-agents` case's creator records are one body, the pull prints
 that as a follow-up: it is a merge in `sources/creators/decisions.csv`, which
 the pull doesn't write.

@@ -4,8 +4,13 @@
 The page keeps one document per case (its cases.json id) in its `verdicts`
 collection:
 
-  {status: "decided" | "unsure", kind, subject, choice, typed, rows,
-   pairs: {clusterKey: "same" | "different" | "?"}, creatorSplit, notes, ...}
+  {status: "decided" | "unsure" | "withdrawn", kind, subject, choice, typed,
+   rows, pairs: {clusterKey: "same" | "different" | "?"}, creatorSplit,
+   notes, case, ...}
+
+`case` is the case as the page showed it. A decided case leaves cases.json
+once its rows are applied (a merge makes the pair one cluster), and the page
+keeps showing it from that copy, so its answer can still be changed there.
 
 A decided verdict becomes:
   - for a picked option, `rows`: the option's decisions.csv rows exactly as
@@ -21,7 +26,9 @@ A decided verdict becomes:
 A several-creator-agents verdict whose reviewer said the creator records are
 one body split in the creator authority is printed as a follow-up: that is a
 merge in sources/creators/decisions.csv, not here.
-An unsure verdict writes no rows; its note is printed.
+An unsure or withdrawn verdict writes no rows, so a pull removes the rows
+an earlier answer gave the case: that is how a wrong merge is undone. The
+next review_cases.py run then offers the case again.
 
 Each row's note is "[review-page <case>] <reviewer's note>". Rows with that
 prefix are the page's: a pull replaces the rows of every case it has a verdict
@@ -125,9 +132,15 @@ def main(folder):
     with open(AUTHORITY, newline="", encoding="utf-8") as f:
         known_keys |= {r["clusterKey"] for r in csv.DictReader(f)}
 
+    # Kept rows are written back as their own lines, so a pull never
+    # requotes the hand-written ones. (No field spans lines in this file.)
     with open(DECISIONS, newline="", encoding="utf-8") as f:
-        r = csv.DictReader(f)
-        cols, rows = r.fieldnames, list(r)
+        lines = f.read().splitlines()
+    cols = next(csv.reader(lines[:1]))
+    rows = []
+    for line in lines[1:]:
+        if line.strip():
+            rows.append({**dict(zip(cols, next(csv.reader([line])))), "_line": line})
 
     def case_of(x):
         m = TAG.match(x.get("note") or "")
@@ -138,16 +151,17 @@ def main(folder):
     warnings, followups, new = [], [], []
     for case, v in sorted(verdicts.items()):
         new += rows_for(case, v, known_keys, match_key, warnings, followups)
-        if v.get("status") == "unsure":
-            print(f"unsure  {case}: {(v.get('notes') or '').strip() or '(no note)'}")
+        if v.get("status") in ("unsure", "withdrawn"):
+            print(f"{v['status']:<9} {case}: {(v.get('notes') or '').strip() or '(no note)'}")
 
     key = lambda x: (x["action"], x["a"], x["b"], x["note"])
     added = sorted(set(map(key, new)) - set(map(key, old)))
     removed = sorted(set(map(key, old)) - set(map(key, new)))
     with open(DECISIONS + ".tmp", "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, cols, lineterminator="\n")
-        w.writeheader()
-        w.writerows(kept + new)
+        f.write(lines[0] + "\n")
+        f.writelines(x["_line"] + "\n" for x in kept)
+        w = csv.DictWriter(f, cols, lineterminator="\n", extrasaction="ignore")
+        w.writerows(new)
     os.replace(DECISIONS + ".tmp", DECISIONS)
     for x in added:
         print("+ " + ",".join(x))
