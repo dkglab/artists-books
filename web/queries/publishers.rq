@@ -1,0 +1,204 @@
+PREFIX ab:      <https://dkglab.github.io/ns/artists-books/>
+PREFIX bf:      <http://id.loc.gov/ontologies/bibframe/>
+PREFIX bflc:    <http://id.loc.gov/ontologies/bflc/>
+PREFIX owl:     <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:     <http://www.w3.org/2001/XMLSchema#>
+
+# One row per publisher (#197): every agent that is the bf:agent of the
+# publication of at least one artists' book, or of a reference work that has a
+# page of its own (one that cites an in-collection book; see references.rq).
+# Feeds both the publishers index and the per-publisher detail page, so every
+# /publisher/ link on the book and reference pages resolves.
+#
+# The agents come from graph/publishers.ttl (queries/publishers.rq, from
+# sources/publishers/publishers.csv). Each has one rdfs:label and one
+# ab:agentKey, so grouping by agent yields one row, and one page, each. A
+# press also credited in a 710 is the creator agent itself, so it can have a
+# /creator/ page too, which the detail page links (?creatorKey).
+SELECT
+  ?publisher
+  # The URL slug (…/publisher/<publisherKey>): the agent's ab:agentKey, an
+  # LC id or name slug for a creator agent, a QID for a Wikidata one, a slug
+  # of the label for a minted one.
+  ?publisherKey
+  ?label
+  # The label's first letter, for the index's A–Z sections (see ?sortKey).
+  ?initial
+  # The agent's Wikidata entity: its own URI, or its owl:sameAs.
+  ?wikidata
+  # Set when the agent has a /creator/ page as well: the condition
+  # creators.rq gives one on (a credit on a book, or on a reference work
+  # with a page).
+  ?creatorKey
+  # Each book as a TAB-separated token, tokens newline-separated, in the shape
+  # the shared book-cards partial (layouts/book-cards.html) expects:
+  #   itemKey <TAB> title <TAB> creators <TAB> date <TAB> imprint
+  #     <TAB> thumbUrl <TAB> thumbWidth <TAB> thumbHeight
+  # in date order, undated last. Unbound when the agent has no books, so the
+  # template's {{ with .books }} hides the section; likewise ?references.
+  ?books
+  ?bookCount
+  # Each reference work as  itemKey <TAB> title <TAB> date.
+  ?references
+  ?referenceCount
+  ?workCount
+WHERE {
+  {
+    SELECT DISTINCT ?publisher WHERE { ?pub a bf:Publication ; bf:agent ?publisher . }
+  }
+  ?publisher rdfs:label ?label ;
+             ab:agentKey ?publisherKey ;
+             ab:sortKey ?sortKey .
+  BIND(UCASE(SUBSTR(?sortKey, 1, 1)) AS ?firstChar)
+  BIND(IF(REGEX(?firstChar, "^[A-Z]$"), ?firstChar, "#") AS ?initial)
+  OPTIONAL {
+    { SELECT ?publisher (SAMPLE(?s) AS ?sameAs) WHERE {
+        ?publisher owl:sameAs ?s .
+        FILTER(STRSTARTS(STR(?s), "http://www.wikidata.org/entity/"))
+      } GROUP BY ?publisher }
+  }
+  BIND(COALESCE(?sameAs, IF(STRSTARTS(STR(?publisher), "http://www.wikidata.org/entity/"), ?publisher, ?unbound)) AS ?wikidata)
+  OPTIONAL {
+    { SELECT ?publisher (SAMPLE(?k) AS ?creatorKey) WHERE {
+        ?work bf:contribution/bf:agent ?publisher .
+        ?publisher ab:agentKey ?k .
+        FILTER(EXISTS { ?work a ab:ArtistsBook }
+               || EXISTS { ?citation ab:citedBy ?work ; ab:cites/ab:itemKey ?citedKey })
+      } GROUP BY ?publisher }
+  }
+
+  # The agent's works, books and reference works aggregated in the two
+  # branches of a UNION and merged with SAMPLE, as in creators.rq (a
+  # GROUP_CONCAT over a group with an unbound row comes back unbound in Jena,
+  # so each branch aggregates on its own).
+  {
+    SELECT ?publisher
+           (SAMPLE(?bookList) AS ?books)
+           (SAMPLE(?nBooks) AS ?bookCount)
+           (SAMPLE(?refList) AS ?references)
+           (SAMPLE(?nRefs) AS ?referenceCount)
+           ((COALESCE(SAMPLE(?nBooks), 0) + COALESCE(SAMPLE(?nRefs), 0)) AS ?workCount)
+    WHERE {
+      {
+        SELECT ?publisher
+               (GROUP_CONCAT(?bookToken; separator="\n") AS ?bookList)
+               (COUNT(DISTINCT ?book) AS ?nBooks)
+        WHERE {
+          {
+            SELECT ?publisher ?book ?bookToken ?yearSort ?titleSortKey ?bookKey
+            WHERE {
+              {
+                SELECT DISTINCT ?publisher ?book WHERE {
+                  ?book a ab:ArtistsBook ;
+                        bf:provisionActivity/bf:agent ?publisher .
+                }
+              }
+              ?book ab:itemKey ?bookKey ;
+                    rdfs:label ?title ;
+                    ab:sortKey ?titleSortKey .
+              OPTIONAL {
+                {
+                  SELECT ?book (GROUP_CONCAT(DISTINCT ?creatorName; separator="; ") AS ?creators)
+                  WHERE {
+                    ?book bf:contribution ?c .
+                    ?c a bflc:PrimaryContribution ;
+                       bf:agent/rdfs:label ?creatorName .
+                  }
+                  GROUP BY ?book
+                }
+              }
+              # The imprint, as on the other card grids: every publication
+              # group's "place: publisher" (#196), in order.
+              OPTIONAL {
+                {
+                  SELECT ?book (SAMPLE(?d) AS ?date) (SAMPLE(?y) AS ?year)
+                         (GROUP_CONCAT(?part; separator="; ") AS ?imprintRaw)
+                  WHERE {
+                    {
+                      SELECT ?book ?d ?y ?pl ?pb ?pub ?part WHERE {
+                        ?book bf:provisionActivity ?pub .
+                        OPTIONAL { ?pub bflc:simpleDate  ?d . }
+                        OPTIONAL { ?pub bf:date          ?y . }
+                        OPTIONAL { ?pub bflc:simplePlace ?pl . }
+                        OPTIONAL { ?pub bflc:simpleAgent ?pb . }
+                        BIND(CONCAT(COALESCE(STR(?pl), ""),
+                                    IF(BOUND(?pl) && BOUND(?pb), ": ", ""),
+                                    COALESCE(STR(?pb), "")) AS ?part)
+                        BIND(COALESCE(xsd:integer(STRAFTER(STR(?pub), "/publication/")), 1) AS ?n)
+                      }
+                      ORDER BY ?book ?n
+                    }
+                  }
+                  GROUP BY ?book
+                }
+              }
+              OPTIONAL {
+                ?book ab:representativeImage ?thumb .
+                ?thumb ab:iiifPath    ?thumbPath ;
+                       ab:pixelWidth  ?thumbMasterWidth ;
+                       ab:pixelHeight ?thumbMasterHeight .
+                BIND(400 AS ?thumbWidth)
+                BIND(xsd:integer(ROUND(?thumbMasterHeight * ?thumbWidth / ?thumbMasterWidth)) AS ?thumbHeight)
+                BIND(CONCAT("https://www.jstor.org", ?thumbPath, "/full/400,/0/default.jpg") AS ?thumbUrl)
+              }
+              BIND(COALESCE(REPLACE(REPLACE(?imprintRaw, "^(; )+|(; )+$", ""), "(; ){2,}", "; "), "") AS ?imprint)
+              # Undated books after the dated ones.
+              BIND(COALESCE(STR(?year), "9999") AS ?yearSort)
+              BIND(CONCAT(
+                     ?bookKey, "\t", ?title, "\t",
+                     COALESCE(?creators, ""), "\t",
+                     COALESCE(STR(?date), ""), "\t",
+                     ?imprint, "\t",
+                     COALESCE(?thumbUrl, ""), "\t",
+                     COALESCE(STR(?thumbWidth), ""), "\t",
+                     COALESCE(STR(?thumbHeight), "")
+                   ) AS ?bookToken)
+            }
+            ORDER BY ?yearSort ?titleSortKey ?bookKey
+          }
+        }
+        GROUP BY ?publisher
+      }
+      UNION
+      {
+        SELECT ?publisher
+               (GROUP_CONCAT(?refToken; separator="\n") AS ?refList)
+               (COUNT(DISTINCT ?ref) AS ?nRefs)
+        WHERE {
+          {
+            SELECT ?publisher ?ref ?refToken
+            WHERE {
+              {
+                SELECT DISTINCT ?publisher ?ref WHERE {
+                  ?ref a ab:ReferenceWork ;
+                       bf:provisionActivity/bf:agent ?publisher .
+                }
+              }
+              # Only reference works with a page (see references.rq).
+              FILTER EXISTS {
+                ?citation ab:citedBy ?ref ;
+                          ab:cites/ab:itemKey ?citedBookKey .
+              }
+              ?ref ab:itemKey ?refKey ;
+                   rdfs:label ?refTitle ;
+                   ab:sortKey ?refSortKey .
+              OPTIONAL {
+                {
+                  SELECT ?ref (SAMPLE(?d) AS ?refDate)
+                  WHERE { ?ref bf:provisionActivity/bflc:simpleDate ?d . }
+                  GROUP BY ?ref
+                }
+              }
+              BIND(CONCAT(?refKey, "\t", ?refTitle, "\t", COALESCE(STR(?refDate), "")) AS ?refToken)
+            }
+            ORDER BY ?refSortKey ?refKey
+          }
+        }
+        GROUP BY ?publisher
+      }
+    }
+    GROUP BY ?publisher
+  }
+}
+ORDER BY ?initial ?sortKey ?publisherKey

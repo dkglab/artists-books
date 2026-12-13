@@ -31,8 +31,10 @@ SELECT
   (SAMPLE(?primaryCreatorLinksAgg) AS ?primaryCreatorLinks)
   (SAMPLE(?contributorLinksAgg) AS ?contributorLinks)
   ?publisher
+  ?publisherToken
   ?place
   ?imprints
+  ?imprintTokens
   ?imprint
   ?date
   ?language
@@ -175,11 +177,13 @@ WHERE {
              (SAMPLE(?pb) AS ?pb1)
              (SAMPLE(?pl) AS ?pl1)
              (GROUP_CONCAT(?part; separator="\n") AS ?imprintLines)
+             (SAMPLE(?partToken) AS ?publisherToken1)
+             (GROUP_CONCAT(?partToken; separator="\n") AS ?imprintTokenLines)
       WHERE {
           {
             # Ordered by group (the URI's /publication/<n>, plain /publication
             # being group 1), which Jena's GROUP_CONCAT preserves.
-            SELECT ?reference ?d ?pl ?pb ?pub ?part WHERE {
+            SELECT ?reference ?d ?pl ?pb ?pub ?part ?partToken WHERE {
               ?reference bf:provisionActivity ?pub .
               OPTIONAL { ?pub bflc:simpleDate  ?d . }
               OPTIONAL { ?pub bflc:simplePlace ?pl . }
@@ -188,6 +192,21 @@ WHERE {
                           IF(BOUND(?pl) && BOUND(?pb), ": ", ""),
                           COALESCE(STR(?pb), "")) AS ?part)
               BIND(COALESCE(xsd:integer(STRAFTER(STR(?pub), "/publication/")), 1) AS ?n)
+              # The group's publishers' pages (#197), for layouts/publisher-links.html;
+              # see artists-books.rq.
+              OPTIONAL {
+                {
+                  SELECT ?pub (GROUP_CONCAT(?ak; separator=" ") AS ?agentKeys)
+                         (GROUP_CONCAT(?al; separator="\u001F") AS ?agentLabels)
+                  WHERE { ?pub a bf:Publication ; bf:agent ?ag . ?ag ab:agentKey ?ak ; rdfs:label ?al . }
+                  GROUP BY ?pub
+                }
+              }
+              BIND(CONCAT(COALESCE(STR(?pl), ""), IF(BOUND(?pl) && BOUND(?pb), ": ", ""), "\t",
+                          COALESCE(STR(?pb), ""), "\t",
+                          COALESCE(?agentKeys, ""), "\t",
+                          COALESCE(?agentLabels, ""), "\t",
+                          IF(EXISTS { ?pub ab:agentPerName true }, "y", "")) AS ?partToken)
             }
             ORDER BY ?reference ?n
           }
@@ -200,6 +219,11 @@ WHERE {
   # A group with neither place nor publisher contributes an empty line; drop it.
   BIND(REPLACE(REPLACE(?imprintLines, "^\n+|\n+$", ""), "\n{2,}", "\n") AS ?imprintLinesTidy)
   BIND(IF(?nPub > 1 && ?imprintLinesTidy != "", ?imprintLinesTidy, ?unbound) AS ?imprints)
+  # The same as publisher-links tokens (see artists-books.rq).
+  # The Publisher row sits under its own Place row, so its token drops the
+  # place prefix.
+  BIND(IF(?nPub = 1 && BOUND(?pb1), REPLACE(?publisherToken1, "^[^\t]*\t", "\t"), ?unbound) AS ?publisherToken)
+  BIND(IF(BOUND(?imprints), ?imprintTokenLines, ?unbound) AS ?imprintTokens)
   BIND(IF(?imprintLinesTidy != "", REPLACE(?imprintLinesTidy, "\n", "; "), ?unbound) AS ?imprint)
 
   OPTIONAL { ?reference bf:language ?language . }
@@ -318,7 +342,7 @@ WHERE {
 
   BIND(COALESCE(?citedBookLabel, ?citedBookKey) AS ?citedTitle)
 }
-GROUP BY ?reference ?title ?itemKey ?sortKey ?publisher ?place ?imprints ?imprint ?date ?language
+GROUP BY ?reference ?title ?itemKey ?sortKey ?publisher ?publisherToken ?place ?imprints ?imprintTokens ?imprint ?date ?language
 # Plain code-point order on the folded key; the item key breaks ties between
 # identically titled works, keeping the build deterministic.
 ORDER BY ?sortKey ?itemKey

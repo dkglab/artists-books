@@ -19,8 +19,10 @@ SELECT
   (SAMPLE(?primaryCreatorLinksAgg) AS ?primaryCreatorLinks)
   (SAMPLE(?contributorLinksAgg) AS ?contributorLinks)
   ?publisher
+  ?publisherToken
   ?place
   ?imprints
+  ?imprintTokens
   ?imprint
   ?date
   # The normalized year (bf:date, #22): never displayed, only carried on the
@@ -200,11 +202,13 @@ WHERE {
              (SAMPLE(?pb) AS ?pb1)
              (SAMPLE(?pl) AS ?pl1)
              (GROUP_CONCAT(?part; separator="\n") AS ?imprintLines)
+             (SAMPLE(?partToken) AS ?publisherToken1)
+             (GROUP_CONCAT(?partToken; separator="\n") AS ?imprintTokenLines)
       WHERE {
           {
             # Ordered by group (the URI's /publication/<n>, plain /publication
             # being group 1), which Jena's GROUP_CONCAT preserves.
-            SELECT ?book ?d ?y ?pl ?pb ?pub ?part WHERE {
+            SELECT ?book ?d ?y ?pl ?pb ?pub ?part ?partToken WHERE {
               ?book bf:provisionActivity ?pub .
               OPTIONAL { ?pub bflc:simpleDate  ?d . }
               OPTIONAL { ?pub bf:date          ?y . }
@@ -214,6 +218,24 @@ WHERE {
                           IF(BOUND(?pl) && BOUND(?pb), ": ", ""),
                           COALESCE(STR(?pb), "")) AS ?part)
               BIND(COALESCE(xsd:integer(STRAFTER(STR(?pub), "/publication/")), 1) AS ?n)
+              # The group's publishers' pages (#197), for layouts/publisher-links.html:
+              #   place prefix <TAB> publisher <TAB> agent keys <TAB> agent labels <TAB> per name
+              # the keys space-separated, the labels U+001F-separated, both in
+              # the same row order (one GROUP_CONCAT pass over the same rows),
+              # and "y" when each name has an agent of its own (ab:agentPerName).
+              OPTIONAL {
+                {
+                  SELECT ?pub (GROUP_CONCAT(?ak; separator=" ") AS ?agentKeys)
+                         (GROUP_CONCAT(?al; separator="\u001F") AS ?agentLabels)
+                  WHERE { ?pub a bf:Publication ; bf:agent ?ag . ?ag ab:agentKey ?ak ; rdfs:label ?al . }
+                  GROUP BY ?pub
+                }
+              }
+              BIND(CONCAT(COALESCE(STR(?pl), ""), IF(BOUND(?pl) && BOUND(?pb), ": ", ""), "\t",
+                          COALESCE(STR(?pb), ""), "\t",
+                          COALESCE(?agentKeys, ""), "\t",
+                          COALESCE(?agentLabels, ""), "\t",
+                          IF(EXISTS { ?pub ab:agentPerName true }, "y", "")) AS ?partToken)
             }
             ORDER BY ?book ?n
           }
@@ -226,6 +248,13 @@ WHERE {
   # A group with neither place nor publisher contributes an empty line; drop it.
   BIND(REPLACE(REPLACE(?imprintLines, "^\n+|\n+$", ""), "\n{2,}", "\n") AS ?imprintLinesTidy)
   BIND(IF(?nPub > 1 && ?imprintLinesTidy != "", ?imprintLinesTidy, ?unbound) AS ?imprints)
+  # The same, as publisher-links tokens: one for the single group's Publisher
+  # row, one line per group for the Imprint lines. An empty group's token is
+  # all TABs, which the template skips.
+  # The Publisher row sits under its own Place row, so its token drops the
+  # place prefix.
+  BIND(IF(?nPub = 1 && BOUND(?pb1), REPLACE(?publisherToken1, "^[^\t]*\t", "\t"), ?unbound) AS ?publisherToken)
+  BIND(IF(BOUND(?imprints), ?imprintTokenLines, ?unbound) AS ?imprintTokens)
   BIND(IF(?imprintLinesTidy != "", REPLACE(?imprintLinesTidy, "\n", "; "), ?unbound) AS ?imprint)
 
   OPTIONAL {
@@ -545,6 +574,6 @@ WHERE {
   }
 
 }
-GROUP BY ?book ?title ?itemKey ?publisher ?place ?imprints ?imprint ?date ?year ?extent ?illustrativeContent ?dimensions ?edition
+GROUP BY ?book ?title ?itemKey ?publisher ?publisherToken ?place ?imprints ?imprintTokens ?imprint ?date ?year ?extent ?illustrativeContent ?dimensions ?edition
          ?thumbUrl ?thumbWidth ?thumbHeight ?thumbView ?images
 ORDER BY LCASE(?title)
