@@ -73,7 +73,9 @@ def load_build():
 def rows_for(case, v, known_keys, match_key, warnings, followups):
     if v.get("status") != "decided":
         return []
-    note = f"[review-page {case}] {(v.get('notes') or '').strip()}".strip()
+    # A note typed over several lines is kept on one: decisions.csv is read
+    # back a line at a time (main), so no field may span lines.
+    note = f"[review-page {case}] {' '.join((v.get('notes') or '').split())}".strip()
     subject = v.get("subject") or ""
     out = []
     if v.get("kind") == "merge":

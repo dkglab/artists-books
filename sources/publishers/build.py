@@ -216,6 +216,7 @@ def main():
     name_keys = {match_key(o["name"]) for o in occ}
     field_keys = {field_key(o): o for o in occ}
     moves, agent_dec, wd_dec, label_dec, merges, distincts = {}, {}, {}, {}, [], []
+    name_agent_dec = {}   # agent decisions on a cluster, by match key
     # A move may name a cluster of its own ("Island Cinema Resources", met
     # only in "Island cinema Resources and Visual Studies Workshop"), which
     # other decisions can then name too.
@@ -251,7 +252,10 @@ def main():
             if b and b not in agents:
                 review.append({"kind": "unknown-agent", "key": a, "detail": f"no creator agent {b}"})
                 continue
-            agent_dec[a] = b
+            if a.startswith("name:"):
+                name_agent_dec[a[5:]] = b
+            else:
+                agent_dec[a] = b
         elif act == "wikidata" and a.startswith("name:"):
             wd_dec[a[5:]] = b
         elif act == "label" and a.startswith("name:"):
@@ -266,9 +270,10 @@ def main():
     for a, b in merges:
         uf.union(a, b)
     # After a merge any of a cluster's keys names it, but a cluster is filed
-    # under its root key, so a label or QID decision is filed there too. Two
-    # differing decisions on one cluster are a conflict, left for review.
-    for dec, act in ((label_dec, "label"), (wd_dec, "wikidata")):
+    # under its root key, so a label, QID or agent decision is filed there
+    # too. Two differing decisions on one cluster are a conflict, left for
+    # review.
+    for dec, act in ((label_dec, "label"), (wd_dec, "wikidata"), (name_agent_dec, "agent")):
         rooted = {}
         for k, v in dec.items():
             r = uf.find(k)
@@ -341,8 +346,7 @@ def main():
             # isn't shouting, and doesn't say what the press did.
             return (-variants[v], "?" in v, v.isupper(), bool(LEAD.match(v)), v)
         label = label_dec.get(ck) or sorted(variants, key=rank)[0]
-        key_dec = next((agent_dec[f"name:{m}"] for m in {match_key(o["name"]) for o in members}
-                        if f"name:{m}" in agent_dec), None)
+        key_dec = name_agent_dec.get(ck)
 
         agent, basis, qid = None, None, ""
         if key_dec is not None:
