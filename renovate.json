@@ -50,8 +50,10 @@
       "matchStrings": [
         "JENA_VERSION := (?<currentValue>\\S+)"
       ],
-      "datasourceTemplate": "maven",
-      "depNameTemplate": "org.apache.jena:apache-jena"
+      "datasourceTemplate": "github-tags",
+      "depNameTemplate": "apache/jena",
+      "extractVersionTemplate": "^jena-(?<version>\\d+\\.\\d+\\.\\d+)$",
+      "versioningTemplate": "semver"
     }
   ]
 }
