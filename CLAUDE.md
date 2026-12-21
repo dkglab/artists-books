@@ -24,7 +24,7 @@ Those four tools are pinned by a `*_VERSION :=` line, and `renovate.json` watche
 
 `web/site/index.html`'s Make recipe depends on every yaml, every `web/queries/*.rq`, every `web/templates/*.html` and `*.json`, every `web/templates/layouts/*.html`, every `web/templates/includes/*.html`, and every file in `web/static/` (copied verbatim into `web/site/` by Snowman — the site stylesheet `style.css` lives there). Editing any of these triggers a rebuild on the next `make`. The recipe starts Fuseki, `cd`s into `web/` and runs `snowman build` there (Snowman locates its config/queries/templates in the current directory), then stops Fuseki — driven by `START_FUSEKI=true` (set `START_FUSEKI=false` if Fuseki is already running externally).
 
-The `snowman server` process is *not* a watcher — it only serves what's in `web/site/`. After editing, you must kill the running server, re-run `make serve` (which rebuilds), and the new server will pick up the rebuilt files.
+The `snowman server` process is *not* a watcher — it only serves what's in `web/site/`. On the Sprite it runs as the `http` service (from `web/`, port 8080), which serves the Sprite's URL: after editing, run `make all`, then `sprite-env services restart http` to pick up the rebuilt files. Elsewhere, kill the running server and re-run `make serve` (which rebuilds).
 
 The build log is captured at `web/.snowman/build_log.txt`.
 
