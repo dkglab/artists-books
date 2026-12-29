@@ -32,11 +32,13 @@ SELECT
   (GROUP_CONCAT(DISTINCT ?originalLanguageDisplay; separator=", ") AS ?originalLanguage)
   # The language notes (MARC 546), newline-separated.
   (SAMPLE(?languageNotesAgg) AS ?languageNotes)
+  # One line per extent (MARC 300), newline-separated.
   ?extent
   ?illustrativeContent
   ?dimensions
   ?edition
-  (SAMPLE(?summaries) AS ?summary)
+  # The summaries (MARC 520), TAB-separated, because some have newlines in them.
+  (SAMPLE(?summariesAgg) AS ?summaries)
   # Each construction method as a "conceptKey<TAB>label" token, tokens newline-
   # separated, so the template links each to its /construction/ page.
   (GROUP_CONCAT(DISTINCT CONCAT(
@@ -308,9 +310,30 @@ WHERE {
     )
   }
 
+  # A book described in several parts has an extent for each, with the part's own
+  # dimensions, if they were recorded: "30 volumes, 16 cm" and "1 wooden box, 21 x 28 x
+  # 16 cm". They are in the record's order, as the language notes are.
   OPTIONAL {
-    ?book bf:extent ?extentNode .
-    ?extentNode rdfs:label ?extent .
+    {
+      SELECT ?book (GROUP_CONCAT(?extentLine; separator="\n") AS ?extent)
+      WHERE {
+        {
+          SELECT ?book ?extentNode
+                 (CONCAT(?extentLabel, COALESCE(CONCAT(", ", ?partSize), "")) AS ?extentLine)
+          WHERE {
+            ?book bf:extent ?extentNode .
+            ?extentNode rdfs:label ?extentLabel .
+            OPTIONAL {
+              SELECT ?extentNode (GROUP_CONCAT(?partDimensions; separator="; ") AS ?partSize)
+              WHERE { ?extentNode a bf:Extent ; bf:dimensions ?partDimensions }
+              GROUP BY ?extentNode
+            }
+          }
+          ORDER BY ?book STR(?extentNode)
+        }
+      }
+      GROUP BY ?book
+    }
   }
 
   # A book may carry several bf:illustrativeContent values (multi-part items
@@ -350,16 +373,44 @@ WHERE {
   }
 
   OPTIONAL {
-    ?book bf:editionStatement ?edition .
+    {
+      SELECT ?book (GROUP_CONCAT(?editionStatement; separator="; ") AS ?edition)
+      WHERE {
+        { SELECT ?book ?editionStatement
+          WHERE { ?book bf:editionStatement ?editionStatement }
+          ORDER BY ?book ?editionStatement }
+      }
+      GROUP BY ?book
+    }
   }
 
+  # Without the dimensions that ?extent gives next to the part they are for.
   OPTIONAL {
-    ?book bf:dimensions ?dimensions .
+    {
+      SELECT ?book (GROUP_CONCAT(?size; separator="; ") AS ?dimensions)
+      WHERE {
+        { SELECT ?book ?size
+          WHERE {
+            ?book a ab:ArtistsBook ; bf:dimensions ?size .
+            FILTER NOT EXISTS { ?book bf:extent ?part . ?part bf:dimensions ?size }
+          }
+          ORDER BY ?book ?size }
+      }
+      GROUP BY ?book
+    }
   }
 
+  # In the record's order, as the language notes are.
   OPTIONAL {
-    ?book bf:summary ?summaryNode .
-    ?summaryNode rdfs:label ?summaries .
+    {
+      SELECT ?book (GROUP_CONCAT(?summaryLabel; separator="\t") AS ?summariesAgg)
+      WHERE {
+        { SELECT ?book ?summaryLabel
+          WHERE { ?book bf:summary ?summaryNode . ?summaryNode rdfs:label ?summaryLabel }
+          ORDER BY ?book STR(?summaryNode) }
+      }
+      GROUP BY ?book
+    }
   }
 
   OPTIONAL {
@@ -378,7 +429,7 @@ WHERE {
     ?book foaf:isPrimaryTopicOf ?worldcatLinks .
   }
 
-  # The graph keeps only links on an allowlist of hosts (queries/artists-books.rq),
+  # The graph keeps only links on an allowlist of hosts (rules/descriptions.ttl),
   # so every one should find its site name here; a new host falls back to its
   # bare domain.
   OPTIONAL {

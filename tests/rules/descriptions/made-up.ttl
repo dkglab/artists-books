@@ -1,0 +1,89 @@
+@base <https://dkglab.github.io/ns/artists-books/> .
+@prefix m: <https://dkglab.github.io/ns/artists-books/marc#> .
+
+# Fields that we don't have yet, but that MARC allows or a cataloguer could mistype. The
+# works are made up, and this file is written by hand: `make fixture` doesn't touch it.
+
+# Two 300s that each have only an $a with a period at the end. With no dimensions to say
+# which is the real one, both are extents. The number counts the record's 300s, so the
+# blank one leaves a gap.
+<marc/book/MADEUP00> m:track "book" ; m:key "MADEUP00" ;
+  m:field <marc/book/MADEUP00/1>, <marc/book/MADEUP00/2>, <marc/book/MADEUP00/3> .
+<marc/book/MADEUP00/1> m:tag "300" ; m:position 1 ; m:subfield <marc/book/MADEUP00/1/1> .
+<marc/book/MADEUP00/1/1> m:code "a" ; m:position 1 ; m:value "24 p." .
+<marc/book/MADEUP00/2> m:tag "300" ; m:position 2 ; m:subfield <marc/book/MADEUP00/2/1> .
+<marc/book/MADEUP00/2/1> m:code "a" ; m:position 1 ; m:value " : " .
+<marc/book/MADEUP00/3> m:tag "300" ; m:position 3 ; m:subfield <marc/book/MADEUP00/3/1> .
+<marc/book/MADEUP00/3/1> m:code "a" ; m:position 1 ; m:value "1 v." .
+
+# An $a that ends in a period, with other subfields: a part of the book, not a note. The
+# two parts are the same size, and the first has two sizes.
+<marc/book/MADEUP01> m:track "book" ; m:key "MADEUP01" ;
+  m:field <marc/book/MADEUP01/1>, <marc/book/MADEUP01/2> .
+<marc/book/MADEUP01/1> m:tag "300" ; m:position 1 ;
+  m:subfield <marc/book/MADEUP01/1/1>, <marc/book/MADEUP01/1/2>, <marc/book/MADEUP01/1/3> .
+<marc/book/MADEUP01/1/1> m:code "a" ; m:position 1 ; m:value "2 v. ;" .
+<marc/book/MADEUP01/1/2> m:code "c" ; m:position 2 ; m:value "20 cm ;" .
+<marc/book/MADEUP01/1/3> m:code "c" ; m:position 3 ; m:value "30 cm." .
+<marc/book/MADEUP01/2> m:tag "300" ; m:position 2 ;
+  m:subfield <marc/book/MADEUP01/2/1>, <marc/book/MADEUP01/2/2> .
+<marc/book/MADEUP01/2/1> m:code "a" ; m:position 1 ; m:value "16 p." .
+<marc/book/MADEUP01/2/2> m:code "c" ; m:position 2 ; m:value "20 cm" .
+
+# Nothing but punctuation in the $c of a 300 and the $a of a 250.
+<marc/book/MADEUP02> m:track "book" ; m:key "MADEUP02" ;
+  m:field <marc/book/MADEUP02/1>, <marc/book/MADEUP02/2>, <marc/book/MADEUP02/3> .
+<marc/book/MADEUP02/1> m:tag "300" ; m:position 1 ;
+  m:subfield <marc/book/MADEUP02/1/1>, <marc/book/MADEUP02/1/2> .
+<marc/book/MADEUP02/1/1> m:code "a" ; m:position 1 ; m:value "1 card /" .
+<marc/book/MADEUP02/1/2> m:code "c" ; m:position 2 ; m:value " ; ." .
+<marc/book/MADEUP02/2> m:tag "300" ; m:position 2 ;
+  m:subfield <marc/book/MADEUP02/2/1>, <marc/book/MADEUP02/2/2> .
+<marc/book/MADEUP02/2/1> m:code "a" ; m:position 1 ; m:value "1 envelope" .
+<marc/book/MADEUP02/2/2> m:code "c" ; m:position 2 ; m:value "." .
+<marc/book/MADEUP02/3> m:tag "250" ; m:position 3 ; m:subfield <marc/book/MADEUP02/3/1> .
+<marc/book/MADEUP02/3/1> m:code "a" ; m:position 1 ; m:value " / " .
+
+# Space around an address, and addresses that only look like those of the sites that are
+# used: another part of the site, another site that ends the same way, one with a site's
+# address inside its own, a dot that isn't one, and one that can't be an IRI.
+<marc/book/MADEUP03> m:track "book" ; m:key "MADEUP03" ; m:field <marc/book/MADEUP03/1> .
+<marc/book/MADEUP03/1> m:tag "856" ; m:position 1 ;
+  m:subfield <marc/book/MADEUP03/1/1>, <marc/book/MADEUP03/1/2>, <marc/book/MADEUP03/1/3>,
+    <marc/book/MADEUP03/1/4>, <marc/book/MADEUP03/1/5>, <marc/book/MADEUP03/1/6>,
+    <marc/book/MADEUP03/1/7>, <marc/book/MADEUP03/1/8> .
+<marc/book/MADEUP03/1/1> m:code "u" ; m:position 1 ; m:value " https://librarystack.org/one " .
+<marc/book/MADEUP03/1/2> m:code "u" ; m:position 2 ; m:value "http://digital.library.wisc.edu/two" .
+<marc/book/MADEUP03/1/3> m:code "u" ; m:position 3 ; m:value "http://www.wsworkshop.org/residencies/" .
+<marc/book/MADEUP03/1/4> m:code "u" ; m:position 4 ; m:value "https://notlibrarystack.org/three" .
+<marc/book/MADEUP03/1/5> m:code "u" ; m:position 5 ; m:value "https://proxy.example.org/?url=https://www.librarystack.org/four" .
+<marc/book/MADEUP03/1/6> m:code "u" ; m:position 6 ; m:value "https://scadxlunaimaging.com/five" .
+<marc/book/MADEUP03/1/7> m:code "u" ; m:position 7 ; m:value "https://www.librarystack.org/<six>" .
+<marc/book/MADEUP03/1/8> m:code "z" ; m:position 8 ; m:value "https://www.librarystack.org/seven" .
+
+# Every kind of punctuation, and space before each value and after. The $e is something
+# that comes with the book, and is not used.
+<marc/book/MADEUP04> m:track "book" ; m:key "MADEUP04" ;
+  m:field <marc/book/MADEUP04/1>, <marc/book/MADEUP04/2>, <marc/book/MADEUP04/3>, <marc/book/MADEUP04/4> .
+<marc/book/MADEUP04/1> m:tag "300" ; m:position 1 ;
+  m:subfield <marc/book/MADEUP04/1/1>, <marc/book/MADEUP04/1/2>, <marc/book/MADEUP04/1/3>, <marc/book/MADEUP04/1/4> .
+<marc/book/MADEUP04/1/1> m:code "a" ; m:position 1 ; m:value " 1 box /;: " .
+<marc/book/MADEUP04/1/2> m:code "b" ; m:position 2 ; m:value " ill. /;: " .
+<marc/book/MADEUP04/1/3> m:code "c" ; m:position 3 ; m:value " 9 cm /;:. " .
+<marc/book/MADEUP04/1/4> m:code "e" ; m:position 4 ; m:value "1 poster" .
+<marc/book/MADEUP04/2> m:tag "300" ; m:position 2 ; m:subfield <marc/book/MADEUP04/2/1> .
+<marc/book/MADEUP04/2/1> m:code "a" ; m:position 1 ; m:value "1 map" .
+<marc/book/MADEUP04/3> m:tag "250" ; m:position 3 ; m:subfield <marc/book/MADEUP04/3/1> .
+<marc/book/MADEUP04/3/1> m:code "a" ; m:position 1 ; m:value " New edition /;:. " .
+<marc/book/MADEUP04/4> m:tag "520" ; m:position 4 ; m:subfield <marc/book/MADEUP04/4/1> .
+<marc/book/MADEUP04/4/1> m:code "a" ; m:position 1 ; m:value "  About a map. " .
+
+# A reference work. Nothing in its record is used.
+<marc/reference/MADEUP05> m:track "reference" ; m:key "MADEUP05" ;
+  m:field <marc/reference/MADEUP05/1>, <marc/reference/MADEUP05/2> .
+<marc/reference/MADEUP05/1> m:tag "300" ; m:position 1 ;
+  m:subfield <marc/reference/MADEUP05/1/1>, <marc/reference/MADEUP05/1/2> .
+<marc/reference/MADEUP05/1/1> m:code "a" ; m:position 1 ; m:value "200 pages :" .
+<marc/reference/MADEUP05/1/2> m:code "b" ; m:position 2 ; m:value "illustrations" .
+<marc/reference/MADEUP05/2> m:tag "856" ; m:position 2 ; m:subfield <marc/reference/MADEUP05/2/1> .
+<marc/reference/MADEUP05/2/1> m:code "u" ; m:position 1 ; m:value "https://www.librarystack.org/eight" .

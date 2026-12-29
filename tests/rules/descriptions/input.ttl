@@ -1,0 +1,1271 @@
+@base <https://dkglab.github.io/ns/artists-books/> .
+@prefix ab: <https://dkglab.github.io/ns/artists-books/> .
+@prefix bf: <http://id.loc.gov/ontologies/bibframe/> .
+@prefix bflc: <http://id.loc.gov/ontologies/bflc/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix m: <https://dkglab.github.io/ns/artists-books/marc#> .
+@prefix madsrdf: <http://www.loc.gov/mads/rdf/v1#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rule: <https://dkglab.github.io/ns/artists-books/rule/> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix t: <https://dkglab.github.io/ns/artists-books/table#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix xyz: <http://sparql.xyz/facade-x/data/> .
+
+<marc/book/2ISVSZBR/5/1>
+  m:code "b" ;
+  m:position 1 ;
+  m:value "offset" .
+
+<marc/book/2ISVSZBR/5/2>
+  m:code "c" ;
+  m:position 2 ;
+  m:value "4.75x5.75 in." .
+
+<marc/book/2ISVSZBR/5>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 5 ;
+  m:subfield <marc/book/2ISVSZBR/5/1> ;
+  m:subfield <marc/book/2ISVSZBR/5/2> ;
+  m:tag "300" .
+
+<marc/book/2ISVSZBR/6/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "adhesive, paper covers - 100 copies signed and numbered\nanimated sequence, of stretched face, transformation, flip book" .
+
+<marc/book/2ISVSZBR/6>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 6 ;
+  m:subfield <marc/book/2ISVSZBR/6/1> ;
+  m:tag "520" .
+
+<marc/book/2ISVSZBR>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/2ISVSZBR.xml> ;
+  m:field <marc/book/2ISVSZBR/5> ;
+  m:field <marc/book/2ISVSZBR/6> ;
+  m:key "2ISVSZBR" ;
+  m:track "book" .
+
+<marc/book/2SIHX9C8/16/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "1 Online-Ressource" .
+
+<marc/book/2SIHX9C8/16>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 16 ;
+  m:subfield <marc/book/2SIHX9C8/16/1> ;
+  m:tag "300" .
+
+<marc/book/2SIHX9C8/21/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "\"Consummation Breakdown is a book with two front covers which THEREFORE offers two-directional reading. If read following one of the covers, this book shows the facsimile of a chronological arrangement: ordinary till receipts collected by the artist AND folded over the bottom of the right page, concealing the last bit of information WHICH IN TURN shows on the the left page overleaf. Flicking the pages backwards and upside down (following the other cover), one can read an index of phrases terminating each transaction, on the corresponding upright ends of each receipt.\"--" .
+
+<marc/book/2SIHX9C8/21>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 21 ;
+  m:subfield <marc/book/2SIHX9C8/21/1> ;
+  m:tag "520" .
+
+<marc/book/2SIHX9C8/28/1>
+  m:code "u" ;
+  m:position 1 ;
+  m:value "https://www.librarystack.org/consummation-breakdown" .
+
+<marc/book/2SIHX9C8/28/2>
+  m:code "m" ;
+  m:position 2 ;
+  m:value "X:LIBSTA" .
+
+<marc/book/2SIHX9C8/28/3>
+  m:code "x" ;
+  m:position 3 ;
+  m:value "Verlag" .
+
+<marc/book/2SIHX9C8/28/4>
+  m:code "z" ;
+  m:position 4 ;
+  m:value "lizenzpflichtig" .
+
+<marc/book/2SIHX9C8/28/5>
+  m:code "7" ;
+  m:position 5 ;
+  m:value "1" .
+
+<marc/book/2SIHX9C8/28>
+  m:ind1 "4" ;
+  m:ind2 "0" ;
+  m:position 28 ;
+  m:subfield <marc/book/2SIHX9C8/28/1> ;
+  m:subfield <marc/book/2SIHX9C8/28/2> ;
+  m:subfield <marc/book/2SIHX9C8/28/3> ;
+  m:subfield <marc/book/2SIHX9C8/28/4> ;
+  m:subfield <marc/book/2SIHX9C8/28/5> ;
+  m:tag "856" .
+
+<marc/book/2SIHX9C8>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/2SIHX9C8.xml> ;
+  m:field <marc/book/2SIHX9C8/16> ;
+  m:field <marc/book/2SIHX9C8/21> ;
+  m:field <marc/book/2SIHX9C8/28> ;
+  m:key "2SIHX9C8" ;
+  m:track "book" .
+
+<marc/book/3XT3LMG7/13/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "1 container :" .
+
+<marc/book/3XT3LMG7/13/2>
+  m:code "c" ;
+  m:position 2 ;
+  m:value "7 cm." .
+
+<marc/book/3XT3LMG7/13>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 13 ;
+  m:subfield <marc/book/3XT3LMG7/13/1> ;
+  m:subfield <marc/book/3XT3LMG7/13/2> ;
+  m:tag "300" .
+
+<marc/book/3XT3LMG7/19/1>
+  m:code "u" ;
+  m:position 1 ;
+  m:value "https://scad.lunaimaging.com/luna/servlet/s/v59839" .
+
+<marc/book/3XT3LMG7/19/2>
+  m:code "z" ;
+  m:position 2 ;
+  m:value "View in SCAD Libraries Digital Collections (Luna)" .
+
+<marc/book/3XT3LMG7/19>
+  m:ind1 "4" ;
+  m:ind2 "0" ;
+  m:position 19 ;
+  m:subfield <marc/book/3XT3LMG7/19/1> ;
+  m:subfield <marc/book/3XT3LMG7/19/2> ;
+  m:tag "856" .
+
+<marc/book/3XT3LMG7>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/3XT3LMG7.xml> ;
+  m:field <marc/book/3XT3LMG7/13> ;
+  m:field <marc/book/3XT3LMG7/19> ;
+  m:key "3XT3LMG7" ;
+  m:track "book" .
+
+<marc/book/6C4F6CD3/16/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Case ([1] leaf, 3 volumes : " .
+
+<marc/book/6C4F6CD3/16/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value " illustrations ; " .
+
+<marc/book/6C4F6CD3/16/3>
+  m:code "c" ;
+  m:position 3 ;
+  m:value " 20 cm " .
+
+<marc/book/6C4F6CD3/16/4>
+  m:code "a" ;
+  m:position 4 ;
+  m:value " & [4] leaves ; 30 x 20 cm folded to 15 x 20 cm)" .
+
+<marc/book/6C4F6CD3/16>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 16 ;
+  m:subfield <marc/book/6C4F6CD3/16/1> ;
+  m:subfield <marc/book/6C4F6CD3/16/2> ;
+  m:subfield <marc/book/6C4F6CD3/16/3> ;
+  m:subfield <marc/book/6C4F6CD3/16/4> ;
+  m:tag "300" .
+
+<marc/book/6C4F6CD3>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/6C4F6CD3.xml> ;
+  m:field <marc/book/6C4F6CD3/16> ;
+  m:key "6C4F6CD3" ;
+  m:track "book" .
+
+<marc/book/9XU7NUTB/9/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "80 minutes; 2869 feet :" .
+
+<marc/book/9XU7NUTB/9/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "aspect ratio 1.37:1 ;" .
+
+<marc/book/9XU7NUTB/9/3>
+  m:code "c" ;
+  m:position 3 ;
+  m:value "16mm." .
+
+<marc/book/9XU7NUTB/9/4>
+  m:code "f" ;
+  m:position 4 ;
+  m:value "HFA Item no. 27190;" .
+
+<marc/book/9XU7NUTB/9/5>
+  m:code "3" ;
+  m:position 5 ;
+  m:value "print." .
+
+<marc/book/9XU7NUTB/9>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 9 ;
+  m:subfield <marc/book/9XU7NUTB/9/1> ;
+  m:subfield <marc/book/9XU7NUTB/9/2> ;
+  m:subfield <marc/book/9XU7NUTB/9/3> ;
+  m:subfield <marc/book/9XU7NUTB/9/4> ;
+  m:subfield <marc/book/9XU7NUTB/9/5> ;
+  m:tag "300" .
+
+<marc/book/9XU7NUTB>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/9XU7NUTB.xml> ;
+  m:field <marc/book/9XU7NUTB/9> ;
+  m:key "9XU7NUTB" ;
+  m:track "book" .
+
+<marc/book/25QCQLJD/20/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "30 volumes ;" .
+
+<marc/book/25QCQLJD/20/2>
+  m:code "c" ;
+  m:position 2 ;
+  m:value "16 cm" .
+
+<marc/book/25QCQLJD/20>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 20 ;
+  m:subfield <marc/book/25QCQLJD/20/1> ;
+  m:subfield <marc/book/25QCQLJD/20/2> ;
+  m:tag "300" .
+
+<marc/book/25QCQLJD/21/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "1 wooden box ;" .
+
+<marc/book/25QCQLJD/21/2>
+  m:code "c" ;
+  m:position 2 ;
+  m:value "21 x 28 x 16 cm" .
+
+<marc/book/25QCQLJD/21>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 21 ;
+  m:subfield <marc/book/25QCQLJD/21/1> ;
+  m:subfield <marc/book/25QCQLJD/21/2> ;
+  m:tag "300" .
+
+<marc/book/25QCQLJD>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/25QCQLJD.xml> ;
+  m:field <marc/book/25QCQLJD/20> ;
+  m:field <marc/book/25QCQLJD/21> ;
+  m:key "25QCQLJD" ;
+  m:track "book" .
+
+<marc/book/26E9ZVFX/21/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "[17] Bl." .
+
+<marc/book/26E9ZVFX/21/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "nur Ill." .
+
+<marc/book/26E9ZVFX/21/3>
+  m:code "c" ;
+  m:position 3 ;
+  m:value "10 x 10 cm" .
+
+<marc/book/26E9ZVFX/21>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 21 ;
+  m:subfield <marc/book/26E9ZVFX/21/1> ;
+  m:subfield <marc/book/26E9ZVFX/21/2> ;
+  m:subfield <marc/book/26E9ZVFX/21/3> ;
+  m:tag "300" .
+
+<marc/book/26E9ZVFX>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/26E9ZVFX.xml> ;
+  m:field <marc/book/26E9ZVFX/21> ;
+  m:key "26E9ZVFX" ;
+  m:track "book" .
+
+<marc/book/26JNJ9KL/15/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "14 S." .
+
+<marc/book/26JNJ9KL/15>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 15 ;
+  m:subfield <marc/book/26JNJ9KL/15/1> ;
+  m:tag "300" .
+
+<marc/book/26JNJ9KL>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/26JNJ9KL.xml> ;
+  m:field <marc/book/26JNJ9KL/15> ;
+  m:key "26JNJ9KL" ;
+  m:track "book" .
+
+<marc/book/55BBBJAY/20/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "192 pages :" .
+
+<marc/book/55BBBJAY/20/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "color illustrations ;" .
+
+<marc/book/55BBBJAY/20/3>
+  m:code "c" ;
+  m:position 3 ;
+  m:value "29 cm." .
+
+<marc/book/55BBBJAY/20>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 20 ;
+  m:subfield <marc/book/55BBBJAY/20/1> ;
+  m:subfield <marc/book/55BBBJAY/20/2> ;
+  m:subfield <marc/book/55BBBJAY/20/3> ;
+  m:tag "300" .
+
+<marc/book/55BBBJAY/37/1>
+  m:code "3" ;
+  m:position 1 ;
+  m:value "Table of contents only" .
+
+<marc/book/55BBBJAY/37/2>
+  m:code "u" ;
+  m:position 2 ;
+  m:value "https://www.loc.gov/catdir/toc/ecip0610/2006008268.html" .
+
+<marc/book/55BBBJAY/37>
+  m:ind1 "4" ;
+  m:ind2 "8" ;
+  m:position 37 ;
+  m:subfield <marc/book/55BBBJAY/37/1> ;
+  m:subfield <marc/book/55BBBJAY/37/2> ;
+  m:tag "856" .
+
+<marc/book/55BBBJAY>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/55BBBJAY.xml> ;
+  m:field <marc/book/55BBBJAY/20> ;
+  m:field <marc/book/55BBBJAY/37> ;
+  m:key "55BBBJAY" ;
+  m:track "book" .
+
+<marc/book/55LWKDUB/17/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "1 Online-Ressource (150 ungezählte Seiten)" .
+
+<marc/book/55LWKDUB/17>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 17 ;
+  m:subfield <marc/book/55LWKDUB/17/1> ;
+  m:tag "300" .
+
+<marc/book/55LWKDUB/28/1>
+  m:code "u" ;
+  m:position 1 ;
+  m:value "http://libmma.s3-website-us-east-1.amazonaws.com/1151767510.pdf" .
+
+<marc/book/55LWKDUB/28/2>
+  m:code "x" ;
+  m:position 2 ;
+  m:value "Verlag" .
+
+<marc/book/55LWKDUB/28/3>
+  m:code "z" ;
+  m:position 3 ;
+  m:value "Full text PDF" .
+
+<marc/book/55LWKDUB/28/4>
+  m:code "7" ;
+  m:position 4 ;
+  m:value "1" .
+
+<marc/book/55LWKDUB/28>
+  m:ind1 "4" ;
+  m:ind2 "0" ;
+  m:position 28 ;
+  m:subfield <marc/book/55LWKDUB/28/1> ;
+  m:subfield <marc/book/55LWKDUB/28/2> ;
+  m:subfield <marc/book/55LWKDUB/28/3> ;
+  m:subfield <marc/book/55LWKDUB/28/4> ;
+  m:tag "856" .
+
+<marc/book/55LWKDUB>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/55LWKDUB.xml> ;
+  m:field <marc/book/55LWKDUB/17> ;
+  m:field <marc/book/55LWKDUB/28> ;
+  m:key "55LWKDUB" ;
+  m:track "book" .
+
+<marc/book/225WX3DB/12/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "1 volume : " .
+
+<marc/book/225WX3DB/12/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value " color illustrations ; " .
+
+<marc/book/225WX3DB/12/3>
+  m:code "c" ;
+  m:position 3 ;
+  m:value " 7 cm." .
+
+<marc/book/225WX3DB/12>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 12 ;
+  m:subfield <marc/book/225WX3DB/12/1> ;
+  m:subfield <marc/book/225WX3DB/12/2> ;
+  m:subfield <marc/book/225WX3DB/12/3> ;
+  m:tag "300" .
+
+<marc/book/225WX3DB>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/225WX3DB.xml> ;
+  m:field <marc/book/225WX3DB/12> ;
+  m:key "225WX3DB" ;
+  m:track "book" .
+
+<marc/book/446X7PAF/17/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "1 folder (6 unnumbered pages) :" .
+
+<marc/book/446X7PAF/17/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "color illustrations ;" .
+
+<marc/book/446X7PAF/17/3>
+  m:code "c" ;
+  m:position 3 ;
+  m:value "29 cm" .
+
+<marc/book/446X7PAF/17>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 17 ;
+  m:subfield <marc/book/446X7PAF/17/1> ;
+  m:subfield <marc/book/446X7PAF/17/2> ;
+  m:subfield <marc/book/446X7PAF/17/3> ;
+  m:tag "300" .
+
+<marc/book/446X7PAF/33/1>
+  m:code "u" ;
+  m:position 1 ;
+  m:value "http://wsworkshop.org/artist_books/pdf/e7_.pdf" .
+
+<marc/book/446X7PAF/33/2>
+  m:code "z" ;
+  m:position 2 ;
+  m:value "PDF of this artists' book" .
+
+<marc/book/446X7PAF/33>
+  m:ind1 "4" ;
+  m:ind2 "0" ;
+  m:position 33 ;
+  m:subfield <marc/book/446X7PAF/33/1> ;
+  m:subfield <marc/book/446X7PAF/33/2> ;
+  m:tag "856" .
+
+<marc/book/446X7PAF>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/446X7PAF.xml> ;
+  m:field <marc/book/446X7PAF/17> ;
+  m:field <marc/book/446X7PAF/33> ;
+  m:key "446X7PAF" ;
+  m:track "book" .
+
+<marc/book/CY7DAFR8/7/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "294 p. ;" .
+
+<marc/book/CY7DAFR8/7/2>
+  m:code "c" ;
+  m:position 2 ;
+  m:value "23 cm." .
+
+<marc/book/CY7DAFR8/7>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 7 ;
+  m:subfield <marc/book/CY7DAFR8/7/1> ;
+  m:subfield <marc/book/CY7DAFR8/7/2> ;
+  m:tag "300" .
+
+<marc/book/CY7DAFR8/8/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "The Crack in the Tea-Cup is an open edition 66 page hardback book containing letters and postcards I wrote to a close friend after his passing. Inspired by Nick Bantock’s Griffin & Sabine series, tipped-in envelopes contain removable cards and letters. This friend, whom I had known for 25 years, had passed without coming out to me. Since we were both teaching at a private college that did not knowingly hire or admit openly LGBT faculty or students, I was forced to confront the question of how much I had contributed to Dr. Booth's continuing silence. This correspondence searches through queer theory, academic politics, and personal history in an effort to register the cost of the closet and the accountability of allies.  The book’s form takes a queer approach to the conceal/reveal, in/out binary. While Bantock’s postage stamps allude, separately, to countries that either do or do not exist, mine use coded images to commemorate hidden emotional territory within a recognized superpower. Similarly, when the book is open, the letters are still hidden, allowing the reader to decide whether to remove a letter from its envelope to examine it, and whether or not to put it back. The overstuffed binding hints at how the suppression of content breaks a chosen form.- Artist's Statement." .
+
+<marc/book/CY7DAFR8/8>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 8 ;
+  m:subfield <marc/book/CY7DAFR8/8/1> ;
+  m:tag "300" .
+
+<marc/book/CY7DAFR8/9/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Hardback book made using on-demand printing. The cover is a satin-finish 4-color casewrap. Handwork includes stuffing and tipping in the envelopes, attaching the white ribbons for closure, applying decorative end papers. Each copy is autographed by the artist." .
+
+<marc/book/CY7DAFR8/9>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 9 ;
+  m:subfield <marc/book/CY7DAFR8/9/1> ;
+  m:tag "300" .
+
+<marc/book/CY7DAFR8>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/CY7DAFR8.xml> ;
+  m:field <marc/book/CY7DAFR8/7> ;
+  m:field <marc/book/CY7DAFR8/8> ;
+  m:field <marc/book/CY7DAFR8/9> ;
+  m:key "CY7DAFR8" ;
+  m:track "book" .
+
+<marc/book/D4Q7IQKJ/34/1>
+  m:code "3" ;
+  m:position 1 ;
+  m:value "Photos of the artist’s book's cover and interior." .
+
+<marc/book/D4Q7IQKJ/34/2>
+  m:code "u" ;
+  m:position 2 ;
+  m:value "https://library.artstor.org/public/SS33469_33469_24909249" .
+
+<marc/book/D4Q7IQKJ/34/3>
+  m:code "x" ;
+  m:position 3 ;
+  m:value "chk artlib" .
+
+<marc/book/D4Q7IQKJ/34>
+  m:ind1 "4" ;
+  m:ind2 "2" ;
+  m:position 34 ;
+  m:subfield <marc/book/D4Q7IQKJ/34/1> ;
+  m:subfield <marc/book/D4Q7IQKJ/34/2> ;
+  m:subfield <marc/book/D4Q7IQKJ/34/3> ;
+  m:tag "856" .
+
+<marc/book/D4Q7IQKJ>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/D4Q7IQKJ.xml> ;
+  m:field <marc/book/D4Q7IQKJ/34> ;
+  m:key "D4Q7IQKJ" ;
+  m:track "book" .
+
+<marc/book/IW7ZEUI4/14/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "[1." .
+
+<marc/book/IW7ZEUI4/14/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "Aufl.]" .
+
+<marc/book/IW7ZEUI4/14>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 14 ;
+  m:subfield <marc/book/IW7ZEUI4/14/1> ;
+  m:subfield <marc/book/IW7ZEUI4/14/2> ;
+  m:tag "250" .
+
+<marc/book/IW7ZEUI4/16/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "1 v. (unpaged) of illus." .
+
+<marc/book/IW7ZEUI4/16/2>
+  m:code "c" ;
+  m:position 2 ;
+  m:value "25 cm." .
+
+<marc/book/IW7ZEUI4/16>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 16 ;
+  m:subfield <marc/book/IW7ZEUI4/16/1> ;
+  m:subfield <marc/book/IW7ZEUI4/16/2> ;
+  m:tag "300" .
+
+<marc/book/IW7ZEUI4>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/IW7ZEUI4.xml> ;
+  m:field <marc/book/IW7ZEUI4/14> ;
+  m:field <marc/book/IW7ZEUI4/16> ;
+  m:key "IW7ZEUI4" ;
+  m:track "book" .
+
+<marc/book/LWLCJL3F/7/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "SCAD owns edition numbers 3  and 24 out of 40. " .
+
+<marc/book/LWLCJL3F/7>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 7 ;
+  m:subfield <marc/book/LWLCJL3F/7/1> ;
+  m:tag "300" .
+
+<marc/book/LWLCJL3F/8/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "The Pretty in Ink exhibition was curated by Alexandra Sachs." .
+
+<marc/book/LWLCJL3F/8>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 8 ;
+  m:subfield <marc/book/LWLCJL3F/8/1> ;
+  m:tag "300" .
+
+<marc/book/LWLCJL3F/9/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "unpaged :" .
+
+<marc/book/LWLCJL3F/9/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "ill. ;" .
+
+<marc/book/LWLCJL3F/9/3>
+  m:code "c" ;
+  m:position 3 ;
+  m:value "14 x 11 cm." .
+
+<marc/book/LWLCJL3F/9>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 9 ;
+  m:subfield <marc/book/LWLCJL3F/9/1> ;
+  m:subfield <marc/book/LWLCJL3F/9/2> ;
+  m:subfield <marc/book/LWLCJL3F/9/3> ;
+  m:tag "300" .
+
+<marc/book/LWLCJL3F>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/LWLCJL3F.xml> ;
+  m:field <marc/book/LWLCJL3F/7> ;
+  m:field <marc/book/LWLCJL3F/8> ;
+  m:field <marc/book/LWLCJL3F/9> ;
+  m:key "LWLCJL3F" ;
+  m:track "book" .
+
+<marc/book/LYJSML5E/19/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "2 cards ;" .
+
+<marc/book/LYJSML5E/19/2>
+  m:code "c" ;
+  m:position 2 ;
+  m:value "13 x 96 cm, folded to 13 x 16 cm ;" .
+
+<marc/book/LYJSML5E/19/3>
+  m:code "c" ;
+  m:position 3 ;
+  m:value "70 x 140 mm, folded to 70 x 70 mm." .
+
+<marc/book/LYJSML5E/19>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 19 ;
+  m:subfield <marc/book/LYJSML5E/19/1> ;
+  m:subfield <marc/book/LYJSML5E/19/2> ;
+  m:subfield <marc/book/LYJSML5E/19/3> ;
+  m:tag "300" .
+
+<marc/book/LYJSML5E/38/1>
+  m:code "3" ;
+  m:position 1 ;
+  m:value "Photos of the artist’s book's cover and interior." .
+
+<marc/book/LYJSML5E/38/2>
+  m:code "u" ;
+  m:position 2 ;
+  m:value "https://library.artstor.org/#/asset/SS33469_33469_42527449" .
+
+<marc/book/LYJSML5E/38/3>
+  m:code "x" ;
+  m:position 3 ;
+  m:value "chk artlib" .
+
+<marc/book/LYJSML5E/38>
+  m:ind1 "4" ;
+  m:ind2 "2" ;
+  m:position 38 ;
+  m:subfield <marc/book/LYJSML5E/38/1> ;
+  m:subfield <marc/book/LYJSML5E/38/2> ;
+  m:subfield <marc/book/LYJSML5E/38/3> ;
+  m:tag "856" .
+
+<marc/book/LYJSML5E>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/LYJSML5E.xml> ;
+  m:field <marc/book/LYJSML5E/19> ;
+  m:field <marc/book/LYJSML5E/38> ;
+  m:key "LYJSML5E" ;
+  m:track "book" .
+
+<marc/book/N9DX63MC/20/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "1 kit (15 pieces) :" .
+
+<marc/book/N9DX63MC/20/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "color illustrations, samples ;" .
+
+<marc/book/N9DX63MC/20/3>
+  m:code "c" ;
+  m:position 3 ;
+  m:value "28 cm" .
+
+<marc/book/N9DX63MC/20>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 20 ;
+  m:subfield <marc/book/N9DX63MC/20/1> ;
+  m:subfield <marc/book/N9DX63MC/20/2> ;
+  m:subfield <marc/book/N9DX63MC/20/3> ;
+  m:tag "300" .
+
+<marc/book/N9DX63MC/21/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "1 computer disc (4 3/4 in.)" .
+
+<marc/book/N9DX63MC/21>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 21 ;
+  m:subfield <marc/book/N9DX63MC/21/1> ;
+  m:tag "300" .
+
+<marc/book/N9DX63MC/22/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "1 molded plastic case ;" .
+
+<marc/book/N9DX63MC/22/2>
+  m:code "c" ;
+  m:position 2 ;
+  m:value "31 x 29 x 6 cm" .
+
+<marc/book/N9DX63MC/22>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 22 ;
+  m:subfield <marc/book/N9DX63MC/22/1> ;
+  m:subfield <marc/book/N9DX63MC/22/2> ;
+  m:tag "300" .
+
+<marc/book/N9DX63MC>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/N9DX63MC.xml> ;
+  m:field <marc/book/N9DX63MC/20> ;
+  m:field <marc/book/N9DX63MC/21> ;
+  m:field <marc/book/N9DX63MC/22> ;
+  m:key "N9DX63MC" ;
+  m:track "book" .
+
+<marc/book/NYPLITNZ/12/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Second edition." .
+
+<marc/book/NYPLITNZ/12>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 12 ;
+  m:subfield <marc/book/NYPLITNZ/12/1> ;
+  m:tag "250" .
+
+<marc/book/NYPLITNZ/13/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Limited ed." .
+
+<marc/book/NYPLITNZ/13>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 13 ;
+  m:subfield <marc/book/NYPLITNZ/13/1> ;
+  m:tag "250" .
+
+<marc/book/NYPLITNZ/15/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "1 volume (unpaged), 2 unnumbered folded leaves of plates :" .
+
+<marc/book/NYPLITNZ/15/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "color illustrations ;" .
+
+<marc/book/NYPLITNZ/15/3>
+  m:code "c" ;
+  m:position 3 ;
+  m:value "23 x 29 cm." .
+
+<marc/book/NYPLITNZ/15>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 15 ;
+  m:subfield <marc/book/NYPLITNZ/15/1> ;
+  m:subfield <marc/book/NYPLITNZ/15/2> ;
+  m:subfield <marc/book/NYPLITNZ/15/3> ;
+  m:tag "300" .
+
+<marc/book/NYPLITNZ>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/NYPLITNZ.xml> ;
+  m:field <marc/book/NYPLITNZ/12> ;
+  m:field <marc/book/NYPLITNZ/13> ;
+  m:field <marc/book/NYPLITNZ/15> ;
+  m:key "NYPLITNZ" ;
+  m:track "book" .
+
+<marc/book/TUKEILEN/14/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "1.5" .
+
+<marc/book/TUKEILEN/14/2>
+  m:code "f" ;
+  m:position 2 ;
+  m:value "linear feet" .
+
+<marc/book/TUKEILEN/14/3>
+  m:code "a" ;
+  m:position 3 ;
+  m:value "(3" .
+
+<marc/book/TUKEILEN/14/4>
+  m:code "f" ;
+  m:position 4 ;
+  m:value "boxes)" .
+
+<marc/book/TUKEILEN/14>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 14 ;
+  m:subfield <marc/book/TUKEILEN/14/1> ;
+  m:subfield <marc/book/TUKEILEN/14/2> ;
+  m:subfield <marc/book/TUKEILEN/14/3> ;
+  m:subfield <marc/book/TUKEILEN/14/4> ;
+  m:tag "300" .
+
+<marc/book/TUKEILEN/20/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Fallout from the Nuclear Family is a 10-volume artwork composed of the personal and professional papers of Nancy Buchanan's father, Louis N. Ridenour, Jr. (1911-1959), bound by the artist along with her own research on the period. Ridenour, a nuclear physicist who worked on radar in the years following World War II, publicly argued that there was no defense against nuclear weapons. Buchanan, a child at the time of her father's sudden death in 1959, decided to go through his papers in 1978, and the process resulted in the creation of this artwork.The volumes contain Ridenour's original and photocopied documents and photographs, interspersed with red pages with excerpts from Buchanan's research, and blue tissue pages with excerpts from audio interviews the artist conducted with her father's associates. As a whole, Fallout from the Nuclear Family constructs a portrait of how secrecy, overzealous governmental security, growth of the military-industrial complex, and anti-Communist tactics were reflected in the life, thoughts and actions of one individual." .
+
+<marc/book/TUKEILEN/20>
+  m:ind1 "2" ;
+  m:ind2 " " ;
+  m:position 20 ;
+  m:subfield <marc/book/TUKEILEN/20/1> ;
+  m:tag "520" .
+
+<marc/book/TUKEILEN>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/TUKEILEN.xml> ;
+  m:field <marc/book/TUKEILEN/14> ;
+  m:field <marc/book/TUKEILEN/20> ;
+  m:key "TUKEILEN" ;
+  m:track "book" .
+
+<marc/book/TX77ZJ5I/21/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "36 unnumbered pages ;" .
+
+<marc/book/TX77ZJ5I/21/2>
+  m:code "c" ;
+  m:position 2 ;
+  m:value "22 x 27 cm" .
+
+<marc/book/TX77ZJ5I/21>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 21 ;
+  m:subfield <marc/book/TX77ZJ5I/21/1> ;
+  m:subfield <marc/book/TX77ZJ5I/21/2> ;
+  m:tag "300" .
+
+<marc/book/TX77ZJ5I/45/1>
+  m:code "u" ;
+  m:position 1 ;
+  m:value "http://www.wsworkshop.org/artist_books/pdf/u4opit.pdf" .
+
+<marc/book/TX77ZJ5I/45/2>
+  m:code "z" ;
+  m:position 2 ;
+  m:value "PDF of this artists' book" .
+
+<marc/book/TX77ZJ5I/45>
+  m:ind1 "4" ;
+  m:ind2 "0" ;
+  m:position 45 ;
+  m:subfield <marc/book/TX77ZJ5I/45/1> ;
+  m:subfield <marc/book/TX77ZJ5I/45/2> ;
+  m:tag "856" .
+
+<marc/book/TX77ZJ5I>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/TX77ZJ5I.xml> ;
+  m:field <marc/book/TX77ZJ5I/21> ;
+  m:field <marc/book/TX77ZJ5I/45> ;
+  m:key "TX77ZJ5I" ;
+  m:track "book" .
+
+<marc/book/UVHI935H/19/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "1 volume (unpaged) :" .
+
+<marc/book/UVHI935H/19/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "illustrations (some color) ;" .
+
+<marc/book/UVHI935H/19/3>
+  m:code "c" ;
+  m:position 3 ;
+  m:value "21 cm" .
+
+<marc/book/UVHI935H/19>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 19 ;
+  m:subfield <marc/book/UVHI935H/19/1> ;
+  m:subfield <marc/book/UVHI935H/19/2> ;
+  m:subfield <marc/book/UVHI935H/19/3> ;
+  m:tag "300" .
+
+<marc/book/UVHI935H/38/1>
+  m:code "3" ;
+  m:position 1 ;
+  m:value "Cover art and selected pages" .
+
+<marc/book/UVHI935H/38/2>
+  m:code "u" ;
+  m:position 2 ;
+  m:value "https://digital.library.wisc.edu/1711.dl/VJO6PXKQUIJWH87" .
+
+<marc/book/UVHI935H/38>
+  m:ind1 "4" ;
+  m:ind2 "2" ;
+  m:position 38 ;
+  m:subfield <marc/book/UVHI935H/38/1> ;
+  m:subfield <marc/book/UVHI935H/38/2> ;
+  m:tag "856" .
+
+<marc/book/UVHI935H>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/UVHI935H.xml> ;
+  m:field <marc/book/UVHI935H/19> ;
+  m:field <marc/book/UVHI935H/38> ;
+  m:key "UVHI935H" ;
+  m:track "book" .
+
+<marc/book/V28C8GLQ/19/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "21 volumes :" .
+
+<marc/book/V28C8GLQ/19/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "illustrations ;" .
+
+<marc/book/V28C8GLQ/19/3>
+  m:code "c" ;
+  m:position 3 ;
+  m:value "11 to 26 cm" .
+
+<marc/book/V28C8GLQ/19>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 19 ;
+  m:subfield <marc/book/V28C8GLQ/19/1> ;
+  m:subfield <marc/book/V28C8GLQ/19/2> ;
+  m:subfield <marc/book/V28C8GLQ/19/3> ;
+  m:tag "300" .
+
+<marc/book/V28C8GLQ/20/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "1 compact disc ;" .
+
+<marc/book/V28C8GLQ/20/2>
+  m:code "c" ;
+  m:position 2 ;
+  m:value "4 3/4 in." .
+
+<marc/book/V28C8GLQ/20>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 20 ;
+  m:subfield <marc/book/V28C8GLQ/20/1> ;
+  m:subfield <marc/book/V28C8GLQ/20/2> ;
+  m:tag "300" .
+
+<marc/book/V28C8GLQ/21/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "1 sound cassette :" .
+
+<marc/book/V28C8GLQ/21/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "analog." .
+
+<marc/book/V28C8GLQ/21>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 21 ;
+  m:subfield <marc/book/V28C8GLQ/21/1> ;
+  m:subfield <marc/book/V28C8GLQ/21/2> ;
+  m:tag "300" .
+
+<marc/book/V28C8GLQ/22/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "1 metal box ;" .
+
+<marc/book/V28C8GLQ/22/2>
+  m:code "c" ;
+  m:position 2 ;
+  m:value "13 x 18 x 28 cm" .
+
+<marc/book/V28C8GLQ/22>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 22 ;
+  m:subfield <marc/book/V28C8GLQ/22/1> ;
+  m:subfield <marc/book/V28C8GLQ/22/2> ;
+  m:tag "300" .
+
+<marc/book/V28C8GLQ>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/V28C8GLQ.xml> ;
+  m:field <marc/book/V28C8GLQ/19> ;
+  m:field <marc/book/V28C8GLQ/20> ;
+  m:field <marc/book/V28C8GLQ/21> ;
+  m:field <marc/book/V28C8GLQ/22> ;
+  m:key "V28C8GLQ" ;
+  m:track "book" .
+
+<marc/book/Z2EKDXCQ/14/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "1 board (accordion folded to 5 double sided panels) :" .
+
+<marc/book/Z2EKDXCQ/14/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "illustrations :" .
+
+<marc/book/Z2EKDXCQ/14/3>
+  m:code "b" ;
+  m:position 3 ;
+  m:value ";" .
+
+<marc/book/Z2EKDXCQ/14/4>
+  m:code "c" ;
+  m:position 4 ;
+  m:value "28 x 17 cm) :" .
+
+<marc/book/Z2EKDXCQ/14/5>
+  m:code "b" ;
+  m:position 5 ;
+  m:value ";" .
+
+<marc/book/Z2EKDXCQ/14/6>
+  m:code "c" ;
+  m:position 6 ;
+  m:value "31 x 20 cm + 5 pamphlets (14 pages, 6 pages, 6, 2 pages, 2, unnumbered leaves : illustrations ;" .
+
+<marc/book/Z2EKDXCQ/14>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 14 ;
+  m:subfield <marc/book/Z2EKDXCQ/14/1> ;
+  m:subfield <marc/book/Z2EKDXCQ/14/2> ;
+  m:subfield <marc/book/Z2EKDXCQ/14/3> ;
+  m:subfield <marc/book/Z2EKDXCQ/14/4> ;
+  m:subfield <marc/book/Z2EKDXCQ/14/5> ;
+  m:subfield <marc/book/Z2EKDXCQ/14/6> ;
+  m:tag "300" .
+
+<marc/book/Z2EKDXCQ/44/1>
+  m:code "3" ;
+  m:position 1 ;
+  m:value "Photos of the artist’s book's cover and interior." .
+
+<marc/book/Z2EKDXCQ/44/2>
+  m:code "u" ;
+  m:position 2 ;
+  m:value "https://library.artstor.org/#/asset/SS33469_33469_42525100" .
+
+<marc/book/Z2EKDXCQ/44/3>
+  m:code "x" ;
+  m:position 3 ;
+  m:value "chk artlib" .
+
+<marc/book/Z2EKDXCQ/44>
+  m:ind1 "4" ;
+  m:ind2 "2" ;
+  m:position 44 ;
+  m:subfield <marc/book/Z2EKDXCQ/44/1> ;
+  m:subfield <marc/book/Z2EKDXCQ/44/2> ;
+  m:subfield <marc/book/Z2EKDXCQ/44/3> ;
+  m:tag "856" .
+
+<marc/book/Z2EKDXCQ>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/Z2EKDXCQ.xml> ;
+  m:field <marc/book/Z2EKDXCQ/14> ;
+  m:field <marc/book/Z2EKDXCQ/44> ;
+  m:key "Z2EKDXCQ" ;
+  m:track "book" .
+
+<marc/book/ZEJN6D5R/11/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "[16] p. :" .
+
+<marc/book/ZEJN6D5R/11/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "ill. ;" .
+
+<marc/book/ZEJN6D5R/11/3>
+  m:code "c" ;
+  m:position 3 ;
+  m:value "21 x 26 cm." .
+
+<marc/book/ZEJN6D5R/11>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 11 ;
+  m:subfield <marc/book/ZEJN6D5R/11/1> ;
+  m:subfield <marc/book/ZEJN6D5R/11/2> ;
+  m:subfield <marc/book/ZEJN6D5R/11/3> ;
+  m:tag "300" .
+
+<marc/book/ZEJN6D5R/13/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "\"Exhibition: November 10 through December 5, 1973.\"" .
+
+<marc/book/ZEJN6D5R/13>
+  m:ind1 "8" ;
+  m:ind2 " " ;
+  m:position 13 ;
+  m:subfield <marc/book/ZEJN6D5R/13/1> ;
+  m:tag "520" .
+
+<marc/book/ZEJN6D5R/14/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "\"Photography by Robert E. Mates and Paul Katz.\"" .
+
+<marc/book/ZEJN6D5R/14>
+  m:ind1 "8" ;
+  m:ind2 " " ;
+  m:position 14 ;
+  m:subfield <marc/book/ZEJN6D5R/14/1> ;
+  m:tag "520" .
+
+<marc/book/ZEJN6D5R>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/ZEJN6D5R.xml> ;
+  m:field <marc/book/ZEJN6D5R/11> ;
+  m:field <marc/book/ZEJN6D5R/13> ;
+  m:field <marc/book/ZEJN6D5R/14> ;
+  m:key "ZEJN6D5R" ;
+  m:track "book" .
+
+<marc/reference/48953MRT/15/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "First edition." .
+
+<marc/reference/48953MRT/15>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 15 ;
+  m:subfield <marc/reference/48953MRT/15/1> ;
+  m:tag "250" .
+
+<marc/reference/48953MRT/17/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "238 pages ;" .
+
+<marc/reference/48953MRT/17/2>
+  m:code "c" ;
+  m:position 2 ;
+  m:value "31 cm." .
+
+<marc/reference/48953MRT/17>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 17 ;
+  m:subfield <marc/reference/48953MRT/17/1> ;
+  m:subfield <marc/reference/48953MRT/17/2> ;
+  m:tag "300" .
+
+<marc/reference/48953MRT/24/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "A cross-reference book of information on aesthetic boundaries, consisting of a bibliography into which inserted text, critical essays, art works, and documents, are arranged chronologically and focused on a selection of so-called greatest hits and conceptual poetics. It contains mentions of such vaguely designated areas as appropriation, postnaive, unboring boring, détournement, object perdu, and erasure poetry--or writing through--as they currently occur (with occasional political overtones) in the work of Michalis Pichler. This book is the first monograph focused on the practice of artist/author Michalis Pichler. Featuring eleven critical essays, an extensively illustrated catalogue, a conversation with John Stezaker, and selected writings by the artist, the book delivers a solid introduction into conceptual poetics." .
+
+<marc/reference/48953MRT/24>
+  m:ind1 "8" ;
+  m:ind2 " " ;
+  m:position 24 ;
+  m:subfield <marc/reference/48953MRT/24/1> ;
+  m:tag "520" .
+
+<marc/reference/48953MRT>
+  prov:wasDerivedFrom <file/sources/marc/reference-works-marc/48953MRT.xml> ;
+  m:field <marc/reference/48953MRT/15> ;
+  m:field <marc/reference/48953MRT/17> ;
+  m:field <marc/reference/48953MRT/24> ;
+  m:key "48953MRT" ;
+  m:track "reference" .
