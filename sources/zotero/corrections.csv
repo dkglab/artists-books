@@ -114,3 +114,45 @@ sourceKey,field,was,value,note
 2:M3VS5WFT,ISBN,seq001|9780978078997 (pbk.),9780978078997 (pbk.),"""seq001|"" is not part of the ISBN (MARC 020)"
 3:PGTZE33H,ISBN,seq001|9781938922695 (paperback),9781938922695 (paperback),"""seq001|"" is not part of the ISBN (MARC 020)"
 2:UBNHH5H5,ISBN,seq001|9781938922695 (paperback),9781938922695 (paperback),"""seq001|"" is not part of the ISBN (MARC 020)"
+3:FVWFHLNT,ISBN,898221005,0-89822-100-5,"lacks the first 0; Getty, Harvard and NYARC have this"
+2:X5KP4RJK,ISBN,898221005,0-89822-100-5,"lacks the first 0; Getty, Harvard and NYARC have this"
+3:QRT4DU4K,ISBN,0932526227,0-932526-22-5,wrong check digit; Open Library has this
+2:AATSQBJ7,ISBN,0932526227,0-932526-22-5,wrong check digit; Open Library has this
+3:GPBYYI4G,ISBN,815008929,0-8150-0892-9,lacks the first 0 (MARC 020 $a)
+2:BEZKH66C,ISBN,815008929,0-8150-0892-9,lacks the first 0 (MARC 020 $a)
+3:H7PA7HLA,ISBN,0930378093,0-930378-09-1,wrong check digit (MARC 020 $a)
+2:D53PFP4V,ISBN,0930378093,0-930378-09-1,wrong check digit (MARC 020 $a)
+1:TGE4ZDRG,ISBN,0930378093,0-930378-09-1,wrong check digit (MARC 020 $a)
+3:D66ZTA7W,ISBN,0915066376,0-915066-37-8,"wrong check digit; the MARC has the 13-digit form, 9780915066377"
+2:PPP2RC8H,ISBN,0915066376,0-915066-37-8,"wrong check digit; the MARC has the 13-digit form, 9780915066377"
+3:W7Z7GYMG,ISBN,29153590204,2-915359-02-4,a 0 too many; Getty and the Clark have this
+2:576TWAJQ,ISBN,29153590204,2-915359-02-4,a 0 too many; Getty and the Clark have this
+3:Y55W9RT9,ISBN,1870669262,1-870699-26-2,"66 for 99, the publisher's prefix being 1-870699; Open Library has this"
+2:ZCFRAS54,ISBN,1870669262,1-870699-26-2,"66 for 99, the publisher's prefix being 1-870699; Open Library has this"
+3:66C9V3FY,ISBN,0935875070,0-935875-07-7,wrong check digit; Open Library and booksellers have this
+2:566TKZN6,ISBN,0935875070,0-935875-07-7,wrong check digit; Open Library and booksellers have this
+3:A9A6SCSQ,ISBN,1893125020,1-893125-02-5,wrong check digit; the publisher's site has this
+2:7RNVHTT4,ISBN,1893125020,1-893125-02-5,wrong check digit; the publisher's site has this
+3:VVKM5K5N,ISBN,1887423091,1-887123-09-1,"worked out: 4 for 1, the publisher's prefix being 1-887123. The valid number fits a gap in the publisher's run (08 and 10 are of 1996)"
+2:B3X6IU9K,ISBN,1887423091,1-887123-09-1,"worked out: 4 for 1, the publisher's prefix being 1-887123. The valid number fits a gap in the publisher's run (08 and 10 are of 1996)"
+1:9IXNB9Y7,ISBN,1887423091,1-887123-09-1,"worked out: 4 for 1, the publisher's prefix being 1-887123. The valid number fits a gap in the publisher's run (08 and 10 are of 1996)"
+3:HT8PJRIS,ISBN,09303780106,0-930378-01-6,worked out: a 0 too many. The valid number fits a gap in the publisher's run (00 and 02 are of 1977)
+2:5EF2ZDDI,ISBN,09303780106,0-930378-01-6,worked out: a 0 too many. The valid number fits a gap in the publisher's run (00 and 02 are of 1977)
+3:SLWSPHJH,ISBN,093078059,0-930378-05-9,"worked out: lacks the 3 of the publisher's prefix, 0-930378. The valid number fits a gap in the publisher's run (04 and 07 are of 1977)"
+2:S5DXSXIX,ISBN,093078059,0-930378-05-9,"worked out: lacks the 3 of the publisher's prefix, 0-930378. The valid number fits a gap in the publisher's run (04 and 07 are of 1977)"
+3:BHEUTQLS,ISBN,0898221002,0-89822-110-2,"worked out: 100 for 110, 100 being Diary of images. The valid number fits a gap in the publisher's run (109 is of 1993, 111 of 1995)"
+2:QRI362S8,ISBN,0898221002,0-89822-110-2,"worked out: 100 for 110, 100 being Diary of images. The valid number fits a gap in the publisher's run (109 is of 1993, 111 of 1995)"
+3:ZWNW6KQR,ISBN,0898221118 (pbk.),0-89822-118-8 (pbk.),"worked out: 111 for 118, 111 being The weight of the body. The valid number fits a gap in the publisher's run (117 is of 1996, 119 of 1997)"
+2:8JMUWAG8,ISBN,0898221118 (pbk.),0-89822-118-8 (pbk.),"worked out: 111 for 118, 111 being The weight of the body. The valid number fits a gap in the publisher's run (117 is of 1996, 119 of 1997)"
+3:5C87SEQG,ISBN,0932526987,0-932526-97-7,"worked out: 98 for 97, 98 being Night flyers. The valid number fits a gap in the publisher's run (96 is of 2002, 98 of 2003)"
+2:PV7ZR3B3,ISBN,0932526987,0-932526-97-7,"worked out: 98 for 97, 98 being Night flyers. The valid number fits a gap in the publisher's run (96 is of 2002, 98 of 2003)"
+3:L4G5UQCN,ISBN,9789582402010,978-959-240-201-0,"worked out: 58 for 59, the prefix for Cuba. The valid number fits a gap in the publisher's run (192 is of 2011, 203 of 2012)"
+2:FVDA7RDB,ISBN,9789582402010,978-959-240-201-0,"worked out: 58 for 59, the prefix for Cuba. The valid number fits a gap in the publisher's run (192 is of 2011, 203 of 2012)"
+3:66MUTTNA,ISBN,9917485009,0-917485-00-9,worked out: 9 for the first 0. The publisher's other book has the prefix 0-917485
+2:366KMVIG,ISBN,9917485009,0-917485-00-9,worked out: 9 for the first 0. The publisher's other book has the prefix 0-917485
+3:H7CYGGXF,ISBN,02072818474,,"the publisher's telephone number, by its form: the same on three of its books, and not an ISBN (MARC 020 $z)"
+2:NS5MTP34,ISBN,02072818474,,"the publisher's telephone number, by its form: the same on three of its books, and not an ISBN (MARC 020 $z)"
+3:2Y3CWMAR,ISBN,02072818474,,"the publisher's telephone number, by its form: the same on three of its books, and not an ISBN (MARC 020 $z)"
+2:7TMP9QZW,ISBN,02072818474,,"the publisher's telephone number, by its form: the same on three of its books, and not an ISBN (MARC 020 $z)"
+3:QGLARYH6,ISBN,02072818474,,"the publisher's telephone number, by its form: the same on three of its books, and not an ISBN (MARC 020 $z)"
+2:6U9T928P,ISBN,02072818474,,"the publisher's telephone number, by its form: the same on three of its books, and not an ISBN (MARC 020 $z)"
