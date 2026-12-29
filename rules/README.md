@@ -5,6 +5,7 @@ one `sh:RuleSet`, `rule:<name>`, and builds `graph/<name>.ttl`.
 [`tests/rules/example/rules.ttl`](../tests/rules/example/rules.ttl) is a complete
 small example.
 
+- `titles.ttl` gives a book its title, its variant titles and its label.
 - `contributions.ttl` says who is credited on a work, and in what role.
 - `agents.ttl` describes the people and bodies credited.
 - `related-works.ttl` relates a book to the works that it contains, derives from or
@@ -64,7 +65,8 @@ make graph-diff        # compare all the constructed graphs with them
 - **Put a fallback in a later `sh:layer`**, where it can see what the earlier
   rules gave. It can see their annotations too: `rule:role-marc` asks which field
   gave each credit, rather than choosing the fields again. So do the layer 1 rules of
-  `related-works.ttl`.
+  `related-works.ttl`. In `titles.ttl`, each source of the title is one layer later than
+  the source that it gives way to.
 - **All the rule sets run together**, so a rule also sees what the other files' rules
   gave in earlier layers. `rule:role-marc` reads every annotated `bf:contribution`,
   so `rule:related-work-creator`, whose credits are on another work, is in the same
@@ -72,9 +74,10 @@ make graph-diff        # compare all the constructed graphs with them
   `make graph-diff` can catch this kind of mistake.
 - **Check an IRI made from a source's text**, with `FILTER(ISIRI(IRI(?id)))`. If the
   text can't be an IRI, the main triple is dropped, but its annotation is not.
-- **Every record is for a work in its track's list.** The build checks that first
+- **Every record is for a work in its track's list.** So is every row of `agents.csv` and
+  `display-titles.csv`. The build checks that first
   ([`check_works.py`](../tools/staged-build/check_works.py)), so a rule can start from
-  the records without reading `artists-books.csv` or `reference-works.csv`.
+  them without reading `artists-books.csv` or `reference-works.csv`.
 - **Match the triple itself before asking for its annotation.** Jena can look up an
   annotation of `<<( ?work ?p ?o )>>` only if it knows all three. If not, it goes through
   every annotation, and may do that for each row. `rule:worldcat-page` took 19 s without

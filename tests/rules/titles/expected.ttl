@@ -1,0 +1,872 @@
+@base <https://dkglab.github.io/ns/artists-books/> .
+@prefix ab: <https://dkglab.github.io/ns/artists-books/> .
+@prefix bf: <http://id.loc.gov/ontologies/bibframe/> .
+@prefix bflc: <http://id.loc.gov/ontologies/bflc/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix m: <https://dkglab.github.io/ns/artists-books/marc#> .
+@prefix madsrdf: <http://www.loc.gov/mads/rdf/v1#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rule: <https://dkglab.github.io/ns/artists-books/rule/> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix t: <https://dkglab.github.io/ns/artists-books/table#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix xyz: <http://sparql.xyz/facade-x/data/> .
+
+<work/2QJRIZW8/title>
+  bf:mainTitle "To Place"
+    {| sh:sourceRule rule:title-parts |} ;
+  bf:partName "Verne's Journey"
+    {| sh:sourceRule rule:title-parts |} ;
+  bf:partNumber "5"
+    {| sh:sourceRule rule:title-parts |} ;
+  a bf:Title
+    {| sh:sourceRule rule:title-marc |} ;
+  rdfs:label "To Place. 5, Verne's Journey"
+    {| sh:sourceRule rule:title-marc |} .
+
+<work/2QJRIZW8>
+  bf:title <work/2QJRIZW8/title>
+    {| prov:wasDerivedFrom <marc/book/2QJRIZW8/12> |}
+    {| sh:sourceRule rule:title-marc |} ;
+  rdfs:label "To Place. 5, Verne's Journey"
+    {| prov:wasDerivedFrom <marc/book/2QJRIZW8/12> |}
+    {| sh:sourceRule rule:book-label |} .
+
+<work/2RANA3EA/title>
+  bf:mainTitle "Big Bill's tattoos and tattoo laser removals"
+    {| sh:sourceRule rule:title-parts |} ;
+  bf:partNumber "Part 1"
+    {| sh:sourceRule rule:title-parts |} ;
+  bf:subtitle "tattalogue"
+    {| sh:sourceRule rule:title-parts |} ;
+  a bf:Title
+    {| sh:sourceRule rule:title-marc |} ;
+  rdfs:label "Big Bill's tattoos and tattoo laser removals: tattalogue. Part 1"
+    {| sh:sourceRule rule:title-marc |} .
+
+<work/2RANA3EA>
+  bf:title <work/2RANA3EA/title>
+    {| prov:wasDerivedFrom <marc/book/2RANA3EA/11> |}
+    {| sh:sourceRule rule:title-marc |} ;
+  rdfs:label "Big Bill's tattoos and tattoo laser removals: tattalogue. Part 1"
+    {| prov:wasDerivedFrom <marc/book/2RANA3EA/11> |}
+    {| sh:sourceRule rule:book-label |} .
+
+<work/4R5SBFED/variant-title/ab4b5864a4ddfbba5a82d49787a43feed9ef1cc6b179b04ce2cad03b37a5e65c>
+  bf:mainTitle "ad-mezh-er"
+    {| sh:sourceRule rule:title-parts |} ;
+  bf:variantType "caption"
+    {| sh:sourceRule rule:title-marc |} ;
+  a bf:VariantTitle
+    {| sh:sourceRule rule:title-marc |} ;
+  rdfs:label "ad-mezh-er"
+    {| sh:sourceRule rule:title-marc |} .
+
+<work/4R5SBFED>
+  bf:title <work/4R5SBFED/variant-title/ab4b5864a4ddfbba5a82d49787a43feed9ef1cc6b179b04ce2cad03b37a5e65c>
+    {| prov:wasDerivedFrom <marc/book/4R5SBFED/12> |}
+    {| sh:sourceRule rule:title-marc |} .
+
+<work/5F2VZ9LU/variant-title/ea14e6b2bc4795300d6b0f599110e9752fe675acc91777c2e522d558430600e0>
+  bf:mainTitle "Intemperie"
+    {| sh:sourceRule rule:title-parts |} ;
+  bf:variantType "running"
+    {| sh:sourceRule rule:title-marc |} ;
+  a bf:VariantTitle
+    {| sh:sourceRule rule:title-marc |} ;
+  rdfs:label "Intemperie"
+    {| sh:sourceRule rule:title-marc |} .
+
+<work/5F2VZ9LU>
+  bf:title <work/5F2VZ9LU/variant-title/ea14e6b2bc4795300d6b0f599110e9752fe675acc91777c2e522d558430600e0>
+    {| prov:wasDerivedFrom <marc/book/5F2VZ9LU/16> |}
+    {| sh:sourceRule rule:title-marc |} .
+
+<work/5HHXM2KS/variant-title/7bc36bc4c9da1433c7de2d703cbb78403f8ca643b84ea3c6d7d985a64c14e661>
+  bf:mainTitle "n.d"
+    {| sh:sourceRule rule:title-parts |} ;
+  bf:variantType "Umschlagt."
+    {| sh:sourceRule rule:title-marc |} ;
+  a bf:VariantTitle
+    {| sh:sourceRule rule:title-marc |} ;
+  rdfs:label "n.d"
+    {| sh:sourceRule rule:title-marc |} .
+
+<work/5HHXM2KS/variant-title/fdc47ee3b1d640c9f7f8e5c6f822c14646a31af4ef2d90dfe21a2ee3645a2880>
+  bf:mainTitle "n.d"
+    {| sh:sourceRule rule:title-parts |} ;
+  a bf:VariantTitle
+    {| sh:sourceRule rule:title-marc |} ;
+  rdfs:label "n.d"
+    {| sh:sourceRule rule:title-marc |} .
+
+<work/5HHXM2KS>
+  bf:title <work/5HHXM2KS/variant-title/7bc36bc4c9da1433c7de2d703cbb78403f8ca643b84ea3c6d7d985a64c14e661>
+    {| prov:wasDerivedFrom <marc/book/5HHXM2KS/19> |}
+    {| sh:sourceRule rule:title-marc |} ;
+  bf:title <work/5HHXM2KS/variant-title/fdc47ee3b1d640c9f7f8e5c6f822c14646a31af4ef2d90dfe21a2ee3645a2880>
+    {| prov:wasDerivedFrom <marc/book/5HHXM2KS/20> |}
+    {| sh:sourceRule rule:title-marc |} .
+
+<work/5QDKQ64B/variant-title/572b1fc7752eab48aaa6240e65d030c9b361d48f10103593cea3525f386d22e6>
+  bf:mainTitle "Near"
+    {| sh:sourceRule rule:title-parts |} ;
+  bf:variantType "parallel"
+    {| sh:sourceRule rule:title-marc |} ;
+  a bf:VariantTitle
+    {| sh:sourceRule rule:title-marc |} ;
+  rdfs:label "Near"
+    {| sh:sourceRule rule:title-marc |} .
+
+<work/5QDKQ64B>
+  bf:title <work/5QDKQ64B/variant-title/572b1fc7752eab48aaa6240e65d030c9b361d48f10103593cea3525f386d22e6>
+    {| prov:wasDerivedFrom <marc/book/5QDKQ64B/16> |}
+    {| sh:sourceRule rule:title-marc |} .
+
+<work/6H5ZVHFQ/title>
+  bf:mainTitle "\"Diagnosis\""
+    {| sh:sourceRule rule:title-zotero |} ;
+  a bf:Title
+    {| sh:sourceRule rule:title-zotero |} ;
+  rdfs:label "\"Diagnosis\""
+    {| sh:sourceRule rule:title-zotero |} .
+
+<work/6H5ZVHFQ>
+  bf:title <work/6H5ZVHFQ/title>
+    {| prov:wasDerivedFrom <table/artists-books/14> |}
+    {| sh:sourceRule rule:title-zotero |} ;
+  rdfs:label "\"Diagnosis\""
+    {| prov:wasDerivedFrom <table/artists-books/14> |}
+    {| sh:sourceRule rule:book-label |} .
+
+<work/8EZTME3M/variant-title/a080bfa1c9d5d0838cc9da27b9b60e6f4867c86045ff13cbd7cbbd50fdf98276>
+  bf:mainTitle "S"
+    {| sh:sourceRule rule:title-parts |} ;
+  bf:variantType "cover"
+    {| sh:sourceRule rule:title-marc |} ;
+  a bf:VariantTitle
+    {| sh:sourceRule rule:title-marc |} ;
+  rdfs:label "S"
+    {| sh:sourceRule rule:title-marc |} .
+
+<work/8EZTME3M>
+  bf:title <work/8EZTME3M/variant-title/a080bfa1c9d5d0838cc9da27b9b60e6f4867c86045ff13cbd7cbbd50fdf98276>
+    {| prov:wasDerivedFrom <marc/book/8EZTME3M/12> |}
+    {| sh:sourceRule rule:title-marc |} .
+
+<work/8FRBLQQU/title>
+  bf:mainTitle "To place"
+    {| sh:sourceRule rule:title-parts |} ;
+  bf:partName "Haraldsdóttir"
+    {| sh:sourceRule rule:title-parts |} ;
+  bf:partNumber "Part two"
+    {| sh:sourceRule rule:title-parts |} ;
+  a bf:Title
+    {| sh:sourceRule rule:title-marc |} ;
+  rdfs:label "To place. Haraldsdóttir. Part two"
+    {| sh:sourceRule rule:title-marc |} .
+
+<work/8FRBLQQU>
+  bf:title <work/8FRBLQQU/title>
+    {| prov:wasDerivedFrom <marc/book/8FRBLQQU/14> |}
+    {| sh:sourceRule rule:title-marc |} ;
+  rdfs:label "To place. Haraldsdóttir. Part two"
+    {| prov:wasDerivedFrom <marc/book/8FRBLQQU/14> |}
+    {| sh:sourceRule rule:book-label |} .
+
+<work/28IHHY6Q/title>
+  bf:mainTitle "Artball"
+    {| sh:sourceRule rule:title-parts |} ;
+  bf:partName "Set A, Set B"
+    {| sh:sourceRule rule:title-parts |} ;
+  a bf:Title
+    {| sh:sourceRule rule:title-marc |} ;
+  rdfs:label "Artball. Set A, Set B"
+    {| sh:sourceRule rule:title-marc |} .
+
+<work/28IHHY6Q>
+  bf:title <work/28IHHY6Q/title>
+    {| prov:wasDerivedFrom <marc/book/28IHHY6Q/11> |}
+    {| sh:sourceRule rule:title-marc |} ;
+  rdfs:label "Artball. Set A, Set B"
+    {| prov:wasDerivedFrom <marc/book/28IHHY6Q/11> |}
+    {| sh:sourceRule rule:book-label |} .
+
+<work/B5TXUI2E/variant-title/2157d84b802e0a518c52a2950621c57f1c4b41d986be28202a3a40a6f335fdcf>
+  bf:mainTitle "9"
+    {| sh:sourceRule rule:title-parts |} ;
+  bf:variantType "portion"
+    {| sh:sourceRule rule:title-marc |} ;
+  a bf:VariantTitle
+    {| sh:sourceRule rule:title-marc |} ;
+  rdfs:label "9"
+    {| sh:sourceRule rule:title-marc |} .
+
+<work/B5TXUI2E>
+  bf:title <work/B5TXUI2E/variant-title/2157d84b802e0a518c52a2950621c57f1c4b41d986be28202a3a40a6f335fdcf>
+    {| prov:wasDerivedFrom <marc/book/B5TXUI2E/17> |}
+    {| sh:sourceRule rule:title-marc |} .
+
+<work/B8WYGYKE/variant-title/3033fc756555d83e25842fef02de3b7e823f8bcbc52a0cca735b900ac7511180>
+  bf:mainTitle "Moon"
+    {| sh:sourceRule rule:title-parts |} ;
+  bf:variantType "spine"
+    {| sh:sourceRule rule:title-marc |} ;
+  a bf:VariantTitle
+    {| sh:sourceRule rule:title-marc |} ;
+  rdfs:label "Moon"
+    {| sh:sourceRule rule:title-marc |} .
+
+<work/B8WYGYKE>
+  bf:title <work/B8WYGYKE/variant-title/3033fc756555d83e25842fef02de3b7e823f8bcbc52a0cca735b900ac7511180>
+    {| prov:wasDerivedFrom <marc/book/B8WYGYKE/15> |}
+    {| sh:sourceRule rule:title-marc |} .
+
+<work/BLGKLV2Q/title>
+  bf:mainTitle "Bilder"
+    {| sh:sourceRule rule:title-parts |} ;
+  bf:subtitle "Pictures"
+    {| sh:sourceRule rule:title-parts |} ;
+  a bf:Title
+    {| sh:sourceRule rule:title-marc |} ;
+  rdfs:label "Bilder = Pictures"
+    {| sh:sourceRule rule:title-marc |} .
+
+<work/BLGKLV2Q>
+  bf:title <work/BLGKLV2Q/title>
+    {| prov:wasDerivedFrom <marc/book/BLGKLV2Q/23> |}
+    {| sh:sourceRule rule:title-marc |} ;
+  rdfs:label "Bilder = Pictures"
+    {| prov:wasDerivedFrom <marc/book/BLGKLV2Q/23> |}
+    {| sh:sourceRule rule:book-label |} .
+
+<work/CUBE3RYB/title>
+  bf:mainTitle "Again home"
+    {| sh:sourceRule rule:title-parts |} ;
+  bf:subtitle "Dom znowu"
+    {| sh:sourceRule rule:title-parts |} ;
+  a bf:Title
+    {| sh:sourceRule rule:title-marc |} ;
+  rdfs:label "Again home = Dom znowu"
+    {| sh:sourceRule rule:title-marc |} .
+
+<work/CUBE3RYB>
+  bf:title <work/CUBE3RYB/title>
+    {| prov:wasDerivedFrom <marc/book/CUBE3RYB/9> |}
+    {| sh:sourceRule rule:title-marc |} ;
+  rdfs:label "Again home = Dom znowu"
+    {| prov:wasDerivedFrom <marc/book/CUBE3RYB/9> |}
+    {| sh:sourceRule rule:book-label |} .
+
+<work/DNIUYM7C/title>
+  bf:mainTitle "Joe magazine"
+    {| sh:sourceRule rule:title-parts |} ;
+  bf:partNumber "1-3"
+    {| sh:sourceRule rule:title-parts |} ;
+  a bf:Title
+    {| sh:sourceRule rule:title-marc |} ;
+  rdfs:label "Joe magazine. 1-3"
+    {| sh:sourceRule rule:title-marc |} .
+
+<work/DNIUYM7C>
+  bf:title <work/DNIUYM7C/title>
+    {| prov:wasDerivedFrom <marc/book/DNIUYM7C/11> |}
+    {| sh:sourceRule rule:title-marc |} ;
+  rdfs:label "Joe magazine. 1-3"
+    {| prov:wasDerivedFrom <marc/book/DNIUYM7C/11> |}
+    {| sh:sourceRule rule:book-label |} .
+
+<work/E2DMJFIT/variant-title/3daf1bf13c572b7f3c09298831a7bfa0c3d6a038cb696132b68a26a9243d835c>
+  bf:mainTitle "Kolkhoz"
+    {| sh:sourceRule rule:title-parts |} ;
+  bf:variantType "distinctive"
+    {| sh:sourceRule rule:title-marc |} ;
+  a bf:VariantTitle
+    {| sh:sourceRule rule:title-marc |} ;
+  rdfs:label "Kolkhoz"
+    {| sh:sourceRule rule:title-marc |} .
+
+<work/E2DMJFIT>
+  bf:title <work/E2DMJFIT/variant-title/3daf1bf13c572b7f3c09298831a7bfa0c3d6a038cb696132b68a26a9243d835c>
+    {| prov:wasDerivedFrom <marc/book/E2DMJFIT/13> |}
+    {| sh:sourceRule rule:title-marc |} .
+
+<work/FD64WRST/variant-title/f267f74a94289dc453d4c83aeab62a0563f36ca7b351365626a6773eabafc391>
+  bf:mainTitle "Collected works"
+    {| sh:sourceRule rule:title-parts |} ;
+  bf:partName "2 picture books"
+    {| sh:sourceRule rule:title-parts |} ;
+  bf:partNumber "Vol. 1"
+    {| sh:sourceRule rule:title-parts |} ;
+  a bf:VariantTitle
+    {| sh:sourceRule rule:title-marc |} ;
+  rdfs:label "Collected works. Vol. 1, 2 picture books"
+    {| sh:sourceRule rule:title-marc |} .
+
+<work/FD64WRST>
+  bf:title <work/FD64WRST/variant-title/f267f74a94289dc453d4c83aeab62a0563f36ca7b351365626a6773eabafc391>
+    {| prov:wasDerivedFrom <marc/book/FD64WRST/12> |}
+    {| sh:sourceRule rule:title-marc |} .
+
+<work/I7UXXXA8/title>
+  bf:mainTitle "Lessonsfrom the South"
+    {| sh:sourceRule rule:title-parts |} ;
+  a bf:Title
+    {| sh:sourceRule rule:title-marc |} ;
+  rdfs:label "Lessonsfrom the South"
+    {| sh:sourceRule rule:title-marc |} .
+
+<work/I7UXXXA8/variant-title/87da197850e94e64f89fa560b541e0eb406330f526b199aca704af5682e51afb>
+  bf:mainTitle "Lessons from the South"
+    {| sh:sourceRule rule:title-parts |} ;
+  a bf:VariantTitle
+    {| sh:sourceRule rule:title-marc |} ;
+  rdfs:label "Lessons from the South"
+    {| sh:sourceRule rule:title-marc |} .
+
+<work/I7UXXXA8/variant-title/e2b1ce21a163a3655829541a467212623a258c02f418927cbc4b69861e9f8bc1>
+  bf:mainTitle "Lessonsfrom the South"
+    {| sh:sourceRule rule:title-parts |} ;
+  a bf:VariantTitle
+    {| sh:sourceRule rule:title-marc |} ;
+  rdfs:label "Lessonsfrom the South"
+    {| sh:sourceRule rule:title-marc |} .
+
+<work/I7UXXXA8>
+  bf:title <work/I7UXXXA8/title>
+    {| prov:wasDerivedFrom <marc/book/I7UXXXA8/10> |}
+    {| sh:sourceRule rule:title-marc |} ;
+  bf:title <work/I7UXXXA8/variant-title/87da197850e94e64f89fa560b541e0eb406330f526b199aca704af5682e51afb>
+    {| prov:wasDerivedFrom <marc/book/I7UXXXA8/11> |}
+    {| sh:sourceRule rule:title-marc |} ;
+  bf:title <work/I7UXXXA8/variant-title/e2b1ce21a163a3655829541a467212623a258c02f418927cbc4b69861e9f8bc1>
+    {| prov:wasDerivedFrom <marc/book/I7UXXXA8/12> |}
+    {| sh:sourceRule rule:title-marc |} ;
+  rdfs:label "Lessonsfrom the South"
+    {| prov:wasDerivedFrom <marc/book/I7UXXXA8/10> |}
+    {| sh:sourceRule rule:book-label |} .
+
+<work/JI4GP99I/title>
+  bf:mainTitle "Book 1980 - 1985"
+    {| sh:sourceRule rule:title-parts |} ;
+  a bf:Title
+    {| sh:sourceRule rule:title-marc |} ;
+  rdfs:label "Book 1980 - 1985"
+    {| sh:sourceRule rule:title-marc |} .
+
+<work/JI4GP99I>
+  bf:title <work/JI4GP99I/title>
+    {| prov:wasDerivedFrom <marc/book/JI4GP99I/12> |}
+    {| sh:sourceRule rule:title-marc |} ;
+  rdfs:label "Book 1980 - 1985"
+    {| prov:wasDerivedFrom <marc/book/JI4GP99I/12> |}
+    {| sh:sourceRule rule:book-label |} .
+
+<work/JT4D7CVG/variant-title/09a883548efbf6d06bc0e1ac78c512ab0b9fbed9f2d56d879792330295c7ab5e>
+  bf:mainTitle "Künstlerbücher"
+    {| sh:sourceRule rule:title-parts |} ;
+  bf:subtitle "Livres d'artistes = Artists' books"
+    {| sh:sourceRule rule:title-parts |} ;
+  bf:variantType "portion"
+    {| sh:sourceRule rule:title-marc |} ;
+  a bf:VariantTitle
+    {| sh:sourceRule rule:title-marc |} ;
+  rdfs:label "Künstlerbücher = Livres d'artistes = Artists' books"
+    {| sh:sourceRule rule:title-marc |} .
+
+<work/JT4D7CVG>
+  bf:title <work/JT4D7CVG/variant-title/09a883548efbf6d06bc0e1ac78c512ab0b9fbed9f2d56d879792330295c7ab5e>
+    {| prov:wasDerivedFrom <marc/book/JT4D7CVG/14> |}
+    {| sh:sourceRule rule:title-marc |} .
+
+<work/KYMHM2MX/title>
+  bf:mainTitle "Cityscapes"
+    {| sh:sourceRule rule:title-parts |} ;
+  bf:subtitle "O books"
+    {| sh:sourceRule rule:title-parts |} ;
+  a bf:Title
+    {| sh:sourceRule rule:title-marc |} ;
+  rdfs:label "Cityscapes; O books"
+    {| sh:sourceRule rule:title-marc |} .
+
+<work/KYMHM2MX>
+  bf:title <work/KYMHM2MX/title>
+    {| prov:wasDerivedFrom <marc/book/KYMHM2MX/9> |}
+    {| sh:sourceRule rule:title-marc |} ;
+  rdfs:label "Cityscapes; O books"
+    {| prov:wasDerivedFrom <marc/book/KYMHM2MX/9> |}
+    {| sh:sourceRule rule:book-label |} .
+
+<work/LQYREUN2/title>
+  bf:mainTitle "Two Oxford reading rooms"
+    {| sh:sourceRule rule:title-by-hand |} ;
+  a bf:Title
+    {| sh:sourceRule rule:title-by-hand |} ;
+  rdfs:label "Two Oxford reading rooms"
+    {| sh:sourceRule rule:title-by-hand |} .
+
+<work/LQYREUN2/variant-title/55d58dcc9cfafe402b423fe0a920790d5306d5726566c83c4aa8ac0ee04d6968>
+  bf:mainTitle "Say, I do not know"
+    {| sh:sourceRule rule:title-parts |} ;
+  a bf:VariantTitle
+    {| sh:sourceRule rule:title-marc |} ;
+  rdfs:label "Say, I do not know"
+    {| sh:sourceRule rule:title-marc |} .
+
+<work/LQYREUN2/variant-title/aff4ac7fc0e02d264de3a3a74e6dff66f20f81c776a353e50cf962d2bf8e390d>
+  bf:mainTitle "The  \"(ethical) space of cabinets 7&8\""
+    {| sh:sourceRule rule:title-parts |} ;
+  bf:subtitle "Voltaire Room, Taylor Institution, Oxford University"
+    {| sh:sourceRule rule:title-parts |} ;
+  a bf:VariantTitle
+    {| sh:sourceRule rule:title-marc |} ;
+  rdfs:label "The  \"(ethical) space of cabinets 7&8\": Voltaire Room, Taylor Institution, Oxford University"
+    {| sh:sourceRule rule:title-marc |} .
+
+<work/LQYREUN2>
+  bf:title <work/LQYREUN2/title>
+    {| prov:wasDerivedFrom <table/display-titles/4> |}
+    {| sh:sourceRule rule:title-by-hand |} ;
+  bf:title <work/LQYREUN2/variant-title/55d58dcc9cfafe402b423fe0a920790d5306d5726566c83c4aa8ac0ee04d6968>
+    {| prov:wasDerivedFrom <marc/book/LQYREUN2/19> |}
+    {| sh:sourceRule rule:title-marc |} ;
+  bf:title <work/LQYREUN2/variant-title/aff4ac7fc0e02d264de3a3a74e6dff66f20f81c776a353e50cf962d2bf8e390d>
+    {| prov:wasDerivedFrom <marc/book/LQYREUN2/17> |}
+    {| sh:sourceRule rule:title-marc |} ;
+  rdfs:label "Two Oxford reading rooms"
+    {| prov:wasDerivedFrom <table/display-titles/4> |}
+    {| sh:sourceRule rule:book-label |} .
+
+<work/MADEUP00/title>
+  bf:mainTitle "A title from Zotero"
+    {| sh:sourceRule rule:title-zotero |} ;
+  a bf:Title
+    {| sh:sourceRule rule:title-zotero |} ;
+  rdfs:label "A title from Zotero"
+    {| sh:sourceRule rule:title-zotero |} .
+
+<work/MADEUP00/variant-title/22f2759a5c9b4df088ea41b9e9900addb2be81ad196ce0221d109ed3cfa295dd>
+  bf:mainTitle "A variant"
+    {| sh:sourceRule rule:title-parts |} ;
+  a bf:VariantTitle
+    {| sh:sourceRule rule:title-marc |} ;
+  rdfs:label "A variant"
+    {| sh:sourceRule rule:title-marc |} .
+
+<work/MADEUP00>
+  bf:title <work/MADEUP00/title>
+    {| prov:wasDerivedFrom <table/artists-books/900000> |}
+    {| sh:sourceRule rule:title-zotero |} ;
+  bf:title <work/MADEUP00/variant-title/22f2759a5c9b4df088ea41b9e9900addb2be81ad196ce0221d109ed3cfa295dd>
+    {| prov:wasDerivedFrom <marc/book/MADEUP00/3> |}
+    {| sh:sourceRule rule:title-marc |} ;
+  rdfs:label "A title from Zotero"
+    {| prov:wasDerivedFrom <table/artists-books/900000> |}
+    {| sh:sourceRule rule:book-label |} .
+
+<work/MADEUP01/title>
+  bf:mainTitle "Works"
+    {| sh:sourceRule rule:title-parts |} ;
+  bf:partName "Books"
+    {| sh:sourceRule rule:title-parts |} ;
+  bf:partName "Maps"
+    {| sh:sourceRule rule:title-parts |} ;
+  bf:partNumber "Part 2"
+    {| sh:sourceRule rule:title-parts |} ;
+  bf:partNumber "Volume 10"
+    {| sh:sourceRule rule:title-parts |} ;
+  a bf:Title
+    {| sh:sourceRule rule:title-marc |} ;
+  rdfs:label "Works. Part 2, Books. Volume 10, Maps"
+    {| sh:sourceRule rule:title-marc |} .
+
+<work/MADEUP01>
+  bf:title <work/MADEUP01/title>
+    {| prov:wasDerivedFrom <marc/book/MADEUP01/1> |}
+    {| sh:sourceRule rule:title-marc |} ;
+  rdfs:label "Works. Part 2, Books. Volume 10, Maps"
+    {| prov:wasDerivedFrom <marc/book/MADEUP01/1> |}
+    {| sh:sourceRule rule:book-label |} .
+
+<work/MADEUP02/title>
+  bf:mainTitle "Set by hand"
+    {| sh:sourceRule rule:title-by-hand |} ;
+  bf:subtitle "with a subtitle"
+    {| sh:sourceRule rule:title-by-hand |} ;
+  a bf:Title
+    {| sh:sourceRule rule:title-by-hand |} ;
+  rdfs:label "Set by hand: with a subtitle"
+    {| sh:sourceRule rule:title-by-hand |} .
+
+<work/MADEUP02>
+  bf:title <work/MADEUP02/title>
+    {| prov:wasDerivedFrom <table/display-titles/900000> |}
+    {| sh:sourceRule rule:title-by-hand |} ;
+  rdfs:label "Set by hand: with a subtitle"
+    {| prov:wasDerivedFrom <table/display-titles/900000> |}
+    {| sh:sourceRule rule:book-label |} .
+
+<work/MADEUP03/title>
+  bf:mainTitle "Also set by hand"
+    {| sh:sourceRule rule:title-by-hand |} ;
+  a bf:Title
+    {| sh:sourceRule rule:title-by-hand |} ;
+  rdfs:label "Also set by hand"
+    {| sh:sourceRule rule:title-by-hand |} .
+
+<work/MADEUP03>
+  bf:title <work/MADEUP03/title>
+    {| prov:wasDerivedFrom <table/display-titles/900001> |}
+    {| sh:sourceRule rule:title-by-hand |} ;
+  rdfs:label "Also set by hand"
+    {| prov:wasDerivedFrom <table/display-titles/900001> |}
+    {| sh:sourceRule rule:book-label |} .
+
+<work/MADEUP05/title>
+  bf:mainTitle "One title"
+    {| sh:sourceRule rule:title-by-hand |} ;
+  a bf:Title
+    {| sh:sourceRule rule:title-by-hand |} ;
+  rdfs:label "One title"
+    {| sh:sourceRule rule:title-by-hand |} .
+
+<work/MADEUP05/variant-title/aabb5c553c91326ea3dcf59c4eac2ab97a146c3543f2b77ff9626a3469a062ea>
+  bf:mainTitle "..."
+    {| sh:sourceRule rule:title-parts |} ;
+  bf:variantType "cover"
+    {| sh:sourceRule rule:title-marc |} ;
+  a bf:VariantTitle
+    {| sh:sourceRule rule:title-marc |} ;
+  rdfs:label "..."
+    {| sh:sourceRule rule:title-marc |} .
+
+<work/MADEUP05>
+  bf:title <work/MADEUP05/title>
+    {| prov:wasDerivedFrom <table/display-titles/900002> |}
+    {| sh:sourceRule rule:title-by-hand |} ;
+  bf:title <work/MADEUP05/variant-title/aabb5c553c91326ea3dcf59c4eac2ab97a146c3543f2b77ff9626a3469a062ea>
+    {| prov:wasDerivedFrom <marc/book/MADEUP05/2> |}
+    {| sh:sourceRule rule:title-marc |} ;
+  rdfs:label "One title"
+    {| prov:wasDerivedFrom <table/display-titles/900002> |}
+    {| sh:sourceRule rule:book-label |} .
+
+<work/MADEUP06/title>
+  bf:mainTitle "A title"
+    {| sh:sourceRule rule:title-parts |} ;
+  a bf:Title
+    {| sh:sourceRule rule:title-marc |} ;
+  rdfs:label "A title"
+    {| sh:sourceRule rule:title-marc |} .
+
+<work/MADEUP06>
+  bf:title <work/MADEUP06/title>
+    {| prov:wasDerivedFrom <marc/book/MADEUP06/1> |}
+    {| sh:sourceRule rule:title-marc |} ;
+  rdfs:label "A title"
+    {| prov:wasDerivedFrom <marc/book/MADEUP06/1> |}
+    {| sh:sourceRule rule:book-label |} .
+
+<work/MP5E5D44/title>
+  bf:mainTitle "Gesammelte Werke"
+    {| sh:sourceRule rule:title-parts |} ;
+  bf:partName "Kleinere Werke (... Teil) = Smaller works (part ...) : Veröffentlichtes und bisher Unveröffentlichtes aus den Jahren ."
+    {| sh:sourceRule rule:title-parts |} ;
+  bf:partNumber "39"
+    {| sh:sourceRule rule:title-parts |} ;
+  a bf:Title
+    {| sh:sourceRule rule:title-marc |} ;
+  rdfs:label "Gesammelte Werke. 39, Kleinere Werke (... Teil) = Smaller works (part ...) : Veröffentlichtes und bisher Unveröffentlichtes aus den Jahren ."
+    {| sh:sourceRule rule:title-marc |} .
+
+<work/MP5E5D44>
+  bf:title <work/MP5E5D44/title>
+    {| prov:wasDerivedFrom <marc/book/MP5E5D44/13> |}
+    {| sh:sourceRule rule:title-marc |} ;
+  rdfs:label "Gesammelte Werke. 39, Kleinere Werke (... Teil) = Smaller works (part ...) : Veröffentlichtes und bisher Unveröffentlichtes aus den Jahren ."
+    {| prov:wasDerivedFrom <marc/book/MP5E5D44/13> |}
+    {| sh:sourceRule rule:book-label |} .
+
+<work/NGV5DZQH/title>
+  bf:mainTitle "Family/1980"
+    {| sh:sourceRule rule:title-parts |} ;
+  a bf:Title
+    {| sh:sourceRule rule:title-marc |} ;
+  rdfs:label "Family/1980"
+    {| sh:sourceRule rule:title-marc |} .
+
+<work/NGV5DZQH>
+  bf:title <work/NGV5DZQH/title>
+    {| prov:wasDerivedFrom <marc/book/NGV5DZQH/10> |}
+    {| sh:sourceRule rule:title-marc |} ;
+  rdfs:label "Family/1980"
+    {| prov:wasDerivedFrom <marc/book/NGV5DZQH/10> |}
+    {| sh:sourceRule rule:book-label |} .
+
+<work/TQ3XXEPB/title>
+  bf:mainTitle "Richard Long, skulptures"
+    {| sh:sourceRule rule:title-by-hand |} ;
+  bf:subtitle "England, Germany, Africa, America, 1966-1970"
+    {| sh:sourceRule rule:title-by-hand |} ;
+  a bf:Title
+    {| sh:sourceRule rule:title-by-hand |} ;
+  rdfs:label "Richard Long, skulptures: England, Germany, Africa, America, 1966-1970"
+    {| sh:sourceRule rule:title-by-hand |} .
+
+<work/TQ3XXEPB/variant-title/83948ad8ec977376a0fca98565c9ae1a86d620c02196170a9b37446a9d961ab5>
+  bf:mainTitle "Vier Skulpturen"
+    {| sh:sourceRule rule:title-parts |} ;
+  a bf:VariantTitle
+    {| sh:sourceRule rule:title-marc |} ;
+  rdfs:label "Vier Skulpturen"
+    {| sh:sourceRule rule:title-marc |} .
+
+<work/TQ3XXEPB/variant-title/d1ae9829efff7701f678544c2c2e3f0758b06b1d8f4543902e24a15465f123d1>
+  bf:mainTitle "Richard Long, skulptures : England, Germany, Africa, America, 1966 - 1970"
+    {| sh:sourceRule rule:title-parts |} ;
+  a bf:VariantTitle
+    {| sh:sourceRule rule:title-marc |} ;
+  rdfs:label "Richard Long, skulptures : England, Germany, Africa, America, 1966 - 1970"
+    {| sh:sourceRule rule:title-marc |} .
+
+<work/TQ3XXEPB/variant-title/eab8bd6957485794868602edeffe1adc5d8554946e0b933b0d66aa0afc6ebedc>
+  bf:mainTitle "Richard Long"
+    {| sh:sourceRule rule:title-parts |} ;
+  bf:subtitle "4 Skulpturen ; Städtisches Museum Mönchengladbach, 16. Juli - 30. August 1970"
+    {| sh:sourceRule rule:title-parts |} ;
+  a bf:VariantTitle
+    {| sh:sourceRule rule:title-marc |} ;
+  rdfs:label "Richard Long: 4 Skulpturen ; Städtisches Museum Mönchengladbach, 16. Juli - 30. August 1970"
+    {| sh:sourceRule rule:title-marc |} .
+
+<work/TQ3XXEPB>
+  bf:title <work/TQ3XXEPB/title>
+    {| prov:wasDerivedFrom <table/display-titles/18> |}
+    {| sh:sourceRule rule:title-by-hand |} ;
+  bf:title <work/TQ3XXEPB/variant-title/83948ad8ec977376a0fca98565c9ae1a86d620c02196170a9b37446a9d961ab5>
+    {| prov:wasDerivedFrom <marc/book/TQ3XXEPB/16> |}
+    {| sh:sourceRule rule:title-marc |} ;
+  bf:title <work/TQ3XXEPB/variant-title/d1ae9829efff7701f678544c2c2e3f0758b06b1d8f4543902e24a15465f123d1>
+    {| prov:wasDerivedFrom <marc/book/TQ3XXEPB/15> |}
+    {| sh:sourceRule rule:title-marc |} ;
+  bf:title <work/TQ3XXEPB/variant-title/eab8bd6957485794868602edeffe1adc5d8554946e0b933b0d66aa0afc6ebedc>
+    {| prov:wasDerivedFrom <marc/book/TQ3XXEPB/14> |}
+    {| sh:sourceRule rule:title-marc |} ;
+  rdfs:label "Richard Long, skulptures: England, Germany, Africa, America, 1966-1970"
+    {| prov:wasDerivedFrom <table/display-titles/18> |}
+    {| sh:sourceRule rule:book-label |} .
+
+<work/X76998PU/variant-title/7f0a6ec80206e420111a2ddab572bce59318ca2b4ce5f8d4385ad5ad99c13e67>
+  bf:mainTitle "Terra"
+    {| sh:sourceRule rule:title-parts |} ;
+  a bf:VariantTitle
+    {| sh:sourceRule rule:title-marc |} ;
+  rdfs:label "Terra"
+    {| sh:sourceRule rule:title-marc |} .
+
+<work/X76998PU>
+  bf:title <work/X76998PU/variant-title/7f0a6ec80206e420111a2ddab572bce59318ca2b4ce5f8d4385ad5ad99c13e67>
+    {| prov:wasDerivedFrom <marc/book/X76998PU/15> |}
+    {| sh:sourceRule rule:title-marc |} .
+
+<work/XKJH3T48/title>
+  bf:mainTitle "Too ..."
+    {| sh:sourceRule rule:title-parts |} ;
+  a bf:Title
+    {| sh:sourceRule rule:title-marc |} ;
+  rdfs:label "Too ..."
+    {| sh:sourceRule rule:title-marc |} .
+
+<work/XKJH3T48>
+  bf:title <work/XKJH3T48/title>
+    {| prov:wasDerivedFrom <marc/book/XKJH3T48/10> |}
+    {| sh:sourceRule rule:title-marc |} ;
+  rdfs:label "Too ..."
+    {| prov:wasDerivedFrom <marc/book/XKJH3T48/10> |}
+    {| sh:sourceRule rule:book-label |} .
+
+<work/XT86CBGL/title>
+  bf:mainTitle "Sans-Souci = Without concern"
+    {| sh:sourceRule rule:title-by-hand |} ;
+  a bf:Title
+    {| sh:sourceRule rule:title-by-hand |} ;
+  rdfs:label "Sans-Souci = Without concern"
+    {| sh:sourceRule rule:title-by-hand |} .
+
+<work/XT86CBGL/variant-title/a0cad483ed45c34c84b415f8432866f8938b0fc33afdd30c5537ae4df460d3d2>
+  bf:mainTitle "Christian Boltanski"
+    {| sh:sourceRule rule:title-parts |} ;
+  bf:partName "Christian Boltanski"
+    {| sh:sourceRule rule:title-parts |} ;
+  bf:partNumber "17"
+    {| sh:sourceRule rule:title-parts |} ;
+  a bf:VariantTitle
+    {| sh:sourceRule rule:title-marc |} ;
+  rdfs:label "Christian Boltanski. 17, Christian Boltanski"
+    {| sh:sourceRule rule:title-marc |} .
+
+<work/XT86CBGL>
+  bf:title <work/XT86CBGL/title>
+    {| prov:wasDerivedFrom <table/display-titles/6> |}
+    {| sh:sourceRule rule:title-by-hand |} ;
+  bf:title <work/XT86CBGL/variant-title/a0cad483ed45c34c84b415f8432866f8938b0fc33afdd30c5537ae4df460d3d2>
+    {| prov:wasDerivedFrom <marc/book/XT86CBGL/12> |}
+    {| sh:sourceRule rule:title-marc |} ;
+  rdfs:label "Sans-Souci = Without concern"
+    {| prov:wasDerivedFrom <table/display-titles/6> |}
+    {| sh:sourceRule rule:book-label |} .
+
+<work/XUUTZVAB/variant-title/c5980e1f3c1398a107473459605529f05baa2ab40f123d1f4ac4db1d89903c5c>
+  bf:mainTitle "Nightfall"
+    {| sh:sourceRule rule:title-parts |} ;
+  bf:variantType "added title page"
+    {| sh:sourceRule rule:title-marc |} ;
+  a bf:VariantTitle
+    {| sh:sourceRule rule:title-marc |} ;
+  rdfs:label "Nightfall"
+    {| sh:sourceRule rule:title-marc |} .
+
+<work/XUUTZVAB>
+  bf:title <work/XUUTZVAB/variant-title/c5980e1f3c1398a107473459605529f05baa2ab40f123d1f4ac4db1d89903c5c>
+    {| prov:wasDerivedFrom <marc/book/XUUTZVAB/13> |}
+    {| sh:sourceRule rule:title-marc |} .
+
+<work/Y2MQKHFR/title>
+  bf:mainTitle "The murder of crows"
+    {| sh:sourceRule rule:title-parts |} ;
+  a bf:Title
+    {| sh:sourceRule rule:title-marc |} ;
+  rdfs:label "The murder of crows"
+    {| sh:sourceRule rule:title-marc |} .
+
+<work/Y2MQKHFR/variant-title/3d0749bc846fbead2c5ba55d2667ce6f4dd8837eb397d0636eb5491137679e71>
+  bf:mainTitle "Janet Cardiff and George Bures Miller"
+    {| sh:sourceRule rule:title-parts |} ;
+  bf:variantType "portion"
+    {| sh:sourceRule rule:title-marc |} ;
+  a bf:VariantTitle
+    {| sh:sourceRule rule:title-marc |} ;
+  rdfs:label "Janet Cardiff and George Bures Miller"
+    {| sh:sourceRule rule:title-marc |} .
+
+<work/Y2MQKHFR>
+  bf:title <work/Y2MQKHFR/title>
+    {| prov:wasDerivedFrom <marc/book/Y2MQKHFR/13> |}
+    {| sh:sourceRule rule:title-marc |} ;
+  bf:title <work/Y2MQKHFR/variant-title/3d0749bc846fbead2c5ba55d2667ce6f4dd8837eb397d0636eb5491137679e71>
+    {| prov:wasDerivedFrom <marc/book/Y2MQKHFR/14> |}
+    {| sh:sourceRule rule:title-marc |} ;
+  rdfs:label "The murder of crows"
+    {| prov:wasDerivedFrom <marc/book/Y2MQKHFR/13> |}
+    {| sh:sourceRule rule:book-label |} .
+
+<work/YJ43URYR/title>
+  bf:mainTitle "El Lissitzky"
+    {| sh:sourceRule rule:title-by-hand |} ;
+  bf:subtitle "Kunst und Pangeometrie = Art and pangeometry"
+    {| sh:sourceRule rule:title-by-hand |} ;
+  a bf:Title
+    {| sh:sourceRule rule:title-by-hand |} ;
+  rdfs:label "El Lissitzky: Kunst und Pangeometrie = Art and pangeometry"
+    {| sh:sourceRule rule:title-by-hand |} .
+
+<work/YJ43URYR/variant-title/5a6ed4153f8555a0a337f6bd973b23ff217778f97bb0d616f6758acaef90f7ad>
+  bf:mainTitle "Hanne Darboven 1973"
+    {| sh:sourceRule rule:title-parts |} ;
+  a bf:VariantTitle
+    {| sh:sourceRule rule:title-marc |} ;
+  rdfs:label "Hanne Darboven 1973"
+    {| sh:sourceRule rule:title-marc |} .
+
+<work/YJ43URYR/variant-title/30dacc5a23c0fa9eaf02533b75393f9f07553c4a5a7aca72d9b74ba539da3129>
+  bf:mainTitle "El Lissitzky: Art and Pangeometry"
+    {| sh:sourceRule rule:title-parts |} ;
+  a bf:VariantTitle
+    {| sh:sourceRule rule:title-marc |} ;
+  rdfs:label "El Lissitzky: Art and Pangeometry"
+    {| sh:sourceRule rule:title-marc |} .
+
+<work/YJ43URYR/variant-title/f57b9b588dcb34ea40a0378213e038d6be6539a7e55114fc34076afaabd8a063>
+  bf:mainTitle "El Lissitzky: Kunst und Pangeometrie"
+    {| sh:sourceRule rule:title-parts |} ;
+  bf:subtitle "published to coincide with the exhibition of works of Hanne Darboven which has been organized by the Société des Éxpositions, Palais des Beaux-Arts, Brussels"
+    {| sh:sourceRule rule:title-parts |} ;
+  a bf:VariantTitle
+    {| sh:sourceRule rule:title-marc |} ;
+  rdfs:label "El Lissitzky: Kunst und Pangeometrie: published to coincide with the exhibition of works of Hanne Darboven which has been organized by the Société des Éxpositions, Palais des Beaux-Arts, Brussels"
+    {| sh:sourceRule rule:title-marc |} .
+
+<work/YJ43URYR>
+  bf:title <work/YJ43URYR/title>
+    {| prov:wasDerivedFrom <table/display-titles/8> |}
+    {| sh:sourceRule rule:title-by-hand |} ;
+  bf:title <work/YJ43URYR/variant-title/5a6ed4153f8555a0a337f6bd973b23ff217778f97bb0d616f6758acaef90f7ad>
+    {| prov:wasDerivedFrom <marc/book/YJ43URYR/14> |}
+    {| sh:sourceRule rule:title-marc |} ;
+  bf:title <work/YJ43URYR/variant-title/30dacc5a23c0fa9eaf02533b75393f9f07553c4a5a7aca72d9b74ba539da3129>
+    {| prov:wasDerivedFrom <marc/book/YJ43URYR/13> |}
+    {| sh:sourceRule rule:title-marc |} ;
+  bf:title <work/YJ43URYR/variant-title/f57b9b588dcb34ea40a0378213e038d6be6539a7e55114fc34076afaabd8a063>
+    {| prov:wasDerivedFrom <marc/book/YJ43URYR/12> |}
+    {| sh:sourceRule rule:title-marc |} ;
+  rdfs:label "El Lissitzky: Kunst und Pangeometrie = Art and pangeometry"
+    {| prov:wasDerivedFrom <table/display-titles/8> |}
+    {| sh:sourceRule rule:book-label |} .
+
+<work/YSB4I3ST/title>
+  bf:mainTitle "Formats"
+    {| sh:sourceRule rule:title-parts |} ;
+  bf:subtitle "in octavo ..."
+    {| sh:sourceRule rule:title-parts |} ;
+  a bf:Title
+    {| sh:sourceRule rule:title-marc |} ;
+  rdfs:label "Formats: in octavo ..."
+    {| sh:sourceRule rule:title-marc |} .
+
+<work/YSB4I3ST>
+  bf:title <work/YSB4I3ST/title>
+    {| prov:wasDerivedFrom <marc/book/YSB4I3ST/14> |}
+    {| sh:sourceRule rule:title-marc |} ;
+  rdfs:label "Formats: in octavo ..."
+    {| prov:wasDerivedFrom <marc/book/YSB4I3ST/14> |}
+    {| sh:sourceRule rule:book-label |} .
+
+<work/ZHUPSJFV/variant-title/70cb7f5820996e5d324f18d89bfe76f612c5ac5e599ad6dd365d01c66b857b50>
+  bf:mainTitle ", !"
+    {| sh:sourceRule rule:title-parts |} ;
+  a bf:VariantTitle
+    {| sh:sourceRule rule:title-marc |} ;
+  rdfs:label ", !"
+    {| sh:sourceRule rule:title-marc |} .
+
+<work/ZHUPSJFV>
+  bf:title <work/ZHUPSJFV/variant-title/70cb7f5820996e5d324f18d89bfe76f612c5ac5e599ad6dd365d01c66b857b50>
+    {| prov:wasDerivedFrom <marc/book/ZHUPSJFV/17> |}
+    {| sh:sourceRule rule:title-marc |} .
+
+<work/ZHWPEZ8M/title>
+  bf:mainTitle "Kunst comix"
+    {| sh:sourceRule rule:title-parts |} ;
+  bf:partName "The Russian icon, the Japanese woodblock print, the Indian Rajput painting"
+    {| sh:sourceRule rule:title-parts |} ;
+  bf:partNumber "Volume 1"
+    {| sh:sourceRule rule:title-parts |} ;
+  bf:subtitle "a phoney art history"
+    {| sh:sourceRule rule:title-parts |} ;
+  a bf:Title
+    {| sh:sourceRule rule:title-marc |} ;
+  rdfs:label "Kunst comix: a phoney art history. Volume 1, The Russian icon, the Japanese woodblock print, the Indian Rajput painting"
+    {| sh:sourceRule rule:title-marc |} .
+
+<work/ZHWPEZ8M>
+  bf:title <work/ZHWPEZ8M/title>
+    {| prov:wasDerivedFrom <marc/book/ZHWPEZ8M/15> |}
+    {| sh:sourceRule rule:title-marc |} ;
+  rdfs:label "Kunst comix: a phoney art history. Volume 1, The Russian icon, the Japanese woodblock print, the Indian Rajput painting"
+    {| prov:wasDerivedFrom <marc/book/ZHWPEZ8M/15> |}
+    {| sh:sourceRule rule:book-label |} .
