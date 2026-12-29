@@ -139,6 +139,14 @@ tools/staged-build/check_titles.py tools/staged-build/check_copy.py
 	python3 tools/staged-build/check_titles.py
 	@touch $@
 
+# A conceptId is typed by hand. From one that can't be in an IRI, the rules would give no
+# book the concept, with no error. check_concepts.py fails the build instead.
+graph/.concepts-checked: sources/construction/decisions.csv sources/subjects/decisions.csv \
+tools/staged-build/check_concepts.py
+	@mkdir -p graph
+	python3 tools/staged-build/check_concepts.py
+	@touch $@
+
 # One run of the runner writes every rule set's graph. A stamp stands for the
 # run, because GNU Make 3.81, macOS's, has no grouped targets.
 #
@@ -148,7 +156,7 @@ graph/.rules-run: $(if $(filter-out $(wildcard $(RULE_OUTPUTS)),$(RULE_OUTPUTS))
 $(SOURCE_GRAPH) graph/.agents-checked rules $(RULES) graph/.rules-valid \
 tools/shacl-rules/Rules.java tools/shacl-rules/Skolemizer.java \
 tools/staged-build/check_provenance.py tools/staged-build/build_record.py \
-| $(RUNNER)/.built graph/.works-checked graph/.titles-checked
+| $(RUNNER)/.built graph/.works-checked graph/.titles-checked graph/.concepts-checked
 	@rm -f $@
 	java -Xmx3g -cp '$(RUNNER):tools/jena/lib/*' Rules \
 	  $(RULES:%=--rules %) $(SOURCE_GRAPH:%=--data %) \

@@ -20,3 +20,11 @@
   xyz:canonicalKey "MADEUP00" ; xyz:cluster "lcsh|songs" ; xyz:rawLabel "Songs" .
 <table/construction-decisions/90001> a t:ConstructionDecision ;
   xyz:cluster "lcsh|songs" ; xyz:include "y" ; xyz:conceptId "music" ; xyz:category "genre-form" .
+
+# A concept id that can't be in an IRI. It gives nothing, not even an annotation. The build
+# fails on such a row before the rules run (check_concepts.py).
+<table/subject-occurrences/90003> a t:SubjectOccurrence ;
+  xyz:canonicalKey "MADEUP03" ; xyz:cluster "lcsh|los-angeles" ; xyz:rawLabel "Los Angeles" .
+<table/subject-decisions/90003> a t:SubjectDecision ;
+  xyz:cluster "lcsh|los-angeles" ; xyz:include "y" ; xyz:conceptId "los angeles" ;
+  xyz:category "geographic" .

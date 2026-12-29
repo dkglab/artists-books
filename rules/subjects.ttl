@@ -26,6 +26,8 @@ rule:subject a sh:SPARQLRule ;
       ?decision a t:SubjectDecision ; xyz:include "y" ; xyz:cluster ?cluster ; xyz:conceptId ?id .
       ?heading xyz:cluster ?cluster ; a t:SubjectOccurrence ; xyz:canonicalKey ?key .
       BIND(IRI(CONCAT(STR(ab:), "subject/", ?id)) AS ?concept)
+      # Without this, an id that can't be an IRI would leave its annotation behind.
+      FILTER(ISIRI(?concept))
       BIND(IRI(CONCAT(STR(ab:), "work/", ?key)) AS ?work)
       BIND(IRI(CONCAT(STR(ab:), "annotation/", SHA256(CONCAT("subject ", STR(?heading), " ", ?id)))) AS ?note)
     }

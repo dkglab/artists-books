@@ -396,6 +396,10 @@ self-contained query until the pattern is settled.
       tables and naming the view a second time.
 - [x] Fail the build if a row of either `occurrences.csv` or of `artstor-ssid.csv` is for a
       book that isn't listed (`check_works.py`). The old query ignored such a row.
+- [x] Fail the build if a `conceptId` in use in either `decisions.csv` isn't a slug
+      (`check_concepts.py`). From an id with a space, the old query made an invalid IRI,
+      the same one as in the scheme. The rules make none, so every book would lose the
+      concept.
 
 ### 9. Works, and retiring the old queries
 

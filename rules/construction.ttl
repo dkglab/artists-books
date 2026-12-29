@@ -35,6 +35,8 @@ rule:construction-method a sh:SPARQLRule ;
       VALUES ?mined { t:ConstructionOccurrence t:SubjectOccurrence }
       ?heading xyz:cluster ?cluster ; a ?mined ; xyz:canonicalKey ?key .
       BIND(IRI(CONCAT(STR(ab:), "construction/", ?id)) AS ?concept)
+      # Without this, an id that can't be an IRI would leave its annotation behind.
+      FILTER(ISIRI(?concept))
       BIND(IRI(CONCAT(STR(ab:), "work/", ?key)) AS ?work)
       BIND(IRI(CONCAT(STR(ab:), "annotation/", SHA256(CONCAT("construction-method ", STR(?heading), " ", ?id)))) AS ?note)
     }

@@ -28,3 +28,11 @@
 <table/construction-decisions/90003> a t:ConstructionDecision ;
   xyz:cluster "aat|scrolls" ; xyz:include "y" ; xyz:conceptId "scroll" ;
   xyz:category "structure-physical-format" .
+
+# A concept id that can't be in an IRI. It gives nothing, not even an annotation. The build
+# fails on such a row before the rules run (check_concepts.py).
+<table/construction-occurrences/90004> a t:ConstructionOccurrence ;
+  xyz:canonicalKey "MADEUP03" ; xyz:cluster "local|accordion-folds" ; xyz:rawLabel "Accordion folds" .
+<table/construction-decisions/90004> a t:ConstructionDecision ;
+  xyz:cluster "local|accordion-folds" ; xyz:include "y" ; xyz:conceptId "accordion fold" ;
+  xyz:category "genre-form" .
