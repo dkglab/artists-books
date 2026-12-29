@@ -80,3 +80,23 @@ sourceKey,field,was,value,note
 3:FR6ZX92N,place,,New York,pasted publication statement (#194)
 3:BTRD4SRI,publisher,Pays-Bas : L'auteur,L'auteur,"pasted publication statement: Pays-Bas is the country, Amsterdam's (#194)"
 3:XVFFMZT2,ISBN,multiple,0-500-09146-3,"""multiple"" is not an ISBN: Zotero's record is for all the trade editions. This is the 1980 one's, which its lib 1 and lib 2 records and the MARC 020 have"
+3:NKJBUHYK,ISBN,Â£2.00,,"a price, not an ISBN"
+2:IHP6FA59,ISBN,Â£2.00,,"a price, not an ISBN"
+3:7C6UH72B,ISBN,Â£12.00,,"a price, not an ISBN"
+2:98SGDB7U,ISBN,Â£12.00,,"a price, not an ISBN"
+3:HCXXUQZ4,ISBN,$40.00,,"a price, not an ISBN"
+2:UV7M4H2X,ISBN,$40.00,,"a price, not an ISBN"
+3:HHXPLS4X,ISBN,$35.00,,"a price, not an ISBN"
+2:IH5W4M7I,ISBN,$35.00,,"a price, not an ISBN"
+3:IQ3HTJIY,ISBN,8.00F,,"a price, not an ISBN (8 francs)"
+2:556EMHK2,ISBN,8.00F,,"a price, not an ISBN (8 francs)"
+3:YY8AHVSS,ISBN,No price (pbk),,"""No price"" is not an ISBN"
+2:4WUVRVQQ,ISBN,No price (pbk),,"""No price"" is not an ISBN"
+3:R8GABLMB,ISBN,OP7416A Pipeline UCA,,"not an ISBN, and no ISBN found"
+2:P8R36WXQ,ISBN,OP7416A Pipeline UCA,,"not an ISBN, and no ISBN found"
+3:79V5TCR7,ISBN,40458711,84-404-5871-1,"missing 84, the prefix for Spain; with it, the check digit is right and the numbers around it are Spanish books of 1989"
+2:EUPW4U6U,ISBN,40458711,84-404-5871-1,"missing 84, the prefix for Spain; with it, the check digit is right and the numbers around it are Spanish books of 1989"
+3:QM43W9SG,ISBN,09637531X,0-9637531-0-X,"one digit short, and marked as invalid in the MARC (020 $z); this is Open Library's, and the one before Lovejoy's Paradoxic mutations, 0-9637531-1-8"
+2:F26FEKEP,ISBN,09637531X,0-9637531-0-X,"one digit short, and marked as invalid in the MARC (020 $z); this is Open Library's, and the one before Lovejoy's Paradoxic mutations, 0-9637531-1-8"
+3:278G84HQ,ISBN,2163-3789,,the ISSN of the online edition (MARC 776 $x) in the ISBN field
+3:278G84HQ,ISSN,,1085-1461,the journal's own ISSN (MARC 022)
