@@ -123,7 +123,9 @@ WHERE {
              (SAMPLE(?control_number_raw) AS ?control_number)
              (SAMPLE(?control_source_raw) AS ?control_source)
              (SAMPLE(?oclc035_x) AS ?oclc035)
-             (SAMPLE(?position_x) AS ?field_position)
+             # "-" for a record with no creator field: left unbound, it would
+             # match every agents.csv row of the work (see artists-books.rq).
+             (COALESCE(SAMPLE(?position_x), "-") AS ?field_position)
       WHERE {
         SERVICE <x-sparql-anything:location=sources/marc/reference-works-marc/> {
           fxe:properties fxe:archive.matches ".*\\.xml" .
