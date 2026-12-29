@@ -1,0 +1,466 @@
+@base <https://dkglab.github.io/ns/artists-books/> .
+@prefix ab: <https://dkglab.github.io/ns/artists-books/> .
+@prefix bf: <http://id.loc.gov/ontologies/bibframe/> .
+@prefix bflc: <http://id.loc.gov/ontologies/bflc/> .
+@prefix m: <https://dkglab.github.io/ns/artists-books/marc#> .
+@prefix madsrdf: <http://www.loc.gov/mads/rdf/v1#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rule: <https://dkglab.github.io/ns/artists-books/rule/> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix t: <https://dkglab.github.io/ns/artists-books/table#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix xyz: <http://sparql.xyz/facade-x/data/> .
+
+<relationship/container-of-expression>
+  a bf:Relationship
+    {| sh:sourceRule rule:relation-stated |} ;
+  rdfs:label "Container of (expression)"
+    {| sh:sourceRule rule:relation-stated |} .
+
+<relationship/container-of-work>
+  a bf:Relationship
+    {| sh:sourceRule rule:relation-contained |}
+    {| sh:sourceRule rule:relation-stated |} ;
+  rdfs:label "Container of (work)"
+    {| sh:sourceRule rule:relation-contained |}
+    {| sh:sourceRule rule:relation-stated |} .
+
+<relationship/inspired-by>
+  a bf:Relationship
+    {| sh:sourceRule rule:relation-stated |} ;
+  rdfs:label "Inspired by"
+    {| sh:sourceRule rule:relation-stated |} .
+
+<work/9LGSSWF6/related-work/30b1d6ace11113d5efcc40a343225db7fc3094dc0292e38c6ea6818ad2c94bc3/contribution/houston-sam>
+  bf:agent <creator/houston-sam>
+    {| sh:sourceRule rule:related-work-creator |} ;
+  a bflc:PrimaryContribution
+    {| sh:sourceRule rule:related-work-creator |} .
+
+<work/9LGSSWF6/related-work/30b1d6ace11113d5efcc40a343225db7fc3094dc0292e38c6ea6818ad2c94bc3/relation/container-of-work>
+  bf:associatedResource <work/9LGSSWF6/related-work/30b1d6ace11113d5efcc40a343225db7fc3094dc0292e38c6ea6818ad2c94bc3>
+    {| sh:sourceRule rule:relation-contained |} ;
+  bf:relationship <relationship/container-of-work>
+    {| sh:sourceRule rule:relation-contained |} ;
+  a bf:Relation
+    {| sh:sourceRule rule:relation-contained |} .
+
+<work/9LGSSWF6/related-work/30b1d6ace11113d5efcc40a343225db7fc3094dc0292e38c6ea6818ad2c94bc3>
+  bf:contribution <work/9LGSSWF6/related-work/30b1d6ace11113d5efcc40a343225db7fc3094dc0292e38c6ea6818ad2c94bc3/contribution/houston-sam>
+    {| prov:wasDerivedFrom <marc/book/9LGSSWF6/26> ; prov:wasDerivedFrom <table/agents/2745> |}
+    {| sh:sourceRule rule:related-work-creator |} ;
+  a bf:Work
+    {| sh:sourceRule rule:related-work-name-title |} ;
+  rdfs:label "Reflections on a half century of pondering weather maps"
+    {| sh:sourceRule rule:related-work-name-title |} .
+
+<work/9LGSSWF6/related-work/98240930a1eb2c983d9b478ff4e3b8cf53dacd8f54b78babac25e19bc19f6895>
+  a bf:Work
+    {| sh:sourceRule rule:related-work-730 |} ;
+  rdfs:label "Bible. O.T. Job XXXVIII"
+    {| sh:sourceRule rule:related-work-730 |} .
+
+<work/9LGSSWF6>
+  bf:relatedTo <work/9LGSSWF6/related-work/30b1d6ace11113d5efcc40a343225db7fc3094dc0292e38c6ea6818ad2c94bc3>
+    {| prov:wasDerivedFrom <marc/book/9LGSSWF6/26> |}
+    {| sh:sourceRule rule:related-work-name-title |} ;
+  bf:relatedTo <work/9LGSSWF6/related-work/98240930a1eb2c983d9b478ff4e3b8cf53dacd8f54b78babac25e19bc19f6895>
+    {| prov:wasDerivedFrom <marc/book/9LGSSWF6/28> |}
+    {| sh:sourceRule rule:related-work-730 |} ;
+  bf:relation <work/9LGSSWF6/related-work/30b1d6ace11113d5efcc40a343225db7fc3094dc0292e38c6ea6818ad2c94bc3/relation/container-of-work>
+    {| prov:wasDerivedFrom <marc/book/9LGSSWF6/26> |}
+    {| sh:sourceRule rule:relation-contained |} .
+
+<work/9N4B4C7A/related-work/cf39538e93af92bce1aa793c7701efa85852b9194a02546e479c597f88cc96ea/contribution/medina-javiera>
+  bf:agent <creator/medina-javiera>
+    {| sh:sourceRule rule:related-work-creator |} ;
+  a bflc:PrimaryContribution
+    {| sh:sourceRule rule:related-work-creator |} .
+
+<work/9N4B4C7A/related-work/cf39538e93af92bce1aa793c7701efa85852b9194a02546e479c597f88cc96ea/relation/container-of-work>
+  bf:associatedResource <work/9N4B4C7A/related-work/cf39538e93af92bce1aa793c7701efa85852b9194a02546e479c597f88cc96ea>
+    {| sh:sourceRule rule:relation-stated |} ;
+  bf:relationship <relationship/container-of-work>
+    {| sh:sourceRule rule:relation-stated |} ;
+  a bf:Relation
+    {| sh:sourceRule rule:relation-stated |} .
+
+<work/9N4B4C7A/related-work/cf39538e93af92bce1aa793c7701efa85852b9194a02546e479c597f88cc96ea>
+  bf:contribution <work/9N4B4C7A/related-work/cf39538e93af92bce1aa793c7701efa85852b9194a02546e479c597f88cc96ea/contribution/medina-javiera>
+    {| prov:wasDerivedFrom <marc/book/9N4B4C7A/28> ; prov:wasDerivedFrom <table/agents/2783> |}
+    {| sh:sourceRule rule:related-work-creator |} ;
+  a bf:Work
+    {| sh:sourceRule rule:related-work-name-title |} ;
+  rdfs:label "Gramática rebelde de los oficios"
+    {| sh:sourceRule rule:related-work-name-title |} .
+
+<work/9N4B4C7A/related-work/fa0ec96748f15b38543a5cf4523337af7bce43a32ad38418c45cb3752a704e8d/contribution/grillo-andres>
+  bf:agent <creator/grillo-andres>
+    {| sh:sourceRule rule:related-work-creator |} ;
+  a bflc:PrimaryContribution
+    {| sh:sourceRule rule:related-work-creator |} .
+
+<work/9N4B4C7A/related-work/fa0ec96748f15b38543a5cf4523337af7bce43a32ad38418c45cb3752a704e8d/relation/container-of-work>
+  bf:associatedResource <work/9N4B4C7A/related-work/fa0ec96748f15b38543a5cf4523337af7bce43a32ad38418c45cb3752a704e8d>
+    {| sh:sourceRule rule:relation-stated |} ;
+  bf:relationship <relationship/container-of-work>
+    {| sh:sourceRule rule:relation-stated |} ;
+  a bf:Relation
+    {| sh:sourceRule rule:relation-stated |} .
+
+<work/9N4B4C7A/related-work/fa0ec96748f15b38543a5cf4523337af7bce43a32ad38418c45cb3752a704e8d>
+  bf:contribution <work/9N4B4C7A/related-work/fa0ec96748f15b38543a5cf4523337af7bce43a32ad38418c45cb3752a704e8d/contribution/grillo-andres>
+    {| prov:wasDerivedFrom <marc/book/9N4B4C7A/29> ; prov:wasDerivedFrom <table/agents/2784> |}
+    {| sh:sourceRule rule:related-work-creator |} ;
+  a bf:Work
+    {| sh:sourceRule rule:related-work-name-title |} ;
+  rdfs:label "Ácratas"
+    {| sh:sourceRule rule:related-work-name-title |} .
+
+<work/9N4B4C7A>
+  bf:relatedTo <work/9N4B4C7A/related-work/cf39538e93af92bce1aa793c7701efa85852b9194a02546e479c597f88cc96ea>
+    {| prov:wasDerivedFrom <marc/book/9N4B4C7A/28> |}
+    {| sh:sourceRule rule:related-work-name-title |} ;
+  bf:relatedTo <work/9N4B4C7A/related-work/fa0ec96748f15b38543a5cf4523337af7bce43a32ad38418c45cb3752a704e8d>
+    {| prov:wasDerivedFrom <marc/book/9N4B4C7A/29> |}
+    {| sh:sourceRule rule:related-work-name-title |} ;
+  bf:relation <work/9N4B4C7A/related-work/cf39538e93af92bce1aa793c7701efa85852b9194a02546e479c597f88cc96ea/relation/container-of-work>
+    {| prov:wasDerivedFrom <marc/book/9N4B4C7A/28> |}
+    {| sh:sourceRule rule:relation-stated |} ;
+  bf:relation <work/9N4B4C7A/related-work/fa0ec96748f15b38543a5cf4523337af7bce43a32ad38418c45cb3752a704e8d/relation/container-of-work>
+    {| prov:wasDerivedFrom <marc/book/9N4B4C7A/29> |}
+    {| sh:sourceRule rule:relation-stated |} .
+
+<work/AEUXKMM7/related-work/07b552af3bc8ffe487095fdfbe506b5f0a0e75b4a4b5da27fe5eced8d9c15455/contribution/n79076107>
+  bf:agent <http://viaf.org/viaf/41844743>
+    {| sh:sourceRule rule:related-work-creator |} ;
+  a bflc:PrimaryContribution
+    {| sh:sourceRule rule:related-work-creator |} .
+
+<work/AEUXKMM7/related-work/07b552af3bc8ffe487095fdfbe506b5f0a0e75b4a4b5da27fe5eced8d9c15455/relation/container-of-work>
+  bf:associatedResource <work/AEUXKMM7/related-work/07b552af3bc8ffe487095fdfbe506b5f0a0e75b4a4b5da27fe5eced8d9c15455>
+    {| sh:sourceRule rule:relation-contained |} ;
+  bf:relationship <relationship/container-of-work>
+    {| sh:sourceRule rule:relation-contained |} ;
+  a bf:Relation
+    {| sh:sourceRule rule:relation-contained |} .
+
+<work/AEUXKMM7/related-work/07b552af3bc8ffe487095fdfbe506b5f0a0e75b4a4b5da27fe5eced8d9c15455>
+  bf:contribution <work/AEUXKMM7/related-work/07b552af3bc8ffe487095fdfbe506b5f0a0e75b4a4b5da27fe5eced8d9c15455/contribution/n79076107>
+    {| prov:wasDerivedFrom <marc/book/AEUXKMM7/38> ; prov:wasDerivedFrom <table/agents/3044> |}
+    {| prov:wasDerivedFrom <marc/book/AEUXKMM7/39> ; prov:wasDerivedFrom <table/agents/3045> |}
+    {| sh:sourceRule rule:related-work-creator |} ;
+  madsrdf:isIdentifiedByAuthority <http://id.loc.gov/authorities/names/n2010006499>
+    {| prov:wasDerivedFrom <marc/book/AEUXKMM7/38> |}
+    {| sh:sourceRule rule:related-work-authority |} ;
+  a bf:Work
+    {| sh:sourceRule rule:related-work-name-title |} ;
+  rdfs:label "Poems"
+    {| sh:sourceRule rule:related-work-name-title |} ;
+  schema:sameAs <http://viaf.org/viaf/181218909>
+    {| prov:wasDerivedFrom <marc/book/AEUXKMM7/38> |}
+    {| sh:sourceRule rule:related-work-same-as |} .
+
+<work/AEUXKMM7/related-work/43c962be8eef9504ca553d14c9d5554cbe2037b804eb9534fc9183f104b6bce6>
+  a bf:Work
+    {| sh:sourceRule rule:related-title-740 |} ;
+  rdfs:label "James R. and Mary M. Patton Collection"
+    {| sh:sourceRule rule:related-title-740 |} .
+
+<work/AEUXKMM7>
+  bf:relatedTo <work/AEUXKMM7/related-work/07b552af3bc8ffe487095fdfbe506b5f0a0e75b4a4b5da27fe5eced8d9c15455>
+    {| prov:wasDerivedFrom <marc/book/AEUXKMM7/38> |}
+    {| prov:wasDerivedFrom <marc/book/AEUXKMM7/39> |}
+    {| sh:sourceRule rule:related-work-name-title |} ;
+  bf:relatedTo <work/AEUXKMM7/related-work/43c962be8eef9504ca553d14c9d5554cbe2037b804eb9534fc9183f104b6bce6>
+    {| prov:wasDerivedFrom <marc/book/AEUXKMM7/45> |}
+    {| sh:sourceRule rule:related-title-740 |} ;
+  bf:relation <work/AEUXKMM7/related-work/07b552af3bc8ffe487095fdfbe506b5f0a0e75b4a4b5da27fe5eced8d9c15455/relation/container-of-work>
+    {| prov:wasDerivedFrom <marc/book/AEUXKMM7/38> |}
+    {| prov:wasDerivedFrom <marc/book/AEUXKMM7/39> |}
+    {| sh:sourceRule rule:relation-contained |} .
+
+<work/CILFET8W/variant-title/1b7b45fe5ff740ef12f4f073c35fb34f32bbdf44f52f30dfb9eec81d87baae0d>
+  bf:mainTitle "Wind blown cloud"
+    {| sh:sourceRule rule:related-title-740 |} ;
+  a bf:VariantTitle
+    {| sh:sourceRule rule:related-title-740 |} ;
+  rdfs:label "Wind blown cloud"
+    {| sh:sourceRule rule:related-title-740 |} .
+
+<work/CILFET8W>
+  bf:title <work/CILFET8W/variant-title/1b7b45fe5ff740ef12f4f073c35fb34f32bbdf44f52f30dfb9eec81d87baae0d>
+    {| prov:wasDerivedFrom <marc/book/CILFET8W/45> ; prov:wasDerivedFrom <table/740-variant-titles/4> |}
+    {| sh:sourceRule rule:related-title-740 |} .
+
+<work/EKZAZ8Q5/related-work/96b6b1883ac11710395b71da7f304651287f624a7846d4ded8ea3e864825c5f5>
+  a bf:Work
+    {| sh:sourceRule rule:related-title-740 |} ;
+  rdfs:label "Tabe. #11"
+    {| sh:sourceRule rule:related-title-740 |} .
+
+<work/EKZAZ8Q5/related-work/179e9dfa6b12b0a28366401d737fda8500731b5fdd848d5af232e927b488b770/contribution/no2012126770>
+  bf:agent <http://viaf.org/viaf/261719875>
+    {| sh:sourceRule rule:related-work-creator |} ;
+  a bflc:PrimaryContribution
+    {| sh:sourceRule rule:related-work-creator |} .
+
+<work/EKZAZ8Q5/related-work/179e9dfa6b12b0a28366401d737fda8500731b5fdd848d5af232e927b488b770>
+  bf:contribution <work/EKZAZ8Q5/related-work/179e9dfa6b12b0a28366401d737fda8500731b5fdd848d5af232e927b488b770/contribution/no2012126770>
+    {| prov:wasDerivedFrom <marc/book/EKZAZ8Q5/27> ; prov:wasDerivedFrom <table/agents/4408> |}
+    {| sh:sourceRule rule:related-work-creator |} ;
+  a bf:Work
+    {| sh:sourceRule rule:related-work-name-title |} ;
+  rdfs:label "Tabe"
+    {| sh:sourceRule rule:related-work-name-title |} .
+
+<work/EKZAZ8Q5>
+  bf:relatedTo <work/EKZAZ8Q5/related-work/96b6b1883ac11710395b71da7f304651287f624a7846d4ded8ea3e864825c5f5>
+    {| prov:wasDerivedFrom <marc/book/EKZAZ8Q5/28> |}
+    {| sh:sourceRule rule:related-title-740 |} ;
+  bf:relatedTo <work/EKZAZ8Q5/related-work/179e9dfa6b12b0a28366401d737fda8500731b5fdd848d5af232e927b488b770>
+    {| prov:wasDerivedFrom <marc/book/EKZAZ8Q5/27> |}
+    {| sh:sourceRule rule:related-work-name-title |} .
+
+<work/G9QRMM3T/related-work/b585374cca14f0a94b3180d19144ab03cf59fd2f0df1ec4637c49c9c4b08727a/contribution/barnes-jasmine-1991>
+  bf:agent <creator/barnes-jasmine-1991>
+    {| sh:sourceRule rule:related-work-creator |} ;
+  a bflc:PrimaryContribution
+    {| sh:sourceRule rule:related-work-creator |} .
+
+<work/G9QRMM3T/related-work/b585374cca14f0a94b3180d19144ab03cf59fd2f0df1ec4637c49c9c4b08727a/relation/container-of-work>
+  bf:associatedResource <work/G9QRMM3T/related-work/b585374cca14f0a94b3180d19144ab03cf59fd2f0df1ec4637c49c9c4b08727a>
+    {| sh:sourceRule rule:relation-stated |} ;
+  bf:relationship <relationship/container-of-work>
+    {| sh:sourceRule rule:relation-stated |} ;
+  a bf:Relation
+    {| sh:sourceRule rule:relation-stated |} .
+
+<work/G9QRMM3T/related-work/b585374cca14f0a94b3180d19144ab03cf59fd2f0df1ec4637c49c9c4b08727a>
+  bf:contribution <work/G9QRMM3T/related-work/b585374cca14f0a94b3180d19144ab03cf59fd2f0df1ec4637c49c9c4b08727a/contribution/barnes-jasmine-1991>
+    {| prov:wasDerivedFrom <marc/book/G9QRMM3T/55> ; prov:wasDerivedFrom <table/agents/5059> |}
+    {| sh:sourceRule rule:related-work-creator |} ;
+  madsrdf:isIdentifiedByAuthority <http://id.loc.gov/authorities/names/no2026001033>
+    {| prov:wasDerivedFrom <marc/book/G9QRMM3T/55> |}
+    {| sh:sourceRule rule:related-work-authority |} ;
+  a bf:Work
+    {| sh:sourceRule rule:related-work-name-title |} ;
+  rdfs:label "Peace"
+    {| sh:sourceRule rule:related-work-name-title |} .
+
+<work/G9QRMM3T>
+  bf:relatedTo <work/G9QRMM3T/related-work/b585374cca14f0a94b3180d19144ab03cf59fd2f0df1ec4637c49c9c4b08727a>
+    {| prov:wasDerivedFrom <marc/book/G9QRMM3T/55> |}
+    {| sh:sourceRule rule:related-work-name-title |} ;
+  bf:relation <work/G9QRMM3T/related-work/b585374cca14f0a94b3180d19144ab03cf59fd2f0df1ec4637c49c9c4b08727a/relation/container-of-work>
+    {| prov:wasDerivedFrom <marc/book/G9QRMM3T/55> |}
+    {| sh:sourceRule rule:relation-stated |} .
+
+<work/IZE38BDN/related-work/b14203d3d409bcad1358552cce16a921c65ad9871682a40429bc6b33f5e6a068/relation/container-of-work>
+  bf:associatedResource <work/IZE38BDN/related-work/b14203d3d409bcad1358552cce16a921c65ad9871682a40429bc6b33f5e6a068>
+    {| sh:sourceRule rule:relation-contained |} ;
+  bf:relationship <relationship/container-of-work>
+    {| sh:sourceRule rule:relation-contained |} ;
+  a bf:Relation
+    {| sh:sourceRule rule:relation-contained |} .
+
+<work/IZE38BDN/related-work/b14203d3d409bcad1358552cce16a921c65ad9871682a40429bc6b33f5e6a068>
+  a bf:Work
+    {| sh:sourceRule rule:related-title-740 |} ;
+  rdfs:label "Answer book"
+    {| sh:sourceRule rule:related-title-740 |} .
+
+<work/IZE38BDN>
+  bf:relatedTo <work/IZE38BDN/related-work/b14203d3d409bcad1358552cce16a921c65ad9871682a40429bc6b33f5e6a068>
+    {| prov:wasDerivedFrom <marc/book/IZE38BDN/24> |}
+    {| sh:sourceRule rule:related-title-740 |} ;
+  bf:relation <work/IZE38BDN/related-work/b14203d3d409bcad1358552cce16a921c65ad9871682a40429bc6b33f5e6a068/relation/container-of-work>
+    {| prov:wasDerivedFrom <marc/book/IZE38BDN/24> |}
+    {| sh:sourceRule rule:relation-contained |} .
+
+<work/KQ6DNBBQ/related-work/be9e4cf16988806fff88accefad23532f7656e9187e4fec8b93ce872efb714a2/contribution/oe-kenzaburo-1935-2023>
+  bf:agent <creator/oe-kenzaburo-1935-2023>
+    {| sh:sourceRule rule:related-work-creator |} ;
+  a bflc:PrimaryContribution
+    {| sh:sourceRule rule:related-work-creator |} .
+
+<work/KQ6DNBBQ/related-work/be9e4cf16988806fff88accefad23532f7656e9187e4fec8b93ce872efb714a2/relation/container-of-expression>
+  bf:associatedResource <work/KQ6DNBBQ/related-work/be9e4cf16988806fff88accefad23532f7656e9187e4fec8b93ce872efb714a2>
+    {| sh:sourceRule rule:relation-stated |} ;
+  bf:relationship <relationship/container-of-expression>
+    {| sh:sourceRule rule:relation-stated |} ;
+  a bf:Relation
+    {| sh:sourceRule rule:relation-stated |} .
+
+<work/KQ6DNBBQ/related-work/be9e4cf16988806fff88accefad23532f7656e9187e4fec8b93ce872efb714a2/relation/container-of-work>
+  bf:associatedResource <work/KQ6DNBBQ/related-work/be9e4cf16988806fff88accefad23532f7656e9187e4fec8b93ce872efb714a2>
+    {| sh:sourceRule rule:relation-stated |} ;
+  bf:relationship <relationship/container-of-work>
+    {| sh:sourceRule rule:relation-stated |} ;
+  a bf:Relation
+    {| sh:sourceRule rule:relation-stated |} .
+
+<work/KQ6DNBBQ/related-work/be9e4cf16988806fff88accefad23532f7656e9187e4fec8b93ce872efb714a2>
+  bf:contribution <work/KQ6DNBBQ/related-work/be9e4cf16988806fff88accefad23532f7656e9187e4fec8b93ce872efb714a2/contribution/oe-kenzaburo-1935-2023>
+    {| prov:wasDerivedFrom <marc/book/KQ6DNBBQ/63> ; prov:wasDerivedFrom <table/agents/6747> |}
+    {| prov:wasDerivedFrom <marc/book/KQ6DNBBQ/64> ; prov:wasDerivedFrom <table/agents/6748> |}
+    {| sh:sourceRule rule:related-work-creator |} ;
+  a bf:Work
+    {| sh:sourceRule rule:related-work-name-title |} ;
+  rdfs:label "Map"
+    {| sh:sourceRule rule:related-work-name-title |} .
+
+<work/KQ6DNBBQ>
+  bf:relatedTo <work/KQ6DNBBQ/related-work/be9e4cf16988806fff88accefad23532f7656e9187e4fec8b93ce872efb714a2>
+    {| prov:wasDerivedFrom <marc/book/KQ6DNBBQ/63> |}
+    {| prov:wasDerivedFrom <marc/book/KQ6DNBBQ/64> |}
+    {| sh:sourceRule rule:related-work-name-title |} ;
+  bf:relation <work/KQ6DNBBQ/related-work/be9e4cf16988806fff88accefad23532f7656e9187e4fec8b93ce872efb714a2/relation/container-of-expression>
+    {| prov:wasDerivedFrom <marc/book/KQ6DNBBQ/64> |}
+    {| sh:sourceRule rule:relation-stated |} ;
+  bf:relation <work/KQ6DNBBQ/related-work/be9e4cf16988806fff88accefad23532f7656e9187e4fec8b93ce872efb714a2/relation/container-of-work>
+    {| prov:wasDerivedFrom <marc/book/KQ6DNBBQ/63> |}
+    {| sh:sourceRule rule:relation-stated |} .
+
+<work/SBHTIS7I/related-work/c671a487112b46b8f1de671e63e68de706d778fdcbda690c1fd7425fe6e5a2f9/contribution/n50015746>
+  bf:agent <http://viaf.org/viaf/51836797>
+    {| sh:sourceRule rule:related-work-creator |} ;
+  a bflc:PrimaryContribution
+    {| sh:sourceRule rule:related-work-creator |} .
+
+<work/SBHTIS7I/related-work/c671a487112b46b8f1de671e63e68de706d778fdcbda690c1fd7425fe6e5a2f9/relation/container-of-work>
+  bf:associatedResource <work/SBHTIS7I/related-work/c671a487112b46b8f1de671e63e68de706d778fdcbda690c1fd7425fe6e5a2f9>
+    {| sh:sourceRule rule:relation-contained |} ;
+  bf:relationship <relationship/container-of-work>
+    {| sh:sourceRule rule:relation-contained |} ;
+  a bf:Relation
+    {| sh:sourceRule rule:relation-contained |} .
+
+<work/SBHTIS7I/related-work/c671a487112b46b8f1de671e63e68de706d778fdcbda690c1fd7425fe6e5a2f9>
+  bf:contribution <work/SBHTIS7I/related-work/c671a487112b46b8f1de671e63e68de706d778fdcbda690c1fd7425fe6e5a2f9/contribution/n50015746>
+    {| prov:wasDerivedFrom <marc/book/SBHTIS7I/21> ; prov:wasDerivedFrom <table/agents/9009> |}
+    {| sh:sourceRule rule:related-work-creator |} ;
+  a bf:Work
+    {| sh:sourceRule rule:related-work-name-title |} ;
+  rdfs:label "Book of thorn & eth, being footnotes to \"sweethearts\" and other things. (1968)"
+    {| sh:sourceRule rule:related-work-name-title |} .
+
+<work/SBHTIS7I/variant-title/94dbc9346c56902143bcf4caff017fa3823735eb5bd90ef6903f19e2f7ac4162>
+  bf:mainTitle "Book of thorn & eth, being footnotes to sweethearts and other things"
+    {| sh:sourceRule rule:related-title-740 |} ;
+  bf:variantType "portion"
+    {| sh:sourceRule rule:related-title-740 |} ;
+  a bf:VariantTitle
+    {| sh:sourceRule rule:related-title-740 |} ;
+  rdfs:label "Book of thorn & eth, being footnotes to sweethearts and other things"
+    {| sh:sourceRule rule:related-title-740 |} .
+
+<work/SBHTIS7I>
+  bf:relatedTo <work/SBHTIS7I/related-work/c671a487112b46b8f1de671e63e68de706d778fdcbda690c1fd7425fe6e5a2f9>
+    {| prov:wasDerivedFrom <marc/book/SBHTIS7I/21> |}
+    {| sh:sourceRule rule:related-work-name-title |} ;
+  bf:relation <work/SBHTIS7I/related-work/c671a487112b46b8f1de671e63e68de706d778fdcbda690c1fd7425fe6e5a2f9/relation/container-of-work>
+    {| prov:wasDerivedFrom <marc/book/SBHTIS7I/21> |}
+    {| sh:sourceRule rule:relation-contained |} ;
+  bf:title <work/SBHTIS7I/variant-title/94dbc9346c56902143bcf4caff017fa3823735eb5bd90ef6903f19e2f7ac4162>
+    {| prov:wasDerivedFrom <marc/book/SBHTIS7I/22> ; prov:wasDerivedFrom <table/740-variant-titles/3> |}
+    {| sh:sourceRule rule:related-title-740 |} .
+
+<work/TMNF43C5/related-work/dbafdc6b73380fabe66b783e9fc7eeb40ea5466e29ec0088b387f9952ae49118/contribution/andres-angela>
+  bf:agent <creator/andres-angela>
+    {| sh:sourceRule rule:related-work-creator |} ;
+  a bflc:PrimaryContribution
+    {| sh:sourceRule rule:related-work-creator |} .
+
+<work/TMNF43C5/related-work/dbafdc6b73380fabe66b783e9fc7eeb40ea5466e29ec0088b387f9952ae49118/relation/container-of-work>
+  bf:associatedResource <work/TMNF43C5/related-work/dbafdc6b73380fabe66b783e9fc7eeb40ea5466e29ec0088b387f9952ae49118>
+    {| sh:sourceRule rule:relation-contained |} ;
+  bf:relationship <relationship/container-of-work>
+    {| sh:sourceRule rule:relation-contained |} ;
+  a bf:Relation
+    {| sh:sourceRule rule:relation-contained |} .
+
+<work/TMNF43C5/related-work/dbafdc6b73380fabe66b783e9fc7eeb40ea5466e29ec0088b387f9952ae49118>
+  bf:contribution <work/TMNF43C5/related-work/dbafdc6b73380fabe66b783e9fc7eeb40ea5466e29ec0088b387f9952ae49118/contribution/andres-angela>
+    {| prov:wasDerivedFrom <marc/book/TMNF43C5/26> ; prov:wasDerivedFrom <table/agents/9527> |}
+    {| sh:sourceRule rule:related-work-creator |} ;
+  a bf:Work
+    {| sh:sourceRule rule:related-work-name-title |} ;
+  rdfs:label "Anatomy of a Shakespeare woman"
+    {| sh:sourceRule rule:related-work-name-title |} .
+
+<work/TMNF43C5>
+  bf:relatedTo <work/TMNF43C5/related-work/dbafdc6b73380fabe66b783e9fc7eeb40ea5466e29ec0088b387f9952ae49118>
+    {| prov:wasDerivedFrom <marc/book/TMNF43C5/26> |}
+    {| sh:sourceRule rule:related-work-name-title |} ;
+  bf:relation <work/TMNF43C5/related-work/dbafdc6b73380fabe66b783e9fc7eeb40ea5466e29ec0088b387f9952ae49118/relation/container-of-work>
+    {| prov:wasDerivedFrom <marc/book/TMNF43C5/26> |}
+    {| sh:sourceRule rule:relation-contained |} .
+
+<work/YV3XHZFQ/related-work/8767a1bea2dc347403b2797781dfc31cdeca0b3c86c43cd56a4731fb7eeed19d/contribution/ovid-43-b-c-17-a-d-or-18-a-d>
+  bf:agent <creator/ovid-43-b-c-17-a-d-or-18-a-d>
+    {| sh:sourceRule rule:related-work-creator |} ;
+  a bflc:PrimaryContribution
+    {| sh:sourceRule rule:related-work-creator |} .
+
+<work/YV3XHZFQ/related-work/8767a1bea2dc347403b2797781dfc31cdeca0b3c86c43cd56a4731fb7eeed19d/relation/inspired-by>
+  bf:associatedResource <work/YV3XHZFQ/related-work/8767a1bea2dc347403b2797781dfc31cdeca0b3c86c43cd56a4731fb7eeed19d>
+    {| sh:sourceRule rule:relation-stated |} ;
+  bf:relationship <relationship/inspired-by>
+    {| sh:sourceRule rule:relation-stated |} ;
+  a bf:Relation
+    {| sh:sourceRule rule:relation-stated |} .
+
+<work/YV3XHZFQ/related-work/8767a1bea2dc347403b2797781dfc31cdeca0b3c86c43cd56a4731fb7eeed19d>
+  bf:contribution <work/YV3XHZFQ/related-work/8767a1bea2dc347403b2797781dfc31cdeca0b3c86c43cd56a4731fb7eeed19d/contribution/ovid-43-b-c-17-a-d-or-18-a-d>
+    {| prov:wasDerivedFrom <marc/book/YV3XHZFQ/28> ; prov:wasDerivedFrom <table/agents/11325> |}
+    {| sh:sourceRule rule:related-work-creator |} ;
+  madsrdf:isIdentifiedByAuthority <http://id.loc.gov/authorities/names/n80033500>
+    {| prov:wasDerivedFrom <marc/book/YV3XHZFQ/28> |}
+    {| sh:sourceRule rule:related-work-authority |} ;
+  a bf:Work
+    {| sh:sourceRule rule:related-work-name-title |} ;
+  rdfs:label "Metamorphoses"
+    {| sh:sourceRule rule:related-work-name-title |} ;
+  schema:sameAs <http://viaf.org/viaf/3433152140031011100007>
+    {| prov:wasDerivedFrom <marc/book/YV3XHZFQ/28> |}
+    {| sh:sourceRule rule:related-work-same-as |} .
+
+<work/YV3XHZFQ>
+  bf:relatedTo <work/YV3XHZFQ/related-work/8767a1bea2dc347403b2797781dfc31cdeca0b3c86c43cd56a4731fb7eeed19d>
+    {| prov:wasDerivedFrom <marc/book/YV3XHZFQ/28> |}
+    {| sh:sourceRule rule:related-work-name-title |} ;
+  bf:relation <work/YV3XHZFQ/related-work/8767a1bea2dc347403b2797781dfc31cdeca0b3c86c43cd56a4731fb7eeed19d/relation/inspired-by>
+    {| prov:wasDerivedFrom <marc/book/YV3XHZFQ/28> |}
+    {| sh:sourceRule rule:relation-stated |} .
+
+<work/ZMV6ZMWC/related-work/2e5b5ec21af3f5973a90878f2da868ba4e0d14ce9198fb7acb65d7fb1611da17>
+  a bf:Work
+    {| sh:sourceRule rule:related-work-730 |} ;
+  rdfs:label "Journal of artists' books. No. 30 (Supplement)"
+    {| sh:sourceRule rule:related-work-730 |} .
+
+<work/ZMV6ZMWC/related-work/533a1b9f06a53036a69a40f8ac61a43b97a90b9c346bc11bbbf746b65e7ec4fe>
+  madsrdf:isIdentifiedByAuthority <http://id.loc.gov/authorities/names/n2023036769>
+    {| prov:wasDerivedFrom <marc/book/ZMV6ZMWC/26> |}
+    {| sh:sourceRule rule:related-work-authority |} ;
+  a bf:Work
+    {| sh:sourceRule rule:related-work-730 |} ;
+  rdfs:label "Journal of artists' books"
+    {| sh:sourceRule rule:related-work-730 |} ;
+  schema:sameAs <http://viaf.org/viaf/203168839482045400765>
+    {| prov:wasDerivedFrom <marc/book/ZMV6ZMWC/26> |}
+    {| sh:sourceRule rule:related-work-same-as |} .
+
+<work/ZMV6ZMWC>
+  bf:relatedTo <work/ZMV6ZMWC/related-work/2e5b5ec21af3f5973a90878f2da868ba4e0d14ce9198fb7acb65d7fb1611da17>
+    {| prov:wasDerivedFrom <marc/book/ZMV6ZMWC/27> |}
+    {| sh:sourceRule rule:related-work-730 |} ;
+  bf:relatedTo <work/ZMV6ZMWC/related-work/533a1b9f06a53036a69a40f8ac61a43b97a90b9c346bc11bbbf746b65e7ec4fe>
+    {| prov:wasDerivedFrom <marc/book/ZMV6ZMWC/26> |}
+    {| sh:sourceRule rule:related-work-730 |} .

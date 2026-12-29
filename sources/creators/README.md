@@ -28,7 +28,7 @@ Regenerate with `make -C sources <target>` (GNU Make ≥ 4.3).
 | `wikidata.csv` | `wikidata.py` | **Frozen** Wikidata Query Service lookup (#187): every LC id (`wdt:P244`), VIAF (`P214`), ISNI (`P213`) and GND id (`P227`) above, as `property,id,qid`. Keyed by id, not by agent, so it holds when the clustering changes. External; committed. |
 | `decisions.csv` | a person | Hand overrides (below). Not generated. |
 | `authority.csv` | `build.py` | One row per resolved agent: key, URI, label, ids, work/occurrence counts, every heading seen. For reading and review. |
-| `agents.csv` | `build.py` | **The join table that the rules read** (and `artists-books.rq`, for the creators of related works): `(source, canonicalKey, tag, position) → agentKey, agentUri, label` (with `name` for reading), plus `tag = zotero` rows for the fallback. `matchedBy` and `decisions` say [how the agent was chosen](#how-each-agent-was-chosen). |
+| `agents.csv` | `build.py` | **The join table that the rules read**: `(source, canonicalKey, tag, position) → agentKey, agentUri, label` (with `name` for reading), plus `tag = zotero` rows for the fallback. `matchedBy` and `decisions` say [how the agent was chosen](#how-each-agent-was-chosen). |
 | `review.csv` | `build.py` | What the rules declined to decide. |
 | `wikidata-candidates.csv` | `wikidata_crosscheck.py` | QIDs from the #2 reconciliation that the id lookup misses or contradicts, for review (see *Wikidata*). |
 
@@ -319,16 +319,14 @@ field. These hand rows carry no
 
 `rules/contributions.ttl` finds the MARC field of a row of `agents.csv` by its
 `position`: the field's IRI in the copy of the MARC is
-`marc/<source>/<canonicalKey>/<position>`. (`queries/artists-books.rq`, which
-still builds the related works, joins on `?canonical_key ?ctag ?field_position`
-inside a sub-SELECT.) `position` is the field's place among its record's child
-elements, counted from 1 with the leader and control fields included and
-whitespace ignored: `mine.py` counts it with `enumerate(record, 1)`, and the
-queries that read the MARC, `queries/marc.rq` among them, take it from the
-field's `rdf:_N` slot under the record. The two were checked equal on
-every creator field of both directories (#184). Joining on position rather
-than on the cleaned `$a` means no name cleanup has to be copied between
-Python and SPARQL, and two same-tag fields that share `$a` but differ in
+`marc/<source>/<canonicalKey>/<position>`. `rules/related-works.ttl` does the
+same for the creator of a related work. `position` is the field's place among its
+record's child elements, counted from 1 with the leader and control fields
+included and whitespace ignored: `mine.py` counts it with `enumerate(record, 1)`,
+and `queries/marc.rq` takes it from the field's `rdf:_N` slot under the record. The
+two were checked equal on every creator field of both directories (#184).
+Joining on position rather than on the cleaned `$a` means no name cleanup has to
+be copied between Python and SPARQL, and two same-tag fields that share `$a` but differ in
 `$b` (`Scripps College` / `Scripps College. Press`) each get their own agent;
 the old name join gave both fields both agents, and so crossed their roles.
 The positions change whenever a record is re-harvested, so `occurrences.csv`

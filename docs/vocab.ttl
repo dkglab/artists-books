@@ -222,6 +222,10 @@ t:Relator a rdfs:Class ;
     rdfs:label "Relator row" ;
     rdfs:comment "A row of sources/relators.csv, which gives the LC relator code of a role term." .
 
+t:VariantTitle a rdfs:Class ;
+    rdfs:label "Variant title row" ;
+    rdfs:comment "A row of sources/titles/740-variant-titles.csv, which lists by hand the MARC 740 titles that are another title of the book itself, not a related work." .
+
 t:position a rdf:Property ;
     rdfs:label "position" ;
     rdfs:comment "The position of a row in its table, counting from 1 and leaving out the header." ;
