@@ -93,7 +93,7 @@ rule:illustrative-content a sh:SPARQLRule ;
 
 rule:dimensions a sh:SPARQLRule ;
   rdfs:label "Dimensions from a MARC 300 $c" ;
-  dct:description """Gives a book each 300 $c, such as "28 x 17 cm". They are as the cataloguer wrote them, except for the punctuation at the end.""" ;
+  dct:description """Gives a book each 300 $c, such as "28 x 17 cm". They are as the cataloguer wrote them, except for the punctuation at the end, which includes the "+" that leads to an $e. The $e is something that comes with the book, such as a booklet. A $c after it is the size of that, and is not used.""" ;
   dct:source marctag:300 ;
   sh:runOnce true ;
   sh:prefixes rule:prefixes ;
@@ -102,9 +102,10 @@ rule:dimensions a sh:SPARQLRule ;
     WHERE {
       ?record m:track "book" ; m:key ?key ; m:field ?field .
       ?field m:tag "300" ; m:subfield ?s .
-      ?s m:code "c" ; m:value ?value .
-      # Cleaned as in rule:part-dimensions.
-      BIND(REPLACE(?value, "^\\\\s+|[\\\\s.;:/]+$", "") AS ?dimensions)
+      ?s m:code "c" ; m:position ?position ; m:value ?value .
+      # Chosen and cleaned as in rule:part-dimensions.
+      FILTER NOT EXISTS { ?field m:subfield ?se . ?se m:code "e" ; m:position ?before . FILTER(?before < ?position) }
+      BIND(REPLACE(?value, "^\\\\s+|[\\\\s.;:/+]+$", "") AS ?dimensions)
       FILTER(?dimensions != "")
       BIND(IRI(CONCAT(STR(ab:), "work/", ?key)) AS ?work)
       BIND(IRI(CONCAT(STR(ab:), "annotation/", SHA256(CONCAT("dimensions ", STR(?field), " ", ?dimensions)))) AS ?note)
@@ -113,7 +114,7 @@ rule:dimensions a sh:SPARQLRule ;
 
 rule:part-dimensions a sh:SPARQLRule ;
   rdfs:label "Dimensions of one part of a book" ;
-  dct:description """If a book has more than one extent, gives each the dimensions from the same 300, so that the size of the volumes isn't taken for that of their box. The book has them all too.""" ;
+  dct:description """If a book has more than one extent, gives each the dimensions from the same 300, so that the size of the volumes isn't taken for that of their box. As in rule:dimensions, a $c after an $e is not used. The book has them all too.""" ;
   dct:source marctag:300 ;
   sh:layer 1 ;
   sh:runOnce true ;
@@ -125,9 +126,10 @@ rule:part-dimensions a sh:SPARQLRule ;
       FILTER(?another != ?extent)
       ?from rdf:reifies <<( ?work bf:extent ?extent )>> ; prov:wasDerivedFrom ?field .
       ?field m:subfield ?s .
-      ?s m:code "c" ; m:value ?value .
-      # Cleaned as in rule:dimensions.
-      BIND(REPLACE(?value, "^\\\\s+|[\\\\s.;:/]+$", "") AS ?dimensions)
+      ?s m:code "c" ; m:position ?position ; m:value ?value .
+      # Chosen and cleaned as in rule:dimensions.
+      FILTER NOT EXISTS { ?field m:subfield ?se . ?se m:code "e" ; m:position ?before . FILTER(?before < ?position) }
+      BIND(REPLACE(?value, "^\\\\s+|[\\\\s.;:/+]+$", "") AS ?dimensions)
       FILTER(?dimensions != "")
     }
   """ .

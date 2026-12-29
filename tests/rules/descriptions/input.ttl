@@ -1091,6 +1091,73 @@
   m:key "V28C8GLQ" ;
   m:track "book" .
 
+<marc/book/WD7GKC3E/13/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "28 unnumbered leaves :" .
+
+<marc/book/WD7GKC3E/13/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "chiefly color illustrations ;" .
+
+<marc/book/WD7GKC3E/13/3>
+  m:code "c" ;
+  m:position 3 ;
+  m:value "18 x 13 cm +" .
+
+<marc/book/WD7GKC3E/13/4>
+  m:code "e" ;
+  m:position 4 ;
+  m:value "1 booklet (30 unnumbered pages ;" .
+
+<marc/book/WD7GKC3E/13/5>
+  m:code "c" ;
+  m:position 5 ;
+  m:value "18 cm)" .
+
+<marc/book/WD7GKC3E/13>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 13 ;
+  m:subfield <marc/book/WD7GKC3E/13/1> ;
+  m:subfield <marc/book/WD7GKC3E/13/2> ;
+  m:subfield <marc/book/WD7GKC3E/13/3> ;
+  m:subfield <marc/book/WD7GKC3E/13/4> ;
+  m:subfield <marc/book/WD7GKC3E/13/5> ;
+  m:tag "300" .
+
+<marc/book/WD7GKC3E/37/1>
+  m:code "3" ;
+  m:position 1 ;
+  m:value "Photos of the artist’s book's cover and interior." .
+
+<marc/book/WD7GKC3E/37/2>
+  m:code "u" ;
+  m:position 2 ;
+  m:value "https://library.artstor.org/#/asset/SS33469_33469_42525169" .
+
+<marc/book/WD7GKC3E/37/3>
+  m:code "x" ;
+  m:position 3 ;
+  m:value "chk artlib" .
+
+<marc/book/WD7GKC3E/37>
+  m:ind1 "4" ;
+  m:ind2 "2" ;
+  m:position 37 ;
+  m:subfield <marc/book/WD7GKC3E/37/1> ;
+  m:subfield <marc/book/WD7GKC3E/37/2> ;
+  m:subfield <marc/book/WD7GKC3E/37/3> ;
+  m:tag "856" .
+
+<marc/book/WD7GKC3E>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/WD7GKC3E.xml> ;
+  m:field <marc/book/WD7GKC3E/13> ;
+  m:field <marc/book/WD7GKC3E/37> ;
+  m:key "WD7GKC3E" ;
+  m:track "book" .
+
 <marc/book/Z2EKDXCQ/14/1>
   m:code "a" ;
   m:position 1 ;

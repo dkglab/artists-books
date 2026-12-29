@@ -69,7 +69,7 @@
   m:subfield <marc/book/MADEUP04/1/1>, <marc/book/MADEUP04/1/2>, <marc/book/MADEUP04/1/3>, <marc/book/MADEUP04/1/4> .
 <marc/book/MADEUP04/1/1> m:code "a" ; m:position 1 ; m:value " 1 box /;: " .
 <marc/book/MADEUP04/1/2> m:code "b" ; m:position 2 ; m:value " ill. /;: " .
-<marc/book/MADEUP04/1/3> m:code "c" ; m:position 3 ; m:value " 9 cm /;:. " .
+<marc/book/MADEUP04/1/3> m:code "c" ; m:position 3 ; m:value " 9 cm /;:.+ " .
 <marc/book/MADEUP04/1/4> m:code "e" ; m:position 4 ; m:value "1 poster" .
 <marc/book/MADEUP04/2> m:tag "300" ; m:position 2 ; m:subfield <marc/book/MADEUP04/2/1> .
 <marc/book/MADEUP04/2/1> m:code "a" ; m:position 1 ; m:value "1 map" .
@@ -87,3 +87,19 @@
 <marc/reference/MADEUP05/1/2> m:code "b" ; m:position 2 ; m:value "illustrations" .
 <marc/reference/MADEUP05/2> m:tag "856" ; m:position 2 ; m:subfield <marc/reference/MADEUP05/2/1> .
 <marc/reference/MADEUP05/2/1> m:code "u" ; m:position 1 ; m:value "https://www.librarystack.org/eight" .
+
+# A book in two parts, each with something that comes with it. The $c after the $e is the
+# size of that, and not of the part. In the second, the $e has no $c before it.
+<marc/book/MADEUP06> m:track "book" ; m:key "MADEUP06" ;
+  m:field <marc/book/MADEUP06/1>, <marc/book/MADEUP06/2> .
+<marc/book/MADEUP06/1> m:tag "300" ; m:position 1 ;
+  m:subfield <marc/book/MADEUP06/1/1>, <marc/book/MADEUP06/1/2>, <marc/book/MADEUP06/1/3>, <marc/book/MADEUP06/1/4> .
+<marc/book/MADEUP06/1/1> m:code "a" ; m:position 1 ; m:value "2 volumes ;" .
+<marc/book/MADEUP06/1/2> m:code "c" ; m:position 2 ; m:value "40 cm. +" .
+<marc/book/MADEUP06/1/3> m:code "e" ; m:position 3 ; m:value "1 booklet (8 pages ;" .
+<marc/book/MADEUP06/1/4> m:code "c" ; m:position 4 ; m:value "41 cm)" .
+<marc/book/MADEUP06/2> m:tag "300" ; m:position 2 ;
+  m:subfield <marc/book/MADEUP06/2/1>, <marc/book/MADEUP06/2/2>, <marc/book/MADEUP06/2/3> .
+<marc/book/MADEUP06/2/1> m:code "a" ; m:position 1 ; m:value "1 box" .
+<marc/book/MADEUP06/2/2> m:code "e" ; m:position 2 ; m:value "1 key ;" .
+<marc/book/MADEUP06/2/3> m:code "c" ; m:position 3 ; m:value "42 cm" .

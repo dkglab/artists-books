@@ -204,9 +204,10 @@ checks that every record is for a listed work,
 
 The rules give the same triples as the queries they replace: 62,275 for contributions,
 roles and agents, 3,405 for related works, 29,090 for identifiers, 48,305 for titles,
-7,997 for languages and 28,512 for descriptions, except that one book's title now has its
-parts in the right order (step 5), two books have a second language note (step 6), and 68
-books have more of their physical description or summary (step 7). `artists-books.rq` is
+7,997 for languages and 28,511 for descriptions, except that one book's title now has its
+parts in the right order (step 5), two books have a second language note (step 6), 67
+books have more of their physical description or summary, and 169 books' dimensions no
+longer end in "+" (both step 7). `artists-books.rq` is
 1,158 lines shorter than on `main`, about four fifths, and `reference-works.rq` 285.
 Neither reads what is in a MARC record any more: only `publications.rq` does.
 
@@ -365,7 +366,7 @@ self-contained query until the pattern is settled.
 - [x] Port 300 `$a`/`$b`/`$c`, 250, 520 and the 856 image links. Books only, as before.
       They are one rule set, `rules/descriptions.ttl`.
 - [x] Keep every value of a repeated field. The old query took one, not always the first:
-      `25QCQLJD` was "1 wooden box", without the 30 volumes in it. This changes 68 books.
+      `25QCQLJD` was "1 wooden box", without the 30 volumes in it. This changes 67 books.
       The second extent or summary is `/extent/2` or `/summary/2`.
 - [x] If a book has several extents, give each the dimensions of its own 300, so that the
       book page can show "30 volumes, 16 cm" and "1 wooden box, 21 x 28 x 16 cm". The book
@@ -374,6 +375,9 @@ self-contained query until the pattern is settled.
       artist's statement. There are 10, in 6 records, and two of those books had one as
       their extent. The rule goes by their form: an `$a` alone, ending in a period, in a
       record where another 300 gives dimensions.
+- [x] Leave out the size of something that comes with a book, a `$c` after an `$e`. Only
+      `WD7GKC3E` has one ("18 cm)", for a booklet). Drop the "+" that leads to an `$e`
+      from the end of the dimensions, which 169 books had.
 - [x] Read only the names of the record files in `artists-books.rq`, to see which books
       have a record. It takes 5 s now, and took 23 s before this step.
 
