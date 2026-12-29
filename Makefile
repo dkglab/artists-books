@@ -93,6 +93,8 @@ tools/staged-build/check_copy.py | tools/sparql-anything/sparql-anything.jar
 RULES := $(filter-out rules/shape.ttl,$(wildcard rules/*.ttl))
 RULE_SETS := $(patsubst rules/%.ttl,%,$(filter-out rules/prefixes.ttl,$(RULES)))
 RULE_GRAPHS := $(RULE_SETS:%=graph/%.ttl)
+# Everything the run writes that Fuseki loads (see tools/fuseki/Makefile).
+RULE_OUTPUTS := $(if $(RULE_SETS),$(RULE_GRAPHS) graph/provenance.trig graph/build.trig)
 
 # Checked before the rules run, not only by `make validate`: the runner would
 # leave out a rule that is in no rule set, or in one that isn't named after its
@@ -114,10 +116,15 @@ tools/staged-build/check_rule_sets.py | tools/jena/bin/riot
 
 # One run of the runner writes every rule set's graph. A stamp stands for the
 # run, because GNU Make 3.81, macOS's, has no grouped targets.
-graph/.rules-run: $(SOURCE_GRAPH) rules $(RULES) graph/.rules-valid \
+#
+# FORCE, when an output has been deleted since the last run, runs the rules again.
+# The old stamp goes first: if that run failed, it would vouch for what was left.
+graph/.rules-run: $(if $(filter-out $(wildcard $(RULE_OUTPUTS)),$(RULE_OUTPUTS)),FORCE) \
+$(SOURCE_GRAPH) rules $(RULES) graph/.rules-valid \
 tools/shacl-rules/Rules.java tools/shacl-rules/Skolemizer.java \
 tools/staged-build/check_provenance.py tools/staged-build/build_record.py \
 | $(RUNNER)/.built
+	@rm -f $@
 	java -Xmx3g -cp '$(RUNNER):tools/jena/lib/*' Rules \
 	  $(RULES:%=--rules %) $(SOURCE_GRAPH:%=--data %) \
 	  $(RULE_SETS:%=--rule-set https://dkglab.github.io/ns/artists-books/rule/%) \
@@ -133,10 +140,8 @@ tools/staged-build/check_provenance.py tools/staged-build/build_record.py \
 	  --generated $(RULE_GRAPHS) graph/provenance.trig > graph/build.trig
 	@touch $@
 
-# The run writes these before its stamp, so make them newer than it. If one has
-# been deleted since, -W runs the rules again.
-$(RULE_GRAPHS): graph/.rules-run
-	@test -e $@ || $(MAKE) -W rules/prefixes.ttl graph/.rules-run
+# The run writes these before its stamp, so make them newer than it.
+$(RULE_OUTPUTS): graph/.rules-run
 	@touch $@
 
 # ---- The construct queries -------------------------------------------------
@@ -310,6 +315,7 @@ fixture: $(SOURCE_GRAPH)
 # rebuilds when it changes.
 web/site/index.html: \
 $(SORT_KEY_INPUTS) \
+$(RULE_OUTPUTS) \
 graph/sort-keys.ttl \
 $(wildcard web/*.yaml) \
 $(wildcard web/queries/*.rq) \

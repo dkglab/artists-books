@@ -76,8 +76,9 @@ Everything is under `https://dkglab.github.io/ns/artists-books/`.
 ## Asking where a triple came from
 
 `graph/provenance.trig` holds the annotations and derivations, and `graph/build.trig`
-the commit, the tool versions and the digest of every input and output of the last
-run. Fuseki loads each as a named graph, so a query sees them only with `GRAPH`:
+the commit (if built from a git checkout), the tool versions and the digest of every
+input and output of the last run. Fuseki loads each as a named graph, so a query
+sees them only with `GRAPH`:
 
 ```sparql
 PREFIX ab: <https://dkglab.github.io/ns/artists-books/>
