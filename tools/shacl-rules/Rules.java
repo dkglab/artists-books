@@ -6,6 +6,7 @@ import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import java.nio.file.attribute.PosixFilePermissions;
 import java.util.*;
+import java.util.function.Consumer;
 import java.util.stream.Collectors;
 
 import org.apache.jena.atlas.logging.LogCtl;
@@ -68,9 +69,11 @@ public class Rules {
 
     /**
      * What each rule inferred. A triple may have been inferred by several.
-     * baseReifiers are the inferred reifiers that the base graph also mentions.
+     * blanks are the blank nodes in the inferred triples, or the IRIs that have
+     * replaced them. inBase are those of them, and of the inferred reifiers,
+     * that the base graph also mentions.
      */
-    record Result(Map<Resource, Set<Triple>> byRule, Set<Node> baseReifiers) {
+    record Result(Map<Resource, Set<Triple>> byRule, Set<Node> blanks, Set<Node> inBase) {
         Set<Triple> inferred() {
             Set<Triple> all = new HashSet<>();
             byRule.values().forEach(all::addAll);
@@ -235,9 +238,10 @@ public class Rules {
         Map<String, String> found = new TreeMap<>();
         for (RDFNode d : declarations) {
             Resource r = d.asResource();
-            Statement prefix = r.getProperty(sh("prefix")), namespace = r.getProperty(sh("namespace"));
+            Literal prefix = single(r, "prefix", XSDDatatype.XSDstring);
+            Literal namespace = single(r, "namespace", XSDDatatype.XSDanyURI, XSDDatatype.XSDstring);
             if (prefix == null || namespace == null) throw new Failure("incomplete sh:declare for " + rule);
-            String iri = namespace.getLiteral().getLexicalForm();
+            String iri = namespace.getLexicalForm();
             String old = found.put(prefix.getString(), iri);
             if (old != null && !old.equals(iri))
                 throw new Failure("prefix " + prefix.getString() + ": is declared twice for " + rule);
@@ -284,13 +288,21 @@ public class Rules {
                     if (i >= maxIterations)
                         throw new Failure("still inferring after " + maxIterations + " iterations; does a rule need sh:runOnce?");
             }
-            Set<Node> baseReifiers = reifiers(inferred).stream().filter(this::inBase).collect(Collectors.toSet());
-            return new Result(byRule, baseReifiers);
+            Set<Node> blanks = new HashSet<>();
+            inferred.forEach(t -> Skolemizer.collectBlanks(t, blanks));
+            Set<Node> wanted = reifiers(inferred);
+            wanted.addAll(blanks);
+            return new Result(byRule, blanks, inBase(wanted));
         }
 
-        boolean inBase(Node n) {
-            Graph base = dataset.getGraph(NodeFactory.createURI(BASE_GRAPH));
-            return base.contains(n, Node.ANY, Node.ANY) || base.contains(Node.ANY, Node.ANY, n);
+        /** Those of the nodes that the base graph mentions, inside triple terms too. */
+        Set<Node> inBase(Set<Node> wanted) {
+            Set<Node> found = new HashSet<>();
+            if (wanted.isEmpty()) return found;
+            Iterator<Triple> base = dataset.getGraph(NodeFactory.createURI(BASE_GRAPH)).find();
+            while (base.hasNext())
+                forEachNode(base.next(), n -> { if (wanted.contains(n)) found.add(n); });
+            return found;
         }
 
         /** Run each rule once, in sh:order, and return how many triples were new. */
@@ -310,8 +322,10 @@ public class Rules {
             long start = System.currentTimeMillis();
             List<Triple> found = new ArrayList<>();
             Set<Triple> mine = byRule.computeIfAbsent(rule.node(), n -> new HashSet<>());
+            // Jena would otherwise match some properties, such as rdfs:member,
+            // to more than the triples that have them.
             try (QueryExec exec = QueryExec.dataset(dataset).query(rule.query())
-                     .set(ARQConstants.sysCurrentTime, now).build()) {
+                     .set(ARQConstants.sysCurrentTime, now).set(ARQ.enablePropertyFunctions, false).build()) {
                 for (Iterator<Triple> it = exec.constructTriples(); it.hasNext(); ) {
                     Triple t = it.next();
                     // Triples of the base graph are not inferred. The evaluation
@@ -338,6 +352,8 @@ public class Rules {
     /**
      * The result with an IRI in place of each blank node, the same in every run.
      * This is done after the rules have run, so they see blank nodes as usual.
+     * A blank node of the data files can't be renamed there too, so the output
+     * would say things about a node that is nowhere else. That is refused.
      */
     static Result skolemize(Result result, String prefix) {
         Map<Triple, Set<String>> rules = new HashMap<>();
@@ -346,6 +362,8 @@ public class Rules {
                 Set<Node> blanks = new HashSet<>();
                 Skolemizer.collectBlanks(t, blanks);
                 if (blanks.isEmpty()) continue;
+                if (blanks.stream().anyMatch(result.inBase()::contains))
+                    throw new Unsupported("inferring a triple with a blank node of the data, which needs an IRI: " + nt(t) + ", in " + rule);
                 // The IRIs depend on which rule inferred what.
                 if (!rule.isURIResource()) throw new Failure("a rule that infers blank nodes needs an IRI: " + rule);
                 rules.computeIfAbsent(t, k -> new TreeSet<>()).add(rule.getURI());
@@ -358,8 +376,7 @@ public class Rules {
         Map<Resource, Set<Triple>> byRule = new LinkedHashMap<>();
         result.byRule().forEach((rule, triples) -> byRule.put(rule,
             triples.stream().map(t -> Skolemizer.replace(t, iris)).collect(Collectors.toSet())));
-        return new Result(byRule, result.baseReifiers().stream()
-            .map(n -> Skolemizer.replace(n, iris)).collect(Collectors.toSet()));
+        return new Result(byRule, new HashSet<>(iris.values()), result.inBase());
     }
 
     static Set<Node> reifiers(Set<Triple> inferred) {
@@ -372,21 +389,66 @@ public class Rules {
             && (mentions(term.getTriple().getSubject(), n) || mentions(term.getTriple().getObject(), n));
     }
 
+    static void forEachNode(Triple t, Consumer<Node> action) {
+        for (Node n : List.of(t.getSubject(), t.getObject()))
+            if (n.isTripleTerm()) forEachNode(n.getTriple(), action); else action.accept(n);
+    }
+
     /**
-     * The triples a rule wrote about other triples (rdf:reifies, and whatever
-     * else is said of the reifier), which go with the provenance.
+     * The triples a rule wrote about other triples, which go with the
+     * provenance: rdf:reifies, whatever else is said of the reifier, and the
+     * same for the blank nodes that only this leads to.
      */
     static Set<Triple> annotations(Result result) {
         Set<Triple> inferred = result.inferred();
         Set<Node> reifiers = reifiers(inferred);
         // A reifier that is also part of the data (a rule reusing a
         // contribution's IRI, say) would take that node's own triples with it.
-        for (Node reifier : result.baseReifiers()) throw reifierInData(reifier);
-        for (Triple t : inferred) {
-            if (reifiers.contains(t.getObject()) && !reifiers.contains(t.getSubject())) throw reifierInData(t.getObject());
+        for (Node reifier : reifiers) if (result.inBase().contains(reifier)) throw reifierInData(reifier);
+        for (Triple t : inferred)
             if (t.getPredicate().equals(REIFIES) && mentions(t.getObject(), t.getSubject())) throw reifierInData(t.getSubject());
+        for (Set<Triple> triples : result.byRule().values()) {
+            Set<Node> own = reifiers(triples);
+            for (Triple t : triples)
+                if (reifiers.contains(t.getSubject()) && !own.contains(t.getSubject())) throw reifierInData(t.getSubject());
         }
-        return inferred.stream().filter(t -> reifiers.contains(t.getSubject())).collect(Collectors.toSet());
+
+        // The reifiers, and the blank nodes that can be reached from them.
+        Set<Node> annotating = new HashSet<>(reifiers);
+        Map<Node, List<Node>> links = new HashMap<>();
+        for (Triple t : inferred)
+            if (result.blanks().contains(t.getObject())) links.computeIfAbsent(t.getSubject(), k -> new ArrayList<>()).add(t.getObject());
+        Deque<Node> todo = new ArrayDeque<>(reifiers);
+        while (!todo.isEmpty())
+            for (Node n : links.getOrDefault(todo.pop(), List.of()))
+                if (annotating.add(n)) todo.add(n);
+
+        // Those that the data mentions too are data, and so is what they lead to.
+        Set<Node> inData = new HashSet<>();
+        do {
+            inData.clear();
+            for (Triple t : inferred) mentionedByData(t, annotating, inData);
+            for (Node n : inData) if (reifiers.contains(n)) throw reifierInData(n);
+        } while (annotating.removeAll(inData));
+
+        for (Triple t : inferred)
+            if (t.getPredicate().equals(REIFIES) && t.getObject().isTripleTerm()) {
+                // Such a node may be the thing that the annotated triple is
+                // about, and so data, or a part of another annotation.
+                Node subject = t.getObject().getTriple().getSubject();
+                if (annotating.contains(subject) && !reifiers.contains(subject))
+                    throw new Failure("a blank node is both in an annotation and the subject of an annotated triple; give it an IRI: " + nt(t));
+            }
+        return inferred.stream().filter(t -> annotating.contains(t.getSubject())).collect(Collectors.toSet());
+    }
+
+    /** Collect the nodes in a triple's object. An annotation is not data, but the triple that it reifies may be. */
+    static void mentionedByData(Triple t, Set<Node> annotating, Set<Node> into) {
+        Node object = t.getObject();
+        if (annotating.contains(t.getSubject())) {
+            if (object.isTripleTerm()) mentionedByData(object.getTriple(), annotating, into);
+        } else if (object.isTripleTerm()) forEachNode(object.getTriple(), into::add);
+        else into.add(object);
     }
 
     static Failure reifierInData(Node reifier) {

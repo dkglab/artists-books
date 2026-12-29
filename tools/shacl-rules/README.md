@@ -35,6 +35,8 @@ Global `sh:SPARQLRule`s (not attached to a shape), with `sh:construct`,
 `sh:prefixes`, `sh:layer`, `sh:order`, `sh:runOnce` and `sh:deactivated`; rule sets
 (`sh:hasRule`, `sh:includesRuleSet`); and `urn:graph:base`. Queries must be standard
 SPARQL 1.2, without Jena's extensions, so that the rules can move to another engine.
+Properties that Jena normally treats specially, such as `rdfs:member`, match only the
+triples that have them.
 
 **Everything else is refused, not skipped**: shape rules (`sh:rule`), triple
 rules, rule templates, `sh:condition`, `sh:expectedPredicate`, `sh:tempTriple`,
@@ -58,8 +60,9 @@ those triples change. For an identifier that has to last, build an IRI in the ru
 - Two runs that infer the same thing about a blank node give it the same IRI. If
   their outputs are to be merged and the nodes are different things, give each run
   its own `--skolem-prefix`.
-- A blank node from the data files gets an IRI only in the output. The data files
-  still have a blank node there, so the two are no longer connected.
+- Rules can read the blank nodes of the data files, but can't infer a triple that
+  mentions one. It would have an IRI in the output and none in the data files, so
+  the two would no longer be connected. Give such nodes IRIs.
 - A rule that infers blank nodes needs an IRI.
 - Large groups of blank nodes that are all linked alike can't be named in reasonable
   time, and are an error.
@@ -78,9 +81,14 @@ A triple that several rules infer has one for each. Rules can't see any of this.
 
 A rule can also annotate its own triples, for example with the MARC field they
 came from. Give the reifier an IRI of its own, used for nothing else. With
-`--provenance`, these annotations go to that file and not to the data. It is then
-an error for the reifier to be in the input data, in the triple it reifies, or the
-object of any other inferred triple.
+`--provenance`, these annotations go to that file and not to the data, and so do
+the blank nodes that only they lead to, as in `{| :from [ :field 7 ] |}`.
+
+It is then an error for the reifier to be in the input data, in the triple it
+reifies, or in the object of an inferred triple that isn't itself an annotation. A
+rule that says something about a reifier must also infer its `rdf:reifies`.
+Otherwise the reifier could be a node of the data, whose own triples would go
+missing from there.
 
 Rules need IRIs for their provenance to be recorded.
 

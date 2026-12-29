@@ -168,6 +168,9 @@ public class RulesTest {
         gives("backslashes reach the regex", rule("r", "", "CONSTRUCT { ?s :q ?t } WHERE { ?s :p ?o BIND(REPLACE(?o, \\\"^\\\\\\\\s+|[\\\\\\\\s.]+$\\\", \\\"\\\") AS ?t) }"),
             ":a :p \"  x y. \" .", ":a :q \"x y\" .");
 
+        gives("rdfs:member is a property like any other", rule("r", "", "CONSTRUCT { ?s :m ?o } WHERE { ?s <http://www.w3.org/2000/01/rdf-schema#member> ?o }"),
+            ":bag a rdf:Bag ; rdf:_1 :x . :other rdfs:member :y .", ":other :m :y .");
+
         String sets = rule("r1", "", copy) + rule("r2", "", "CONSTRUCT { ?s :z ?o } WHERE { ?s :p ?o }")
             + ":one a sh:RuleSet ; sh:hasRule :r1 . :two a sh:RuleSet ; sh:hasRule :r2 . :both a sh:RuleSet ; sh:includesRuleSet :one, :two .";
         gives("a rule set runs only its rules", sets, data, ":a :q :b .", "one");
@@ -185,6 +188,12 @@ public class RulesTest {
         fails("a SELECT", failure, "not a CONSTRUCT", rule("r", "", "SELECT * WHERE { ?s :p ?o }"), data);
         fails("two queries", failure, "exactly one", rule("r", "sh:construct \"CONSTRUCT {} WHERE {}\" ;", copy), data);
         fails("two layers", failure, "more than one sh:layer", rule("r", "sh:layer 1, 2 ;", copy), data);
+        fails("two namespaces for a prefix", failure, "more than one sh:namespace",
+            ":more sh:declare [ sh:prefix \"ex\" ; sh:namespace \"http://one/\"^^xsd:anyURI , \"http://two/\"^^xsd:anyURI ] . "
+            + rule("r", "sh:prefixes :prefixes, :more ;", "CONSTRUCT { ?s ex:q ?o } WHERE { ?s :p ?o }"), data);
+        fails("two prefixes for a namespace", failure, "more than one sh:prefix",
+            ":more sh:declare [ sh:prefix \"ex\", \"eg\" ; sh:namespace \"http://one/\"^^xsd:anyURI ] . "
+            + rule("r", "sh:prefixes :prefixes, :more ;", copy), data);
         fails("a layer that is not a number", failure, "bad value", rule("r", "sh:layer \"first\" ;", copy), data);
         fails("a rule set that never settles", failure, "still inferring", rule("r", "", "CONSTRUCT { ?s :p [] } WHERE { ?s :p ?o }"), data);
         fails("a reifier taken from the data", failure, "also a node of the data",
@@ -194,6 +203,15 @@ public class RulesTest {
             rule("r", "", "CONSTRUCT { :new :q ?o . :new rdf:reifies <<( :new :q ?o )>> } WHERE { ?s :p ?o }"), data);
         fails("a reifier that only the base graph mentions", failure, "also a node of the data",
             rule("r", "", "CONSTRUCT { ?s :q ?o . ?s rdf:reifies <<( :x :y ?o )>> } WHERE { ?s :p ?o }"), data);
+        fails("a reifier inside a triple term of the base graph", failure, "also a node of the data",
+            rule("r", "", "CONSTRUCT { ?s :q ?o ~ :d } WHERE { ?s :p ?o }"), data + " :x :says <<( :y :z :d )>> .");
+        String reifies = rule("r1", "", "CONSTRUCT { ?s :q ?o ~ :d } WHERE { ?s :p ?o }");
+        fails("a reifier that another rule describes", failure, "also a node of the data",
+            reifies + rule("r2", "", "CONSTRUCT { :d a :Contribution ; :role ?o } WHERE { ?s :p ?o }"), data);
+        fails("a reifier inside a triple term", failure, "also a node of the data",
+            reifies + rule("r2", "", "CONSTRUCT { :x :says <<( :y :z :d )>> } WHERE { ?s :p ?o }"), data);
+        fails("a reifier in a statement about the data", failure, "also a node of the data",
+            reifies + rule("r2", "", "CONSTRUCT { :e rdf:reifies <<( :y :z :d )>> } WHERE { ?s :p ?o }"), data);
 
         String fromBase = rule("r1", "", copy) + ":prefixes sh:declare [ sh:prefix \"g\" ; sh:namespace \"urn:graph:\"^^xsd:anyURI ] .";
         for (String g : List.of("g:base", "<urn:graph:base>", "?g"))
@@ -215,23 +233,24 @@ public class RulesTest {
         return lines;
     }
 
+    /** A rule that infers just these triples. */
+    static String template(String triples) { return rule("r", "sh:runOnce true ;", "CONSTRUCT { " + triples + " } WHERE {}"); }
+
     static void skolem() {
         String once = "sh:runOnce true ;";
         Map<String, String[]> cases = new LinkedHashMap<>();
         cases.put("in a template", new String[] { rule("r", once, "CONSTRUCT { ?s :q [ :r ?o ] } WHERE { ?s :p ?o }"), ":a :p :b, :c ." });
         cases.put("from BNODE()", new String[] { rule("r", once, "CONSTRUCT { ?s :q ?b } WHERE { ?s :p ?o BIND(BNODE() AS ?b) }"), ":a :p :b, :c ." });
-        cases.put("from the data", new String[] { rule("r", "", "CONSTRUCT { ?s :q ?o } WHERE { ?s :p ?o }"), "[] :p [ :p :b ], [ :p :c ] ." });
         cases.put("as a reifier", new String[] { rule("r", once, "CONSTRUCT { ?s :z ?o {| :from :f |} } WHERE { ?s :p ?o }"), ":a :p :b, :c ." });
         cases.put("in a triple term", new String[] { rule("r", once, "CONSTRUCT { ?s :says <<( _:x :z ?o )>> } WHERE { ?s :p ?o }"), ":a :p :b, :c ." });
         cases.put("alike but from different rules", new String[] {
             rule("r1", once, "CONSTRUCT { [] :is :x } WHERE {}") + rule("r2", once, "CONSTRUCT { [] :is :x } WHERE {}"), "" });
-        String copyAll = rule("r", "", "CONSTRUCT { ?s :q ?o } WHERE { ?s :p ?o }");
-        cases.put("in a ring", new String[] { copyAll, "_:a :p _:b . _:b :p _:c . _:c :p _:d . _:d :p _:a ." });
-        cases.put("in rings of different sizes", new String[] { copyAll,
-            "_:a :p _:b . _:b :p _:c . _:c :p _:a . _:d :p _:e . _:e :p _:f . _:f :p _:g . _:g :p _:d . _:h :p _:i . _:i :p _:j . _:j :p _:h ." });
+        cases.put("in a ring", new String[] { template("_:a :p _:b . _:b :p _:c . _:c :p _:d . _:d :p _:a ."), "" });
+        cases.put("in rings of different sizes", new String[] { template(
+            "_:a :p _:b . _:b :p _:c . _:c :p _:a . _:d :p _:e . _:e :p _:f . _:f :p _:g . _:g :p _:d . _:h :p _:i . _:i :p _:j . _:j :p _:h ."), "" });
         StringBuilder many = new StringBuilder();
         for (int i = 0; i < 2000; i++) many.append("_:hub :p [] . [] :p :b . ");
-        cases.put("alike, in large numbers", new String[] { copyAll, many.toString() });
+        cases.put("alike, in large numbers", new String[] { template(many.toString()), "" });
         cases.forEach((name, c) -> {
             List<String> first = written(c[0], c[1]);
             check("blank nodes " + name + ": none left", first.stream().noneMatch(l -> l.contains("_:")), "found one");
@@ -255,20 +274,35 @@ public class RulesTest {
                 check("blank nodes " + name + ": same graph", IsoMatcher.isomorphic(graph(undone), graph(raw.inferred())), "differs");
         });
 
+        // Renamed in the output but not in the data files, they would no longer
+        // be the same nodes, so what is inferred about them would be lost.
+        String[][] fromData = {
+            { "as a subject", "CONSTRUCT { ?s :q ?o } WHERE { ?s :p ?o }", "[] :p :b ." },
+            { "as an object", "CONSTRUCT { ?s :q ?o } WHERE { ?s :p ?o }", ":a :p [] ." },
+            { "in an inferred triple term", "CONSTRUCT { :a :says <<( :y :z ?s )>> } WHERE { ?s :p ?o }", "[] :p :b ." },
+            { "in a triple term of the data", "CONSTRUCT { ?b :q :c } WHERE { ?s :says ?t BIND(OBJECT(?t) AS ?b) }", ":a :says <<( :y :z _:b )>> ." },
+            { "as the source of a triple", "CONSTRUCT { ?k :label ?l ~ :d {| :from ?row |} } WHERE { ?row :key ?k ; :text ?l }", "[] :key :a ; :text \"A\" ." } };
+        for (String[] c : fromData)
+            try { written(rule("r", "", c[1]), c[2]); check("a blank node of the data " + c[0] + " is refused", false, "should have failed"); }
+            catch (Rules.Failure e) { check("a blank node of the data " + c[0] + " is refused", e instanceof Rules.Unsupported
+                && e.getMessage().contains("blank node of the data") && e.getMessage().contains("http://example.org/r"), e.getMessage()); }
+        check("rules may read the blank nodes of the data", written(rule("r", "", "CONSTRUCT { ?k :label ?l } WHERE { ?row :key ?k ; :text ?l }"),
+            "[] :key :a ; :text \"A\" .").get(0).equals("<http://example.org/a> <http://example.org/label> \"A\" ."), "wrong");
+
         // The order that the blank nodes come in must not matter either.
         List<String> edges = new ArrayList<>(List.of("_:a :p _:b .", "_:b :p _:a .", "_:b :p _:c .", "_:c :p _:b .", "_:c :p _:a .",
             "_:a :p _:c .", "_:d :p _:e .", "_:e :p _:d .", "_:a :p :x .", "_:d :p :x ."));
-        List<String> expected = written(copyAll, String.join(" ", edges));
+        List<String> expected = written(template(String.join(" ", edges)), "");
         boolean same = true;
         for (int i = 0; i < 20; i++) {
             Collections.shuffle(edges, new Random(i));
-            same &= expected.equals(written(copyAll, String.join(" ", edges)));
+            same &= expected.equals(written(template(String.join(" ", edges)), ""));
         }
         check("blank nodes do not depend on the order of the data", same, "differs");
 
         StringBuilder clique = new StringBuilder();
         for (int i = 0; i < 12; i++) for (int j = 0; j < 12; j++) if (i != j) clique.append("_:n" + i + " :p _:n" + j + " . ");
-        try { written(copyAll, clique.toString()); check("hopeless symmetry is an error", false, "should have failed"); }
+        try { written(template(clique.toString()), ""); check("hopeless symmetry is an error", false, "should have failed"); }
         catch (Rules.Failure e) { check("hopeless symmetry is an error", e.getMessage().contains("alike"), e.getMessage()); }
         try {
             written("[] a sh:SPARQLRule ; sh:runOnce true ; sh:construct \"CONSTRUCT { [] :q 1 } WHERE {}\" .", "");
@@ -294,7 +328,27 @@ public class RulesTest {
         check("a rule's own annotation goes with the provenance", m.contains(m.createResource("http://example.org/d"), m.createProperty("http://example.org/from")), lines.toString());
         check("annotations are left out of the data", Rules.outputLines(result, result.byRule().keySet(), true).size() == 2, "" + Rules.outputLines(result, result.byRule().keySet(), true));
         check("without provenance, annotations stay with the data", Rules.outputLines(result, result.byRule().keySet(), false).size() == 4, "");
+        nested("a nested annotation", "?s :q ?o ~ ?d {| :from [ :record ?s ; :path (1 [ :field 7 ]) ] |}", 1);
+        nested("annotations that share a blank node", "?s :q ?o {| :from _:n |} ; :z ?o {| :from _:n |} . _:n :field 7", 2);
+        nested("an annotation with a node of the data", "?s :q _:n {| :from _:n |} . _:n :field [ :is 7 ]", 3);
+        nested("an annotation with a node that only the statement mentions", "?d rdf:reifies <<( ?s :q _:n )>> ; :from _:n . _:n :field 7", 1);
+        fails("an annotation with the subject of its own statement", Rules.Failure.class, "annotated triple",
+            rule("r", "sh:runOnce true ;", "CONSTRUCT { _:n :q ?o {| :from _:n |} } WHERE { ?s :p ?o }"), data);
         check("provenance is the same every time", lines.equals(Rules.provenanceLines(run(rules, data))), "differs");
+    }
+
+    /** The data file must get this many triples, the provenance the rest, and neither may have loose ends. */
+    static void nested(String name, String template, int inData) {
+        String rules = rule("r", "sh:runOnce true ;", "CONSTRUCT { " + template + " } WHERE { ?s :p ?o BIND(:d AS ?d) }");
+        Rules.Result result = Rules.skolemize(run(rules, ":a :p :b ."), "urn:skolem:");
+        List<String> out = Rules.outputLines(result, result.byRule().keySet(), true), provenance = Rules.provenanceLines(result);
+        check(name + ": the data", out.size() == inData, out.toString());
+        Set<String> all = new HashSet<>(Rules.outputLines(result, result.byRule().keySet(), false)), kept = new HashSet<>(provenance);
+        kept.addAll(out);
+        check(name + ": nothing lost", kept.containsAll(all), all.toString());
+        check(name + ": in one file only", out.stream().noneMatch(provenance::contains), provenance.toString());
+        // A rule's reason is recorded for the data, not for the annotations.
+        check(name + ": source rules", provenance.stream().filter(l -> l.contains("sourceRule")).count() == inData, provenance.toString());
     }
 
     /** The spec: NOW() is the same in all the rules of one execution. */
