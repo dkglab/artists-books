@@ -268,7 +268,8 @@ make -C sources -B citations.ttl          # -> citations.ttl, citations-review.c
 ## Creator authority (`creators/`, issue #170)
 
 Who each MARC creator field names is resolved once, across both MARC
-directories, into `creators/agents.csv`, which both construct queries join on.
+directories, into `creators/agents.csv`, which the rules that credit creators
+(`rules/contributions.ttl`) read.
 The inputs are mined from the MARC (`creators/occurrences.csv`), reconciled once
 against id.loc.gov (`creators/lc-viaf.csv`, frozen) and curated by hand
 (`creators/decisions.csv`). See [`creators/README.md`](creators/README.md).

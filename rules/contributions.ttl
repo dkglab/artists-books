@@ -1,0 +1,120 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix rule: <https://dkglab.github.io/ns/artists-books/rule/> .
+@prefix marctag: <https://dkglab.github.io/ns/artists-books/marc/tag/> .
+@prefix table: <https://dkglab.github.io/ns/artists-books/table/> .
+@prefix issue: <https://github.com/dkglab/artists-books/issues/> .
+
+# Who is credited on a work and in what role, for books and reference works
+# alike. The agents themselves (label, key, class, Wikidata) are agents.ttl.
+#
+# Who a credit names is not decided here. sources/creators/build.py resolves it
+# across the whole corpus and gives each credit a row in agents.csv (#170), so
+# a MARC field that has no row there gives no credit.
+
+rule:contributions a sh:RuleSet ;
+  rdfs:label "Contributions: who is credited on a work, and as what" ;
+  sh:hasRule
+    rule:contribution-marc ,
+    rule:contribution-zotero ,
+    rule:role-marc ,
+    rule:role-zotero .
+
+rule:contribution-marc a sh:SPARQLRule ;
+  rdfs:label "Credit from a MARC creator field" ;
+  dct:description """Credits the agent that agents.csv gives for a 100, 110, 111, 700, 710 or 711 field. A 1xx makes it a primary contribution. A field with a $t names another work, whose creator is not credited here unless ind2 is 2, which means that this work contains the other. A field with a $5, which is about one library's copy, has no row in agents.csv, nor has one with no $a.""" ;
+  dct:source marctag:100, marctag:110, marctag:111, marctag:700, marctag:710, marctag:711, table:agents ;
+  dct:references issue:32, issue:40, issue:145, issue:170, issue:184 ;
+  sh:runOnce true ;
+  sh:prefixes rule:prefixes ;
+  sh:construct """
+    CONSTRUCT {
+      ?work bf:contribution ?contribution ~ ?note {| prov:wasDerivedFrom ?field, ?row |} .
+      ?contribution a ?type ; bf:agent ?agent .
+    }
+    WHERE {
+      ?row a t:Agent ; xyz:source ?track ; xyz:canonicalKey ?key ; xyz:tag ?tag ;
+        xyz:position ?position ; xyz:agentKey ?agentKey ; xyz:agentUri ?agentUri .
+      # The row names its field by position, which is also the end of the field's IRI.
+      BIND(IRI(CONCAT(STR(ab:), "marc/", ?track, "/", ?key, "/", ?position)) AS ?field)
+      ?field m:tag ?tag ; m:ind2 ?ind2 .
+      FILTER(?ind2 = "2" || NOT EXISTS { ?field m:subfield/m:code "t" })
+      BIND(IF(STRSTARTS(?tag, "1"), bflc:PrimaryContribution, bf:Contribution) AS ?type)
+      BIND(IRI(?agentUri) AS ?agent)
+      BIND(IRI(CONCAT(STR(ab:), "work/", ?key)) AS ?work)
+      BIND(IRI(CONCAT(STR(?work), "/contribution/", ?agentKey)) AS ?contribution)
+      BIND(IRI(CONCAT(STR(ab:), "annotation/", SHA256(CONCAT("contribution ", STR(?row))))) AS ?note)
+    }
+  """ .
+
+rule:contribution-zotero a sh:SPARQLRule ;
+  rdfs:label "Credit from a Zotero creator" ;
+  dct:description """Credits a book that has no MARC creator field from its Zotero creators. build.py chooses the books, and gives a creator a row in agents.csv only if one agent has that name. An artist, author or creator is a primary contribution, like a 1xx.""" ;
+  dct:source table:agents ;
+  dct:references issue:170 ;
+  sh:runOnce true ;
+  sh:prefixes rule:prefixes ;
+  sh:construct """
+    CONSTRUCT {
+      ?work bf:contribution ?contribution ~ ?note {| prov:wasDerivedFrom ?row |} .
+      ?contribution a ?type ; bf:agent ?agent .
+    }
+    WHERE {
+      ?row a t:Agent ; xyz:tag "zotero" ; xyz:canonicalKey ?key ;
+        xyz:agentKey ?agentKey ; xyz:agentUri ?agentUri .
+      BIND(IF(EXISTS { ?row xyz:primary "y" }, bflc:PrimaryContribution, bf:Contribution) AS ?type)
+      BIND(IRI(?agentUri) AS ?agent)
+      BIND(IRI(CONCAT(STR(ab:), "work/", ?key)) AS ?work)
+      BIND(IRI(CONCAT(STR(?work), "/contribution/", ?agentKey)) AS ?contribution)
+      BIND(IRI(CONCAT(STR(ab:), "annotation/", SHA256(CONCAT("contribution ", STR(?row))))) AS ?note)
+    }
+  """ .
+
+rule:role-marc a sh:SPARQLRule ;
+  rdfs:label "Role from a MARC $e" ;
+  dct:description """Gives a credit the role in each $e of the field it came from, as an LC relator if relators.csv has the term. If not, it mints a role, so that none is lost.""" ;
+  dct:source marctag:100, marctag:110, marctag:111, marctag:700, marctag:710, marctag:711, table:relators ;
+  dct:references issue:46, issue:183 ;
+  sh:layer 1 ;
+  sh:runOnce true ;
+  sh:prefixes rule:prefixes ;
+  sh:construct """
+    CONSTRUCT {
+      ?contribution bf:role ?role .
+      ?role a bf:Role ; rdfs:label ?term .
+    }
+    WHERE {
+      # rule:contribution-marc says which field each credit came from. Asking it
+      # keeps the choice of fields in one place.
+      ?note rdf:reifies <<( ?work bf:contribution ?contribution )>> ; prov:wasDerivedFrom ?field .
+      ?field m:subfield ?e .
+      ?e m:code "e" ; m:value ?raw .
+      BIND(LCASE(REPLACE(?raw, "^\\\\s+|[\\\\s.,;:/]+$", "")) AS ?term)
+      OPTIONAL { ?relator a t:Relator ; xyz:term ?term ; xyz:code ?code }
+      BIND(REPLACE(REPLACE(?term, "[^a-z0-9]+", "-"), "(^-)|(-$)", "") AS ?slug)
+      BIND(IRI(IF(BOUND(?code),
+                  CONCAT("http://id.loc.gov/vocabulary/relators/", ?code),
+                  CONCAT(STR(ab:), "role/", ?slug))) AS ?role)
+    }
+  """ .
+
+rule:role-zotero a sh:SPARQLRule ;
+  rdfs:label "Role of a Zotero creator" ;
+  dct:description "Gives a Zotero credit the role in its row of agents.csv, which build.py makes from the Zotero creator type." ;
+  dct:source table:agents ;
+  dct:references issue:170, issue:183 ;
+  sh:runOnce true ;
+  sh:prefixes rule:prefixes ;
+  sh:construct """
+    CONSTRUCT {
+      ?contribution bf:role ?role .
+      ?role a bf:Role ; rdfs:label ?term .
+    }
+    WHERE {
+      ?row a t:Agent ; xyz:tag "zotero" ; xyz:canonicalKey ?key ; xyz:agentKey ?agentKey ;
+        xyz:roleUri ?roleUri ; xyz:roleTerm ?term .
+      BIND(IRI(?roleUri) AS ?role)
+      BIND(IRI(CONCAT(STR(ab:), "work/", ?key, "/contribution/", ?agentKey)) AS ?contribution)
+    }
+  """ .

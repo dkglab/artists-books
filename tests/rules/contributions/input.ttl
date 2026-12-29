@@ -1,0 +1,3098 @@
+@base <https://dkglab.github.io/ns/artists-books/> .
+@prefix ab: <https://dkglab.github.io/ns/artists-books/> .
+@prefix bf: <http://id.loc.gov/ontologies/bibframe/> .
+@prefix bflc: <http://id.loc.gov/ontologies/bflc/> .
+@prefix m: <https://dkglab.github.io/ns/artists-books/marc#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rule: <https://dkglab.github.io/ns/artists-books/rule/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix t: <https://dkglab.github.io/ns/artists-books/table#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix xyz: <http://sparql.xyz/facade-x/data/> .
+
+<marc/book/6WP84RXG/1>
+  m:position 1 ;
+  m:tag "LDR" ;
+  m:value "00757cam a22002413u 4500" .
+
+<marc/book/6WP84RXG/2>
+  m:position 2 ;
+  m:tag "001" ;
+  m:value "22782178" .
+
+<marc/book/6WP84RXG/3>
+  m:position 3 ;
+  m:tag "005" ;
+  m:value "20250607115317.3" .
+
+<marc/book/6WP84RXG/4>
+  m:position 4 ;
+  m:tag "008" ;
+  m:value "220907s1977    cau           000 0 eng  " .
+
+<marc/book/6WP84RXG/5/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "22782178" .
+
+<marc/book/6WP84RXG/5>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 5 ;
+  m:subfield <marc/book/6WP84RXG/5/1> ;
+  m:tag "035" .
+
+<marc/book/6WP84RXG/6/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "7" .
+
+<marc/book/6WP84RXG/6/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "cbc" .
+
+<marc/book/6WP84RXG/6/3>
+  m:code "c" ;
+  m:position 3 ;
+  m:value "premunv" .
+
+<marc/book/6WP84RXG/6/4>
+  m:code "d" ;
+  m:position 4 ;
+  m:value "u" .
+
+<marc/book/6WP84RXG/6/5>
+  m:code "e" ;
+  m:position 5 ;
+  m:value "ncip" .
+
+<marc/book/6WP84RXG/6/6>
+  m:code "f" ;
+  m:position 6 ;
+  m:value "19" .
+
+<marc/book/6WP84RXG/6/7>
+  m:code "g" ;
+  m:position 7 ;
+  m:value "y-genrareb" .
+
+<marc/book/6WP84RXG/6>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 6 ;
+  m:subfield <marc/book/6WP84RXG/6/1> ;
+  m:subfield <marc/book/6WP84RXG/6/2> ;
+  m:subfield <marc/book/6WP84RXG/6/3> ;
+  m:subfield <marc/book/6WP84RXG/6/4> ;
+  m:subfield <marc/book/6WP84RXG/6/5> ;
+  m:subfield <marc/book/6WP84RXG/6/6> ;
+  m:subfield <marc/book/6WP84RXG/6/7> ;
+  m:tag "906" .
+
+<marc/book/6WP84RXG/7/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "LCAP batch update 2025-06-02-04:00: LCAPM-644" .
+
+<marc/book/6WP84RXG/7>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 7 ;
+  m:subfield <marc/book/6WP84RXG/7/1> ;
+  m:tag "955" .
+
+<marc/book/6WP84RXG/8/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "  2021780444" .
+
+<marc/book/6WP84RXG/8>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 8 ;
+  m:subfield <marc/book/6WP84RXG/8/1> ;
+  m:tag "010" .
+
+<marc/book/6WP84RXG/9/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "DLC" .
+
+<marc/book/6WP84RXG/9/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "eng" .
+
+<marc/book/6WP84RXG/9/3>
+  m:code "c" ;
+  m:position 3 ;
+  m:value "DLC" .
+
+<marc/book/6WP84RXG/9>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 9 ;
+  m:subfield <marc/book/6WP84RXG/9/1> ;
+  m:subfield <marc/book/6WP84RXG/9/2> ;
+  m:subfield <marc/book/6WP84RXG/9/3> ;
+  m:tag "040" .
+
+<marc/book/6WP84RXG/10/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "King, Susan E." .
+
+<marc/book/6WP84RXG/10>
+  m:ind1 "1" ;
+  m:ind2 " " ;
+  m:position 10 ;
+  m:subfield <marc/book/6WP84RXG/10/1> ;
+  m:tag "100" .
+
+<marc/book/6WP84RXG/11/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Pacific legend  /" .
+
+<marc/book/6WP84RXG/11/2>
+  m:code "c" ;
+  m:position 2 ;
+  m:value "Susan King." .
+
+<marc/book/6WP84RXG/11>
+  m:ind1 "1" ;
+  m:ind2 "0" ;
+  m:position 11 ;
+  m:subfield <marc/book/6WP84RXG/11/1> ;
+  m:subfield <marc/book/6WP84RXG/11/2> ;
+  m:tag "245" .
+
+<marc/book/6WP84RXG/12/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Venice, Ca :" .
+
+<marc/book/6WP84RXG/12/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "Susan King," .
+
+<marc/book/6WP84RXG/12/3>
+  m:code "c" ;
+  m:position 3 ;
+  m:value "1977." .
+
+<marc/book/6WP84RXG/12>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 12 ;
+  m:subfield <marc/book/6WP84RXG/12/1> ;
+  m:subfield <marc/book/6WP84RXG/12/2> ;
+  m:subfield <marc/book/6WP84RXG/12/3> ;
+  m:tag "260" .
+
+<marc/book/6WP84RXG/13/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "1 v." .
+
+<marc/book/6WP84RXG/13>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 13 ;
+  m:subfield <marc/book/6WP84RXG/13/1> ;
+  m:tag "300" .
+
+<marc/book/6WP84RXG/14/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "text" .
+
+<marc/book/6WP84RXG/14/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "txt" .
+
+<marc/book/6WP84RXG/14/3>
+  m:code "2" ;
+  m:position 3 ;
+  m:value "rdacontent" .
+
+<marc/book/6WP84RXG/14>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 14 ;
+  m:subfield <marc/book/6WP84RXG/14/1> ;
+  m:subfield <marc/book/6WP84RXG/14/2> ;
+  m:subfield <marc/book/6WP84RXG/14/3> ;
+  m:tag "336" .
+
+<marc/book/6WP84RXG/15/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "unmediated" .
+
+<marc/book/6WP84RXG/15/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "n" .
+
+<marc/book/6WP84RXG/15/3>
+  m:code "2" ;
+  m:position 3 ;
+  m:value "rdamedia" .
+
+<marc/book/6WP84RXG/15>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 15 ;
+  m:subfield <marc/book/6WP84RXG/15/1> ;
+  m:subfield <marc/book/6WP84RXG/15/2> ;
+  m:subfield <marc/book/6WP84RXG/15/3> ;
+  m:tag "337" .
+
+<marc/book/6WP84RXG/16/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "volume" .
+
+<marc/book/6WP84RXG/16/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "nc" .
+
+<marc/book/6WP84RXG/16/3>
+  m:code "2" ;
+  m:position 3 ;
+  m:value "rdacarrier" .
+
+<marc/book/6WP84RXG/16>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 16 ;
+  m:subfield <marc/book/6WP84RXG/16/1> ;
+  m:subfield <marc/book/6WP84RXG/16/2> ;
+  m:subfield <marc/book/6WP84RXG/16/3> ;
+  m:tag "338" .
+
+<marc/book/6WP84RXG/17/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "NEA Small Press Collection (Library of Congress)" .
+
+<marc/book/6WP84RXG/17/2>
+  m:code "5" ;
+  m:position 2 ;
+  m:value "DLC" .
+
+<marc/book/6WP84RXG/17>
+  m:ind1 "2" ;
+  m:ind2 " " ;
+  m:position 17 ;
+  m:subfield <marc/book/6WP84RXG/17/1> ;
+  m:subfield <marc/book/6WP84RXG/17/2> ;
+  m:tag "710" .
+
+<marc/book/6WP84RXG/18/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "LAC tnb 2022-09-07 create (1 card)" .
+
+<marc/book/6WP84RXG/18>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 18 ;
+  m:subfield <marc/book/6WP84RXG/18/1> ;
+  m:tag "952" .
+
+<marc/book/6WP84RXG/19/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "rblacfederal" .
+
+<marc/book/6WP84RXG/19/2>
+  m:code "d" ;
+  m:position 2 ;
+  m:value "20220907" .
+
+<marc/book/6WP84RXG/19>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 19 ;
+  m:subfield <marc/book/6WP84RXG/19/1> ;
+  m:subfield <marc/book/6WP84RXG/19/2> ;
+  m:tag "985" .
+
+<marc/book/6WP84RXG/20/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "6WP84RXG" .
+
+<marc/book/6WP84RXG/20/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "king / pacific legend" .
+
+<marc/book/6WP84RXG/20/3>
+  m:code "c" ;
+  m:position 3 ;
+  m:value "title-author" .
+
+<marc/book/6WP84RXG/20/4>
+  m:code "d" ;
+  m:position 4 ;
+  m:value "lc" .
+
+<marc/book/6WP84RXG/20>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 20 ;
+  m:subfield <marc/book/6WP84RXG/20/1> ;
+  m:subfield <marc/book/6WP84RXG/20/2> ;
+  m:subfield <marc/book/6WP84RXG/20/3> ;
+  m:subfield <marc/book/6WP84RXG/20/4> ;
+  m:tag "999" .
+
+<marc/book/6WP84RXG>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/6WP84RXG.xml> ;
+  m:field <marc/book/6WP84RXG/10> ;
+  m:field <marc/book/6WP84RXG/11> ;
+  m:field <marc/book/6WP84RXG/12> ;
+  m:field <marc/book/6WP84RXG/13> ;
+  m:field <marc/book/6WP84RXG/14> ;
+  m:field <marc/book/6WP84RXG/15> ;
+  m:field <marc/book/6WP84RXG/16> ;
+  m:field <marc/book/6WP84RXG/17> ;
+  m:field <marc/book/6WP84RXG/18> ;
+  m:field <marc/book/6WP84RXG/19> ;
+  m:field <marc/book/6WP84RXG/1> ;
+  m:field <marc/book/6WP84RXG/20> ;
+  m:field <marc/book/6WP84RXG/2> ;
+  m:field <marc/book/6WP84RXG/3> ;
+  m:field <marc/book/6WP84RXG/4> ;
+  m:field <marc/book/6WP84RXG/5> ;
+  m:field <marc/book/6WP84RXG/6> ;
+  m:field <marc/book/6WP84RXG/7> ;
+  m:field <marc/book/6WP84RXG/8> ;
+  m:field <marc/book/6WP84RXG/9> ;
+  m:key "6WP84RXG" ;
+  m:track "book" .
+
+<marc/book/HUWYAGZ2/1>
+  m:position 1 ;
+  m:tag "LDR" ;
+  m:value "00959nam a2200277Ia 4500" .
+
+<marc/book/HUWYAGZ2/2>
+  m:position 2 ;
+  m:tag "001" ;
+  m:value "ocm11617904" .
+
+<marc/book/HUWYAGZ2/3>
+  m:position 3 ;
+  m:tag "003" ;
+  m:value "OCoLC" .
+
+<marc/book/HUWYAGZ2/4>
+  m:position 4 ;
+  m:tag "005" ;
+  m:value "20060911085218.0" .
+
+<marc/book/HUWYAGZ2/5>
+  m:position 5 ;
+  m:tag "008" ;
+  m:value "850125s1983    nyu           000 1 eng d" .
+
+<marc/book/HUWYAGZ2/6/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "IWA" .
+
+<marc/book/HUWYAGZ2/6/2>
+  m:code "c" ;
+  m:position 2 ;
+  m:value "IWA" .
+
+<marc/book/HUWYAGZ2/6/3>
+  m:code "d" ;
+  m:position 3 ;
+  m:value "GSE" .
+
+<marc/book/HUWYAGZ2/6>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 6 ;
+  m:subfield <marc/book/HUWYAGZ2/6/1> ;
+  m:subfield <marc/book/HUWYAGZ2/6/2> ;
+  m:subfield <marc/book/HUWYAGZ2/6/3> ;
+  m:tag "040" .
+
+<marc/book/HUWYAGZ2/7/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "GSEM" .
+
+<marc/book/HUWYAGZ2/7>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 7 ;
+  m:subfield <marc/book/HUWYAGZ2/7/1> ;
+  m:tag "049" .
+
+<marc/book/HUWYAGZ2/8/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "N7433.4 .M65 " .
+
+<marc/book/HUWYAGZ2/8/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "S9 1983" .
+
+<marc/book/HUWYAGZ2/8>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 8 ;
+  m:subfield <marc/book/HUWYAGZ2/8/1> ;
+  m:subfield <marc/book/HUWYAGZ2/8/2> ;
+  m:tag "090" .
+
+<marc/book/HUWYAGZ2/9/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Molinaro, Ursule." .
+
+<marc/book/HUWYAGZ2/9>
+  m:ind1 "1" ;
+  m:ind2 " " ;
+  m:position 9 ;
+  m:subfield <marc/book/HUWYAGZ2/9/1> ;
+  m:tag "100" .
+
+<marc/book/HUWYAGZ2/10/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Sweet Cheat of freedom ; Analects of self-contempt /" .
+
+<marc/book/HUWYAGZ2/10/2>
+  m:code "c" ;
+  m:position 2 ;
+  m:value "by Ursule Molinaro." .
+
+<marc/book/HUWYAGZ2/10>
+  m:ind1 "1" ;
+  m:ind2 "0" ;
+  m:position 10 ;
+  m:subfield <marc/book/HUWYAGZ2/10/1> ;
+  m:subfield <marc/book/HUWYAGZ2/10/2> ;
+  m:tag "245" .
+
+<marc/book/HUWYAGZ2/11/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Analects of self-contempt." .
+
+<marc/book/HUWYAGZ2/11>
+  m:ind1 "3" ;
+  m:ind2 " " ;
+  m:position 11 ;
+  m:subfield <marc/book/HUWYAGZ2/11/1> ;
+  m:tag "246" .
+
+<marc/book/HUWYAGZ2/12/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Buffalo, N.Y. :" .
+
+<marc/book/HUWYAGZ2/12/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "Hallwalls," .
+
+<marc/book/HUWYAGZ2/12/3>
+  m:code "c" ;
+  m:position 3 ;
+  m:value "c1983." .
+
+<marc/book/HUWYAGZ2/12>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 12 ;
+  m:subfield <marc/book/HUWYAGZ2/12/1> ;
+  m:subfield <marc/book/HUWYAGZ2/12/2> ;
+  m:subfield <marc/book/HUWYAGZ2/12/3> ;
+  m:tag "260" .
+
+<marc/book/HUWYAGZ2/13/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "24 unnumbered pages ; " .
+
+<marc/book/HUWYAGZ2/13/2>
+  m:code "c" ;
+  m:position 2 ;
+  m:value " 22 cm." .
+
+<marc/book/HUWYAGZ2/13>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 13 ;
+  m:subfield <marc/book/HUWYAGZ2/13/1> ;
+  m:subfield <marc/book/HUWYAGZ2/13/2> ;
+  m:tag "300" .
+
+<marc/book/HUWYAGZ2/14/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Top stories ;" .
+
+<marc/book/HUWYAGZ2/14/2>
+  m:code "v" ;
+  m:position 2 ;
+  m:value "no. 16." .
+
+<marc/book/HUWYAGZ2/14>
+  m:ind1 " " ;
+  m:ind2 "0" ;
+  m:position 14 ;
+  m:subfield <marc/book/HUWYAGZ2/14/1> ;
+  m:subfield <marc/book/HUWYAGZ2/14/2> ;
+  m:tag "440" .
+
+<marc/book/HUWYAGZ2/15/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "\"Sweet cheat of freedom was first published in New American review #12\"--Title page verso." .
+
+<marc/book/HUWYAGZ2/15>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 15 ;
+  m:subfield <marc/book/HUWYAGZ2/15/1> ;
+  m:tag "500" .
+
+<marc/book/HUWYAGZ2/16/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Texts bound together back to back and inverted." .
+
+<marc/book/HUWYAGZ2/16>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 16 ;
+  m:subfield <marc/book/HUWYAGZ2/16/1> ;
+  m:tag "500" .
+
+<marc/book/HUWYAGZ2/17/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Second work on inverted pages." .
+
+<marc/book/HUWYAGZ2/17>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 17 ;
+  m:subfield <marc/book/HUWYAGZ2/17/1> ;
+  m:tag "500" .
+
+<marc/book/HUWYAGZ2/18/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Molinaro, Ursule." .
+
+<marc/book/HUWYAGZ2/18/2>
+  m:code "x" ;
+  m:position 2 ;
+  m:value "Artists' books." .
+
+<marc/book/HUWYAGZ2/18>
+  m:ind1 "1" ;
+  m:ind2 "0" ;
+  m:position 18 ;
+  m:subfield <marc/book/HUWYAGZ2/18/1> ;
+  m:subfield <marc/book/HUWYAGZ2/18/2> ;
+  m:tag "600" .
+
+<marc/book/HUWYAGZ2/19/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Artists' books." .
+
+<marc/book/HUWYAGZ2/19>
+  m:ind1 " " ;
+  m:ind2 "0" ;
+  m:position 19 ;
+  m:subfield <marc/book/HUWYAGZ2/19/1> ;
+  m:tag "650" .
+
+<marc/book/HUWYAGZ2/20/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Smoking. " .
+
+<marc/book/HUWYAGZ2/20>
+  m:ind1 " " ;
+  m:ind2 "0" ;
+  m:position 20 ;
+  m:subfield <marc/book/HUWYAGZ2/20/1> ;
+  m:tag "650" .
+
+<marc/book/HUWYAGZ2/21/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Molinaro, Ursule." .
+
+<marc/book/HUWYAGZ2/21/2>
+  m:code "t" ;
+  m:position 2 ;
+  m:value "Analects of self-contempt." .
+
+<marc/book/HUWYAGZ2/21>
+  m:ind1 "1" ;
+  m:ind2 " " ;
+  m:position 21 ;
+  m:subfield <marc/book/HUWYAGZ2/21/1> ;
+  m:subfield <marc/book/HUWYAGZ2/21/2> ;
+  m:tag "700" .
+
+<marc/book/HUWYAGZ2/22/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "C0" .
+
+<marc/book/HUWYAGZ2/22/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "GSE" .
+
+<marc/book/HUWYAGZ2/22>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 22 ;
+  m:subfield <marc/book/HUWYAGZ2/22/1> ;
+  m:subfield <marc/book/HUWYAGZ2/22/2> ;
+  m:tag "994" .
+
+<marc/book/HUWYAGZ2/23/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "HUWYAGZ2" .
+
+<marc/book/HUWYAGZ2/23/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "molinaro / sweet cheat of freedom analects of self contempt" .
+
+<marc/book/HUWYAGZ2/23/3>
+  m:code "c" ;
+  m:position 3 ;
+  m:value "title-author" .
+
+<marc/book/HUWYAGZ2/23/4>
+  m:code "d" ;
+  m:position 4 ;
+  m:value "scad" .
+
+<marc/book/HUWYAGZ2/23>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 23 ;
+  m:subfield <marc/book/HUWYAGZ2/23/1> ;
+  m:subfield <marc/book/HUWYAGZ2/23/2> ;
+  m:subfield <marc/book/HUWYAGZ2/23/3> ;
+  m:subfield <marc/book/HUWYAGZ2/23/4> ;
+  m:tag "999" .
+
+<marc/book/HUWYAGZ2>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/HUWYAGZ2.xml> ;
+  m:field <marc/book/HUWYAGZ2/10> ;
+  m:field <marc/book/HUWYAGZ2/11> ;
+  m:field <marc/book/HUWYAGZ2/12> ;
+  m:field <marc/book/HUWYAGZ2/13> ;
+  m:field <marc/book/HUWYAGZ2/14> ;
+  m:field <marc/book/HUWYAGZ2/15> ;
+  m:field <marc/book/HUWYAGZ2/16> ;
+  m:field <marc/book/HUWYAGZ2/17> ;
+  m:field <marc/book/HUWYAGZ2/18> ;
+  m:field <marc/book/HUWYAGZ2/19> ;
+  m:field <marc/book/HUWYAGZ2/1> ;
+  m:field <marc/book/HUWYAGZ2/20> ;
+  m:field <marc/book/HUWYAGZ2/21> ;
+  m:field <marc/book/HUWYAGZ2/22> ;
+  m:field <marc/book/HUWYAGZ2/23> ;
+  m:field <marc/book/HUWYAGZ2/2> ;
+  m:field <marc/book/HUWYAGZ2/3> ;
+  m:field <marc/book/HUWYAGZ2/4> ;
+  m:field <marc/book/HUWYAGZ2/5> ;
+  m:field <marc/book/HUWYAGZ2/6> ;
+  m:field <marc/book/HUWYAGZ2/7> ;
+  m:field <marc/book/HUWYAGZ2/8> ;
+  m:field <marc/book/HUWYAGZ2/9> ;
+  m:key "HUWYAGZ2" ;
+  m:track "book" .
+
+<marc/book/KANEV9E3/1>
+  m:position 1 ;
+  m:tag "LDR" ;
+  m:value "00971nam a2200289Ia 4500" .
+
+<marc/book/KANEV9E3/2>
+  m:position 2 ;
+  m:tag "001" ;
+  m:value "990015846120203941" .
+
+<marc/book/KANEV9E3/3>
+  m:position 3 ;
+  m:tag "005" ;
+  m:value "20020606090541.3" .
+
+<marc/book/KANEV9E3/4>
+  m:position 4 ;
+  m:tag "008" ;
+  m:value "781220s1974    fr            00010 eng d" .
+
+<marc/book/KANEV9E3/5/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "(OCoLC)4476562" .
+
+<marc/book/KANEV9E3/5>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 5 ;
+  m:subfield <marc/book/KANEV9E3/5/1> ;
+  m:tag "035" .
+
+<marc/book/KANEV9E3/6/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "EXH" .
+
+<marc/book/KANEV9E3/6/2>
+  m:code "c" ;
+  m:position 2 ;
+  m:value "EXH" .
+
+<marc/book/KANEV9E3/6/3>
+  m:code "d" ;
+  m:position 3 ;
+  m:value "m.c." .
+
+<marc/book/KANEV9E3/6/4>
+  m:code "d" ;
+  m:position 4 ;
+  m:value "HLS" .
+
+<marc/book/KANEV9E3/6>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 6 ;
+  m:subfield <marc/book/KANEV9E3/6/1> ;
+  m:subfield <marc/book/KANEV9E3/6/2> ;
+  m:subfield <marc/book/KANEV9E3/6/3> ;
+  m:subfield <marc/book/KANEV9E3/6/4> ;
+  m:tag "040" .
+
+<marc/book/KANEV9E3/7/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "engfre" .
+
+<marc/book/KANEV9E3/7>
+  m:ind1 "0" ;
+  m:ind2 " " ;
+  m:position 7 ;
+  m:subfield <marc/book/KANEV9E3/7/1> ;
+  m:tag "041" .
+
+<marc/book/KANEV9E3/8/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "ML50.L58" .
+
+<marc/book/KANEV9E3/8/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "L4" .
+
+<marc/book/KANEV9E3/8>
+  m:ind1 " " ;
+  m:ind2 "4" ;
+  m:position 8 ;
+  m:subfield <marc/book/KANEV9E3/8/1> ;
+  m:subfield <marc/book/KANEV9E3/8/2> ;
+  m:tag "050" .
+
+<marc/book/KANEV9E3/9/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "ML50.L58" .
+
+<marc/book/KANEV9E3/9/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "L4 x, 1974" .
+
+<marc/book/KANEV9E3/9>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 9 ;
+  m:subfield <marc/book/KANEV9E3/9/1> ;
+  m:subfield <marc/book/KANEV9E3/9/2> ;
+  m:tag "090" .
+
+<marc/book/KANEV9E3/10/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Lloyd, Alan" .
+
+<marc/book/KANEV9E3/10>
+  m:ind1 "1" ;
+  m:ind2 " " ;
+  m:position 10 ;
+  m:subfield <marc/book/KANEV9E3/10/1> ;
+  m:tag "100" .
+
+<marc/book/KANEV9E3/11/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Letter for Queen Victoria." .
+
+<marc/book/KANEV9E3/11/2>
+  m:code "s" ;
+  m:position 2 ;
+  m:value "Libretto." .
+
+<marc/book/KANEV9E3/11/3>
+  m:code "l" ;
+  m:position 3 ;
+  m:value "English & French" .
+
+<marc/book/KANEV9E3/11>
+  m:ind1 "1" ;
+  m:ind2 "0" ;
+  m:position 11 ;
+  m:subfield <marc/book/KANEV9E3/11/1> ;
+  m:subfield <marc/book/KANEV9E3/11/2> ;
+  m:subfield <marc/book/KANEV9E3/11/3> ;
+  m:tag "240" .
+
+<marc/book/KANEV9E3/12/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "A letter for Queen Victoria :" .
+
+<marc/book/KANEV9E3/12/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "an opera in four acts /" .
+
+<marc/book/KANEV9E3/12/3>
+  m:code "c" ;
+  m:position 3 ;
+  m:value "written and directed by Robert Wilson ; music for string quartet, contralto, and flute by Alan Lloyd." .
+
+<marc/book/KANEV9E3/12>
+  m:ind1 "1" ;
+  m:ind2 "2" ;
+  m:position 12 ;
+  m:subfield <marc/book/KANEV9E3/12/1> ;
+  m:subfield <marc/book/KANEV9E3/12/2> ;
+  m:subfield <marc/book/KANEV9E3/12/3> ;
+  m:tag "245" .
+
+<marc/book/KANEV9E3/13/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Paris :" .
+
+<marc/book/KANEV9E3/13/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "I.M.D. ;" .
+
+<marc/book/KANEV9E3/13/3>
+  m:code "c" ;
+  m:position 3 ;
+  m:value "1974." .
+
+<marc/book/KANEV9E3/13>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 13 ;
+  m:subfield <marc/book/KANEV9E3/13/1> ;
+  m:subfield <marc/book/KANEV9E3/13/2> ;
+  m:subfield <marc/book/KANEV9E3/13/3> ;
+  m:tag "260" .
+
+<marc/book/KANEV9E3/14/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "152 p. ;" .
+
+<marc/book/KANEV9E3/14/2>
+  m:code "c" ;
+  m:position 2 ;
+  m:value "20 cm." .
+
+<marc/book/KANEV9E3/14>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 14 ;
+  m:subfield <marc/book/KANEV9E3/14/1> ;
+  m:subfield <marc/book/KANEV9E3/14/2> ;
+  m:tag "300" .
+
+<marc/book/KANEV9E3/15/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Operas" .
+
+<marc/book/KANEV9E3/15/2>
+  m:code "v" ;
+  m:position 2 ;
+  m:value "Librettos" .
+
+<marc/book/KANEV9E3/15>
+  m:ind1 " " ;
+  m:ind2 "0" ;
+  m:position 15 ;
+  m:subfield <marc/book/KANEV9E3/15/1> ;
+  m:subfield <marc/book/KANEV9E3/15/2> ;
+  m:tag "650" .
+
+<marc/book/KANEV9E3/16/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Wilson, Robert," .
+
+<marc/book/KANEV9E3/16/2>
+  m:code "d" ;
+  m:position 2 ;
+  m:value "1941-" .
+
+<marc/book/KANEV9E3/16/3>
+  m:code "t" ;
+  m:position 3 ;
+  m:value "Letter for Queen Victoria." .
+
+<marc/book/KANEV9E3/16>
+  m:ind1 "1" ;
+  m:ind2 "2" ;
+  m:position 16 ;
+  m:subfield <marc/book/KANEV9E3/16/1> ;
+  m:subfield <marc/book/KANEV9E3/16/2> ;
+  m:subfield <marc/book/KANEV9E3/16/3> ;
+  m:tag "700" .
+
+<marc/book/KANEV9E3/17/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Wilson, Robert" .
+
+<marc/book/KANEV9E3/17>
+  m:ind1 "1" ;
+  m:ind2 " " ;
+  m:position 17 ;
+  m:subfield <marc/book/KANEV9E3/17/1> ;
+  m:tag "700" .
+
+<marc/book/KANEV9E3/18/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "001584612" .
+
+<marc/book/KANEV9E3/18>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 18 ;
+  m:subfield <marc/book/KANEV9E3/18/1> ;
+  m:tag "900" .
+
+<marc/book/KANEV9E3/19/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "AHK0704" .
+
+<marc/book/KANEV9E3/19>
+  m:ind1 "4" ;
+  m:ind2 " " ;
+  m:position 19 ;
+  m:subfield <marc/book/KANEV9E3/19/1> ;
+  m:tag "901" .
+
+<marc/book/KANEV9E3/20/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "MHAHK07044HU" .
+
+<marc/book/KANEV9E3/20>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 20 ;
+  m:subfield <marc/book/KANEV9E3/20/1> ;
+  m:tag "903" .
+
+<marc/book/KANEV9E3/21/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "ML^0050" .
+
+<marc/book/KANEV9E3/21>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 21 ;
+  m:subfield <marc/book/KANEV9E3/21/1> ;
+  m:tag "905" .
+
+<marc/book/KANEV9E3/22/1>
+  m:code "b" ;
+  m:position 1 ;
+  m:value "2022-11-29" .
+
+<marc/book/KANEV9E3/22/2>
+  m:code "c" ;
+  m:position 2 ;
+  m:value "WorldCat record encoding level change" .
+
+<marc/book/KANEV9E3/22>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 22 ;
+  m:subfield <marc/book/KANEV9E3/22/1> ;
+  m:subfield <marc/book/KANEV9E3/22/2> ;
+  m:tag "991" .
+
+<marc/book/KANEV9E3/23/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "NO-OVERLAY" .
+
+<marc/book/KANEV9E3/23>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 23 ;
+  m:subfield <marc/book/KANEV9E3/23/1> ;
+  m:tag "998" .
+
+<marc/book/KANEV9E3/24/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "KANEV9E3" .
+
+<marc/book/KANEV9E3/24/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "lloyd / a letter for queen victoria" .
+
+<marc/book/KANEV9E3/24/3>
+  m:code "c" ;
+  m:position 3 ;
+  m:value "title-author" .
+
+<marc/book/KANEV9E3/24/4>
+  m:code "d" ;
+  m:position 4 ;
+  m:value "harvard" .
+
+<marc/book/KANEV9E3/24>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 24 ;
+  m:subfield <marc/book/KANEV9E3/24/1> ;
+  m:subfield <marc/book/KANEV9E3/24/2> ;
+  m:subfield <marc/book/KANEV9E3/24/3> ;
+  m:subfield <marc/book/KANEV9E3/24/4> ;
+  m:tag "999" .
+
+<marc/book/KANEV9E3>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/KANEV9E3.xml> ;
+  m:field <marc/book/KANEV9E3/10> ;
+  m:field <marc/book/KANEV9E3/11> ;
+  m:field <marc/book/KANEV9E3/12> ;
+  m:field <marc/book/KANEV9E3/13> ;
+  m:field <marc/book/KANEV9E3/14> ;
+  m:field <marc/book/KANEV9E3/15> ;
+  m:field <marc/book/KANEV9E3/16> ;
+  m:field <marc/book/KANEV9E3/17> ;
+  m:field <marc/book/KANEV9E3/18> ;
+  m:field <marc/book/KANEV9E3/19> ;
+  m:field <marc/book/KANEV9E3/1> ;
+  m:field <marc/book/KANEV9E3/20> ;
+  m:field <marc/book/KANEV9E3/21> ;
+  m:field <marc/book/KANEV9E3/22> ;
+  m:field <marc/book/KANEV9E3/23> ;
+  m:field <marc/book/KANEV9E3/24> ;
+  m:field <marc/book/KANEV9E3/2> ;
+  m:field <marc/book/KANEV9E3/3> ;
+  m:field <marc/book/KANEV9E3/4> ;
+  m:field <marc/book/KANEV9E3/5> ;
+  m:field <marc/book/KANEV9E3/6> ;
+  m:field <marc/book/KANEV9E3/7> ;
+  m:field <marc/book/KANEV9E3/8> ;
+  m:field <marc/book/KANEV9E3/9> ;
+  m:key "KANEV9E3" ;
+  m:track "book" .
+
+<marc/book/KZSBDEB8/1>
+  m:position 1 ;
+  m:tag "LDR" ;
+  m:value "00921cam a2200169Ia 4500" .
+
+<marc/book/KZSBDEB8/2>
+  m:position 2 ;
+  m:tag "008" .
+
+<marc/book/KZSBDEB8/3/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "GSEM" .
+
+<marc/book/KZSBDEB8/3>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 3 ;
+  m:subfield <marc/book/KZSBDEB8/3/1> ;
+  m:tag "049" .
+
+<marc/book/KZSBDEB8/4/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "N7433.4.D442" .
+
+<marc/book/KZSBDEB8/4/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "A7 2006" .
+
+<marc/book/KZSBDEB8/4>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 4 ;
+  m:subfield <marc/book/KZSBDEB8/4/1> ;
+  m:subfield <marc/book/KZSBDEB8/4/2> ;
+  m:tag "090" .
+
+<marc/book/KZSBDEB8/5/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Hoop, Harmen de, " .
+
+<marc/book/KZSBDEB8/5/2>
+  m:code "d" ;
+  m:position 2 ;
+  m:value " 1959- " .
+
+<marc/book/KZSBDEB8/5/3>
+  m:code "e" ;
+  m:position 3 ;
+  m:value " author, " .
+
+<marc/book/KZSBDEB8/5/4>
+  m:code "e" ;
+  m:position 4 ;
+  m:value " artist." .
+
+<marc/book/KZSBDEB8/5>
+  m:ind1 "1" ;
+  m:ind2 " " ;
+  m:position 5 ;
+  m:subfield <marc/book/KZSBDEB8/5/1> ;
+  m:subfield <marc/book/KZSBDEB8/5/2> ;
+  m:subfield <marc/book/KZSBDEB8/5/3> ;
+  m:subfield <marc/book/KZSBDEB8/5/4> ;
+  m:tag "100" .
+
+<marc/book/KZSBDEB8/6/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Archer." .
+
+<marc/book/KZSBDEB8/6>
+  m:ind1 "1" ;
+  m:ind2 "0" ;
+  m:position 6 ;
+  m:subfield <marc/book/KZSBDEB8/6/1> ;
+  m:tag "245" .
+
+<marc/book/KZSBDEB8/7/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Rotterdam, Netherlands:" .
+
+<marc/book/KZSBDEB8/7/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "H. de Hoop," .
+
+<marc/book/KZSBDEB8/7/3>
+  m:code "c" ;
+  m:position 3 ;
+  m:value "c2006." .
+
+<marc/book/KZSBDEB8/7>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 7 ;
+  m:subfield <marc/book/KZSBDEB8/7/1> ;
+  m:subfield <marc/book/KZSBDEB8/7/2> ;
+  m:subfield <marc/book/KZSBDEB8/7/3> ;
+  m:tag "260" .
+
+<marc/book/KZSBDEB8/8/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "1 v. (unpaged) :" .
+
+<marc/book/KZSBDEB8/8/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "ill. ;" .
+
+<marc/book/KZSBDEB8/8/3>
+  m:code "c" ;
+  m:position 3 ;
+  m:value "21 x 21 cm." .
+
+<marc/book/KZSBDEB8/8>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 8 ;
+  m:subfield <marc/book/KZSBDEB8/8/1> ;
+  m:subfield <marc/book/KZSBDEB8/8/2> ;
+  m:subfield <marc/book/KZSBDEB8/8/3> ;
+  m:tag "300" .
+
+<marc/book/KZSBDEB8/9/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "\"In establishing shots and close-up views, a series of daytime photographs show a generic European housing complex. Signs of life like laundry lines with fresh wash appear, even though not a single soul makes an appearance. The stillness edges towards unquietness through signs of a military presence in mini-fleet of camouflaged jeeps and trucks as well as flowers lain in memorial before a statue of an archer.\" Printed Matter." .
+
+<marc/book/KZSBDEB8/9>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 9 ;
+  m:subfield <marc/book/KZSBDEB8/9/1> ;
+  m:tag "500" .
+
+<marc/book/KZSBDEB8/10/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Cover title." .
+
+<marc/book/KZSBDEB8/10>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 10 ;
+  m:subfield <marc/book/KZSBDEB8/10/1> ;
+  m:tag "500" .
+
+<marc/book/KZSBDEB8/11/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Artists' books." .
+
+<marc/book/KZSBDEB8/11>
+  m:ind1 " " ;
+  m:ind2 "0" ;
+  m:position 11 ;
+  m:subfield <marc/book/KZSBDEB8/11/1> ;
+  m:tag "650" .
+
+<marc/book/KZSBDEB8/12/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "De Hoop, Harmen." .
+
+<marc/book/KZSBDEB8/12>
+  m:ind1 "1" ;
+  m:ind2 "0" ;
+  m:position 12 ;
+  m:subfield <marc/book/KZSBDEB8/12/1> ;
+  m:tag "600" .
+
+<marc/book/KZSBDEB8/13/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Artists' books." .
+
+<marc/book/KZSBDEB8/13/2>
+  m:code "2" ;
+  m:position 2 ;
+  m:value "aat.  " .
+
+<marc/book/KZSBDEB8/13>
+  m:ind1 " " ;
+  m:ind2 "7" ;
+  m:position 13 ;
+  m:subfield <marc/book/KZSBDEB8/13/1> ;
+  m:subfield <marc/book/KZSBDEB8/13/2> ;
+  m:tag "655" .
+
+<marc/book/KZSBDEB8/14/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "KZSBDEB8" .
+
+<marc/book/KZSBDEB8/14/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "hoop / archer" .
+
+<marc/book/KZSBDEB8/14/3>
+  m:code "c" ;
+  m:position 3 ;
+  m:value "title-author" .
+
+<marc/book/KZSBDEB8/14/4>
+  m:code "d" ;
+  m:position 4 ;
+  m:value "scad" .
+
+<marc/book/KZSBDEB8/14>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 14 ;
+  m:subfield <marc/book/KZSBDEB8/14/1> ;
+  m:subfield <marc/book/KZSBDEB8/14/2> ;
+  m:subfield <marc/book/KZSBDEB8/14/3> ;
+  m:subfield <marc/book/KZSBDEB8/14/4> ;
+  m:tag "999" .
+
+<marc/book/KZSBDEB8>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/KZSBDEB8.xml> ;
+  m:field <marc/book/KZSBDEB8/10> ;
+  m:field <marc/book/KZSBDEB8/11> ;
+  m:field <marc/book/KZSBDEB8/12> ;
+  m:field <marc/book/KZSBDEB8/13> ;
+  m:field <marc/book/KZSBDEB8/14> ;
+  m:field <marc/book/KZSBDEB8/1> ;
+  m:field <marc/book/KZSBDEB8/2> ;
+  m:field <marc/book/KZSBDEB8/3> ;
+  m:field <marc/book/KZSBDEB8/4> ;
+  m:field <marc/book/KZSBDEB8/5> ;
+  m:field <marc/book/KZSBDEB8/6> ;
+  m:field <marc/book/KZSBDEB8/7> ;
+  m:field <marc/book/KZSBDEB8/8> ;
+  m:field <marc/book/KZSBDEB8/9> ;
+  m:key "KZSBDEB8" ;
+  m:track "book" .
+
+<marc/book/PZ4IWSGW/1>
+  m:position 1 ;
+  m:tag "LDR" ;
+  m:value "01795cam a2200313La 4500" .
+
+<marc/book/PZ4IWSGW/2>
+  m:position 2 ;
+  m:tag "001" ;
+  m:value "ocn155640694" .
+
+<marc/book/PZ4IWSGW/3>
+  m:position 3 ;
+  m:tag "003" ;
+  m:value "OCoLC" .
+
+<marc/book/PZ4IWSGW/4>
+  m:position 4 ;
+  m:tag "005" ;
+  m:value "20080716034429.0" .
+
+<marc/book/PZ4IWSGW/5>
+  m:position 5 ;
+  m:tag "008" ;
+  m:value "011105s2001    at a     c    000 0 eng d" .
+
+<marc/book/PZ4IWSGW/6/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "(OCoLC)155640694" .
+
+<marc/book/PZ4IWSGW/6>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 6 ;
+  m:subfield <marc/book/PZ4IWSGW/6/1> ;
+  m:tag "035" .
+
+<marc/book/PZ4IWSGW/7/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Nz" .
+
+<marc/book/PZ4IWSGW/7/2>
+  m:code "c" ;
+  m:position 2 ;
+  m:value "NZAUC" .
+
+<marc/book/PZ4IWSGW/7/3>
+  m:code "d" ;
+  m:position 3 ;
+  m:value "OCLCG" .
+
+<marc/book/PZ4IWSGW/7/4>
+  m:code "d" ;
+  m:position 4 ;
+  m:value "GSE" .
+
+<marc/book/PZ4IWSGW/7>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 7 ;
+  m:subfield <marc/book/PZ4IWSGW/7/1> ;
+  m:subfield <marc/book/PZ4IWSGW/7/2> ;
+  m:subfield <marc/book/PZ4IWSGW/7/3> ;
+  m:subfield <marc/book/PZ4IWSGW/7/4> ;
+  m:tag "040" .
+
+<marc/book/PZ4IWSGW/8/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "u-at-vi" .
+
+<marc/book/PZ4IWSGW/8>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 8 ;
+  m:subfield <marc/book/PZ4IWSGW/8/1> ;
+  m:tag "043" .
+
+<marc/book/PZ4IWSGW/9/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "GSEM" .
+
+<marc/book/PZ4IWSGW/9>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 9 ;
+  m:subfield <marc/book/PZ4IWSGW/9/1> ;
+  m:tag "049" .
+
+<marc/book/PZ4IWSGW/10/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "N 7433.4 .C77 A6 2001" .
+
+<marc/book/PZ4IWSGW/10>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 10 ;
+  m:subfield <marc/book/PZ4IWSGW/10/1> ;
+  m:tag "090" .
+
+<marc/book/PZ4IWSGW/11/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Cruz, Juan," .
+
+<marc/book/PZ4IWSGW/11/2>
+  m:code "d" ;
+  m:position 2 ;
+  m:value "1970-" .
+
+<marc/book/PZ4IWSGW/11>
+  m:ind1 "1" ;
+  m:ind2 " " ;
+  m:position 11 ;
+  m:subfield <marc/book/PZ4IWSGW/11/1> ;
+  m:subfield <marc/book/PZ4IWSGW/11/2> ;
+  m:tag "100" .
+
+<marc/book/PZ4IWSGW/12/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Juan Cruz :" .
+
+<marc/book/PZ4IWSGW/12/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "application for planning permit, proposal to build a metaphor /" .
+
+<marc/book/PZ4IWSGW/12/3>
+  m:code "c" ;
+  m:position 3 ;
+  m:value "[curator, Juliana Engberg ; essay by Alexia Defert]." .
+
+<marc/book/PZ4IWSGW/12>
+  m:ind1 "1" ;
+  m:ind2 "0" ;
+  m:position 12 ;
+  m:subfield <marc/book/PZ4IWSGW/12/1> ;
+  m:subfield <marc/book/PZ4IWSGW/12/2> ;
+  m:subfield <marc/book/PZ4IWSGW/12/3> ;
+  m:tag "245" .
+
+<marc/book/PZ4IWSGW/13/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Application for planning permit, proposal to build a metaphor." .
+
+<marc/book/PZ4IWSGW/13>
+  m:ind1 "3" ;
+  m:ind2 "0" ;
+  m:position 13 ;
+  m:subfield <marc/book/PZ4IWSGW/13/1> ;
+  m:tag "246" .
+
+<marc/book/PZ4IWSGW/14/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Humid, Tacita Dean, Christine Borland, Juan Cruz, Marie-Ange Guilleminot, Jean-Jacques Rullier, Narelle Jubelin with Marcos Corrales Lantero, Sonya Hanney & Adam Dade." .
+
+<marc/book/PZ4IWSGW/14>
+  m:ind1 "3" ;
+  m:ind2 "4" ;
+  m:position 14 ;
+  m:subfield <marc/book/PZ4IWSGW/14/1> ;
+  m:tag "246" .
+
+<marc/book/PZ4IWSGW/15/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Melbourne, Vic. :" .
+
+<marc/book/PZ4IWSGW/15/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "Melbourne Festival," .
+
+<marc/book/PZ4IWSGW/15/3>
+  m:code "c" ;
+  m:position 3 ;
+  m:value "[2001]." .
+
+<marc/book/PZ4IWSGW/15>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 15 ;
+  m:subfield <marc/book/PZ4IWSGW/15/1> ;
+  m:subfield <marc/book/PZ4IWSGW/15/2> ;
+  m:subfield <marc/book/PZ4IWSGW/15/3> ;
+  m:tag "260" .
+
+<marc/book/PZ4IWSGW/16/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "10 unnumbered pages : " .
+
+<marc/book/PZ4IWSGW/16/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value " color illustrations ; " .
+
+<marc/book/PZ4IWSGW/16/3>
+  m:code "c" ;
+  m:position 3 ;
+  m:value " 22 cm." .
+
+<marc/book/PZ4IWSGW/16>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 16 ;
+  m:subfield <marc/book/PZ4IWSGW/16/1> ;
+  m:subfield <marc/book/PZ4IWSGW/16/2> ;
+  m:subfield <marc/book/PZ4IWSGW/16/3> ;
+  m:tag "300" .
+
+<marc/book/PZ4IWSGW/17/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "\"Published by the Melbourne Festival to coincide with the exhibition of Juan Cruz : application for planning permit, proposal to build a metaphor in various sites around the City of Melbourne, Australia 12 October - 3 November 2001\"--Colophon." .
+
+<marc/book/PZ4IWSGW/17>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 17 ;
+  m:subfield <marc/book/PZ4IWSGW/17/1> ;
+  m:tag "500" .
+
+<marc/book/PZ4IWSGW/18/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "\"Published on the occasion of Juan Cruz : application for planning permit, proposal to build a metaphor, Melbourne Festival Australia 11 October - 3 November 2001\"--P [2] of cover." .
+
+<marc/book/PZ4IWSGW/18>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 18 ;
+  m:subfield <marc/book/PZ4IWSGW/18/1> ;
+  m:tag "500" .
+
+<marc/book/PZ4IWSGW/19/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Cover title: Humid, Tacita Dean, Christine Borland, Juan Cruz, Marie-Ange Guilleminot, Jean-Jacques Rullier, Narelle Jubelin with Marcos Corrales Lantero, Sonya Hanney & Adam Dade." .
+
+<marc/book/PZ4IWSGW/19>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 19 ;
+  m:subfield <marc/book/PZ4IWSGW/19/1> ;
+  m:tag "500" .
+
+<marc/book/PZ4IWSGW/20/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Includes bibliographical references (page [8])." .
+
+<marc/book/PZ4IWSGW/20>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 20 ;
+  m:subfield <marc/book/PZ4IWSGW/20/1> ;
+  m:tag "504" .
+
+<marc/book/PZ4IWSGW/21/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Cruz, Juan," .
+
+<marc/book/PZ4IWSGW/21/2>
+  m:code "d" ;
+  m:position 2 ;
+  m:value "1970-" .
+
+<marc/book/PZ4IWSGW/21/3>
+  m:code "v" ;
+  m:position 3 ;
+  m:value "Exhibitions." .
+
+<marc/book/PZ4IWSGW/21>
+  m:ind1 "1" ;
+  m:ind2 "0" ;
+  m:position 21 ;
+  m:subfield <marc/book/PZ4IWSGW/21/1> ;
+  m:subfield <marc/book/PZ4IWSGW/21/2> ;
+  m:subfield <marc/book/PZ4IWSGW/21/3> ;
+  m:tag "600" .
+
+<marc/book/PZ4IWSGW/22/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Artists' books." .
+
+<marc/book/PZ4IWSGW/22>
+  m:ind1 " " ;
+  m:ind2 "0" ;
+  m:position 22 ;
+  m:subfield <marc/book/PZ4IWSGW/22/1> ;
+  m:tag "650" .
+
+<marc/book/PZ4IWSGW/23/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Defert, Alexia." .
+
+<marc/book/PZ4IWSGW/23>
+  m:ind1 "1" ;
+  m:ind2 " " ;
+  m:position 23 ;
+  m:subfield <marc/book/PZ4IWSGW/23/1> ;
+  m:tag "700" .
+
+<marc/book/PZ4IWSGW/24/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Engberg, Juliana." .
+
+<marc/book/PZ4IWSGW/24>
+  m:ind1 "1" ;
+  m:ind2 " " ;
+  m:position 24 ;
+  m:subfield <marc/book/PZ4IWSGW/24/1> ;
+  m:tag "700" .
+
+<marc/book/PZ4IWSGW/25/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Melbourne Festival" .
+
+<marc/book/PZ4IWSGW/25/2>
+  m:code "d" ;
+  m:position 2 ;
+  m:value "(2001)" .
+
+<marc/book/PZ4IWSGW/25>
+  m:ind1 "2" ;
+  m:ind2 " " ;
+  m:position 25 ;
+  m:subfield <marc/book/PZ4IWSGW/25/1> ;
+  m:subfield <marc/book/PZ4IWSGW/25/2> ;
+  m:tag "711" .
+
+<marc/book/PZ4IWSGW/26/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "PZ4IWSGW" .
+
+<marc/book/PZ4IWSGW/26/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "engberg / juan cruz" .
+
+<marc/book/PZ4IWSGW/26/3>
+  m:code "c" ;
+  m:position 3 ;
+  m:value "title-author" .
+
+<marc/book/PZ4IWSGW/26/4>
+  m:code "d" ;
+  m:position 4 ;
+  m:value "scad" .
+
+<marc/book/PZ4IWSGW/26>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 26 ;
+  m:subfield <marc/book/PZ4IWSGW/26/1> ;
+  m:subfield <marc/book/PZ4IWSGW/26/2> ;
+  m:subfield <marc/book/PZ4IWSGW/26/3> ;
+  m:subfield <marc/book/PZ4IWSGW/26/4> ;
+  m:tag "999" .
+
+<marc/book/PZ4IWSGW>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/PZ4IWSGW.xml> ;
+  m:field <marc/book/PZ4IWSGW/10> ;
+  m:field <marc/book/PZ4IWSGW/11> ;
+  m:field <marc/book/PZ4IWSGW/12> ;
+  m:field <marc/book/PZ4IWSGW/13> ;
+  m:field <marc/book/PZ4IWSGW/14> ;
+  m:field <marc/book/PZ4IWSGW/15> ;
+  m:field <marc/book/PZ4IWSGW/16> ;
+  m:field <marc/book/PZ4IWSGW/17> ;
+  m:field <marc/book/PZ4IWSGW/18> ;
+  m:field <marc/book/PZ4IWSGW/19> ;
+  m:field <marc/book/PZ4IWSGW/1> ;
+  m:field <marc/book/PZ4IWSGW/20> ;
+  m:field <marc/book/PZ4IWSGW/21> ;
+  m:field <marc/book/PZ4IWSGW/22> ;
+  m:field <marc/book/PZ4IWSGW/23> ;
+  m:field <marc/book/PZ4IWSGW/24> ;
+  m:field <marc/book/PZ4IWSGW/25> ;
+  m:field <marc/book/PZ4IWSGW/26> ;
+  m:field <marc/book/PZ4IWSGW/2> ;
+  m:field <marc/book/PZ4IWSGW/3> ;
+  m:field <marc/book/PZ4IWSGW/4> ;
+  m:field <marc/book/PZ4IWSGW/5> ;
+  m:field <marc/book/PZ4IWSGW/6> ;
+  m:field <marc/book/PZ4IWSGW/7> ;
+  m:field <marc/book/PZ4IWSGW/8> ;
+  m:field <marc/book/PZ4IWSGW/9> ;
+  m:key "PZ4IWSGW" ;
+  m:track "book" .
+
+<marc/book/VXNVTIX9/1>
+  m:position 1 ;
+  m:tag "LDR" ;
+  m:value "00406    a2200085   4500" .
+
+<marc/book/VXNVTIX9/2/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "various" .
+
+<marc/book/VXNVTIX9/2/2>
+  m:code "e" ;
+  m:position 2 ;
+  m:value "Artists" .
+
+<marc/book/VXNVTIX9/2>
+  m:ind1 "1" ;
+  m:ind2 " " ;
+  m:position 2 ;
+  m:subfield <marc/book/VXNVTIX9/2/1> ;
+  m:subfield <marc/book/VXNVTIX9/2/2> ;
+  m:tag "100" .
+
+<marc/book/VXNVTIX9/3/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Random Time" .
+
+<marc/book/VXNVTIX9/3>
+  m:ind1 "1" ;
+  m:ind2 "0" ;
+  m:position 3 ;
+  m:subfield <marc/book/VXNVTIX9/3/1> ;
+  m:tag "245" .
+
+<marc/book/VXNVTIX9/4/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Rochester, NY" .
+
+<marc/book/VXNVTIX9/4/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "Visual Studies Workshop" .
+
+<marc/book/VXNVTIX9/4/3>
+  m:code "c" ;
+  m:position 3 ;
+  m:value "c.1989" .
+
+<marc/book/VXNVTIX9/4>
+  m:ind1 " " ;
+  m:ind2 "1" ;
+  m:position 4 ;
+  m:subfield <marc/book/VXNVTIX9/4/1> ;
+  m:subfield <marc/book/VXNVTIX9/4/2> ;
+  m:subfield <marc/book/VXNVTIX9/4/3> ;
+  m:tag "264" .
+
+<marc/book/VXNVTIX9/5/1>
+  m:code "b" ;
+  m:position 1 ;
+  m:value "letterpress, xerox" .
+
+<marc/book/VXNVTIX9/5/2>
+  m:code "c" ;
+  m:position 2 ;
+  m:value "6.5 x 10\"" .
+
+<marc/book/VXNVTIX9/5>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 5 ;
+  m:subfield <marc/book/VXNVTIX9/5/1> ;
+  m:subfield <marc/book/VXNVTIX9/5/2> ;
+  m:tag "300" .
+
+<marc/book/VXNVTIX9/6/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Loose pages folded into letterpress cover - collage compositions with some tape and string. Contributors Emily Dahlgren, Michael Kreiser, James Prez, and Elisa Sharpe; instructor Clifton Meador" .
+
+<marc/book/VXNVTIX9/6>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 6 ;
+  m:subfield <marc/book/VXNVTIX9/6/1> ;
+  m:tag "520" .
+
+<marc/book/VXNVTIX9/7/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "VXNVTIX9" .
+
+<marc/book/VXNVTIX9/7/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "meador / random time" .
+
+<marc/book/VXNVTIX9/7/3>
+  m:code "c" ;
+  m:position 3 ;
+  m:value "title-author" .
+
+<marc/book/VXNVTIX9/7/4>
+  m:code "d" ;
+  m:position 4 ;
+  m:value "ehive" .
+
+<marc/book/VXNVTIX9/7>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 7 ;
+  m:subfield <marc/book/VXNVTIX9/7/1> ;
+  m:subfield <marc/book/VXNVTIX9/7/2> ;
+  m:subfield <marc/book/VXNVTIX9/7/3> ;
+  m:subfield <marc/book/VXNVTIX9/7/4> ;
+  m:tag "999" .
+
+<marc/book/VXNVTIX9>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/VXNVTIX9.xml> ;
+  m:field <marc/book/VXNVTIX9/1> ;
+  m:field <marc/book/VXNVTIX9/2> ;
+  m:field <marc/book/VXNVTIX9/3> ;
+  m:field <marc/book/VXNVTIX9/4> ;
+  m:field <marc/book/VXNVTIX9/5> ;
+  m:field <marc/book/VXNVTIX9/6> ;
+  m:field <marc/book/VXNVTIX9/7> ;
+  m:key "VXNVTIX9" ;
+  m:track "book" .
+
+<marc/book/YZCJLKCJ/1>
+  m:position 1 ;
+  m:tag "LDR" ;
+  m:value "00909nam a22002772c 4500" .
+
+<marc/book/YZCJLKCJ/2>
+  m:position 2 ;
+  m:tag "001" ;
+  m:value "1747487856" .
+
+<marc/book/YZCJLKCJ/3>
+  m:position 3 ;
+  m:tag "003" ;
+  m:value "DE-627" .
+
+<marc/book/YZCJLKCJ/4>
+  m:position 4 ;
+  m:tag "005" ;
+  m:value "20210205104147.0" .
+
+<marc/book/YZCJLKCJ/5>
+  m:position 5 ;
+  m:tag "007" ;
+  m:value "tu" .
+
+<marc/book/YZCJLKCJ/6>
+  m:position 6 ;
+  m:tag "008" ;
+  m:value "210205s1995    xx |||||      00| ||und c" .
+
+<marc/book/YZCJLKCJ/7/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "(DE-627)1747487856" .
+
+<marc/book/YZCJLKCJ/7>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 7 ;
+  m:subfield <marc/book/YZCJLKCJ/7/1> ;
+  m:tag "035" .
+
+<marc/book/YZCJLKCJ/8/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "(DE-599)KXP1747487856" .
+
+<marc/book/YZCJLKCJ/8>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 8 ;
+  m:subfield <marc/book/YZCJLKCJ/8/1> ;
+  m:tag "035" .
+
+<marc/book/YZCJLKCJ/9/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "DE-627" .
+
+<marc/book/YZCJLKCJ/9/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "ger" .
+
+<marc/book/YZCJLKCJ/9/3>
+  m:code "c" ;
+  m:position 3 ;
+  m:value "DE-627" .
+
+<marc/book/YZCJLKCJ/9/4>
+  m:code "e" ;
+  m:position 4 ;
+  m:value "rakwb" .
+
+<marc/book/YZCJLKCJ/9>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 9 ;
+  m:subfield <marc/book/YZCJLKCJ/9/1> ;
+  m:subfield <marc/book/YZCJLKCJ/9/2> ;
+  m:subfield <marc/book/YZCJLKCJ/9/3> ;
+  m:subfield <marc/book/YZCJLKCJ/9/4> ;
+  m:tag "040" .
+
+<marc/book/YZCJLKCJ/10/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Ono, Yoko" .
+
+<marc/book/YZCJLKCJ/10/2>
+  m:code "4" ;
+  m:position 2 ;
+  m:value "aut" .
+
+<marc/book/YZCJLKCJ/10>
+  m:ind1 "1" ;
+  m:ind2 " " ;
+  m:position 10 ;
+  m:subfield <marc/book/YZCJLKCJ/10/1> ;
+  m:subfield <marc/book/YZCJLKCJ/10/2> ;
+  m:tag "100" .
+
+<marc/book/YZCJLKCJ/11/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Pennyviews" .
+
+<marc/book/YZCJLKCJ/11/2>
+  m:code "c" ;
+  m:position 2 ;
+  m:value "By Yoko Ono" .
+
+<marc/book/YZCJLKCJ/11>
+  m:ind1 "1" ;
+  m:ind2 "0" ;
+  m:position 11 ;
+  m:subfield <marc/book/YZCJLKCJ/11/1> ;
+  m:subfield <marc/book/YZCJLKCJ/11/2> ;
+  m:tag "245" .
+
+<marc/book/YZCJLKCJ/12/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "[Isla Vista]" .
+
+<marc/book/YZCJLKCJ/12/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "Turkey Press" .
+
+<marc/book/YZCJLKCJ/12/3>
+  m:code "c" ;
+  m:position 3 ;
+  m:value "1995" .
+
+<marc/book/YZCJLKCJ/12>
+  m:ind1 " " ;
+  m:ind2 "1" ;
+  m:position 12 ;
+  m:subfield <marc/book/YZCJLKCJ/12/1> ;
+  m:subfield <marc/book/YZCJLKCJ/12/2> ;
+  m:subfield <marc/book/YZCJLKCJ/12/3> ;
+  m:tag "264" .
+
+<marc/book/YZCJLKCJ/13/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "[52] Bl." .
+
+<marc/book/YZCJLKCJ/13/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "nur Ill." .
+
+<marc/book/YZCJLKCJ/13/3>
+  m:code "c" ;
+  m:position 3 ;
+  m:value "geh. ; 11,2 x 18,2 cm" .
+
+<marc/book/YZCJLKCJ/13>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 13 ;
+  m:subfield <marc/book/YZCJLKCJ/13/1> ;
+  m:subfield <marc/book/YZCJLKCJ/13/2> ;
+  m:subfield <marc/book/YZCJLKCJ/13/3> ;
+  m:tag "300" .
+
+<marc/book/YZCJLKCJ/14/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Text" .
+
+<marc/book/YZCJLKCJ/14/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "txt" .
+
+<marc/book/YZCJLKCJ/14/3>
+  m:code "2" ;
+  m:position 3 ;
+  m:value "rdacontent" .
+
+<marc/book/YZCJLKCJ/14>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 14 ;
+  m:subfield <marc/book/YZCJLKCJ/14/1> ;
+  m:subfield <marc/book/YZCJLKCJ/14/2> ;
+  m:subfield <marc/book/YZCJLKCJ/14/3> ;
+  m:tag "336" .
+
+<marc/book/YZCJLKCJ/15/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "ohne Hilfsmittel zu benutzen" .
+
+<marc/book/YZCJLKCJ/15/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "n" .
+
+<marc/book/YZCJLKCJ/15/3>
+  m:code "2" ;
+  m:position 3 ;
+  m:value "rdamedia" .
+
+<marc/book/YZCJLKCJ/15>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 15 ;
+  m:subfield <marc/book/YZCJLKCJ/15/1> ;
+  m:subfield <marc/book/YZCJLKCJ/15/2> ;
+  m:subfield <marc/book/YZCJLKCJ/15/3> ;
+  m:tag "337" .
+
+<marc/book/YZCJLKCJ/16/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Band" .
+
+<marc/book/YZCJLKCJ/16/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "nc" .
+
+<marc/book/YZCJLKCJ/16/3>
+  m:code "2" ;
+  m:position 3 ;
+  m:value "rdacarrier" .
+
+<marc/book/YZCJLKCJ/16>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 16 ;
+  m:subfield <marc/book/YZCJLKCJ/16/1> ;
+  m:subfield <marc/book/YZCJLKCJ/16/2> ;
+  m:subfield <marc/book/YZCJLKCJ/16/3> ;
+  m:tag "338" .
+
+<marc/book/YZCJLKCJ/17/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Edition Reese" .
+
+<marc/book/YZCJLKCJ/17>
+  m:ind1 "0" ;
+  m:ind2 " " ;
+  m:position 17 ;
+  m:subfield <marc/book/YZCJLKCJ/17/1> ;
+  m:tag "490" .
+
+<marc/book/YZCJLKCJ/18/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Nr. 89/125; von d. Künstlerin hs. sign.; gedr. auf braunes Papier mit schwarzen Zwischenseiten, Kakishibu u. Mingei" .
+
+<marc/book/YZCJLKCJ/18>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 18 ;
+  m:subfield <marc/book/YZCJLKCJ/18/1> ;
+  m:tag "500" .
+
+<marc/book/YZCJLKCJ/19/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Ono, Yoko" .
+
+<marc/book/YZCJLKCJ/19/2>
+  m:code "e" ;
+  m:position 2 ;
+  m:value "Ill." .
+
+<marc/book/YZCJLKCJ/19/3>
+  m:code "4" ;
+  m:position 3 ;
+  m:value "ill" .
+
+<marc/book/YZCJLKCJ/19>
+  m:ind1 "1" ;
+  m:ind2 " " ;
+  m:position 19 ;
+  m:subfield <marc/book/YZCJLKCJ/19/1> ;
+  m:subfield <marc/book/YZCJLKCJ/19/2> ;
+  m:subfield <marc/book/YZCJLKCJ/19/3> ;
+  m:tag "700" .
+
+<marc/book/YZCJLKCJ/20/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Ono, Yoko" .
+
+<marc/book/YZCJLKCJ/20/2>
+  m:code "e" ;
+  m:position 2 ;
+  m:value "Typogr." .
+
+<marc/book/YZCJLKCJ/20/3>
+  m:code "4" ;
+  m:position 3 ;
+  m:value "oth" .
+
+<marc/book/YZCJLKCJ/20>
+  m:ind1 "1" ;
+  m:ind2 " " ;
+  m:position 20 ;
+  m:subfield <marc/book/YZCJLKCJ/20/1> ;
+  m:subfield <marc/book/YZCJLKCJ/20/2> ;
+  m:subfield <marc/book/YZCJLKCJ/20/3> ;
+  m:tag "700" .
+
+<marc/book/YZCJLKCJ/21/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "384917980X" .
+
+<marc/book/YZCJLKCJ/21/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "DE-Of2" .
+
+<marc/book/YZCJLKCJ/21/3>
+  m:code "9" ;
+  m:position 3 ;
+  m:value "Of 2" .
+
+<marc/book/YZCJLKCJ/21/4>
+  m:code "c" ;
+  m:position 4 ;
+  m:value "BSZ" .
+
+<marc/book/YZCJLKCJ/21/5>
+  m:code "d" ;
+  m:position 5 ;
+  m:value "b" .
+
+<marc/book/YZCJLKCJ/21/6>
+  m:code "g" ;
+  m:position 6 ;
+  m:value "Kü Ono" .
+
+<marc/book/YZCJLKCJ/21>
+  m:ind1 "0" ;
+  m:ind2 " " ;
+  m:position 21 ;
+  m:subfield <marc/book/YZCJLKCJ/21/1> ;
+  m:subfield <marc/book/YZCJLKCJ/21/2> ;
+  m:subfield <marc/book/YZCJLKCJ/21/3> ;
+  m:subfield <marc/book/YZCJLKCJ/21/4> ;
+  m:subfield <marc/book/YZCJLKCJ/21/5> ;
+  m:subfield <marc/book/YZCJLKCJ/21/6> ;
+  m:tag "924" .
+
+<marc/book/YZCJLKCJ/22/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "BO" .
+
+<marc/book/YZCJLKCJ/22>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 22 ;
+  m:subfield <marc/book/YZCJLKCJ/22/1> ;
+  m:tag "951" .
+
+<marc/book/YZCJLKCJ/23/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "YZCJLKCJ" .
+
+<marc/book/YZCJLKCJ/23/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "ono / pennyviews" .
+
+<marc/book/YZCJLKCJ/23/3>
+  m:code "c" ;
+  m:position 3 ;
+  m:value "title-author" .
+
+<marc/book/YZCJLKCJ/23/4>
+  m:code "d" ;
+  m:position 4 ;
+  m:value "k10plus" .
+
+<marc/book/YZCJLKCJ/23>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 23 ;
+  m:subfield <marc/book/YZCJLKCJ/23/1> ;
+  m:subfield <marc/book/YZCJLKCJ/23/2> ;
+  m:subfield <marc/book/YZCJLKCJ/23/3> ;
+  m:subfield <marc/book/YZCJLKCJ/23/4> ;
+  m:tag "999" .
+
+<marc/book/YZCJLKCJ>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/YZCJLKCJ.xml> ;
+  m:field <marc/book/YZCJLKCJ/10> ;
+  m:field <marc/book/YZCJLKCJ/11> ;
+  m:field <marc/book/YZCJLKCJ/12> ;
+  m:field <marc/book/YZCJLKCJ/13> ;
+  m:field <marc/book/YZCJLKCJ/14> ;
+  m:field <marc/book/YZCJLKCJ/15> ;
+  m:field <marc/book/YZCJLKCJ/16> ;
+  m:field <marc/book/YZCJLKCJ/17> ;
+  m:field <marc/book/YZCJLKCJ/18> ;
+  m:field <marc/book/YZCJLKCJ/19> ;
+  m:field <marc/book/YZCJLKCJ/1> ;
+  m:field <marc/book/YZCJLKCJ/20> ;
+  m:field <marc/book/YZCJLKCJ/21> ;
+  m:field <marc/book/YZCJLKCJ/22> ;
+  m:field <marc/book/YZCJLKCJ/23> ;
+  m:field <marc/book/YZCJLKCJ/2> ;
+  m:field <marc/book/YZCJLKCJ/3> ;
+  m:field <marc/book/YZCJLKCJ/4> ;
+  m:field <marc/book/YZCJLKCJ/5> ;
+  m:field <marc/book/YZCJLKCJ/6> ;
+  m:field <marc/book/YZCJLKCJ/7> ;
+  m:field <marc/book/YZCJLKCJ/8> ;
+  m:field <marc/book/YZCJLKCJ/9> ;
+  m:key "YZCJLKCJ" ;
+  m:track "book" .
+
+<marc/reference/AG8A7N6R/1>
+  m:position 1 ;
+  m:tag "LDR" ;
+  m:value "00000nam a2200000 a 4500" .
+
+<marc/reference/AG8A7N6R/2>
+  m:position 2 ;
+  m:tag "008" ;
+  m:value "260417s1999    ie a                eng d" .
+
+<marc/reference/AG8A7N6R/3/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "(OCoLC)47045851" .
+
+<marc/reference/AG8A7N6R/3>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 3 ;
+  m:subfield <marc/reference/AG8A7N6R/3/1> ;
+  m:tag "035" .
+
+<marc/reference/AG8A7N6R/4/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "eng" .
+
+<marc/reference/AG8A7N6R/4>
+  m:ind1 "0" ;
+  m:ind2 " " ;
+  m:position 4 ;
+  m:subfield <marc/reference/AG8A7N6R/4/1> ;
+  m:tag "041" .
+
+<marc/reference/AG8A7N6R/5/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "5th Wexford artists' book exhibition." .
+
+<marc/reference/AG8A7N6R/5>
+  m:ind1 "0" ;
+  m:ind2 "0" ;
+  m:position 5 ;
+  m:subfield <marc/reference/AG8A7N6R/5/1> ;
+  m:tag "245" .
+
+<marc/reference/AG8A7N6R/6/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Fifth Wexford artists' book exhibition" .
+
+<marc/reference/AG8A7N6R/6>
+  m:ind1 "3" ;
+  m:ind2 " " ;
+  m:position 6 ;
+  m:subfield <marc/reference/AG8A7N6R/6/1> ;
+  m:tag "246" .
+
+<marc/reference/AG8A7N6R/7/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Wexford :" .
+
+<marc/reference/AG8A7N6R/7/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "Wexford Arts Centre," .
+
+<marc/reference/AG8A7N6R/7/3>
+  m:code "c" ;
+  m:position 3 ;
+  m:value "1999." .
+
+<marc/reference/AG8A7N6R/7>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 7 ;
+  m:subfield <marc/reference/AG8A7N6R/7/1> ;
+  m:subfield <marc/reference/AG8A7N6R/7/2> ;
+  m:subfield <marc/reference/AG8A7N6R/7/3> ;
+  m:tag "260" .
+
+<marc/reference/AG8A7N6R/8/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "1 v. (unpaged) :" .
+
+<marc/reference/AG8A7N6R/8/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "ill. ;" .
+
+<marc/reference/AG8A7N6R/8/3>
+  m:code "c" ;
+  m:position 3 ;
+  m:value "11 x 15 cm." .
+
+<marc/reference/AG8A7N6R/8>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 8 ;
+  m:subfield <marc/reference/AG8A7N6R/8/1> ;
+  m:subfield <marc/reference/AG8A7N6R/8/2> ;
+  m:subfield <marc/reference/AG8A7N6R/8/3> ;
+  m:tag "300" .
+
+<marc/reference/AG8A7N6R/9/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "\"Wexford Arts Centre & Sun, Moon & Stars Press present 5th Wexford Artists' Book Exhibition.\"" .
+
+<marc/reference/AG8A7N6R/9>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 9 ;
+  m:subfield <marc/reference/AG8A7N6R/9/1> ;
+  m:tag "500" .
+
+<marc/reference/AG8A7N6R/10/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Exhibition catalog." .
+
+<marc/reference/AG8A7N6R/10>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 10 ;
+  m:subfield <marc/reference/AG8A7N6R/10/1> ;
+  m:tag "500" .
+
+<marc/reference/AG8A7N6R/11/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Artists' books" .
+
+<marc/reference/AG8A7N6R/11/2>
+  m:code "v" ;
+  m:position 2 ;
+  m:value "Exhibitions." .
+
+<marc/reference/AG8A7N6R/11>
+  m:ind1 " " ;
+  m:ind2 "0" ;
+  m:position 11 ;
+  m:subfield <marc/reference/AG8A7N6R/11/1> ;
+  m:subfield <marc/reference/AG8A7N6R/11/2> ;
+  m:tag "650" .
+
+<marc/reference/AG8A7N6R/12/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Wexford Arts Centre." .
+
+<marc/reference/AG8A7N6R/12/2>
+  m:code "0" ;
+  m:position 2 ;
+  m:value "http://id.loc.gov/authorities/names/nb2005016679" .
+
+<marc/reference/AG8A7N6R/12>
+  m:ind1 "2" ;
+  m:ind2 " " ;
+  m:position 12 ;
+  m:subfield <marc/reference/AG8A7N6R/12/1> ;
+  m:subfield <marc/reference/AG8A7N6R/12/2> ;
+  m:tag "710" .
+
+<marc/reference/AG8A7N6R/13/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Sun, Moon & Stars Press." .
+
+<marc/reference/AG8A7N6R/13/2>
+  m:code "0" ;
+  m:position 2 ;
+  m:value "http://id.loc.gov/authorities/names/no2023039807" .
+
+<marc/reference/AG8A7N6R/13>
+  m:ind1 "2" ;
+  m:ind2 " " ;
+  m:position 13 ;
+  m:subfield <marc/reference/AG8A7N6R/13/1> ;
+  m:subfield <marc/reference/AG8A7N6R/13/2> ;
+  m:tag "710" .
+
+<marc/reference/AG8A7N6R/14/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "AG8A7N6R" .
+
+<marc/reference/AG8A7N6R/14/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "47045851" .
+
+<marc/reference/AG8A7N6R/14/3>
+  m:code "c" ;
+  m:position 3 ;
+  m:value "manual" .
+
+<marc/reference/AG8A7N6R/14/4>
+  m:code "d" ;
+  m:position 4 ;
+  m:value "saic" .
+
+<marc/reference/AG8A7N6R/14>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 14 ;
+  m:subfield <marc/reference/AG8A7N6R/14/1> ;
+  m:subfield <marc/reference/AG8A7N6R/14/2> ;
+  m:subfield <marc/reference/AG8A7N6R/14/3> ;
+  m:subfield <marc/reference/AG8A7N6R/14/4> ;
+  m:tag "999" .
+
+<marc/reference/AG8A7N6R>
+  prov:wasDerivedFrom <file/sources/marc/reference-works-marc/AG8A7N6R.xml> ;
+  m:field <marc/reference/AG8A7N6R/10> ;
+  m:field <marc/reference/AG8A7N6R/11> ;
+  m:field <marc/reference/AG8A7N6R/12> ;
+  m:field <marc/reference/AG8A7N6R/13> ;
+  m:field <marc/reference/AG8A7N6R/14> ;
+  m:field <marc/reference/AG8A7N6R/1> ;
+  m:field <marc/reference/AG8A7N6R/2> ;
+  m:field <marc/reference/AG8A7N6R/3> ;
+  m:field <marc/reference/AG8A7N6R/4> ;
+  m:field <marc/reference/AG8A7N6R/5> ;
+  m:field <marc/reference/AG8A7N6R/6> ;
+  m:field <marc/reference/AG8A7N6R/7> ;
+  m:field <marc/reference/AG8A7N6R/8> ;
+  m:field <marc/reference/AG8A7N6R/9> ;
+  m:key "AG8A7N6R" ;
+  m:track "reference" .
+
+<table/agents/1>
+  xyz:agentKey "n86857992" ;
+  xyz:agentUri "http://viaf.org/viaf/13812524" ;
+  xyz:canonicalKey "223XB7SC" ;
+  xyz:label "Ellis, Elsi Vassdal" ;
+  xyz:name "elliselsivassdal" ;
+  xyz:primary "y" ;
+  xyz:roleTerm "author" ;
+  xyz:roleUri "http://id.loc.gov/vocabulary/relators/aut" ;
+  xyz:source "book" ;
+  xyz:tag "zotero" ;
+  xyz:wikidata "Q106308184" ;
+  a t:Agent ;
+  prov:wasDerivedFrom <file/sources/creators/agents.csv> ;
+  t:position 1 .
+
+<table/agents/833>
+  xyz:agentKey "n88034827" ;
+  xyz:agentUri "http://viaf.org/viaf/39578928" ;
+  xyz:canonicalKey "473HHCNJ" ;
+  xyz:label "Glover, Crispin" ;
+  xyz:name "glovercrispin" ;
+  xyz:roleTerm "editor" ;
+  xyz:roleUri "http://id.loc.gov/vocabulary/relators/edt" ;
+  xyz:source "book" ;
+  xyz:tag "zotero" ;
+  xyz:wikidata "Q310060" ;
+  a t:Agent ;
+  prov:wasDerivedFrom <file/sources/creators/agents.csv> ;
+  t:position 833 .
+
+<table/agents/1886>
+  xyz:agentKey "king-susan-e-1947" ;
+  xyz:agentUri "https://dkglab.github.io/ns/artists-books/creator/king-susan-e-1947" ;
+  xyz:canonicalKey "6WP84RXG" ;
+  xyz:label "King, Susan E. 1947-" ;
+  xyz:name "King, Susan E" ;
+  xyz:position "10" ;
+  xyz:source "book" ;
+  xyz:tag "100" ;
+  a t:Agent ;
+  prov:wasDerivedFrom <file/sources/creators/agents.csv> ;
+  t:position 1886 .
+
+<table/agents/5631>
+  xyz:agentKey "molinaro-ursule" ;
+  xyz:agentUri "https://dkglab.github.io/ns/artists-books/creator/molinaro-ursule" ;
+  xyz:canonicalKey "HUWYAGZ2" ;
+  xyz:label "Molinaro, Ursule" ;
+  xyz:name "Molinaro, Ursule" ;
+  xyz:position "9" ;
+  xyz:source "book" ;
+  xyz:tag "100" ;
+  a t:Agent ;
+  prov:wasDerivedFrom <file/sources/creators/agents.csv> ;
+  t:position 5631 .
+
+<table/agents/5632>
+  xyz:agentKey "molinaro-ursule" ;
+  xyz:agentUri "https://dkglab.github.io/ns/artists-books/creator/molinaro-ursule" ;
+  xyz:canonicalKey "HUWYAGZ2" ;
+  xyz:label "Molinaro, Ursule" ;
+  xyz:name "Molinaro, Ursule" ;
+  xyz:position "21" ;
+  xyz:source "book" ;
+  xyz:tag "700" ;
+  a t:Agent ;
+  prov:wasDerivedFrom <file/sources/creators/agents.csv> ;
+  t:position 5632 .
+
+<table/agents/6553>
+  xyz:agentKey "lloyd-alan" ;
+  xyz:agentUri "https://dkglab.github.io/ns/artists-books/creator/lloyd-alan" ;
+  xyz:canonicalKey "KANEV9E3" ;
+  xyz:label "Lloyd, Alan" ;
+  xyz:name "Lloyd, Alan" ;
+  xyz:position "10" ;
+  xyz:source "book" ;
+  xyz:tag "100" ;
+  a t:Agent ;
+  prov:wasDerivedFrom <file/sources/creators/agents.csv> ;
+  t:position 6553 .
+
+<table/agents/6554>
+  xyz:agentKey "wilson-robert-1941" ;
+  xyz:agentUri "https://dkglab.github.io/ns/artists-books/creator/wilson-robert-1941" ;
+  xyz:canonicalKey "KANEV9E3" ;
+  xyz:label "Wilson, Robert, 1941-" ;
+  xyz:name "Wilson, Robert" ;
+  xyz:position "16" ;
+  xyz:source "book" ;
+  xyz:tag "700" ;
+  a t:Agent ;
+  prov:wasDerivedFrom <file/sources/creators/agents.csv> ;
+  t:position 6554 .
+
+<table/agents/6555>
+  xyz:agentKey "wilson-robert-1941" ;
+  xyz:agentUri "https://dkglab.github.io/ns/artists-books/creator/wilson-robert-1941" ;
+  xyz:canonicalKey "KANEV9E3" ;
+  xyz:label "Wilson, Robert, 1941-" ;
+  xyz:name "Wilson, Robert" ;
+  xyz:position "17" ;
+  xyz:source "book" ;
+  xyz:tag "700" ;
+  a t:Agent ;
+  prov:wasDerivedFrom <file/sources/creators/agents.csv> ;
+  t:position 6555 .
+
+<table/agents/6837>
+  xyz:agentKey "hoop-harmen-de-1959" ;
+  xyz:agentUri "https://dkglab.github.io/ns/artists-books/creator/hoop-harmen-de-1959" ;
+  xyz:canonicalKey "KZSBDEB8" ;
+  xyz:label "Hoop, Harmen de, 1959-" ;
+  xyz:name "Hoop, Harmen de" ;
+  xyz:position "5" ;
+  xyz:source "book" ;
+  xyz:tag "100" ;
+  a t:Agent ;
+  prov:wasDerivedFrom <file/sources/creators/agents.csv> ;
+  t:position 6837 .
+
+<table/agents/8165>
+  xyz:agentKey "cruz-juan-1970" ;
+  xyz:agentUri "https://dkglab.github.io/ns/artists-books/creator/cruz-juan-1970" ;
+  xyz:canonicalKey "PZ4IWSGW" ;
+  xyz:label "Cruz, Juan, 1970-" ;
+  xyz:name "Cruz, Juan" ;
+  xyz:position "11" ;
+  xyz:source "book" ;
+  xyz:tag "100" ;
+  a t:Agent ;
+  prov:wasDerivedFrom <file/sources/creators/agents.csv> ;
+  t:position 8165 .
+
+<table/agents/8166>
+  xyz:agentKey "defert-alexia" ;
+  xyz:agentUri "https://dkglab.github.io/ns/artists-books/creator/defert-alexia" ;
+  xyz:canonicalKey "PZ4IWSGW" ;
+  xyz:label "Defert, Alexia" ;
+  xyz:name "Defert, Alexia" ;
+  xyz:position "23" ;
+  xyz:source "book" ;
+  xyz:tag "700" ;
+  a t:Agent ;
+  prov:wasDerivedFrom <file/sources/creators/agents.csv> ;
+  t:position 8166 .
+
+<table/agents/8167>
+  xyz:agentKey "engberg-juliana" ;
+  xyz:agentUri "https://dkglab.github.io/ns/artists-books/creator/engberg-juliana" ;
+  xyz:canonicalKey "PZ4IWSGW" ;
+  xyz:label "Engberg, Juliana" ;
+  xyz:name "Engberg, Juliana" ;
+  xyz:position "24" ;
+  xyz:source "book" ;
+  xyz:tag "700" ;
+  a t:Agent ;
+  prov:wasDerivedFrom <file/sources/creators/agents.csv> ;
+  t:position 8167 .
+
+<table/agents/8168>
+  xyz:agentKey "melbourne-festival-2001" ;
+  xyz:agentUri "https://dkglab.github.io/ns/artists-books/creator/melbourne-festival-2001" ;
+  xyz:canonicalKey "PZ4IWSGW" ;
+  xyz:label "Melbourne Festival, (2001)" ;
+  xyz:name "Melbourne Festival" ;
+  xyz:position "25" ;
+  xyz:source "book" ;
+  xyz:tag "711" ;
+  a t:Agent ;
+  prov:wasDerivedFrom <file/sources/creators/agents.csv> ;
+  t:position 8168 .
+
+<table/agents/10296>
+  xyz:agentKey "various" ;
+  xyz:agentUri "https://dkglab.github.io/ns/artists-books/creator/various" ;
+  xyz:canonicalKey "VXNVTIX9" ;
+  xyz:label "Various" ;
+  xyz:name "various" ;
+  xyz:position "2" ;
+  xyz:source "book" ;
+  xyz:tag "100" ;
+  a t:Agent ;
+  prov:wasDerivedFrom <file/sources/creators/agents.csv> ;
+  t:position 10296 .
+
+<table/agents/11372>
+  xyz:agentKey "n50001903" ;
+  xyz:agentUri "http://viaf.org/viaf/111076257" ;
+  xyz:canonicalKey "YZCJLKCJ" ;
+  xyz:label "Ono, Yōko" ;
+  xyz:name "Ono, Yoko" ;
+  xyz:position "10" ;
+  xyz:source "book" ;
+  xyz:tag "100" ;
+  xyz:wikidata "Q117012" ;
+  a t:Agent ;
+  prov:wasDerivedFrom <file/sources/creators/agents.csv> ;
+  t:position 11372 .
+
+<table/agents/11373>
+  xyz:agentKey "n50001903" ;
+  xyz:agentUri "http://viaf.org/viaf/111076257" ;
+  xyz:canonicalKey "YZCJLKCJ" ;
+  xyz:label "Ono, Yōko" ;
+  xyz:name "Ono, Yoko" ;
+  xyz:position "19" ;
+  xyz:source "book" ;
+  xyz:tag "700" ;
+  xyz:wikidata "Q117012" ;
+  a t:Agent ;
+  prov:wasDerivedFrom <file/sources/creators/agents.csv> ;
+  t:position 11373 .
+
+<table/agents/11374>
+  xyz:agentKey "n50001903" ;
+  xyz:agentUri "http://viaf.org/viaf/111076257" ;
+  xyz:canonicalKey "YZCJLKCJ" ;
+  xyz:label "Ono, Yōko" ;
+  xyz:name "Ono, Yoko" ;
+  xyz:position "20" ;
+  xyz:source "book" ;
+  xyz:tag "700" ;
+  xyz:wikidata "Q117012" ;
+  a t:Agent ;
+  prov:wasDerivedFrom <file/sources/creators/agents.csv> ;
+  t:position 11374 .
+
+<table/agents/11944>
+  xyz:agentKey "nb2005016679" ;
+  xyz:agentUri "http://viaf.org/viaf/138626146" ;
+  xyz:canonicalKey "AG8A7N6R" ;
+  xyz:label "Wexford Arts Centre" ;
+  xyz:name "Wexford Arts Centre" ;
+  xyz:position "12" ;
+  xyz:source "reference" ;
+  xyz:tag "710" ;
+  xyz:wikidata "Q55051753" ;
+  a t:Agent ;
+  prov:wasDerivedFrom <file/sources/creators/agents.csv> ;
+  t:position 11944 .
+
+<table/agents/11945>
+  xyz:agentKey "no2023039807" ;
+  xyz:agentUri "https://dkglab.github.io/ns/artists-books/creator/no2023039807" ;
+  xyz:canonicalKey "AG8A7N6R" ;
+  xyz:label "Sun Moon & Stars Press" ;
+  xyz:name "Sun, Moon & Stars Press" ;
+  xyz:position "13" ;
+  xyz:source "reference" ;
+  xyz:tag "710" ;
+  a t:Agent ;
+  prov:wasDerivedFrom <file/sources/creators/agents.csv> ;
+  t:position 11945 .
+
+<table/relators/1>
+  xyz:code "art" ;
+  xyz:term "artist" ;
+  a t:Relator ;
+  prov:wasDerivedFrom <file/sources/relators.csv> ;
+  t:position 1 .
+
+<table/relators/2>
+  xyz:code "aut" ;
+  xyz:term "author" ;
+  a t:Relator ;
+  prov:wasDerivedFrom <file/sources/relators.csv> ;
+  t:position 2 .
+
+<table/relators/3>
+  xyz:code "pbl" ;
+  xyz:term "publisher" ;
+  a t:Relator ;
+  prov:wasDerivedFrom <file/sources/relators.csv> ;
+  t:position 3 .
+
+<table/relators/4>
+  xyz:code "pht" ;
+  xyz:term "photographer" ;
+  a t:Relator ;
+  prov:wasDerivedFrom <file/sources/relators.csv> ;
+  t:position 4 .
+
+<table/relators/5>
+  xyz:code "bka" ;
+  xyz:term "book artist" ;
+  a t:Relator ;
+  prov:wasDerivedFrom <file/sources/relators.csv> ;
+  t:position 5 .
+
+<table/relators/6>
+  xyz:code "bkd" ;
+  xyz:term "book designer" ;
+  a t:Relator ;
+  prov:wasDerivedFrom <file/sources/relators.csv> ;
+  t:position 6 .
+
+<table/relators/7>
+  xyz:code "ill" ;
+  xyz:term "illustrator" ;
+  a t:Relator ;
+  prov:wasDerivedFrom <file/sources/relators.csv> ;
+  t:position 7 .
+
+<table/relators/8>
+  xyz:code "edt" ;
+  xyz:term "editor" ;
+  a t:Relator ;
+  prov:wasDerivedFrom <file/sources/relators.csv> ;
+  t:position 8 .
+
+<table/relators/9>
+  xyz:code "prt" ;
+  xyz:term "printer" ;
+  a t:Relator ;
+  prov:wasDerivedFrom <file/sources/relators.csv> ;
+  t:position 9 .
+
+<table/relators/10>
+  xyz:code "trl" ;
+  xyz:term "translator" ;
+  a t:Relator ;
+  prov:wasDerivedFrom <file/sources/relators.csv> ;
+  t:position 10 .
+
+<table/relators/11>
+  xyz:code "his" ;
+  xyz:term "host institution" ;
+  a t:Relator ;
+  prov:wasDerivedFrom <file/sources/relators.csv> ;
+  t:position 11 .
+
+<table/relators/12>
+  xyz:code "ppm" ;
+  xyz:term "papermaker" ;
+  a t:Relator ;
+  prov:wasDerivedFrom <file/sources/relators.csv> ;
+  t:position 12 .
+
+<table/relators/13>
+  xyz:code "isb" ;
+  xyz:term "issuing body" ;
+  a t:Relator ;
+  prov:wasDerivedFrom <file/sources/relators.csv> ;
+  t:position 13 .
+
+<table/relators/14>
+  xyz:code "ctb" ;
+  xyz:term "contributor" ;
+  a t:Relator ;
+  prov:wasDerivedFrom <file/sources/relators.csv> ;
+  t:position 14 .
+
+<table/relators/15>
+  xyz:code "wat" ;
+  xyz:term "writer of added text" ;
+  a t:Relator ;
+  prov:wasDerivedFrom <file/sources/relators.csv> ;
+  t:position 15 .
+
+<table/relators/16>
+  xyz:code "ivr" ;
+  xyz:term "interviewer" ;
+  a t:Relator ;
+  prov:wasDerivedFrom <file/sources/relators.csv> ;
+  t:position 16 .
+
+<table/relators/17>
+  xyz:code "ive" ;
+  xyz:term "interviewee" ;
+  a t:Relator ;
+  prov:wasDerivedFrom <file/sources/relators.csv> ;
+  t:position 17 .
+
+<table/relators/18>
+  xyz:code "bnd" ;
+  xyz:term "binder" ;
+  a t:Relator ;
+  prov:wasDerivedFrom <file/sources/relators.csv> ;
+  t:position 18 .
+
+<table/relators/19>
+  xyz:code "dsr" ;
+  xyz:term "designer" ;
+  a t:Relator ;
+  prov:wasDerivedFrom <file/sources/relators.csv> ;
+  t:position 19 .
+
+<table/relators/20>
+  xyz:code "cmp" ;
+  xyz:term "composer" ;
+  a t:Relator ;
+  prov:wasDerivedFrom <file/sources/relators.csv> ;
+  t:position 20 .
+
+<table/relators/21>
+  xyz:code "com" ;
+  xyz:term "compiler" ;
+  a t:Relator ;
+  prov:wasDerivedFrom <file/sources/relators.csv> ;
+  t:position 21 .
+
+<table/relators/22>
+  xyz:code "bkp" ;
+  xyz:term "book producer" ;
+  a t:Relator ;
+  prov:wasDerivedFrom <file/sources/relators.csv> ;
+  t:position 22 .
+
+<table/relators/23>
+  xyz:code "win" ;
+  xyz:term "writer of introduction" ;
+  a t:Relator ;
+  prov:wasDerivedFrom <file/sources/relators.csv> ;
+  t:position 23 .
+
+<table/relators/24>
+  xyz:code "wac" ;
+  xyz:term "writer of added commentary" ;
+  a t:Relator ;
+  prov:wasDerivedFrom <file/sources/relators.csv> ;
+  t:position 24 .
+
+<table/relators/25>
+  xyz:code "wst" ;
+  xyz:term "writer of supplementary textual content" ;
+  a t:Relator ;
+  prov:wasDerivedFrom <file/sources/relators.csv> ;
+  t:position 25 .
+
+<table/relators/26>
+  xyz:code "cur" ;
+  xyz:term "curator" ;
+  a t:Relator ;
+  prov:wasDerivedFrom <file/sources/relators.csv> ;
+  t:position 26 .
+
+<table/relators/27>
+  xyz:code "dst" ;
+  xyz:term "distributor" ;
+  a t:Relator ;
+  prov:wasDerivedFrom <file/sources/relators.csv> ;
+  t:position 27 .
+
+<table/relators/28>
+  xyz:code "aui" ;
+  xyz:term "author of introduction, etc" ;
+  a t:Relator ;
+  prov:wasDerivedFrom <file/sources/relators.csv> ;
+  t:position 28 .
+
+<table/relators/29>
+  xyz:code "aft" ;
+  xyz:term "author of afterword, colophon, etc" ;
+  a t:Relator ;
+  prov:wasDerivedFrom <file/sources/relators.csv> ;
+  t:position 29 .
+
+<table/relators/30>
+  xyz:code "tyg" ;
+  xyz:term "typographer" ;
+  a t:Relator ;
+  prov:wasDerivedFrom <file/sources/relators.csv> ;
+  t:position 30 .
+
+<table/relators/31>
+  xyz:code "spn" ;
+  xyz:term "sponsor" ;
+  a t:Relator ;
+  prov:wasDerivedFrom <file/sources/relators.csv> ;
+  t:position 31 .
+
+<table/relators/32>
+  xyz:code "res" ;
+  xyz:term "researcher" ;
+  a t:Relator ;
+  prov:wasDerivedFrom <file/sources/relators.csv> ;
+  t:position 32 .
+
+<table/relators/33>
+  xyz:code "prm" ;
+  xyz:term "printmaker" ;
+  a t:Relator ;
+  prov:wasDerivedFrom <file/sources/relators.csv> ;
+  t:position 33 .
+
+<table/relators/34>
+  xyz:code "orm" ;
+  xyz:term "organizer" ;
+  a t:Relator ;
+  prov:wasDerivedFrom <file/sources/relators.csv> ;
+  t:position 34 .
+
+<table/relators/35>
+  xyz:code "hnr" ;
+  xyz:term "honouree" ;
+  a t:Relator ;
+  prov:wasDerivedFrom <file/sources/relators.csv> ;
+  t:position 35 .
+
+<table/relators/36>
+  xyz:code "cre" ;
+  xyz:term "creator" ;
+  a t:Relator ;
+  prov:wasDerivedFrom <file/sources/relators.csv> ;
+  t:position 36 .
+
+<table/relators/37>
+  xyz:code "cov" ;
+  xyz:term "cover designer" ;
+  a t:Relator ;
+  prov:wasDerivedFrom <file/sources/relators.csv> ;
+  t:position 37 .
+
+<table/relators/38>
+  xyz:code "col" ;
+  xyz:term "collector" ;
+  a t:Relator ;
+  prov:wasDerivedFrom <file/sources/relators.csv> ;
+  t:position 38 .

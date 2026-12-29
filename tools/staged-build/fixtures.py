@@ -14,8 +14,8 @@ A fixture is a directory, tests/rules/<name>/:
 
 The rules run in our runner and again in PurRDF, an independent engine, which
 must infer the same. `make fixture` writes input.ttl: OF lists works by key, each
-of which brings its MARC records and the table rows with its key in a cell, and
-whole tables by name.
+of which brings its MARC records and the table rows with its key in a cell, whole
+tables by name, and single rows as they are in their IRIs (agents/5).
 """
 import argparse
 import difflib
@@ -41,6 +41,7 @@ PREFIXES = {
     "rule": AB + "rule/",
     "sh": SH,
     "t": AB + "table#",
+    "wd": "http://www.wikidata.org/entity/",
     "xsd": XSD,
     "xyz": "http://sparql.xyz/facade-x/data/",
 }
@@ -169,7 +170,7 @@ def test(name, classpath, update):
 
 def extract(name, wanted):
     keys = {w for w in wanted if re.fullmatch("[A-Z0-9]{8}", w)}
-    tables = set(wanted) - keys
+    tables = set(wanted) - keys  # and single rows
     rows, found = defaultdict(list), set()
     for s, p, o in raw("graph/source/marc.nt"):
         key = re.split("[/>]", s.removeprefix(f"<{AB}marc/"))[1]
@@ -180,11 +181,12 @@ def extract(name, wanted):
     for s, p, o in raw("graph/source/tables.nt"):
         table_rows[s].append((p, o))
     for s, cells in table_rows.items():
-        table = s.removeprefix(f"<{AB}table/").split("/")[0]
+        row = s.removeprefix(f"<{AB}table/").rstrip(">")
+        named = {row, row.split("/")[0]} & tables
         mentioned = {o.strip('"') for _, o in cells} & keys
-        if table in tables or mentioned:
+        if named or mentioned:
             rows[s] = cells
-            found |= {table} | mentioned
+            found |= named | mentioned
     if missing := (keys | tables) - found:
         raise SystemExit(f"not in graph/source/: {', '.join(sorted(missing))}")
     os.makedirs(f"{HOME}/{name}", exist_ok=True)

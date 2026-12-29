@@ -62,17 +62,16 @@ queries and templates don't change. Provenance goes in a separate named graph.
 
 ```turtle
 rule:contribution-marc a sh:SPARQLRule ;
-  rdfs:label "Credit from a MARC 1xx/7xx field" ;
-  dct:description "Skips fields with $5, and those with $t unless ind2 is 2." ;
-  dct:source marctag:100, marctag:700 ;       # and 110, 111, 710, 711
+  rdfs:label "Credit from a MARC creator field" ;
+  dct:description "Credits the agent that agents.csv gives for a 100, 110, … field." ;
+  dct:source marctag:100, marctag:700, table:agents ;       # and 110, 111, 710, 711
   dct:references issue:145, issue:170 ;
-  dct:modified "2026-12-29"^^xsd:date ;
   sh:runOnce true ;
   sh:prefixes rule:prefixes ;
   sh:construct """CONSTRUCT { … } WHERE { … }""" .
 
 rule:contributions a sh:RuleSet ;
-  sh:hasRule rule:contribution-marc, rule:contribution-zotero .
+  sh:hasRule rule:contribution-marc, rule:contribution-zotero, rule:role-marc, rule:role-zotero .
 ```
 
 - **Many small rules.** Provenance is only as precise as the rules, so a rule
@@ -104,8 +103,11 @@ For example, the credit in "why is this person on this book?" would be:
 ```turtle
 <…/work/225WX3DB> bf:contribution <…/contribution/no2002057895>
   {| sh:sourceRule rule:contribution-marc |}
-  {| prov:wasDerivedFrom <…/marc/book/225WX3DB/9> |} .
+  {| prov:wasDerivedFrom <…/marc/book/225WX3DB/9> , <…/table/agents/2> |} .
 ```
+
+The first source is the field, and the second is the row of `agents.csv` that says
+who it names. `make why-credited KEY=225WX3DB` shows both.
 
 - **Follow the chain back to the source.** The MARC field leads to its record,
   and the record to its file. The harvest server is already there as `999 $d`,
@@ -113,7 +115,8 @@ For example, the credit in "why is this person on this book?" would be:
   none. A table row leads to its CSV.
 - **One gap: who a creator is.** `agents.csv` doesn't say which hand decision or
   authority match gave a field its agent. Recording that means a change to
-  `sources/creators/build.py`, and the same goes for the publishers table.
+  `sources/creators/build.py` (see [step 2](#2-contributions-and-agents)), and the
+  same goes for the publishers table.
 - **Field-level links go on the main statement only**: the edge from the work to
   a contribution, title or related work, not every label beneath it. Annotating
   everything would swamp the rules. Rule-level provenance covers every triple.
@@ -185,16 +188,16 @@ change, checked against the W3C tests. The rule bodies are ordinary SPARQL
 
 ## Where things stand
 
-Step 1 is done, on this branch. The runner it needs is merged in from
-[#284](https://github.com/dkglab/artists-books/pull/284), which is awaiting review.
-There are no rule sets yet, so `make all` builds what it did before.
-[`rules/README.md`](rules/README.md) says how to add one.
+Steps 1 and 2 are done, except for one follow-up listed under step 2. They are three
+stacked PRs awaiting review:
+[#284](https://github.com/dkglab/artists-books/pull/284) has the runner,
+[#285](https://github.com/dkglab/artists-books/pull/285) the foundation, and the PR
+for step 2 the first two rule sets, `rules/contributions.ttl` and
+`rules/agents.ttl`. [`rules/README.md`](rules/README.md) says how to add another.
 
-`contributions.rq` and `agents.rq` are still the prototype's plain queries, for
-step 2 to turn into rules. They match the current graphs' 62,275 contribution, role
-and agent triples exactly, after #283. A trial run of them as rules, outside the
-repository, went through the whole of step 1: the build, both engines, the
-provenance and the site.
+The rules give the same 62,275 contribution, role and agent triples as the queries
+they replace. `artists-books.rq` is about 180 lines shorter, and
+`reference-works.rq` 135.
 
 ## How each step is checked
 
@@ -260,15 +263,24 @@ self-contained query until the pattern is settled.
 
 ### 2. Contributions and agents
 
-- [ ] Turn `contributions.rq` and `agents.rq` into rules, for both tracks,
-      including the Zotero fallback.
-- [ ] Add the first field-level provenance, and write the query that answers
+- [x] Turn `contributions.rq` and `agents.rq` into rules, for both tracks,
+      including the Zotero fallback. That fallback needs no later layer, because
+      `build.py` has already chosen the books it applies to.
+- [x] Add the first field-level provenance, and write the query that answers
       "why is this person credited on this book?"
-- [ ] Remove the creator logic from both old queries. `artists-books.rq` must
-      keep its name/title branch, and its `agents.csv` join, until step 3.
-- [ ] Decide whether `agents.csv` should record how each agent was resolved.
-- [ ] Keep the `check_positions.py` gate. The new query still finds a field by
-      its position in `agents.csv`.
+      ([`queries/why-credited.rq`](queries/why-credited.rq), run by `make
+      why-credited`).
+- [x] Remove the creator logic from both old queries. `artists-books.rq` keeps its
+      name/title branch, and its `agents.csv` join, until step 3.
+- [x] Decide whether `agents.csv` should record how each agent was resolved. Yes,
+      but in a PR of its own (below). About half of the MARC creator fields, 5,296 of
+      11,162, have no identifier. Their agent rests on a heading, a name or a hand
+      decision, and neither the field nor its row says which.
+- [ ] Add that column to `agents.csv`, saying whether an identifier, a dated
+      heading, a name or a decision placed the field. It changes `build.py` and
+      every row of a committed table, but no triple in the graphs.
+- [x] Keep the `check_positions.py` gate. The rules still find a field by its
+      position in `agents.csv`, so the build now makes the check before it runs them.
 
 ### 3. Related works
 
@@ -358,6 +370,10 @@ self-contained query until the pattern is settled.
   wrong and ran for ten minutes without finishing.
 - **Empty cells differ.** Read directly, an empty CSV cell usually arrives as
   `""`. `tables.rq` drops it, so the variable is unbound instead.
+- **Removing a branch can break the rest of a query.** With its creator branch gone,
+  `reference-works.rq` ended its per-record `SERVICE` with a `BIND`, and SPARQL
+  Anything then failed to find the files. `docs/QUERY-PERFORMANCE.md` says how to
+  avoid it.
 - **Heap.** SPARQL Anything needs more than 2 GB for `artists-books.rq`.
   `marc.rq` runs in 3 GB, the Makefile's setting.
 - **Backslashes double in Turtle.** A regex written `"^\\s+"` in a `.rq` file
@@ -386,9 +402,10 @@ on, so treat them as approximate.
 - **Editing one record rebuilds the whole MARC copy**, about a minute with its
   check, before any rule runs. If that hurts, copy records in batches.
 - **Provenance is bigger than the data.** Rule-level provenance adds two triples
-  for each one produced: 124,550 triples (36 MB) for contributions and agents
-  alone. All the constructed graphs together have about 341,000 triples, so
-  expect around 680,000 more, plus the field-level links.
+  for each one produced: 124,550 triples for contributions and agents alone. Their
+  field-level links add 40,269 more, 47 MB in all. All the constructed graphs
+  together have about 341,000 triples, so expect around 680,000 more, plus the
+  field-level links.
 - **Fuseki starts more slowly once everything has provenance.** It takes 6 s now, and
   took no longer with provenance for the contributions and agents. With made-up
   provenance for every triple, 674,370 more in all, it took 13 s and 2.1 GB of

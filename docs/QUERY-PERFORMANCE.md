@@ -219,13 +219,16 @@ BIND(fx:cardinal(?slot) AS ?pos)          # 3. OUTSIDE the SERVICE
 
 Verified on three co-published records: positions 1-5 come out in field
 order, and `fx:cardinal(?slot)` equals `xsd:integer(STRAFTER(STR(?slot),
-"#_"))`. Two placements break it, and both fail the same way: SPARQL-Anything
+"#_"))`. Three placements break it, and all fail the same way: SPARQL-Anything
 resolves the inner `fxe:location` to `fx:Root` and the query dies with
 `TriplifierHTTPException ... 404 Not Found http://sparql.xyz/facade-x/ns/Root`:
 
 - **an unanchored `?df ?slot ?sf`**, with no `fx:anySlot` binding `?sf` first;
 - **`BIND(fx:cardinal(?slot))` inside the `SERVICE`**. Move it out; the
-  binding of `?slot` survives the `SERVICE` boundary.
+  binding of `?slot` survives the `SERVICE` boundary;
+- **a `BIND` as the last thing in the per-record `SERVICE`**, even a plain
+  `REPLACE`. The same `BIND` works with an `OPTIONAL` after it, so removing that
+  `OPTIONAL` is enough to break a query. Move the `BIND` out.
 
 The order also matters when aggregating: `GROUP_CONCAT` does not guarantee its
 input order, so two parallel concatenations (all places, all publishers) can't

@@ -1,0 +1,72 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix rule: <https://dkglab.github.io/ns/artists-books/rule/> .
+@prefix table: <https://dkglab.github.io/ns/artists-books/table/> .
+@prefix issue: <https://github.com/dkglab/artists-books/issues/> .
+
+# The people and bodies that agents.csv names, each once, whether they are
+# credited on a book, on a reference work or only on a related work (#32).
+#
+# An agent has the same label, key and Wikidata item in all its rows, so those
+# statements don't say which row they came from: they come from every one. The
+# credits (contributions.ttl) do say. An agent's class does too, because that
+# depends on the field.
+
+rule:agents a sh:RuleSet ;
+  rdfs:label "Agents: the people and bodies credited" ;
+  sh:hasRule
+    rule:agent ,
+    rule:agent-class ,
+    rule:agent-wikidata .
+
+rule:agent a sh:SPARQLRule ;
+  rdfs:label "Agent from agents.csv" ;
+  dct:description "Gives each agent the label and key that sources/creators/build.py chose for it." ;
+  dct:source table:agents ;
+  dct:references issue:170, issue:179 ;
+  sh:runOnce true ;
+  sh:prefixes rule:prefixes ;
+  sh:construct """
+    CONSTRUCT { ?agent a bf:Agent ; rdfs:label ?label ; ab:agentKey ?agentKey }
+    WHERE {
+      ?row a t:Agent ; xyz:agentUri ?agentUri ; xyz:label ?label ; xyz:agentKey ?agentKey .
+      BIND(IRI(?agentUri) AS ?agent)
+    }
+  """ .
+
+rule:agent-class a sh:SPARQLRule ;
+  rdfs:label "Organization or meeting, from the field's tag" ;
+  dct:description """Types an agent named in a 110 or 710 as an organization, and in a 111 or 711 as a meeting. A 100 or 700 doesn't make its agent a person, because cataloguers sometimes enter a press there (Janus Press).""" ;
+  dct:source table:agents ;
+  dct:references issue:145 ;
+  sh:runOnce true ;
+  sh:prefixes rule:prefixes ;
+  sh:construct """
+    CONSTRUCT { ?agent a ?class ~ ?note {| prov:wasDerivedFrom ?row |} }
+    WHERE {
+      VALUES (?tag ?class) {
+        ("110" bf:Organization) ("710" bf:Organization)
+        ("111" bf:Meeting) ("711" bf:Meeting)
+      }
+      ?row a t:Agent ; xyz:tag ?tag ; xyz:agentUri ?agentUri .
+      BIND(IRI(?agentUri) AS ?agent)
+      BIND(IRI(CONCAT(STR(ab:), "annotation/", SHA256(CONCAT("agent-class ", STR(?row))))) AS ?note)
+    }
+  """ .
+
+rule:agent-wikidata a sh:SPARQLRule ;
+  rdfs:label "An agent's Wikidata item" ;
+  dct:description """Links an agent to the Wikidata item that build.py found by its LC, VIAF, ISNI or GND id. It is owl:sameAs because both IRIs are for the person, not for a record about them.""" ;
+  dct:source table:agents ;
+  dct:references issue:187 ;
+  sh:runOnce true ;
+  sh:prefixes rule:prefixes ;
+  sh:construct """
+    CONSTRUCT { ?agent owl:sameAs ?item }
+    WHERE {
+      ?row a t:Agent ; xyz:agentUri ?agentUri ; xyz:wikidata ?qid .
+      BIND(IRI(?agentUri) AS ?agent)
+      BIND(IRI(CONCAT(STR(wd:), ?qid)) AS ?item)
+    }
+  """ .
