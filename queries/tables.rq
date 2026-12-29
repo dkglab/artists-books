@@ -1,0 +1,23 @@
+PREFIX xyz: <http://sparql.xyz/facade-x/data/>
+PREFIX fxe: <http://sparql.xyz/facade-x/engine/>
+PREFIX t: <https://dkglab.github.io/ns/artists-books/table#>
+
+# PROTOTYPE: the lookup tables the MARC rules join, copied to RDF as they are
+# (one node per row, one xyz:<column> per non-empty cell), since arq can't read
+# CSV. The counterpart of marc.rq.
+CONSTRUCT { ?row a ?table ; ?column ?cell }
+WHERE {
+  {
+    SERVICE <x-sparql-anything:location=sources/creators/agents.csv,csv.headers=true> {
+      ?row ?column ?cell . FILTER(isLiteral(?cell) && ?cell != "")
+    }
+    BIND(t:Agent AS ?table)
+  }
+  UNION
+  {
+    SERVICE <x-sparql-anything:location=sources/relators.csv,csv.headers=true> {
+      ?row ?column ?cell . FILTER(isLiteral(?cell) && ?cell != "")
+    }
+    BIND(t:Relator AS ?table)
+  }
+}

@@ -1,0 +1,20 @@
+PREFIX ab: <https://dkglab.github.io/ns/artists-books/>
+PREFIX bf: <http://id.loc.gov/ontologies/bibframe/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX xyz: <http://sparql.xyz/facade-x/data/>
+PREFIX t: <https://dkglab.github.io/ns/artists-books/table#>
+
+# PROTOTYPE: every agent of agents.csv, once, for both tracks. Needs no MARC.
+CONSTRUCT {
+  ?agent a bf:Agent, ?class ; rdfs:label ?label ; ab:agentKey ?agentKey ; owl:sameAs ?item .
+}
+WHERE {
+  ?row a t:Agent ; xyz:agentUri ?uri ; xyz:agentKey ?agentKey ; xyz:label ?label ; xyz:tag ?tag .
+  OPTIONAL { ?row xyz:wikidata ?qid . BIND(IRI(CONCAT(STR(wd:), ?qid)) AS ?item) }
+  BIND(IRI(?uri) AS ?agent)
+  # An organization's (x10) or meeting's (x11) field types its agent (#145).
+  OPTIONAL { VALUES (?tag ?class) {
+    ("110" bf:Organization) ("710" bf:Organization) ("111" bf:Meeting) ("711" bf:Meeting) } }
+}
