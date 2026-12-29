@@ -70,7 +70,8 @@ graph/%.ttl: queries/%.rq | tools/sparql-anything/sparql-anything.jar
 
 MARC_DIRS := sources/marc/artists-books-marc sources/marc/reference-works-marc
 TABLES := sources/creators/agents.csv sources/relators.csv sources/titles/740-variant-titles.csv \
-sources/titles/display-titles.csv sources/artists-books.csv sources/reference-works.csv
+sources/titles/display-titles.csv sources/artists-books.csv sources/reference-works.csv \
+sources/languages.csv
 SOURCE_GRAPH := graph/source/marc.nt graph/source/tables.nt
 
 source-graph: $(SOURCE_GRAPH)
@@ -195,16 +196,14 @@ why-credited: graph/.rules-run | tools/jena/bin/riot
 # attach ab:constructedUsing (#86), and the subjects occurrences + decisions CSVs
 # to attach ab:hasSubject (#105): each occurrences.csv maps a book's canonical key
 # to its heading clusters, each decisions.csv maps included clusters to concepts.
-# sources/languages.csv labels the LC language IRIs and maps the Zotero language
-# strings onto them (#144).
 # It also reads sources/artstor-ssid.csv + sources/ssid-media.csv to attach the
 # JSTOR IIIF imagery (#9), joining canonical key -> SSID -> IIIF identifier.
 # The concept URIs it emits resolve against sources/construction-methods.ttl,
 # sources/subject-terms.ttl and sources/image-view-types.ttl, which Fuseki loads
 # separately. A book's titles are rules/titles.ttl, who is credited on it is
-# rules/contributions.ttl, the works it is related to are rules/related-works.ttl, and
-# its identifiers rules/identifiers.ttl. display-titles.csv is read only to see whether
-# a book has a title.
+# rules/contributions.ttl, the works it is related to are rules/related-works.ttl, its
+# identifiers rules/identifiers.ttl, and its languages rules/languages.ttl.
+# display-titles.csv is read only to see whether a book has a title.
 graph/artists-books.ttl: \
 sources/artists-books.csv \
 sources/marc/artists-books-marc \
@@ -214,7 +213,6 @@ sources/construction/decisions.csv \
 sources/subjects/occurrences.csv \
 sources/subjects/decisions.csv \
 sources/titles/display-titles.csv \
-sources/languages.csv \
 sources/artstor-ssid.csv \
 sources/ssid-media.csv
 

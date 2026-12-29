@@ -1,0 +1,104 @@
+@base <https://dkglab.github.io/ns/artists-books/> .
+@prefix m: <https://dkglab.github.io/ns/artists-books/marc#> .
+@prefix t: <https://dkglab.github.io/ns/artists-books/table#> .
+@prefix xyz: <http://sparql.xyz/facade-x/data/> .
+
+# Fields and rows that we don't have yet, but that MARC allows, a cataloguer could
+# mistype or someone could add. The works are made up, and this file is written by
+# hand: `make fixture` doesn't touch it.
+
+# An 008 with no language, but a 041 with one. The book gets the 041's and Zotero's.
+<marc/book/MADEUP00> m:track "book" ; m:key "MADEUP00" ;
+  m:field <marc/book/MADEUP00/1>, <marc/book/MADEUP00/2> .
+<marc/book/MADEUP00/1> m:tag "008" ; m:position 1 ;
+  m:value "850101s1985    nyu           000 0     d" .
+<marc/book/MADEUP00/2> m:tag "041" ; m:ind1 "0" ; m:ind2 " " ; m:position 2 ;
+  m:subfield <marc/book/MADEUP00/2/1> .
+<marc/book/MADEUP00/2/1> m:code "a" ; m:position 1 ; m:value "fre" .
+<table/artists-books/900000> a t:ArtistsBook ; t:position 900000 ;
+  xyz:canonicalKey "MADEUP00" ; xyz:title "A title" ; xyz:language "Text in French and English." .
+
+# Capitals in all three fields. Two codes in one $h, one of them the old one for
+# Japanese, and a $h that isn't whole codes.
+<marc/book/MADEUP01> m:track "book" ; m:key "MADEUP01" ;
+  m:field <marc/book/MADEUP01/1>, <marc/book/MADEUP01/2> .
+<marc/book/MADEUP01/1> m:tag "008" ; m:position 1 ;
+  m:value "850101s1985    nyu           000 0 ENG d" .
+<marc/book/MADEUP01/2> m:tag "041" ; m:ind1 "1" ; m:ind2 " " ; m:position 2 ;
+  m:subfield <marc/book/MADEUP01/2/1>, <marc/book/MADEUP01/2/2>, <marc/book/MADEUP01/2/3> .
+<marc/book/MADEUP01/2/1> m:code "a" ; m:position 1 ; m:value "FRE" .
+<marc/book/MADEUP01/2/2> m:code "h" ; m:position 2 ; m:value "GERjap" .
+<marc/book/MADEUP01/2/3> m:code "h" ; m:position 3 ; m:value "itaru" .
+
+# An 008 that stops before the language. The book has no title in Zotero, but a record
+# always has one, so it gets Zotero's language.
+<marc/book/MADEUP02> m:track "book" ; m:key "MADEUP02" ; m:field <marc/book/MADEUP02/1> .
+<marc/book/MADEUP02/1> m:tag "008" ; m:position 1 ; m:value "850101s1985    nyu" .
+<table/artists-books/900001> a t:ArtistsBook ; t:position 900001 ;
+  xyz:canonicalKey "MADEUP02" ; xyz:language "English" .
+
+# A book with no title from any source is in no graph, so it gets no language.
+<table/artists-books/900002> a t:ArtistsBook ; t:position 900002 ;
+  xyz:canonicalKey "MADEUP03" ; xyz:language "English" .
+
+# One whose only title was set by hand does. The case of Zotero's label doesn't matter.
+<table/artists-books/900003> a t:ArtistsBook ; t:position 900003 ;
+  xyz:canonicalKey "MADEUP04" ; xyz:language "french" .
+<table/display-titles/900000> a t:DisplayTitle ; t:position 900000 ;
+  xyz:canonicalKey "MADEUP04" ; xyz:mainTitle "Set by hand" .
+
+# A work in both lists gets a language from each.
+<table/artists-books/900004> a t:ArtistsBook ; t:position 900004 ;
+  xyz:canonicalKey "MADEUP05" ; xyz:title "A title" ; xyz:language "German" .
+<table/reference-works/900000> a t:ReferenceWork ; t:position 900000 ;
+  xyz:canonicalKey "MADEUP05" ; xyz:title "A title" ; xyz:language "English" .
+
+# A reference work with no title is in no graph. Nothing in its record is used. The
+# same work is in the list of books, without a title there either, and the record doesn't
+# stand in for one, because it is not a book's.
+<table/reference-works/900001> a t:ReferenceWork ; t:position 900001 ;
+  xyz:canonicalKey "MADEUP06" ; xyz:language "English" .
+<table/artists-books/900005> a t:ArtistsBook ; t:position 900005 ;
+  xyz:canonicalKey "MADEUP06" ; xyz:language "English" .
+<marc/reference/MADEUP06> m:track "reference" ; m:key "MADEUP06" ;
+  m:field <marc/reference/MADEUP06/1>, <marc/reference/MADEUP06/2>, <marc/reference/MADEUP06/3> .
+<marc/reference/MADEUP06/1> m:tag "008" ; m:position 1 ;
+  m:value "850101s1985    nyu           000 0 eng d" .
+<marc/reference/MADEUP06/2> m:tag "041" ; m:ind1 "1" ; m:ind2 " " ; m:position 2 ;
+  m:subfield <marc/reference/MADEUP06/2/1>, <marc/reference/MADEUP06/2/2> .
+<marc/reference/MADEUP06/2/1> m:code "a" ; m:position 1 ; m:value "eng" .
+<marc/reference/MADEUP06/2/2> m:code "h" ; m:position 2 ; m:value "ger" .
+<marc/reference/MADEUP06/3> m:tag "546" ; m:ind1 " " ; m:ind2 " " ; m:position 3 ;
+  m:subfield <marc/reference/MADEUP06/3/1> .
+<marc/reference/MADEUP06/3/1> m:code "a" ; m:position 1 ; m:value "In English." .
+
+# A language that isn't in languages.csv gets no label. A 546 with only a $b (a script)
+# gives no note, and doesn't count when the notes are numbered.
+<marc/book/MADEUP07> m:track "book" ; m:key "MADEUP07" ;
+  m:field <marc/book/MADEUP07/1>, <marc/book/MADEUP07/2>, <marc/book/MADEUP07/3>,
+          <marc/book/MADEUP07/4> .
+<marc/book/MADEUP07/1> m:tag "008" ; m:position 1 ;
+  m:value "850101s1985    sa            000 0 xho d" .
+<marc/book/MADEUP07/2> m:tag "546" ; m:ind1 " " ; m:ind2 " " ; m:position 2 ;
+  m:subfield <marc/book/MADEUP07/2/1> .
+<marc/book/MADEUP07/2/1> m:code "b" ; m:position 1 ; m:value "Latin script." .
+<marc/book/MADEUP07/3> m:tag "546" ; m:ind1 " " ; m:ind2 " " ; m:position 3 ;
+  m:subfield <marc/book/MADEUP07/3/1> .
+<marc/book/MADEUP07/3/1> m:code "a" ; m:position 1 ; m:value " Text in Xhosa." .
+<marc/book/MADEUP07/4> m:tag "546" ; m:ind1 " " ; m:ind2 " " ; m:position 4 ;
+  m:subfield <marc/book/MADEUP07/4/1> .
+<marc/book/MADEUP07/4/1> m:code "a" ; m:position 1 ; m:value "Colophon in English." .
+
+# A mistyped code in an 008. A 546 has one $a, but if one had two, they would be one note,
+# and the next 546 would still be the second.
+<marc/book/MADEUP08> m:track "book" ; m:key "MADEUP08" ;
+  m:field <marc/book/MADEUP08/1>, <marc/book/MADEUP08/2>, <marc/book/MADEUP08/3> .
+<marc/book/MADEUP08/1> m:tag "008" ; m:position 1 ;
+  m:value "850101s1985    nyu           000 0 en1 d" .
+<marc/book/MADEUP08/2> m:tag "546" ; m:ind1 " " ; m:ind2 " " ; m:position 2 ;
+  m:subfield <marc/book/MADEUP08/2/1>, <marc/book/MADEUP08/2/2> .
+<marc/book/MADEUP08/2/1> m:code "a" ; m:position 1 ; m:value "Text in English." .
+<marc/book/MADEUP08/2/2> m:code "a" ; m:position 2 ; m:value "Also in French." .
+<marc/book/MADEUP08/3> m:tag "546" ; m:ind1 " " ; m:ind2 " " ; m:position 3 ;
+  m:subfield <marc/book/MADEUP08/3/1> .
+<marc/book/MADEUP08/3/1> m:code "a" ; m:position 1 ; m:value "Colophon in German." .

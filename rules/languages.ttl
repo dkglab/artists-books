@@ -1,0 +1,217 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix rule: <https://dkglab.github.io/ns/artists-books/rule/> .
+@prefix marctag: <https://dkglab.github.io/ns/artists-books/marc/tag/> .
+@prefix table: <https://dkglab.github.io/ns/artists-books/table/> .
+@prefix issue: <https://github.com/dkglab/artists-books/issues/> .
+
+# The languages of a work, the languages it was translated from, and what the catalogue
+# says about them.
+#
+# A book's languages are the one in its 008 and those in its 041 $a, as LC language IRIs.
+# If the 008 has none, Zotero's is added. A reference work's language comes from Zotero
+# alone, as text.
+#
+#   layer 0   the 008
+#   layer 1   everything else that gives a language, or a note about one
+#   layer 2   the labels of all those languages
+#
+# rule:language-zotero looks for a language from the layer before it, so only
+# rule:language-008 can be in layer 0. One from a 041 doesn't stop Zotero's.
+
+rule:languages a sh:RuleSet ;
+  rdfs:label "Languages: a work's languages, original languages and language notes" ;
+  sh:hasRule
+    rule:language-008 ,
+    rule:language-041 ,
+    rule:original-language ,
+    rule:language-note ,
+    rule:language-zotero ,
+    rule:language-reference ,
+    rule:language-label .
+
+rule:language-008 a sh:SPARQLRule ;
+  rdfs:label "Language from a MARC 008" ;
+  dct:description """Gives a book the language whose code is in positions 35-37 of its 008. Blanks and fill characters ("|||") mean that the cataloguer gave none.""" ;
+  dct:source marctag:008 ;
+  dct:references issue:26 ;
+  sh:runOnce true ;
+  sh:prefixes rule:prefixes ;
+  sh:construct """
+    CONSTRUCT {
+      ?work bf:language ?language ~ ?note {| prov:wasDerivedFrom ?field |} .
+      ?language a bf:Language .
+    }
+    WHERE {
+      ?record m:track "book" ; m:key ?key ; m:field ?field .
+      ?field m:tag "008" ; m:value ?value .
+      BIND(LCASE(SUBSTR(?value, 36, 3)) AS ?code)
+      FILTER(REGEX(?code, "^[a-z]{3}$"))
+      BIND(IRI(CONCAT("http://id.loc.gov/vocabulary/languages/", ?code)) AS ?language)
+      BIND(IRI(CONCAT(STR(ab:), "work/", ?key)) AS ?work)
+      BIND(IRI(CONCAT(STR(ab:), "annotation/", SHA256(CONCAT("language ", STR(?field))))) AS ?note)
+    }
+  """ .
+
+rule:language-041 a sh:SPARQLRule ;
+  rdfs:label "Languages from a MARC 041 $a" ;
+  dct:description """Gives a book each language in its 041 $a. Older records run the codes together in one subfield ("engfreger"), up to the six that MARC allows before it asks for "mul". A value that isn't made of whole codes ("enger") is not used. The code "jap" is an old one for Japanese. The other subfields are not languages of the whole text: a summary's, a libretto's, subtitles.""" ;
+  dct:source marctag:041 ;
+  dct:references issue:26 ;
+  sh:layer 1 ;
+  sh:runOnce true ;
+  sh:prefixes rule:prefixes ;
+  sh:construct """
+    CONSTRUCT {
+      ?work bf:language ?language ~ ?note {| prov:wasDerivedFrom ?field |} .
+      ?language a bf:Language .
+    }
+    WHERE {
+      ?record m:track "book" ; m:key ?key ; m:field ?field .
+      ?field m:tag "041" ; m:subfield ?s .
+      ?s m:code "a" ; m:value ?value .
+      # Read as in rule:original-language.
+      BIND(LCASE(?value) AS ?codes)
+      FILTER(REGEX(?codes, "^([a-z]{3})+$"))
+      VALUES ?start { 1 4 7 10 13 16 }
+      BIND(SUBSTR(?codes, ?start, 3) AS ?found)
+      FILTER(?found != "")
+      BIND(IF(?found = "jap", "jpn", ?found) AS ?code)
+      BIND(IRI(CONCAT("http://id.loc.gov/vocabulary/languages/", ?code)) AS ?language)
+      BIND(IRI(CONCAT(STR(ab:), "work/", ?key)) AS ?work)
+      BIND(IRI(CONCAT(STR(ab:), "annotation/", SHA256(CONCAT("language ", STR(?field), " ", ?code)))) AS ?note)
+    }
+  """ .
+
+rule:original-language a sh:SPARQLRule ;
+  rdfs:label "Languages that a book was translated from" ;
+  dct:description """Gives a book a note with each language in its 041 $h, the original language of a translation. The codes are read as in a $a. They are not the book's own languages, so they go on the note.""" ;
+  dct:source marctag:041 ;
+  dct:references issue:26 ;
+  sh:layer 1 ;
+  sh:runOnce true ;
+  sh:prefixes rule:prefixes ;
+  sh:construct """
+    CONSTRUCT {
+      ?work bf:note ?original ~ ?note {| prov:wasDerivedFrom ?field |} .
+      ?original a bf:Note ; bf:language ?language .
+      ?language a bf:Language .
+    }
+    WHERE {
+      ?record m:track "book" ; m:key ?key ; m:field ?field .
+      ?field m:tag "041" ; m:subfield ?s .
+      ?s m:code "h" ; m:value ?value .
+      # Read as in rule:language-041.
+      BIND(LCASE(?value) AS ?codes)
+      FILTER(REGEX(?codes, "^([a-z]{3})+$"))
+      VALUES ?start { 1 4 7 10 13 16 }
+      BIND(SUBSTR(?codes, ?start, 3) AS ?found)
+      FILTER(?found != "")
+      BIND(IF(?found = "jap", "jpn", ?found) AS ?code)
+      BIND(IRI(CONCAT("http://id.loc.gov/vocabulary/languages/", ?code)) AS ?language)
+      BIND(IRI(CONCAT(STR(ab:), "work/", ?key)) AS ?work)
+      BIND(IRI(CONCAT(STR(?work), "/original-language")) AS ?original)
+      BIND(IRI(CONCAT(STR(ab:), "annotation/", SHA256(CONCAT("original-language ", STR(?field))))) AS ?note)
+    }
+  """ .
+
+rule:language-note a sh:SPARQLRule ;
+  rdfs:label "Language note from a MARC 546" ;
+  dct:description """Gives a book a note for each 546, in the cataloguer's words ("Text in English and French."). The first is /language-note, and the others are /language-note/2 and so on, in the record's order.""" ;
+  dct:source marctag:546 ;
+  dct:references issue:26 ;
+  sh:layer 1 ;
+  sh:runOnce true ;
+  sh:prefixes rule:prefixes ;
+  sh:construct """
+    CONSTRUCT {
+      ?work bf:note ?languageNote ~ ?note {| prov:wasDerivedFrom ?field |} .
+      ?languageNote a bf:Note ; rdfs:label ?text .
+    }
+    WHERE {
+      {
+        # Which of the record's 546s with an $a this is.
+        SELECT ?record ?field (COUNT(DISTINCT ?upTo) AS ?number) WHERE {
+          ?field m:tag "546" ; m:position ?position .
+          ?record m:field ?field ; m:track "book" ; m:field ?upTo .
+          ?upTo m:tag "546" ; m:position ?other ; m:subfield ?sa .
+          ?sa m:code "a" .
+          FILTER(?other <= ?position)
+        } GROUP BY ?record ?field
+      }
+      ?record m:key ?key .
+      ?field m:subfield ?s .
+      ?s m:code "a" ; m:value ?value .
+      BIND(REPLACE(?value, "^\\\\s+|\\\\s+$", "") AS ?text)
+      BIND(IRI(CONCAT(STR(ab:), "work/", ?key)) AS ?work)
+      BIND(IRI(CONCAT(STR(?work), "/language-note", IF(?number = 1, "", CONCAT("/", STR(?number))))) AS ?languageNote)
+      BIND(IRI(CONCAT(STR(ab:), "annotation/", SHA256(CONCAT("language-note ", STR(?field))))) AS ?note)
+    }
+  """ .
+
+rule:language-zotero a sh:SPARQLRule ;
+  rdfs:label "Language of a book from Zotero" ;
+  dct:description """Gives a book the language in its row of artists-books.csv, if its 008 gave none. Most such books have no MARC record. If the text is a label in languages.csv, whatever its case, the language is that LC one, so that a book has the same English whichever source says so. Otherwise it stays text ("Text in English and Japanese."). A book needs a title: in its row, by hand, or in a MARC record's 245. No other graph describes a book with none.""" ;
+  dct:source table:artists-books, table:languages, table:display-titles ;
+  dct:references issue:144 ;
+  sh:layer 1 ;
+  sh:runOnce true ;
+  sh:prefixes rule:prefixes ;
+  sh:construct """
+    CONSTRUCT {
+      ?work bf:language ?language ~ ?note {| prov:wasDerivedFrom ?row, ?named |} .
+      ?known a bf:Language .
+    }
+    WHERE {
+      ?row a t:ArtistsBook ; xyz:canonicalKey ?key ; xyz:language ?text .
+      BIND(IRI(CONCAT(STR(ab:), "work/", ?key)) AS ?work)
+      # Only an 008's language is in an earlier layer.
+      FILTER NOT EXISTS { ?work bf:language ?given }
+      # The same test as in artists-books.rq.
+      FILTER(EXISTS { ?row xyz:title ?title }
+        || EXISTS { ?record m:key ?key ; m:track "book" }
+        || EXISTS { ?byHand a t:DisplayTitle ; xyz:canonicalKey ?key })
+      OPTIONAL {
+        ?named a t:Language ; xyz:code ?code ; xyz:label ?label .
+        FILTER(LCASE(?label) = LCASE(?text))
+        BIND(IRI(CONCAT("http://id.loc.gov/vocabulary/languages/", ?code)) AS ?known)
+      }
+      BIND(COALESCE(?known, ?text) AS ?language)
+      BIND(IRI(CONCAT(STR(ab:), "annotation/", SHA256(CONCAT("language ", STR(?row))))) AS ?note)
+    }
+  """ .
+
+rule:language-reference a sh:SPARQLRule ;
+  rdfs:label "Language of a reference work from Zotero" ;
+  dct:description """Gives a reference work the language in its row of reference-works.csv, as text. Its MARC record is not used.""" ;
+  dct:source table:reference-works ;
+  sh:layer 1 ;
+  sh:runOnce true ;
+  sh:prefixes rule:prefixes ;
+  sh:construct """
+    CONSTRUCT { ?work bf:language ?language ~ ?note {| prov:wasDerivedFrom ?row |} }
+    WHERE {
+      # The title because reference-works.rq leaves out a work without one.
+      ?row a t:ReferenceWork ; xyz:canonicalKey ?key ; xyz:title ?title ; xyz:language ?language .
+      BIND(IRI(CONCAT(STR(ab:), "work/", ?key)) AS ?work)
+      BIND(IRI(CONCAT(STR(ab:), "annotation/", SHA256(CONCAT("language ", STR(?row))))) AS ?note)
+    }
+  """ .
+
+rule:language-label a sh:SPARQLRule ;
+  rdfs:label "Label of a language" ;
+  dct:description """Labels each LC language that a book is in, or was translated from, with its name in languages.csv. The site shows the code of one that is not in the table.""" ;
+  dct:source table:languages ;
+  dct:references issue:144 ;
+  sh:layer 2 ;
+  sh:runOnce true ;
+  sh:prefixes rule:prefixes ;
+  sh:construct """
+    CONSTRUCT { ?language rdfs:label ?label }
+    WHERE {
+      ?row a t:Language ; xyz:code ?code ; xyz:label ?label .
+      BIND(IRI(CONCAT("http://id.loc.gov/vocabulary/languages/", ?code)) AS ?language)
+      FILTER EXISTS { ?language a bf:Language }
+    }
+  """ .

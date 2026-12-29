@@ -238,6 +238,10 @@ t:ReferenceWork a rdfs:Class ;
     rdfs:label "Reference work row" ;
     rdfs:comment "A row of sources/reference-works.csv, the list of reference works that tools/fuzzy-match/dedup.py makes from Zotero. The row, not the work, which is an ab:ReferenceWork." .
 
+t:Language a rdfs:Class ;
+    rdfs:label "Language row" ;
+    rdfs:comment "A row of sources/languages.csv, which gives the name of an LC language code." .
+
 t:position a rdf:Property ;
     rdfs:label "position" ;
     rdfs:comment "The position of a row in its table, counting from 1 and leaving out the header." ;

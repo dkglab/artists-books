@@ -3,17 +3,17 @@ PREFIX fx: <http://sparql.xyz/facade-x/ns/>
 PREFIX fxe: <http://sparql.xyz/facade-x/engine/>
 PREFIX ab: <https://dkglab.github.io/ns/artists-books/>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-PREFIX bf: <http://id.loc.gov/ontologies/bibframe/>
 
 # Reference works (#34, #42). Builds graph/reference-works.ttl: the node of each
 # work in sources/reference-works.csv (the canonical RW list from the Phase-0
-# dedup), with its label and language. No MARC is read here.
+# dedup), with its label. No MARC is read here.
 #
-# The rest of what the graphs say about a reference work is built elsewhere, by
-# the same code as for the artists' books:
+# The rest of what the graphs say about a reference work is built elsewhere, most
+# of it by the same code as for the artists' books:
 #
 #   rules/contributions.ttl     its creators (#40, #46)
 #   rules/identifiers.ttl       its OCLC number, WorldCat page and ISBN (#51)
+#   rules/languages.ttl         its language
 #   queries/publications.rq     its publication statement (#21)
 #   sources/citations.ttl       the artists' books that it cites (frozen, #82)
 #
@@ -24,7 +24,6 @@ CONSTRUCT {
   ?ref a ab:ReferenceWork ;
     rdfs:label ?title ;
     ab:itemKey ?canonical_key ;
-    bf:language ?language ;
     .
 }
 WHERE {
@@ -41,6 +40,5 @@ WHERE {
       xyz:title ?title ;
       .
     BIND(fx:entity(ab:, "work/", ?canonical_key) AS ?ref)
-    OPTIONAL { ?refRow xyz:language ?language }
   }
 }

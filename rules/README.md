@@ -11,6 +11,8 @@ small example.
 - `related-works.ttl` relates a book to the works that it contains, derives from or
   belongs to.
 - `identifiers.ttl` gives a work its OCLC number, WorldCat page and ISBN.
+- `languages.ttl` gives a work its languages, and a book its original languages and
+  language notes.
 
 - `prefixes.ttl` has the prefixes that every rule can use, and names the version
   of the SHACL draft that the rules follow.
@@ -66,7 +68,8 @@ make graph-diff        # compare all the constructed graphs with them
   rules gave. It can see their annotations too: `rule:role-marc` asks which field
   gave each credit, rather than choosing the fields again. So do the layer 1 rules of
   `related-works.ttl`. In `titles.ttl`, each source of the title is one layer later than
-  the source that it gives way to.
+  the source that it gives way to. In `languages.ttl`, only the 008 is in layer 0, so that
+  Zotero's language, in layer 1, gives way to it and not to a 041.
 - **All the rule sets run together**, so a rule also sees what the other files' rules
   gave in earlier layers. `rule:role-marc` reads every annotated `bf:contribution`,
   so `rule:related-work-creator`, whose credits are on another work, is in the same
