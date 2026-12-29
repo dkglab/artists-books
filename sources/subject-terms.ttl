@@ -5,86 +5,6 @@ PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
 
-<https://dkglab.github.io/ns/artists-books/subject/vickburg-miss-fiction>
-        rdf:type        skos:Concept;
-        rdfs:label      "Vickburg (Miss.) -- Fiction"@en;
-        skos:broader    <https://dkglab.github.io/ns/artists-books/subject/category/geographic>;
-        skos:inScheme   ab:subject-terms;
-        skos:prefLabel  "Vickburg (Miss.) -- Fiction"@en;
-        ab:matchKey     "vickburg-miss-fiction" .
-
-<https://dkglab.github.io/ns/artists-books/subject/vietnam-pictorial-works-exhibitions>
-        rdf:type        skos:Concept;
-        rdfs:label      "Vietnam -- Pictorial works -- Exhibitions"@en;
-        skos:broader    <https://dkglab.github.io/ns/artists-books/subject/category/geographic>;
-        skos:inScheme   ab:subject-terms;
-        skos:prefLabel  "Vietnam -- Pictorial works -- Exhibitions"@en;
-        ab:matchKey     "vietnam-pictorial-works-exhibitions" .
-
-<https://dkglab.github.io/ns/artists-books/subject/virginia-fiction>
-        rdf:type        skos:Concept;
-        rdfs:label      "Virginia -- Fiction"@en;
-        skos:broader    <https://dkglab.github.io/ns/artists-books/subject/category/geographic>;
-        skos:inScheme   ab:subject-terms;
-        skos:prefLabel  "Virginia -- Fiction"@en;
-        ab:matchKey     "virginia-fiction" .
-
-<https://dkglab.github.io/ns/artists-books/subject/wenham-mass-history-poetry>
-        rdf:type        skos:Concept;
-        rdfs:label      "Wenham (Mass.) -- History -- Poetry"@en;
-        skos:broader    <https://dkglab.github.io/ns/artists-books/subject/category/geographic>;
-        skos:inScheme   ab:subject-terms;
-        skos:prefLabel  "Wenham (Mass.) -- History -- Poetry"@en;
-        ab:matchKey     "wenham-mass-history-poetry" .
-
-<https://dkglab.github.io/ns/artists-books/subject/west-u-s-pictorial-works>
-        rdf:type        skos:Concept;
-        rdfs:label      "West (U.S.) -- Pictorial works"@en;
-        skos:broader    <https://dkglab.github.io/ns/artists-books/subject/category/geographic>;
-        skos:inScheme   ab:subject-terms;
-        skos:prefLabel  "West (U.S.) -- Pictorial works"@en;
-        ab:matchKey     "west-u-s-pictorial-works" .
-
-<https://dkglab.github.io/ns/artists-books/subject/west-virginia-pictorial-works>
-        rdf:type        skos:Concept;
-        rdfs:label      "West Virginia -- Pictorial works"@en;
-        skos:broader    <https://dkglab.github.io/ns/artists-books/subject/category/geographic>;
-        skos:inScheme   ab:subject-terms;
-        skos:prefLabel  "West Virginia -- Pictorial works"@en;
-        ab:matchKey     "west-virginia-pictorial-works" .
-
-<https://dkglab.github.io/ns/artists-books/subject/west-virginia-social-conditions-pictorial-works>
-        rdf:type        skos:Concept;
-        rdfs:label      "West Virginia -- Social conditions -- Pictorial works"@en;
-        skos:broader    <https://dkglab.github.io/ns/artists-books/subject/category/geographic>;
-        skos:inScheme   ab:subject-terms;
-        skos:prefLabel  "West Virginia -- Social conditions -- Pictorial works"@en;
-        ab:matchKey     "west-virginia-social-conditions-pictorial-works" .
-
-<https://dkglab.github.io/ns/artists-books/subject/will-county-ill-pictorial-works>
-        rdf:type        skos:Concept;
-        rdfs:label      "Will County (Ill.) -- Pictorial works"@en;
-        skos:broader    <https://dkglab.github.io/ns/artists-books/subject/category/geographic>;
-        skos:inScheme   ab:subject-terms;
-        skos:prefLabel  "Will County (Ill.) -- Pictorial works"@en;
-        ab:matchKey     "will-county-ill-pictorial-works" .
-
-<https://dkglab.github.io/ns/artists-books/subject/xinjiang-uygur-zizhiqu-china-ethnic-relations>
-        rdf:type        skos:Concept;
-        rdfs:label      "Xinjiang Uygur Zizhiqu (China) -- Ethnic relations"@en;
-        skos:broader    <https://dkglab.github.io/ns/artists-books/subject/category/geographic>;
-        skos:inScheme   ab:subject-terms;
-        skos:prefLabel  "Xinjiang Uygur Zizhiqu (China) -- Ethnic relations"@en;
-        ab:matchKey     "xinjiang-uygur-zizhiqu-china-ethnic-relations" .
-
-<https://dkglab.github.io/ns/artists-books/subject/xinjiang-uygur-zizhiqu-china-pictorial-works>
-        rdf:type        skos:Concept;
-        rdfs:label      "Xinjiang Uygur Zizhiqu (China) -- Pictorial works"@en;
-        skos:broader    <https://dkglab.github.io/ns/artists-books/subject/category/geographic>;
-        skos:inScheme   ab:subject-terms;
-        skos:prefLabel  "Xinjiang Uygur Zizhiqu (China) -- Pictorial works"@en;
-        ab:matchKey     "xinjiang-uygur-zizhiqu-china-pictorial-works" .
-
 <https://dkglab.github.io/ns/artists-books/subject/yazd-iran-in-art>
         rdf:type        skos:Concept;
         rdfs:label      "Yazd (Iran) -- In art"@en;
@@ -108,6 +28,86 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
         skos:inScheme   ab:subject-terms;
         skos:prefLabel  "Yunnan Sheng (China) -- Social life and customs -- Pictorial works"@en;
         ab:matchKey     "yunnan-sheng-china-social-life-and-customs-pictorial-works" .
+
+<https://dkglab.github.io/ns/artists-books/subject/xinjiang-uygur-zizhiqu-china-pictorial-works>
+        rdf:type        skos:Concept;
+        rdfs:label      "Xinjiang Uygur Zizhiqu (China) -- Pictorial works"@en;
+        skos:broader    <https://dkglab.github.io/ns/artists-books/subject/category/geographic>;
+        skos:inScheme   ab:subject-terms;
+        skos:prefLabel  "Xinjiang Uygur Zizhiqu (China) -- Pictorial works"@en;
+        ab:matchKey     "xinjiang-uygur-zizhiqu-china-pictorial-works" .
+
+<https://dkglab.github.io/ns/artists-books/subject/xinjiang-uygur-zizhiqu-china-ethnic-relations>
+        rdf:type        skos:Concept;
+        rdfs:label      "Xinjiang Uygur Zizhiqu (China) -- Ethnic relations"@en;
+        skos:broader    <https://dkglab.github.io/ns/artists-books/subject/category/geographic>;
+        skos:inScheme   ab:subject-terms;
+        skos:prefLabel  "Xinjiang Uygur Zizhiqu (China) -- Ethnic relations"@en;
+        ab:matchKey     "xinjiang-uygur-zizhiqu-china-ethnic-relations" .
+
+<https://dkglab.github.io/ns/artists-books/subject/will-county-ill-pictorial-works>
+        rdf:type        skos:Concept;
+        rdfs:label      "Will County (Ill.) -- Pictorial works"@en;
+        skos:broader    <https://dkglab.github.io/ns/artists-books/subject/category/geographic>;
+        skos:inScheme   ab:subject-terms;
+        skos:prefLabel  "Will County (Ill.) -- Pictorial works"@en;
+        ab:matchKey     "will-county-ill-pictorial-works" .
+
+<https://dkglab.github.io/ns/artists-books/subject/west-virginia-social-conditions-pictorial-works>
+        rdf:type        skos:Concept;
+        rdfs:label      "West Virginia -- Social conditions -- Pictorial works"@en;
+        skos:broader    <https://dkglab.github.io/ns/artists-books/subject/category/geographic>;
+        skos:inScheme   ab:subject-terms;
+        skos:prefLabel  "West Virginia -- Social conditions -- Pictorial works"@en;
+        ab:matchKey     "west-virginia-social-conditions-pictorial-works" .
+
+<https://dkglab.github.io/ns/artists-books/subject/west-virginia-pictorial-works>
+        rdf:type        skos:Concept;
+        rdfs:label      "West Virginia -- Pictorial works"@en;
+        skos:broader    <https://dkglab.github.io/ns/artists-books/subject/category/geographic>;
+        skos:inScheme   ab:subject-terms;
+        skos:prefLabel  "West Virginia -- Pictorial works"@en;
+        ab:matchKey     "west-virginia-pictorial-works" .
+
+<https://dkglab.github.io/ns/artists-books/subject/west-u-s-pictorial-works>
+        rdf:type        skos:Concept;
+        rdfs:label      "West (U.S.) -- Pictorial works"@en;
+        skos:broader    <https://dkglab.github.io/ns/artists-books/subject/category/geographic>;
+        skos:inScheme   ab:subject-terms;
+        skos:prefLabel  "West (U.S.) -- Pictorial works"@en;
+        ab:matchKey     "west-u-s-pictorial-works" .
+
+<https://dkglab.github.io/ns/artists-books/subject/wenham-mass-history-poetry>
+        rdf:type        skos:Concept;
+        rdfs:label      "Wenham (Mass.) -- History -- Poetry"@en;
+        skos:broader    <https://dkglab.github.io/ns/artists-books/subject/category/geographic>;
+        skos:inScheme   ab:subject-terms;
+        skos:prefLabel  "Wenham (Mass.) -- History -- Poetry"@en;
+        ab:matchKey     "wenham-mass-history-poetry" .
+
+<https://dkglab.github.io/ns/artists-books/subject/virginia-fiction>
+        rdf:type        skos:Concept;
+        rdfs:label      "Virginia -- Fiction"@en;
+        skos:broader    <https://dkglab.github.io/ns/artists-books/subject/category/geographic>;
+        skos:inScheme   ab:subject-terms;
+        skos:prefLabel  "Virginia -- Fiction"@en;
+        ab:matchKey     "virginia-fiction" .
+
+<https://dkglab.github.io/ns/artists-books/subject/vietnam-pictorial-works-exhibitions>
+        rdf:type        skos:Concept;
+        rdfs:label      "Vietnam -- Pictorial works -- Exhibitions"@en;
+        skos:broader    <https://dkglab.github.io/ns/artists-books/subject/category/geographic>;
+        skos:inScheme   ab:subject-terms;
+        skos:prefLabel  "Vietnam -- Pictorial works -- Exhibitions"@en;
+        ab:matchKey     "vietnam-pictorial-works-exhibitions" .
+
+<https://dkglab.github.io/ns/artists-books/subject/vickburg-miss-fiction>
+        rdf:type        skos:Concept;
+        rdfs:label      "Vickburg (Miss.) -- Fiction"@en;
+        skos:broader    <https://dkglab.github.io/ns/artists-books/subject/category/geographic>;
+        skos:inScheme   ab:subject-terms;
+        skos:prefLabel  "Vickburg (Miss.) -- Fiction"@en;
+        ab:matchKey     "vickburg-miss-fiction" .
 
 <https://dkglab.github.io/ns/artists-books/subject/vermont-in-art>
         rdf:type        skos:Concept;
@@ -4021,11 +4021,12 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
 <https://dkglab.github.io/ns/artists-books/subject/ireland>
         rdf:type         skos:Concept;
         rdfs:label       "Ireland"@en;
+        skos:altLabel    "Ireland -- Social life and customs -- 19th century -- Fiction"@en;
         skos:broader     <https://dkglab.github.io/ns/artists-books/subject/category/geographic>;
         skos:exactMatch  <http://id.worldcat.org/fast/1205427>;
         skos:inScheme    ab:subject-terms;
         skos:prefLabel   "Ireland"@en;
-        ab:matchKey      "ireland" .
+        ab:matchKey      "ireland-social-life-and-customs-19th-century-fiction" , "ireland" .
 
 <https://dkglab.github.io/ns/artists-books/subject/philippines>
         rdf:type         skos:Concept;
@@ -4688,6 +4689,15 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
         skos:inScheme   ab:subject-terms;
         skos:prefLabel  "Jordi Cerdà"@en;
         ab:matchKey     "cerd-jordi" .
+
+<https://dkglab.github.io/ns/artists-books/subject/honesty>
+        rdf:type         skos:Concept;
+        rdfs:label       "Honesty"@en;
+        skos:broader     <https://dkglab.github.io/ns/artists-books/subject/category/topical>;
+        skos:exactMatch  <http://id.loc.gov/authorities/subjects/sh85061841> , <http://id.worldcat.org/fast/959910>;
+        skos:inScheme    ab:subject-terms;
+        skos:prefLabel   "Honesty"@en;
+        ab:matchKey      "honesty" .
 
 <https://dkglab.github.io/ns/artists-books/subject/commercial-art>
         rdf:type        skos:Concept;
@@ -8232,12 +8242,12 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
 <https://dkglab.github.io/ns/artists-books/subject/dogs>
         rdf:type         skos:Concept;
         rdfs:label       "Animals, Dogs"@en;
-        skos:altLabel    "Dogs"@en , "Pit bull terriers"@en;
+        skos:altLabel    "Dogs in art"@en , "Dogs"@en , "Pit bull terriers"@en;
         skos:broader     <https://dkglab.github.io/ns/artists-books/subject/category/topical>;
-        skos:exactMatch  <http://id.worldcat.org/fast/896265> , <http://id.worldcat.org/fast/1064870>;
+        skos:exactMatch  <http://id.loc.gov/authorities/subjects/sh85038822> , <http://id.worldcat.org/fast/896374> , <http://id.worldcat.org/fast/896265> , <http://id.worldcat.org/fast/1064870>;
         skos:inScheme    ab:subject-terms;
         skos:prefLabel   "Animals, Dogs"@en;
-        ab:matchKey      "dogs" , "pit-bull-terriers" .
+        ab:matchKey      "dogs-in-art" , "dogs" , "pit-bull-terriers" .
 
 <https://dkglab.github.io/ns/artists-books/subject/peonies>
         rdf:type         skos:Concept;
@@ -13932,7 +13942,7 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
         rdfs:label       "Human Body"@en;
         skos:altLabel    "Human body"@en;
         skos:broader     <https://dkglab.github.io/ns/artists-books/subject/category/topical>;
-        skos:exactMatch  <http://id.worldcat.org/fast/1730057>;
+        skos:exactMatch  <http://id.loc.gov/authorities/subjects/sh85015222> , <http://id.worldcat.org/fast/1730057>;
         skos:inScheme    ab:subject-terms;
         skos:prefLabel   "Human Body"@en;
         ab:matchKey      "human-body" .
@@ -15753,7 +15763,7 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
         rdfs:label       "Disease, Hiv/aids"@en;
         skos:altLabel    "AIDS (Disease) and the arts"@en , "AIDS (Disease)"@en , "AIDS (Disease) in art"@en , "AIDS (Disease) and art"@en;
         skos:broader     <https://dkglab.github.io/ns/artists-books/subject/category/topical>;
-        skos:exactMatch  <http://id.loc.gov/authorities/subjects/sh92006266> , <http://id.loc.gov/authorities/subjects/sh96011083.> , <http://id.worldcat.org/fast/793808> , <http://id.loc.gov/authorities/subjects/sh2002004688> , <http://id.loc.gov/authorities/subjects/sh96011083> , <http://id.worldcat.org/fast/793981> , <http://id.worldcat.org/fast/793991>;
+        skos:exactMatch  <http://id.loc.gov/authorities/subjects/sh92006266> , <http://id.loc.gov/authorities/subjects/sh96011083.> , <http://id.loc.gov/authorities/subjects/sh85002541> , <http://id.worldcat.org/fast/793808> , <http://id.loc.gov/authorities/subjects/sh2002004688> , <http://id.loc.gov/authorities/subjects/sh96011083> , <http://id.worldcat.org/fast/793981> , <http://id.worldcat.org/fast/793991>;
         skos:inScheme    ab:subject-terms;
         skos:prefLabel   "Disease, Hiv/aids"@en;
         ab:matchKey      "aids-disease-and-the-arts" , "aids-disease" , "aids-disease-in-art" , "aids-disease-and-art" .
