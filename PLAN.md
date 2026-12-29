@@ -205,7 +205,7 @@ checks that every record is for a listed work,
 [#298](https://github.com/dkglab/artists-books/pull/298) has `rules/construction.ttl`, `rules/subjects.ttl` and `rules/images.ttl`,
 [#299](https://github.com/dkglab/artists-books/pull/299) has `rules/works.ttl`,
 [#300](https://github.com/dkglab/artists-books/pull/300) has `rules/publications.ttl`, `rules/publishers.ttl` and `rules/sort-keys.ttl`,
-and step 11 mines the construction and subject headings from the copy of the MARC.
+and [#301](https://github.com/dkglab/artists-books/pull/301) mines the construction and subject headings from the copy of the MARC.
 [`rules/README.md`](rules/README.md) says how to add another rule set.
 
 The rules give the same triples as the queries they replace: 62,275 for contributions,
