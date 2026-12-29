@@ -78,6 +78,10 @@ make graph-diff        # compare all the constructed graphs with them
   `display-titles.csv`. The build checks that first
   ([`check_works.py`](../tools/staged-build/check_works.py)), so a rule can start from
   them without reading `artists-books.csv` or `reference-works.csv`.
+- **Every book's record has one 245**, and each of its 245s and 246s has one `$a`, with
+  text in it, before any `$b`, `$n` or `$p`. Every row of `display-titles.csv` has a
+  `mainTitle`. The build checks that first too
+  ([`check_titles.py`](../tools/staged-build/check_titles.py)).
 - **Match the triple itself before asking for its annotation.** Jena can look up an
   annotation of `<<( ?work ?p ?o )>>` only if it knows all three. If not, it goes through
   every annotation, and may do that for each row. `rule:worldcat-page` took 19 s without

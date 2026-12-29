@@ -340,6 +340,10 @@ self-contained query until the pattern is settled.
       Haraldsdóttir. Part two", not "To place. Part two, Haraldsdóttir".
 - [x] Fail the build if a row of `display-titles.csv` is for a book that isn't listed
       (`check_works.py`). The old query ignored such a row.
+- [x] Fail the build if a book's record doesn't have exactly one 245, or if one of its
+      245s and 246s doesn't have exactly one `$a`, before its other parts
+      (`check_titles.py`, 1 s). All of them do now. The old query took one value of each,
+      and always put the `$a` first. The rule would make two titles, or a garbled one.
 
 ### 6. Languages
 

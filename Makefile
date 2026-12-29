@@ -124,6 +124,16 @@ tools/staged-build/check_works.py tools/staged-build/check_copy.py
 	python3 tools/staged-build/check_works.py $<
 	@touch $@
 
+# From a record with two 245s, or a 245 with two $as or none, rules/titles.ttl would make
+# two titles, a garbled one or none, with no error. check_titles.py (~1 s) fails the
+# build instead. It reads the records themselves, so it lists them, as below.
+graph/.titles-checked: sources/titles/display-titles.csv \
+$(wildcard sources/marc/artists-books-marc/*.xml) \
+tools/staged-build/check_titles.py tools/staged-build/check_copy.py
+	@mkdir -p graph
+	python3 tools/staged-build/check_titles.py
+	@touch $@
+
 # One run of the runner writes every rule set's graph. A stamp stands for the
 # run, because GNU Make 3.81, macOS's, has no grouped targets.
 #
@@ -133,7 +143,7 @@ graph/.rules-run: $(if $(filter-out $(wildcard $(RULE_OUTPUTS)),$(RULE_OUTPUTS))
 $(SOURCE_GRAPH) graph/.agents-checked rules $(RULES) graph/.rules-valid \
 tools/shacl-rules/Rules.java tools/shacl-rules/Skolemizer.java \
 tools/staged-build/check_provenance.py tools/staged-build/build_record.py \
-| $(RUNNER)/.built graph/.works-checked
+| $(RUNNER)/.built graph/.works-checked graph/.titles-checked
 	@rm -f $@
 	java -Xmx3g -cp '$(RUNNER):tools/jena/lib/*' Rules \
 	  $(RULES:%=--rules %) $(SOURCE_GRAPH:%=--data %) \

@@ -76,7 +76,9 @@ rule:title-marc a sh:SPARQLRule ;
             VALUES ?code { "a" "b" "n" "p" }
             ?field m:tag ?tag ; m:subfield ?sa, ?s .
             ?sa m:code "a" ; m:value ?a .
-            # An $a of nothing but punctuation is no title.
+            # An $a of nothing but punctuation is no title. check_titles.py has a copy of
+            # this test, and fails the build if a field hasn't exactly one $a, before its
+            # other parts.
             FILTER(REGEX(?a, "[^\\\\s.,;:/=]|\\\\.\\\\."))
             ?s m:code ?code ; m:position ?position ; m:value ?value .
             # Cleaned as in rule:title-parts.

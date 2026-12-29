@@ -453,8 +453,9 @@ WHERE {
   }
 
   # A book with no title from any source is not emitted. It has one if it has a
-  # Zotero title, a MARC record (whose 245 has one), or a title set by hand (#263).
-  # The titles themselves are rules/titles.ttl.
+  # Zotero title, a MARC record, or a title set by hand (#263). The build fails if a
+  # record or a row of display-titles.csv has no title (check_titles.py). The titles
+  # themselves are rules/titles.ttl.
   OPTIONAL {
     SELECT ?canonical_key (true AS ?has_display_title) WHERE {
       SERVICE <x-sparql-anything:location=sources/titles/display-titles.csv,csv.headers=true> {
