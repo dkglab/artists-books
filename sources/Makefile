@@ -295,6 +295,12 @@ $(YAZ)/bin/yaz-client $(YAZ)/bin/zoomfetch:
 # tool from the repo root. They read only the committed CSVs, not the MARC.
 SA := ../tools/sparql-anything/sparql-anything.jar
 SA_RUN := java -Dlog4j2.statusLoggerLevel=OFF -jar tools/sparql-anything/sparql-anything.jar
+# Run the target's first prerequisite, a query, with its result as $(1) (CSV or TTL).
+# The target is replaced only if the query succeeds. A partial file would be newer than
+# its inputs, so the next run would keep it. Not .DELETE_ON_ERROR, as in the top-level
+# Makefile: here it would also delete what a harvest that failed has to resume from.
+run_query = cd .. && { $(SA_RUN) -q sources/$< -f $(1) > sources/$@.tmp \
+	&& mv sources/$@.tmp sources/$@ || { rm -f sources/$@.tmp; exit 1; }; }
 
 # A table that hasn't changed is left alone, so that the graphs aren't rebuilt for it.
 .PHONY: headings-rebuild
@@ -307,20 +313,20 @@ headings-rebuild:
 	$(MAKE) construction/candidates.csv subjects/candidates.csv construction-methods.ttl subject-terms.ttl
 
 construction/candidates.csv: construction/mine-candidates.rq construction/occurrences.csv | $(SA)
-	cd .. && $(SA_RUN) -q sources/construction/mine-candidates.rq -f CSV > sources/construction/candidates.csv
+	$(call run_query,CSV)
 
 construction-methods.ttl: construction/build-scheme.rq construction/decisions.csv construction/occurrences.csv subjects/occurrences.csv | $(SA)
-	cd .. && $(SA_RUN) -q sources/construction/build-scheme.rq -f TTL > sources/construction-methods.ttl
+	$(call run_query,TTL)
 
 # subject-terms.ttl -- the subject-headings SKOS scheme (650/651), built exactly
 # like construction-methods.ttl but from the subjects/ pipeline (issue #105). The
 # two schemes partition the heading space; see subjects/README.md. headings-rebuild
 # remakes both.
 subjects/candidates.csv: subjects/mine-candidates.rq subjects/occurrences.csv | $(SA)
-	cd .. && $(SA_RUN) -q sources/subjects/mine-candidates.rq -f CSV > sources/subjects/candidates.csv
+	$(call run_query,CSV)
 
 subject-terms.ttl: subjects/build-scheme.rq subjects/decisions.csv subjects/occurrences.csv | $(SA)
-	cd .. && $(SA_RUN) -q sources/subjects/build-scheme.rq -f TTL > sources/subject-terms.ttl
+	$(call run_query,TTL)
 
 # --- Creator authority (issue #170) ----------------------------------------
 # One agent per real person/body across books and reference works, instead of one
