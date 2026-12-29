@@ -1,0 +1,365 @@
+@base <https://dkglab.github.io/ns/artists-books/> .
+@prefix ab: <https://dkglab.github.io/ns/artists-books/> .
+@prefix bf: <http://id.loc.gov/ontologies/bibframe/> .
+@prefix bflc: <http://id.loc.gov/ontologies/bflc/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix m: <https://dkglab.github.io/ns/artists-books/marc#> .
+@prefix madsrdf: <http://www.loc.gov/mads/rdf/v1#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rule: <https://dkglab.github.io/ns/artists-books/rule/> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix t: <https://dkglab.github.io/ns/artists-books/table#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix xyz: <http://sparql.xyz/facade-x/data/> .
+
+<table/construction-decisions/195>
+  xyz:category "genre-form" ;
+  xyz:cluster "http://id.loc.gov/authorities/genreForms/gf2014026481." ;
+  xyz:conceptId "poetry" ;
+  xyz:include "y" ;
+  xyz:labels "Poetry." ;
+  xyz:prefLabel "Poetry" ;
+  a t:ConstructionDecision ;
+  prov:wasDerivedFrom <file/sources/construction/decisions.csv> ;
+  t:position 195 .
+
+<table/construction-decisions/267>
+  xyz:category "genre-form" ;
+  xyz:cluster "lcgft|songs" ;
+  xyz:conceptId "music" ;
+  xyz:include "y" ;
+  xyz:labels "Songs" ;
+  xyz:prefLabel "Music" ;
+  a t:ConstructionDecision ;
+  prov:wasDerivedFrom <file/sources/construction/decisions.csv> ;
+  t:position 267 .
+
+<table/construction-decisions/517>
+  xyz:category "process-technique" ;
+  xyz:cluster "abo.org|photographic-sequence" ;
+  xyz:conceptId "photography" ;
+  xyz:include "y" ;
+  xyz:labels "Photographic sequence." ;
+  xyz:prefLabel "Photography" ;
+  a t:ConstructionDecision ;
+  prov:wasDerivedFrom <file/sources/construction/decisions.csv> ;
+  t:position 517 .
+
+<table/construction-decisions/768>
+  xyz:cluster "http://id.loc.gov/authorities/genreForms/gf2017027220." ;
+  xyz:include "n" ;
+  xyz:labels "Artists' books." ;
+  a t:ConstructionDecision ;
+  prov:wasDerivedFrom <file/sources/construction/decisions.csv> ;
+  t:position 768 .
+
+<table/construction-decisions/769>
+  xyz:cluster "http://id.worldcat.org/fast/1750153." ;
+  xyz:include "n" ;
+  xyz:labels "Artists' books." ;
+  a t:ConstructionDecision ;
+  prov:wasDerivedFrom <file/sources/construction/decisions.csv> ;
+  t:position 769 .
+
+<table/construction-decisions/772>
+  xyz:cluster "rbmscv|artists-books" ;
+  xyz:include "n" ;
+  xyz:labels "Artists' books" ;
+  a t:ConstructionDecision ;
+  prov:wasDerivedFrom <file/sources/construction/decisions.csv> ;
+  t:position 772 .
+
+<table/construction-decisions/1015>
+  xyz:cluster "aat|artists-books" ;
+  xyz:include "n" ;
+  xyz:labels "Artists' books. | Artists' books | Artists'books." ;
+  a t:ConstructionDecision ;
+  prov:wasDerivedFrom <file/sources/construction/decisions.csv> ;
+  t:position 1015 .
+
+<table/construction-decisions/1189>
+  xyz:category "genre-form" ;
+  xyz:cluster "lcgft|instrumental-music" ;
+  xyz:conceptId "music" ;
+  xyz:include "y" ;
+  xyz:labels "Instrumental music." ;
+  xyz:prefLabel "Music" ;
+  a t:ConstructionDecision ;
+  prov:wasDerivedFrom <file/sources/construction/decisions.csv> ;
+  t:position 1189 .
+
+<table/construction-decisions/1297>
+  xyz:category "genre-form" ;
+  xyz:cluster "http://id.loc.gov/authorities/subjects/sh85022486." ;
+  xyz:conceptId "music" ;
+  xyz:include "y" ;
+  xyz:labels "Aleatory music" ;
+  xyz:note "subject-track heading (#148)" ;
+  xyz:prefLabel "Music" ;
+  a t:ConstructionDecision ;
+  prov:wasDerivedFrom <file/sources/construction/decisions.csv> ;
+  t:position 1297 .
+
+<table/construction-decisions/1298>
+  xyz:category "genre-form" ;
+  xyz:cluster "http://id.worldcat.org/fast/804693." ;
+  xyz:conceptId "music" ;
+  xyz:include "y" ;
+  xyz:labels "Aleatory music" ;
+  xyz:note "subject-track heading (#148)" ;
+  xyz:prefLabel "Music" ;
+  a t:ConstructionDecision ;
+  prov:wasDerivedFrom <file/sources/construction/decisions.csv> ;
+  t:position 1298 .
+
+<table/construction-decisions/1300>
+  xyz:category "genre-form" ;
+  xyz:cluster "http://id.loc.gov/authorities/subjects/sh2010114197." ;
+  xyz:conceptId "music" ;
+  xyz:include "y" ;
+  xyz:labels "Songs, Spanish -- Cuba" ;
+  xyz:note "subject-track heading (#148)" ;
+  xyz:prefLabel "Music" ;
+  a t:ConstructionDecision ;
+  prov:wasDerivedFrom <file/sources/construction/decisions.csv> ;
+  t:position 1300 .
+
+<table/construction-decisions/1306>
+  xyz:category "genre-form" ;
+  xyz:cluster "http://id.worldcat.org/fast/1126526." ;
+  xyz:conceptId "music" ;
+  xyz:include "y" ;
+  xyz:labels "Songs, Spanish" ;
+  xyz:note "subject-track heading (#148)" ;
+  xyz:prefLabel "Music" ;
+  a t:ConstructionDecision ;
+  prov:wasDerivedFrom <file/sources/construction/decisions.csv> ;
+  t:position 1306 .
+
+<table/construction-decisions/1314>
+  xyz:category "genre-form" ;
+  xyz:cluster "lcsh|songs-with-piano" ;
+  xyz:conceptId "music" ;
+  xyz:include "y" ;
+  xyz:labels "Songs with piano" ;
+  xyz:note "subject-track heading (#148)" ;
+  xyz:prefLabel "Music" ;
+  a t:ConstructionDecision ;
+  prov:wasDerivedFrom <file/sources/construction/decisions.csv> ;
+  t:position 1314 .
+
+<table/construction-occurrences/1904>
+  xyz:canonicalKey "9BKWRX6N" ;
+  xyz:cluster "aat|artists-books" ;
+  xyz:normLabel "artists-books" ;
+  xyz:rawLabel "Artists' books" ;
+  a t:ConstructionOccurrence ;
+  prov:wasDerivedFrom <file/sources/construction/occurrences.csv> ;
+  t:position 1904 .
+
+<table/construction-occurrences/3135>
+  xyz:canonicalKey "9BKWRX6N" ;
+  xyz:cluster "aat|cigar-boxes" ;
+  xyz:normLabel "cigar-boxes" ;
+  xyz:rawLabel "Cigar boxes." ;
+  a t:ConstructionOccurrence ;
+  prov:wasDerivedFrom <file/sources/construction/occurrences.csv> ;
+  t:position 3135 .
+
+<table/construction-occurrences/3305>
+  xyz:canonicalKey "9BKWRX6N" ;
+  xyz:cluster "aat|jigsaw-puzzles" ;
+  xyz:normLabel "jigsaw-puzzles" ;
+  xyz:rawLabel "Jigsaw puzzles" ;
+  a t:ConstructionOccurrence ;
+  prov:wasDerivedFrom <file/sources/construction/occurrences.csv> ;
+  t:position 3305 .
+
+<table/construction-occurrences/3743>
+  xyz:canonicalKey "IVEFE799" ;
+  xyz:cluster "abo.org|photographic-sequence" ;
+  xyz:normLabel "photographic-sequence" ;
+  xyz:rawLabel "Photographic sequence." ;
+  a t:ConstructionOccurrence ;
+  prov:wasDerivedFrom <file/sources/construction/occurrences.csv> ;
+  t:position 3743 .
+
+<table/construction-occurrences/4303>
+  xyz:authority "http://id.loc.gov/authorities/genreForms/gf2014026481" ;
+  xyz:canonicalKey "FSJCJQ4W" ;
+  xyz:cluster "http://id.loc.gov/authorities/genreForms/gf2014026481." ;
+  xyz:normLabel "poetry" ;
+  xyz:rawLabel "Poetry." ;
+  a t:ConstructionOccurrence ;
+  prov:wasDerivedFrom <file/sources/construction/occurrences.csv> ;
+  t:position 4303 .
+
+<table/construction-occurrences/4960>
+  xyz:authority "http://id.loc.gov/authorities/genreForms/gf2017027220" ;
+  xyz:canonicalKey "IVEFE799" ;
+  xyz:cluster "http://id.loc.gov/authorities/genreForms/gf2017027220." ;
+  xyz:normLabel "artists-books" ;
+  xyz:rawLabel "Artists' books." ;
+  a t:ConstructionOccurrence ;
+  prov:wasDerivedFrom <file/sources/construction/occurrences.csv> ;
+  t:position 4960 .
+
+<table/construction-occurrences/7265>
+  xyz:authority "http://id.worldcat.org/fast/1750153" ;
+  xyz:canonicalKey "IVEFE799" ;
+  xyz:cluster "http://id.worldcat.org/fast/1750153." ;
+  xyz:normLabel "artists-books" ;
+  xyz:rawLabel "Artists' books." ;
+  a t:ConstructionOccurrence ;
+  prov:wasDerivedFrom <file/sources/construction/occurrences.csv> ;
+  t:position 7265 .
+
+<table/construction-occurrences/8726>
+  xyz:canonicalKey "F6BF5MAF" ;
+  xyz:cluster "lcgft|instrumental-music" ;
+  xyz:normLabel "instrumental-music" ;
+  xyz:rawLabel "Instrumental music." ;
+  a t:ConstructionOccurrence ;
+  prov:wasDerivedFrom <file/sources/construction/occurrences.csv> ;
+  t:position 8726 .
+
+<table/construction-occurrences/8930>
+  xyz:canonicalKey "RXLNNMIL" ;
+  xyz:cluster "lcgft|songs" ;
+  xyz:normLabel "songs" ;
+  xyz:rawLabel "Songs" ;
+  a t:ConstructionOccurrence ;
+  prov:wasDerivedFrom <file/sources/construction/occurrences.csv> ;
+  t:position 8930 .
+
+<table/construction-occurrences/9769>
+  xyz:canonicalKey "FSJCJQ4W" ;
+  xyz:cluster "rbmscv|artists-books" ;
+  xyz:normLabel "artists-books" ;
+  xyz:rawLabel "Artists' books" ;
+  a t:ConstructionOccurrence ;
+  prov:wasDerivedFrom <file/sources/construction/occurrences.csv> ;
+  t:position 9769 .
+
+<table/subject-occurrences/309>
+  xyz:canonicalKey "IVEFE799" ;
+  xyz:cluster "abo.org|photographic-sequence" ;
+  xyz:normLabel "photographic-sequence" ;
+  xyz:rawLabel "Photographic sequence" ;
+  a t:SubjectOccurrence ;
+  prov:wasDerivedFrom <file/sources/subjects/occurrences.csv> ;
+  t:position 309 .
+
+<table/subject-occurrences/879>
+  xyz:authority "http://id.loc.gov/authorities/subjects/sh2010114197" ;
+  xyz:canonicalKey "FSJCJQ4W" ;
+  xyz:cluster "http://id.loc.gov/authorities/subjects/sh2010114197." ;
+  xyz:normLabel "songs-spanish-cuba" ;
+  xyz:rawLabel "Songs, Spanish -- Cuba" ;
+  a t:SubjectOccurrence ;
+  prov:wasDerivedFrom <file/sources/subjects/occurrences.csv> ;
+  t:position 879 .
+
+<table/subject-occurrences/994>
+  xyz:authority "http://id.loc.gov/authorities/subjects/sh85004341" ;
+  xyz:canonicalKey "F6BF5MAF" ;
+  xyz:cluster "http://id.loc.gov/authorities/subjects/sh85004341." ;
+  xyz:normLabel "american-literature-20th-century" ;
+  xyz:rawLabel "American literature -- 20th century" ;
+  a t:SubjectOccurrence ;
+  prov:wasDerivedFrom <file/sources/subjects/occurrences.csv> ;
+  t:position 994 .
+
+<table/subject-occurrences/1169>
+  xyz:authority "http://id.loc.gov/authorities/subjects/sh85022486" ;
+  xyz:canonicalKey "F6BF5MAF" ;
+  xyz:cluster "http://id.loc.gov/authorities/subjects/sh85022486." ;
+  xyz:normLabel "aleatory-music" ;
+  xyz:rawLabel "Aleatory music" ;
+  a t:SubjectOccurrence ;
+  prov:wasDerivedFrom <file/sources/subjects/occurrences.csv> ;
+  t:position 1169 .
+
+<table/subject-occurrences/1811>
+  xyz:authority "http://id.loc.gov/authorities/subjects/sh85103036" ;
+  xyz:canonicalKey "IVEFE799" ;
+  xyz:cluster "http://id.loc.gov/authorities/subjects/sh85103036." ;
+  xyz:normLabel "plants-in-art" ;
+  xyz:rawLabel "Plants in art" ;
+  a t:SubjectOccurrence ;
+  prov:wasDerivedFrom <file/sources/subjects/occurrences.csv> ;
+  t:position 1811 .
+
+<table/subject-occurrences/3102>
+  xyz:authority "http://id.worldcat.org/fast/1066133" ;
+  xyz:canonicalKey "IVEFE799" ;
+  xyz:cluster "http://id.worldcat.org/fast/1066133." ;
+  xyz:normLabel "plants-in-art" ;
+  xyz:rawLabel "Plants in art" ;
+  a t:SubjectOccurrence ;
+  prov:wasDerivedFrom <file/sources/subjects/occurrences.csv> ;
+  t:position 3102 .
+
+<table/subject-occurrences/3442>
+  xyz:authority "http://id.worldcat.org/fast/1126526" ;
+  xyz:canonicalKey "FSJCJQ4W" ;
+  xyz:cluster "http://id.worldcat.org/fast/1126526." ;
+  xyz:normLabel "songs-spanish" ;
+  xyz:rawLabel "Songs, Spanish" ;
+  a t:SubjectOccurrence ;
+  prov:wasDerivedFrom <file/sources/subjects/occurrences.csv> ;
+  t:position 3442 .
+
+<table/subject-occurrences/3914>
+  xyz:authority "http://id.worldcat.org/fast/1204155" ;
+  xyz:canonicalKey "F6BF5MAF" ;
+  xyz:cluster "http://id.worldcat.org/fast/1204155." ;
+  xyz:normLabel "united-states" ;
+  xyz:rawLabel "United States" ;
+  a t:SubjectOccurrence ;
+  prov:wasDerivedFrom <file/sources/subjects/occurrences.csv> ;
+  t:position 3914 .
+
+<table/subject-occurrences/4195>
+  xyz:authority "http://id.worldcat.org/fast/1205805" ;
+  xyz:canonicalKey "FSJCJQ4W" ;
+  xyz:cluster "http://id.worldcat.org/fast/1205805." ;
+  xyz:normLabel "cuba" ;
+  xyz:rawLabel "Cuba" ;
+  a t:SubjectOccurrence ;
+  prov:wasDerivedFrom <file/sources/subjects/occurrences.csv> ;
+  t:position 4195 .
+
+<table/subject-occurrences/4817>
+  xyz:authority "http://id.worldcat.org/fast/804693" ;
+  xyz:canonicalKey "F6BF5MAF" ;
+  xyz:cluster "http://id.worldcat.org/fast/804693." ;
+  xyz:normLabel "aleatory-music" ;
+  xyz:rawLabel "Aleatory music" ;
+  a t:SubjectOccurrence ;
+  prov:wasDerivedFrom <file/sources/subjects/occurrences.csv> ;
+  t:position 4817 .
+
+<table/subject-occurrences/4844>
+  xyz:authority "http://id.worldcat.org/fast/807113" ;
+  xyz:canonicalKey "F6BF5MAF" ;
+  xyz:cluster "http://id.worldcat.org/fast/807113." ;
+  xyz:normLabel "american-literature" ;
+  xyz:rawLabel "American literature" ;
+  a t:SubjectOccurrence ;
+  prov:wasDerivedFrom <file/sources/subjects/occurrences.csv> ;
+  t:position 4844 .
+
+<table/subject-occurrences/10137>
+  xyz:canonicalKey "RXLNNMIL" ;
+  xyz:cluster "lcsh|songs-with-piano" ;
+  xyz:normLabel "songs-with-piano" ;
+  xyz:rawLabel "Songs with piano" ;
+  a t:SubjectOccurrence ;
+  prov:wasDerivedFrom <file/sources/subjects/occurrences.csv> ;
+  t:position 10137 .

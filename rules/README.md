@@ -15,6 +15,9 @@ small example.
   language notes.
 - `descriptions.ttl` gives a book its extent, illustrations, dimensions, edition and
   summary, and links to images of it on other sites.
+- `construction.ttl` says how a book is made, and what its genre is.
+- `subjects.ttl` says what a book is about.
+- `images.ttl` gives a book its images from JSTOR, and a thumbnail.
 
 - `prefixes.ttl` has the prefixes that every rule can use, and names the version
   of the SHACL draft that the rules follow.
@@ -42,7 +45,8 @@ make graph-diff        # compare all the constructed graphs with them
    works, the table rows that mention their keys, and the whole of `relators`. Of what
    the works bring, it keeps only the MARC fields and the tables that the rules name in
    their `dct:source`, so write the rules first. From a long record, take single fields
-   by position, such as `225WX3DB/9`. For rules that read only a table, list its rows: `agents/1 agents/5`.
+   by position, such as `225WX3DB/9`. For rules that read only tables, list the rows: `agents/1 agents/5`.
+   Do the same for a table without the works' keys, such as `construction-decisions`.
    For a case that no record has yet, write the fields by hand in `made-up.ttl` beside
    it, as [`related-works`](../tests/rules/related-works/made-up.ttl) does.
 4. Run `make test-rules UPDATE=1`, and read `expected.ttl` before committing it.
@@ -79,8 +83,8 @@ make graph-diff        # compare all the constructed graphs with them
   `make graph-diff` can catch this kind of mistake.
 - **Check an IRI made from a source's text**, with `FILTER(ISIRI(IRI(?id)))`. If the
   text can't be an IRI, the main triple is dropped, but its annotation is not.
-- **Every record is for a work in its track's list.** So is every row of `agents.csv` and
-  `display-titles.csv`. The build checks that first
+- **Every record is for a work in its track's list.** So is every row of `agents.csv`,
+  `display-titles.csv`, `artstor-ssid.csv` and both `occurrences.csv`. The build checks that first
   ([`check_works.py`](../tools/staged-build/check_works.py)), so a rule can start from
   them without reading `artists-books.csv` or `reference-works.csv`.
 - **Every book's record has one 245**, and each of its 245s and 246s has one `$a`, with
@@ -143,6 +147,6 @@ it is in, the row of `agents.csv` that says who it names, and how
 make why-credited KEY=225WX3DB
 ```
 
-The records and rows themselves are not in Fuseki: they are 2.9 million triples,
+The records and rows themselves are not in Fuseki: they are 3.2 million triples,
 against fewer than 400,000 in all the graphs that it loads. Query them with `arq`
 in `graph/source/`.

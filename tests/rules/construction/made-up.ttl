@@ -1,0 +1,30 @@
+@base <https://dkglab.github.io/ns/artists-books/> .
+@prefix t: <https://dkglab.github.io/ns/artists-books/table#> .
+@prefix xyz: <http://sparql.xyz/facade-x/data/> .
+
+# Rows that we don't have yet. The works are made up, and this file is written by hand:
+# `make fixture` doesn't touch it.
+
+# A cluster that is not used, though its row still names a concept and a category.
+<table/construction-occurrences/90001> a t:ConstructionOccurrence ;
+  xyz:canonicalKey "MADEUP00" ; xyz:cluster "local|zines" ; xyz:rawLabel "Zines" .
+<table/construction-decisions/90001> a t:ConstructionDecision ;
+  xyz:cluster "local|zines" ; xyz:include "n" ; xyz:conceptId "zines" ; xyz:category "genre-form" .
+
+# A cluster that is used as a subject only. That is for rules/subjects.ttl.
+<table/subject-occurrences/90001> a t:SubjectOccurrence ;
+  xyz:canonicalKey "MADEUP00" ; xyz:cluster "lcsh|trees" ; xyz:rawLabel "Trees" .
+<table/subject-decisions/90001> a t:SubjectDecision ;
+  xyz:cluster "lcsh|trees" ; xyz:include "y" ; xyz:conceptId "trees" ; xyz:category "topical" .
+
+# One concept that two decisions put in different categories. It is the genre only of the
+# book whose heading is in the genre-form one.
+<table/construction-occurrences/90002> a t:ConstructionOccurrence ;
+  xyz:canonicalKey "MADEUP01" ; xyz:cluster "local|scrolls" ; xyz:rawLabel "Scrolls" .
+<table/construction-decisions/90002> a t:ConstructionDecision ;
+  xyz:cluster "local|scrolls" ; xyz:include "y" ; xyz:conceptId "scroll" ; xyz:category "genre-form" .
+<table/construction-occurrences/90003> a t:ConstructionOccurrence ;
+  xyz:canonicalKey "MADEUP02" ; xyz:cluster "aat|scrolls" ; xyz:rawLabel "scrolls (documents)" .
+<table/construction-decisions/90003> a t:ConstructionDecision ;
+  xyz:cluster "aat|scrolls" ; xyz:include "y" ; xyz:conceptId "scroll" ;
+  xyz:category "structure-physical-format" .

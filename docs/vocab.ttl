@@ -155,7 +155,7 @@ ab:pixelHeight a rdf:Property ;
 
 ab:imageViewType a rdf:Property ;
     rdfs:label "image view type" ;
-    rdfs:comment "What this image actually depicts: a skos:Concept in the ab:image-view-types scheme (cover, interior view, or enclosure). Most images are covers, but where the catalogue record holds no cover the image is an interior view or the enclosure, so a template should consult this before captioning one as the cover. Normalized by queries/artists-books.rq from the free-text \"Image View Type\" field JSTOR Forum carries in sources/ssid-media.csv." ;
+    rdfs:comment "What this image actually depicts: a skos:Concept in the ab:image-view-types scheme (cover, interior view, or enclosure). Most images are covers, but where the catalogue record holds no cover the image is an interior view or the enclosure, so a template should consult this before captioning one as the cover. Normalized by rules/images.ttl from the free-text \"Image View Type\" field JSTOR Forum carries in sources/ssid-media.csv." ;
     rdfs:domain ab:IIIFImageNode ;
     rdfs:range skos:Concept .
 
@@ -241,6 +241,30 @@ t:ReferenceWork a rdfs:Class ;
 t:Language a rdfs:Class ;
     rdfs:label "Language row" ;
     rdfs:comment "A row of sources/languages.csv, which gives the name of an LC language code." .
+
+t:ConstructionDecision a rdfs:Class ;
+    rdfs:label "Construction decision row" ;
+    rdfs:comment "A row of sources/construction/decisions.csv, which says by hand whether a cluster of headings names a construction method or genre, and which concept of the ab:construction-methods scheme it stands for." .
+
+t:ConstructionOccurrence a rdfs:Class ;
+    rdfs:label "Construction heading row" ;
+    rdfs:comment "A row of sources/construction/occurrences.csv, which lists the genre, material and technique headings in each book's MARC record, with the cluster that each is in." .
+
+t:SubjectDecision a rdfs:Class ;
+    rdfs:label "Subject decision row" ;
+    rdfs:comment "A row of sources/subjects/decisions.csv, which says by hand whether a cluster of headings names a subject, and which concept of the ab:subject-terms scheme it stands for." .
+
+t:SubjectOccurrence a rdfs:Class ;
+    rdfs:label "Subject heading row" ;
+    rdfs:comment "A row of sources/subjects/occurrences.csv, which lists the topical and geographic headings in each book's MARC record, with the cluster that each is in." .
+
+t:ArtstorLink a rdfs:Class ;
+    rdfs:label "Artstor link row" ;
+    rdfs:comment "A row of sources/artstor-ssid.csv, which gives the JSTOR Forum record number (SSID) that an Artstor link in a book's MARC record leads to." .
+
+t:ImageFile a rdfs:Class ;
+    rdfs:label "Image file row" ;
+    rdfs:comment "A row of sources/ssid-media.csv, which gives the place, size and description of the image of a JSTOR Forum record. The row, not the image, which is an ab:SourceImage." .
 
 t:position a rdf:Property ;
     rdfs:label "position" ;

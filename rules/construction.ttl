@@ -1,0 +1,61 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix rule: <https://dkglab.github.io/ns/artists-books/rule/> .
+@prefix table: <https://dkglab.github.io/ns/artists-books/table/> .
+@prefix issue: <https://github.com/dkglab/artists-books/issues/> .
+
+# How a book is made, and what kind of book it is: its materials, techniques, structure,
+# enclosure and genre. Each is a concept of sources/construction-methods.ttl, which is
+# built from the same two tables (sources/construction/README.md).
+#
+#   layer 0   the concepts that a book's headings stand for
+#   layer 1   which of them are genres
+#
+# The headings were mined from the MARC once. These rules read the table of them, not the
+# records, so the provenance leads to a row of that table and not to the field.
+
+rule:construction a sh:RuleSet ;
+  rdfs:label "Construction: how a book is made, and its genre" ;
+  sh:hasRule
+    rule:construction-method ,
+    rule:genre-form .
+
+rule:construction-method a sh:SPARQLRule ;
+  rdfs:label "Construction method from a book's headings" ;
+  dct:description """Gives a book each concept that one of its headings stands for, such as "Letterpress printing" or "Accordion fold". Headings that mean the same thing are in one cluster, and construction/decisions.csv says by hand which clusters are used, and for which concept. It can also use a heading that was mined as a subject, if that says what the book is and not what it is about ("Songs").""" ;
+  dct:source table:construction-decisions, table:construction-occurrences, table:subject-occurrences ;
+  dct:references issue:86, issue:148 ;
+  sh:runOnce true ;
+  sh:prefixes rule:prefixes ;
+  sh:construct """
+    CONSTRUCT { ?work ab:constructedUsing ?concept ~ ?note {| prov:wasDerivedFrom ?heading, ?decision |} }
+    WHERE {
+      ?decision a t:ConstructionDecision ; xyz:include "y" ; xyz:cluster ?cluster ; xyz:conceptId ?id .
+      VALUES ?mined { t:ConstructionOccurrence t:SubjectOccurrence }
+      ?heading xyz:cluster ?cluster ; a ?mined ; xyz:canonicalKey ?key .
+      BIND(IRI(CONCAT(STR(ab:), "construction/", ?id)) AS ?concept)
+      BIND(IRI(CONCAT(STR(ab:), "work/", ?key)) AS ?work)
+      BIND(IRI(CONCAT(STR(ab:), "annotation/", SHA256(CONCAT("construction-method ", STR(?heading), " ", ?id)))) AS ?note)
+    }
+  """ .
+
+rule:genre-form a sh:SPARQLRule ;
+  rdfs:label "Genre of a book" ;
+  dct:description """Says that a concept is a book's genre or form, if construction/decisions.csv puts it in the genre-form category ("Photobooks"). It is still one of the book's construction methods too, and the site shows it once, with those.""" ;
+  dct:source table:construction-decisions, table:construction-occurrences, table:subject-occurrences ;
+  dct:references issue:25, issue:117 ;
+  sh:layer 1 ;
+  sh:runOnce true ;
+  sh:prefixes rule:prefixes ;
+  sh:construct """
+    CONSTRUCT { ?work bf:genreForm ?concept ~ ?note {| prov:wasDerivedFrom ?heading, ?decision |} }
+    WHERE {
+      # The heading and the decision that gave the book the concept.
+      ?work ab:constructedUsing ?concept .
+      ?from rdf:reifies <<( ?work ab:constructedUsing ?concept )>> ; prov:wasDerivedFrom ?decision, ?heading .
+      ?decision a t:ConstructionDecision ; xyz:category "genre-form" ; xyz:conceptId ?id .
+      ?heading xyz:canonicalKey ?key .
+      BIND(IRI(CONCAT(STR(ab:), "annotation/", SHA256(CONCAT("genre-form ", STR(?heading), " ", ?id)))) AS ?note)
+    }
+  """ .

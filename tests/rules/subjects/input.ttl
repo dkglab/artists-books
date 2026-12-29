@@ -1,0 +1,248 @@
+@base <https://dkglab.github.io/ns/artists-books/> .
+@prefix ab: <https://dkglab.github.io/ns/artists-books/> .
+@prefix bf: <http://id.loc.gov/ontologies/bibframe/> .
+@prefix bflc: <http://id.loc.gov/ontologies/bflc/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix m: <https://dkglab.github.io/ns/artists-books/marc#> .
+@prefix madsrdf: <http://www.loc.gov/mads/rdf/v1#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rule: <https://dkglab.github.io/ns/artists-books/rule/> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix t: <https://dkglab.github.io/ns/artists-books/table#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix xyz: <http://sparql.xyz/facade-x/data/> .
+
+<table/subject-decisions/4>
+  xyz:category "geographic" ;
+  xyz:cluster "http://id.worldcat.org/fast/1204155." ;
+  xyz:conceptId "united-states" ;
+  xyz:include "y" ;
+  xyz:labels "United States" ;
+  xyz:prefLabel "United States" ;
+  a t:SubjectDecision ;
+  prov:wasDerivedFrom <file/sources/subjects/decisions.csv> ;
+  t:position 4 .
+
+<table/subject-decisions/80>
+  xyz:category "geographic" ;
+  xyz:cluster "http://id.worldcat.org/fast/1205805." ;
+  xyz:conceptId "cuba" ;
+  xyz:include "y" ;
+  xyz:labels "Cuba" ;
+  xyz:prefLabel "Cuba" ;
+  a t:SubjectDecision ;
+  prov:wasDerivedFrom <file/sources/subjects/decisions.csv> ;
+  t:position 80 .
+
+<table/subject-decisions/281>
+  xyz:category "topical" ;
+  xyz:cluster "http://id.worldcat.org/fast/807113." ;
+  xyz:conceptId "american-literature" ;
+  xyz:include "y" ;
+  xyz:labels "American literature" ;
+  xyz:prefLabel "Literature, American" ;
+  a t:SubjectDecision ;
+  prov:wasDerivedFrom <file/sources/subjects/decisions.csv> ;
+  t:position 281 .
+
+<table/subject-decisions/332>
+  xyz:cluster "abo.org|photographic-sequence" ;
+  xyz:include "n" ;
+  xyz:labels "Photographic sequence" ;
+  xyz:note "construction" ;
+  a t:SubjectDecision ;
+  prov:wasDerivedFrom <file/sources/subjects/decisions.csv> ;
+  t:position 332 .
+
+<table/subject-decisions/604>
+  xyz:category "topical" ;
+  xyz:cluster "http://id.loc.gov/authorities/subjects/sh85004341." ;
+  xyz:conceptId "american-literature" ;
+  xyz:include "y" ;
+  xyz:labels "American literature -- 20th century" ;
+  xyz:prefLabel "Literature, American" ;
+  a t:SubjectDecision ;
+  prov:wasDerivedFrom <file/sources/subjects/decisions.csv> ;
+  t:position 604 .
+
+<table/subject-decisions/620>
+  xyz:cluster "http://id.loc.gov/authorities/subjects/sh85022486." ;
+  xyz:include "n" ;
+  xyz:labels "Aleatory music" ;
+  xyz:note "→ construction (music, #148)" ;
+  a t:SubjectDecision ;
+  prov:wasDerivedFrom <file/sources/subjects/decisions.csv> ;
+  t:position 620 .
+
+<table/subject-decisions/862>
+  xyz:cluster "http://id.worldcat.org/fast/804693." ;
+  xyz:include "n" ;
+  xyz:labels "Aleatory music" ;
+  xyz:note "→ construction (music, #148)" ;
+  a t:SubjectDecision ;
+  prov:wasDerivedFrom <file/sources/subjects/decisions.csv> ;
+  t:position 862 .
+
+<table/subject-decisions/1682>
+  xyz:cluster "http://id.loc.gov/authorities/subjects/sh2010114197." ;
+  xyz:include "n" ;
+  xyz:labels "Songs, Spanish -- Cuba" ;
+  xyz:note "→ construction (music, #148)" ;
+  a t:SubjectDecision ;
+  prov:wasDerivedFrom <file/sources/subjects/decisions.csv> ;
+  t:position 1682 .
+
+<table/subject-decisions/2065>
+  xyz:category "topical" ;
+  xyz:cluster "http://id.loc.gov/authorities/subjects/sh85103036." ;
+  xyz:conceptId "plants" ;
+  xyz:include "y" ;
+  xyz:labels "Plants in art" ;
+  xyz:prefLabel "Plants" ;
+  a t:SubjectDecision ;
+  prov:wasDerivedFrom <file/sources/subjects/decisions.csv> ;
+  t:position 2065 .
+
+<table/subject-decisions/2599>
+  xyz:category "topical" ;
+  xyz:cluster "http://id.worldcat.org/fast/1066133." ;
+  xyz:conceptId "plants" ;
+  xyz:include "y" ;
+  xyz:labels "Plants in art" ;
+  xyz:prefLabel "Plants" ;
+  a t:SubjectDecision ;
+  prov:wasDerivedFrom <file/sources/subjects/decisions.csv> ;
+  t:position 2599 .
+
+<table/subject-decisions/2761>
+  xyz:cluster "http://id.worldcat.org/fast/1126526." ;
+  xyz:include "n" ;
+  xyz:labels "Songs, Spanish" ;
+  xyz:note "→ construction (music, #148)" ;
+  a t:SubjectDecision ;
+  prov:wasDerivedFrom <file/sources/subjects/decisions.csv> ;
+  t:position 2761 .
+
+<table/subject-occurrences/309>
+  xyz:canonicalKey "IVEFE799" ;
+  xyz:cluster "abo.org|photographic-sequence" ;
+  xyz:normLabel "photographic-sequence" ;
+  xyz:rawLabel "Photographic sequence" ;
+  a t:SubjectOccurrence ;
+  prov:wasDerivedFrom <file/sources/subjects/occurrences.csv> ;
+  t:position 309 .
+
+<table/subject-occurrences/879>
+  xyz:authority "http://id.loc.gov/authorities/subjects/sh2010114197" ;
+  xyz:canonicalKey "FSJCJQ4W" ;
+  xyz:cluster "http://id.loc.gov/authorities/subjects/sh2010114197." ;
+  xyz:normLabel "songs-spanish-cuba" ;
+  xyz:rawLabel "Songs, Spanish -- Cuba" ;
+  a t:SubjectOccurrence ;
+  prov:wasDerivedFrom <file/sources/subjects/occurrences.csv> ;
+  t:position 879 .
+
+<table/subject-occurrences/984>
+  xyz:authority "http://id.loc.gov/authorities/subjects/sh85002541" ;
+  xyz:canonicalKey "NLXP37LX" ;
+  xyz:cluster "http://id.loc.gov/authorities/subjects/sh85002541" ;
+  xyz:normLabel "aids-disease" ;
+  xyz:rawLabel "AIDS (Disease)" ;
+  a t:SubjectOccurrence ;
+  prov:wasDerivedFrom <file/sources/subjects/occurrences.csv> ;
+  t:position 984 .
+
+<table/subject-occurrences/994>
+  xyz:authority "http://id.loc.gov/authorities/subjects/sh85004341" ;
+  xyz:canonicalKey "F6BF5MAF" ;
+  xyz:cluster "http://id.loc.gov/authorities/subjects/sh85004341." ;
+  xyz:normLabel "american-literature-20th-century" ;
+  xyz:rawLabel "American literature -- 20th century" ;
+  a t:SubjectOccurrence ;
+  prov:wasDerivedFrom <file/sources/subjects/occurrences.csv> ;
+  t:position 994 .
+
+<table/subject-occurrences/1169>
+  xyz:authority "http://id.loc.gov/authorities/subjects/sh85022486" ;
+  xyz:canonicalKey "F6BF5MAF" ;
+  xyz:cluster "http://id.loc.gov/authorities/subjects/sh85022486." ;
+  xyz:normLabel "aleatory-music" ;
+  xyz:rawLabel "Aleatory music" ;
+  a t:SubjectOccurrence ;
+  prov:wasDerivedFrom <file/sources/subjects/occurrences.csv> ;
+  t:position 1169 .
+
+<table/subject-occurrences/1811>
+  xyz:authority "http://id.loc.gov/authorities/subjects/sh85103036" ;
+  xyz:canonicalKey "IVEFE799" ;
+  xyz:cluster "http://id.loc.gov/authorities/subjects/sh85103036." ;
+  xyz:normLabel "plants-in-art" ;
+  xyz:rawLabel "Plants in art" ;
+  a t:SubjectOccurrence ;
+  prov:wasDerivedFrom <file/sources/subjects/occurrences.csv> ;
+  t:position 1811 .
+
+<table/subject-occurrences/3102>
+  xyz:authority "http://id.worldcat.org/fast/1066133" ;
+  xyz:canonicalKey "IVEFE799" ;
+  xyz:cluster "http://id.worldcat.org/fast/1066133." ;
+  xyz:normLabel "plants-in-art" ;
+  xyz:rawLabel "Plants in art" ;
+  a t:SubjectOccurrence ;
+  prov:wasDerivedFrom <file/sources/subjects/occurrences.csv> ;
+  t:position 3102 .
+
+<table/subject-occurrences/3442>
+  xyz:authority "http://id.worldcat.org/fast/1126526" ;
+  xyz:canonicalKey "FSJCJQ4W" ;
+  xyz:cluster "http://id.worldcat.org/fast/1126526." ;
+  xyz:normLabel "songs-spanish" ;
+  xyz:rawLabel "Songs, Spanish" ;
+  a t:SubjectOccurrence ;
+  prov:wasDerivedFrom <file/sources/subjects/occurrences.csv> ;
+  t:position 3442 .
+
+<table/subject-occurrences/3914>
+  xyz:authority "http://id.worldcat.org/fast/1204155" ;
+  xyz:canonicalKey "F6BF5MAF" ;
+  xyz:cluster "http://id.worldcat.org/fast/1204155." ;
+  xyz:normLabel "united-states" ;
+  xyz:rawLabel "United States" ;
+  a t:SubjectOccurrence ;
+  prov:wasDerivedFrom <file/sources/subjects/occurrences.csv> ;
+  t:position 3914 .
+
+<table/subject-occurrences/4195>
+  xyz:authority "http://id.worldcat.org/fast/1205805" ;
+  xyz:canonicalKey "FSJCJQ4W" ;
+  xyz:cluster "http://id.worldcat.org/fast/1205805." ;
+  xyz:normLabel "cuba" ;
+  xyz:rawLabel "Cuba" ;
+  a t:SubjectOccurrence ;
+  prov:wasDerivedFrom <file/sources/subjects/occurrences.csv> ;
+  t:position 4195 .
+
+<table/subject-occurrences/4817>
+  xyz:authority "http://id.worldcat.org/fast/804693" ;
+  xyz:canonicalKey "F6BF5MAF" ;
+  xyz:cluster "http://id.worldcat.org/fast/804693." ;
+  xyz:normLabel "aleatory-music" ;
+  xyz:rawLabel "Aleatory music" ;
+  a t:SubjectOccurrence ;
+  prov:wasDerivedFrom <file/sources/subjects/occurrences.csv> ;
+  t:position 4817 .
+
+<table/subject-occurrences/4844>
+  xyz:authority "http://id.worldcat.org/fast/807113" ;
+  xyz:canonicalKey "F6BF5MAF" ;
+  xyz:cluster "http://id.worldcat.org/fast/807113." ;
+  xyz:normLabel "american-literature" ;
+  xyz:rawLabel "American literature" ;
+  a t:SubjectOccurrence ;
+  prov:wasDerivedFrom <file/sources/subjects/occurrences.csv> ;
+  t:position 4844 .

@@ -140,7 +140,7 @@ need a decision.
 
 ## Using the scheme in the site (#105)
 
-Wired up, mirroring construction (#103): `queries/artists-books.rq` joins each
+Wired up, mirroring construction (#103): `rules/subjects.ttl` joins each
 book's heading occurrences (`occurrences.csv`, keyed by canonical key) to
 `decisions.csv` and emits `ab:hasSubject <concept>`; Fuseki loads
 `../subject-terms.ttl` alongside the other graphs (`tools/fuseki/Makefile`); the

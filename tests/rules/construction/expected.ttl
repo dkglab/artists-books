@@ -1,0 +1,75 @@
+@base <https://dkglab.github.io/ns/artists-books/> .
+@prefix ab: <https://dkglab.github.io/ns/artists-books/> .
+@prefix bf: <http://id.loc.gov/ontologies/bibframe/> .
+@prefix bflc: <http://id.loc.gov/ontologies/bflc/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix m: <https://dkglab.github.io/ns/artists-books/marc#> .
+@prefix madsrdf: <http://www.loc.gov/mads/rdf/v1#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rule: <https://dkglab.github.io/ns/artists-books/rule/> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix t: <https://dkglab.github.io/ns/artists-books/table#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix xyz: <http://sparql.xyz/facade-x/data/> .
+
+<work/F6BF5MAF>
+  bf:genreForm <construction/music>
+    {| prov:wasDerivedFrom <table/construction-decisions/1189> ; prov:wasDerivedFrom <table/construction-occurrences/8726> |}
+    {| prov:wasDerivedFrom <table/construction-decisions/1297> ; prov:wasDerivedFrom <table/subject-occurrences/1169> |}
+    {| prov:wasDerivedFrom <table/construction-decisions/1298> ; prov:wasDerivedFrom <table/subject-occurrences/4817> |}
+    {| sh:sourceRule rule:genre-form |} ;
+  ab:constructedUsing <construction/music>
+    {| prov:wasDerivedFrom <table/construction-decisions/1189> ; prov:wasDerivedFrom <table/construction-occurrences/8726> |}
+    {| prov:wasDerivedFrom <table/construction-decisions/1297> ; prov:wasDerivedFrom <table/subject-occurrences/1169> |}
+    {| prov:wasDerivedFrom <table/construction-decisions/1298> ; prov:wasDerivedFrom <table/subject-occurrences/4817> |}
+    {| sh:sourceRule rule:construction-method |} .
+
+<work/FSJCJQ4W>
+  bf:genreForm <construction/music>
+    {| prov:wasDerivedFrom <table/construction-decisions/1300> ; prov:wasDerivedFrom <table/subject-occurrences/879> |}
+    {| prov:wasDerivedFrom <table/construction-decisions/1306> ; prov:wasDerivedFrom <table/subject-occurrences/3442> |}
+    {| sh:sourceRule rule:genre-form |} ;
+  bf:genreForm <construction/poetry>
+    {| prov:wasDerivedFrom <table/construction-decisions/195> ; prov:wasDerivedFrom <table/construction-occurrences/4303> |}
+    {| sh:sourceRule rule:genre-form |} ;
+  ab:constructedUsing <construction/music>
+    {| prov:wasDerivedFrom <table/construction-decisions/1300> ; prov:wasDerivedFrom <table/subject-occurrences/879> |}
+    {| prov:wasDerivedFrom <table/construction-decisions/1306> ; prov:wasDerivedFrom <table/subject-occurrences/3442> |}
+    {| sh:sourceRule rule:construction-method |} ;
+  ab:constructedUsing <construction/poetry>
+    {| prov:wasDerivedFrom <table/construction-decisions/195> ; prov:wasDerivedFrom <table/construction-occurrences/4303> |}
+    {| sh:sourceRule rule:construction-method |} .
+
+<work/IVEFE799>
+  ab:constructedUsing <construction/photography>
+    {| prov:wasDerivedFrom <table/construction-decisions/517> ; prov:wasDerivedFrom <table/construction-occurrences/3743> |}
+    {| prov:wasDerivedFrom <table/construction-decisions/517> ; prov:wasDerivedFrom <table/subject-occurrences/309> |}
+    {| sh:sourceRule rule:construction-method |} .
+
+<work/MADEUP01>
+  bf:genreForm <construction/scroll>
+    {| prov:wasDerivedFrom <table/construction-decisions/90002> ; prov:wasDerivedFrom <table/construction-occurrences/90002> |}
+    {| sh:sourceRule rule:genre-form |} ;
+  ab:constructedUsing <construction/scroll>
+    {| prov:wasDerivedFrom <table/construction-decisions/90002> ; prov:wasDerivedFrom <table/construction-occurrences/90002> |}
+    {| sh:sourceRule rule:construction-method |} .
+
+<work/MADEUP02>
+  ab:constructedUsing <construction/scroll>
+    {| prov:wasDerivedFrom <table/construction-decisions/90003> ; prov:wasDerivedFrom <table/construction-occurrences/90003> |}
+    {| sh:sourceRule rule:construction-method |} .
+
+<work/RXLNNMIL>
+  bf:genreForm <construction/music>
+    {| prov:wasDerivedFrom <table/construction-decisions/1314> ; prov:wasDerivedFrom <table/subject-occurrences/10137> |}
+    {| prov:wasDerivedFrom <table/construction-decisions/267> ; prov:wasDerivedFrom <table/construction-occurrences/8930> |}
+    {| sh:sourceRule rule:genre-form |} ;
+  ab:constructedUsing <construction/music>
+    {| prov:wasDerivedFrom <table/construction-decisions/1314> ; prov:wasDerivedFrom <table/subject-occurrences/10137> |}
+    {| prov:wasDerivedFrom <table/construction-decisions/267> ; prov:wasDerivedFrom <table/construction-occurrences/8930> |}
+    {| sh:sourceRule rule:construction-method |} .

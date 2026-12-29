@@ -187,7 +187,7 @@ change, checked against the W3C tests. The rule bodies are ordinary SPARQL
 
 ## Where things stand
 
-Steps 1 to 7 are done. They are ten stacked PRs awaiting review:
+Steps 1 to 8 are done. They are eleven stacked PRs awaiting review:
 [#284](https://github.com/dkglab/artists-books/pull/284) has the runner,
 [#285](https://github.com/dkglab/artists-books/pull/285) the foundation,
 [#286](https://github.com/dkglab/artists-books/pull/286) the first two rule sets,
@@ -198,17 +198,19 @@ each agent was chosen, [#288](https://github.com/dkglab/artists-books/pull/288) 
 checks that every record is for a listed work,
 [#291](https://github.com/dkglab/artists-books/pull/291) has `rules/identifiers.ttl`,
 [#294](https://github.com/dkglab/artists-books/pull/294) has `rules/titles.ttl`,
-[#295](https://github.com/dkglab/artists-books/pull/295) has `rules/languages.ttl`, and
-[#296](https://github.com/dkglab/artists-books/pull/296) has `rules/descriptions.ttl`.
+[#295](https://github.com/dkglab/artists-books/pull/295) has `rules/languages.ttl`,
+[#296](https://github.com/dkglab/artists-books/pull/296) has `rules/descriptions.ttl`, and
+the eleventh has `rules/construction.ttl`, `rules/subjects.ttl` and `rules/images.ttl`.
 [`rules/README.md`](rules/README.md) says how to add another rule set.
 
 The rules give the same triples as the queries they replace: 62,275 for contributions,
 roles and agents, 3,405 for related works, 29,090 for identifiers, 48,305 for titles,
-7,997 for languages and 28,511 for descriptions, except that one book's title now has its
+7,997 for languages, 28,511 for descriptions, 3,290 for construction, 3,485 for subjects
+and 21,996 for images, except that one book's title now has its
 parts in the right order (step 5), two books have a second language note (step 6), 67
 books have more of their physical description or summary, and 169 books' dimensions no
 longer end in "+" (both step 7). `artists-books.rq` is
-1,158 lines shorter than on `main`, about four fifths, and `reference-works.rq` 285.
+1,368 lines shorter than on `main`, with 67 left, and `reference-works.rq` 285.
 Neither reads what is in a MARC record any more: only `publications.rq` does.
 
 ## How each step is checked
@@ -383,8 +385,17 @@ self-contained query until the pattern is settled.
 
 ### 8. Tables with no MARC
 
-- [ ] Port construction methods, genre/form, subjects and the JSTOR images.
-      These are joins between CSVs, so they need only `tables.rq`.
+- [x] Port construction methods, genre/form, subjects and the JSTOR images.
+      These are joins between CSVs, so they need only `tables.rq`. They are three rule
+      sets, `rules/construction.ttl`, `rules/subjects.ttl` and `rules/images.ttl`, and
+      nothing in the output changes.
+- [x] Record the rows that each came from: the heading and the decision that gave it a
+      concept, or the link and the image file. `occurrences.csv` doesn't say which MARC field
+      a heading is from. Step 11 could add that.
+- [x] Make the thumbnail from the image that the first rule gave, instead of joining the
+      tables and naming the view a second time.
+- [x] Fail the build if a row of either `occurrences.csv` or of `artstor-ssid.csv` is for a
+      book that isn't listed (`check_works.py`). The old query ignored such a row.
 
 ### 9. Works, and retiring the old queries
 
@@ -461,9 +472,9 @@ on, so treat them as approximate.
 
 | Now | Time | Staged | Time |
 |---|---|---|---|
-| `artists-books.rq` | 84 s | `marc.rq` | 41–50 s |
+| `artists-books.rq` (2 s after step 8) | 84 s | `marc.rq` | 41–50 s |
 | `publications.rq` | 59 s | Check of the MARC copy | 10 s |
-| `reference-works.rq` | 4 s | `tables.rq` (seven tables) | 5 s |
+| `reference-works.rq` | 4 s | `tables.rq` (thirteen tables) | 8 s |
 | | | Runner: load the source graph | 8–9 s |
 | | | Runner: contributions and agents | 1.5 s |
 | | | Runner: related works | 1.3 s |
@@ -471,9 +482,10 @@ on, so treat them as approximate.
 | | | Runner: titles | 1.6 s |
 | | | Runner: languages | 1.1 s |
 | | | Runner: descriptions | 2.4 s |
+| | | Runner: construction, subjects and images | 0.3 s |
 | | | Runner: write the graph and the provenance | 3 s |
 
-- **The end state should be faster**, but only the rules of steps 2 to 7 have been
+- **The end state should be faster**, but only the rules of steps 2 to 8 have been
   timed.
 - **Builds are slower partway through.** Until steps 9 and 10, a full build runs
   the old queries and the new stages.

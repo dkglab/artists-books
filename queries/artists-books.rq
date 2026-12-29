@@ -2,41 +2,12 @@ PREFIX xyz: <http://sparql.xyz/facade-x/data/>
 PREFIX fx: <http://sparql.xyz/facade-x/ns/>
 PREFIX fxe: <http://sparql.xyz/facade-x/engine/>
 PREFIX ab: <https://dkglab.github.io/ns/artists-books/>
-PREFIX bf: <http://id.loc.gov/ontologies/bibframe/>
-PREFIX schema: <https://schema.org/>
-PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 
 CONSTRUCT {
   ?book a ab:ArtistsBook ;
     ab:itemKey ?canonical_key ;
     ab:heldBySloane ?held_flag ;
-    ab:constructedUsing ?constructionConcept ;
-    bf:genreForm ?genreFormConcept ;
-    ab:hasSubject ?subjectConcept ;
-    ab:sourceImage ?sourceImage ;
-    ab:representativeImage ?thumbnail ;
     .
-
-  ?sourceImage a ab:SourceImage ;
-    schema:about ?book ;
-    ab:iiifPath ?src_iiif_path ;
-    schema:contentUrl ?src_url ;
-    schema:encodingFormat "image/jpeg" ;
-    ab:pixelWidth ?src_width ;
-    ab:pixelHeight ?src_height ;
-    ab:imageViewType ?srcViewConcept ;
-    .
-
-  ?thumbnail a ab:Thumbnail ;
-    schema:about ?book ;
-    ab:iiifPath ?thumb_iiif_path ;
-    schema:contentUrl ?thumb_url ;
-    schema:encodingFormat "image/jpeg" ;
-    ab:pixelWidth ?thumb_width ;
-    ab:pixelHeight ?thumb_height ;
-    ab:imageViewType ?thumbViewConcept ;
-    .
-
 }
 WHERE {
   SERVICE <x-sparql-anything:location=sources/artists-books.csv> {
@@ -67,9 +38,9 @@ WHERE {
     BIND(IF(BOUND(?held_raw), true, ?sentinel) AS ?held_flag)
   }
 
-  # Whether the book has a MARC record, for the FILTER below. What the records say is in
-  # the graphs that rules/ builds. Each file is named after its book's key, so listing the
-  # directory is enough, and saves reading them all.
+  # Whether the book has a MARC record, for the FILTER below. What the records say, and
+  # everything else about a book, is in the graphs that rules/ builds. Each file is named
+  # after its book's key, so listing the directory is enough, and saves reading them all.
   OPTIONAL {
     SELECT ?canonical_key (true AS ?has_record) WHERE {
       SERVICE <x-sparql-anything:location=sources/marc/artists-books-marc/> {
@@ -93,185 +64,4 @@ WHERE {
     }
   }
   FILTER(BOUND(?zotero_title) || BOUND(?has_record) || BOUND(?has_display_title))
-
-  # Construction & production methods (#86). Attach ab:constructedUsing by
-  # joining each book's genre/technique/material heading occurrences
-  # (sources/construction/occurrences.csv, one row per book heading, keyed by the
-  # canonical key) to the curated decisions (sources/construction/decisions.csv)
-  # on the cluster key -- the same reconciliation unit the SKOS scheme itself is
-  # built from (sources/construction/build-scheme.rq). Only include=y clusters
-  # carry a conceptId, so a book emits one edge per distinct construction concept
-  # its headings map to. The concept URI is minted exactly as in the scheme
-  # (ab:construction/<conceptId>), so it resolves against sources/construction-
-  # methods.ttl, which Fuseki loads alongside this graph. Kept OPTIONAL so a book
-  # with no construction heading emits nothing.
-  #
-  # Both inputs are small committed CSVs -- the MARC was traversed once, offline,
-  # to produce occurrences.csv (see mine-occurrences.rq) -- so this is a cheap
-  # CSV-to-CSV join, not a second pass over the MARC. Wrapped in a sub-SELECT
-  # so it is evaluated once and hash-joined to the outer books on ?canonical_key.
-  # decisions is listed first (the ~60 include=y rows drive the join) so ARQ's
-  # linear `sequence` re-reads only the occurrences CSV per decision, not vice
-  # versa.
-  #
-  # Genre/form (#25) is not a separate track: it is the construction scheme's
-  # genre-form category (#117), so a concept in that category also gets a
-  # bf:genreForm edge, the BIBFRAME home for MARC 655 genre. Same concept URI,
-  # so the site renders it once, under construction. ?noGenreForm is never
-  # bound, so the IF leaves ?genreFormConcept unbound for other categories.
-  OPTIONAL {
-    SELECT DISTINCT ?canonical_key ?constructionConcept ?genreFormConcept WHERE {
-      SERVICE <x-sparql-anything:location=sources/construction/decisions.csv,csv.headers=true> {
-        ?dRow xyz:cluster    ?cCluster ;
-              xyz:include    "y" ;
-              xyz:conceptId  ?cConceptId ;
-              xyz:category   ?cCategory .
-      }
-      # Subject-track occurrences are UNIONed in so a construction decision can
-      # claim a 650 heading the construction pool doesn't mine (#148; see
-      # sources/construction/build-scheme.rq).
-      {
-        SERVICE <x-sparql-anything:location=sources/construction/occurrences.csv,csv.headers=true> {
-          ?oRow xyz:canonicalKey ?canonical_key ;
-                xyz:cluster       ?cCluster .
-        }
-      } UNION {
-        SERVICE <x-sparql-anything:location=sources/subjects/occurrences.csv,csv.headers=true> {
-          ?oRow xyz:canonicalKey ?canonical_key ;
-                xyz:cluster       ?cCluster .
-        }
-      }
-      BIND(fx:entity(ab:, "construction/", ?cConceptId) AS ?constructionConcept)
-      BIND(IF(?cCategory = "genre-form", ?constructionConcept, ?noGenreForm) AS ?genreFormConcept)
-    }
-  }
-
-  # Subject terms (#105). Attach ab:hasSubject exactly as ab:constructedUsing
-  # above, but from the parallel subjects pipeline: join each book's 650/651
-  # subject-heading occurrences (sources/subjects/occurrences.csv, keyed by the
-  # canonical key) to the curated decisions (sources/subjects/decisions.csv) on
-  # the shared cluster key, and mint ab:subject/<conceptId> -- the same URI the
-  # SKOS scheme defines (sources/subjects/build-scheme.rq), so it resolves against
-  # sources/subject-terms.ttl, which Fuseki loads alongside this graph. The two
-  # SERVICEs bind the same ?sCluster so ARQ hash-joins them. Kept OPTIONAL so a
-  # book with no subject heading emits nothing.
-  OPTIONAL {
-    SELECT DISTINCT ?canonical_key ?subjectConcept WHERE {
-      SERVICE <x-sparql-anything:location=sources/subjects/decisions.csv,csv.headers=true> {
-        ?sdRow xyz:cluster    ?sCluster ;
-               xyz:include    "y" ;
-               xyz:conceptId  ?sConceptId .
-      }
-      SERVICE <x-sparql-anything:location=sources/subjects/occurrences.csv,csv.headers=true> {
-        ?soRow xyz:canonicalKey ?canonical_key ;
-               xyz:cluster       ?sCluster .
-      }
-      BIND(fx:entity(ab:, "subject/", ?sConceptId) AS ?subjectConcept)
-    }
-  }
-
-  # Images (#9). Attach the JSTOR IIIF imagery by joining the canonical key to a
-  # Forum SSID (sources/artstor-ssid.csv), then the SSID to its image
-  # (sources/ssid-media.csv). Both are small committed CSVs, so this is a cheap
-  # CSV-to-CSV join; the two SERVICEs bind the same ?ssid so ARQ hash-joins them.
-  # Only about 1,145 of the 7,920 books have any image at all, so both blocks are
-  # OPTIONAL and every minted node hangs off a key that only binds on a match.
-  #
-  # status "ok" is required on both sides: nine SSIDs are access-restricted and
-  # 403 at the image tier, and one crosswalk row resolved to a not-found page.
-  #
-  # The dimensions emitted are the *master's*, straight from the CSV, not those of
-  # the derivative at schema:contentUrl -- see ab:IIIFImageNode in docs/vocab.ttl
-  # for why (in short: the master's are exact and carry the same aspect ratio).
-  #
-  # One ab:SourceImage per SSID, keyed by SSID like the per-creator contributions
-  # are keyed by creator. Four books legitimately have several -- multi-volume
-  # sets and cover variants -- so the book key alone would collapse distinct
-  # images onto one node and emit multi-valued paths and dimensions.
-  OPTIONAL {
-    SELECT DISTINCT ?canonical_key ?sourceImage ?src_iiif_path ?src_url
-                    ?src_width ?src_height ?srcViewConcept
-    WHERE {
-      SERVICE <x-sparql-anything:location=sources/artstor-ssid.csv,csv.headers=true> {
-        ?imgRow xyz:canonicalKey ?canonical_key ;
-                xyz:ssid         ?ssid ;
-                xyz:status       "ok" .
-      }
-      SERVICE <x-sparql-anything:location=sources/ssid-media.csv,csv.headers=true> {
-        ?mediaRow xyz:ssid          ?ssid ;
-                  xyz:status        "ok" ;
-                  xyz:iiifPath      ?src_iiif_path ;
-                  xyz:width         ?src_width_raw ;
-                  xyz:height        ?src_height_raw ;
-                  xyz:imageViewType ?src_view_raw .
-      }
-      BIND(fx:entity(ab:, "work/", ?canonical_key, "/image/", ?ssid) AS ?sourceImage)
-      BIND(xsd:integer(?src_width_raw) AS ?src_width)
-      BIND(xsd:integer(?src_height_raw) AS ?src_height)
-      BIND(STRDT(CONCAT("https://www.jstor.org", ?src_iiif_path, "/full/,1200/0/default.jpg"), xsd:anyURI) AS ?src_url)
-
-      # Normalize Forum's free-text "Image View Type" onto the three concepts in
-      # sources/image-view-types.ttl, which Fuseki loads alongside this graph.
-      # Thirteen spellings occur; image 1 is the cover in ~1,039 records, an
-      # interior in 45, and the enclosure in the rest. Anything unrecognized
-      # leaves ?src_view_slug unbound and emits no term rather than guessing.
-      BIND(LCASE(?src_view_raw) AS ?src_view_lc)
-      BIND(IF(STRSTARTS(?src_view_lc, "(cover") || STRSTARTS(?src_view_lc, "(front"), "cover",
-           IF(STRSTARTS(?src_view_lc, "(interior"), "interior",
-           IF(CONTAINS(?src_view_lc, "enclosure") || CONTAINS(?src_view_lc, "bag"), "enclosure",
-              ?sentinel))) AS ?src_view_slug)
-      BIND(IF(BOUND(?src_view_slug),
-              fx:entity(ab:, "image-view/", ?src_view_slug), ?sentinel) AS ?srcViewConcept)
-    }
-  }
-
-  # One ab:Thumbnail per book -- the representative one, so the index gets exactly
-  # one row per book. Where a book has several SSIDs the lowest wins; they are all
-  # covers, so there is no better discriminator than picking deterministically.
-  # Both halves are self-contained sub-SELECTs joined on ?ssid afterwards, so
-  # neither pushes a bound key into a SERVICE and each CSV is triplified once.
-  OPTIONAL {
-    SELECT ?canonical_key ?thumbnail ?thumb_iiif_path ?thumb_url
-           ?thumb_width ?thumb_height ?thumbViewConcept
-    WHERE {
-      {
-        SELECT ?canonical_key (STR(MIN(?ssid_num)) AS ?ssid) WHERE {
-          SERVICE <x-sparql-anything:location=sources/artstor-ssid.csv,csv.headers=true> {
-            ?anyRow xyz:canonicalKey ?canonical_key ;
-                    xyz:ssid         ?any_ssid ;
-                    xyz:status       "ok" .
-          }
-          SERVICE <x-sparql-anything:location=sources/ssid-media.csv,csv.headers=true> {
-            ?anyMedia xyz:ssid   ?any_ssid ;
-                      xyz:status "ok" .
-          }
-          BIND(xsd:integer(?any_ssid) AS ?ssid_num)
-        }
-        GROUP BY ?canonical_key
-      }
-      {
-        SELECT ?ssid ?thumb_iiif_path ?thumb_width_raw ?thumb_height_raw ?thumb_view_raw WHERE {
-          SERVICE <x-sparql-anything:location=sources/ssid-media.csv,csv.headers=true> {
-            ?thumbRow xyz:ssid          ?ssid ;
-                      xyz:status        "ok" ;
-                      xyz:iiifPath      ?thumb_iiif_path ;
-                      xyz:width         ?thumb_width_raw ;
-                      xyz:height        ?thumb_height_raw ;
-                      xyz:imageViewType ?thumb_view_raw .
-          }
-        }
-      }
-      BIND(fx:entity(ab:, "work/", ?canonical_key, "/thumbnail") AS ?thumbnail)
-      BIND(xsd:integer(?thumb_width_raw) AS ?thumb_width)
-      BIND(xsd:integer(?thumb_height_raw) AS ?thumb_height)
-      BIND(STRDT(CONCAT("https://www.jstor.org", ?thumb_iiif_path, "/full/,300/0/default.jpg"), xsd:anyURI) AS ?thumb_url)
-      BIND(LCASE(?thumb_view_raw) AS ?thumb_view_lc)
-      BIND(IF(STRSTARTS(?thumb_view_lc, "(cover") || STRSTARTS(?thumb_view_lc, "(front"), "cover",
-           IF(STRSTARTS(?thumb_view_lc, "(interior"), "interior",
-           IF(CONTAINS(?thumb_view_lc, "enclosure") || CONTAINS(?thumb_view_lc, "bag"), "enclosure",
-              ?sentinel))) AS ?thumb_view_slug)
-      BIND(IF(BOUND(?thumb_view_slug),
-              fx:entity(ab:, "image-view/", ?thumb_view_slug), ?sentinel) AS ?thumbViewConcept)
-    }
-  }
 }

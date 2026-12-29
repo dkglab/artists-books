@@ -1,8 +1,8 @@
 # Query performance — avoiding blowup in the construct step
 
 Notes on keeping the SPARQL-Anything queries fast. Most were learned on
-`queries/artists-books.rq`, which has since handed its MARC over to the rules
-([`PLAN.md`](../PLAN.md)) and now reads only the names of the record files.
+`queries/artists-books.rq`, which has since handed its MARC and most of its tables over
+to the rules ([`PLAN.md`](../PLAN.md)) and now reads only the names of the record files.
 `queries/publications.rq` and `queries/marc.rq` still read the records.
 
 These queries read the source CSVs and the per-record MARC directories (#81)

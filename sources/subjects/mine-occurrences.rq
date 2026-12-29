@@ -5,7 +5,7 @@
 #   - build-scheme.rq joins it to decisions.csv on ?cluster to build the SKOS
 #     scheme (it ignores ?canonicalKey; the DISTINCT variants per cluster are
 #     what it needs);
-#   - queries/artists-books.rq (follow-up) joins it to decisions.csv on ?cluster,
+#   - rules/subjects.ttl joins it to decisions.csv on ?cluster,
 #     keyed by ?canonicalKey, to attach ab:hasSubject to each book.
 #
 # It exists as its own committed CSV, rather than being read inline by those

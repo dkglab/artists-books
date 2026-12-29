@@ -1,0 +1,792 @@
+@base <https://dkglab.github.io/ns/artists-books/> .
+@prefix ab: <https://dkglab.github.io/ns/artists-books/> .
+@prefix bf: <http://id.loc.gov/ontologies/bibframe/> .
+@prefix bflc: <http://id.loc.gov/ontologies/bflc/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix m: <https://dkglab.github.io/ns/artists-books/marc#> .
+@prefix madsrdf: <http://www.loc.gov/mads/rdf/v1#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rule: <https://dkglab.github.io/ns/artists-books/rule/> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix t: <https://dkglab.github.io/ns/artists-books/table#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix xyz: <http://sparql.xyz/facade-x/data/> .
+
+<work/4ZJG7DPJ/image/25487928>
+  a ab:SourceImage
+    {| sh:sourceRule rule:source-image |} ;
+  ab:iiifPath "/iiif/2019/07/15/19/b018c351-efd1-47c2-8cae-ccd6dfcb0a24_jpeg.tif"
+    {| sh:sourceRule rule:source-image |} ;
+  ab:imageViewType <image-view/cover>
+    {| sh:sourceRule rule:image-view |} ;
+  ab:pixelHeight 2400
+    {| sh:sourceRule rule:source-image |} ;
+  ab:pixelWidth 1800
+    {| sh:sourceRule rule:source-image |} ;
+  schema:about <work/4ZJG7DPJ>
+    {| sh:sourceRule rule:source-image |} ;
+  schema:contentUrl "https://www.jstor.org/iiif/2019/07/15/19/b018c351-efd1-47c2-8cae-ccd6dfcb0a24_jpeg.tif/full/,1200/0/default.jpg"^^xsd:anyURI
+    {| sh:sourceRule rule:source-image |} ;
+  schema:encodingFormat "image/jpeg"
+    {| sh:sourceRule rule:source-image |} .
+
+<work/4ZJG7DPJ/image/25487930>
+  a ab:SourceImage
+    {| sh:sourceRule rule:source-image |} ;
+  ab:iiifPath "/iiif/2019/07/15/19/dca3409a-5631-4776-9501-79a7d11d7d5b_jpeg.tif"
+    {| sh:sourceRule rule:source-image |} ;
+  ab:imageViewType <image-view/cover>
+    {| sh:sourceRule rule:image-view |} ;
+  ab:pixelHeight 3199
+    {| sh:sourceRule rule:source-image |} ;
+  ab:pixelWidth 2400
+    {| sh:sourceRule rule:source-image |} ;
+  schema:about <work/4ZJG7DPJ>
+    {| sh:sourceRule rule:source-image |} ;
+  schema:contentUrl "https://www.jstor.org/iiif/2019/07/15/19/dca3409a-5631-4776-9501-79a7d11d7d5b_jpeg.tif/full/,1200/0/default.jpg"^^xsd:anyURI
+    {| sh:sourceRule rule:source-image |} ;
+  schema:encodingFormat "image/jpeg"
+    {| sh:sourceRule rule:source-image |} .
+
+<work/4ZJG7DPJ/thumbnail>
+  a ab:Thumbnail
+    {| sh:sourceRule rule:thumbnail |} ;
+  ab:iiifPath "/iiif/2019/07/15/19/b018c351-efd1-47c2-8cae-ccd6dfcb0a24_jpeg.tif"
+    {| sh:sourceRule rule:thumbnail |} ;
+  ab:imageViewType <image-view/cover>
+    {| sh:sourceRule rule:thumbnail |} ;
+  ab:pixelHeight 2400
+    {| sh:sourceRule rule:thumbnail |} ;
+  ab:pixelWidth 1800
+    {| sh:sourceRule rule:thumbnail |} ;
+  schema:about <work/4ZJG7DPJ>
+    {| sh:sourceRule rule:thumbnail |} ;
+  schema:contentUrl "https://www.jstor.org/iiif/2019/07/15/19/b018c351-efd1-47c2-8cae-ccd6dfcb0a24_jpeg.tif/full/,300/0/default.jpg"^^xsd:anyURI
+    {| sh:sourceRule rule:thumbnail |} ;
+  schema:encodingFormat "image/jpeg"
+    {| sh:sourceRule rule:thumbnail |} .
+
+<work/4ZJG7DPJ>
+  ab:representativeImage <work/4ZJG7DPJ/thumbnail>
+    {| prov:wasDerivedFrom <table/artstor-ssid/121> ; prov:wasDerivedFrom <table/ssid-media/117> |}
+    {| sh:sourceRule rule:thumbnail |} ;
+  ab:sourceImage <work/4ZJG7DPJ/image/25487928>
+    {| prov:wasDerivedFrom <table/artstor-ssid/121> ; prov:wasDerivedFrom <table/ssid-media/117> |}
+    {| sh:sourceRule rule:source-image |} ;
+  ab:sourceImage <work/4ZJG7DPJ/image/25487930>
+    {| prov:wasDerivedFrom <table/artstor-ssid/120> ; prov:wasDerivedFrom <table/ssid-media/116> |}
+    {| sh:sourceRule rule:source-image |} .
+
+<work/6WP92GL3/image/639079>
+  a ab:SourceImage
+    {| sh:sourceRule rule:source-image |} ;
+  ab:iiifPath "/iiif/2012/07/25/13/08640780-42fa-43e1-9a40-4646c60995d4_deflate.tif"
+    {| sh:sourceRule rule:source-image |} ;
+  ab:imageViewType <image-view/interior>
+    {| sh:sourceRule rule:image-view |} ;
+  ab:pixelHeight 2556
+    {| sh:sourceRule rule:source-image |} ;
+  ab:pixelWidth 3067
+    {| sh:sourceRule rule:source-image |} ;
+  schema:about <work/6WP92GL3>
+    {| sh:sourceRule rule:source-image |} ;
+  schema:contentUrl "https://www.jstor.org/iiif/2012/07/25/13/08640780-42fa-43e1-9a40-4646c60995d4_deflate.tif/full/,1200/0/default.jpg"^^xsd:anyURI
+    {| sh:sourceRule rule:source-image |} ;
+  schema:encodingFormat "image/jpeg"
+    {| sh:sourceRule rule:source-image |} .
+
+<work/6WP92GL3/thumbnail>
+  a ab:Thumbnail
+    {| sh:sourceRule rule:thumbnail |} ;
+  ab:iiifPath "/iiif/2012/07/25/13/08640780-42fa-43e1-9a40-4646c60995d4_deflate.tif"
+    {| sh:sourceRule rule:thumbnail |} ;
+  ab:imageViewType <image-view/interior>
+    {| sh:sourceRule rule:thumbnail |} ;
+  ab:pixelHeight 2556
+    {| sh:sourceRule rule:thumbnail |} ;
+  ab:pixelWidth 3067
+    {| sh:sourceRule rule:thumbnail |} ;
+  schema:about <work/6WP92GL3>
+    {| sh:sourceRule rule:thumbnail |} ;
+  schema:contentUrl "https://www.jstor.org/iiif/2012/07/25/13/08640780-42fa-43e1-9a40-4646c60995d4_deflate.tif/full/,300/0/default.jpg"^^xsd:anyURI
+    {| sh:sourceRule rule:thumbnail |} ;
+  schema:encodingFormat "image/jpeg"
+    {| sh:sourceRule rule:thumbnail |} .
+
+<work/6WP92GL3>
+  ab:representativeImage <work/6WP92GL3/thumbnail>
+    {| prov:wasDerivedFrom <table/artstor-ssid/202> ; prov:wasDerivedFrom <table/ssid-media/197> |}
+    {| sh:sourceRule rule:thumbnail |} ;
+  ab:sourceImage <work/6WP92GL3/image/639079>
+    {| prov:wasDerivedFrom <table/artstor-ssid/202> ; prov:wasDerivedFrom <table/ssid-media/197> |}
+    {| sh:sourceRule rule:source-image |} .
+
+<work/B3VN2FLE/image/632191>
+  a ab:SourceImage
+    {| sh:sourceRule rule:source-image |} ;
+  ab:iiifPath "/iiif/2012/07/23/14/a31618ef-cedd-44be-a6ff-d4349ad8e7ed_deflate.tif"
+    {| sh:sourceRule rule:source-image |} ;
+  ab:imageViewType <image-view/cover>
+    {| sh:sourceRule rule:image-view |} ;
+  ab:pixelHeight 2816
+    {| sh:sourceRule rule:source-image |} ;
+  ab:pixelWidth 2112
+    {| sh:sourceRule rule:source-image |} ;
+  schema:about <work/B3VN2FLE>
+    {| sh:sourceRule rule:source-image |} ;
+  schema:contentUrl "https://www.jstor.org/iiif/2012/07/23/14/a31618ef-cedd-44be-a6ff-d4349ad8e7ed_deflate.tif/full/,1200/0/default.jpg"^^xsd:anyURI
+    {| sh:sourceRule rule:source-image |} ;
+  schema:encodingFormat "image/jpeg"
+    {| sh:sourceRule rule:source-image |} .
+
+<work/B3VN2FLE/image/24092611>
+  a ab:SourceImage
+    {| sh:sourceRule rule:source-image |} ;
+  ab:iiifPath "/iiif/2018/10/31/12/fdc1d04b-dcff-4fc3-9d89-5498c45bf60b_deflate.tif"
+    {| sh:sourceRule rule:source-image |} ;
+  ab:imageViewType <image-view/cover>
+    {| sh:sourceRule rule:image-view |} ;
+  ab:pixelHeight 2400
+    {| sh:sourceRule rule:source-image |} ;
+  ab:pixelWidth 1443
+    {| sh:sourceRule rule:source-image |} ;
+  schema:about <work/B3VN2FLE>
+    {| sh:sourceRule rule:source-image |} ;
+  schema:contentUrl "https://www.jstor.org/iiif/2018/10/31/12/fdc1d04b-dcff-4fc3-9d89-5498c45bf60b_deflate.tif/full/,1200/0/default.jpg"^^xsd:anyURI
+    {| sh:sourceRule rule:source-image |} ;
+  schema:encodingFormat "image/jpeg"
+    {| sh:sourceRule rule:source-image |} .
+
+<work/B3VN2FLE/image/24092612>
+  a ab:SourceImage
+    {| sh:sourceRule rule:source-image |} ;
+  ab:iiifPath "/iiif/2018/10/31/12/c0ca0382-baad-45e9-8e2d-43ba8c5692a7_deflate.tif"
+    {| sh:sourceRule rule:source-image |} ;
+  ab:imageViewType <image-view/cover>
+    {| sh:sourceRule rule:image-view |} ;
+  ab:pixelHeight 2200
+    {| sh:sourceRule rule:source-image |} ;
+  ab:pixelWidth 2400
+    {| sh:sourceRule rule:source-image |} ;
+  schema:about <work/B3VN2FLE>
+    {| sh:sourceRule rule:source-image |} ;
+  schema:contentUrl "https://www.jstor.org/iiif/2018/10/31/12/c0ca0382-baad-45e9-8e2d-43ba8c5692a7_deflate.tif/full/,1200/0/default.jpg"^^xsd:anyURI
+    {| sh:sourceRule rule:source-image |} ;
+  schema:encodingFormat "image/jpeg"
+    {| sh:sourceRule rule:source-image |} .
+
+<work/B3VN2FLE/image/24092614>
+  a ab:SourceImage
+    {| sh:sourceRule rule:source-image |} ;
+  ab:iiifPath "/iiif/2018/10/31/12/64d823e5-7f29-46f5-b6dd-37c3f7355870_deflate.tif"
+    {| sh:sourceRule rule:source-image |} ;
+  ab:imageViewType <image-view/cover>
+    {| sh:sourceRule rule:image-view |} ;
+  ab:pixelHeight 1825
+    {| sh:sourceRule rule:source-image |} ;
+  ab:pixelWidth 2400
+    {| sh:sourceRule rule:source-image |} ;
+  schema:about <work/B3VN2FLE>
+    {| sh:sourceRule rule:source-image |} ;
+  schema:contentUrl "https://www.jstor.org/iiif/2018/10/31/12/64d823e5-7f29-46f5-b6dd-37c3f7355870_deflate.tif/full/,1200/0/default.jpg"^^xsd:anyURI
+    {| sh:sourceRule rule:source-image |} ;
+  schema:encodingFormat "image/jpeg"
+    {| sh:sourceRule rule:source-image |} .
+
+<work/B3VN2FLE/image/24092617>
+  a ab:SourceImage
+    {| sh:sourceRule rule:source-image |} ;
+  ab:iiifPath "/iiif/2018/10/31/12/0c99fad0-6bf2-4194-9c1e-27ec806ef889_deflate.tif"
+    {| sh:sourceRule rule:source-image |} ;
+  ab:imageViewType <image-view/cover>
+    {| sh:sourceRule rule:image-view |} ;
+  ab:pixelHeight 2400
+    {| sh:sourceRule rule:source-image |} ;
+  ab:pixelWidth 2313
+    {| sh:sourceRule rule:source-image |} ;
+  schema:about <work/B3VN2FLE>
+    {| sh:sourceRule rule:source-image |} ;
+  schema:contentUrl "https://www.jstor.org/iiif/2018/10/31/12/0c99fad0-6bf2-4194-9c1e-27ec806ef889_deflate.tif/full/,1200/0/default.jpg"^^xsd:anyURI
+    {| sh:sourceRule rule:source-image |} ;
+  schema:encodingFormat "image/jpeg"
+    {| sh:sourceRule rule:source-image |} .
+
+<work/B3VN2FLE/image/24092620>
+  a ab:SourceImage
+    {| sh:sourceRule rule:source-image |} ;
+  ab:iiifPath "/iiif/2018/10/31/12/2bc59b27-0d7e-4525-8f4b-56aa7eda903d_deflate.tif"
+    {| sh:sourceRule rule:source-image |} ;
+  ab:imageViewType <image-view/cover>
+    {| sh:sourceRule rule:image-view |} ;
+  ab:pixelHeight 2209
+    {| sh:sourceRule rule:source-image |} ;
+  ab:pixelWidth 2400
+    {| sh:sourceRule rule:source-image |} ;
+  schema:about <work/B3VN2FLE>
+    {| sh:sourceRule rule:source-image |} ;
+  schema:contentUrl "https://www.jstor.org/iiif/2018/10/31/12/2bc59b27-0d7e-4525-8f4b-56aa7eda903d_deflate.tif/full/,1200/0/default.jpg"^^xsd:anyURI
+    {| sh:sourceRule rule:source-image |} ;
+  schema:encodingFormat "image/jpeg"
+    {| sh:sourceRule rule:source-image |} .
+
+<work/B3VN2FLE/image/24092623>
+  a ab:SourceImage
+    {| sh:sourceRule rule:source-image |} ;
+  ab:iiifPath "/iiif/2018/10/31/12/47688473-53e5-47e9-8346-aa2dc5eb7d39_deflate.tif"
+    {| sh:sourceRule rule:source-image |} ;
+  ab:imageViewType <image-view/cover>
+    {| sh:sourceRule rule:image-view |} ;
+  ab:pixelHeight 2306
+    {| sh:sourceRule rule:source-image |} ;
+  ab:pixelWidth 2400
+    {| sh:sourceRule rule:source-image |} ;
+  schema:about <work/B3VN2FLE>
+    {| sh:sourceRule rule:source-image |} ;
+  schema:contentUrl "https://www.jstor.org/iiif/2018/10/31/12/47688473-53e5-47e9-8346-aa2dc5eb7d39_deflate.tif/full/,1200/0/default.jpg"^^xsd:anyURI
+    {| sh:sourceRule rule:source-image |} ;
+  schema:encodingFormat "image/jpeg"
+    {| sh:sourceRule rule:source-image |} .
+
+<work/B3VN2FLE/image/24092626>
+  a ab:SourceImage
+    {| sh:sourceRule rule:source-image |} ;
+  ab:iiifPath "/iiif/2018/10/31/12/385b5564-001d-4f80-9fce-a8c72b8da105_deflate.tif"
+    {| sh:sourceRule rule:source-image |} ;
+  ab:imageViewType <image-view/cover>
+    {| sh:sourceRule rule:image-view |} ;
+  ab:pixelHeight 2406
+    {| sh:sourceRule rule:source-image |} ;
+  ab:pixelWidth 2400
+    {| sh:sourceRule rule:source-image |} ;
+  schema:about <work/B3VN2FLE>
+    {| sh:sourceRule rule:source-image |} ;
+  schema:contentUrl "https://www.jstor.org/iiif/2018/10/31/12/385b5564-001d-4f80-9fce-a8c72b8da105_deflate.tif/full/,1200/0/default.jpg"^^xsd:anyURI
+    {| sh:sourceRule rule:source-image |} ;
+  schema:encodingFormat "image/jpeg"
+    {| sh:sourceRule rule:source-image |} .
+
+<work/B3VN2FLE/thumbnail>
+  a ab:Thumbnail
+    {| sh:sourceRule rule:thumbnail |} ;
+  ab:iiifPath "/iiif/2012/07/23/14/a31618ef-cedd-44be-a6ff-d4349ad8e7ed_deflate.tif"
+    {| sh:sourceRule rule:thumbnail |} ;
+  ab:imageViewType <image-view/cover>
+    {| sh:sourceRule rule:thumbnail |} ;
+  ab:pixelHeight 2816
+    {| sh:sourceRule rule:thumbnail |} ;
+  ab:pixelWidth 2112
+    {| sh:sourceRule rule:thumbnail |} ;
+  schema:about <work/B3VN2FLE>
+    {| sh:sourceRule rule:thumbnail |} ;
+  schema:contentUrl "https://www.jstor.org/iiif/2012/07/23/14/a31618ef-cedd-44be-a6ff-d4349ad8e7ed_deflate.tif/full/,300/0/default.jpg"^^xsd:anyURI
+    {| sh:sourceRule rule:thumbnail |} ;
+  schema:encodingFormat "image/jpeg"
+    {| sh:sourceRule rule:thumbnail |} .
+
+<work/B3VN2FLE>
+  ab:representativeImage <work/B3VN2FLE/thumbnail>
+    {| prov:wasDerivedFrom <table/artstor-ssid/331> ; prov:wasDerivedFrom <table/ssid-media/322> |}
+    {| sh:sourceRule rule:thumbnail |} ;
+  ab:sourceImage <work/B3VN2FLE/image/632191>
+    {| prov:wasDerivedFrom <table/artstor-ssid/331> ; prov:wasDerivedFrom <table/ssid-media/322> |}
+    {| sh:sourceRule rule:source-image |} ;
+  ab:sourceImage <work/B3VN2FLE/image/24092611>
+    {| prov:wasDerivedFrom <table/artstor-ssid/332> ; prov:wasDerivedFrom <table/ssid-media/323> |}
+    {| sh:sourceRule rule:source-image |} ;
+  ab:sourceImage <work/B3VN2FLE/image/24092612>
+    {| prov:wasDerivedFrom <table/artstor-ssid/333> ; prov:wasDerivedFrom <table/ssid-media/324> |}
+    {| sh:sourceRule rule:source-image |} ;
+  ab:sourceImage <work/B3VN2FLE/image/24092614>
+    {| prov:wasDerivedFrom <table/artstor-ssid/334> ; prov:wasDerivedFrom <table/ssid-media/325> |}
+    {| sh:sourceRule rule:source-image |} ;
+  ab:sourceImage <work/B3VN2FLE/image/24092617>
+    {| prov:wasDerivedFrom <table/artstor-ssid/335> ; prov:wasDerivedFrom <table/ssid-media/326> |}
+    {| sh:sourceRule rule:source-image |} ;
+  ab:sourceImage <work/B3VN2FLE/image/24092620>
+    {| prov:wasDerivedFrom <table/artstor-ssid/336> ; prov:wasDerivedFrom <table/ssid-media/327> |}
+    {| sh:sourceRule rule:source-image |} ;
+  ab:sourceImage <work/B3VN2FLE/image/24092623>
+    {| prov:wasDerivedFrom <table/artstor-ssid/337> ; prov:wasDerivedFrom <table/ssid-media/328> |}
+    {| sh:sourceRule rule:source-image |} ;
+  ab:sourceImage <work/B3VN2FLE/image/24092626>
+    {| prov:wasDerivedFrom <table/artstor-ssid/338> ; prov:wasDerivedFrom <table/ssid-media/329> |}
+    {| sh:sourceRule rule:source-image |} .
+
+<work/E39HWSLV/image/13107762>
+  a ab:SourceImage
+    {| sh:sourceRule rule:source-image |} ;
+  ab:iiifPath "/iiif/2016/02/22/18/0bbcd0f0-5b05-4260-9934-5883e801bdf1_deflate.tif"
+    {| sh:sourceRule rule:source-image |} ;
+  ab:imageViewType <image-view/cover>
+    {| sh:sourceRule rule:image-view |} ;
+  ab:pixelHeight 2400
+    {| sh:sourceRule rule:source-image |} ;
+  ab:pixelWidth 1800
+    {| sh:sourceRule rule:source-image |} ;
+  schema:about <work/E39HWSLV>
+    {| sh:sourceRule rule:source-image |} ;
+  schema:contentUrl "https://www.jstor.org/iiif/2016/02/22/18/0bbcd0f0-5b05-4260-9934-5883e801bdf1_deflate.tif/full/,1200/0/default.jpg"^^xsd:anyURI
+    {| sh:sourceRule rule:source-image |} ;
+  schema:encodingFormat "image/jpeg"
+    {| sh:sourceRule rule:source-image |} .
+
+<work/E39HWSLV/thumbnail>
+  a ab:Thumbnail
+    {| sh:sourceRule rule:thumbnail |} ;
+  ab:iiifPath "/iiif/2016/02/22/18/0bbcd0f0-5b05-4260-9934-5883e801bdf1_deflate.tif"
+    {| sh:sourceRule rule:thumbnail |} ;
+  ab:imageViewType <image-view/cover>
+    {| sh:sourceRule rule:thumbnail |} ;
+  ab:pixelHeight 2400
+    {| sh:sourceRule rule:thumbnail |} ;
+  ab:pixelWidth 1800
+    {| sh:sourceRule rule:thumbnail |} ;
+  schema:about <work/E39HWSLV>
+    {| sh:sourceRule rule:thumbnail |} ;
+  schema:contentUrl "https://www.jstor.org/iiif/2016/02/22/18/0bbcd0f0-5b05-4260-9934-5883e801bdf1_deflate.tif/full/,300/0/default.jpg"^^xsd:anyURI
+    {| sh:sourceRule rule:thumbnail |} ;
+  schema:encodingFormat "image/jpeg"
+    {| sh:sourceRule rule:thumbnail |} .
+
+<work/E39HWSLV>
+  ab:representativeImage <work/E39HWSLV/thumbnail>
+    {| prov:wasDerivedFrom <table/artstor-ssid/453> ; prov:wasDerivedFrom <table/ssid-media/441> |}
+    {| sh:sourceRule rule:thumbnail |} ;
+  ab:sourceImage <work/E39HWSLV/image/13107762>
+    {| prov:wasDerivedFrom <table/artstor-ssid/453> ; prov:wasDerivedFrom <table/ssid-media/441> |}
+    {| sh:sourceRule rule:source-image |} .
+
+<work/FCMN5SI3/image/13691444>
+  a ab:SourceImage
+    {| sh:sourceRule rule:source-image |} ;
+  ab:iiifPath "/iiif/2016/04/07/19/30343a09-7af4-4379-b08f-9f0a062c67b1_deflate.tif"
+    {| sh:sourceRule rule:source-image |} ;
+  ab:imageViewType <image-view/cover>
+    {| sh:sourceRule rule:image-view |} ;
+  ab:pixelHeight 2400
+    {| sh:sourceRule rule:source-image |} ;
+  ab:pixelWidth 1800
+    {| sh:sourceRule rule:source-image |} ;
+  schema:about <work/FCMN5SI3>
+    {| sh:sourceRule rule:source-image |} ;
+  schema:contentUrl "https://www.jstor.org/iiif/2016/04/07/19/30343a09-7af4-4379-b08f-9f0a062c67b1_deflate.tif/full/,1200/0/default.jpg"^^xsd:anyURI
+    {| sh:sourceRule rule:source-image |} ;
+  schema:encodingFormat "image/jpeg"
+    {| sh:sourceRule rule:source-image |} .
+
+<work/FCMN5SI3/thumbnail>
+  a ab:Thumbnail
+    {| sh:sourceRule rule:thumbnail |} ;
+  ab:iiifPath "/iiif/2016/04/07/19/30343a09-7af4-4379-b08f-9f0a062c67b1_deflate.tif"
+    {| sh:sourceRule rule:thumbnail |} ;
+  ab:imageViewType <image-view/cover>
+    {| sh:sourceRule rule:thumbnail |} ;
+  ab:pixelHeight 2400
+    {| sh:sourceRule rule:thumbnail |} ;
+  ab:pixelWidth 1800
+    {| sh:sourceRule rule:thumbnail |} ;
+  schema:about <work/FCMN5SI3>
+    {| sh:sourceRule rule:thumbnail |} ;
+  schema:contentUrl "https://www.jstor.org/iiif/2016/04/07/19/30343a09-7af4-4379-b08f-9f0a062c67b1_deflate.tif/full/,300/0/default.jpg"^^xsd:anyURI
+    {| sh:sourceRule rule:thumbnail |} ;
+  schema:encodingFormat "image/jpeg"
+    {| sh:sourceRule rule:thumbnail |} .
+
+<work/FCMN5SI3>
+  ab:representativeImage <work/FCMN5SI3/thumbnail>
+    {| prov:wasDerivedFrom <table/artstor-ssid/497> ; prov:wasDerivedFrom <table/ssid-media/482> |}
+    {| sh:sourceRule rule:thumbnail |} ;
+  ab:sourceImage <work/FCMN5SI3/image/13691444>
+    {| prov:wasDerivedFrom <table/artstor-ssid/497> ; prov:wasDerivedFrom <table/ssid-media/482> |}
+    {| sh:sourceRule rule:source-image |} .
+
+<work/LEMVSIBN/image/19103885>
+  a ab:SourceImage
+    {| sh:sourceRule rule:source-image |} ;
+  ab:iiifPath "/iiif/2017/03/15/10/7ad56b09-4f14-46c7-aedc-3190962405ac_deflate.tif"
+    {| sh:sourceRule rule:source-image |} ;
+  ab:imageViewType <image-view/enclosure>
+    {| sh:sourceRule rule:image-view |} ;
+  ab:pixelHeight 2365
+    {| sh:sourceRule rule:source-image |} ;
+  ab:pixelWidth 2400
+    {| sh:sourceRule rule:source-image |} ;
+  schema:about <work/LEMVSIBN>
+    {| sh:sourceRule rule:source-image |} ;
+  schema:contentUrl "https://www.jstor.org/iiif/2017/03/15/10/7ad56b09-4f14-46c7-aedc-3190962405ac_deflate.tif/full/,1200/0/default.jpg"^^xsd:anyURI
+    {| sh:sourceRule rule:source-image |} ;
+  schema:encodingFormat "image/jpeg"
+    {| sh:sourceRule rule:source-image |} .
+
+<work/LEMVSIBN/thumbnail>
+  a ab:Thumbnail
+    {| sh:sourceRule rule:thumbnail |} ;
+  ab:iiifPath "/iiif/2017/03/15/10/7ad56b09-4f14-46c7-aedc-3190962405ac_deflate.tif"
+    {| sh:sourceRule rule:thumbnail |} ;
+  ab:imageViewType <image-view/enclosure>
+    {| sh:sourceRule rule:thumbnail |} ;
+  ab:pixelHeight 2365
+    {| sh:sourceRule rule:thumbnail |} ;
+  ab:pixelWidth 2400
+    {| sh:sourceRule rule:thumbnail |} ;
+  schema:about <work/LEMVSIBN>
+    {| sh:sourceRule rule:thumbnail |} ;
+  schema:contentUrl "https://www.jstor.org/iiif/2017/03/15/10/7ad56b09-4f14-46c7-aedc-3190962405ac_deflate.tif/full/,300/0/default.jpg"^^xsd:anyURI
+    {| sh:sourceRule rule:thumbnail |} ;
+  schema:encodingFormat "image/jpeg"
+    {| sh:sourceRule rule:thumbnail |} .
+
+<work/LEMVSIBN>
+  ab:representativeImage <work/LEMVSIBN/thumbnail>
+    {| prov:wasDerivedFrom <table/artstor-ssid/730> ; prov:wasDerivedFrom <table/ssid-media/712> |}
+    {| sh:sourceRule rule:thumbnail |} ;
+  ab:sourceImage <work/LEMVSIBN/image/19103885>
+    {| prov:wasDerivedFrom <table/artstor-ssid/730> ; prov:wasDerivedFrom <table/ssid-media/712> |}
+    {| sh:sourceRule rule:source-image |} .
+
+<work/MADEUP01/image/9>
+  a ab:SourceImage
+    {| sh:sourceRule rule:source-image |} ;
+  ab:iiifPath "/iiif/9.tif"
+    {| sh:sourceRule rule:source-image |} ;
+  ab:pixelHeight 20
+    {| sh:sourceRule rule:source-image |} ;
+  ab:pixelWidth 10
+    {| sh:sourceRule rule:source-image |} ;
+  schema:about <work/MADEUP01>
+    {| sh:sourceRule rule:source-image |} ;
+  schema:contentUrl "https://www.jstor.org/iiif/9.tif/full/,1200/0/default.jpg"^^xsd:anyURI
+    {| sh:sourceRule rule:source-image |} ;
+  schema:encodingFormat "image/jpeg"
+    {| sh:sourceRule rule:source-image |} .
+
+<work/MADEUP01/image/10>
+  a ab:SourceImage
+    {| sh:sourceRule rule:source-image |} ;
+  ab:iiifPath "/iiif/10.tif"
+    {| sh:sourceRule rule:source-image |} ;
+  ab:imageViewType <image-view/cover>
+    {| sh:sourceRule rule:image-view |} ;
+  ab:pixelHeight 40
+    {| sh:sourceRule rule:source-image |} ;
+  ab:pixelWidth 30
+    {| sh:sourceRule rule:source-image |} ;
+  schema:about <work/MADEUP01>
+    {| sh:sourceRule rule:source-image |} ;
+  schema:contentUrl "https://www.jstor.org/iiif/10.tif/full/,1200/0/default.jpg"^^xsd:anyURI
+    {| sh:sourceRule rule:source-image |} ;
+  schema:encodingFormat "image/jpeg"
+    {| sh:sourceRule rule:source-image |} .
+
+<work/MADEUP01/thumbnail>
+  a ab:Thumbnail
+    {| sh:sourceRule rule:thumbnail |} ;
+  ab:iiifPath "/iiif/9.tif"
+    {| sh:sourceRule rule:thumbnail |} ;
+  ab:pixelHeight 20
+    {| sh:sourceRule rule:thumbnail |} ;
+  ab:pixelWidth 10
+    {| sh:sourceRule rule:thumbnail |} ;
+  schema:about <work/MADEUP01>
+    {| sh:sourceRule rule:thumbnail |} ;
+  schema:contentUrl "https://www.jstor.org/iiif/9.tif/full/,300/0/default.jpg"^^xsd:anyURI
+    {| sh:sourceRule rule:thumbnail |} ;
+  schema:encodingFormat "image/jpeg"
+    {| sh:sourceRule rule:thumbnail |} .
+
+<work/MADEUP01>
+  ab:representativeImage <work/MADEUP01/thumbnail>
+    {| prov:wasDerivedFrom <table/artstor-ssid/90005> ; prov:wasDerivedFrom <table/ssid-media/90005> |}
+    {| sh:sourceRule rule:thumbnail |} ;
+  ab:sourceImage <work/MADEUP01/image/9>
+    {| prov:wasDerivedFrom <table/artstor-ssid/90005> ; prov:wasDerivedFrom <table/ssid-media/90005> |}
+    {| sh:sourceRule rule:source-image |} ;
+  ab:sourceImage <work/MADEUP01/image/10>
+    {| prov:wasDerivedFrom <table/artstor-ssid/90006> ; prov:wasDerivedFrom <table/ssid-media/90006> |}
+    {| sh:sourceRule rule:source-image |} .
+
+<work/MADEUP02/image/11>
+  a ab:SourceImage
+    {| sh:sourceRule rule:source-image |} ;
+  ab:iiifPath "/iiif/11.tif"
+    {| sh:sourceRule rule:source-image |} ;
+  ab:pixelHeight 60
+    {| sh:sourceRule rule:source-image |} ;
+  ab:pixelWidth 50
+    {| sh:sourceRule rule:source-image |} ;
+  schema:about <work/MADEUP02>
+    {| sh:sourceRule rule:source-image |} ;
+  schema:contentUrl "https://www.jstor.org/iiif/11.tif/full/,1200/0/default.jpg"^^xsd:anyURI
+    {| sh:sourceRule rule:source-image |} ;
+  schema:encodingFormat "image/jpeg"
+    {| sh:sourceRule rule:source-image |} .
+
+<work/MADEUP02/thumbnail>
+  a ab:Thumbnail
+    {| sh:sourceRule rule:thumbnail |} ;
+  ab:iiifPath "/iiif/11.tif"
+    {| sh:sourceRule rule:thumbnail |} ;
+  ab:pixelHeight 60
+    {| sh:sourceRule rule:thumbnail |} ;
+  ab:pixelWidth 50
+    {| sh:sourceRule rule:thumbnail |} ;
+  schema:about <work/MADEUP02>
+    {| sh:sourceRule rule:thumbnail |} ;
+  schema:contentUrl "https://www.jstor.org/iiif/11.tif/full/,300/0/default.jpg"^^xsd:anyURI
+    {| sh:sourceRule rule:thumbnail |} ;
+  schema:encodingFormat "image/jpeg"
+    {| sh:sourceRule rule:thumbnail |} .
+
+<work/MADEUP02>
+  ab:representativeImage <work/MADEUP02/thumbnail>
+    {| prov:wasDerivedFrom <table/artstor-ssid/90007> ; prov:wasDerivedFrom <table/ssid-media/90007> |}
+    {| sh:sourceRule rule:thumbnail |} ;
+  ab:sourceImage <work/MADEUP02/image/11>
+    {| prov:wasDerivedFrom <table/artstor-ssid/90007> ; prov:wasDerivedFrom <table/ssid-media/90007> |}
+    {| sh:sourceRule rule:source-image |} .
+
+<work/RTI72K87/image/949854>
+  a ab:SourceImage
+    {| sh:sourceRule rule:source-image |} ;
+  ab:iiifPath "/iiif/2015/05/19/17/e5ab7aef-0290-4c43-a7b9-03885c13b47d_deflate.tif"
+    {| sh:sourceRule rule:source-image |} ;
+  ab:imageViewType <image-view/cover>
+    {| sh:sourceRule rule:image-view |} ;
+  ab:pixelHeight 2400
+    {| sh:sourceRule rule:source-image |} ;
+  ab:pixelWidth 1920
+    {| sh:sourceRule rule:source-image |} ;
+  schema:about <work/RTI72K87>
+    {| sh:sourceRule rule:source-image |} ;
+  schema:contentUrl "https://www.jstor.org/iiif/2015/05/19/17/e5ab7aef-0290-4c43-a7b9-03885c13b47d_deflate.tif/full/,1200/0/default.jpg"^^xsd:anyURI
+    {| sh:sourceRule rule:source-image |} ;
+  schema:encodingFormat "image/jpeg"
+    {| sh:sourceRule rule:source-image |} .
+
+<work/RTI72K87/thumbnail>
+  a ab:Thumbnail
+    {| sh:sourceRule rule:thumbnail |} ;
+  ab:iiifPath "/iiif/2015/05/19/17/e5ab7aef-0290-4c43-a7b9-03885c13b47d_deflate.tif"
+    {| sh:sourceRule rule:thumbnail |} ;
+  ab:imageViewType <image-view/cover>
+    {| sh:sourceRule rule:thumbnail |} ;
+  ab:pixelHeight 2400
+    {| sh:sourceRule rule:thumbnail |} ;
+  ab:pixelWidth 1920
+    {| sh:sourceRule rule:thumbnail |} ;
+  schema:about <work/RTI72K87>
+    {| sh:sourceRule rule:thumbnail |} ;
+  schema:contentUrl "https://www.jstor.org/iiif/2015/05/19/17/e5ab7aef-0290-4c43-a7b9-03885c13b47d_deflate.tif/full/,300/0/default.jpg"^^xsd:anyURI
+    {| sh:sourceRule rule:thumbnail |} ;
+  schema:encodingFormat "image/jpeg"
+    {| sh:sourceRule rule:thumbnail |} .
+
+<work/RTI72K87>
+  ab:representativeImage <work/RTI72K87/thumbnail>
+    {| prov:wasDerivedFrom <table/artstor-ssid/941> ; prov:wasDerivedFrom <table/ssid-media/916> |}
+    {| sh:sourceRule rule:thumbnail |} ;
+  ab:sourceImage <work/RTI72K87/image/949854>
+    {| prov:wasDerivedFrom <table/artstor-ssid/941> ; prov:wasDerivedFrom <table/ssid-media/916> |}
+    {| sh:sourceRule rule:source-image |} .
+
+<work/URPYB2MG/image/723937>
+  a ab:SourceImage
+    {| sh:sourceRule rule:source-image |} ;
+  ab:iiifPath "/iiif/2015/05/14/17/813474b3-7745-40f5-8513-0c6827a2a3a2_deflate.tif"
+    {| sh:sourceRule rule:source-image |} ;
+  ab:imageViewType <image-view/interior>
+    {| sh:sourceRule rule:image-view |} ;
+  ab:pixelHeight 2816
+    {| sh:sourceRule rule:source-image |} ;
+  ab:pixelWidth 2112
+    {| sh:sourceRule rule:source-image |} ;
+  schema:about <work/URPYB2MG>
+    {| sh:sourceRule rule:source-image |} ;
+  schema:contentUrl "https://www.jstor.org/iiif/2015/05/14/17/813474b3-7745-40f5-8513-0c6827a2a3a2_deflate.tif/full/,1200/0/default.jpg"^^xsd:anyURI
+    {| sh:sourceRule rule:source-image |} ;
+  schema:encodingFormat "image/jpeg"
+    {| sh:sourceRule rule:source-image |} .
+
+<work/URPYB2MG/thumbnail>
+  a ab:Thumbnail
+    {| sh:sourceRule rule:thumbnail |} ;
+  ab:iiifPath "/iiif/2015/05/14/17/813474b3-7745-40f5-8513-0c6827a2a3a2_deflate.tif"
+    {| sh:sourceRule rule:thumbnail |} ;
+  ab:imageViewType <image-view/interior>
+    {| sh:sourceRule rule:thumbnail |} ;
+  ab:pixelHeight 2816
+    {| sh:sourceRule rule:thumbnail |} ;
+  ab:pixelWidth 2112
+    {| sh:sourceRule rule:thumbnail |} ;
+  schema:about <work/URPYB2MG>
+    {| sh:sourceRule rule:thumbnail |} ;
+  schema:contentUrl "https://www.jstor.org/iiif/2015/05/14/17/813474b3-7745-40f5-8513-0c6827a2a3a2_deflate.tif/full/,300/0/default.jpg"^^xsd:anyURI
+    {| sh:sourceRule rule:thumbnail |} ;
+  schema:encodingFormat "image/jpeg"
+    {| sh:sourceRule rule:thumbnail |} .
+
+<work/URPYB2MG>
+  ab:representativeImage <work/URPYB2MG/thumbnail>
+    {| prov:wasDerivedFrom <table/artstor-ssid/1041> ; prov:wasDerivedFrom <table/ssid-media/1008> |}
+    {| sh:sourceRule rule:thumbnail |} ;
+  ab:sourceImage <work/URPYB2MG/image/723937>
+    {| prov:wasDerivedFrom <table/artstor-ssid/1041> ; prov:wasDerivedFrom <table/ssid-media/1008> |}
+    {| sh:sourceRule rule:source-image |} .
+
+<work/V2IGD5GP/image/20473294>
+  a ab:SourceImage
+    {| sh:sourceRule rule:source-image |} ;
+  ab:iiifPath "/iiif/2017/05/15/16/cb24de3b-0656-4842-be63-80f5c9be93a4_deflate.tif"
+    {| sh:sourceRule rule:source-image |} ;
+  ab:imageViewType <image-view/enclosure>
+    {| sh:sourceRule rule:image-view |} ;
+  ab:pixelHeight 2400
+    {| sh:sourceRule rule:source-image |} ;
+  ab:pixelWidth 2023
+    {| sh:sourceRule rule:source-image |} ;
+  schema:about <work/V2IGD5GP>
+    {| sh:sourceRule rule:source-image |} ;
+  schema:contentUrl "https://www.jstor.org/iiif/2017/05/15/16/cb24de3b-0656-4842-be63-80f5c9be93a4_deflate.tif/full/,1200/0/default.jpg"^^xsd:anyURI
+    {| sh:sourceRule rule:source-image |} ;
+  schema:encodingFormat "image/jpeg"
+    {| sh:sourceRule rule:source-image |} .
+
+<work/V2IGD5GP/thumbnail>
+  a ab:Thumbnail
+    {| sh:sourceRule rule:thumbnail |} ;
+  ab:iiifPath "/iiif/2017/05/15/16/cb24de3b-0656-4842-be63-80f5c9be93a4_deflate.tif"
+    {| sh:sourceRule rule:thumbnail |} ;
+  ab:imageViewType <image-view/enclosure>
+    {| sh:sourceRule rule:thumbnail |} ;
+  ab:pixelHeight 2400
+    {| sh:sourceRule rule:thumbnail |} ;
+  ab:pixelWidth 2023
+    {| sh:sourceRule rule:thumbnail |} ;
+  schema:about <work/V2IGD5GP>
+    {| sh:sourceRule rule:thumbnail |} ;
+  schema:contentUrl "https://www.jstor.org/iiif/2017/05/15/16/cb24de3b-0656-4842-be63-80f5c9be93a4_deflate.tif/full/,300/0/default.jpg"^^xsd:anyURI
+    {| sh:sourceRule rule:thumbnail |} ;
+  schema:encodingFormat "image/jpeg"
+    {| sh:sourceRule rule:thumbnail |} .
+
+<work/V2IGD5GP>
+  ab:representativeImage <work/V2IGD5GP/thumbnail>
+    {| prov:wasDerivedFrom <table/artstor-ssid/1052> ; prov:wasDerivedFrom <table/ssid-media/1017> |}
+    {| sh:sourceRule rule:thumbnail |} ;
+  ab:sourceImage <work/V2IGD5GP/image/20473294>
+    {| prov:wasDerivedFrom <table/artstor-ssid/1052> ; prov:wasDerivedFrom <table/ssid-media/1017> |}
+    {| sh:sourceRule rule:source-image |} .
+
+<work/VH5MGEBA/image/949854>
+  a ab:SourceImage
+    {| sh:sourceRule rule:source-image |} ;
+  ab:iiifPath "/iiif/2015/05/19/17/e5ab7aef-0290-4c43-a7b9-03885c13b47d_deflate.tif"
+    {| sh:sourceRule rule:source-image |} ;
+  ab:imageViewType <image-view/cover>
+    {| sh:sourceRule rule:image-view |} ;
+  ab:pixelHeight 2400
+    {| sh:sourceRule rule:source-image |} ;
+  ab:pixelWidth 1920
+    {| sh:sourceRule rule:source-image |} ;
+  schema:about <work/VH5MGEBA>
+    {| sh:sourceRule rule:source-image |} ;
+  schema:contentUrl "https://www.jstor.org/iiif/2015/05/19/17/e5ab7aef-0290-4c43-a7b9-03885c13b47d_deflate.tif/full/,1200/0/default.jpg"^^xsd:anyURI
+    {| sh:sourceRule rule:source-image |} ;
+  schema:encodingFormat "image/jpeg"
+    {| sh:sourceRule rule:source-image |} .
+
+<work/VH5MGEBA/thumbnail>
+  a ab:Thumbnail
+    {| sh:sourceRule rule:thumbnail |} ;
+  ab:iiifPath "/iiif/2015/05/19/17/e5ab7aef-0290-4c43-a7b9-03885c13b47d_deflate.tif"
+    {| sh:sourceRule rule:thumbnail |} ;
+  ab:imageViewType <image-view/cover>
+    {| sh:sourceRule rule:thumbnail |} ;
+  ab:pixelHeight 2400
+    {| sh:sourceRule rule:thumbnail |} ;
+  ab:pixelWidth 1920
+    {| sh:sourceRule rule:thumbnail |} ;
+  schema:about <work/VH5MGEBA>
+    {| sh:sourceRule rule:thumbnail |} ;
+  schema:contentUrl "https://www.jstor.org/iiif/2015/05/19/17/e5ab7aef-0290-4c43-a7b9-03885c13b47d_deflate.tif/full/,300/0/default.jpg"^^xsd:anyURI
+    {| sh:sourceRule rule:thumbnail |} ;
+  schema:encodingFormat "image/jpeg"
+    {| sh:sourceRule rule:thumbnail |} .
+
+<work/VH5MGEBA>
+  ab:representativeImage <work/VH5MGEBA/thumbnail>
+    {| prov:wasDerivedFrom <table/artstor-ssid/1067> ; prov:wasDerivedFrom <table/ssid-media/916> |}
+    {| sh:sourceRule rule:thumbnail |} ;
+  ab:sourceImage <work/VH5MGEBA/image/949854>
+    {| prov:wasDerivedFrom <table/artstor-ssid/1067> ; prov:wasDerivedFrom <table/ssid-media/916> |}
+    {| sh:sourceRule rule:source-image |} .
+
+<work/VZC5BRP9/image/14631054>
+  a ab:SourceImage
+    {| sh:sourceRule rule:source-image |} ;
+  ab:iiifPath "/iiif/2016/05/20/12/c433f78a-7da9-4ed4-8102-bc2da515b494_deflate.tif"
+    {| sh:sourceRule rule:source-image |} ;
+  ab:imageViewType <image-view/cover>
+    {| sh:sourceRule rule:image-view |} ;
+  ab:pixelHeight 2400
+    {| sh:sourceRule rule:source-image |} ;
+  ab:pixelWidth 1800
+    {| sh:sourceRule rule:source-image |} ;
+  schema:about <work/VZC5BRP9>
+    {| sh:sourceRule rule:source-image |} ;
+  schema:contentUrl "https://www.jstor.org/iiif/2016/05/20/12/c433f78a-7da9-4ed4-8102-bc2da515b494_deflate.tif/full/,1200/0/default.jpg"^^xsd:anyURI
+    {| sh:sourceRule rule:source-image |} ;
+  schema:encodingFormat "image/jpeg"
+    {| sh:sourceRule rule:source-image |} .
+
+<work/VZC5BRP9/image/17457786>
+  a ab:SourceImage
+    {| sh:sourceRule rule:source-image |} ;
+  ab:iiifPath "/iiif/2016/12/02/13/cd6d1a41-1b80-405d-9fb6-546ec75e0b10_deflate.tif"
+    {| sh:sourceRule rule:source-image |} ;
+  ab:imageViewType <image-view/cover>
+    {| sh:sourceRule rule:image-view |} ;
+  ab:pixelHeight 2400
+    {| sh:sourceRule rule:source-image |} ;
+  ab:pixelWidth 1989
+    {| sh:sourceRule rule:source-image |} ;
+  schema:about <work/VZC5BRP9>
+    {| sh:sourceRule rule:source-image |} ;
+  schema:contentUrl "https://www.jstor.org/iiif/2016/12/02/13/cd6d1a41-1b80-405d-9fb6-546ec75e0b10_deflate.tif/full/,1200/0/default.jpg"^^xsd:anyURI
+    {| sh:sourceRule rule:source-image |} ;
+  schema:encodingFormat "image/jpeg"
+    {| sh:sourceRule rule:source-image |} .
+
+<work/VZC5BRP9/thumbnail>
+  a ab:Thumbnail
+    {| sh:sourceRule rule:thumbnail |} ;
+  ab:iiifPath "/iiif/2016/05/20/12/c433f78a-7da9-4ed4-8102-bc2da515b494_deflate.tif"
+    {| sh:sourceRule rule:thumbnail |} ;
+  ab:imageViewType <image-view/cover>
+    {| sh:sourceRule rule:thumbnail |} ;
+  ab:pixelHeight 2400
+    {| sh:sourceRule rule:thumbnail |} ;
+  ab:pixelWidth 1800
+    {| sh:sourceRule rule:thumbnail |} ;
+  schema:about <work/VZC5BRP9>
+    {| sh:sourceRule rule:thumbnail |} ;
+  schema:contentUrl "https://www.jstor.org/iiif/2016/05/20/12/c433f78a-7da9-4ed4-8102-bc2da515b494_deflate.tif/full/,300/0/default.jpg"^^xsd:anyURI
+    {| sh:sourceRule rule:thumbnail |} ;
+  schema:encodingFormat "image/jpeg"
+    {| sh:sourceRule rule:thumbnail |} .
+
+<work/VZC5BRP9>
+  ab:representativeImage <work/VZC5BRP9/thumbnail>
+    {| prov:wasDerivedFrom <table/artstor-ssid/1089> ; prov:wasDerivedFrom <table/ssid-media/1050> |}
+    {| sh:sourceRule rule:thumbnail |} ;
+  ab:sourceImage <work/VZC5BRP9/image/14631054>
+    {| prov:wasDerivedFrom <table/artstor-ssid/1089> ; prov:wasDerivedFrom <table/ssid-media/1050> |}
+    {| sh:sourceRule rule:source-image |} ;
+  ab:sourceImage <work/VZC5BRP9/image/17457786>
+    {| prov:wasDerivedFrom <table/artstor-ssid/1090> ; prov:wasDerivedFrom <table/ssid-media/1051> |}
+    {| sh:sourceRule rule:source-image |} .

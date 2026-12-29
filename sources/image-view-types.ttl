@@ -3,8 +3,8 @@
 # actually depicts. Committed, not generated: unlike sources/subject-terms.ttl and
 # sources/construction-methods.ttl, these three concepts are not mined from the
 # MARC — they normalize the free-text "Image View Type" field that JSTOR Forum
-# carries verbatim in sources/ssid-media.csv, whose 13 observed spellings
-# queries/artists-books.rq collapses onto these terms.
+# carries verbatim in sources/ssid-media.csv, whose spellings rules/images.ttl
+# collapses onto these terms.
 #
 # Only about 1,039 of the 1,145 books with an image show a cover; the rest show an
 # interior view or the enclosure. Naming that lets a template caption an enclosure
