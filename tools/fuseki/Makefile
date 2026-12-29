@@ -4,7 +4,7 @@ SHELL := /usr/bin/env bash
 include ../jena/version.mk
 ENDPOINT := http://localhost:3030/artists-books/sparql
 
-# What the staged build adds (PLAN.md): a graph for each rule set, and the
+# What the rules build (rules/README.md): a graph for each rule set, and the
 # provenance and build record of each of the two runs. Those are TriG, with two named
 # graphs between them, which a query sees only if it asks with GRAPH.
 RULE_SETS := $(filter-out prefixes shape,$(patsubst ../../rules/%.ttl,%,$(wildcard ../../rules/*.ttl)))

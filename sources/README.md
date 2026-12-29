@@ -194,7 +194,8 @@ because lib 1 carries almost no `sameAs` (just 7 of its 1,341 books).
   Creators can't be corrected here, since `creators/mine.py` reads them from
   the database on its own. Correct every source record of a book that carries
   the wrong value, or the dedup can still merge on the other one. Dates have
-  their own, earlier overlay, `dates/decisions.csv`, applied in the queries.
+  their own, earlier overlay, `dates/decisions.csv`, applied by
+  `rules/publications.ttl`.
 - `artists-books-oclc-review.csv` — the **generated** review surface for the
   duplicates the dedup misses because it doesn't merge on the OCLC number (#70):
   one row per book node whose MARC `001` OCLC number is shared with another node,

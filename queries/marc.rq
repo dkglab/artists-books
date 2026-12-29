@@ -7,7 +7,7 @@ PREFIX marc: <http://www.loc.gov/MARC21/slim#>
 PREFIX m: <https://dkglab.github.io/ns/artists-books/marc#>
 
 # The harvested MARC of both tracks, copied to RDF for the rules to read
-# (PLAN.md). No cleanup, no selection of fields, no BIBFRAME.
+# (rules/README.md). No cleanup, no selection of fields, no BIBFRAME.
 # tools/staged-build/check_copy.py checks that nothing is lost.
 #
 #   <…/marc/book/KEY>       m:track "book" ; m:key "KEY" ; m:field <…/9> ;

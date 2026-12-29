@@ -164,7 +164,7 @@ YAZ := ../tools/yaz-client
 
 # The MARC harvest emits a per-record directory (#81) -- one <key>.xml per
 # record -- not one big <collection> file. It is committed as plain files so
-# collaborators can read and diff individual records; the construct queries read
+# collaborators can read and diff individual records; ../queries/marc.rq reads
 # it via nested Folder -> XML triplifiers. The target is the directory itself:
 # the harvester builds it beside the old one and swaps it in, so its mtime moves
 # on every successful write.

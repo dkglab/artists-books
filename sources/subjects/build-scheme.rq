@@ -21,7 +21,7 @@
 # directly here would make ARQ re-read all of it once per decision row
 # (see mine-occurrences.rq). Matching-key normalization was applied when
 # occurrences.csv was mined and MUST stay identical across the three subjects
-# queries and the eventual construct query that consumes the scheme: lower-case,
+# queries (rules/subjects.ttl joins on the cluster as it stands): lower-case,
 # strip trailing whitespace/periods, punctuation -> hyphen, trim hyphens. matchKey
 # is a PLAIN literal (no language tag) so the eventual join can never hit a
 # langtag mismatch.

@@ -52,7 +52,7 @@ validate: $(VOCABULARY) graph/.rules-valid | tools/jena/bin/riot
 serve: web/site/index.html | tools/snowman/snowman
 	cd web && ../tools/snowman/snowman server --port 8080
 
-# ---- The staged build (PLAN.md) --------------------------------------------
+# ---- The graphs (rules/README.md) ------------------------------------------
 #
 # 1. Copy the sources to RDF, in graph/source/.
 # 2. Run the rule sets in rules/ over the copies. Each rules/<name>.ttl builds
@@ -301,7 +301,7 @@ $(wildcard sources/marc/reference-works-marc/*.xml)
 	python3 sources/creators/check_positions.py
 	@touch $@
 
-# ---- Comparing a build with main's (PLAN.md, "How each step is checked") ----
+# ---- Comparing a build with main's (rules/README.md, "Changing a rule") -------
 
 # What main builds, from its own queries and sources but with the tools
 # installed here. Takes about 3 minutes. Rebuild it whenever main changes.
