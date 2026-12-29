@@ -1,8 +1,8 @@
 # SHACL rules runner
 
 Runs [SHACL 1.2 Inference Rules](https://www.w3.org/TR/2026/WD-shacl12-inference-rules-20261218/)
-over RDF files, and records which rule produced each triple. It is one Java file,
-`Rules.java`, on the Jena that `tools/jena` pins. The build doesn't use it yet.
+over RDF files, and records which rule produced each triple. It is two Java files,
+`Rules.java` and `Skolemizer.java`, on the Jena that `tools/jena` pins. The build doesn't use it yet.
 
 ```
 make -C tools/shacl-rules         # compile (needs a JDK, not just a JRE)
@@ -17,10 +17,16 @@ java -Xmx3g -cp 'tools/shacl-rules/classes-<jena version>:tools/jena/lib/*' Rule
   is every rule in the graph.
 - `--out-dir DIR`, instead of `--out`, writes one `<name>.ttl` per `--rule-set`.
   All the sets still run together.
+- `--base IRI` is what relative IRIs in the rules files, their queries and the data
+  files are resolved against, unless the file or query sets its own base. The
+  default is `https://dkglab.github.io/ns/artists-books/`, never the working
+  directory.
+- `--skolem-prefix IRI` starts the IRIs that replace blank nodes (see below). The
+  default is `https://dkglab.github.io/.well-known/genid/`.
 - `--max-iterations N` stops a layer that keeps inferring (default 1000).
 
 Output is one triple per line, sorted, so two builds can be compared with `diff`.
-If a run fails, no output file is changed. The exit status is 1 for an error, 2
+If a run fails, no output file is changed. Two outputs may not be the same file. The exit status is 1 for an error, 2
 for bad usage and 3 for a feature outside the subset.
 
 ## What it supports
@@ -38,6 +44,26 @@ set. Properties from other vocabularies, such as `rdfs:label`, are fine.
 `owl:imports` is followed only to find prefixes. Imported files are not fetched, so
 pass each one with `--rules`.
 
+## Blank nodes
+
+Blank nodes in the inferred triples are replaced by IRIs, `<prefix><sha256>`, in the
+data and the provenance alike. This is done after all the rules have run, so rules
+see ordinary blank nodes, and a rule that creates them usually needs `sh:runOnce`.
+
+The hash covers what the inferred triples say about the node, the blank nodes it is
+connected to, and the rules that inferred them. It doesn't depend on the blank node's
+label or on the order of the data, so it is the same in every run. It does change when
+those triples change. For an identifier that has to last, build an IRI in the rule.
+
+- Two runs that infer the same thing about a blank node give it the same IRI. If
+  their outputs are to be merged and the nodes are different things, give each run
+  its own `--skolem-prefix`.
+- A blank node from the data files gets an IRI only in the output. The data files
+  still have a blank node there, so the two are no longer connected.
+- A rule that infers blank nodes needs an IRI.
+- Large groups of blank nodes that are all linked alike can't be named in reasonable
+  time, and are an error.
+
 ## Provenance
 
 `--provenance` writes two triples for each inferred triple and rule:
@@ -52,10 +78,11 @@ A triple that several rules infer has one for each. Rules can't see any of this.
 
 A rule can also annotate its own triples, for example with the MARC field they
 came from. Give the reifier an IRI of its own, used for nothing else. With
-`--provenance`, these annotations go to that file and not to the data.
+`--provenance`, these annotations go to that file and not to the data. It is then
+an error for the reifier to be in the input data, in the triple it reifies, or the
+object of any other inferred triple.
 
-Rules need IRIs, and may not infer triples with blank nodes, because those would
-differ on every run.
+Rules need IRIs for their provenance to be recorded.
 
 ## Tests
 

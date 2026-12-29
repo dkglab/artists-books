@@ -1,18 +1,19 @@
 import java.io.BufferedWriter;
 import java.io.IOException;
 import java.math.BigDecimal;
-import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
+import java.nio.file.attribute.PosixFilePermissions;
 import java.util.*;
 import java.util.stream.Collectors;
 
 import org.apache.jena.atlas.logging.LogCtl;
 import org.apache.jena.datatypes.xsd.XSDDatatype;
 import org.apache.jena.graph.*;
+import org.apache.jena.graph.impl.GraphBase;
+import org.apache.jena.irix.IRIException;
+import org.apache.jena.irix.IRIx;
 import org.apache.jena.query.*;
 import org.apache.jena.rdf.model.*;
 import org.apache.jena.riot.RDFDataMgr;
@@ -21,6 +22,7 @@ import org.apache.jena.sparql.ARQConstants;
 import org.apache.jena.sparql.core.*;
 import org.apache.jena.sparql.exec.QueryExec;
 import org.apache.jena.sparql.util.NodeFactoryExtra;
+import org.apache.jena.util.iterator.ExtendedIterator;
 import org.apache.jena.vocabulary.OWL;
 import org.apache.jena.vocabulary.RDF;
 import org.apache.jena.vocabulary.RDFS;
@@ -38,6 +40,9 @@ public class Rules {
     static final String SH = "http://www.w3.org/ns/shacl#";
     static final String BASE_GRAPH = "urn:graph:base";
     static final String DERIVATION = "https://dkglab.github.io/ns/artists-books/derivation/";
+    static final String DEFAULT_BASE = "https://dkglab.github.io/ns/artists-books/";
+    /** The path that RDF 1.2 Concepts recommends for IRIs that replace blank nodes. */
+    static final String DEFAULT_SKOLEM_PREFIX = "https://dkglab.github.io/.well-known/genid/";
     static final Node REIFIES = NodeFactory.createURI(RDF.uri + "reifies");
     static final Node SOURCE_RULE = NodeFactory.createURI(SH + "sourceRule");
     static final Node TEMP_TRIPLE = NodeFactory.createURI(SH + "tempTriple");
@@ -61,8 +66,11 @@ public class Rules {
 
     record Rule(Resource node, Query query, BigDecimal layer, BigDecimal order, boolean runOnce) {}
 
-    /** What each rule inferred. A triple may have been inferred by several. */
-    record Result(Map<Resource, Set<Triple>> byRule) {
+    /**
+     * What each rule inferred. A triple may have been inferred by several.
+     * baseReifiers are the inferred reifiers that the base graph also mentions.
+     */
+    record Result(Map<Resource, Set<Triple>> byRule, Set<Node> baseReifiers) {
         Set<Triple> inferred() {
             Set<Triple> all = new HashSet<>();
             byRule.values().forEach(all::addAll);
@@ -75,7 +83,7 @@ public class Rules {
     static Property sh(String name) { return ResourceFactory.createProperty(SH + name); }
 
     /** The rules of the given rule sets, or every rule in the graph if none is given. */
-    static List<Rule> readRules(Model model, Collection<Resource> ruleSets) {
+    static List<Rule> readRules(Model model, Collection<Resource> ruleSets, String baseIri) {
         checkVocabulary(model);
         Set<Resource> nodes = ruleSets.isEmpty()
             ? allRules(model)
@@ -83,7 +91,7 @@ public class Rules {
                       .collect(Collectors.toCollection(LinkedHashSet::new));
         List<Rule> rules = new ArrayList<>();
         for (Resource node : nodes)
-            if (!flag(node, "deactivated")) rules.add(readRule(node));
+            if (!flag(node, "deactivated")) rules.add(readRule(node, baseIri));
         rules.sort(Comparator.comparing(r -> r.node().toString()));
         return rules;
     }
@@ -152,7 +160,7 @@ public class Rules {
         return rules;
     }
 
-    static Rule readRule(Resource node) {
+    static Rule readRule(Resource node, String baseIri) {
         Model model = node.getModel();
         if (withSubclasses(model, "SPARQLRule").stream().noneMatch(t -> node.hasProperty(RDF.type, t)))
             throw new Unsupported("rule " + node + ", which is not a sh:SPARQLRule");
@@ -163,8 +171,9 @@ public class Rules {
         Query query;
         try {
             // Standard SPARQL 1.2, not Jena's own extensions, so that the rules
-            // keep working in another engine.
-            query = QueryFactory.create(prefixes(node) + body.getLexicalForm(), Syntax.syntaxSPARQL_12);
+            // keep working in another engine. Without a base IRI, Jena would
+            // use the directory it was started in.
+            query = QueryFactory.create(prefixes(node) + body.getLexicalForm(), baseIri, Syntax.syntaxSPARQL_12);
         } catch (QueryException e) {
             throw new Failure("bad sh:construct in " + node + ": " + e.getMessage());
         }
@@ -257,16 +266,14 @@ public class Rules {
             this.maxIterations = maxIterations;
             this.log = log;
             this.evaluation = base;
-            // The untouched base graph is a second copy, so it is made only if
-            // some rule mentions it.
-            if (rules.stream().anyMatch(r -> r.query().toString().contains(BASE_GRAPH))) {
-                Graph copy = GraphMemFactory.createDefaultGraphSameTerm();
-                GraphUtil.addInto(copy, base);
-                dataset = new DatasetGraphMapLink(evaluation);
-                dataset.addGraph(NodeFactory.createURI(BASE_GRAPH), copy);
-            } else {
-                dataset = DatasetGraphFactory.wrap(evaluation);
-            }
+            dataset = new DatasetGraphMapLink(evaluation);
+            // The base graph is a view, not a copy, so it costs nothing to
+            // offer it to every rule, however the rule may refer to it.
+            dataset.addGraph(NodeFactory.createURI(BASE_GRAPH), new GraphBase() {
+                @Override protected ExtendedIterator<Triple> graphBaseFind(Triple pattern) {
+                    return evaluation.find(pattern).filterDrop(inferred::contains);
+                }
+            });
         }
 
         Result run() {
@@ -277,7 +284,13 @@ public class Rules {
                     if (i >= maxIterations)
                         throw new Failure("still inferring after " + maxIterations + " iterations; does a rule need sh:runOnce?");
             }
-            return new Result(byRule);
+            Set<Node> baseReifiers = reifiers(inferred).stream().filter(this::inBase).collect(Collectors.toSet());
+            return new Result(byRule, baseReifiers);
+        }
+
+        boolean inBase(Node n) {
+            Graph base = dataset.getGraph(NodeFactory.createURI(BASE_GRAPH));
+            return base.contains(n, Node.ANY, Node.ANY) || base.contains(Node.ANY, Node.ANY, n);
         }
 
         /** Run each rule once, in sh:order, and return how many triples were new. */
@@ -323,18 +336,61 @@ public class Rules {
     // ---- Writing the results -----------------------------------------------
 
     /**
+     * The result with an IRI in place of each blank node, the same in every run.
+     * This is done after the rules have run, so they see blank nodes as usual.
+     */
+    static Result skolemize(Result result, String prefix) {
+        Map<Triple, Set<String>> rules = new HashMap<>();
+        result.byRule().forEach((rule, triples) -> {
+            for (Triple t : triples) {
+                Set<Node> blanks = new HashSet<>();
+                Skolemizer.collectBlanks(t, blanks);
+                if (blanks.isEmpty()) continue;
+                // The IRIs depend on which rule inferred what.
+                if (!rule.isURIResource()) throw new Failure("a rule that infers blank nodes needs an IRI: " + rule);
+                rules.computeIfAbsent(t, k -> new TreeSet<>()).add(rule.getURI());
+            }
+        });
+        if (rules.isEmpty()) return result;
+        Map<Triple, String> facts = new HashMap<>();
+        rules.forEach((t, iris) -> facts.put(t, String.join(" ", iris)));
+        Map<Node, Node> iris = Skolemizer.iris(facts, prefix);
+        Map<Resource, Set<Triple>> byRule = new LinkedHashMap<>();
+        result.byRule().forEach((rule, triples) -> byRule.put(rule,
+            triples.stream().map(t -> Skolemizer.replace(t, iris)).collect(Collectors.toSet())));
+        return new Result(byRule, result.baseReifiers().stream()
+            .map(n -> Skolemizer.replace(n, iris)).collect(Collectors.toSet()));
+    }
+
+    static Set<Node> reifiers(Set<Triple> inferred) {
+        return inferred.stream().filter(t -> t.getPredicate().equals(REIFIES))
+            .map(Triple::getSubject).collect(Collectors.toSet());
+    }
+
+    static boolean mentions(Node term, Node n) {
+        return term.equals(n) || term.isTripleTerm()
+            && (mentions(term.getTriple().getSubject(), n) || mentions(term.getTriple().getObject(), n));
+    }
+
+    /**
      * The triples a rule wrote about other triples (rdf:reifies, and whatever
      * else is said of the reifier), which go with the provenance.
      */
-    static Set<Triple> annotations(Set<Triple> inferred) {
-        Set<Node> reifiers = inferred.stream().filter(t -> t.getPredicate().equals(REIFIES))
-            .map(Triple::getSubject).collect(Collectors.toSet());
+    static Set<Triple> annotations(Result result) {
+        Set<Triple> inferred = result.inferred();
+        Set<Node> reifiers = reifiers(inferred);
         // A reifier that is also part of the data (a rule reusing a
         // contribution's IRI, say) would take that node's own triples with it.
-        for (Triple t : inferred)
-            if (reifiers.contains(t.getObject()) && !reifiers.contains(t.getSubject()))
-                throw new Failure("a reifier is also a node of the data: " + t.getObject());
+        for (Node reifier : result.baseReifiers()) throw reifierInData(reifier);
+        for (Triple t : inferred) {
+            if (reifiers.contains(t.getObject()) && !reifiers.contains(t.getSubject())) throw reifierInData(t.getObject());
+            if (t.getPredicate().equals(REIFIES) && mentions(t.getObject(), t.getSubject())) throw reifierInData(t.getSubject());
+        }
         return inferred.stream().filter(t -> reifiers.contains(t.getSubject())).collect(Collectors.toSet());
+    }
+
+    static Failure reifierInData(Node reifier) {
+        return new Failure("a reifier is also a node of the data: " + reifier);
     }
 
     static String nt(Triple t) {
@@ -347,23 +403,15 @@ public class Rules {
     }
 
     static List<String> provenanceLines(Result result) {
-        Set<Triple> annotations = annotations(result.inferred());
+        Set<Triple> annotations = annotations(result);
         List<String> lines = new ArrayList<>(dataLines(annotations));
-        MessageDigest sha;
-        try { sha = MessageDigest.getInstance("SHA-256"); }
-        catch (NoSuchAlgorithmException e) { throw new IllegalStateException(e); }
         for (var entry : result.byRule().entrySet()) {
             Resource rule = entry.getKey();
             if (!rule.isURIResource()) throw new Failure("a rule needs an IRI for its provenance to be recorded: " + rule);
             for (Triple t : entry.getValue()) {
                 if (annotations.contains(t)) continue;
-                // A blank node's label changes from run to run, so a reifier
-                // hashed from one would too, and no diff would ever be empty.
-                if (t.getSubject().isBlank() || t.getObject().isBlank())
-                    throw new Failure(rule + " inferred a triple with a blank node: " + nt(t));
                 String triple = nt(t);
-                byte[] hash = sha.digest((triple + " " + rule.getURI()).getBytes(StandardCharsets.UTF_8));
-                String reifier = "<" + DERIVATION + HexFormat.of().formatHex(hash) + ">";
+                String reifier = "<" + DERIVATION + Skolemizer.hash(triple + " " + rule.getURI()) + ">";
                 lines.add(reifier + " <" + REIFIES.getURI() + "> <<( " + triple + " )>> .");
                 lines.add(reifier + " <" + SOURCE_RULE.getURI() + "> <" + rule.getURI() + "> .");
             }
@@ -378,17 +426,26 @@ public class Rules {
         return uri.substring(Math.max(uri.lastIndexOf('/'), uri.lastIndexOf('#')) + 1);
     }
 
+    record Output(Path path, List<String> lines) {}
+
     /** Write every file, or none: a failure must not leave half a build behind. */
-    static void writeAll(Map<Path, List<String>> files) throws IOException {
+    static void writeAll(List<Output> files) throws IOException {
+        // A temporary file is otherwise private to its owner. The umask still
+        // applies to these permissions, as it does to any new file.
+        var permissions = PosixFilePermissions.asFileAttribute(PosixFilePermissions.fromString("rw-rw-rw-"));
         Map<Path, Path> temporary = new LinkedHashMap<>();
+        Set<Path> targets = new HashSet<>();
         try {
-            for (var e : files.entrySet()) {
-                Path dir = e.getKey().toAbsolutePath().getParent();
+            for (Output file : files) {
+                Path dir = file.path().toAbsolutePath().getParent();
                 Files.createDirectories(dir);
-                Path tmp = Files.createTempFile(dir, "." + e.getKey().getFileName(), ".tmp");
-                temporary.put(tmp, e.getKey());
+                // The real path, so that two spellings of one file are the same.
+                Path target = dir.toRealPath().resolve(file.path().getFileName());
+                if (!targets.add(target)) throw new Failure("two outputs would be written to " + target);
+                Path tmp = Files.createTempFile(target.getParent(), "." + target.getFileName(), ".tmp", permissions);
+                temporary.put(tmp, target);
                 try (BufferedWriter w = Files.newBufferedWriter(tmp)) {
-                    for (String line : e.getValue()) { w.write(line); w.write('\n'); }
+                    for (String line : file.lines()) { w.write(line); w.write('\n'); }
                 }
             }
             for (var e : temporary.entrySet()) Files.move(e.getKey(), e.getValue(), StandardCopyOption.REPLACE_EXISTING);
@@ -401,7 +458,8 @@ public class Rules {
 
     static final String USAGE = """
         usage: rules --rules FILE... --data FILE... [--rule-set IRI...]
-                     (--out FILE | --out-dir DIR) [--provenance FILE] [--max-iterations N]
+                     (--out FILE | --out-dir DIR) [--provenance FILE] [--base IRI]
+                     [--skolem-prefix IRI] [--max-iterations N]
 
         --rules, --data and --rule-set may be repeated.
         --rule-set     run only these rule sets, together; default: every rule
@@ -409,7 +467,12 @@ public class Rules {
         --out-dir      write DIR/<name>.ttl for each --rule-set, named after its IRI
         --provenance   write each triple's sh:sourceRule, and any annotations the
                        rules make themselves, here instead of with the data
-        """;
+        --base         resolve relative IRIs in the rules, their queries and the data
+                       against this; default: %s
+        --skolem-prefix
+                       start of the IRIs that replace inferred blank nodes;
+                       default: %s
+        """.formatted(DEFAULT_BASE, DEFAULT_SKOLEM_PREFIX);
 
     public static void main(String[] args) {
         LogCtl.setLogging();
@@ -426,13 +489,14 @@ public class Rules {
 
     static void run(String[] args) throws IOException {
         Map<String, List<String>> options = new HashMap<>();
-        Set<String> names = Set.of("--rules", "--data", "--rule-set", "--out", "--out-dir", "--provenance", "--max-iterations");
+        Set<String> names = Set.of("--rules", "--data", "--rule-set", "--out", "--out-dir", "--provenance",
+            "--base", "--skolem-prefix", "--max-iterations");
         for (int i = 0; i < args.length; i += 2) {
             if (!names.contains(args[i])) throw new IllegalArgumentException("unknown option " + args[i]);
             if (i + 1 == args.length) throw new IllegalArgumentException(args[i] + " needs a value");
             options.computeIfAbsent(args[i], k -> new ArrayList<>()).add(args[i + 1]);
         }
-        for (String once : List.of("--out", "--out-dir", "--provenance", "--max-iterations"))
+        for (String once : List.of("--out", "--out-dir", "--provenance", "--base", "--skolem-prefix", "--max-iterations"))
             if (options.getOrDefault(once, List.of()).size() > 1) throw new IllegalArgumentException(once + " given twice");
         if (!options.containsKey("--rules")) throw new IllegalArgumentException("--rules is required");
         if (!options.containsKey("--data")) throw new IllegalArgumentException("--data is required");
@@ -441,44 +505,53 @@ public class Rules {
         if (options.containsKey("--out-dir") && !options.containsKey("--rule-set"))
             throw new IllegalArgumentException("--out-dir needs at least one --rule-set");
         int maxIterations = Integer.parseInt(options.getOrDefault("--max-iterations", List.of("1000")).get(0));
+        String baseIri = absoluteIri(options, "--base", DEFAULT_BASE);
+        String skolemPrefix = absoluteIri(options, "--skolem-prefix", DEFAULT_SKOLEM_PREFIX);
 
         Model model = ModelFactory.createDefaultModel();
-        for (String f : options.get("--rules")) RDFDataMgr.read(model, f);
+        for (String f : options.get("--rules")) RDFDataMgr.read(model, f, baseIri, null);
         List<Resource> ruleSets = options.getOrDefault("--rule-set", List.of()).stream().map(model::createResource).toList();
-        List<Rule> rules = readRules(model, ruleSets);
+        List<Rule> rules = readRules(model, ruleSets, baseIri);
         if (rules.isEmpty()) throw new Failure("no rules to run");
 
         long start = System.currentTimeMillis();
         Graph base = GraphMemFactory.createDefaultGraphSameTerm();
-        for (String f : options.get("--data")) RDFDataMgr.read(base, f);
+        for (String f : options.get("--data")) RDFDataMgr.read(base, f, baseIri, null);
         System.err.printf("rules: loaded %d triples in %d ms%n", base.size(), System.currentTimeMillis() - start);
 
-        Result result = new Engine(rules, base, maxIterations, true).run();
+        Result result = skolemize(new Engine(rules, base, maxIterations, true).run(), skolemPrefix);
         // Legitimate, but also what a mistyped pattern looks like.
         result.byRule().forEach((rule, triples) -> {
             if (triples.isEmpty()) System.err.println("rules: warning: " + rule + " inferred nothing");
         });
 
         boolean provenance = options.containsKey("--provenance");
-        Map<Path, List<String>> files = new LinkedHashMap<>();
+        List<Output> files = new ArrayList<>();
         if (options.containsKey("--out")) {
-            files.put(Path.of(options.get("--out").get(0)), outputLines(result, result.byRule().keySet(), provenance));
+            files.add(new Output(Path.of(options.get("--out").get(0)), outputLines(result, result.byRule().keySet(), provenance)));
         } else {
             for (Resource set : ruleSets) {
                 Path file = Path.of(options.get("--out-dir").get(0), shortName(set) + ".ttl");
-                if (files.put(file, outputLines(result, members(model, set), provenance)) != null)
-                    throw new Failure("two rule sets would write " + file);
+                files.add(new Output(file, outputLines(result, members(model, set), provenance)));
             }
         }
-        if (provenance) files.put(Path.of(options.get("--provenance").get(0)), provenanceLines(result));
+        if (provenance) files.add(new Output(Path.of(options.get("--provenance").get(0)), provenanceLines(result)));
         writeAll(files);
         System.err.printf("rules: inferred %d triples, %d ms in all%n", result.inferred().size(), System.currentTimeMillis() - start);
+    }
+
+    static String absoluteIri(Map<String, List<String>> options, String name, String otherwise) {
+        String iri = options.getOrDefault(name, List.of(otherwise)).get(0);
+        try {
+            if (IRIx.create(iri).isAbsolute()) return iri;
+        } catch (IRIException e) { /* reported below */ }
+        throw new IllegalArgumentException(name + " is not an absolute IRI: " + iri);
     }
 
     static List<String> outputLines(Result result, Set<Resource> rules, boolean withoutAnnotations) {
         Set<Triple> triples = new HashSet<>();
         for (Resource r : rules) triples.addAll(result.byRule().getOrDefault(r, Set.of()));
-        if (withoutAnnotations) triples.removeAll(annotations(result.inferred()));
+        if (withoutAnnotations) triples.removeAll(annotations(result));
         return dataLines(triples);
     }
 }

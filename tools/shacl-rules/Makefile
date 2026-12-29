@@ -15,17 +15,21 @@ SUITE := w3c-$(W3C_COMMIT)
 
 .DELETE_ON_ERROR:
 
-.PHONY: all test clean
+.PHONY: all test clean FORCE
 
 all: $(CLASSES)/.built
 
-$(CLASSES)/.built: Rules.java RulesTest.java | ../jena/bin/riot
+$(CLASSES)/.built: Rules.java Skolemizer.java RulesTest.java | ../jena/bin/riot
 	rm -rf classes-*
 	javac -cp '$(JENA)/*' -d $(CLASSES) $^
 	touch $@
 
-../jena/bin/riot:
-	$(MAKE) -C ../jena
+# Always ask tools/jena, which knows whether the installed version is the pinned
+# one. Without FORCE, a bump would compile against the old jars.
+../jena/bin/riot: FORCE
+	$(MAKE) -s -C ../jena
+
+FORCE:
 
 test: $(CLASSES)/.built $(SUITE)/.fetched
 	java -cp '$(CLASSES):$(JENA)/*' RulesTest $(SUITE)/$(W3C_TESTS)

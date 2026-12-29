@@ -5,6 +5,7 @@ import java.util.*;
 import org.apache.jena.graph.*;
 import org.apache.jena.rdf.model.*;
 import org.apache.jena.riot.*;
+import org.apache.jena.sparql.util.IsoMatcher;
 import org.apache.jena.vocabulary.RDF;
 
 /**
@@ -54,7 +55,7 @@ public class RulesTest {
                 boolean wantsFailure = expected.equals(m.createResource(SHT + "Failure"));
                 try {
                     Model rules = load(action, "shapesGraph");
-                    Graph got = graph(new Rules.Engine(Rules.readRules(rules, List.of()),
+                    Graph got = graph(new Rules.Engine(Rules.readRules(rules, List.of(), Rules.DEFAULT_BASE),
                         byTerm(load(action, "dataGraph")), 100, false).run().inferred());
                     boolean ok = !wantsFailure && got.isIsomorphicWith(expectedGraph(expected));
                     check("w3c " + name, ok, wantsFailure ? "should have failed" : "wrong triples: " + got);
@@ -127,7 +128,7 @@ public class RulesTest {
 
     static Rules.Result run(String rules, String data, String... sets) {
         Model m = turtle(DECLARE + rules);
-        return new Rules.Engine(Rules.readRules(m, Arrays.stream(sets).map(s -> m.createResource("http://example.org/" + s)).toList()),
+        return new Rules.Engine(Rules.readRules(m, Arrays.stream(sets).map(s -> m.createResource("http://example.org/" + s)).toList(), "http://example.org/base/"),
             byTerm(turtle(data)), 20, false).run();
     }
 
@@ -186,13 +187,100 @@ public class RulesTest {
         fails("two layers", failure, "more than one sh:layer", rule("r", "sh:layer 1, 2 ;", copy), data);
         fails("a layer that is not a number", failure, "bad value", rule("r", "sh:layer \"first\" ;", copy), data);
         fails("a rule set that never settles", failure, "still inferring", rule("r", "", "CONSTRUCT { ?s :p [] } WHERE { ?s :p ?o }"), data);
-        fails("provenance of a blank node", failure, "blank node", rule("r", "sh:runOnce true ;", "CONSTRUCT { ?s :q [] } WHERE { ?s :p ?o }"), data);
         fails("a reifier taken from the data", failure, "also a node of the data",
             rule("r", "", "CONSTRUCT { ?s :q ?o . ?o rdf:reifies <<( ?s :q ?o )>> } WHERE { ?s :p ?o }"), data);
 
+        fails("a reifier that is the subject of its own triple", failure, "also a node of the data",
+            rule("r", "", "CONSTRUCT { :new :q ?o . :new rdf:reifies <<( :new :q ?o )>> } WHERE { ?s :p ?o }"), data);
+        fails("a reifier that only the base graph mentions", failure, "also a node of the data",
+            rule("r", "", "CONSTRUCT { ?s :q ?o . ?s rdf:reifies <<( :x :y ?o )>> } WHERE { ?s :p ?o }"), data);
+
+        String fromBase = rule("r1", "", copy) + ":prefixes sh:declare [ sh:prefix \"g\" ; sh:namespace \"urn:graph:\"^^xsd:anyURI ] .";
+        for (String g : List.of("g:base", "<urn:graph:base>", "?g"))
+            gives("the base graph as " + g, fromBase + rule("r2", "sh:layer 1 ;", "CONSTRUCT { ?s :z ?x } WHERE { GRAPH " + g + " { ?s ?x ?o } }"),
+                data, ":a :q :b ; :z :p .");
+        gives("a relative IRI in a query", rule("r", "", "CONSTRUCT { ?s :q <foo> } WHERE { ?s :p ?o }"), data, ":a :q <http://example.org/base/foo> .");
+
+        skolem();
         provenance(copy, data);
         now();
         files(sets);
+    }
+
+    /** Everything written for the rules, with blank nodes replaced. */
+    static List<String> written(String rules, String data) {
+        Rules.Result result = Rules.skolemize(run(rules, data), "urn:skolem:");
+        List<String> lines = new ArrayList<>(Rules.outputLines(result, result.byRule().keySet(), true));
+        lines.addAll(Rules.provenanceLines(result));
+        return lines;
+    }
+
+    static void skolem() {
+        String once = "sh:runOnce true ;";
+        Map<String, String[]> cases = new LinkedHashMap<>();
+        cases.put("in a template", new String[] { rule("r", once, "CONSTRUCT { ?s :q [ :r ?o ] } WHERE { ?s :p ?o }"), ":a :p :b, :c ." });
+        cases.put("from BNODE()", new String[] { rule("r", once, "CONSTRUCT { ?s :q ?b } WHERE { ?s :p ?o BIND(BNODE() AS ?b) }"), ":a :p :b, :c ." });
+        cases.put("from the data", new String[] { rule("r", "", "CONSTRUCT { ?s :q ?o } WHERE { ?s :p ?o }"), "[] :p [ :p :b ], [ :p :c ] ." });
+        cases.put("as a reifier", new String[] { rule("r", once, "CONSTRUCT { ?s :z ?o {| :from :f |} } WHERE { ?s :p ?o }"), ":a :p :b, :c ." });
+        cases.put("in a triple term", new String[] { rule("r", once, "CONSTRUCT { ?s :says <<( _:x :z ?o )>> } WHERE { ?s :p ?o }"), ":a :p :b, :c ." });
+        cases.put("alike but from different rules", new String[] {
+            rule("r1", once, "CONSTRUCT { [] :is :x } WHERE {}") + rule("r2", once, "CONSTRUCT { [] :is :x } WHERE {}"), "" });
+        String copyAll = rule("r", "", "CONSTRUCT { ?s :q ?o } WHERE { ?s :p ?o }");
+        cases.put("in a ring", new String[] { copyAll, "_:a :p _:b . _:b :p _:c . _:c :p _:d . _:d :p _:a ." });
+        cases.put("in rings of different sizes", new String[] { copyAll,
+            "_:a :p _:b . _:b :p _:c . _:c :p _:a . _:d :p _:e . _:e :p _:f . _:f :p _:g . _:g :p _:d . _:h :p _:i . _:i :p _:j . _:j :p _:h ." });
+        StringBuilder many = new StringBuilder();
+        for (int i = 0; i < 2000; i++) many.append("_:hub :p [] . [] :p :b . ");
+        cases.put("alike, in large numbers", new String[] { copyAll, many.toString() });
+        cases.forEach((name, c) -> {
+            List<String> first = written(c[0], c[1]);
+            check("blank nodes " + name + ": none left", first.stream().noneMatch(l -> l.contains("_:")), "found one");
+            for (int i = 0; i < 5; i++)
+                if (!first.equals(written(c[0], c[1]))) { check("blank nodes " + name + ": the same every time", false, "differs"); return; }
+            check("blank nodes " + name + ": the same every time", true, "");
+            // Replacing the IRIs with blank nodes again must give back what was
+            // inferred. (Graph.isIsomorphicWith doesn't look inside triple terms.)
+            Rules.Result raw = run(c[0], c[1]);
+            Map<Node, Node> back = new HashMap<>();
+            Set<Triple> undone = new HashSet<>();
+            for (Triple t : Rules.skolemize(raw, "urn:skolem:").inferred()) {
+                skolemIris(t, back);
+                undone.add(Skolemizer.replace(t, back));
+            }
+            Set<Node> before = new HashSet<>();
+            raw.inferred().forEach(t -> Skolemizer.collectBlanks(t, before));
+            check("blank nodes " + name + ": none merged", back.size() == before.size() && undone.size() == raw.inferred().size(),
+                before.size() + " became " + back.size());
+            if (before.size() < 100)
+                check("blank nodes " + name + ": same graph", IsoMatcher.isomorphic(graph(undone), graph(raw.inferred())), "differs");
+        });
+
+        // The order that the blank nodes come in must not matter either.
+        List<String> edges = new ArrayList<>(List.of("_:a :p _:b .", "_:b :p _:a .", "_:b :p _:c .", "_:c :p _:b .", "_:c :p _:a .",
+            "_:a :p _:c .", "_:d :p _:e .", "_:e :p _:d .", "_:a :p :x .", "_:d :p :x ."));
+        List<String> expected = written(copyAll, String.join(" ", edges));
+        boolean same = true;
+        for (int i = 0; i < 20; i++) {
+            Collections.shuffle(edges, new Random(i));
+            same &= expected.equals(written(copyAll, String.join(" ", edges)));
+        }
+        check("blank nodes do not depend on the order of the data", same, "differs");
+
+        StringBuilder clique = new StringBuilder();
+        for (int i = 0; i < 12; i++) for (int j = 0; j < 12; j++) if (i != j) clique.append("_:n" + i + " :p _:n" + j + " . ");
+        try { written(copyAll, clique.toString()); check("hopeless symmetry is an error", false, "should have failed"); }
+        catch (Rules.Failure e) { check("hopeless symmetry is an error", e.getMessage().contains("alike"), e.getMessage()); }
+        try {
+            written("[] a sh:SPARQLRule ; sh:runOnce true ; sh:construct \"CONSTRUCT { [] :q 1 } WHERE {}\" .", "");
+            check("a rule without an IRI may not infer blank nodes", false, "should have failed");
+        } catch (Rules.Failure e) { check("a rule without an IRI may not infer blank nodes", e.getMessage().contains("needs an IRI"), e.getMessage()); }
+    }
+
+    static void skolemIris(Triple t, Map<Node, Node> into) {
+        for (Node n : List.of(t.getSubject(), t.getObject())) {
+            if (n.isTripleTerm()) skolemIris(n.getTriple(), into);
+            else if (n.isURI() && n.getURI().startsWith("urn:skolem:")) into.computeIfAbsent(n, k -> NodeFactory.createBlankNode());
+        }
     }
 
     static void provenance(String copy, String data) {
@@ -219,6 +307,24 @@ public class RulesTest {
         check("NOW() does not change", result.inferred().size() == 3 && times.size() == 1, times.toString());
     }
 
+    static String[] with(String[] args, String... more) {
+        String[] all = Arrays.copyOf(args, args.length + more.length);
+        System.arraycopy(more, 0, all, args.length, more.length);
+        return all;
+    }
+
+    /** Run the command line without its progress messages. */
+    static void quietly(String... args) throws Exception {
+        java.io.PrintStream err = System.err;
+        System.setErr(new java.io.PrintStream(java.io.OutputStream.nullOutputStream()));
+        try { Rules.run(args); } finally { System.setErr(err); }
+    }
+
+    static void collides(String name, String[] common, String... outputs) throws Exception {
+        try { quietly(with(common, outputs)); check("outputs collide: " + name, false, "should have failed"); }
+        catch (Rules.Failure e) { check("outputs collide: " + name, e.getMessage().contains("two outputs"), e.getMessage()); }
+    }
+
     static void files(String sets) throws Exception {
         Path dir = Files.createTempDirectory("rules-test");
         try {
@@ -227,12 +333,36 @@ public class RulesTest {
             Files.writeString(data, PREFIXES + ":a :p :b .");
             String[] args = { "--rules", rules.toString(), "--data", data.toString(), "--out-dir", out.toString(),
                 "--rule-set", "http://example.org/one", "--rule-set", "http://example.org/two", "--provenance", out.resolve("p.nt").toString() };
-            java.io.PrintStream err = System.err;
-            System.setErr(new java.io.PrintStream(java.io.OutputStream.nullOutputStream()));
-            try { Rules.run(args); } finally { System.setErr(err); }
+            quietly(args);
             check("one file per rule set", Files.readString(out.resolve("one.ttl")).contains("example.org/q")
                 && Files.readString(out.resolve("two.ttl")).contains("example.org/z"), "");
             try (var list = Files.list(out)) { check("no temporary files left", list.count() == 3, ""); }
+            Path plain = Files.createFile(dir.resolve("plain"));
+            check("outputs have the usual permissions", Files.getPosixFilePermissions(out.resolve("one.ttl")).equals(Files.getPosixFilePermissions(plain)),
+                "" + Files.getPosixFilePermissions(out.resolve("one.ttl")));
+
+            String[] common = { "--rules", rules.toString(), "--data", data.toString() };
+            Path link = Files.createSymbolicLink(dir.resolve("link"), out);
+            String one = out.resolve("one.ttl").toString();
+            collides("the same path", common, "--out", one, "--provenance", one);
+            collides("another spelling", common, "--out", one, "--provenance", out + "/../out/./one.ttl");
+            collides("a symbolic link", common, "--out", one, "--provenance", link.resolve("one.ttl").toString());
+            collides("a rule set's file", common, "--out-dir", out.toString(), "--rule-set", "http://example.org/one", "--provenance", one);
+            check("a collision leaves the files alone", Files.readString(out.resolve("one.ttl")).contains("example.org/q"), "");
+
+            Path relative = dir.resolve("relative.ttl"), relativeData = dir.resolve("relative-data.ttl"), got = dir.resolve("got.nt"), why = dir.resolve("why.nt");
+            Files.writeString(relative, PREFIXES + "<#r> a sh:SPARQLRule ; sh:runOnce true ; sh:construct \"CONSTRUCT { ?s <q> [] } WHERE { ?s ?p ?o }\" .");
+            Files.writeString(relativeData, "<s> <p> <o> .");
+            String[] options = { "--rules", relative.toString(), "--data", relativeData.toString(), "--out", got.toString(), "--provenance", why.toString() };
+            quietly(options);
+            check("the default base and prefix", Files.readString(got).matches("<" + Rules.DEFAULT_BASE + "s> <" + Rules.DEFAULT_BASE + "q> <"
+                + Rules.DEFAULT_SKOLEM_PREFIX + "[0-9a-f]{64}> \\.\n"), Files.readString(got));
+            quietly(with(options, "--base", "http://example.org/x/", "--skolem-prefix", "urn:sk:"));
+            check("--base and --skolem-prefix", Files.readString(got).matches("<http://example.org/x/s> <http://example.org/x/q> <urn:sk:[0-9a-f]{64}> \\.\n"), Files.readString(got));
+            check("--base applies to the rules file", Files.readString(why).contains("<http://example.org/x/#r>"), Files.readString(why));
+            for (String option : List.of("--base", "--skolem-prefix"))
+                try { quietly(with(options, option, "x/")); check(option + " must be absolute", false, "should have failed"); }
+                catch (IllegalArgumentException e) { check(option + " must be absolute", e.getMessage().contains("absolute"), e.getMessage()); }
         } finally {
             try (var walk = Files.walk(dir)) { for (Path f : walk.sorted(Comparator.reverseOrder()).toList()) Files.delete(f); }
         }
