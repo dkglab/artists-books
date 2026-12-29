@@ -220,6 +220,19 @@
     {| prov:wasDerivedFrom <marc/book/MADEUP01/2> ; prov:wasDerivedFrom <marc/book/MADEUP01/3> |}
     {| sh:sourceRule rule:worldcat-page |} .
 
+<work/MADEUP02/identifier>
+  bf:source wd:Q33057
+    {| sh:sourceRule rule:isbn-zotero |} ;
+  a bf:Identifier
+    {| sh:sourceRule rule:isbn-zotero |} ;
+  rdf:value "0-00-000002-0"
+    {| sh:sourceRule rule:isbn-zotero |} .
+
+<work/MADEUP02>
+  bf:identifiedBy <work/MADEUP02/identifier>
+    {| prov:wasDerivedFrom <table/artists-books/900001> |}
+    {| sh:sourceRule rule:isbn-zotero |} .
+
 <work/MADEUP03/oclc>
   bf:source wd:Q846596
     {| sh:sourceRule rule:oclc-number-035 |} ;
@@ -266,6 +279,70 @@
     {| sh:sourceRule rule:oclc-number-001 |} ;
   foaf:isPrimaryTopicOf <https://www.worldcat.org/oclc/666>
     {| prov:wasDerivedFrom <marc/reference/MADEUP06/2> |}
+    {| sh:sourceRule rule:worldcat-page |} .
+
+<work/MADEUP07/oclc>
+  bf:source wd:Q846596
+    {| sh:sourceRule rule:oclc-number-001 |} ;
+  a bf:Local
+    {| sh:sourceRule rule:oclc-number-001 |} ;
+  rdf:value "50932604"
+    {| sh:sourceRule rule:oclc-number-001 |} .
+
+<work/MADEUP07>
+  bf:identifiedBy <work/MADEUP07/oclc>
+    {| prov:wasDerivedFrom <marc/book/MADEUP07/3> ; prov:wasDerivedFrom <marc/book/MADEUP07/4> |}
+    {| sh:sourceRule rule:oclc-number-001 |} ;
+  foaf:isPrimaryTopicOf <https://www.worldcat.org/oclc/50932604>
+    {| prov:wasDerivedFrom <marc/book/MADEUP07/3> ; prov:wasDerivedFrom <marc/book/MADEUP07/4> |}
+    {| sh:sourceRule rule:worldcat-page |} .
+
+<work/MADEUP08/oclc>
+  bf:source wd:Q846596
+    {| sh:sourceRule rule:oclc-number-001 |} ;
+  a bf:Local
+    {| sh:sourceRule rule:oclc-number-001 |} ;
+  rdf:value "888"
+    {| sh:sourceRule rule:oclc-number-001 |} .
+
+<work/MADEUP08>
+  bf:identifiedBy <work/MADEUP08/oclc>
+    {| prov:wasDerivedFrom <marc/book/MADEUP08/3> ; prov:wasDerivedFrom <marc/book/MADEUP08/9> |}
+    {| sh:sourceRule rule:oclc-number-001 |} ;
+  foaf:isPrimaryTopicOf <https://www.worldcat.org/oclc/888>
+    {| prov:wasDerivedFrom <marc/book/MADEUP08/3> ; prov:wasDerivedFrom <marc/book/MADEUP08/9> |}
+    {| sh:sourceRule rule:worldcat-page |} .
+
+<work/MADEUP09/oclc>
+  bf:source wd:Q846596
+    {| sh:sourceRule rule:oclc-number-001 |} ;
+  a bf:Local
+    {| sh:sourceRule rule:oclc-number-001 |} ;
+  rdf:value "901"
+    {| sh:sourceRule rule:oclc-number-001 |} .
+
+<work/MADEUP09>
+  bf:identifiedBy <work/MADEUP09/oclc>
+    {| prov:wasDerivedFrom <marc/book/MADEUP09/2> |}
+    {| sh:sourceRule rule:oclc-number-001 |} ;
+  foaf:isPrimaryTopicOf <https://www.worldcat.org/oclc/901>
+    {| prov:wasDerivedFrom <marc/book/MADEUP09/2> |}
+    {| sh:sourceRule rule:worldcat-page |} .
+
+<work/MADEUP10/oclc>
+  bf:source wd:Q846596
+    {| sh:sourceRule rule:oclc-number-035 |} ;
+  a bf:Local
+    {| sh:sourceRule rule:oclc-number-035 |} ;
+  rdf:value "1001"
+    {| sh:sourceRule rule:oclc-number-035 |} .
+
+<work/MADEUP10>
+  bf:identifiedBy <work/MADEUP10/oclc>
+    {| prov:wasDerivedFrom <marc/book/MADEUP10/8> |}
+    {| sh:sourceRule rule:oclc-number-035 |} ;
+  foaf:isPrimaryTopicOf <https://www.worldcat.org/oclc/1001>
+    {| prov:wasDerivedFrom <marc/book/MADEUP10/8> |}
     {| sh:sourceRule rule:worldcat-page |} .
 
 <work/UPDTSD36/oclc>

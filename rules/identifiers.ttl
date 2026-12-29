@@ -23,7 +23,7 @@ rule:identifiers a sh:RuleSet ;
 
 rule:oclc-number-001 a sh:SPARQLRule ;
   rdfs:label "OCLC number from a MARC 001" ;
-  dct:description """Takes a work's OCLC number from its 001, if that is one: it starts with on, ocn or ocm, or the 003 is OCoLC. Most libraries put their own record number in the 001, and reading that as an OCLC number would link to some other book. The number is the first digits, without leading zeros or what follows ("wcm"). One of more than 10 digits is a library's own number, whatever its prefix.""" ;
+  dct:description """Takes a work's OCLC number from its 001, if that is one: it starts with on, ocn or ocm, or the 003 is OCoLC. Most libraries put their own record number in the 001, and reading that as an OCLC number would link to some other book. If a record has more than one 001, takes one with the prefix before one without, and then the first. The number is the first digits, without leading zeros or what follows ("wcm"). One of more than 10 digits is a library's own number, whatever its prefix.""" ;
   dct:source marctag:001, marctag:003 ;
   dct:references issue:51, issue:222 ;
   sh:runOnce true ;
@@ -35,13 +35,22 @@ rule:oclc-number-001 a sh:SPARQLRule ;
     }
     WHERE {
       ?record m:key ?key ; m:field ?field .
-      ?field m:tag "001" ; m:value ?value .
+      ?field m:tag "001" ; m:position ?position ; m:value ?value .
       OPTIONAL {
         ?record m:field ?owner .
         ?owner m:tag "003" ; m:value ?name .
         FILTER(REPLACE(?name, "\\\\s", "") = "OCoLC")
       }
-      FILTER(BOUND(?owner) || REGEX(?value, "^\\\\s*(on|ocn|ocm)", "i"))
+      BIND(REGEX(?value, "^\\\\s*(on|ocn|ocm)", "i") AS ?prefixed)
+      FILTER(BOUND(?owner) || ?prefixed)
+      # No other 001 comes first.
+      FILTER NOT EXISTS {
+        ?record m:field ?other .
+        ?other m:tag "001" ; m:position ?otherPosition ; m:value ?otherValue .
+        FILTER(IF(REGEX(?otherValue, "^\\\\s*(on|ocn|ocm)", "i") = ?prefixed, ?otherPosition < ?position, !?prefixed))
+      }
+      # A work in both lists can have two records. Only the book's is read.
+      FILTER NOT EXISTS { ?record m:track "reference" . ?book m:key ?key ; m:track "book" }
       BIND(REPLACE(?value, "^\\\\D*0*(\\\\d+)[\\\\s\\\\S]*$", "$1") AS ?number)
       FILTER(REGEX(?number, "^[1-9][0-9]{0,9}$"))
       BIND(IRI(CONCAT(STR(ab:), "work/", ?key)) AS ?work)
@@ -75,6 +84,8 @@ rule:oclc-number-035 a sh:SPARQLRule ;
         FILTER(REGEX(?otherValue, "^\\\\s*\\\\(OCoLC\\\\)\\\\D*\\\\d"))
         FILTER(?otherPosition < ?position || (?otherPosition = ?position && ?otherPlace < ?place))
       }
+      # A work in both lists can have two records. Only the book's is read.
+      FILTER NOT EXISTS { ?record m:track "reference" . ?book m:key ?key ; m:track "book" }
       BIND(REPLACE(?value, "^\\\\D*0*(\\\\d+)[\\\\s\\\\S]*$", "$1") AS ?number)
       FILTER(REGEX(?number, "^[1-9][0-9]{0,9}$"))
       BIND(IRI(CONCAT(STR(ab:), "work/", ?key)) AS ?work)
@@ -108,7 +119,7 @@ rule:worldcat-page a sh:SPARQLRule ;
 
 rule:isbn-zotero a sh:SPARQLRule ;
   rdfs:label "ISBN from Zotero" ;
-  dct:description """Gives a work the ISBN in its row of artists-books.csv or reference-works.csv, which dedup.py takes from Zotero. It is the whole cell as it stands, so it can have two ISBNs, or a note such as "(pbk.)". The 020 is not used.""" ;
+  dct:description """Gives a work the ISBN in its row of artists-books.csv or reference-works.csv, which dedup.py takes from Zotero. It is the whole cell as it stands, so it can have two ISBNs, or a note such as "(pbk.)". The 020 is not used. A work needs a title in its row, or, for a book, a MARC record, whose 245 has one. No other graph describes a work with neither.""" ;
   dct:source table:artists-books, table:reference-works ;
   sh:runOnce true ;
   sh:prefixes rule:prefixes ;
@@ -120,6 +131,9 @@ rule:isbn-zotero a sh:SPARQLRule ;
     WHERE {
       VALUES ?list { t:ArtistsBook t:ReferenceWork }
       ?row a ?list ; xyz:canonicalKey ?key ; xyz:ISBN ?isbn .
+      # The same test as in artists-books.rq, reference-works.rq and publications.rq.
+      FILTER(EXISTS { ?row xyz:title ?title }
+        || EXISTS { ?row a t:ArtistsBook . ?record m:key ?key ; m:track "book" })
       BIND(IRI(CONCAT(STR(ab:), "work/", ?key)) AS ?work)
       BIND(IRI(CONCAT(STR(?work), "/identifier")) AS ?identifier)
       BIND(IRI(CONCAT(STR(ab:), "annotation/", SHA256(CONCAT("isbn ", STR(?row))))) AS ?note)

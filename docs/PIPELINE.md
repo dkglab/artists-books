@@ -24,7 +24,6 @@ flowchart TD
     extract --> abg{{"① Build artists' books graph"}}
     marc --> abg
     extract --> refg{{"② Build reference-works graph"}}
-    marc --> refg
     extract --> pubg{{"Build publication statements"}}
     marc --> pubg
     marc --> credits{{"Credit creators, relate works,<br/>identify works (rules/)"}}
@@ -55,8 +54,9 @@ flowchart TD
 
 `dedup.py` collapses the three Zotero libraries into the canonical
 `artists-books.csv` / `reference-works.csv` lists (issue #82) that feed all three
-build stages; the MARC harvest enriches the two graph stages. The four stages are
-detailed below.
+build stages. The MARC harvest feeds stage ①, and the publication statements and the
+rules, which cover both tracks. Stage ② reads no MARC. The four stages are detailed
+below.
 
 ## ① Building the artists' books graph
 

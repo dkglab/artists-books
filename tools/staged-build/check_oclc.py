@@ -5,7 +5,8 @@
 
 tools/fuzzy-match/marc_oclc.py is a copy in Python of the OCLC rules in
 rules/identifiers.ttl. The review sheets use it, on the records themselves, so that
-they don't need a built graph. This compares the two on every record. Run from the
+they don't need a built graph. This compares the two on every record, but for a work
+in both lists only on the book's record, the one that the rules read. Run from the
 repo root.
 """
 import glob
@@ -21,15 +22,20 @@ from marc_oclc import oclc_number  # noqa: E402
 
 
 def main():
-    rules, python = defaultdict(set), defaultdict(set)
+    rules, python, books = defaultdict(set), defaultdict(set), set()
     for s, p, o in triples(sys.argv[1]):
         work, _, last = s.strip("<>").removeprefix(f"{AB}work/").partition("/")
         if last == "oclc" and p == f"<{RDF}value>":
             rules[work].add(o.strip('"'))
-    for folder in TRACKS.values():
+    for track in ("book", "reference"):
+        folder = TRACKS[track]
         for path in glob.glob(f"{folder}/*.xml"):
             record = ET.parse(path).getroot().find(f"{SLIM}record")
             key = record.findtext(f"{SLIM}datafield[@tag='999']/{SLIM}subfield[@code='a']")
+            if track == "book":
+                books.add(key)
+            elif key in books:
+                continue
             if number := oclc_number(record):
                 python[key].add(number)
     differ = sorted(key for key in rules.keys() | python.keys() if rules[key] != python[key])

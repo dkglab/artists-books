@@ -200,7 +200,7 @@ checks that every record is for a listed work, and
 rule set.
 
 The rules give the same triples as the queries they replace: 62,275 for contributions,
-roles and agents, 3,405 for related works and 29,134 for identifiers. `artists-books.rq`
+roles and agents, 3,405 for related works and 29,090 for identifiers. `artists-books.rq`
 is 582 lines shorter than on `main`, and `reference-works.rq` 283. That query now reads
 no MARC.
 
@@ -327,7 +327,8 @@ self-contained query until the pattern is settled.
 - [ ] Preserve two rules that cross concerns: a hand-set title turns the 245
       into a variant title, and a 246 equal to the hand-set title is dropped.
 - [ ] Preserve the rule that a book with no title from any source is not
-      emitted. Later steps need the same test.
+      emitted. Later steps need the same test. `publications.rq` and
+      `rule:isbn-zotero` each have a copy already.
 
 ### 6. Languages
 

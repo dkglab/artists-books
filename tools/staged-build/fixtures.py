@@ -210,10 +210,13 @@ def extract(name, wanted):
         row = s.removeprefix(f"<{AB}table/").rstrip(">")
         table = row.split("/")[0]
         named = {row, table} & tables
-        # The keys and positions of the works and fields wanted, in a table that the
-        # rules read.
+        # The keys of the works wanted, in a table that the rules read, or the key of a
+        # field wanted and its position. Any other number, such as a book's numPages, is
+        # not a position.
         values = {o.strip('"') for _, o in cells} if table in named_tables else set()
-        if named or values & works or any(set(f.split("/")) <= values for f in fields):
+        positions = {o.strip('"') for p, o in cells if p == f"<{PREFIXES['xyz']}position>"}
+        if named or values & works or any(
+                key in values and position in positions for key, position in (f.split("/") for f in fields)):
             rows[s] = cells
             found |= named | values & works
     if missing := set(wanted) - found:

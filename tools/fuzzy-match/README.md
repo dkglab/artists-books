@@ -25,7 +25,8 @@ frozen citation graph.
   not the venv.
 - **`marc_oclc.py`** is a Python copy of the OCLC rules in `rules/identifiers.ttl`
   (#222): the `001` is an OCLC number only with an `on`/`ocn`/`ocm` prefix or
-  an `OCoLC` `003`, else the first `035 $a (OCoLC)…`, at most 10 digits.
+  an `OCoLC` `003`, else the first `035 $a (OCoLC)…`, at most 10 digits. Of several
+  `001`s, one with the prefix comes before one without, and then the first.
   `oclc_review.py` uses it to name a record group and link its record. It reads the
   records themselves, so the review sheets need no built graph for this. If you
   change the rule, change both. The build fails if they give any record a different
