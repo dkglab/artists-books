@@ -188,8 +188,8 @@ change, checked against the W3C tests. The rule bodies are ordinary SPARQL
 
 ## Where things stand
 
-Steps 1 to 10 are done, which is everything but the optional step 11 and the rest of the
-documentation. They are thirteen stacked PRs awaiting review:
+Steps 1 to 11 are done, which is everything but the rest of the documentation. They are
+fourteen stacked PRs awaiting review:
 [#284](https://github.com/dkglab/artists-books/pull/284) has the runner,
 [#285](https://github.com/dkglab/artists-books/pull/285) the foundation,
 [#286](https://github.com/dkglab/artists-books/pull/286) the first two rule sets,
@@ -204,7 +204,8 @@ checks that every record is for a listed work,
 [#296](https://github.com/dkglab/artists-books/pull/296) has `rules/descriptions.ttl`,
 [#298](https://github.com/dkglab/artists-books/pull/298) has `rules/construction.ttl`, `rules/subjects.ttl` and `rules/images.ttl`,
 [#299](https://github.com/dkglab/artists-books/pull/299) has `rules/works.ttl`,
-and [#300](https://github.com/dkglab/artists-books/pull/300) has `rules/publications.ttl`, `rules/publishers.ttl` and `rules/sort-keys.ttl`.
+[#300](https://github.com/dkglab/artists-books/pull/300) has `rules/publications.ttl`, `rules/publishers.ttl` and `rules/sort-keys.ttl`,
+and step 11 mines the construction and subject headings from the copy of the MARC.
 [`rules/README.md`](rules/README.md) says how to add another rule set.
 
 The rules give the same triples as the queries they replace: 62,275 for contributions,
@@ -395,8 +396,8 @@ self-contained query until the pattern is settled.
       sets, `rules/construction.ttl`, `rules/subjects.ttl` and `rules/images.ttl`, and
       nothing in the output changes.
 - [x] Record the rows that each came from: the heading and the decision that gave it a
-      concept, or the link and the image file. `occurrences.csv` doesn't say which MARC field
-      a heading is from. Step 11 could add that.
+      concept, or the link and the image file. `occurrences.csv` didn't say which MARC field
+      a heading is from. Step 11 added that.
 - [x] Make the thumbnail from the image that the first rule gave, instead of joining the
       tables and naming the view a second time.
 - [x] Fail the build if a row of either `occurrences.csv` or of `artstor-ssid.csv` is for a
@@ -451,10 +452,24 @@ self-contained query until the pattern is settled.
 
 ### 11. The other MARC readers (optional)
 
-- [ ] Point the construction and subject miners at the source graph. Each now
-      walks the XML itself.
-- [ ] Consider the same for `sources/creators/mine.py`. It takes about 2 s in
-      Python, so the only gain is one fewer MARC reader.
+- [x] Point the construction and subject miners at the source graph. Each walked the XML
+      itself. They find the same headings as before, and nothing in the graphs changes.
+- [x] Pick the heading fields out of the copy first (`extract_fields.py`, 3 s). `arq` takes
+      18 s to load the whole copy, and each miner now takes 5 s, where it took about 20.
+- [x] Give each row of `occurrences.csv` the tag and position of its field, and let
+      `rules/construction.ttl` and `rules/subjects.ttl` cite the field too (step 8). A
+      heading that a record has twice now has two rows.
+- [x] Fail the build if either `occurrences.csv` doesn't match the records
+      (`graph/.headings-checked`, 14 s when the MARC has changed). A stale one used to keep
+      the headings of a deleted record and miss those of a new one, with no error, and now it
+      would name the wrong fields as well. The build runs the miners themselves for this, so
+      there is no second copy of their logic.
+- [x] Sum up `candidates.csv` from `occurrences.csv`, instead of mining the MARC again with a
+      second copy of the logic. Nothing remade it after a record was deleted, so it was out of
+      date. `make -C sources headings-rebuild` now makes both, and the SKOS schemes.
+- [x] Consider the same for `sources/creators/mine.py`. No. It takes 2 s in Python, and
+      reading the copy would take longer. `check_positions.py` already runs it in each build,
+      so its table can't be stale either.
 
 ### 12. Documentation
 
@@ -525,12 +540,13 @@ on, so treat them as approximate.
 | | | Runner: works | 0.2 s |
 | | | Runner: publications | 5 s |
 | | | Runner: write the graph and the provenance | 3 s |
+| | | Check of the tables of headings (step 11) | 14 s |
 | | | `mine.py --check` | 8 s |
 | | | Runner: publishers and sort keys, with loading | 9 s |
 
 - **The graphs take as long to build as before**, about two and a half minutes from
   nothing: 147 s for the three queries that read the MARC, and 154 s for the copies, both
-  runs and all the checks. Changing a rule is quicker, because the MARC is then not read
+  runs and all the checks. Step 11 adds 14 s, to check the headings. Changing a rule is quicker, because the MARC is then not read
   again, which saves about a minute.
 - **Editing one record rebuilds the whole MARC copy**, about a minute with its
   check, before any rule runs. If that hurts, copy records in batches.

@@ -38,29 +38,25 @@ A heading is the ordered subfields **`$a $x $y $z $v` joined with ` -- `** (e.g.
 
 | file | what it is | who maintains it |
 |------|------------|------------------|
-| `candidates.csv` | every `650`/`651` heading mined from the MARC, aggregated one row per concept cluster — the raw list to review | generated (`make`) |
-| `occurrences.csv` | the same headings un-aggregated: one row per (book, cluster, heading, authority) occurrence — the machine-side extract everything else joins against | generated (`make`) |
+| `occurrences.csv` | every `650`/`651` heading mined from the MARC, one row for each field, with its tag and position — the machine-side extract everything else joins against | generated (`make`) |
+| `candidates.csv` | the same headings summed up, one row per concept cluster — the raw list to review | generated (`make`) |
 | `decisions.csv` | the curation: which headings are subjects, their label/category, and how variants group | **edited by hand** |
 | `../subject-terms.ttl` | the finished SKOS scheme | generated (`make`) |
 
-`mine-candidates.rq`, `mine-occurrences.rq` and `build-scheme.rq` are the SPARQL
-queries that do the mining and the building.
+`mine-occurrences.rq`, `mine-candidates.rq` and `build-scheme.rq` are the SPARQL
+queries that do the mining and the building. Only `mine-occurrences.rq` reads the
+MARC: the heading fields of the build's own copy of it, `graph/source/marc.nt`.
+`mine-candidates.rq` and `build-scheme.rq` read `occurrences.csv`.
 
-`occurrences.csv` exists so the MARC is read **exactly once**. Joining
-the tiny `decisions.csv` directly to the large MARC makes ARQ re-read the whole
-MARC once per decision row (a ~60x blow-up, confirmed with `--explain`);
-extracting the occurrences to a flat CSV first turns every downstream step into a
-cheap CSV-to-CSV join. (See `docs/QUERY-PERFORMANCE.md`.) Assembling the ordered
-heading is the one place we walk Facade-X members with a variable predicate
-(`?df ?p ?sf`) to recover subfield position, but the walk is anchored on an
-already-bound, already-`650`/`651`-filtered datafield inside the per-record inner
-graph, so it stays a few seconds.
+The build fails if `occurrences.csv` doesn't match the records. `rules/subjects.ttl`
+finds the MARC field of each row by its `position`, so that the provenance of a book's
+subject leads to the field that names it.
 
 ## The pipeline
 
 ```
    MARC records
-      │  ① make -C sources -B subjects/candidates.csv subjects/occurrences.csv
+      │  ① make -C sources headings-rebuild
       ▼
    candidates.csv ──②  reviewed/edited by hand  ──▶  decisions.csv
    occurrences.csv ─────────────────────────────────────┐  │
@@ -69,16 +65,16 @@ graph, so it stays a few seconds.
                                                   ../subject-terms.ttl
 ```
 
-### ① Mine the candidates (and occurrences)
+### ① Mine the occurrences (and candidates)
 
 ```
-make -C sources -B subjects/candidates.csv subjects/occurrences.csv
+make -C sources headings-rebuild
 ```
 
-`candidates.csv` lists every `650`/`651` heading, one row per concept "cluster,"
-sorted by how many records use it. `occurrences.csv` is the same pool
-un-aggregated, one row per (book, heading) occurrence. The `-B` forces a rebuild
-(run it after a MARC re-harvest to pick up new headings).
+`occurrences.csv` lists every `650`/`651` heading, one row for each field.
+`candidates.csv` sums it up, one row per concept "cluster," sorted by how many books use
+it. Run this after a MARC re-harvest, to pick up new headings. It makes both files here
+and in `../construction/`, and then does step ③ for both.
 
 ### ② Curate — edit `decisions.csv` by hand
 
@@ -132,7 +128,7 @@ Two category concepts — `topical` and `geographic` — sit above them as
 
 ## After a MARC re-harvest
 
-Re-run ① to refresh `candidates.csv` and `occurrences.csv`, then `git diff`
+The build fails until you re-run ①. Then `git diff`
 `candidates.csv`: new headings show up as new rows. Add a decision for each new
 row in `decisions.csv` (existing decisions carry forward untouched), re-copy the
 `labels` column for new/changed clusters, then re-run ③. Only *new* headings ever

@@ -1,70 +1,40 @@
-# Materialize every construction-candidate heading OCCURRENCE from the MARC, one
-# row per distinct (book canonical key, cluster, raw label, authority URI). This
-# is the single machine-side MARC extract that the rest of the construction
-# pipeline joins against, all via cheap CSV-to-CSV joins:
-#   - build-scheme.rq joins it to decisions.csv on ?cluster to build the SKOS
-#     scheme (it ignores ?canonicalKey; the DISTINCT variants per cluster are
-#     what it needs);
-#   - rules/construction.ttl joins it to decisions.csv on ?cluster, keyed by
-#     ?canonicalKey, to attach ab:constructedUsing to each book.
+# Every heading in the books' MARC that may name a construction method, material or genre,
+# one row for each field that has it. `make -C sources headings-rebuild` runs this over
+# graph/source/headings.nt, which has the heading fields of graph/source/marc.nt, the
+# build's copy of the records.
 #
-# It exists as its own committed CSV, rather than being read inline by those
-# queries, for a hard performance reason: joining the (tiny) curated decisions to
-# the (large) MARC with BOTH as x-sparql-anything SERVICEs makes ARQ compile the
-# join as a linear `sequence` and RE-READ the whole MARC once per decision row
-# (a ~60x blow-up; confirmed via ARQ `--explain`). Reading the MARC exactly
-# once here, into a flat CSV, turns every downstream join into a CSV-to-CSV join.
+# The rows are joined to decisions.csv on ?cluster:
+#   - by build-scheme.rq, to make the SKOS scheme;
+#   - by rules/construction.ttl, to give each book ab:constructedUsing. It finds the field
+#     by ?position, as rules/contributions.ttl does for agents.csv.
+# mine-candidates.rq sums them up for review.
 #
-# Same candidate pool and normalization as mine-candidates.rq (they MUST stay in
-# lockstep): 655 (all schemes) + 340 rdamat + 650 (all schemes except pure
-# fast/LCSH subject). Reads the per-record MARC directory (#81) via the nested
-# Folder->XML triplifier pattern.
-PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
-PREFIX xyz: <http://sparql.xyz/facade-x/data/>
-PREFIX fx:  <http://sparql.xyz/facade-x/ns/>
-PREFIX fxe: <http://sparql.xyz/facade-x/engine/>
-PREFIX marc:<http://www.loc.gov/MARC21/slim#>
-SELECT DISTINCT ?canonicalKey ?cluster ?rawLabel ?normLabel ?authority
+# The headings are 655 (any vocabulary), 340 with $2 rdamat, and 650 with a $2 other than
+# fast. The other 650s are subjects (../subjects/).
+PREFIX m: <https://dkglab.github.io/ns/artists-books/marc#>
+SELECT DISTINCT ?canonicalKey ?tag ?position ?scheme ?cluster ?rawLabel ?normLabel ?authority
 WHERE {
-  SERVICE <x-sparql-anything:location=sources/marc/artists-books-marc/> {
-    fxe:properties fxe:archive.matches ".*\\.xml" .
-    ?folder fx:anySlot ?file .
-
-    SERVICE <x-sparql-anything:> {
-      fxe:properties
-        fxe:location ?file ;
-        fxe:media-type "application/xml" .
-
-      ?record a marc:record .
-
-      # 999 $a — the canonical key stamped on each record (#84), so each heading
-      # occurrence carries the book it belongs to.
-      ?record fx:anySlot ?f999 .
-      ?f999 a marc:datafield ; xyz:tag "999" .
-      ?f999 fx:anySlot ?sf999a .
-      ?sf999a xyz:code "a" ; rdf:_1 ?canonicalKey .
-
-      ?record fx:anySlot ?df .
-      ?df a marc:datafield ; xyz:tag ?tag .
-      # Prune to the candidate tags before the $2 scan (see mine-candidates.rq).
-      FILTER(?tag IN ("655", "340", "650"))
-      OPTIONAL { ?df fx:anySlot ?sf2 . ?sf2 xyz:code "2" ; rdf:_1 ?sr . }
-      BIND(LCASE(REPLACE(REPLACE(STR(?sr), "^\\s+|\\s+$", ""), "\\.$", "")) AS ?scheme)
-      FILTER(
-           ?tag = "655"
-        || (?tag = "340" && ?scheme = "rdamat")
-        || (?tag = "650" && BOUND(?scheme) && ?scheme != "fast")
-      )
-      ?df fx:anySlot ?sfa . ?sfa xyz:code "a" ; rdf:_1 ?labelRaw .
-      BIND(REPLACE(STR(?labelRaw), "^\\s+|\\s+$", "") AS ?rawLabel)
-      BIND(REPLACE(REPLACE(REPLACE(LCASE(?rawLabel), "[\\s.]+$",""), "[^a-z0-9]+","-"), "(^-)|(-$)","") AS ?normLabel)
-      OPTIONAL { ?df fx:anySlot ?sf0 . ?sf0 xyz:code "0" ; rdf:_1 ?zeroRaw . BIND(REPLACE(STR(?zeroRaw), "^\\s+|\\s+$", "") AS ?dollar0) }
-      BIND(COALESCE(?dollar0, CONCAT(COALESCE(?scheme,"none"), "|", ?normLabel)) AS ?cluster)
-      # Authority URI (the $0, trailing period stripped) or "" when the heading
-      # carries none. Kept as the scheme's skos:exactMatch target.
-      BIND(IF(BOUND(?dollar0), REPLACE(?dollar0, "\\.$", ""), "") AS ?authority)
-    }
+  VALUES ?tag { "340" "650" "655" }
+  ?record m:track "book" ; m:key ?canonicalKey ; m:field ?field .
+  ?field m:tag ?tag ; m:position ?position .
+  OPTIONAL {
+    ?field m:subfield ?two . ?two m:code "2" ; m:value ?source .
+    BIND(LCASE(REPLACE(REPLACE(?source, "^\\s+|\\s+$", ""), "\\.$", "")) AS ?scheme)
   }
-  FILTER(BOUND(?cluster))
+  FILTER(?tag = "655" || (?tag = "340" && ?scheme = "rdamat") || (?tag = "650" && ?scheme != "fast"))
+
+  ?field m:subfield ?a . ?a m:code "a" ; m:value ?label .
+  BIND(REPLACE(?label, "^\\s+|\\s+$", "") AS ?rawLabel)
+  BIND(REPLACE(REPLACE(REPLACE(LCASE(?rawLabel), "[\\s.]+$", ""), "[^a-z0-9]+", "-"), "(^-)|(-$)", "") AS ?normLabel)
+
+  # Headings with the same $0 are one cluster. Without a $0, it is those with the same words
+  # in the same vocabulary.
+  OPTIONAL {
+    ?field m:subfield ?zero . ?zero m:code "0" ; m:value ?id .
+    BIND(REPLACE(?id, "^\\s+|\\s+$", "") AS ?dollar0)
+  }
+  BIND(COALESCE(?dollar0, CONCAT(COALESCE(?scheme, "none"), "|", ?normLabel)) AS ?cluster)
+  # What build-scheme.rq gives a concept as a skos:exactMatch, if it is a web address.
+  BIND(REPLACE(?dollar0, "\\.$", "") AS ?authority)
 }
-ORDER BY ?cluster ?rawLabel ?authority
+ORDER BY ?cluster ?rawLabel ?canonicalKey ?position

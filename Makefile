@@ -96,6 +96,17 @@ queries/tables.rq tools/staged-build/check_copy.py | tools/sparql-anything/sparq
 	$(SPARQL_ANYTHING) -q queries/tables.rq -v tables=$< > $@
 	python3 tools/staged-build/check_copy.py tables $@ $<
 
+# The headings that sources/construction/ and sources/subjects/ sort into concepts, mined
+# from the copy of the records. Their fields are picked out of it first, because arq takes
+# about 18 s to load it all. Keep the tags to those that the two queries ask for.
+graph/source/headings.nt: graph/source/marc.nt tools/staged-build/extract_fields.py
+	python3 tools/staged-build/extract_fields.py $< 340 650 651 655 > $@
+
+HEADINGS := construction subjects
+$(HEADINGS:%=graph/source/%-occurrences.csv): graph/source/%-occurrences.csv: \
+sources/%/mine-occurrences.rq graph/source/headings.nt | tools/jena/bin/riot
+	./tools/jena/bin/arq --data graph/source/headings.nt --query $< --results=CSV > $@
+
 RULES := $(filter-out rules/shape.ttl,$(wildcard rules/*.ttl))
 RULE_SETS := $(patsubst rules/%.ttl,%,$(filter-out rules/prefixes.ttl,$(RULES)))
 # The rule sets that read the graphs of the others, and so run after them. Any other rule
@@ -160,6 +171,23 @@ tools/staged-build/check_concepts.py
 	python3 tools/staged-build/check_concepts.py
 	@touch $@
 
+# The rules read the committed tables of headings, and find the field of each row by its
+# position, as for agents.csv below. After a re-harvest a stale table would keep the
+# headings of a deleted record, miss those of a new one, and name the wrong fields, with no
+# error. So this compares each table with the one just mined, and fails on any difference.
+# `make -C sources headings-rebuild` replaces them.
+graph/.headings-checked: $(HEADINGS:%=graph/source/%-occurrences.csv) \
+$(HEADINGS:%=sources/%/occurrences.csv)
+	@for t in $(HEADINGS); do \
+	  cmp -s sources/$$t/occurrences.csv graph/source/$$t-occurrences.csv || { \
+	    echo "sources/$$t/occurrences.csv does not match the MARC records (< the table, > the records):" >&2; \
+	    diff sources/$$t/occurrences.csv graph/source/$$t-occurrences.csv | head -10 >&2; \
+	    echo "Rebuild it: make -C sources headings-rebuild" >&2; \
+	    exit 1; }; \
+	done
+	@echo "The tables of headings match the MARC records"
+	@touch $@
+
 # $(call run-rules,RULE SETS,RDF TO READ,COPIES OF THE SOURCES,PREFIX,INPUTS) runs the rule
 # sets, and writes their graphs, graph/PREFIXprovenance.trig and graph/PREFIXbuild.trig.
 # The provenance may cite only rows and fields in the copies. INPUTS are what the build
@@ -197,7 +225,7 @@ tools/staged-build/check_provenance.py tools/staged-build/build_record.py \
 # FORCE, when an output has been deleted since the last run, runs the rules again.
 graph/.rules-run: $(if $(filter-out $(wildcard $(RULE_OUTPUTS)),$(RULE_OUTPUTS)),FORCE) \
 $(SOURCE_GRAPH) graph/.agents-checked $(TRANSFORM:%=rules/%.ttl) $(RUN_TOOLS) \
-graph/.works-checked graph/.titles-checked graph/.concepts-checked
+graph/.works-checked graph/.titles-checked graph/.concepts-checked graph/.headings-checked
 	$(call run-rules,$(TRANSFORM),$(SOURCE_GRAPH),$(SOURCE_GRAPH),,$(MARC_DIRS) $(TABLES) \
 	  queries/marc.rq queries/tables.rq queries/tables.csv)
 

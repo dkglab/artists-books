@@ -36,26 +36,25 @@ a single concept. That reconciliation is exactly the point.
 
 | file | what it is | who maintains it |
 |------|------------|------------------|
-| `candidates.csv` | every candidate heading mined from the MARC, aggregated one row per concept cluster — the raw list to review | generated (`make`) |
-| `occurrences.csv` | the same headings un-aggregated: one row per (book, cluster, label, authority) occurrence — the machine-side extract everything else joins against | generated (`make`) |
+| `occurrences.csv` | every candidate heading mined from the MARC, one row for each field that has it, with the field's tag and position — the machine-side extract everything else joins against | generated (`make`) |
+| `candidates.csv` | the same headings summed up, one row per concept cluster — the raw list to review | generated (`make`) |
 | `decisions.csv` | the curation: which headings are construction/production methods, their label, and how variants group | **edited by hand** |
 | `../construction-methods.ttl` | the finished SKOS scheme | generated (`make`) |
 
-`mine-candidates.rq`, `mine-occurrences.rq` and `build-scheme.rq` are the SPARQL
-queries that do the mining and the building.
+`mine-occurrences.rq`, `mine-candidates.rq` and `build-scheme.rq` are the SPARQL
+queries that do the mining and the building. Only `mine-occurrences.rq` reads the
+MARC: the heading fields of the build's own copy of it, `graph/source/marc.nt`.
+`mine-candidates.rq` and `build-scheme.rq` read `occurrences.csv`.
 
-`occurrences.csv` exists so the MARC is read **exactly once**. Joining
-the tiny `decisions.csv` directly to the large MARC makes ARQ re-read the whole
-MARC once per decision row (a ~60x blow-up, confirmed with `--explain`);
-extracting the occurrences to a flat CSV first turns every downstream step —
-`build-scheme.rq` and the `ab:constructedUsing` join in
-`rules/construction.ttl` — into a cheap join of two tables.
+The build fails if `occurrences.csv` doesn't match the records. `rules/construction.ttl`
+finds the MARC field of each row by its `position`, so that the provenance of a book's
+construction method leads to the field that names it.
 
 ## The pipeline
 
 ```
    MARC records
-      │  ① make -C sources -B construction/candidates.csv construction/occurrences.csv
+      │  ① make -C sources headings-rebuild
       ▼
    candidates.csv ──②  reviewed/edited by hand  ──▶  decisions.csv
    occurrences.csv ─────────────────────────────────────┐  │
@@ -64,18 +63,19 @@ extracting the occurrences to a flat CSV first turns every downstream step —
                                                   ../construction-methods.ttl
 ```
 
-### ① Mine the candidates (and occurrences)
+### ① Mine the occurrences (and candidates)
 
 ```
-make -C sources -B construction/candidates.csv construction/occurrences.csv
+make -C sources headings-rebuild
 ```
 
-`candidates.csv` reads the MARC and lists every heading in the candidate pool —
-`655` (genre/form), `340` material headings, and `650` (topical) minus the plain
-FAST/LCSH subject headings — one row per concept "cluster," sorted by how many
-records use it. `occurrences.csv` is the same pool un-aggregated, one row per
-(book, heading) occurrence. The `-B` forces a rebuild (you'll run this after a
-MARC re-harvest to pick up new headings).
+`occurrences.csv` lists every heading in the candidate pool — `655` (genre/form),
+`340` material headings, and `650` (topical) minus the plain FAST/LCSH subject
+headings — one row for each field that has it. `candidates.csv` sums it up, one row per
+concept "cluster," sorted by how many books use it. You'll run this after a MARC
+re-harvest, to pick up new headings. It makes both files here and in `../subjects/`, and
+then does step ③ for both. It takes about half a minute, or a minute and a half if the
+records have changed since the last build.
 
 ### ② Curate — edit `decisions.csv` by hand
 
@@ -134,7 +134,7 @@ categories actually used by a curated row get one).
 
 ## After a MARC re-harvest
 
-Re-run ① to refresh `candidates.csv` and `occurrences.csv`, then `git diff`
+The build fails until you re-run ①. Then `git diff`
 `candidates.csv`: new headings show up as new rows. Add a decision for each new
 row in `decisions.csv` (existing decisions carry forward untouched), then re-run
 ③. Label variants and URIs for concepts you've already included refresh

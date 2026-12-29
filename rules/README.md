@@ -121,6 +121,10 @@ make graph-diff        # compare all the constructed graphs with them
   text in it, before any `$b`, `$n` or `$p`. Every row of `display-titles.csv` has a
   `mainTitle`. The build checks that first too
   ([`check_titles.py`](../tools/staged-build/check_titles.py)).
+- **Every row of both `occurrences.csv` is for a field that is there**, and so is every row
+  of `agents.csv` with a position. The build checks first that these tables match the
+  records (`graph/.headings-checked` and `graph/.agents-checked` in the Makefile), so a rule
+  can find the field by `xyz:position`.
 - **Every `conceptId` in use is a slug**, such as `accordion-fold`, in both
   `decisions.csv`. The build checks that first too
   ([`check_concepts.py`](../tools/staged-build/check_concepts.py)).

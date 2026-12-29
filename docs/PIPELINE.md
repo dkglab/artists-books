@@ -70,13 +70,13 @@ flowchart TD
     catalogs -->|"marc_harvest.py (YAZ)"| marc["artists-books-marc/<br/>(per-record MARC files)"]
 
     %% ---- construction-methods SKOS (how a book is made) ----
-    marc -->|"construction/mine-occurrences.rq"| cocc["construction/occurrences.csv<br/>(one row per book heading)"]
+    marc -->|"marc.rq,<br/>construction/mine-occurrences.rq"| cocc["construction/occurrences.csv<br/>(one row per heading field)"]
     cocc --> cbuild{{"construction/build-scheme.rq"}}
     cdec["construction/decisions.csv<br/>(hand-curated: include? / concept / category)"] --> cbuild
     cbuild --> cmttl["sources/construction-methods.ttl<br/>(SKOS concept scheme)"]
 
     %% ---- subject-terms SKOS (what a book is about) ----
-    marc -->|"subjects/mine-occurrences.rq"| socc["subjects/occurrences.csv<br/>(one row per book heading)"]
+    marc -->|"marc.rq,<br/>subjects/mine-occurrences.rq"| socc["subjects/occurrences.csv<br/>(one row per heading field)"]
     socc --> sbuild{{"subjects/build-scheme.rq"}}
     sdec["subjects/decisions.csv<br/>(hand-curated: include? / concept / category)"] --> sbuild
     sbuild --> smttl["sources/subject-terms.ttl<br/>(SKOS concept scheme)"]
@@ -124,10 +124,10 @@ three-role pipeline (issues #86/#103, #105); they **partition** the heading
 space — construction mines genre/form (`655`), material (`340`) and non-plain
 topical (`650`) headings (*how* a book is made), subjects mines plain topical
 `650` and geographic `651` (*what* it is about). In each, `mine-occurrences.rq`
-extracts every relevant heading to an `occurrences.csv` (one row per book
-heading — a single pass over the MARC, so every downstream step is a cheap
-CSV-to-CSV join), and the hand-curated `decisions.csv` is the call for each
-heading cluster (include? / concept id / category). `build-scheme.rq` joins the
+extracts every relevant heading from the build's copy of the MARC to an
+`occurrences.csv` (one row for each field, with its position; the build fails if
+it doesn't match the records), and the hand-curated `decisions.csv` is the call for
+each heading cluster (include? / concept id / category). `build-scheme.rq` joins the
 two into the SKOS scheme (`sources/construction-methods.ttl` /
 `sources/subject-terms.ttl`), and `rules/construction.ttl` and `rules/subjects.ttl`
 join the same two to attach an `ab:constructedUsing` / `ab:hasSubject` link from

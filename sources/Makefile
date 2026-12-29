@@ -183,20 +183,19 @@ YAZ := ../tools/yaz-client
 # doesn't carry the ISBN. Only deletes files and needs no harvest state, unlike a
 # --combine rebuild. The reject lists are deliberately not prerequisites of the
 # harvest targets, so editing one never triggers a re-harvest. Then re-mine
-# everything read from the records: the construction and subject occurrences
-# join to the graph on the canonical key alone, so a stale row keeps a deleted
-# record's headings on the book, and a stale creator position fails the build.
-# A deleted record changes no other file's mtime, so the miners are touched to
-# force the re-mine. Not `$(MAKE) -B`: that also remakes order-only
-# prerequisites, which re-downloads SPARQL-Anything ($(SA)) and reruns the
-# id.loc.gov reconciliation (creators/lc-viaf.csv).
+# everything read from the records, because the build fails on a stale row of
+# agents.csv or of either occurrences.csv. A deleted record changes no other
+# file's mtime, so the creators' miner is touched to force its re-mine. Not
+# `$(MAKE) -B`: that also remakes order-only prerequisites, which re-downloads
+# SPARQL-Anything ($(SA)) and reruns the id.loc.gov reconciliation
+# (creators/lc-viaf.csv).
 .PHONY: marc-prune
 marc-prune: | marc/marc_harvest.py
 	python3 marc/marc_harvest.py --csv artists-books.csv --out marc/artists-books-marc \
 		--premerged marc/artists-books-held-marc.xml --prune
 	python3 marc/marc_harvest.py --csv reference-works.csv --out marc/reference-works-marc --prune
-	touch construction/mine-occurrences.rq subjects/mine-occurrences.rq creators/mine.py
-	$(MAKE) construction-methods.ttl subject-terms.ttl creators/agents.csv
+	touch creators/mine.py
+	$(MAKE) headings-rebuild creators/agents.csv
 
 marc/artists-books-marc: artists-books.csv \
 		| marc/artists-books-held-marc.xml marc/marc_harvest.py \
@@ -274,15 +273,15 @@ $(YAZ)/bin/yaz-client $(YAZ)/bin/zoomfetch:
 # (https://researchbookart.uicb.uiowa.edu/glossary). It is built in three
 # mined/curated steps:
 #
-#   1. construction/candidates.csv -- every genre/technique/material heading
-#      mined from the MARC (655 + 340 materials + 650, minus plain subjects),
-#      aggregated one row per concept cluster for human review. Regenerate after
-#      a MARC re-harvest with `make -C sources -B construction/candidates.csv`.
-#   1b. construction/occurrences.csv -- the same mining un-aggregated: one row
-#      per (cluster, label, authority) occurrence. This is the machine-side
-#      extract build-scheme.rq joins against; it exists as its own file so the
-#      MARC is read exactly once (see mine-occurrences.rq for why). Rebuild
-#      alongside candidates.csv after a re-harvest.
+#   1. construction/occurrences.csv -- every genre/technique/material heading in
+#      the MARC (655 + 340 materials + 650, minus plain subjects), one row for
+#      each field, with the concept cluster that it is in. The top-level Makefile
+#      mines them, from its copy of the records, and its build fails if this table
+#      doesn't match. So there is no rule for it here: after a MARC re-harvest, run
+#      `make -C sources headings-rebuild`, which replaces it and remakes
+#      everything below.
+#   1b. construction/candidates.csv -- the same summed up, one row per cluster,
+#      for human review.
 #   2. construction/decisions.csv -- the hand-maintained curation: which of
 #      those headings are construction/production methods, their preferred
 #      label, and how variants group into one concept. Edited by a person; NOT
@@ -292,34 +291,33 @@ $(YAZ)/bin/yaz-client $(YAZ)/bin/zoomfetch:
 #      captured). Rebuild after editing decisions.csv with
 #      `make -C sources construction-methods.ttl`.
 #
-# The mining queries read root-relative paths (sources/...), so their recipes
-# run the tool from the repo root. Like the crosswalk targets above, the
-# committed MARC directory is read by the mining recipes but deliberately NOT a
-# prerequisite, so a rebuild here never triggers a re-harvest. build-scheme.rq
-# reads only the two committed CSVs, so it does not touch the MARC at all.
+# The queries read root-relative paths (sources/...), so their recipes run the
+# tool from the repo root. They read only the committed CSVs, not the MARC.
 SA := ../tools/sparql-anything/sparql-anything.jar
 SA_RUN := java -Dlog4j2.statusLoggerLevel=OFF -jar tools/sparql-anything/sparql-anything.jar
 
-construction/candidates.csv: construction/mine-candidates.rq | $(SA)
-	cd .. && $(SA_RUN) -q sources/construction/mine-candidates.rq -f CSV > sources/construction/candidates.csv
+# A table that hasn't changed is left alone, so that the graphs aren't rebuilt for it.
+.PHONY: headings-rebuild
+headings-rebuild:
+	$(MAKE) -C .. graph/source/construction-occurrences.csv graph/source/subjects-occurrences.csv
+	for t in construction subjects; do \
+	  cmp -s ../graph/source/$$t-occurrences.csv $$t/occurrences.csv \
+	    || cp ../graph/source/$$t-occurrences.csv $$t/occurrences.csv || exit 1; \
+	done
+	$(MAKE) construction/candidates.csv subjects/candidates.csv construction-methods.ttl subject-terms.ttl
 
-construction/occurrences.csv: construction/mine-occurrences.rq | $(SA)
-	cd .. && $(SA_RUN) -q sources/construction/mine-occurrences.rq -f CSV > sources/construction/occurrences.csv
+construction/candidates.csv: construction/mine-candidates.rq construction/occurrences.csv | $(SA)
+	cd .. && $(SA_RUN) -q sources/construction/mine-candidates.rq -f CSV > sources/construction/candidates.csv
 
 construction-methods.ttl: construction/build-scheme.rq construction/decisions.csv construction/occurrences.csv subjects/occurrences.csv | $(SA)
 	cd .. && $(SA_RUN) -q sources/construction/build-scheme.rq -f TTL > sources/construction-methods.ttl
 
 # subject-terms.ttl -- the subject-headings SKOS scheme (650/651), built exactly
 # like construction-methods.ttl but from the subjects/ pipeline (issue #105). The
-# two schemes partition the heading space; see subjects/README.md. Same
-# discipline: the committed MARC directory is read by the mining recipes but is
-# deliberately NOT a prerequisite (so a rebuild never triggers a re-harvest);
-# build-scheme.rq reads only the two committed CSVs.
-subjects/candidates.csv: subjects/mine-candidates.rq | $(SA)
+# two schemes partition the heading space; see subjects/README.md. headings-rebuild
+# remakes both.
+subjects/candidates.csv: subjects/mine-candidates.rq subjects/occurrences.csv | $(SA)
 	cd .. && $(SA_RUN) -q sources/subjects/mine-candidates.rq -f CSV > sources/subjects/candidates.csv
-
-subjects/occurrences.csv: subjects/mine-occurrences.rq | $(SA)
-	cd .. && $(SA_RUN) -q sources/subjects/mine-occurrences.rq -f CSV > sources/subjects/occurrences.csv
 
 subject-terms.ttl: subjects/build-scheme.rq subjects/decisions.csv subjects/occurrences.csv | $(SA)
 	cd .. && $(SA_RUN) -q sources/subjects/build-scheme.rq -f TTL > sources/subject-terms.ttl

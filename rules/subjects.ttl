@@ -2,12 +2,13 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
 @prefix rule: <https://dkglab.github.io/ns/artists-books/rule/> .
+@prefix marctag: <https://dkglab.github.io/ns/artists-books/marc/tag/> .
 @prefix table: <https://dkglab.github.io/ns/artists-books/table/> .
 @prefix issue: <https://github.com/dkglab/artists-books/issues/> .
 
 # What a book is about. Each subject is a concept of sources/subject-terms.ttl, which is
 # built from the same two tables (sources/subjects/README.md). As in construction.ttl, the
-# provenance leads to a row of the table of mined headings, not to the MARC field.
+# table of mined headings says what field each is from.
 
 rule:subjects a sh:RuleSet ;
   rdfs:label "Subjects: the topics and places that a book is about" ;
@@ -16,15 +17,18 @@ rule:subjects a sh:RuleSet ;
 rule:subject a sh:SPARQLRule ;
   rdfs:label "Subject from a book's headings" ;
   dct:description """Gives a book each topic or place that one of its headings stands for. Headings that mean the same thing are in one cluster, and subjects/decisions.csv says by hand which clusters are used, and for which concept.""" ;
-  dct:source table:subject-decisions, table:subject-occurrences ;
+  dct:source marctag:650, marctag:651, table:subject-decisions, table:subject-occurrences ;
   dct:references issue:105 ;
   sh:runOnce true ;
   sh:prefixes rule:prefixes ;
   sh:construct """
-    CONSTRUCT { ?work ab:hasSubject ?concept ~ ?note {| prov:wasDerivedFrom ?heading, ?decision |} }
+    CONSTRUCT { ?work ab:hasSubject ?concept ~ ?note {| prov:wasDerivedFrom ?field, ?heading, ?decision |} }
     WHERE {
       ?decision a t:SubjectDecision ; xyz:include "y" ; xyz:cluster ?cluster ; xyz:conceptId ?id .
-      ?heading xyz:cluster ?cluster ; a t:SubjectOccurrence ; xyz:canonicalKey ?key .
+      ?heading xyz:cluster ?cluster ; a t:SubjectOccurrence ; xyz:canonicalKey ?key ; xyz:tag ?tag ; xyz:position ?position .
+      # The row names its field by position, which is also the end of the field's IRI.
+      BIND(IRI(CONCAT(STR(ab:), "marc/book/", ?key, "/", ?position)) AS ?field)
+      ?field m:tag ?tag .
       BIND(IRI(CONCAT(STR(ab:), "subject/", ?id)) AS ?concept)
       # Without this, an id that can't be an IRI would leave its annotation behind.
       FILTER(ISIRI(?concept))
