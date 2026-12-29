@@ -345,6 +345,32 @@
     {| prov:wasDerivedFrom <marc/book/MADEUP10/8> |}
     {| sh:sourceRule rule:worldcat-page |} .
 
+<work/MADEUP12/identifier>
+  bf:source wd:Q33057
+    {| sh:sourceRule rule:isbn-zotero |} ;
+  a bf:Identifier
+    {| sh:sourceRule rule:isbn-zotero |} ;
+  rdf:value "0-00-000012-1"
+    {| sh:sourceRule rule:isbn-zotero |} .
+
+<work/MADEUP12>
+  bf:identifiedBy <work/MADEUP12/identifier>
+    {| prov:wasDerivedFrom <table/artists-books/900003> |}
+    {| sh:sourceRule rule:isbn-zotero |} .
+
+<work/MADEUP13/identifier>
+  bf:source wd:Q33057
+    {| sh:sourceRule rule:isbn-zotero |} ;
+  a bf:Identifier
+    {| sh:sourceRule rule:isbn-zotero |} ;
+  rdf:value "0-00-000013-2"
+    {| sh:sourceRule rule:isbn-zotero |} .
+
+<work/MADEUP13>
+  bf:identifiedBy <work/MADEUP13/identifier>
+    {| prov:wasDerivedFrom <table/reference-works/900003> |}
+    {| sh:sourceRule rule:isbn-zotero |} .
+
 <work/UPDTSD36/oclc>
   bf:source wd:Q846596
     {| sh:sourceRule rule:oclc-number-035 |} ;

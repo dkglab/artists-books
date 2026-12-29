@@ -370,6 +370,16 @@
     {| prov:wasDerivedFrom <marc/book/MADEUP08/2> |}
     {| sh:sourceRule rule:language-note |} .
 
+<work/MADEUP09>
+  bf:language <http://id.loc.gov/vocabulary/languages/ger>
+    {| prov:wasDerivedFrom <table/artists-books/900006> ; prov:wasDerivedFrom <table/languages/14> |}
+    {| sh:sourceRule rule:language-zotero |} .
+
+<work/MADEUP10>
+  bf:language "Danish"
+    {| prov:wasDerivedFrom <table/reference-works/900003> |}
+    {| sh:sourceRule rule:language-reference |} .
+
 <work/SZZF6TQN/language-note>
   a bf:Note
     {| sh:sourceRule rule:language-note |} ;

@@ -49,7 +49,7 @@ gitignored.
 make -C tools/fuzzy-match                 # build the venv (one time)
 make -C sources artists-books.csv         # run the dedup (also emits reference-works.csv + review)
 make -C sources -B citations.ttl          # freeze the citation graph
-make -C sources -B artists-books-oclc-review.csv   # shared-OCLC/record review sheet (needs graph/artists-books.ttl and graph/identifiers.ttl)
+make -C sources -B artists-books-oclc-review.csv   # shared-OCLC/record review sheet (needs graph/works.ttl and graph/identifiers.ttl)
 ```
 
 Each script prints a coverage/summary report to stderr.

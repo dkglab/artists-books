@@ -11,7 +11,7 @@ include tools/jena/version.mk
 .DELETE_ON_ERROR:
 .DEFAULT_GOAL := all
 
-all: graph/artists-books.ttl graph/reference-works.ttl graph/publications.ttl graph/publishers.ttl graph/sort-keys.ttl web/site/index.html
+all: graph/publications.ttl graph/publishers.ttl graph/sort-keys.ttl web/site/index.html
 
 clean:
 	rm -rf graph site .snowman web/site web/.snowman
@@ -58,8 +58,8 @@ graph/%.ttl: queries/%.rq | tools/sparql-anything/sparql-anything.jar
 	# print onto stdout (first seen with the per-record MARC read, #81), which
 	# would corrupt the Turtle. Silence it so only the RDF reaches $@.
 	# -Xmx3g: the JVM's default heap is a quarter of RAM, which is 2 GB on an 8 GB
-	# machine. publications.rq, which reads every MARC record, still runs in that, but
-	# artists-books.rq ran out when it read most of each record.
+	# machine. publications.rq, which reads every MARC record, still runs in that, but a
+	# query that read most of each record ran out.
 	java -Xmx3g -Dlog4j2.statusLoggerLevel=OFF -jar tools/sparql-anything/sparql-anything.jar -q $< > $@
 
 # ---- The staged build (PLAN.md) --------------------------------------------
@@ -119,8 +119,8 @@ tools/staged-build/check_rule_sets.py | tools/jena/bin/riot
 
 # Most rules take their works from the records, agents.csv and the tables below, not from
 # the lists of works, so a record left behind by a work that the dedup merged into another
-# would give credits and subjects to a work that no other graph has. check_works.py (~2 s)
-# fails the build instead.
+# would give credits and subjects to a work that rules/works.ttl doesn't have.
+# check_works.py (~2 s) fails the build instead.
 graph/.works-checked: graph/source/marc.nt sources/creators/agents.csv \
 sources/titles/display-titles.csv sources/construction/occurrences.csv \
 sources/subjects/occurrences.csv sources/artstor-ssid.csv \
@@ -198,17 +198,9 @@ why-credited: graph/.rules-run | tools/jena/bin/riot
 
 # ---- The construct queries -------------------------------------------------
 
-# The construct query reads these source files (its x-sparql-anything SERVICEs);
-# rebuild the graph when any of them changes. All that is left in it is which books there
-# are, and which of them Sloane holds. Everything else about a book is in rules/, or in
-# publications.rq. display-titles.csv and the names of the MARC files are read only to see
-# whether a book has a title, so of the MARC it needs only the directory.
-graph/artists-books.ttl: \
-sources/artists-books.csv \
-sources/marc/artists-books-marc \
-sources/titles/display-titles.csv
-
-graph/reference-works.ttl: sources/reference-works.csv
+# Each lists the source files that its query reads, so that the graph is rebuilt when any
+# of them changes. What the rules don't build yet is here: publication statements and
+# publishers.
 
 # The publication statement of both tracks (#21): one query over both
 # canonical lists and both MARC directories, so the MARC 264/260 + 008 reading
@@ -280,8 +272,6 @@ $(wildcard sources/marc/reference-works-marc/*.xml)
 # index pages order by. This explicit rule overrides the SPARQL-Anything
 # pattern rule above.
 SORT_KEY_INPUTS := \
-graph/artists-books.ttl \
-graph/reference-works.ttl \
 graph/publications.ttl \
 graph/publishers.ttl \
 $(RULE_GRAPHS) \
@@ -336,7 +326,7 @@ fixture: $(SOURCE_GRAPH)
 	python3 tools/staged-build/fixtures.py extract $(NAME) $(OF)
 
 # sources/citations.ttl is a committed frozen graph (issue #82, task 3) — no
-# recipe; Fuseki loads it alongside the two constructed graphs, so the site
+# recipe; Fuseki loads it alongside the constructed graphs, so the site
 # rebuilds when it changes.
 web/site/index.html: \
 $(SORT_KEY_INPUTS) \

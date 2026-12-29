@@ -4,6 +4,7 @@
 @prefix rule: <https://dkglab.github.io/ns/artists-books/rule/> .
 @prefix marctag: <https://dkglab.github.io/ns/artists-books/marc/tag/> .
 @prefix table: <https://dkglab.github.io/ns/artists-books/table/> .
+@prefix graph: <https://dkglab.github.io/ns/artists-books/graph/> .
 @prefix issue: <https://github.com/dkglab/artists-books/issues/> .
 
 # The OCLC number, WorldCat page and ISBN of a work, for books and reference works
@@ -119,8 +120,9 @@ rule:worldcat-page a sh:SPARQLRule ;
 
 rule:isbn-zotero a sh:SPARQLRule ;
   rdfs:label "ISBN from Zotero" ;
-  dct:description """Gives a work the ISBN in its row of artists-books.csv or reference-works.csv, which dedup.py takes from Zotero. It is the whole cell as it stands, so it can have two ISBNs, or a note such as "(pbk.)". The 020 is not used. A work needs a title in its row, or, for a book, a MARC record, whose 245 has one. No other graph describes a work with neither.""" ;
-  dct:source table:artists-books, table:reference-works ;
+  dct:description """Gives a work the ISBN in its row of artists-books.csv or reference-works.csv, which dedup.py takes from Zotero. It is the whole cell as it stands, so it can have two ISBNs, or a note such as "(pbk.)". The 020 is not used. A row that is not a work in rules/works.ttl, because it has no title, is left out.""" ;
+  dct:source table:artists-books, table:reference-works, graph:works ;
+  sh:layer 4 ;
   sh:runOnce true ;
   sh:prefixes rule:prefixes ;
   sh:construct """
@@ -129,12 +131,10 @@ rule:isbn-zotero a sh:SPARQLRule ;
       ?identifier a bf:Identifier ; rdf:value ?isbn ; bf:source wd:Q33057 .  # ISBN
     }
     WHERE {
-      VALUES ?list { t:ArtistsBook t:ReferenceWork }
+      VALUES (?list ?kind) { (t:ArtistsBook ab:ArtistsBook) (t:ReferenceWork ab:ReferenceWork) }
       ?row a ?list ; xyz:canonicalKey ?key ; xyz:ISBN ?isbn .
-      # The same test as in artists-books.rq, reference-works.rq and publications.rq.
-      FILTER(EXISTS { ?row xyz:title ?title }
-        || EXISTS { ?row a t:ArtistsBook . ?record m:key ?key ; m:track "book" })
       BIND(IRI(CONCAT(STR(ab:), "work/", ?key)) AS ?work)
+      FILTER EXISTS { ?work a ?kind }
       BIND(IRI(CONCAT(STR(?work), "/identifier")) AS ?identifier)
       BIND(IRI(CONCAT(STR(ab:), "annotation/", SHA256(CONCAT("isbn ", STR(?row))))) AS ?note)
     }

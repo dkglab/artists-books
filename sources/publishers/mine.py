@@ -88,7 +88,7 @@ def main():
         table = keys(published)
         now = keys(rows)
         # A creator agent is emitted with the URI, key, label and QID it has
-        # in agents.csv, so that its triples merge with artists-books.ttl's.
+        # in agents.csv, so that its triples merge with graph/agents.ttl's.
         # Every agent of the table that is neither a Wikidata entity nor a
         # minted ab:publisher/ is a creator agent, so it must still be in
         # agents.csv exactly: one re-identified there (it gained a VIAF) or

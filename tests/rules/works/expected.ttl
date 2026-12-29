@@ -1,0 +1,113 @@
+@base <https://dkglab.github.io/ns/artists-books/> .
+@prefix ab: <https://dkglab.github.io/ns/artists-books/> .
+@prefix bf: <http://id.loc.gov/ontologies/bibframe/> .
+@prefix bflc: <http://id.loc.gov/ontologies/bflc/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix m: <https://dkglab.github.io/ns/artists-books/marc#> .
+@prefix madsrdf: <http://www.loc.gov/mads/rdf/v1#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rule: <https://dkglab.github.io/ns/artists-books/rule/> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix t: <https://dkglab.github.io/ns/artists-books/table#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix xyz: <http://sparql.xyz/facade-x/data/> .
+
+<work/6H5ZVHFQ>
+  a ab:ArtistsBook
+    {| prov:wasDerivedFrom <table/artists-books/14> |}
+    {| sh:sourceRule rule:book |} ;
+  ab:itemKey "6H5ZVHFQ"
+    {| sh:sourceRule rule:book |} .
+
+<work/87GLZKQK>
+  a ab:ReferenceWork
+    {| prov:wasDerivedFrom <table/reference-works/3> |}
+    {| sh:sourceRule rule:reference-work |} ;
+  rdfs:label "1st Wexford artists' book exhibition, 1995"
+    {| prov:wasDerivedFrom <table/reference-works/3> |}
+    {| sh:sourceRule rule:reference-label |} ;
+  ab:itemKey "87GLZKQK"
+    {| sh:sourceRule rule:reference-work |} .
+
+<work/F8ESBPVN>
+  a ab:ReferenceWork
+    {| prov:wasDerivedFrom <table/reference-works/1> |}
+    {| sh:sourceRule rule:reference-work |} ;
+  rdfs:label "\"Artists' bookworks\" = \"Kunstwerke in Buchform\": [a traveling exhibition ... arranged for the Fine Arts Department of the British Council, London"
+    {| prov:wasDerivedFrom <table/reference-works/1> |}
+    {| sh:sourceRule rule:reference-label |} ;
+  ab:itemKey "F8ESBPVN"
+    {| sh:sourceRule rule:reference-work |} .
+
+<work/GRLL2CQH>
+  a ab:ArtistsBook
+    {| prov:wasDerivedFrom <table/artists-books/226> |}
+    {| sh:sourceRule rule:book |} ;
+  ab:itemKey "GRLL2CQH"
+    {| sh:sourceRule rule:book |} .
+
+<work/MADEUP02>
+  a ab:ArtistsBook
+    {| prov:wasDerivedFrom <table/artists-books/900002> |}
+    {| sh:sourceRule rule:book |} ;
+  a ab:ReferenceWork
+    {| prov:wasDerivedFrom <table/reference-works/900002> |}
+    {| sh:sourceRule rule:reference-work |} ;
+  rdfs:label "A book of books"
+    {| prov:wasDerivedFrom <table/reference-works/900002> |}
+    {| sh:sourceRule rule:reference-label |} ;
+  ab:itemKey "MADEUP02"
+    {| sh:sourceRule rule:book |}
+    {| sh:sourceRule rule:reference-work |} .
+
+<work/MADEUP03>
+  a ab:ArtistsBook
+    {| prov:wasDerivedFrom <table/artists-books/900003> |}
+    {| sh:sourceRule rule:book |} ;
+  ab:heldBySloane "true"^^xsd:boolean
+    {| prov:wasDerivedFrom <table/artists-books/900003> |}
+    {| sh:sourceRule rule:held-by-sloane |} ;
+  ab:itemKey "MADEUP03"
+    {| sh:sourceRule rule:book |} .
+
+<work/MADEUP04>
+  a ab:ReferenceWork
+    {| prov:wasDerivedFrom <table/reference-works/900004> |}
+    {| sh:sourceRule rule:reference-work |} ;
+  rdfs:label "About books"
+    {| prov:wasDerivedFrom <table/reference-works/900004> |}
+    {| sh:sourceRule rule:reference-label |} ;
+  ab:itemKey "MADEUP04"
+    {| sh:sourceRule rule:reference-work |} .
+
+<work/MADEUP05>
+  a ab:ArtistsBook
+    {| prov:wasDerivedFrom <table/artists-books/900005> |}
+    {| sh:sourceRule rule:book |} ;
+  ab:itemKey "MADEUP05"
+    {| sh:sourceRule rule:book |} .
+
+<work/T5BY6GL3>
+  a ab:ArtistsBook
+    {| prov:wasDerivedFrom <table/artists-books/50> |}
+    {| sh:sourceRule rule:book |} ;
+  ab:heldBySloane "true"^^xsd:boolean
+    {| prov:wasDerivedFrom <table/artists-books/50> |}
+    {| sh:sourceRule rule:held-by-sloane |} ;
+  ab:itemKey "T5BY6GL3"
+    {| sh:sourceRule rule:book |} .
+
+<work/Y2MQKHFR>
+  a ab:ArtistsBook
+    {| prov:wasDerivedFrom <table/artists-books/1> |}
+    {| sh:sourceRule rule:book |} ;
+  ab:heldBySloane "true"^^xsd:boolean
+    {| prov:wasDerivedFrom <table/artists-books/1> |}
+    {| sh:sourceRule rule:held-by-sloane |} ;
+  ab:itemKey "Y2MQKHFR"
+    {| sh:sourceRule rule:book |} .

@@ -585,3 +585,61 @@
   a t:ReferenceWork ;
   prov:wasDerivedFrom <file/sources/reference-works.csv> ;
   t:position 143 .
+
+<work/5IK8NUM7>
+  a ab:ArtistsBook ;
+  ab:itemKey "5IK8NUM7" .
+
+<work/24YJ4MQA>
+  a ab:ArtistsBook ;
+  ab:heldBySloane "true"^^xsd:boolean ;
+  ab:itemKey "24YJ4MQA" .
+
+<work/45I3WRNX>
+  a ab:ArtistsBook ;
+  ab:itemKey "45I3WRNX" .
+
+<work/87RP9B5V>
+  a ab:ArtistsBook ;
+  ab:itemKey "87RP9B5V" .
+
+<work/544GIHMN>
+  a ab:ArtistsBook ;
+  ab:heldBySloane "true"^^xsd:boolean ;
+  ab:itemKey "544GIHMN" .
+
+<work/549UMUL6>
+  a ab:ArtistsBook ;
+  ab:itemKey "549UMUL6" .
+
+<work/AAZM5Y3X>
+  a ab:ReferenceWork ;
+  rdfs:label "The photobook : a history" ;
+  ab:itemKey "AAZM5Y3X" .
+
+<work/C4A66D77>
+  a ab:ArtistsBook ;
+  ab:heldBySloane "true"^^xsd:boolean ;
+  ab:itemKey "C4A66D77" .
+
+<work/E8MAPXUI>
+  a ab:ReferenceWork ;
+  rdfs:label "Learn to read art: artists' books" ;
+  ab:itemKey "E8MAPXUI" .
+
+<work/GQ2H7769>
+  a ab:ArtistsBook ;
+  ab:itemKey "GQ2H7769" .
+
+<work/KTF2ERFV>
+  a ab:ArtistsBook ;
+  ab:itemKey "KTF2ERFV" .
+
+<work/KX8JIP23>
+  a ab:ArtistsBook ;
+  ab:itemKey "KX8JIP23" .
+
+<work/UPDTSD36>
+  a ab:ReferenceWork ;
+  rdfs:label "Art-rite." ;
+  ab:itemKey "UPDTSD36" .

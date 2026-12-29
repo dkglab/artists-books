@@ -21,26 +21,19 @@ flowchart TD
     zotero --> extract["Source extraction<br/>(dedup.py · notes_export.sh)"]
     catalogs --> marc["MARC harvest<br/>(marc_harvest.py)"]
 
-    extract --> abg{{"① Build artists' books graph"}}
-    marc --> abg
-    extract --> refg{{"② Build reference-works graph"}}
     extract --> pubg{{"Build publication statements"}}
     marc --> pubg
-    marc --> credits{{"Title books, credit creators,<br/>relate works, identify works,<br/>give their languages,<br/>describe books,<br/>link concepts and images (rules/)"}}
+    marc --> credits{{"① ② Describe books and<br/>reference works (rules/)"}}
     extract --> credits
     extract --> cit{{"③ Build citation links"}}
 
-    abg --> abttl["graph/artists-books.ttl"]
-    refg --> refttl["graph/reference-works.ttl"]
-    credits --> crttl["graph/contributions.ttl<br/>graph/agents.ttl<br/>graph/related-works.ttl<br/>graph/identifiers.ttl<br/>graph/titles.ttl<br/>graph/languages.ttl<br/>graph/descriptions.ttl<br/>graph/construction.ttl<br/>graph/subjects.ttl<br/>graph/images.ttl"]
+    credits --> crttl["graph/works.ttl<br/>graph/contributions.ttl<br/>graph/agents.ttl<br/>graph/related-works.ttl<br/>graph/identifiers.ttl<br/>graph/titles.ttl<br/>graph/languages.ttl<br/>graph/descriptions.ttl<br/>graph/construction.ttl<br/>graph/subjects.ttl<br/>graph/images.ttl"]
     pubg --> pubttl["graph/publications.ttl"]
     pubttl --> pubag{{"Resolve publishers<br/>(publishers/build.py)"}}
     pubag --> publttl["graph/publishers.ttl"]
     cit --> citttl["sources/citations.ttl"]
 
-    abttl --> web{{"④ Generate website"}}
-    refttl --> web
-    crttl --> web
+    crttl --> web{{"④ Generate website"}}
     pubttl --> web
     publttl --> web
     citttl --> web
@@ -54,9 +47,8 @@ flowchart TD
 
 `dedup.py` collapses the three Zotero libraries into the canonical
 `artists-books.csv` / `reference-works.csv` lists (issue #82) that feed all three
-build stages. The MARC harvest feeds stage ①, and the publication statements and the
-rules, which cover both tracks. Stage ② reads no MARC. The four stages are detailed
-below.
+build stages. The MARC harvest feeds the rules and the publication statements, which
+each cover both tracks. The four stages are detailed below.
 
 ## ① Building the artists' books graph
 
@@ -107,19 +99,16 @@ flowchart TD
     crrev -.->|"curator reviews & edits"| crdec
 
     %% ---- CONSTRUCT ----
-    abcsv --> abrq{{"artists-books.rq<br/>(SPARQL-Anything CONSTRUCT)"}}
-    marc -->|"names of the files only"| abrq
-    abrq --> abttl["graph/artists-books.ttl"]
     cragents --> crrules{{"rules/*.ttl<br/>(see The rules)"}}
     marc --> crrules
-    abcsv -->|"title, ISBN, language"| crrules
+    abcsv -->|"which books there are,<br/>title, ISBN, language"| crrules
     cocc -->|"ab:constructedUsing"| crrules
     cdec --> crrules
     socc -->|"ab:hasSubject"| crrules
     sdec --> crrules
     assid -->|"ab:sourceImage"| crrules
     smedia --> crrules
-    crrules --> crttl["graph/contributions.ttl<br/>graph/agents.ttl<br/>graph/related-works.ttl<br/>graph/identifiers.ttl<br/>graph/titles.ttl<br/>graph/languages.ttl<br/>graph/descriptions.ttl<br/>graph/construction.ttl<br/>graph/subjects.ttl<br/>graph/images.ttl"]
+    crrules --> crttl["graph/works.ttl<br/>graph/contributions.ttl<br/>graph/agents.ttl<br/>graph/related-works.ttl<br/>graph/identifiers.ttl<br/>graph/titles.ttl<br/>graph/languages.ttl<br/>graph/descriptions.ttl<br/>graph/construction.ttl<br/>graph/subjects.ttl<br/>graph/images.ttl"]
 
     classDef input fill:#e8f0fe,stroke:#4285f4,stroke-width:2px;
     classDef output fill:#e6f4ea,stroke:#34a853,stroke-width:2px;
@@ -128,7 +117,7 @@ flowchart TD
     class zotero,catalogs,jstor,lcid input;
     class abddec,cdec,sdec,crdec curation;
     class abdrev,crrev review;
-    class abttl,crttl output;
+    class crttl output;
 ```
 
 The **construction-methods** and **subject-terms** tracks are parallel
@@ -160,10 +149,15 @@ one label per person — plus a Zotero-creator fallback for books with no MARC. 
 
 ### The rules
 
-Most of what the graphs say about a book is built by **rules** rather than a construct
-query ([`PLAN.md`](../PLAN.md)). `queries/marc.rq` and `queries/tables.rq` copy both MARC
+Everything the graphs say about a work, except its publication statement and its
+citations, is built by **rules** rather than a construct query
+([`PLAN.md`](../PLAN.md)). `queries/marc.rq` and `queries/tables.rq` copy both MARC
 directories and the tables that the rules need to RDF as they are.
 
+- `rules/works.ttl` says which works there are (#82, #113): the rows of
+  `artists-books.csv` for which `rules/titles.ttl` found a title, and those of
+  `reference-works.csv`. It gives each its type and key, marks the books that Sloane holds,
+  and labels the reference works.
 - `rules/titles.ttl` gives a book its title: the one set by hand in
   `titles/display-titles.csv` (#263), else its 245, else Zotero's (#11, #20). Each 246
   is a variant title, and so is a 245 that lost to a title set by hand. The title is also
@@ -194,8 +188,8 @@ directories and the tables that the rules need to RDF as they are.
   a thumbnail (#9).
 
 `graph/provenance.trig` says which rule gave each statement, and which field and
-row each title, credit, related work, identifier, language, description, concept or image
-came from. `make why-credited KEY=225WX3DB` shows the credits of one work. See [`rules/README.md`](../rules/README.md).
+row each work, title, credit, related work, identifier, language, description, concept or
+image came from. `make why-credited KEY=225WX3DB` shows the credits of one work. See [`rules/README.md`](../rules/README.md).
 
 ```mermaid
 flowchart TD
@@ -204,8 +198,8 @@ flowchart TD
 
     marc -->|"marc.rq"| copy["graph/source/<br/>(plain RDF copies)"]
     tables -->|"tables.rq"| copy
-    copy --> rules{{"rules/contributions.ttl<br/>rules/agents.ttl<br/>rules/related-works.ttl<br/>rules/identifiers.ttl<br/>rules/titles.ttl<br/>rules/languages.ttl<br/>rules/descriptions.ttl<br/>rules/construction.ttl<br/>rules/subjects.ttl<br/>rules/images.ttl<br/>(tools/shacl-rules)"}}
-    rules --> crttl["graph/contributions.ttl<br/>graph/agents.ttl<br/>graph/related-works.ttl<br/>graph/identifiers.ttl<br/>graph/titles.ttl<br/>graph/languages.ttl<br/>graph/descriptions.ttl<br/>graph/construction.ttl<br/>graph/subjects.ttl<br/>graph/images.ttl"]
+    copy --> rules{{"rules/works.ttl<br/>rules/contributions.ttl<br/>rules/agents.ttl<br/>rules/related-works.ttl<br/>rules/identifiers.ttl<br/>rules/titles.ttl<br/>rules/languages.ttl<br/>rules/descriptions.ttl<br/>rules/construction.ttl<br/>rules/subjects.ttl<br/>rules/images.ttl<br/>(tools/shacl-rules)"}}
+    rules --> crttl["graph/works.ttl<br/>graph/contributions.ttl<br/>graph/agents.ttl<br/>graph/related-works.ttl<br/>graph/identifiers.ttl<br/>graph/titles.ttl<br/>graph/languages.ttl<br/>graph/descriptions.ttl<br/>graph/construction.ttl<br/>graph/subjects.ttl<br/>graph/images.ttl"]
     rules --> prov["graph/provenance.trig"]
 
     classDef input fill:#e8f0fe,stroke:#4285f4,stroke-width:2px;
@@ -238,26 +232,24 @@ flowchart TD
     dedup --> refcsv["reference-works.csv<br/>(canonical list)"]
     catalogs -->|"marc_harvest.py (YAZ)"| refmarc["reference-works-marc/"]
 
-    refcsv --> refrq{{"reference-works.rq<br/>(SPARQL-Anything CONSTRUCT)"}}
-    refrq --> refttl["graph/reference-works.ttl"]
-
     refcsv --> pubrq{{"publications.rq<br/>(SPARQL-Anything CONSTRUCT)"}}
     refmarc -->|"264/260 + 008"| pubrq
     abinputs(["artists-books.csv + artists-books-marc/<br/>(see ①)"]) --> pubrq
     pubrq --> pubttl["graph/publications.ttl"]
     refmarc --> rules{{"rules/*.ttl *"}}
-    refcsv -->|"ISBN, language"| rules
+    refcsv -->|"which works there are,<br/>title, ISBN, language"| rules
+    rules --> crttl["graph/works.ttl and others<br/>(see The rules)"]
 
     classDef input fill:#e8f0fe,stroke:#4285f4,stroke-width:2px;
     classDef output fill:#e6f4ea,stroke:#34a853,stroke-width:2px;
     class catalogs input;
-    class refttl,pubttl output;
+    class crttl,pubttl output;
 ```
 
 The publication statement of **both** tracks — the `bf:provisionActivity` edge
 and its `bf:Publication` node — is built by its own query,
 `queries/publications.rq` (#21), so the MARC 264/260 + 008 reading and the
-Zotero fallback are written once rather than in each construct query. A work co-published from several places gets one `bf:Publication` per
+Zotero fallback are written once rather than once for each track. A work co-published from several places gets one `bf:Publication` per
 place/publisher group (#196).
 
 ### Publishers
@@ -299,7 +291,7 @@ flowchart TD
     class publttl output;
 ```
 
-`*` `reference-works.rq` reads only the CSV. The creators (every 1xx/7xx field with
+`*` A reference work's label is its title in the CSV. The creators (every 1xx/7xx field with
 its roles, #40), the OCLC number, the WorldCat page and the ISBN (#51) come from the
 same rules as the books', and the language from a rule of its own (see *The rules*
 above).
@@ -343,20 +335,16 @@ The former live citation match (the `*-crosswalk.csv` fuzzy bridge feeding a
 
 ```mermaid
 flowchart TD
-    abttl["graph/artists-books.ttl"]
-    refttl["graph/reference-works.ttl"]
     pubttl["graph/publications.ttl"]
     publttl["graph/publishers.ttl"]
-    crttl["graph/contributions.ttl<br/>graph/agents.ttl<br/>graph/related-works.ttl<br/>graph/identifiers.ttl<br/>graph/titles.ttl<br/>graph/languages.ttl<br/>graph/descriptions.ttl<br/>graph/construction.ttl<br/>graph/subjects.ttl<br/>graph/images.ttl"]
+    crttl["graph/works.ttl<br/>graph/contributions.ttl<br/>graph/agents.ttl<br/>graph/related-works.ttl<br/>graph/identifiers.ttl<br/>graph/titles.ttl<br/>graph/languages.ttl<br/>graph/descriptions.ttl<br/>graph/construction.ttl<br/>graph/subjects.ttl<br/>graph/images.ttl"]
     citttl["sources/citations.ttl"]
     cmttl["sources/construction-methods.ttl"]
     smttl["sources/subject-terms.ttl"]
     ivttl["sources/image-view-types.ttl"]
-    abttl & refttl & crttl & pubttl & publttl & citttl & cmttl & smttl & ivttl -.-> sortrq
+    crttl & pubttl & publttl & citttl & cmttl & smttl & ivttl -.-> sortrq
 
-    abttl --> fuseki[["Apache Fuseki<br/>(SPARQL endpoint)"]]
-    refttl --> fuseki
-    crttl --> fuseki
+    crttl --> fuseki[["Apache Fuseki<br/>(SPARQL endpoint)"]]
     pubttl --> fuseki
     publttl --> fuseki
     citttl -->|"loaded as-is (no query)"| fuseki

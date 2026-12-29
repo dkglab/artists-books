@@ -541,7 +541,7 @@ make -C sources marc/reference-works-marc
 python3 marc/marc_harvest.py --csv reference-works.csv --out marc/reference-works-marc
 ```
 
-> **Partly in the graph.** `reference-works.rq` builds the `ab:ReferenceWork` nodes
+> **Partly in the graph.** `rules/works.ttl` builds the `ab:ReferenceWork` nodes
 > from `reference-works.csv` alone. The records give the creators and their roles
 > (`rules/contributions.ttl`), the OCLC number and WorldCat page
 > (`rules/identifiers.ttl`) and the publication statement (`publications.rq`). The

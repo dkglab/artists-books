@@ -1,9 +1,9 @@
 # Query performance — avoiding blowup in the construct step
 
 Notes on keeping the SPARQL-Anything queries fast. Most were learned on
-`queries/artists-books.rq`, which has since handed its MARC and most of its tables over
-to the rules ([`PLAN.md`](../PLAN.md)) and now reads only the names of the record files.
-`queries/publications.rq` and `queries/marc.rq` still read the records.
+`queries/artists-books.rq` and `queries/reference-works.rq`, which the rules have since
+replaced ([`PLAN.md`](../PLAN.md)). `queries/publications.rq` and `queries/marc.rq` still
+read the records.
 
 These queries read the source CSVs and the per-record MARC directories (#81)
 through SPARQL-Anything's Facade-X. That is the one place in the pipeline where
@@ -75,7 +75,7 @@ Run the query with `-e` (ARQ explain). The plan prints to stderr before
 execution, so you see it immediately even when the run itself is slow:
 
 ```sh
-java -jar tools/sparql-anything/sparql-anything.jar -e -q queries/artists-books.rq > /dev/null 2> explain.txt
+java -jar tools/sparql-anything/sparql-anything.jar -e -q queries/publications.rq > /dev/null 2> explain.txt
 ```
 
 In `explain.txt`, look at the `ALGEBRA` block and the `Reorder/generic` lines:
@@ -301,8 +301,7 @@ its archive-era name but filters folder listings too) and an inner
 `SERVICE <x-sparql-anything:>` triplifies one file (`fxe:location ?file` +
 `fxe:media-type "application/xml"`). The join key is read from each record's
 `999 $a`, **not** the filename; `fx:anySlot` still governs the per-record
-traversal. (`artists-books.rq` only asks whether a book has a record, so it lists
-the folder and goes by the filename.)
+traversal.
 
 The records used to be committed as a zip and read with the Archive triplifier
 (`fx:from-archive`); switching to the folder gave byte-identical graphs and was

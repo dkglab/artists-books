@@ -1,0 +1,163 @@
+@base <https://dkglab.github.io/ns/artists-books/> .
+@prefix ab: <https://dkglab.github.io/ns/artists-books/> .
+@prefix bf: <http://id.loc.gov/ontologies/bibframe/> .
+@prefix bflc: <http://id.loc.gov/ontologies/bflc/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix m: <https://dkglab.github.io/ns/artists-books/marc#> .
+@prefix madsrdf: <http://www.loc.gov/mads/rdf/v1#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rule: <https://dkglab.github.io/ns/artists-books/rule/> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix t: <https://dkglab.github.io/ns/artists-books/table#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix xyz: <http://sparql.xyz/facade-x/data/> .
+
+<marc/book/GRLL2CQH>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/GRLL2CQH.xml> ;
+  m:key "GRLL2CQH" ;
+  m:track "book" .
+
+<marc/book/Y2MQKHFR>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/Y2MQKHFR.xml> ;
+  m:key "Y2MQKHFR" ;
+  m:track "book" .
+
+<marc/reference/87GLZKQK>
+  prov:wasDerivedFrom <file/sources/marc/reference-works-marc/87GLZKQK.xml> ;
+  m:key "87GLZKQK" ;
+  m:track "reference" .
+
+<marc/reference/F8ESBPVN>
+  prov:wasDerivedFrom <file/sources/marc/reference-works-marc/F8ESBPVN.xml> ;
+  m:key "F8ESBPVN" ;
+  m:track "reference" .
+
+<table/artists-books/1>
+  xyz:callNumber "N6549.C358 A4 2011" ;
+  xyz:canonicalKey "Y2MQKHFR" ;
+  xyz:canonicalLib "1" ;
+  xyz:creators "Janet, 1957- Cardiff; George Bures, 1960- Miller; Germany) Hamburger Bahnhof (Exhibition hall : Berlin; Art Gallery of Alberta; Centro de Arte Contemporânea Inhotim" ;
+  xyz:date "2011-00-00 2011" ;
+  xyz:held "true" ;
+  xyz:language "English" ;
+  xyz:place "Ostfildern, Germany ;  Edmonton, Alta." ;
+  xyz:publisher "Hatje Cantz Verlag ; Art Gallery of Alberta" ;
+  xyz:sourceKeys "1:Y2MQKHFR" ;
+  xyz:url "https://catalog.lib.unc.edu/catalog/UNCb7053995" ;
+  a t:ArtistsBook ;
+  prov:wasDerivedFrom <file/sources/artists-books.csv> ;
+  t:position 1 .
+
+<table/artists-books/2>
+  xyz:canonicalKey "9MQS4NXM" ;
+  xyz:canonicalLib "1" ;
+  xyz:held "true" ;
+  xyz:sourceKeys "1:9MQS4NXM" ;
+  a t:ArtistsBook ;
+  prov:wasDerivedFrom <file/sources/artists-books.csv> ;
+  t:position 2 .
+
+<table/artists-books/3>
+  xyz:canonicalKey "EN42444Z" ;
+  xyz:canonicalLib "3" ;
+  xyz:sourceKeys "3:EN42444Z" ;
+  a t:ArtistsBook ;
+  prov:wasDerivedFrom <file/sources/artists-books.csv> ;
+  t:position 3 .
+
+<table/artists-books/14>
+  xyz:canonicalKey "6H5ZVHFQ" ;
+  xyz:canonicalLib "3" ;
+  xyz:creators "Gene B. Beery" ;
+  xyz:date "1979-00-00 1979" ;
+  xyz:place "Sutter Creek, CA" ;
+  xyz:publisher "Gene B. Beery" ;
+  xyz:sourceKeys "3:6H5ZVHFQ; 2:TINGS7R4" ;
+  xyz:title "\"Diagnosis\"" ;
+  a t:ArtistsBook ;
+  prov:wasDerivedFrom <file/sources/artists-books.csv> ;
+  t:position 14 .
+
+<table/artists-books/50>
+  xyz:callNumber "N7433.4.R48 U58 2018" ;
+  xyz:canonicalKey "T5BY6GL3" ;
+  xyz:canonicalLib "1" ;
+  xyz:creators "Miko Revereza" ;
+  xyz:date "2018-00-00 2018" ;
+  xyz:held "true" ;
+  xyz:place "New York, NY" ;
+  xyz:publisher "Hardworking Goodlooking" ;
+  xyz:sourceKeys "1:T5BY6GL3" ;
+  xyz:title "(Untitled)" ;
+  xyz:url "https://catalog.lib.unc.edu/catalog/UNCb9724967" ;
+  a t:ArtistsBook ;
+  prov:wasDerivedFrom <file/sources/artists-books.csv> ;
+  t:position 50 .
+
+<table/artists-books/226>
+  xyz:canonicalKey "GRLL2CQH" ;
+  xyz:canonicalLib "3" ;
+  xyz:creators "Chuck Anderson; Marion Faller; Robert Stevens; David Trend; Ray Van Dusen" ;
+  xyz:date "1977-00-00 1977" ;
+  xyz:place "Rochester, NY" ;
+  xyz:publisher "Visual Studies Workshop" ;
+  xyz:sourceKeys "3:GRLL2CQH; 2:XEAM22IU" ;
+  xyz:title "5 x 5 x 5" ;
+  xyz:url "http://www.worldcat.org/oclc/837404933" ;
+  a t:ArtistsBook ;
+  prov:wasDerivedFrom <file/sources/artists-books.csv> ;
+  t:position 226 .
+
+<table/reference-works/1>
+  xyz:canonicalKey "F8ESBPVN" ;
+  xyz:canonicalLib "3" ;
+  xyz:creators "Martin. Attwood; British Council.; Fine Arts Department." ;
+  xyz:date "1975-00-00 1975" ;
+  xyz:language "English" ;
+  xyz:place "London" ;
+  xyz:publisher "British Council" ;
+  xyz:shortTitle "\"Artists' bookworks\" = \"Kunstwerke in Buchform\"" ;
+  xyz:sourceKeys "3:F8ESBPVN; 2:U6MMZDRW" ;
+  xyz:title "\"Artists' bookworks\" = \"Kunstwerke in Buchform\": [a traveling exhibition ... arranged for the Fine Arts Department of the British Council, London" ;
+  a t:ReferenceWork ;
+  prov:wasDerivedFrom <file/sources/reference-works.csv> ;
+  t:position 1 .
+
+<table/reference-works/3>
+  xyz:canonicalKey "87GLZKQK" ;
+  xyz:canonicalLib "3" ;
+  xyz:creators "Wexford Arts Centre" ;
+  xyz:date "1995-00-00 1995" ;
+  xyz:language "English" ;
+  xyz:numPages "2" ;
+  xyz:place "[Wexford]" ;
+  xyz:publisher "Wexford Arts Centre" ;
+  xyz:sourceKeys "3:87GLZKQK; 2:SVCHUDPN" ;
+  xyz:title "1st Wexford artists' book exhibition, 1995" ;
+  a t:ReferenceWork ;
+  prov:wasDerivedFrom <file/sources/reference-works.csv> ;
+  t:position 3 .
+
+<work/6H5ZVHFQ>
+  bf:title <work/6H5ZVHFQ/title> ;
+  rdfs:label "\"Diagnosis\"" .
+
+<work/GRLL2CQH>
+  bf:title <work/GRLL2CQH/title> ;
+  bf:title <work/GRLL2CQH/variant-title/5c1b7c9f84bab174f8c3c632ac6304a18365f1da5db09d27899787a441308e33> ;
+  bf:title <work/GRLL2CQH/variant-title/dd2c4d593924f1f27842d570ab9fba3239103d9d63bcaea9fc74a46a903ff593> ;
+  rdfs:label "5 x 5 x 5" .
+
+<work/T5BY6GL3>
+  bf:title <work/T5BY6GL3/title> ;
+  rdfs:label "(Untitled)" .
+
+<work/Y2MQKHFR>
+  bf:title <work/Y2MQKHFR/title> ;
+  bf:title <work/Y2MQKHFR/variant-title/3d0749bc846fbead2c5ba55d2667ce6f4dd8837eb397d0636eb5491137679e71> ;
+  rdfs:label "The murder of crows" .

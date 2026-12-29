@@ -9,13 +9,13 @@ PREFIX xsd:     <http://www.w3.org/2001/XMLSchema#>
 
 # One row per reference work (#34) that cites at least one artists' book in the
 # ABC collection, feeding both the reference index ("Results" page) and the
-# per-reference detail page. Mirrors queries/artists-books.rq.
+# per-reference detail page. Mirrors artists-books.rq.
 #
 # The Reference resources collection is a 157-work bibliography, but a reference
 # work only earns a page here when it actually cites an in-collection book: the
 # citation join below is REQUIRED, not OPTIONAL, so the ~114 reference works
 # that no matched "Cited:" note connects to an ABC book are excluded. Citations
-# come from the artists-books graph (Fuseki loads both constructed graphs) via
+# come from the frozen sources/citations.ttl (Fuseki loads it with the others) via
 # the ab:Citation / ab:citedBy / ab:cites relationship (#42); requiring the
 # cited book's ab:itemKey keeps the join to books that exist in this collection.
 SELECT

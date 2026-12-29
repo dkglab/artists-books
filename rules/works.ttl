@@ -1,0 +1,104 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix rule: <https://dkglab.github.io/ns/artists-books/rule/> .
+@prefix table: <https://dkglab.github.io/ns/artists-books/table/> .
+@prefix graph: <https://dkglab.github.io/ns/artists-books/graph/> .
+@prefix issue: <https://github.com/dkglab/artists-books/issues/> .
+
+# Which works there are: the artists' books and the reference works, and which books the
+# Sloane library holds. Everything else about them is in the other rule sets, in
+# queries/publications.rq and in sources/citations.ttl.
+#
+# The works are the rows of artists-books.csv and reference-works.csv that have a title. A
+# book's title can come from several places, so rule:book asks whether rules/titles.ttl
+# gave it one. Any other rule that starts from a row of either list, and not from a record,
+# should ask whether the work has its type here, as rule:isbn-zotero does.
+#
+#   layer 0   the reference works
+#   layer 3   the books, once the titles are all there
+#   layer 4   the books that Sloane holds
+#
+# Books and reference works share the IRIs under work/, because one work can be both (#113).
+
+rule:works a sh:RuleSet ;
+  rdfs:label "Works: the artists' books and the reference works" ;
+  sh:hasRule
+    rule:book ,
+    rule:held-by-sloane ,
+    rule:reference-work ,
+    rule:reference-label .
+
+rule:book a sh:SPARQLRule ;
+  rdfs:label "Artists' book" ;
+  dct:description """Makes each row of artists-books.csv an artists' book, if it has a title from any source: set by hand, from its MARC record or from Zotero. The site could not show one without a title. The key is the one that dedup.py chose, usually that of a Zotero record.""" ;
+  dct:source table:artists-books, graph:titles ;
+  dct:references issue:82, issue:113 ;
+  sh:layer 3 ;
+  sh:runOnce true ;
+  sh:prefixes rule:prefixes ;
+  sh:construct """
+    CONSTRUCT {
+      ?work a ab:ArtistsBook ~ ?note {| prov:wasDerivedFrom ?row |} .
+      ?work ab:itemKey ?key .
+    }
+    WHERE {
+      ?row a t:ArtistsBook ; xyz:canonicalKey ?key .
+      BIND(IRI(CONCAT(STR(ab:), "work/", ?key)) AS ?work)
+      FILTER EXISTS { ?work bf:title ?title }
+      BIND(IRI(CONCAT(STR(ab:), "annotation/", SHA256(CONCAT("book ", STR(?row))))) AS ?note)
+    }
+  """ .
+
+rule:held-by-sloane a sh:SPARQLRule ;
+  rdfs:label "Book held by the Sloane library" ;
+  dct:description """Marks a book that the Sloane Art Library at UNC holds, as its row of artists-books.csv says. dedup.py takes that from the library's own list in Zotero.""" ;
+  dct:source table:artists-books, graph:works ;
+  dct:references issue:82 ;
+  sh:layer 4 ;
+  sh:runOnce true ;
+  sh:prefixes rule:prefixes ;
+  sh:construct """
+    CONSTRUCT { ?work ab:heldBySloane true ~ ?note {| prov:wasDerivedFrom ?row |} }
+    WHERE {
+      ?row a t:ArtistsBook ; xyz:canonicalKey ?key ; xyz:held "true" .
+      BIND(IRI(CONCAT(STR(ab:), "work/", ?key)) AS ?work)
+      FILTER EXISTS { ?work a ab:ArtistsBook }
+      BIND(IRI(CONCAT(STR(ab:), "annotation/", SHA256(CONCAT("held-by-sloane ", STR(?row))))) AS ?note)
+    }
+  """ .
+
+rule:reference-work a sh:SPARQLRule ;
+  rdfs:label "Reference work" ;
+  dct:description """Makes each row of reference-works.csv that has a title a reference work. They are books, articles and web pages about artists' books.""" ;
+  dct:source table:reference-works ;
+  dct:references issue:34, issue:42, issue:113 ;
+  sh:runOnce true ;
+  sh:prefixes rule:prefixes ;
+  sh:construct """
+    CONSTRUCT {
+      ?work a ab:ReferenceWork ~ ?note {| prov:wasDerivedFrom ?row |} .
+      ?work ab:itemKey ?key .
+    }
+    WHERE {
+      ?row a t:ReferenceWork ; xyz:canonicalKey ?key ; xyz:title ?title .
+      BIND(IRI(CONCAT(STR(ab:), "work/", ?key)) AS ?work)
+      BIND(IRI(CONCAT(STR(ab:), "annotation/", SHA256(CONCAT("reference-work ", STR(?row))))) AS ?note)
+    }
+  """ .
+
+rule:reference-label a sh:SPARQLRule ;
+  rdfs:label "Label of a reference work" ;
+  dct:description """Labels a reference work with the title in its row of reference-works.csv, which the site shows. The title in its MARC record is not used.""" ;
+  dct:source table:reference-works ;
+  dct:references issue:34 ;
+  sh:runOnce true ;
+  sh:prefixes rule:prefixes ;
+  sh:construct """
+    CONSTRUCT { ?work rdfs:label ?title ~ ?note {| prov:wasDerivedFrom ?row |} }
+    WHERE {
+      ?row a t:ReferenceWork ; xyz:canonicalKey ?key ; xyz:title ?title .
+      BIND(IRI(CONCAT(STR(ab:), "work/", ?key)) AS ?work)
+      BIND(IRI(CONCAT(STR(ab:), "annotation/", SHA256(CONCAT("reference-label ", STR(?row))))) AS ?note)
+    }
+  """ .

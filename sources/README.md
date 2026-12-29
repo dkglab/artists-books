@@ -17,13 +17,13 @@ provenance:
   rest of the way to IIIF image identifiers. (`harvest_iiif.py` attempted the
   same over a JSTOR endpoint that turns out to be closed to automation; it is
   kept only because interior images have no other known route.)
-- root (this file) — the committed graph inputs the construct queries read: the
+- root (this file) — the committed graph inputs the rules and queries read: the
   canonical `artists-books.csv` and `reference-works.csv` (the deduplicated
   lib 1 ∪ 2 ∪ 3 lists), the frozen `citations.ttl`, and the hand-kept
   `languages.csv` (LC language code → label, the labels of the MARC 008/041
   languages and the Zotero language strings normalized onto them, #144) and
-  `relators.csv` (MARC `$e` relator term → LC relator code, read by both
-  construct queries and by `creators/build.py`, #183), plus loose external
+  `relators.csv` (MARC `$e` relator term → LC relator code, read by
+  `rules/contributions.ttl` and by `creators/build.py`, #183), plus loose external
   reference data (the JSTOR collection dumps and `google_books_ids.csv`) and the
   regeneration `Makefile`.
 
@@ -202,7 +202,7 @@ because lib 1 carries almost no `sameAs` (just 7 of its 1,341 books).
   harvest's `999` match method and server, since some shared numbers are the
   title-author search matching a book to the wrong record). `hint` is
   `same-title` when the group's Zotero titles agree once punctuation and case are
-  ignored. Read from the built `graph/artists-books.ttl` and
+  ignored. Read from the built `graph/works.ttl` and
   `graph/identifiers.ttl`, so rebuild with
   `make -C sources -B artists-books-oclc-review.csv` after the graph changes.
 - `artists-books-oclc-decisions.csv` — its **hand-owned** overlay (`oclc,
@@ -266,7 +266,7 @@ short titles like *Artists books*), unmatched, and orphaned ones go to
 linking **3,896 artists' books** to **54 reference works**; 117 held for review,
 1 orphan (a work that is both a reference work and a cited book — it stays a
 reference node). `citations.ttl` is committed and loaded into Fuseki alongside
-the two constructed graphs (wired in task 4); `graph/` is build output only, so
+the constructed graphs (wired in task 4); `graph/` is build output only, so
 the frozen graph lives here under `sources/`.
 
 **Regenerate:**
