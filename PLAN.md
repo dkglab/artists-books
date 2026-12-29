@@ -125,20 +125,39 @@ For example, the credit in "why is this person on this book?" would be:
 
 ## The engine
 
-**Decision: write a small runner on the Jena version we already pin.** It would
-be one Java file that needs no build step or new dependency.
+**Decision: write a small runner on the Jena version we already pin**, and check
+it against the W3C tests and a second engine. It would be one Java file that
+needs no build step or new dependency.
 
-| Engine | Why not |
+The W3C [test suite](https://github.com/w3c/data-shapes/tree/gh-pages/shacl12-test-suite)
+has an `inference-rules` section, and its implementation reports list engines
+that pass it. Checked on 29 December 2026:
+
+| Engine | Finding |
 |---|---|
-| maplib | Its changelog lists layers, run-once rules and rule sets, but only in the paid Enterprise Edition. It says `sh:sourceRule` is not supported. |
-| Jena | Has no rules engine for SHACL 1.2. |
-| TopBraid SHACL API, pySHACL | Run the older SHACL-AF rules. A code search found no `sh:runOnce` or `sh:sourceRule` in either. |
+| [PurRDF](https://github.com/Blackcat-Informatics/purrdf) (Rust, Apache-2.0) | The closest fit. Reports no failures, supports `sh:sourceRule` in its Rust library, and refuses what it can't run. But version 5.1.5 couldn't run our full data (see below). |
+| [sparq](https://github.com/sparq-org/sparq) (Rust, MIT) | Passes the rules tests it reports. Calls itself experimental. A code search found no `sh:sourceRule`. Not tried. |
+| [eyemind](https://github.com/eyereasoner/eyemind) (JavaScript, MIT) | Passes the rules tests. A logic reasoner that produces proofs. A code search found no `sh:sourceRule`. Not tried. |
+| [Shacler](https://github.com/abaronbo/shacler) (Rust) | Passes the rules tests. GitHub shows no licence. |
+| TopQuadrant | Passes the rules tests. The report doesn't say which product, and a code search of its open-source SHACL API found neither `sh:runOnce` nor `sh:sourceRule`. |
+| maplib | Rules only in the paid Enterprise Edition, without `sh:sourceRule`. |
+| Jena, pySHACL | Jena has no SHACL rules engine. pySHACL runs the older SHACL-AF rules. |
 
-A 59-line spike of the runner, not committed, ran the prototype's two queries as
-SHACL rules over the full source graph. It produced exactly the same 62,275
-triples, with a source rule for each, in 12.5 s including loading. It also
-matched the expected number of triples in the four W3C test cases it could be
-compared on.
+**PurRDF on our data.** Through its Python package it gave exactly the same
+26,020 triples as Jena on a small fixture, but was killed for lack of memory on
+the full source graph (it was sharing the 8 GB sprite with another run). Its
+command-line tool stopped with a stack-limit error on every rule we gave it,
+even the simplest. The Python function has no option for `sh:sourceRule`. It is a
+young project, begun in July 2026 and written mostly by one person, but it
+releases often, so try it again at the review after step 3.
+
+**The spike.** A 59-line version of our own runner, not committed, ran the
+prototype's queries as SHACL rules over the full source graph. It produced
+exactly the same 62,275 triples, with a source rule for each, in 12.5 s
+including loading. Splitting the contributions query into a MARC rule and a
+Zotero rule gave the same triples. It also gave the expected triples in the five
+W3C tests that use only global SPARQL rules and expect a result. Most of the
+others use shape rules, which it doesn't support.
 
 - **It implements a subset:** global SPARQL rules, `sh:layer`, `sh:order`,
   `sh:runOnce`, `sh:deactivated`, rule sets, prefixes, `urn:graph:base` and
@@ -148,7 +167,7 @@ compared on.
   unsupported rule type. The spike silently skipped one, which here would mean
   missing data with no error.
 - **The rules stay portable.** They use only standard vocabulary, so a complete
-  engine can replace the runner later.
+  engine such as PurRDF can replace the runner later.
 
 **The spec is a moving target.** It is a W3C Working Draft that has changed
 through December 2026. We target the
@@ -214,8 +233,11 @@ self-contained query until the pattern is settled.
 
 ### 1. Foundation (no change to the output)
 
-- [ ] Write the runner, and run the W3C inference-rules tests that fall within
-      its subset. Check that it refuses the rest.
+- [ ] Write the runner, and run the whole W3C `inference-rules` suite against
+      it, pinned to a commit. Tests within its subset must pass, and it must
+      refuse the rest.
+- [ ] Run each fixture through PurRDF as well, as an independent check that the
+      rules don't depend on Jena.
 - [ ] Add Make targets for the MARC copy, the table copy and the rules.
 - [ ] Give `marc.rq` the record directories as prerequisites as well as the
       files, so that deleting a record triggers a rebuild (#261), and add each
