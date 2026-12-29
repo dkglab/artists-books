@@ -200,7 +200,8 @@ because lib 1 carries almost no `sameAs` (just 7 of its 1,341 books).
   harvest's `999` match method and server, since some shared numbers are the
   title-author search matching a book to the wrong record). `hint` is
   `same-title` when the group's Zotero titles agree once punctuation and case are
-  ignored. Read from the built `graph/artists-books.ttl`, so rebuild with
+  ignored. Read from the built `graph/artists-books.ttl` and
+  `graph/identifiers.ttl`, so rebuild with
   `make -C sources -B artists-books-oclc-review.csv` after the graph changes.
 - `artists-books-oclc-decisions.csv` — its **hand-owned** overlay (`oclc,
   canonicalKey, zoteroTitle, decision, notes`), joined into the sheet read-only.

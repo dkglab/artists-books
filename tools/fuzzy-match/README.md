@@ -23,12 +23,13 @@ frozen citation graph.
   the catalogue's own id rather than an OCLC number (group id
   `rec.<server>.<001>`). They use only the standard library and Jena's `arq`,
   not the venv.
-- **`marc_oclc.py`** is the Python copy of the construct queries' OCLC rule
+- **`marc_oclc.py`** is a Python copy of the OCLC rules in `rules/identifiers.ttl`
   (#222): the `001` is an OCLC number only with an `on`/`ocn`/`ocm` prefix or
   an `OCoLC` `003`, else the first `035 $a (OCoLC)…`, at most 10 digits.
-  `oclc_review.py` uses it to name a record group and link its record. If you
-  change the rule, change `queries/artists-books.rq`,
-  `queries/reference-works.rq` and this file together.
+  `oclc_review.py` uses it to name a record group and link its record. It reads the
+  records themselves, so the review sheets need no built graph for this. If you
+  change the rule, change both. The build fails if they give any record a different
+  number (`tools/staged-build/check_oclc.py`).
 
 Fuzzy matching uses [`rapidfuzz`](https://pypi.org/project/rapidfuzz/), installed
 into an isolated venv here. Everything except this
@@ -47,7 +48,7 @@ gitignored.
 make -C tools/fuzzy-match                 # build the venv (one time)
 make -C sources artists-books.csv         # run the dedup (also emits reference-works.csv + review)
 make -C sources -B citations.ttl          # freeze the citation graph
-make -C sources -B artists-books-oclc-review.csv   # shared-OCLC/record review sheet (needs graph/artists-books.ttl)
+make -C sources -B artists-books-oclc-review.csv   # shared-OCLC/record review sheet (needs graph/artists-books.ttl and graph/identifiers.ttl)
 ```
 
 Each script prints a coverage/summary report to stderr.

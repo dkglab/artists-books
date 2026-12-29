@@ -14,6 +14,7 @@ rule:prefixes a owl:Ontology ;
     [ sh:prefix "ab"    ; sh:namespace "https://dkglab.github.io/ns/artists-books/"^^xsd:anyURI ] ,
     [ sh:prefix "bf"    ; sh:namespace "http://id.loc.gov/ontologies/bibframe/"^^xsd:anyURI ] ,
     [ sh:prefix "bflc"  ; sh:namespace "http://id.loc.gov/ontologies/bflc/"^^xsd:anyURI ] ,
+    [ sh:prefix "foaf"  ; sh:namespace "http://xmlns.com/foaf/0.1/"^^xsd:anyURI ] ,
     [ sh:prefix "madsrdf" ; sh:namespace "http://www.loc.gov/mads/rdf/v1#"^^xsd:anyURI ] ,
     [ sh:prefix "owl"   ; sh:namespace "http://www.w3.org/2002/07/owl#"^^xsd:anyURI ] ,
     [ sh:prefix "prov"  ; sh:namespace "http://www.w3.org/ns/prov#"^^xsd:anyURI ] ,

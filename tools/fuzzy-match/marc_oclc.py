@@ -1,8 +1,9 @@
 """Which number in a MARC record is its OCLC number, and whose record it is (#222).
 
-The rule mirrors the construct queries (queries/artists-books.rq and
-queries/reference-works.rq), so the review sheets group on the same value the
-graph carries:
+The rule is a copy of rule:oclc-number-001 and rule:oclc-number-035
+(rules/identifiers.ttl), so the review sheets group on the same value the graph
+carries. The build fails if the two disagree on any record
+(tools/staged-build/check_oclc.py), so change them together:
 
 - The 001 is an OCLC number only when it has an on/ocn/ocm prefix or the 003
   is "OCoLC". Most servers in the harvest waterfall put their own record id in

@@ -3,9 +3,9 @@ PREFIX fxe: <http://sparql.xyz/facade-x/engine/>
 PREFIX prov: <http://www.w3.org/ns/prov#>
 PREFIX t: <https://dkglab.github.io/ns/artists-books/table#>
 
-# The lookup tables that the rules join, copied to RDF as they are: the
-# counterpart of marc.rq. To add a table, add a line to the list below and its
-# file to TABLES in the Makefile.
+# The tables that the rules read, copied to RDF as they are: the two lists of
+# works, and the lookup tables that the rules join. The counterpart of marc.rq. To
+# add a table, add a line to the list below and its file to TABLES in the Makefile.
 #
 #   <…/table/relators/5>   a t:Relator ; t:position 5 ;
 #                          prov:wasDerivedFrom <…/file/sources/relators.csv> ;
@@ -20,7 +20,7 @@ CONSTRUCT {
 WHERE {
   SERVICE <x-sparql-anything:> {
     fxe:properties
-      fxe:content "name,class,file\nagents,Agent,sources/creators/agents.csv\nrelators,Relator,sources/relators.csv\n740-variant-titles,VariantTitle,sources/titles/740-variant-titles.csv" ;
+      fxe:content "name,class,file\nagents,Agent,sources/creators/agents.csv\nrelators,Relator,sources/relators.csv\n740-variant-titles,VariantTitle,sources/titles/740-variant-titles.csv\nartists-books,ArtistsBook,sources/artists-books.csv\nreference-works,ReferenceWork,sources/reference-works.csv" ;
       fxe:media-type "text/csv" ;
       fxe:csv.headers "true" .
     ?table xyz:name ?name ; xyz:class ?className ; xyz:file ?file .

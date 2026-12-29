@@ -36,8 +36,8 @@ Strategy (see sources/marc/README.md):
                   $d <server> field -- no content-based join. Since #82/#84 the
                   canonical harvest runs off the deduped lists
                   (sources/artists-books.csv / reference-works.csv) and stamps the
-                  *canonical* key in 999 $a, so queries/artists-books.rq and
-                  queries/reference-works.rq join MARC directly on ?canonical_key.
+                  *canonical* key in 999 $a, so the queries (queries/) and the
+                  rules (rules/) find the work of a record by it.
   * Premerged   : legacy MARC already carrying its 999 $a (e.g. the re-keyed lib-1
                   held records in marc/artists-books-held-marc.xml -- see
                   marc/rekey_held.py) can be supplied with --premerged: those keys
@@ -949,11 +949,10 @@ def ehive_to_marcxml(obj):
     graph does not read (the title is a plain rdfs:label off the CSV, #11) but
     verify_title does, so it is what gates the record being kept at all.
 
-    Deliberately **no 001**. queries/artists-books.rq reads 001 as an OCLC number
-    and accepts any digit run of 10 or fewer as one; an eHive objectRecordId is
-    ~6 digits, so emitting it would mint a confident link to an unrelated
-    worldcat.org record. There is no OCLC number in eHive to put there instead.
-    (The 001 match in that query is OPTIONAL for exactly this case.)
+    Deliberately **no 001**: an eHive objectRecordId is not a control number, and
+    there is no OCLC number in eHive to put there instead. The rules would not take
+    a bare number for an OCLC one (rules/identifiers.ttl, #222), but they once did,
+    and that linked books to unrelated worldcat.org records.
 
     Publication data (264) is emitted for verify_title's benefit, not the
     graph's: the query takes publisher/place/date from the CSV, but decode_record
@@ -1211,13 +1210,12 @@ def uw_confirms(data, keytype, value):
 def uw_oclc_control_number(data):
     """The record's OCLC control number in prefixed form (ocm/ocn/on...), for 001.
 
-    queries/artists-books.rq reads 001 as an OCLC number and mints a worldcat.org
-    link from it, guarded to an OCLC prefix or a digit run of at most 10 -- so a
-    bare 11-digit OCLC number would be silently dropped as a local system id.
-    UW's `identifiers` array carries the prefixed cataloguing form alongside the
-    bare digits, so prefer that; fall back to bare digits only when they pass the
-    query's own guard, and otherwise emit no 001 at all rather than one that would
-    mint a link to an unrelated record (the eHive rule, #130).
+    rules/identifiers.ttl reads a 001 as an OCLC number, and makes a worldcat.org
+    link from it, only if it has an OCLC prefix (or an OCoLC 003) and at most 10
+    digits (#222). UW's `identifiers` array carries the prefixed cataloguing form
+    alongside the bare digits, so take that. The fallback, bare digits, gives no
+    link, because the rules can't tell them from a library's own number. No record
+    we have needed it. One of more than 10 digits gives no 001 at all (#130).
     """
     oclcs = {str(x) for x in (data.get("oclc_ids") or [])}
     if not oclcs:

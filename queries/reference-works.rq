@@ -2,54 +2,29 @@ PREFIX xyz: <http://sparql.xyz/facade-x/data/>
 PREFIX fx: <http://sparql.xyz/facade-x/ns/>
 PREFIX fxe: <http://sparql.xyz/facade-x/engine/>
 PREFIX ab: <https://dkglab.github.io/ns/artists-books/>
-PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX bf: <http://id.loc.gov/ontologies/bibframe/>
-PREFIX wd: <http://www.wikidata.org/entity/>
-PREFIX marc: <http://www.loc.gov/MARC21/slim#>
-PREFIX foaf: <http://xmlns.com/foaf/0.1/>
 
-# Reference works (#34, #42). Builds graph/reference-works.ttl.
+# Reference works (#34, #42). Builds graph/reference-works.ttl: the node of each
+# work in sources/reference-works.csv (the canonical RW list from the Phase-0
+# dedup), with its label and language. No MARC is read here.
 #
-# This is branch 1 of the former reference-resources.rq, split out for the
-# phased graph rebuild (#82, task 4): the reference-work *resource* only. The
-# citations that link reference works to artists' books are no longer built
-# here — they are frozen once into sources/citations.ttl (issue #82, task 3)
-# and loaded into Fuseki as-is, so the whole citation UNION branch (the
-# citation/ABC crosswalk reads + the ab:Citation mint) is gone from the
-# repeatable build.
+# The rest of what the graphs say about a reference work is built elsewhere, by
+# the same code as for the artists' books:
 #
-# Each reference work is the node + its own BIBFRAME bib metadata, mirroring the
-# shape the artists' books get in artists-books.rq but typed ab:ReferenceWork and
-# minted under work/<canonicalKey>, the URI space the artists' books share (#113). The collection is heterogeneous
-# (book + journalArticle + webpage), so ab:ReferenceWork is a subclass of
-# schema:CreativeWork (docs/vocab.ttl). Most fields come from
-# sources/reference-works.csv (the canonical RW list from the Phase-0 dedup);
-# the harvested MARC (sources/marc/reference-works-marc/) supplies the OCLC
-# number / WorldCat link (001, #51). Extent/dimensions are not read from it.
-# The creators (#40, #46) are rules/contributions.ttl, shared with the artists'
-# books.
+#   rules/contributions.ttl     its creators (#40, #46)
+#   rules/identifiers.ttl       its OCLC number, WorldCat page and ISBN (#51)
+#   queries/publications.rq     its publication statement (#21)
+#   sources/citations.ttl       the artists' books that it cites (frozen, #82)
 #
-# The canonical RW keys are lib-3 keys, and the reference MARC was harvested
-# under those same lib-3 keys, so the 999 $a join below still works directly.
+# The node is minted under work/<canonicalKey>, the URI space the artists' books
+# share (#113). The collection is heterogeneous (book + journalArticle + webpage),
+# so ab:ReferenceWork is a subclass of schema:CreativeWork (docs/vocab.ttl).
 CONSTRUCT {
   ?ref a ab:ReferenceWork ;
     rdfs:label ?title ;
     ab:itemKey ?canonical_key ;
     bf:language ?language ;
-    bf:identifiedBy ?refISBN ;
-    bf:identifiedBy ?refOCLCNum ;
-    foaf:isPrimaryTopicOf ?worldcat_url ;
-    .
-
-  ?refISBN a bf:Identifier ;
-    rdf:value ?ISBN ;
-    bf:source wd:Q33057 ; # ISBN
-    .
-
-  ?refOCLCNum a bf:Local ;
-    rdf:value ?oclc_number ;
-    bf:source wd:Q846596 ;   # WorldCat
     .
 }
 WHERE {
@@ -60,134 +35,12 @@ WHERE {
       fxe:csv.null-string  "" ; # treat empty strings as null values
       .
 
-    # For each row in reference-works.csv. Only canonicalKey and title are
-    # required; every other field is OPTIONAL so all rows emit a node
-    # (e.g. webpages/articles carry no publisher).
+    # Only canonicalKey and title are required, so that every row emits a node.
     ?refRow
       xyz:canonicalKey ?canonical_key ;
       xyz:title ?title ;
       .
-
-    # Mint the reference-work URI. Its publication statement (publisher, date,
-    # place, from MARC 264/260 + 008 with this CSV as the fallback) is built
-    # by queries/publications.rq, shared with the artists' books (#21).
     BIND(fx:entity(ab:, "work/", ?canonical_key) AS ?ref)
     OPTIONAL { ?refRow xyz:language ?language }
-
-    OPTIONAL { ?refRow xyz:ISBN ?ISBN }
-    BIND(fx:entity(ab:, "work/", ?canonical_key, "/identifier") AS ?isbnNode)
-    BIND(IF(BOUND(?ISBN), ?isbnNode, ?sentinel) AS ?refISBN)
-  }
-
-  # The OCLC number from the harvested reference MARC. The MARC is a per-record
-  # directory (#81): sources/marc/reference-works-marc/ holds one
-  # <itemKey>.xml document per record, read with SPARQL-Anything's nested
-  # Folder -> XML triplifiers. The outer folder read lists the files
-  # (fxe:archive.matches) and the inner SERVICE triplifies just that one record
-  # (fxe:location ?file), joining to the CSV row on the record's
-  # own 999 $a — the key is read from the record data, not the filename.
-  # Per-record traversal uses fx:anySlot (docs/QUERY-PERFORMANCE.md).
-  OPTIONAL {
-    {
-      SELECT ?canonical_key
-             (SAMPLE(?control_number_raw) AS ?control_number)
-             (SAMPLE(?control_source_raw) AS ?control_source)
-             (SAMPLE(?oclc035_x) AS ?oclc035)
-      WHERE {
-        SERVICE <x-sparql-anything:location=sources/marc/reference-works-marc/> {
-          fxe:properties fxe:archive.matches ".*\\.xml" .
-          ?folder fx:anySlot ?file .
-
-          SERVICE <x-sparql-anything:> {
-            fxe:properties
-              fxe:location ?file ;
-              fxe:media-type "application/xml" .
-
-            ?record a marc:record .
-
-            # 999 $a — the canonical key stamped on each record at harvest; join
-            # to the CSV row above.
-            ?record fx:anySlot ?f999 .
-            ?f999 a marc:datafield ; xyz:tag "999" .
-            ?f999 fx:anySlot ?sf999a .
-            ?sf999a xyz:code "a" ; rdf:_1 ?canonical_key .
-
-            # OCLC number from the 001 control field (#51). OPTIONAL so a record
-            # with no 001 can still give its 035. 001 is a marc:controlfield, so
-            # its value is on rdf:_1, not a subfield.
-            OPTIONAL {
-              ?record fx:anySlot ?cf001 .
-              ?cf001 a marc:controlfield ; xyz:tag "001" ; rdf:_1 ?control_number_raw .
-            }
-
-            # 003, whose number the 001 is (#222): "OCoLC" makes a bare 001 an OCLC
-            # number. Most servers in the harvest waterfall put their own record id in
-            # 001 -- a K10plus PPN (003 DE-627), an LC, LIBRIS or SIRSI id, an Alma MMS
-            # id -- and a short one used to pass the digit-count guard below.
-            OPTIONAL {
-              ?record fx:anySlot ?cf003 .
-              ?cf003 a marc:controlfield ; xyz:tag "003" ; rdf:_1 ?control_source_raw .
-            }
-
-            # The record's first 035 $a "(OCoLC)..." (#222), the OCLC number to use
-            # when 001 is not one. A record can carry several -- merged or related
-            # WorldCat records -- and the first, in field order, is the one the
-            # cataloguer gave as the record's own. Read in a sub-SELECT over this one
-            # record's small graph so it adds no rows to the group above; MIN over a
-            # key that starts with the zero-padded field and subfield positions picks
-            # the first.
-            # Positions come from the slot IRI by STRAFTER, as fx:cardinal fails here.
-            OPTIONAL {
-              SELECT (MIN(?oclc035_k) AS ?oclc035_key) WHERE {
-                ?r035 fx:anySlot ?df035 .
-                ?df035 a marc:datafield ; xyz:tag "035" .
-                ?df035 fx:anySlot ?sf035a .
-                ?sf035a xyz:code "a" ; rdf:_1 ?oclc035_raw .
-                FILTER(REGEX(?oclc035_raw, "^\\s*\\(OCoLC\\)\\D*\\d"))
-                ?r035 ?slot035 ?df035 .
-                ?df035 ?sfslot035 ?sf035a .
-                BIND(CONCAT("00000", STRAFTER(STR(?slot035), "#_")) AS ?pos035)
-                BIND(CONCAT("00000", STRAFTER(STR(?sfslot035), "#_")) AS ?sfpos035)
-                BIND(CONCAT(SUBSTR(?pos035, STRLEN(?pos035) - 4), " ",
-                            SUBSTR(?sfpos035, STRLEN(?sfpos035) - 4), " ",
-                            REPLACE(?oclc035_raw, "^\\s*\\(OCoLC\\)\\D*(\\d+)[\\s\\S]*$", "$1")) AS ?oclc035_k)
-              }
-            }
-          }  # end inner per-record SERVICE
-        }  # end folder-listing SERVICE
-        # Outside the SERVICEs: a BIND that ends the inner one makes SPARQL
-        # Anything lose ?file (docs/QUERY-PERFORMANCE.md).
-        BIND(REPLACE(?oclc035_key, "^\\S+ \\S+ ", "") AS ?oclc035_x)
-      }
-      GROUP BY ?canonical_key
-    }
-
-    # WorldCat link + OCLC identifier (#51, #222). The 001 is an OCLC number
-    # only when it carries an OCLC prefix (on/ocn/ocm) or the 003 says OCoLC:
-    # most servers in the harvest waterfall put their own record id there (a
-    # K10plus PPN, an LC, LIBRIS or SIRSI id, an Alma MMS id), and reading the
-    # first digit run of a short one used to link to an unrelated WorldCat
-    # record, or to a mangled number (a PPN's check digit dropped,
-    # "4mvgbx3t2l8j1mcg" read as OCLC 4). Otherwise the record's first 035
-    # "(OCoLC)" $a is used. Either way the number is the first digit run, without
-    # prefix, suffix ("wcm"/"wcmasp") or leading zeros, and at most 10 digits:
-    # a longer one is a local id whose link would 404. The COALESCEs keep an
-    # absent 001 or 003 from erroring the test before the 035 is tried. Every
-    # variable minted from ?oclc_number stays unbound for a record with no OCLC
-    # number, so no dangling /oclc node is minted.
-    BIND(REPLACE(REPLACE(?control_number, "^\\D*(\\d+).*$", "$1"), "^0+", "") AS ?oclc001_raw)
-    BIND(REPLACE(?oclc035, "^0+", "") AS ?oclc035_num)
-    BIND(
-      IF(COALESCE(
-           (COALESCE(REGEX(?control_number, "^\\s*(on|ocn|ocm)", "i"), false)
-              || COALESCE(REPLACE(?control_source, "\\s", "") = "OCoLC", false))
-           && REGEX(?oclc001_raw, "^[0-9]{1,10}$"),
-           false),
-         ?oclc001_raw,
-         IF(COALESCE(REGEX(?oclc035_num, "^[0-9]{1,10}$"), false), ?oclc035_num, ?sentinel))
-      AS ?oclc_number
-    )
-    BIND(IF(BOUND(?oclc_number), IRI(CONCAT("https://www.worldcat.org/oclc/", ?oclc_number)), ?sentinel) AS ?worldcat_url)
-    BIND(IF(BOUND(?oclc_number), fx:entity(ab:, "work/", ?canonical_key, "/oclc"), ?sentinel) AS ?refOCLCNum)
   }
 }

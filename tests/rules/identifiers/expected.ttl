@@ -1,0 +1,285 @@
+@base <https://dkglab.github.io/ns/artists-books/> .
+@prefix ab: <https://dkglab.github.io/ns/artists-books/> .
+@prefix bf: <http://id.loc.gov/ontologies/bibframe/> .
+@prefix bflc: <http://id.loc.gov/ontologies/bflc/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix m: <https://dkglab.github.io/ns/artists-books/marc#> .
+@prefix madsrdf: <http://www.loc.gov/mads/rdf/v1#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rule: <https://dkglab.github.io/ns/artists-books/rule/> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix t: <https://dkglab.github.io/ns/artists-books/table#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix xyz: <http://sparql.xyz/facade-x/data/> .
+
+<work/5IK8NUM7/identifier>
+  bf:source wd:Q33057
+    {| sh:sourceRule rule:isbn-zotero |} ;
+  a bf:Identifier
+    {| sh:sourceRule rule:isbn-zotero |} ;
+  rdf:value "0949004073 : £8.50; 9780949004079 : £8.50"
+    {| sh:sourceRule rule:isbn-zotero |} .
+
+<work/5IK8NUM7>
+  bf:identifiedBy <work/5IK8NUM7/identifier>
+    {| prov:wasDerivedFrom <table/artists-books/246> |}
+    {| sh:sourceRule rule:isbn-zotero |} .
+
+<work/24YJ4MQA/oclc>
+  bf:source wd:Q846596
+    {| sh:sourceRule rule:oclc-number-001 |} ;
+  a bf:Local
+    {| sh:sourceRule rule:oclc-number-001 |} ;
+  rdf:value "688469"
+    {| sh:sourceRule rule:oclc-number-001 |} .
+
+<work/24YJ4MQA>
+  bf:identifiedBy <work/24YJ4MQA/oclc>
+    {| prov:wasDerivedFrom <marc/book/24YJ4MQA/2> |}
+    {| sh:sourceRule rule:oclc-number-001 |} ;
+  foaf:isPrimaryTopicOf <https://www.worldcat.org/oclc/688469>
+    {| prov:wasDerivedFrom <marc/book/24YJ4MQA/2> |}
+    {| sh:sourceRule rule:worldcat-page |} .
+
+<work/544GIHMN/oclc>
+  bf:source wd:Q846596
+    {| sh:sourceRule rule:oclc-number-001 |} ;
+  a bf:Local
+    {| sh:sourceRule rule:oclc-number-001 |} ;
+  rdf:value "1008126584"
+    {| sh:sourceRule rule:oclc-number-001 |} .
+
+<work/544GIHMN>
+  bf:identifiedBy <work/544GIHMN/oclc>
+    {| prov:wasDerivedFrom <marc/book/544GIHMN/2> |}
+    {| sh:sourceRule rule:oclc-number-001 |} ;
+  foaf:isPrimaryTopicOf <https://www.worldcat.org/oclc/1008126584>
+    {| prov:wasDerivedFrom <marc/book/544GIHMN/2> |}
+    {| sh:sourceRule rule:worldcat-page |} .
+
+<work/549UMUL6/oclc>
+  bf:source wd:Q846596
+    {| sh:sourceRule rule:oclc-number-001 |} ;
+  a bf:Local
+    {| sh:sourceRule rule:oclc-number-001 |} ;
+  rdf:value "50932604"
+    {| sh:sourceRule rule:oclc-number-001 |} .
+
+<work/549UMUL6>
+  bf:identifiedBy <work/549UMUL6/oclc>
+    {| prov:wasDerivedFrom <marc/book/549UMUL6/3> |}
+    {| sh:sourceRule rule:oclc-number-001 |} ;
+  foaf:isPrimaryTopicOf <https://www.worldcat.org/oclc/50932604>
+    {| prov:wasDerivedFrom <marc/book/549UMUL6/3> |}
+    {| sh:sourceRule rule:worldcat-page |} .
+
+<work/AAZM5Y3X/identifier>
+  bf:source wd:Q33057
+    {| sh:sourceRule rule:isbn-zotero |} ;
+  a bf:Identifier
+    {| sh:sourceRule rule:isbn-zotero |} ;
+  rdf:value "0714842850 (v. 1)"
+    {| sh:sourceRule rule:isbn-zotero |} .
+
+<work/AAZM5Y3X>
+  bf:identifiedBy <work/AAZM5Y3X/identifier>
+    {| prov:wasDerivedFrom <table/reference-works/143> |}
+    {| sh:sourceRule rule:isbn-zotero |} .
+
+<work/C4A66D77/oclc>
+  bf:source wd:Q846596
+    {| sh:sourceRule rule:oclc-number-001 |} ;
+  a bf:Local
+    {| sh:sourceRule rule:oclc-number-001 |} ;
+  rdf:value "1156933650"
+    {| sh:sourceRule rule:oclc-number-001 |} .
+
+<work/C4A66D77>
+  bf:identifiedBy <work/C4A66D77/oclc>
+    {| prov:wasDerivedFrom <marc/book/C4A66D77/2> ; prov:wasDerivedFrom <marc/book/C4A66D77/3> |}
+    {| sh:sourceRule rule:oclc-number-001 |} ;
+  foaf:isPrimaryTopicOf <https://www.worldcat.org/oclc/1156933650>
+    {| prov:wasDerivedFrom <marc/book/C4A66D77/2> ; prov:wasDerivedFrom <marc/book/C4A66D77/3> |}
+    {| sh:sourceRule rule:worldcat-page |} .
+
+<work/E8MAPXUI/identifier>
+  bf:source wd:Q33057
+    {| sh:sourceRule rule:isbn-zotero |} ;
+  a bf:Identifier
+    {| sh:sourceRule rule:isbn-zotero |} ;
+  rdf:value "0-919153-20-8 978-0-919153-20-2"
+    {| sh:sourceRule rule:isbn-zotero |} .
+
+<work/E8MAPXUI/oclc>
+  bf:source wd:Q846596
+    {| sh:sourceRule rule:oclc-number-001 |} ;
+  a bf:Local
+    {| sh:sourceRule rule:oclc-number-001 |} ;
+  rdf:value "16003933"
+    {| sh:sourceRule rule:oclc-number-001 |} .
+
+<work/E8MAPXUI>
+  bf:identifiedBy <work/E8MAPXUI/identifier>
+    {| prov:wasDerivedFrom <table/reference-works/93> |}
+    {| sh:sourceRule rule:isbn-zotero |} ;
+  bf:identifiedBy <work/E8MAPXUI/oclc>
+    {| prov:wasDerivedFrom <marc/reference/E8MAPXUI/2> |}
+    {| sh:sourceRule rule:oclc-number-001 |} ;
+  foaf:isPrimaryTopicOf <https://www.worldcat.org/oclc/16003933>
+    {| prov:wasDerivedFrom <marc/reference/E8MAPXUI/2> |}
+    {| sh:sourceRule rule:worldcat-page |} .
+
+<work/GQ2H7769/identifier>
+  bf:source wd:Q33057
+    {| sh:sourceRule rule:isbn-zotero |} ;
+  a bf:Identifier
+    {| sh:sourceRule rule:isbn-zotero |} ;
+  rdf:value "1560979151 (pbk.)"
+    {| sh:sourceRule rule:isbn-zotero |} .
+
+<work/GQ2H7769/oclc>
+  bf:source wd:Q846596
+    {| sh:sourceRule rule:oclc-number-001 |} ;
+  a bf:Local
+    {| sh:sourceRule rule:oclc-number-001 |} ;
+  rdf:value "664683793"
+    {| sh:sourceRule rule:oclc-number-001 |} .
+
+<work/GQ2H7769>
+  bf:identifiedBy <work/GQ2H7769/identifier>
+    {| prov:wasDerivedFrom <table/artists-books/1241> |}
+    {| sh:sourceRule rule:isbn-zotero |} ;
+  bf:identifiedBy <work/GQ2H7769/oclc>
+    {| prov:wasDerivedFrom <marc/book/GQ2H7769/2> ; prov:wasDerivedFrom <marc/book/GQ2H7769/3> |}
+    {| sh:sourceRule rule:oclc-number-001 |} ;
+  foaf:isPrimaryTopicOf <https://www.worldcat.org/oclc/664683793>
+    {| prov:wasDerivedFrom <marc/book/GQ2H7769/2> ; prov:wasDerivedFrom <marc/book/GQ2H7769/3> |}
+    {| sh:sourceRule rule:worldcat-page |} .
+
+<work/KTF2ERFV/oclc>
+  bf:source wd:Q846596
+    {| sh:sourceRule rule:oclc-number-035 |} ;
+  a bf:Local
+    {| sh:sourceRule rule:oclc-number-035 |} ;
+  rdf:value "46824710"
+    {| sh:sourceRule rule:oclc-number-035 |} .
+
+<work/KTF2ERFV>
+  bf:identifiedBy <work/KTF2ERFV/oclc>
+    {| prov:wasDerivedFrom <marc/book/KTF2ERFV/7> |}
+    {| sh:sourceRule rule:oclc-number-035 |} ;
+  foaf:isPrimaryTopicOf <https://www.worldcat.org/oclc/46824710>
+    {| prov:wasDerivedFrom <marc/book/KTF2ERFV/7> |}
+    {| sh:sourceRule rule:worldcat-page |} .
+
+<work/KX8JIP23/identifier>
+  bf:source wd:Q33057
+    {| sh:sourceRule rule:isbn-zotero |} ;
+  a bf:Identifier
+    {| sh:sourceRule rule:isbn-zotero |} ;
+  rdf:value "978-2-940271-04-7"
+    {| sh:sourceRule rule:isbn-zotero |} .
+
+<work/KX8JIP23/oclc>
+  bf:source wd:Q846596
+    {| sh:sourceRule rule:oclc-number-035 |} ;
+  a bf:Local
+    {| sh:sourceRule rule:oclc-number-035 |} ;
+  rdf:value "551819834"
+    {| sh:sourceRule rule:oclc-number-035 |} .
+
+<work/KX8JIP23>
+  bf:identifiedBy <work/KX8JIP23/identifier>
+    {| prov:wasDerivedFrom <table/artists-books/164> |}
+    {| sh:sourceRule rule:isbn-zotero |} ;
+  bf:identifiedBy <work/KX8JIP23/oclc>
+    {| prov:wasDerivedFrom <marc/book/KX8JIP23/11> |}
+    {| sh:sourceRule rule:oclc-number-035 |} ;
+  foaf:isPrimaryTopicOf <https://www.worldcat.org/oclc/551819834>
+    {| prov:wasDerivedFrom <marc/book/KX8JIP23/11> |}
+    {| sh:sourceRule rule:worldcat-page |} .
+
+<work/MADEUP01/oclc>
+  bf:source wd:Q846596
+    {| sh:sourceRule rule:oclc-number-001 |} ;
+  a bf:Local
+    {| sh:sourceRule rule:oclc-number-001 |} ;
+  rdf:value "123456"
+    {| sh:sourceRule rule:oclc-number-001 |} .
+
+<work/MADEUP01>
+  bf:identifiedBy <work/MADEUP01/oclc>
+    {| prov:wasDerivedFrom <marc/book/MADEUP01/2> ; prov:wasDerivedFrom <marc/book/MADEUP01/3> |}
+    {| sh:sourceRule rule:oclc-number-001 |} ;
+  foaf:isPrimaryTopicOf <https://www.worldcat.org/oclc/123456>
+    {| prov:wasDerivedFrom <marc/book/MADEUP01/2> ; prov:wasDerivedFrom <marc/book/MADEUP01/3> |}
+    {| sh:sourceRule rule:worldcat-page |} .
+
+<work/MADEUP03/oclc>
+  bf:source wd:Q846596
+    {| sh:sourceRule rule:oclc-number-035 |} ;
+  a bf:Local
+    {| sh:sourceRule rule:oclc-number-035 |} ;
+  rdf:value "222"
+    {| sh:sourceRule rule:oclc-number-035 |} .
+
+<work/MADEUP03>
+  bf:identifiedBy <work/MADEUP03/oclc>
+    {| prov:wasDerivedFrom <marc/book/MADEUP03/9> |}
+    {| sh:sourceRule rule:oclc-number-035 |} ;
+  foaf:isPrimaryTopicOf <https://www.worldcat.org/oclc/222>
+    {| prov:wasDerivedFrom <marc/book/MADEUP03/9> |}
+    {| sh:sourceRule rule:worldcat-page |} .
+
+<work/MADEUP04/oclc>
+  bf:source wd:Q846596
+    {| sh:sourceRule rule:oclc-number-035 |} ;
+  a bf:Local
+    {| sh:sourceRule rule:oclc-number-035 |} ;
+  rdf:value "999"
+    {| sh:sourceRule rule:oclc-number-035 |} .
+
+<work/MADEUP04>
+  bf:identifiedBy <work/MADEUP04/oclc>
+    {| prov:wasDerivedFrom <marc/book/MADEUP04/9> |}
+    {| sh:sourceRule rule:oclc-number-035 |} ;
+  foaf:isPrimaryTopicOf <https://www.worldcat.org/oclc/999>
+    {| prov:wasDerivedFrom <marc/book/MADEUP04/9> |}
+    {| sh:sourceRule rule:worldcat-page |} .
+
+<work/MADEUP06/oclc>
+  bf:source wd:Q846596
+    {| sh:sourceRule rule:oclc-number-001 |} ;
+  a bf:Local
+    {| sh:sourceRule rule:oclc-number-001 |} ;
+  rdf:value "666"
+    {| sh:sourceRule rule:oclc-number-001 |} .
+
+<work/MADEUP06>
+  bf:identifiedBy <work/MADEUP06/oclc>
+    {| prov:wasDerivedFrom <marc/reference/MADEUP06/2> |}
+    {| sh:sourceRule rule:oclc-number-001 |} ;
+  foaf:isPrimaryTopicOf <https://www.worldcat.org/oclc/666>
+    {| prov:wasDerivedFrom <marc/reference/MADEUP06/2> |}
+    {| sh:sourceRule rule:worldcat-page |} .
+
+<work/UPDTSD36/oclc>
+  bf:source wd:Q846596
+    {| sh:sourceRule rule:oclc-number-035 |} ;
+  a bf:Local
+    {| sh:sourceRule rule:oclc-number-035 |} ;
+  rdf:value "1124918554"
+    {| sh:sourceRule rule:oclc-number-035 |} .
+
+<work/UPDTSD36>
+  bf:identifiedBy <work/UPDTSD36/oclc>
+    {| prov:wasDerivedFrom <marc/reference/UPDTSD36/8> |}
+    {| sh:sourceRule rule:oclc-number-035 |} ;
+  foaf:isPrimaryTopicOf <https://www.worldcat.org/oclc/1124918554>
+    {| prov:wasDerivedFrom <marc/reference/UPDTSD36/8> |}
+    {| sh:sourceRule rule:worldcat-page |} .

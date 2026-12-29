@@ -187,21 +187,22 @@ change, checked against the W3C tests. The rule bodies are ordinary SPARQL
 
 ## Where things stand
 
-Steps 1 to 3 are done, and the [review](#when-to-stop-and-reconsider) is next. They
-are six stacked PRs awaiting review:
+Steps 1 to 4 are done. They are seven stacked PRs awaiting review:
 [#284](https://github.com/dkglab/artists-books/pull/284) has the runner,
 [#285](https://github.com/dkglab/artists-books/pull/285) the foundation,
 [#286](https://github.com/dkglab/artists-books/pull/286) the first two rule sets,
 `rules/contributions.ttl` and `rules/agents.ttl`,
 [#287](https://github.com/dkglab/artists-books/pull/287) records in `agents.csv` how
 each agent was chosen, [#288](https://github.com/dkglab/artists-books/pull/288) has
-`rules/related-works.ttl`, and [#290](https://github.com/dkglab/artists-books/pull/290)
-checks that every record is for a listed work. [`rules/README.md`](rules/README.md) says how to add another
+`rules/related-works.ttl`, [#290](https://github.com/dkglab/artists-books/pull/290)
+checks that every record is for a listed work, and the PR for step 4 has
+`rules/identifiers.ttl`. [`rules/README.md`](rules/README.md) says how to add another
 rule set.
 
-The rules give the same 62,275 contribution, role and agent triples, and the same
-3,405 about related works, as the queries they replace. `artists-books.rq` is 484
-lines shorter than on `main`, and `reference-works.rq` 135.
+The rules give the same triples as the queries they replace: 62,275 for contributions,
+roles and agents, 3,405 for related works and 29,134 for identifiers. `artists-books.rq`
+is 582 lines shorter than on `main`, and `reference-works.rq` 283. That query now reads
+no MARC.
 
 ## How each step is checked
 
@@ -307,10 +308,17 @@ self-contained query until the pattern is settled.
 
 ### 4. Identifiers
 
-- [ ] Port the OCLC number, WorldCat link and ISBN for both tracks. This merges
+- [x] Port the OCLC number, WorldCat link and ISBN for both tracks. This merges
       the two SPARQL copies of the OCLC rule.
-- [ ] Decide whether `marc_oclc.py` should read the result instead of repeating
-      the rule.
+- [x] Decide whether `marc_oclc.py` should read the result instead of repeating
+      the rule. No. Its `record_id()` asks whether a 001 is an OCLC number at all, which
+      the graph says only in its provenance, so part of the rule would stay in Python
+      anyway, and the review sheets would need a built graph. Instead, the build fails
+      if the two disagree on any record (`check_oclc.py`, 1 s).
+- [x] Copy `artists-books.csv` and `reference-works.csv` to the source graph, for the
+      ISBNs. Steps 5, 6, 9 and 10 need them too.
+- [x] Let `make fixture` leave out the tables that no rule in the set names, as it does
+      fields. Otherwise every fixture would get rows from those two lists.
 
 ### 5. Titles
 
@@ -376,6 +384,10 @@ self-contained query until the pattern is settled.
   at step 7 (and for 546 at step 6), and list them in the PR.
 - **Repeated `$0` and `$1`** are common in 7xx fields, but not in those that name a
   related work: none has two of either.
+- **Annotations are slow to look up from one end.** `<<( ?work ?p ?o )>>` with an unbound
+  `?work` makes Jena go through every annotation. `rule:worldcat-page` took 19 s that way,
+  and 0.1 s after its pattern named the work first. The time grows with the provenance,
+  so check the runner's time for each rule.
 - **Rule sets see each other.** They all run in one graph, so a rule can pick up what
   another file's rules gave in an earlier layer. A fixture runs one set by itself and
   can't show this. The whole-dataset diff can.
@@ -406,13 +418,14 @@ on, so treat them as approximate.
 |---|---|---|---|
 | `artists-books.rq` | 84 s | `marc.rq` | 41–50 s |
 | `publications.rq` | 59 s | Check of the MARC copy | 10 s |
-| `reference-works.rq` | 4 s | `tables.rq` (three tables) | 4 s |
+| `reference-works.rq` | 4 s | `tables.rq` (five tables) | 5 s |
 | | | Runner: load the source graph | 8–9 s |
 | | | Runner: contributions and agents | 1.5 s |
 | | | Runner: related works | 1.3 s |
+| | | Runner: identifiers | 0.7 s |
 | | | Runner: write the graph and the provenance | 3 s |
 
-- **The end state should be faster**, but only the rules of steps 2 and 3 have been
+- **The end state should be faster**, but only the rules of steps 2 to 4 have been
   timed.
 - **Builds are slower partway through.** Until steps 9 and 10, a full build runs
   the old queries and the new stages.

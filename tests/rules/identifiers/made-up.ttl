@@ -1,0 +1,62 @@
+@base <https://dkglab.github.io/ns/artists-books/> .
+@prefix m: <https://dkglab.github.io/ns/artists-books/marc#> .
+
+# Records that we don't have, but that a library could send. They are made up, and
+# this file is written by hand: `make fixture` doesn't touch it.
+
+# A 001 with no prefix is an OCLC number if the 003 says so, spaces or not.
+<marc/book/MADEUP01> m:track "book" ; m:key "MADEUP01" ;
+  m:field <marc/book/MADEUP01/2>, <marc/book/MADEUP01/3> .
+<marc/book/MADEUP01/2> m:tag "001" ; m:position 2 ; m:value " 00123456 " .
+<marc/book/MADEUP01/3> m:tag "003" ; m:position 3 ; m:value "OCoLC " .
+
+# A short one with another library's 003 is not, and there is no 035.
+<marc/book/MADEUP02> m:track "book" ; m:key "MADEUP02" ;
+  m:field <marc/book/MADEUP02/2>, <marc/book/MADEUP02/3> .
+<marc/book/MADEUP02/2> m:tag "001" ; m:position 2 ; m:value "123456" .
+<marc/book/MADEUP02/3> m:tag "003" ; m:position 3 ; m:value "DLC" .
+
+# A 001 of 11 digits is not, even with a prefix, so the 035 gives the number: its
+# first $a, not its second, nor the $z, which is a cancelled number.
+<marc/book/MADEUP03> m:track "book" ; m:key "MADEUP03" ;
+  m:field <marc/book/MADEUP03/2>, <marc/book/MADEUP03/9> .
+<marc/book/MADEUP03/2> m:tag "001" ; m:position 2 ; m:value "ocn12345678901" .
+<marc/book/MADEUP03/9> m:tag "035" ; m:ind1 " " ; m:ind2 " " ; m:position 9 ;
+  m:subfield <marc/book/MADEUP03/9/1>, <marc/book/MADEUP03/9/2>, <marc/book/MADEUP03/9/3> .
+<marc/book/MADEUP03/9/1> m:code "z" ; m:position 1 ; m:value "(OCoLC)111" .
+<marc/book/MADEUP03/9/2> m:code "a" ; m:position 2 ; m:value " (OCoLC)ocm00000222 " .
+<marc/book/MADEUP03/9/3> m:code "a" ; m:position 3 ; m:value "(OCoLC)333" .
+
+# Field 9 is before field 10. Field 8 has no number, and field 7 is not OCLC's.
+<marc/book/MADEUP04> m:track "book" ; m:key "MADEUP04" ;
+  m:field <marc/book/MADEUP04/7>, <marc/book/MADEUP04/8>, <marc/book/MADEUP04/9>,
+          <marc/book/MADEUP04/10> .
+<marc/book/MADEUP04/7> m:tag "035" ; m:ind1 " " ; m:ind2 " " ; m:position 7 ;
+  m:subfield <marc/book/MADEUP04/7/1> .
+<marc/book/MADEUP04/7/1> m:code "a" ; m:position 1 ; m:value "(DE-599)777" .
+<marc/book/MADEUP04/8> m:tag "035" ; m:ind1 " " ; m:ind2 " " ; m:position 8 ;
+  m:subfield <marc/book/MADEUP04/8/1> .
+<marc/book/MADEUP04/8/1> m:code "a" ; m:position 1 ; m:value "(OCoLC)" .
+<marc/book/MADEUP04/9> m:tag "035" ; m:ind1 " " ; m:ind2 " " ; m:position 9 ;
+  m:subfield <marc/book/MADEUP04/9/1> .
+<marc/book/MADEUP04/9/1> m:code "a" ; m:position 1 ; m:value "(OCoLC)999" .
+<marc/book/MADEUP04/10> m:tag "035" ; m:ind1 " " ; m:ind2 " " ; m:position 10 ;
+  m:subfield <marc/book/MADEUP04/10/1> .
+<marc/book/MADEUP04/10/1> m:code "a" ; m:position 1 ; m:value "(OCoLC)1010" .
+
+# The first 035 has too many digits, and the second is not the record's own, so
+# there is no number. A 001 of zeros is no number either.
+<marc/book/MADEUP05> m:track "book" ; m:key "MADEUP05" ;
+  m:field <marc/book/MADEUP05/2>, <marc/book/MADEUP05/8>, <marc/book/MADEUP05/9> .
+<marc/book/MADEUP05/2> m:tag "001" ; m:position 2 ; m:value "ocm00000000" .
+<marc/book/MADEUP05/8> m:tag "035" ; m:ind1 " " ; m:ind2 " " ; m:position 8 ;
+  m:subfield <marc/book/MADEUP05/8/1> .
+<marc/book/MADEUP05/8/1> m:code "a" ; m:position 1 ; m:value "(OCoLC)12345678901" .
+<marc/book/MADEUP05/9> m:tag "035" ; m:ind1 " " ; m:ind2 " " ; m:position 9 ;
+  m:subfield <marc/book/MADEUP05/9/1> .
+<marc/book/MADEUP05/9/1> m:code "a" ; m:position 1 ; m:value "(OCoLC)555" .
+
+# A prefix in capitals.
+<marc/reference/MADEUP06> m:track "reference" ; m:key "MADEUP06" ;
+  m:field <marc/reference/MADEUP06/2> .
+<marc/reference/MADEUP06/2> m:tag "001" ; m:position 2 ; m:value "OCM00000666" .

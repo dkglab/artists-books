@@ -3,7 +3,7 @@
 
     python3 tools/staged-build/check_works.py graph/source/marc.nt
 
-The rules take their works from the records and from agents.csv, and don't look at
+Most rules take their works from the records and from agents.csv, and don't look at
 sources/artists-books.csv or sources/reference-works.csv, which say what the works
 are. When the dedup merges two works, one key leaves its list, but its record and its
 rows stay. The rules would then give credits and related works to a work that no

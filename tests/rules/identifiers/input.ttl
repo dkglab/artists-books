@@ -1,0 +1,587 @@
+@base <https://dkglab.github.io/ns/artists-books/> .
+@prefix ab: <https://dkglab.github.io/ns/artists-books/> .
+@prefix bf: <http://id.loc.gov/ontologies/bibframe/> .
+@prefix bflc: <http://id.loc.gov/ontologies/bflc/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix m: <https://dkglab.github.io/ns/artists-books/marc#> .
+@prefix madsrdf: <http://www.loc.gov/mads/rdf/v1#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rule: <https://dkglab.github.io/ns/artists-books/rule/> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix t: <https://dkglab.github.io/ns/artists-books/table#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix xyz: <http://sparql.xyz/facade-x/data/> .
+
+<marc/book/24YJ4MQA/2>
+  m:position 2 ;
+  m:tag "001" ;
+  m:value "ocm00688469" .
+
+<marc/book/24YJ4MQA>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/24YJ4MQA.xml> ;
+  m:field <marc/book/24YJ4MQA/2> ;
+  m:key "24YJ4MQA" ;
+  m:track "book" .
+
+<marc/book/45I3WRNX/2>
+  m:position 2 ;
+  m:tag "001" ;
+  m:value "1483872653" .
+
+<marc/book/45I3WRNX/3>
+  m:position 3 ;
+  m:tag "003" ;
+  m:value "DE-627" .
+
+<marc/book/45I3WRNX/7/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "(DE-627)1483872653" .
+
+<marc/book/45I3WRNX/7>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 7 ;
+  m:subfield <marc/book/45I3WRNX/7/1> ;
+  m:tag "035" .
+
+<marc/book/45I3WRNX/8/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "(DE-576)413872653" .
+
+<marc/book/45I3WRNX/8>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 8 ;
+  m:subfield <marc/book/45I3WRNX/8/1> ;
+  m:tag "035" .
+
+<marc/book/45I3WRNX/9/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "(DE-599)BSZ413872653" .
+
+<marc/book/45I3WRNX/9>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 9 ;
+  m:subfield <marc/book/45I3WRNX/9/1> ;
+  m:tag "035" .
+
+<marc/book/45I3WRNX>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/45I3WRNX.xml> ;
+  m:field <marc/book/45I3WRNX/2> ;
+  m:field <marc/book/45I3WRNX/3> ;
+  m:field <marc/book/45I3WRNX/7> ;
+  m:field <marc/book/45I3WRNX/8> ;
+  m:field <marc/book/45I3WRNX/9> ;
+  m:key "45I3WRNX" ;
+  m:track "book" .
+
+<marc/book/87RP9B5V>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/87RP9B5V.xml> ;
+  m:key "87RP9B5V" ;
+  m:track "book" .
+
+<marc/book/544GIHMN/2>
+  m:position 2 ;
+  m:tag "001" ;
+  m:value "on1008126584" .
+
+<marc/book/544GIHMN/6/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "(OCoLC)1008126584" .
+
+<marc/book/544GIHMN/6>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 6 ;
+  m:subfield <marc/book/544GIHMN/6/1> ;
+  m:tag "035" .
+
+<marc/book/544GIHMN>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/544GIHMN.xml> ;
+  m:field <marc/book/544GIHMN/2> ;
+  m:field <marc/book/544GIHMN/6> ;
+  m:key "544GIHMN" ;
+  m:track "book" .
+
+<marc/book/549UMUL6/2>
+  m:position 2 ;
+  m:tag "001" ;
+  m:value "a2624236" .
+
+<marc/book/549UMUL6/3>
+  m:position 3 ;
+  m:tag "001" ;
+  m:value "ocm50932604" .
+
+<marc/book/549UMUL6/4>
+  m:position 4 ;
+  m:tag "003" ;
+  m:value "SIRSI" .
+
+<marc/book/549UMUL6/9/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "(OCoLC)50932604" .
+
+<marc/book/549UMUL6/9>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 9 ;
+  m:subfield <marc/book/549UMUL6/9/1> ;
+  m:tag "035" .
+
+<marc/book/549UMUL6>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/549UMUL6.xml> ;
+  m:field <marc/book/549UMUL6/2> ;
+  m:field <marc/book/549UMUL6/3> ;
+  m:field <marc/book/549UMUL6/4> ;
+  m:field <marc/book/549UMUL6/9> ;
+  m:key "549UMUL6" ;
+  m:track "book" .
+
+<marc/book/C4A66D77/2>
+  m:position 2 ;
+  m:tag "001" ;
+  m:value "on1156933650" .
+
+<marc/book/C4A66D77/3>
+  m:position 3 ;
+  m:tag "003" ;
+  m:value "OCoLC" .
+
+<marc/book/C4A66D77/7/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "(OCoLC)609541378" .
+
+<marc/book/C4A66D77/7>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 7 ;
+  m:subfield <marc/book/C4A66D77/7/1> ;
+  m:tag "035" .
+
+<marc/book/C4A66D77>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/C4A66D77.xml> ;
+  m:field <marc/book/C4A66D77/2> ;
+  m:field <marc/book/C4A66D77/3> ;
+  m:field <marc/book/C4A66D77/7> ;
+  m:key "C4A66D77" ;
+  m:track "book" .
+
+<marc/book/GQ2H7769/2>
+  m:position 2 ;
+  m:tag "001" ;
+  m:value "ocn664683793wcmasp" .
+
+<marc/book/GQ2H7769/3>
+  m:position 3 ;
+  m:tag "003" ;
+  m:value "OCoLC" .
+
+<marc/book/GQ2H7769/10/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "(OCoLC)664683793" .
+
+<marc/book/GQ2H7769/10>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 10 ;
+  m:subfield <marc/book/GQ2H7769/10/1> ;
+  m:tag "035" .
+
+<marc/book/GQ2H7769>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/GQ2H7769.xml> ;
+  m:field <marc/book/GQ2H7769/10> ;
+  m:field <marc/book/GQ2H7769/2> ;
+  m:field <marc/book/GQ2H7769/3> ;
+  m:key "GQ2H7769" ;
+  m:track "book" .
+
+<marc/book/KTF2ERFV/2>
+  m:position 2 ;
+  m:tag "001" ;
+  m:value "991004516229707141" .
+
+<marc/book/KTF2ERFV/5/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "(nynyarc)b5592628-01nya_inst" .
+
+<marc/book/KTF2ERFV/5>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 5 ;
+  m:subfield <marc/book/KTF2ERFV/5/1> ;
+  m:tag "035" .
+
+<marc/book/KTF2ERFV/6/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "(NNC)notisAQP8306" .
+
+<marc/book/KTF2ERFV/6>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 6 ;
+  m:subfield <marc/book/KTF2ERFV/6/1> ;
+  m:tag "035" .
+
+<marc/book/KTF2ERFV/7/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "(OCoLC)ocm46824710" .
+
+<marc/book/KTF2ERFV/7>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 7 ;
+  m:subfield <marc/book/KTF2ERFV/7/1> ;
+  m:tag "035" .
+
+<marc/book/KTF2ERFV/8/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "(CStRLIN)NYCGAQP8306-B" .
+
+<marc/book/KTF2ERFV/8>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 8 ;
+  m:subfield <marc/book/KTF2ERFV/8/1> ;
+  m:tag "035" .
+
+<marc/book/KTF2ERFV>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/KTF2ERFV.xml> ;
+  m:field <marc/book/KTF2ERFV/2> ;
+  m:field <marc/book/KTF2ERFV/5> ;
+  m:field <marc/book/KTF2ERFV/6> ;
+  m:field <marc/book/KTF2ERFV/7> ;
+  m:field <marc/book/KTF2ERFV/8> ;
+  m:key "KTF2ERFV" ;
+  m:track "book" .
+
+<marc/book/KX8JIP23/2>
+  m:position 2 ;
+  m:tag "001" ;
+  m:value "59342820X" .
+
+<marc/book/KX8JIP23/3>
+  m:position 3 ;
+  m:tag "003" ;
+  m:value "DE-627" .
+
+<marc/book/KX8JIP23/8/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "(DE-627)59342820X" .
+
+<marc/book/KX8JIP23/8>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 8 ;
+  m:subfield <marc/book/KX8JIP23/8/1> ;
+  m:tag "035" .
+
+<marc/book/KX8JIP23/9/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "(DE-576)091908248" .
+
+<marc/book/KX8JIP23/9>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 9 ;
+  m:subfield <marc/book/KX8JIP23/9/1> ;
+  m:tag "035" .
+
+<marc/book/KX8JIP23/10/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "(DE-599)BSZ091908248" .
+
+<marc/book/KX8JIP23/10>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 10 ;
+  m:subfield <marc/book/KX8JIP23/10/1> ;
+  m:tag "035" .
+
+<marc/book/KX8JIP23/11/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "(OCoLC)551819834" .
+
+<marc/book/KX8JIP23/11>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 11 ;
+  m:subfield <marc/book/KX8JIP23/11/1> ;
+  m:tag "035" .
+
+<marc/book/KX8JIP23/12/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "(OCoLC)47692507" .
+
+<marc/book/KX8JIP23/12>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 12 ;
+  m:subfield <marc/book/KX8JIP23/12/1> ;
+  m:tag "035" .
+
+<marc/book/KX8JIP23>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/KX8JIP23.xml> ;
+  m:field <marc/book/KX8JIP23/10> ;
+  m:field <marc/book/KX8JIP23/11> ;
+  m:field <marc/book/KX8JIP23/12> ;
+  m:field <marc/book/KX8JIP23/2> ;
+  m:field <marc/book/KX8JIP23/3> ;
+  m:field <marc/book/KX8JIP23/8> ;
+  m:field <marc/book/KX8JIP23/9> ;
+  m:key "KX8JIP23" ;
+  m:track "book" .
+
+<marc/reference/E8MAPXUI/2>
+  m:position 2 ;
+  m:tag "001" ;
+  m:value "ocm16003933" .
+
+<marc/reference/E8MAPXUI>
+  prov:wasDerivedFrom <file/sources/marc/reference-works-marc/E8MAPXUI.xml> ;
+  m:field <marc/reference/E8MAPXUI/2> ;
+  m:key "E8MAPXUI" ;
+  m:track "reference" .
+
+<marc/reference/UPDTSD36/2>
+  m:position 2 ;
+  m:tag "001" ;
+  m:value "v68dn4wrsxf7q7d3" .
+
+<marc/reference/UPDTSD36/3>
+  m:position 3 ;
+  m:tag "003" ;
+  m:value "SE-LIBR" .
+
+<marc/reference/UPDTSD36/8/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "(OCoLC)on1124918554" .
+
+<marc/reference/UPDTSD36/8>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 8 ;
+  m:subfield <marc/reference/UPDTSD36/8/1> ;
+  m:tag "035" .
+
+<marc/reference/UPDTSD36>
+  prov:wasDerivedFrom <file/sources/marc/reference-works-marc/UPDTSD36.xml> ;
+  m:field <marc/reference/UPDTSD36/2> ;
+  m:field <marc/reference/UPDTSD36/3> ;
+  m:field <marc/reference/UPDTSD36/8> ;
+  m:key "UPDTSD36" ;
+  m:track "reference" .
+
+<table/artists-books/164>
+  xyz:ISBN "978-2-940271-04-7" ;
+  xyz:canonicalKey "KX8JIP23" ;
+  xyz:canonicalLib "3" ;
+  xyz:creators "Allen Ruppersberg; Liam Gillick; Christophe Cherix" ;
+  xyz:date "2000-00-00 2000" ;
+  xyz:extra "OCLC: 717310746" ;
+  xyz:language "English" ;
+  xyz:place "Chatou; Geneva" ;
+  xyz:publisher "Centre national de l'estampe et de l'art imprimé ; JRP" ;
+  xyz:sourceKeys "3:KX8JIP23; 2:FQDS5ENX" ;
+  xyz:title "23, 24 & 25 pieces" ;
+  xyz:url "http://www.worldcat.org/oclc/717310746" ;
+  a t:ArtistsBook ;
+  prov:wasDerivedFrom <file/sources/artists-books.csv> ;
+  t:position 164 .
+
+<table/artists-books/246>
+  xyz:ISBN "0949004073 : £8.50; 9780949004079 : £8.50" ;
+  xyz:canonicalKey "5IK8NUM7" ;
+  xyz:canonicalLib "3" ;
+  xyz:creators "David Blamey" ;
+  xyz:date "1991-00-00 1991" ;
+  xyz:extra "1 v." ;
+  xyz:publisher "Billionth" ;
+  xyz:sourceKeys "3:5IK8NUM7; 2:PCRFHQPT" ;
+  xyz:title "7 day Kathmandu" ;
+  a t:ArtistsBook ;
+  prov:wasDerivedFrom <file/sources/artists-books.csv> ;
+  t:position 246 .
+
+<table/artists-books/1241>
+  xyz:ISBN "1560979151 (pbk.)" ;
+  xyz:canonicalKey "GQ2H7769" ;
+  xyz:canonicalLib "3" ;
+  xyz:creators "Dash Shaw" ;
+  xyz:date "2008-00-00 2008" ;
+  xyz:place "Brooklyn NY" ;
+  xyz:publisher "Picture Box, Inc." ;
+  xyz:sourceKeys "3:GQ2H7769; 2:FWRG3HIR" ;
+  xyz:title "Bottomless / Dash Shaw." ;
+  a t:ArtistsBook ;
+  prov:wasDerivedFrom <file/sources/artists-books.csv> ;
+  t:position 1241 .
+
+<table/artists-books/1258>
+  xyz:canonicalKey "549UMUL6" ;
+  xyz:canonicalLib "3" ;
+  xyz:creators "Braco Dimitrijevic" ;
+  xyz:date "1976-00-00 1976" ;
+  xyz:numPages "[32]" ;
+  xyz:publisher "Tübingen : Edition Dacić" ;
+  xyz:sourceKeys "3:549UMUL6; 2:FNDB7D2H" ;
+  xyz:title "Braco Dimitrijevic : tractatus post historicus" ;
+  a t:ArtistsBook ;
+  prov:wasDerivedFrom <file/sources/artists-books.csv> ;
+  t:position 1258 .
+
+<table/artists-books/2338>
+  xyz:canonicalKey "24YJ4MQA" ;
+  xyz:canonicalLib "3" ;
+  xyz:creators "Edward Ruscha" ;
+  xyz:date "1966-00-00 1966" ;
+  xyz:held "true" ;
+  xyz:place "[Los Angeles, Calif.]" ;
+  xyz:publisher "[Privately printed by the artist]" ;
+  xyz:sourceKeys "3:24YJ4MQA; 2:3DP2C9TK; 1:HHZ4J3GZ" ;
+  xyz:title "Every building on the Sunset Strip." ;
+  xyz:url "http://www.worldcat.org/oclc/1089399386" ;
+  a t:ArtistsBook ;
+  prov:wasDerivedFrom <file/sources/artists-books.csv> ;
+  t:position 2338 .
+
+<table/artists-books/3340>
+  xyz:canonicalKey "544GIHMN" ;
+  xyz:canonicalLib "3" ;
+  xyz:creators "Berwyn Hung" ;
+  xyz:date "1996-00-00 1996" ;
+  xyz:held "true" ;
+  xyz:place "Atlanta, GA" ;
+  xyz:publisher "Book Press?/Nexus Press" ;
+  xyz:sourceKeys "3:544GIHMN; 2:V5TWB6D9; 1:ADFY3ARQ" ;
+  xyz:title "Inside a box" ;
+  a t:ArtistsBook ;
+  prov:wasDerivedFrom <file/sources/artists-books.csv> ;
+  t:position 3340 .
+
+<table/artists-books/4772>
+  xyz:canonicalKey "87RP9B5V" ;
+  xyz:canonicalLib "3" ;
+  xyz:creators "Mauro Altamura" ;
+  xyz:date "1978-00-00 1978" ;
+  xyz:numPages "12" ;
+  xyz:place "Rochester, NY" ;
+  xyz:publisher "Visual Studies Workshop" ;
+  xyz:sourceKeys "3:87RP9B5V; 2:ISWT5Z2A" ;
+  xyz:title "Opening Day" ;
+  xyz:url "[no worldcat record found-- 9/15/21]" ;
+  a t:ArtistsBook ;
+  prov:wasDerivedFrom <file/sources/artists-books.csv> ;
+  t:position 4772 .
+
+<table/artists-books/4884>
+  xyz:canonicalKey "KTF2ERFV" ;
+  xyz:canonicalLib "3" ;
+  xyz:creators "Sandy Sykes" ;
+  xyz:date "2000-00-00 2000" ;
+  xyz:language "English" ;
+  xyz:place "London" ;
+  xyz:publisher "Marty Apple Graphics" ;
+  xyz:sourceKeys "3:KTF2ERFV; 2:UWU2QPDA" ;
+  xyz:title "Paradise is always where you've been" ;
+  xyz:url "http://www.worldcat.org/oclc/46824710" ;
+  a t:ArtistsBook ;
+  prov:wasDerivedFrom <file/sources/artists-books.csv> ;
+  t:position 4884 .
+
+<table/artists-books/5716>
+  xyz:canonicalKey "45I3WRNX" ;
+  xyz:canonicalLib "3" ;
+  xyz:creators "Barbara Tetenbaum; Triangular Press" ;
+  xyz:date "1980-00-00 1980" ;
+  xyz:extra "OCLC: 53048392" ;
+  xyz:language "English" ;
+  xyz:place "Madison, WI." ;
+  xyz:publisher "Triangular Press" ;
+  xyz:sourceKeys "3:45I3WRNX; 2:KSP2WNMD" ;
+  xyz:title "Sequential picture plane" ;
+  xyz:url "http://www.worldcat.org/oclc/53048392" ;
+  a t:ArtistsBook ;
+  prov:wasDerivedFrom <file/sources/artists-books.csv> ;
+  t:position 5716 .
+
+<table/artists-books/6675>
+  xyz:canonicalKey "C4A66D77" ;
+  xyz:canonicalLib "3" ;
+  xyz:creators "Alec Soth" ;
+  xyz:date "2010-00-00 2010" ;
+  xyz:held "true" ;
+  xyz:place "Minneapolis, Minn." ;
+  xyz:publisher "[Walker Art Center]" ;
+  xyz:sourceKeys "3:C4A66D77; 2:928U6TT6; 1:XEL9V72U" ;
+  xyz:title "The loneliest man in Missouri." ;
+  a t:ArtistsBook ;
+  prov:wasDerivedFrom <file/sources/artists-books.csv> ;
+  t:position 6675 .
+
+<table/reference-works/21>
+  xyz:canonicalKey "UPDTSD36" ;
+  xyz:canonicalLib "3" ;
+  xyz:date "1976-00-00 1976-1977" ;
+  xyz:language "English" ;
+  xyz:place "New York, N.Y." ;
+  xyz:publisher "Art-Rite Pub. Co." ;
+  xyz:sourceKeys "3:UPDTSD36; 2:4GXX78UJ" ;
+  xyz:title "Art-rite." ;
+  a t:ReferenceWork ;
+  prov:wasDerivedFrom <file/sources/reference-works.csv> ;
+  t:position 21 .
+
+<table/reference-works/93>
+  xyz:ISBN "0-919153-20-8 978-0-919153-20-2" ;
+  xyz:canonicalKey "E8MAPXUI" ;
+  xyz:canonicalLib "3" ;
+  xyz:creators "Nancy Tousley; Felipe Ehrenberg; Sally Alatalo; Art Gallery of Hamilton (Ont.)" ;
+  xyz:date "1990-00-00 1990" ;
+  xyz:language "English" ;
+  xyz:place "Hamilton, Ont." ;
+  xyz:publisher "Art Gallery of Hamilton" ;
+  xyz:shortTitle "Learn to read art" ;
+  xyz:sourceKeys "3:E8MAPXUI; 2:AMPPPQ8N" ;
+  xyz:title "Learn to read art: artists' books" ;
+  a t:ReferenceWork ;
+  prov:wasDerivedFrom <file/sources/reference-works.csv> ;
+  t:position 93 .
+
+<table/reference-works/143>
+  xyz:ISBN "0714842850 (v. 1)" ;
+  xyz:canonicalKey "AAZM5Y3X" ;
+  xyz:canonicalLib "3" ;
+  xyz:creators "Martin Parr; Gerry Badger" ;
+  xyz:date "2004-00-00 2004" ;
+  xyz:place "London ;New York" ;
+  xyz:publisher "Phaidon" ;
+  xyz:shortTitle "The photobook" ;
+  xyz:sourceKeys "3:AAZM5Y3X; 2:MSUXR5BU" ;
+  xyz:title "The photobook : a history" ;
+  a t:ReferenceWork ;
+  prov:wasDerivedFrom <file/sources/reference-works.csv> ;
+  t:position 143 .

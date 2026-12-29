@@ -40,7 +40,7 @@ import xml.etree.ElementTree as ET
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SOURCES = os.path.dirname(HERE)
-# the one copy of the construct queries' OCLC rule (#222) outside SPARQL
+# the one copy of the OCLC rules (#222) outside rules/identifiers.ttl
 sys.path.insert(0, os.path.join(os.path.dirname(SOURCES), "tools", "fuzzy-match"))
 from marc_oclc import oclc_number  # noqa: E402
 NS = {"m": "http://www.loc.gov/MARC21/slim"}
