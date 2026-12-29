@@ -194,8 +194,9 @@ are five stacked PRs awaiting review:
 [#286](https://github.com/dkglab/artists-books/pull/286) the first two rule sets,
 `rules/contributions.ttl` and `rules/agents.ttl`,
 [#287](https://github.com/dkglab/artists-books/pull/287) records in `agents.csv` how
-each agent was chosen, and the last one has `rules/related-works.ttl`.
-[`rules/README.md`](rules/README.md) says how to add another rule set.
+each agent was chosen, and [#288](https://github.com/dkglab/artists-books/pull/288) has
+`rules/related-works.ttl`. [`rules/README.md`](rules/README.md) says how to add another
+rule set.
 
 The rules give the same 62,275 contribution, role and agent triples, and the same
 3,405 about related works, as the queries they replace. `artists-books.rq` is 484
