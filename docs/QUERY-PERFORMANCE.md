@@ -1,9 +1,11 @@
-# Query performance — avoiding blowup in the construct step
+# Query performance — avoiding blowup when reading the sources
 
 Notes on keeping the SPARQL-Anything queries fast. Most were learned on
-`queries/artists-books.rq` and `queries/reference-works.rq`, which the rules have since
-replaced ([`PLAN.md`](../PLAN.md)). `queries/publications.rq` and `queries/marc.rq` still
-read the records.
+`queries/artists-books.rq`, `queries/reference-works.rq` and `queries/publications.rq`,
+which the rules have since replaced ([`PLAN.md`](../PLAN.md)). They still matter to
+`queries/marc.rq`, which copies the records for the rules, and to the miners in
+`sources/construction/` and `sources/subjects/`. The rules have traps of their own: see
+[`rules/README.md`](../rules/README.md).
 
 These queries read the source CSVs and the per-record MARC directories (#81)
 through SPARQL-Anything's Facade-X. That is the one place in the pipeline where
@@ -75,7 +77,7 @@ Run the query with `-e` (ARQ explain). The plan prints to stderr before
 execution, so you see it immediately even when the run itself is slow:
 
 ```sh
-java -jar tools/sparql-anything/sparql-anything.jar -e -q queries/publications.rq > /dev/null 2> explain.txt
+java -jar tools/sparql-anything/sparql-anything.jar -e -q queries/marc.rq > /dev/null 2> explain.txt
 ```
 
 In `explain.txt`, look at the `ALGEBRA` block and the `Reorder/generic` lines:
@@ -207,7 +209,8 @@ N-Triples. Only the number of rows reaching the `OPTIONAL`s changed.
 only in order. A 260/264 like `$a Ostfildern : $b Hatje Cantz ; $a Edmonton :
 $b Art Gallery of Alberta` pairs each `$b` publisher with the `$a` place
 before it (#21, #196). The position is the number in the slot predicate
-(`rdf:_3` → 3). Read it like this:
+(`rdf:_3` → 3). `marc.rq` copies it as `m:position`, so a rule only has to compare two
+numbers, as `rule:publication-marc` does. In a query over the XML, read it like this:
 
 ```sparql
 SERVICE <x-sparql-anything:> {           # the per-record read
@@ -251,12 +254,10 @@ one record's few hundred triples, and these all work there:
 - a sub-`SELECT` with `COUNT`/`SAMPLE` and `GROUP BY`, evaluated per record;
 - nested `FILTER NOT EXISTS` / `EXISTS` over the same field's other subfields.
 
-`queries/publications.rq` (#196) uses all three to number the place/publisher
-groups of every 260/264. A subfield starts a group unless an earlier subfield
-of its field continues it, and its group number is the count of starts at or
-before it. The test runs twice (once per subfield, and once to count the
-record's groups), and the whole query went from **30 s to 47 s**. The
-self-joins never leave the record.
+`queries/publications.rq` (#196) used all three to number the place/publisher
+groups of every 260/264, before `rule:publication-marc` did. The test ran twice (once per
+subfield, and once to count the record's groups), and the whole query went from **30 s to
+47 s**. The self-joins never left the record. The rule takes about 1 s, over the copy.
 
 To concatenate in position order, project the position out of the `SERVICE`,
 wrap the read in `{ SELECT * WHERE { SERVICE … } ORDER BY ?pos }`, and
@@ -287,10 +288,10 @@ SERVICE <x-sparql-anything:> {
 }
 ```
 
-`queries/publications.rq` (#21) runs one query over both tracks this way: an
-inline track table, with each track's CSV read and MARC folder listing nested
-inside it, and the per-record read nested one level further. The whole query
-takes 28 s over 7,920 + 155 rows and 5,716 + 153 records.
+`queries/marc.rq` reads both tracks this way: an inline track table, with each track's
+MARC folder listing nested inside it, and the per-record read nested one level further.
+`queries/tables.rq` takes its table list from a file, which the Makefile names
+(`-v tables=queries/tables.csv`), and nests the read of each table inside that.
 
 ## Reading the per-record MARC directory (#81)
 
@@ -323,7 +324,7 @@ Three gotchas:
   write `".*(Y2MQKHFR|WXYMV79K)\\.xml"`. Without the leading `.*` the regex
   matches nothing, and the query returns an empty result without complaint.
 - **Silence Log4j.** SPARQL-Anything's Log4j StatusLogger can print onto
-  stdout (first seen with the archive triplifier), corrupting the Turtle. The graph recipe passes
+  stdout (first seen with the archive triplifier), corrupting the Turtle. The recipes pass
   `-Dlog4j2.statusLoggerLevel=OFF`.
 - **A nested inner SERVICE that matches nothing still leaves the outer row.** So
   a record with (say) no `100 $a` yields a row with `?canonical_key` bound but the
@@ -331,7 +332,7 @@ Three gotchas:
   a required pattern in the same SERVICE. Guard any minted URI on `BOUND(...)` of
   the value it depends on, or a nameless/empty node leaks.
 
-## Quick checklist before committing a construct change
+## Quick checklist before committing a change to one of these queries
 
 1. Did I add any `?s ?var ?o` to walk Facade-X members? Replace with `fx:anySlot`.
    (Reading `?df ?slot ?sf` *after* `fx:anySlot` has bound both ends is fine.
@@ -346,6 +347,6 @@ Three gotchas:
 4. Does a `SERVICE` take its `fxe:location` from a variable? It must be bound
    by an enclosing `SERVICE`, not by `VALUES` or `BIND`, or the read silently
    returns nothing.
-5. `time` the rebuild (`make graph/publications.ttl`). It should take about a
-   minute. If it takes longer, run with `-e` and look for variable-predicate triples
+5. `time` the rebuild (`make graph/source/marc.nt`). It should take about a
+   minute, with its check. If it takes longer, run with `-e` and look for variable-predicate triples
    in the BGP, and at the `BGP`-execution counts for an over-fed `OPTIONAL`.

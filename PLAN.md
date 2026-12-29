@@ -52,8 +52,8 @@ sources/**/*.csv ─────────── tables.rq ─┘             
 2. **Transform.** Each concern is one Turtle file, `rules/<concern>.ttl`, holding
    a `sh:RuleSet` of small, named `sh:SPARQLRule`s. It covers both books and
    reference works.
-3. **Enrich.** Rule sets that read built graphs rather than sources.
-   `publishers.rq` and `sort-keys.rq` already work this way and become rules.
+3. **Enrich.** Rule sets that read built graphs rather than sources: the publishers and
+   the sort keys. They are in a second run of the rules.
 
 Fuseki still loads the constructed graphs into one default graph, so the web
 queries and templates don't change. Provenance goes in a separate named graph.
@@ -183,11 +183,13 @@ change, checked against the W3C tests. The rule bodies are ordinary SPARQL
   its own file.
 - **Keep the filename `graph/publications.ttl`.** `sources/publishers/mine.py`
   and `review_cases.py` read it. The publishers rule set runs separately, after
-  the `mine.py --check` gate that depends on that file.
+  the `mine.py --check` gate that depends on that file. The sort keys are in that second
+  run too, because they need the publishers' labels.
 
 ## Where things stand
 
-Steps 1 to 9 are done. They are twelve stacked PRs awaiting review:
+Steps 1 to 10 are done, which is everything but the optional step 11 and the rest of the
+documentation. They are thirteen stacked PRs awaiting review:
 [#284](https://github.com/dkglab/artists-books/pull/284) has the runner,
 [#285](https://github.com/dkglab/artists-books/pull/285) the foundation,
 [#286](https://github.com/dkglab/artists-books/pull/286) the first two rule sets,
@@ -201,18 +203,20 @@ checks that every record is for a listed work,
 [#295](https://github.com/dkglab/artists-books/pull/295) has `rules/languages.ttl`,
 [#296](https://github.com/dkglab/artists-books/pull/296) has `rules/descriptions.ttl`,
 [#298](https://github.com/dkglab/artists-books/pull/298) has `rules/construction.ttl`, `rules/subjects.ttl` and `rules/images.ttl`,
-and [#299](https://github.com/dkglab/artists-books/pull/299) has `rules/works.ttl`.
+[#299](https://github.com/dkglab/artists-books/pull/299) has `rules/works.ttl`,
+and STEP10PR has `rules/publications.ttl`, `rules/publishers.ttl` and `rules/sort-keys.ttl`.
 [`rules/README.md`](rules/README.md) says how to add another rule set.
 
 The rules give the same triples as the queries they replace: 62,275 for contributions,
 roles and agents, 3,405 for related works, 29,090 for identifiers, 48,305 for titles,
 7,997 for languages, 28,511 for descriptions, 3,290 for construction, 3,485 for subjects,
-21,996 for images and 17,607 for works, except that one book's title now has its
-parts in the right order (step 5), two books have a second language note (step 6), 67
-books have more of their physical description or summary, and 169 books' dimensions no
-longer end in "+" (both step 7). `artists-books.rq`, 1,435 lines on `main`, and
-`reference-works.rq`, 329, are gone. Of the construct queries, only `publications.rq` and
-`publishers.rq` are left.
+21,996 for images, 17,607 for works, 51,027 for publications, 24,195 for publishers
+(3,764 of them from `rules/agents.ttl`) and 40,214 for sort keys, except that one book's
+title now has its parts in the right order (step 5), two books have a second language note
+(step 6), 67 books have more of their physical description or summary, and 169 books'
+dimensions no longer end in "+" (both step 7). `artists-books.rq`, 1,435 lines on `main`,
+and `reference-works.rq`, 329, are gone, and so are the other construct queries. What is
+left in `queries/` copies the sources, or says why a person is credited.
 
 ## How each step is checked
 
@@ -423,14 +427,27 @@ self-contained query until the pattern is settled.
 
 ### 10. Publications
 
-- [ ] Port `publications.rq`, which already serves both tracks. The grouping of
-      places and publishers (#196) can use `m:position` directly.
-- [ ] Split it if that helps: MARC statement, Zotero cleanup, then the choice
-      between them, including the year guard (#193).
-- [ ] Ask `rules/works.ttl` whether a work is in the graph. `publications.rq` has the last
-      copy of the title test, which doesn't count a title set by hand (step 5).
-- [ ] Confirm that `sources/publishers/mine.py --check` still passes unchanged.
-- [ ] Turn `publishers.rq` and `sort-keys.rq` into rules.
+- [x] Port `publications.rq`, which already serves both tracks. The grouping of
+      places and publishers (#196) can use `m:position` directly. Nothing in the output
+      changes.
+- [x] Split it if that helps: MARC statement, Zotero cleanup, then the choice
+      between them, including the year guard (#193). It is 13 rules, and the choice comes
+      first: three rules give each work its publications, from its record or from Zotero, and
+      annotate them with where they came from. The others read the annotations.
+- [x] Give every publication that a record names, even one whose place and publisher are
+      only said to be unknown. The old query left out such a one if it wasn't the first. No
+      record has one, and the site skips an imprint with nothing in it.
+- [x] Leave lookaheads and `\b` out of the regular expressions. They are not in the SPARQL
+      standard, and PurRDF couldn't run them.
+- [x] Ask `rules/works.ttl` whether a work is in the graph. `publications.rq` had the last
+      copy of the title test, which didn't count a title set by hand (step 5).
+- [x] Confirm that `sources/publishers/mine.py --check` still passes unchanged.
+- [x] Turn `publishers.rq` and `sort-keys.rq` into rules, in a second run. The publishers of
+      `agents.csv` are described only in `graph/agents.ttl` now, and not a second time in
+      `graph/publishers.ttl`.
+- [x] Give the publishers' table a copy of its own. It is made from `graph/publications.ttl`,
+      so in the first run's copy it would be a cycle. `tables.rq` now takes the list of
+      tables from a CSV, which the Makefile reads too, so a table is listed once.
 
 ### 11. The other MARC readers (optional)
 
@@ -475,7 +492,13 @@ self-contained query until the pattern is settled.
   Anything then failed to find the files. `docs/QUERY-PERFORMANCE.md` says how to
   avoid it.
 - **Heap.** SPARQL Anything needed more than 2 GB for `artists-books.rq` when it read the
-  MARC. `marc.rq` runs in 3 GB, the Makefile's setting, and `publications.rq` in 2 GB.
+  MARC. `marc.rq` runs in 3 GB, the Makefile's setting.
+- **The table of publishers is made from a graph.** `mine.py` reads the names from
+  `graph/publications.ttl`, so nothing in the first run may read `publishers.csv`.
+- **A fixture can look complete and not be.** With 14 real works, chosen for their
+  oddities, and four made-up ones, the publications fixture missed 38 of 100 deliberate
+  mistakes in the rules. It took 21 more made-up works to catch them all. Break each
+  condition once, and see.
 - **Backslashes double in Turtle.** A regex written `"^\\s+"` in a `.rq` file
   becomes `"^\\\\s+"` inside `sh:construct`. Getting it wrong can fail silently, so
   the fixture tests must cover each cleanup pattern.
@@ -489,8 +512,8 @@ on, so treat them as approximate.
 | Now | Time | Staged | Time |
 |---|---|---|---|
 | `artists-books.rq` (until step 9) | 84 s | `marc.rq` | 41–50 s |
-| `publications.rq` | 59 s | Check of the MARC copy | 10 s |
-| `reference-works.rq` (until step 9) | 4 s | `tables.rq` (thirteen tables) | 8 s |
+| `publications.rq` (until step 10) | 59 s | Check of the MARC copy | 10 s |
+| `reference-works.rq` (until step 9) | 4 s | `tables.rq` (fourteen tables) | 8 s |
 | | | Runner: load the source graph | 8–9 s |
 | | | Runner: contributions and agents | 1.5 s |
 | | | Runner: related works | 1.3 s |
@@ -500,26 +523,25 @@ on, so treat them as approximate.
 | | | Runner: descriptions | 2.4 s |
 | | | Runner: construction, subjects and images | 0.3 s |
 | | | Runner: works | 0.2 s |
+| | | Runner: publications | 5 s |
 | | | Runner: write the graph and the provenance | 3 s |
+| | | `mine.py --check` | 8 s |
+| | | Runner: publishers and sort keys, with loading | 9 s |
 
-- **The end state should be faster**, but only the rules of steps 2 to 9 have been
-  timed.
-- **Builds are slower partway through.** Until step 10, a full build runs
-  `publications.rq` as well as the new stages.
+- **The graphs take as long to build as before**, about two and a half minutes from
+  nothing: 147 s for the three queries that read the MARC, and 154 s for the copies, both
+  runs and all the checks. Changing a rule is quicker, because the MARC is then not read
+  again, which saves about a minute.
 - **Editing one record rebuilds the whole MARC copy**, about a minute with its
   check, before any rule runs. If that hurts, copy records in batches.
 - **Provenance is bigger than the data.** Rule-level provenance adds two triples
-  for each one produced: 124,550 triples for contributions and agents alone. Their
-  field-level links add 40,269 more, 47 MB in all. All the constructed graphs
-  together have about 341,000 triples, so expect around 680,000 more, plus the
-  field-level links.
-- **Fuseki starts more slowly once everything has provenance.** It takes 6 s now, and
-  took no longer with provenance for the contributions and agents. With made-up
-  provenance for every triple, 674,370 more in all, it took 13 s and 2.1 GB of
-  memory instead of 0.9 GB. It starts once in each build.
-- **Disk:** about 430 MB for the MARC copy, gitignored under `graph/`. Provenance for
-  everything would add about 400 MB, because it is written twice, as N-Triples and
-  as the TriG that Fuseki loads.
+  for each one produced, and the field-level links add more: 993,753 triples in all, for
+  337,633 in the graphs.
+- **Fuseki starts more slowly now that everything has provenance.** It takes 20 s and
+  2.8 GB of memory, instead of 6 s and 0.9 GB. It starts once in each build.
+- **Disk:** about 430 MB for the MARC copy, and about 560 MB for the provenance, which is
+  written twice, as N-Triples and as the TriG that Fuseki loads. All of it is gitignored
+  under `graph/`.
 
 ## When to stop and reconsider
 

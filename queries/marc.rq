@@ -28,7 +28,8 @@ CONSTRUCT {
 }
 WHERE {
   # A variable fxe:location resolves only when an enclosing SERVICE binds it,
-  # hence an inline CSV rather than VALUES (see publications.rq).
+  # hence an inline CSV rather than VALUES: a read from a VALUES or BIND variable
+  # silently returns nothing.
   SERVICE <x-sparql-anything:> {
     fxe:properties
       fxe:content "track,dir\nbook,sources/marc/artists-books-marc/\nreference,sources/marc/reference-works-marc/" ;

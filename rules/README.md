@@ -19,6 +19,16 @@ small example.
 - `construction.ttl` says how a book is made, and what its genre is.
 - `subjects.ttl` says what a book is about.
 - `images.ttl` gives a book its images from JSTOR, and a thumbnail.
+- `publications.ttl` says who published a work, where and when.
+
+The rules run twice. The first run reads copies of the sources. The second reads the
+graphs that the first one made, with `sources/citations.ttl` and the SKOS schemes, and has
+two rule sets:
+
+- `publishers.ttl` says who the publishers named in `graph/publications.ttl` are.
+- `sort-keys.ttl` gives everything with a label a key to order it by.
+
+The other files here are not rule sets:
 
 - `prefixes.ttl` has the prefixes that every rule can use, and names the version
   of the SHACL draft that the rules follow.
@@ -26,7 +36,7 @@ small example.
 
 ```
 make source-graph      # copy the MARC and the tables to graph/source/
-make graph/agents.ttl  # run the rules (every rule set runs together)
+make graph/agents.ttl  # run the rules (every rule set of a run runs together)
 make validate          # check the rules against shape.ttl
 make test-rules        # run each fixture, in our runner and in PurRDF
 make graph-baseline    # build main's graphs, for comparison
@@ -37,9 +47,12 @@ make graph-diff        # compare all the constructed graphs with them
 
 1. Write `rules/<name>.ttl`. The Makefiles find it by themselves, and Fuseki
    loads its graph. The build fails if its rule set isn't `rule:<name>`, or if it
-   has a second one.
-2. If it needs a table, add a line to the list in `queries/tables.rq`, its file
-   to `TABLES` in the Makefile, and its class to `docs/vocab.ttl`.
+   has a second one. If it reads what other rule sets give, a later layer is usually
+   enough. It needs the second run only if something outside the rules has to come between,
+   as `mine.py` does for `publishers.ttl`, or if it reads the citations or the schemes. Then
+   add it to `ENRICHMENT` in the Makefile.
+2. If it needs a table, add a line to `queries/tables.csv` (or `queries/enrich-tables.csv`,
+   for the second run), and its class to `docs/vocab.ttl`.
 3. Pick the awkward records and run
    `make fixture NAME=<name> OF="225WX3DB 23XXDBF4 relators"`.
    This writes `tests/rules/<name>/input.ttl`, with the MARC records of those two
@@ -51,6 +64,8 @@ make graph-diff        # compare all the constructed graphs with them
    Do the same for a table without the works' keys, such as `construction-decisions`.
    For a case that no record has yet, write the fields by hand in `made-up.ttl` beside
    it, as [`related-works`](../tests/rules/related-works/made-up.ttl) does.
+   [`sort-keys`](../tests/rules/sort-keys/made-up.ttl) has nothing else, because it reads
+   only labels.
 4. Run `make test-rules UPDATE=1`, and read `expected.ttl` before committing it.
    It gives each triple with its rule and its source.
 
@@ -87,7 +102,15 @@ make graph-diff        # compare all the constructed graphs with them
   `dct:source`. `rule:book` is in layer 3 because the last titles are in layer 2.
 - **A row of `artists-books.csv` or `reference-works.csv` is a work only if it has a title.**
   A rule that starts from one asks `works.ttl`, from layer 4 on:
-  `FILTER EXISTS { ?work a ab:ArtistsBook }`.
+  `FILTER EXISTS { ?work a ab:ArtistsBook }`. If it covers both kinds, `?work ab:itemKey ?key`
+  finds the work, because only a work has a key.
+- **Decide once, and let the annotation say what was decided.** The first rules of
+  `publications.ttl` choose between a work's MARC record and Zotero, and group the places
+  and publishers. They annotate each `bf:provisionActivity` with the record and the
+  subfields, or with the row. The later rules start from those, and repeat neither test.
+- **Keep to regular expressions that every engine has.** `\b`, `(?=…)` and `(?!…)` work in
+  Jena, but are not in the SPARQL standard. Write `(^|[^\p{L}\p{N}])` for the start of a
+  word, and put it back with `$1`. Give `"i"` as an argument, not as `(?i)`.
 - **Check an IRI made from a source's text**, with `FILTER(ISIRI(IRI(?id)))`. If the
   text can't be an IRI, the main triple is dropped, but its annotation is not.
 - **Every record is for a work in its track's list.** So is every row of `agents.csv`,
@@ -120,7 +143,7 @@ Everything is under `https://dkglab.github.io/ns/artists-books/`.
 | `file/sources/relators.csv` | A file of this repository | both, and the build record |
 | `marc#`, `table#` | The terms that describe records and rows ([`vocab.ttl`](../docs/vocab.ttl)) | |
 | `rule/<name>` | A rule or a rule set | this directory |
-| `marc/tag/245`, `table/agents`, `graph/works` | What a rule reads, in its `dct:source`: a MARC field, a table, or another rule set's graph | this directory |
+| `marc/tag/245`, `table/agents`, `graph/works`, `file/sources/citations.ttl` | What a rule reads, in its `dct:source`: a MARC field, a table, another rule set's graph, or another file of RDF | this directory |
 | `annotation/<sha256>` | A rule's own statement about a triple | the rules |
 | `derivation/<sha256>` | The runner's statement of which rule gave a triple | the runner |
 | `graph/provenance`, `graph/build` | The named graphs of the provenance and the build record | the Makefile |
@@ -130,8 +153,9 @@ Everything is under `https://dkglab.github.io/ns/artists-books/`.
 
 `graph/provenance.trig` holds the annotations and derivations, and `graph/build.trig`
 the commit (if built from a git checkout), the tool versions and the digest of every
-input and output of the last run. Fuseki loads each as a named graph, so a query
-sees them only with `GRAPH`:
+input and output of the last run. Those of the second run are in
+`graph/enrich-provenance.trig` and `graph/enrich-build.trig`, in the same two named graphs.
+Fuseki loads them all, so a query sees them only with `GRAPH`:
 
 ```sparql
 PREFIX ab: <https://dkglab.github.io/ns/artists-books/>

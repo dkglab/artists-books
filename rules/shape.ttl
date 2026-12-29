@@ -23,8 +23,8 @@ rule:RuleShape a sh:NodeShape ;
     [ sh:path dct:description ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 1 ;
       sh:message "A rule needs one dct:description, saying what it does and why." ] ,
     [ sh:path dct:source ; sh:minCount 1 ; sh:nodeKind sh:IRI ;
-      sh:pattern "^https://dkglab\\.github\\.io/ns/artists-books/(marc/tag/(LDR|[0-9]{3})|table/[a-z0-9-]+|graph/[a-z0-9-]+)$" ;
-      sh:message "A rule needs a dct:source for each thing it reads: marc/tag/<tag>, table/<name> or graph/<name>." ] ,
+      sh:pattern "^https://dkglab\\.github\\.io/ns/artists-books/(marc/tag/(LDR|[0-9]{3})|table/[a-z0-9-]+|graph/[a-z0-9-]+|file/sources/[a-z0-9/-]+\\.ttl)$" ;
+      sh:message "A rule needs a dct:source for each thing it reads: marc/tag/<tag>, table/<name>, graph/<name> or file/sources/<name>.ttl." ] ,
     [ sh:path dct:references ; sh:nodeKind sh:IRI ] ,
     [ sh:path dct:modified ; sh:maxCount 1 ; sh:datatype xsd:date ] ,
     [ sh:path sh:construct ; sh:minCount 1 ; sh:maxCount 1 ] ,

@@ -1,0 +1,15 @@
+name,class,file
+agents,Agent,sources/creators/agents.csv
+relators,Relator,sources/relators.csv
+740-variant-titles,VariantTitle,sources/titles/740-variant-titles.csv
+display-titles,DisplayTitle,sources/titles/display-titles.csv
+artists-books,ArtistsBook,sources/artists-books.csv
+reference-works,ReferenceWork,sources/reference-works.csv
+languages,Language,sources/languages.csv
+construction-decisions,ConstructionDecision,sources/construction/decisions.csv
+construction-occurrences,ConstructionOccurrence,sources/construction/occurrences.csv
+subject-decisions,SubjectDecision,sources/subjects/decisions.csv
+subject-occurrences,SubjectOccurrence,sources/subjects/occurrences.csv
+artstor-ssid,ArtstorLink,sources/artstor-ssid.csv
+ssid-media,ImageFile,sources/ssid-media.csv
+date-decisions,DateDecision,sources/dates/decisions.csv

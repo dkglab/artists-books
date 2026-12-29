@@ -2,18 +2,18 @@
 """Mine every publisher credit from graph/publications.ttl (issue #197, step 1).
 
 The publisher names are read back from the publication graph rather than from
-the MARC, so they are exactly the strings queries/publications.rq emits, after
+the MARC, so they are exactly the strings rules/publications.ttl gives, after
 all of its cleanup (#194) and its MARC-or-Zotero choice (#193's year guard
 included). No cleanup is copied between SPARQL and Python. Each
 bflc:simpleAgent literal is split on ";" into its publishers: a MARC group with
-several $b is "; "-joined by publications.rq, and a few Zotero values list
+several $b is "; "-joined by rule:publisher-name-marc, and a few Zotero values list
 co-publishers the same way ("Brooklyn Museum of Art ; Pratt Institute").
 
 Writes sources/publishers/occurrences.csv, one row per publisher credit:
 
   source        book | reference: book when the work is in the artists'-book
                 list (a work in both lists is published from the item track,
-                as publications.rq does), else reference
+                as rules/publications.ttl does), else reference
   canonicalKey  the work's key
   group         the publication group (#196): 1 for .../publication, n for
                 .../publication/n

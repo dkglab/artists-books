@@ -206,8 +206,9 @@ def extract(name, wanted):
     rows = {s: [(p, o) for p, o in cells if p != f"<{AB}marc#field>" or o in rows]
             for s, cells in rows.items()}
     table_rows = defaultdict(list)
-    for s, p, o in raw("graph/source/tables.nt"):
-        table_rows[s].append((p, o))
+    for path in ("graph/source/tables.nt", "graph/source/enrich-tables.nt"):
+        for s, p, o in raw(path):
+            table_rows[s].append((p, o))
     for s, cells in table_rows.items():
         row = s.removeprefix(f"<{AB}table/").rstrip(">")
         table = row.split("/")[0]

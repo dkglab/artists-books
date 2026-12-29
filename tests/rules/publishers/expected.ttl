@@ -1,0 +1,148 @@
+@base <https://dkglab.github.io/ns/artists-books/> .
+@prefix ab: <https://dkglab.github.io/ns/artists-books/> .
+@prefix bf: <http://id.loc.gov/ontologies/bibframe/> .
+@prefix bflc: <http://id.loc.gov/ontologies/bflc/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix m: <https://dkglab.github.io/ns/artists-books/marc#> .
+@prefix madsrdf: <http://www.loc.gov/mads/rdf/v1#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rule: <https://dkglab.github.io/ns/artists-books/rule/> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix t: <https://dkglab.github.io/ns/artists-books/table#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix xyz: <http://sparql.xyz/facade-x/data/> .
+
+<http://viaf.org/viaf/129341539>
+  a bf:Agent
+    {| sh:sourceRule rule:publisher-agent |} ;
+  rdfs:label "Mystical Places Press"
+    {| sh:sourceRule rule:publisher-agent |} ;
+  ab:agentKey "no2002054090"
+    {| sh:sourceRule rule:publisher-agent |} .
+
+<http://viaf.org/viaf/147691095>
+  a bf:Agent
+    {| sh:sourceRule rule:publisher-agent |} ;
+  rdfs:label "Visual Studies Workshop"
+    {| sh:sourceRule rule:publisher-agent |} ;
+  ab:agentKey "n83192881"
+    {| sh:sourceRule rule:publisher-agent |} .
+
+<http://viaf.org/viaf/147832564>
+  a bf:Agent
+    {| sh:sourceRule rule:publisher-agent |} ;
+  rdfs:label "Edition Hansjörg Mayer"
+    {| sh:sourceRule rule:publisher-agent |} ;
+  ab:agentKey "no95003755"
+    {| sh:sourceRule rule:publisher-agent |} .
+
+wd:Q3783572
+  a bf:Agent
+    {| sh:sourceRule rule:publisher-agent |} ;
+  rdfs:label "Harvard University Art Museums"
+    {| sh:sourceRule rule:publisher-agent |} ;
+  ab:agentKey "Q3783572"
+    {| sh:sourceRule rule:publisher-agent |} .
+
+<creator/d-agostino-peter-1945>
+  a bf:Agent
+    {| sh:sourceRule rule:publisher-agent |} ;
+  rdfs:label "D'Agostino, Peter, 1945-"
+    {| sh:sourceRule rule:publisher-agent |} ;
+  ab:agentKey "d-agostino-peter-1945"
+    {| sh:sourceRule rule:publisher-agent |} .
+
+<creator/moonkosh-press>
+  a bf:Agent
+    {| sh:sourceRule rule:publisher-agent |} ;
+  rdfs:label "Moonkosh Press"
+    {| sh:sourceRule rule:publisher-agent |} ;
+  ab:agentKey "moonkosh-press"
+    {| sh:sourceRule rule:publisher-agent |} .
+
+<creator/ragpicker-press>
+  a bf:Agent
+    {| sh:sourceRule rule:publisher-agent |} ;
+  rdfs:label "Ragpicker Press"
+    {| sh:sourceRule rule:publisher-agent |} ;
+  ab:agentKey "ragpicker-press"
+    {| sh:sourceRule rule:publisher-agent |} .
+
+<publisher/hj-mayer-eaton-house-publishers>
+  a bf:Agent
+    {| sh:sourceRule rule:publisher-agent |} ;
+  rdfs:label "Hj. Mayer : Eaton House Publishers"
+    {| sh:sourceRule rule:publisher-agent |} ;
+  ab:agentKey "hj-mayer-eaton-house-publishers"
+    {| sh:sourceRule rule:publisher-agent |} .
+
+<publisher/nfs-press>
+  a bf:Agent
+    {| sh:sourceRule rule:publisher-agent |} ;
+  rdfs:label "NFS Press"
+    {| sh:sourceRule rule:publisher-agent |} ;
+  ab:agentKey "nfs-press"
+    {| sh:sourceRule rule:publisher-agent |} .
+
+<work/4T6JN287/publication>
+  bf:agent <http://viaf.org/viaf/147832564>
+    {| prov:wasDerivedFrom <table/publishers/627> |}
+    {| sh:sourceRule rule:publisher |} ;
+  bf:agent <publisher/hj-mayer-eaton-house-publishers>
+    {| prov:wasDerivedFrom <table/publishers/626> |}
+    {| sh:sourceRule rule:publisher |} .
+
+<work/22WD8W35/publication>
+  bf:agent wd:Q3783572
+    {| prov:wasDerivedFrom <table/publishers/8> |}
+    {| sh:sourceRule rule:publisher |} ;
+  ab:agentPerName "true"^^xsd:boolean
+    {| prov:wasDerivedFrom <table/publishers/8> |}
+    {| sh:sourceRule rule:publisher-per-name |} .
+
+<work/29KG6MMT/publication/2>
+  bf:agent <publisher/nfs-press>
+    {| prov:wasDerivedFrom <table/publishers/56> |}
+    {| sh:sourceRule rule:publisher |} ;
+  ab:agentPerName "true"^^xsd:boolean
+    {| prov:wasDerivedFrom <table/publishers/56> |}
+    {| sh:sourceRule rule:publisher-per-name |} .
+
+<work/29KG6MMT/publication>
+  bf:agent <creator/d-agostino-peter-1945>
+    {| prov:wasDerivedFrom <table/publishers/55> |}
+    {| sh:sourceRule rule:publisher |} ;
+  ab:agentPerName "true"^^xsd:boolean
+    {| prov:wasDerivedFrom <table/publishers/55> |}
+    {| sh:sourceRule rule:publisher-per-name |} .
+
+<work/225WX3DB/publication>
+  bf:agent <http://viaf.org/viaf/129341539>
+    {| prov:wasDerivedFrom <table/publishers/1> |}
+    {| sh:sourceRule rule:publisher |} ;
+  ab:agentPerName "true"^^xsd:boolean
+    {| prov:wasDerivedFrom <table/publishers/1> |}
+    {| sh:sourceRule rule:publisher-per-name |} .
+
+<work/284KKDNU/publication>
+  bf:agent <creator/moonkosh-press>
+    {| prov:wasDerivedFrom <table/publishers/41> |}
+    {| sh:sourceRule rule:publisher |} ;
+  bf:agent <creator/ragpicker-press>
+    {| prov:wasDerivedFrom <table/publishers/42> |}
+    {| sh:sourceRule rule:publisher |} ;
+  ab:agentPerName "true"^^xsd:boolean
+    {| prov:wasDerivedFrom <table/publishers/41> |}
+    {| prov:wasDerivedFrom <table/publishers/42> |}
+    {| sh:sourceRule rule:publisher-per-name |} .
+
+<work/ALZLVYLR/publication>
+  bf:agent <http://viaf.org/viaf/147691095>
+    {| prov:wasDerivedFrom <table/publishers/1808> |}
+    {| prov:wasDerivedFrom <table/publishers/1809> |}
+    {| sh:sourceRule rule:publisher |} .

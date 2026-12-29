@@ -7,8 +7,8 @@
 @prefix issue: <https://github.com/dkglab/artists-books/issues/> .
 
 # Which works there are: the artists' books and the reference works, and which books the
-# Sloane library holds. Everything else about them is in the other rule sets, in
-# queries/publications.rq and in sources/citations.ttl.
+# Sloane library holds. Everything else about them is in the other rule sets and in
+# sources/citations.ttl.
 #
 # The works are the rows of artists-books.csv and reference-works.csv that have a title. A
 # book's title can come from several places, so rule:book asks whether rules/titles.ttl

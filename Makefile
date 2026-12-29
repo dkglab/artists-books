@@ -11,7 +11,7 @@ include tools/jena/version.mk
 .DELETE_ON_ERROR:
 .DEFAULT_GOAL := all
 
-all: graph/publications.ttl graph/publishers.ttl graph/sort-keys.ttl web/site/index.html
+all: web/site/index.html
 
 clean:
 	rm -rf graph site .snowman web/site web/.snowman
@@ -52,59 +52,72 @@ validate: $(VOCABULARY) graph/.rules-valid | tools/jena/bin/riot
 serve: web/site/index.html | tools/snowman/snowman
 	cd web && ../tools/snowman/snowman server --port 8080
 
-graph/%.ttl: queries/%.rq | tools/sparql-anything/sparql-anything.jar
-	@mkdir -p graph
-	# -Dlog4j2.statusLoggerLevel=OFF: SPARQL-Anything's Log4j StatusLogger can
-	# print onto stdout (first seen with the per-record MARC read, #81), which
-	# would corrupt the Turtle. Silence it so only the RDF reaches $@.
-	# -Xmx3g: the JVM's default heap is a quarter of RAM, which is 2 GB on an 8 GB
-	# machine. publications.rq, which reads every MARC record, still runs in that, but a
-	# query that read most of each record ran out.
-	java -Xmx3g -Dlog4j2.statusLoggerLevel=OFF -jar tools/sparql-anything/sparql-anything.jar -q $< > $@
-
 # ---- The staged build (PLAN.md) --------------------------------------------
 #
 # 1. Copy the sources to RDF, in graph/source/.
 # 2. Run the rule sets in rules/ over the copies. Each rules/<name>.ttl builds
-#    graph/<name>.ttl, which Fuseki then loads like any other graph, and
-#    graph/provenance.trig says which rule and which field gave each triple.
+#    graph/<name>.ttl, which Fuseki then loads, and graph/provenance.trig says which
+#    rule and which field gave each triple.
+# 3. Run the rule sets in ENRICHMENT over the graphs from step 2, in the same way. Their
+#    provenance is in graph/enrich-provenance.trig.
 
 MARC_DIRS := sources/marc/artists-books-marc sources/marc/reference-works-marc
-TABLES := sources/creators/agents.csv sources/relators.csv sources/titles/740-variant-titles.csv \
-sources/titles/display-titles.csv sources/artists-books.csv sources/reference-works.csv \
-sources/languages.csv sources/construction/decisions.csv sources/construction/occurrences.csv \
-sources/subjects/decisions.csv sources/subjects/occurrences.csv \
-sources/artstor-ssid.csv sources/ssid-media.csv
+# The tables that each run of the rules reads. queries/tables.rq says how to add one.
+TABLES := $(shell tail -n +2 queries/tables.csv | cut -d, -f3)
+ENRICH_TABLES := $(shell tail -n +2 queries/enrich-tables.csv | cut -d, -f3)
 SOURCE_GRAPH := graph/source/marc.nt graph/source/tables.nt
 
-source-graph: $(SOURCE_GRAPH)
+source-graph: $(SOURCE_GRAPH) graph/source/enrich-tables.nt
 
-# The directories as well as the files: see graph/publications.ttl below.
-graph/source/marc.nt: queries/marc.rq \
-$(MARC_DIRS) $(foreach d,$(MARC_DIRS),$(wildcard $(d)/*.xml))
-
-graph/source/tables.nt: queries/tables.rq $(TABLES)
+# -Dlog4j2.statusLoggerLevel=OFF: SPARQL-Anything's Log4j StatusLogger can print onto
+# stdout (first seen with the per-record MARC read, #81), which would corrupt the copy.
+# -Xmx3g: the JVM's default heap is a quarter of RAM, which is 2 GB on an 8 GB machine. A
+# query that read most of each MARC record ran out.
+SPARQL_ANYTHING := java -Xmx3g -Dlog4j2.statusLoggerLevel=OFF \
+  -jar tools/sparql-anything/sparql-anything.jar -f NT
 
 # A copy that differs from its sources in any way fails the build.
-$(SOURCE_GRAPH): graph/source/%.nt: \
+#
+# The directories as well as the files: deleting a record (`make -C sources marc-prune`,
+# #261) leaves every remaining file's mtime alone and only drops one from the wildcard.
+# It does change the directory's. Without that, the deleted record's data would stay.
+graph/source/marc.nt: queries/marc.rq \
+$(MARC_DIRS) $(foreach d,$(MARC_DIRS),$(wildcard $(d)/*.xml)) \
 tools/staged-build/check_copy.py | tools/sparql-anything/sparql-anything.jar
 	@mkdir -p graph/source
-	java -Xmx3g -Dlog4j2.statusLoggerLevel=OFF -jar tools/sparql-anything/sparql-anything.jar \
-	  -f NT -q queries/$*.rq > $@
-	python3 tools/staged-build/check_copy.py $* $@ $(if $(filter tables,$*),$(TABLES))
+	$(SPARQL_ANYTHING) -q $< > $@
+	python3 tools/staged-build/check_copy.py marc $@
+
+graph/source/tables.nt: $(TABLES)
+graph/source/enrich-tables.nt: $(ENRICH_TABLES)
+graph/source/tables.nt graph/source/enrich-tables.nt: graph/source/%.nt: queries/%.csv \
+queries/tables.rq tools/staged-build/check_copy.py | tools/sparql-anything/sparql-anything.jar
+	@mkdir -p graph/source
+	$(SPARQL_ANYTHING) -q queries/tables.rq -v tables=$< > $@
+	python3 tools/staged-build/check_copy.py tables $@ $<
 
 RULES := $(filter-out rules/shape.ttl,$(wildcard rules/*.ttl))
 RULE_SETS := $(patsubst rules/%.ttl,%,$(filter-out rules/prefixes.ttl,$(RULES)))
-RULE_GRAPHS := $(RULE_SETS:%=graph/%.ttl)
-# Everything the run writes that Fuseki loads (see tools/fuseki/Makefile).
-RULE_OUTPUTS := $(if $(RULE_SETS),$(RULE_GRAPHS) graph/provenance.trig graph/build.trig)
+# The rule sets that read the graphs of the others, and so run after them. Any other rule
+# set is in the first run.
+ENRICHMENT := $(filter publishers sort-keys,$(RULE_SETS))
+TRANSFORM := $(filter-out $(ENRICHMENT),$(RULE_SETS))
+RULE_GRAPHS := $(TRANSFORM:%=graph/%.ttl)
+ENRICHED_GRAPHS := $(ENRICHMENT:%=graph/%.ttl)
+# Everything that each run writes and Fuseki loads (see tools/fuseki/Makefile).
+RULE_OUTPUTS := $(RULE_GRAPHS) graph/provenance.trig graph/build.trig
+ENRICH_OUTPUTS := $(ENRICHED_GRAPHS) graph/enrich-provenance.trig graph/enrich-build.trig
+
+# What the site is built from besides the graphs made here. No rule makes these.
+FROZEN := sources/citations.ttl sources/construction-methods.ttl \
+sources/subject-terms.ttl sources/image-view-types.ttl
 
 # Checked before the rules run, not only by `make validate`: the runner would
 # leave out a rule that is in no rule set, or in one that isn't named after its
 # file, with no error.
 #
-# The directory as well as the files, here and for the run: see
-# graph/publications.ttl below.
+# The directory as well as the files, here and for the run: see graph/source/marc.nt
+# above.
 graph/.rules-valid: rules $(RULES) rules/shape.ttl \
 tools/staged-build/check_rule_sets.py | tools/jena/bin/riot
 	@mkdir -p graph
@@ -147,34 +160,79 @@ tools/staged-build/check_concepts.py
 	python3 tools/staged-build/check_concepts.py
 	@touch $@
 
-# One run of the runner writes every rule set's graph. A stamp stands for the
+# $(call run-rules,RULE SETS,RDF TO READ,COPIES OF THE SOURCES,PREFIX,INPUTS) runs the rule
+# sets, and writes their graphs, graph/PREFIXprovenance.trig and graph/PREFIXbuild.trig.
+# The provenance may cite only rows and fields in the copies. INPUTS are what the build
+# record lists, along with the rules and the runner.
+#
+# The old stamp goes first: if this run failed, it would vouch for what was left. The
+# provenance goes in a named graph, so that the web queries don't see it.
+define run-rules
+@rm -f $@
+java -Xmx3g -cp '$(RUNNER):tools/jena/lib/*' Rules \
+  $(patsubst %,--rules rules/%.ttl,prefixes $(1)) $(patsubst %,--data %,$(2)) \
+  $(patsubst %,--rule-set https://dkglab.github.io/ns/artists-books/rule/%,$(1)) \
+  --out-dir graph --provenance graph/$(4)provenance.nt
+python3 tools/staged-build/check_provenance.py graph/$(4)provenance.nt \
+  --graphs $(patsubst %,graph/%.ttl,$(1)) --sources $(3)
+{ echo '<https://dkglab.github.io/ns/artists-books/graph/provenance> {'; \
+  cat graph/$(4)provenance.nt; echo '}'; } > graph/$(4)provenance.trig
+python3 tools/staged-build/build_record.py \
+  --used $(5) $(patsubst %,rules/%.ttl,prefixes $(1)) \
+    tools/shacl-rules/Rules.java tools/shacl-rules/Skolemizer.java \
+  --generated $(patsubst %,graph/%.ttl,$(1)) graph/$(4)provenance.trig > graph/$(4)build.trig
+@touch $@
+endef
+
+# What both runs depend on, besides their rules and data. The rules are checked first, but
+# a change to one set doesn't run the others again.
+RUN_TOOLS := rules rules/prefixes.ttl \
+tools/shacl-rules/Rules.java tools/shacl-rules/Skolemizer.java \
+tools/staged-build/check_provenance.py tools/staged-build/build_record.py \
+| $(RUNNER)/.built graph/.rules-valid
+
+# One run of the runner writes several graphs. A stamp stands for the
 # run, because GNU Make 3.81, macOS's, has no grouped targets.
 #
 # FORCE, when an output has been deleted since the last run, runs the rules again.
-# The old stamp goes first: if that run failed, it would vouch for what was left.
 graph/.rules-run: $(if $(filter-out $(wildcard $(RULE_OUTPUTS)),$(RULE_OUTPUTS)),FORCE) \
-$(SOURCE_GRAPH) graph/.agents-checked rules $(RULES) graph/.rules-valid \
-tools/shacl-rules/Rules.java tools/shacl-rules/Skolemizer.java \
-tools/staged-build/check_provenance.py tools/staged-build/build_record.py \
-| $(RUNNER)/.built graph/.works-checked graph/.titles-checked graph/.concepts-checked
-	@rm -f $@
-	java -Xmx3g -cp '$(RUNNER):tools/jena/lib/*' Rules \
-	  $(RULES:%=--rules %) $(SOURCE_GRAPH:%=--data %) \
-	  $(RULE_SETS:%=--rule-set https://dkglab.github.io/ns/artists-books/rule/%) \
-	  --out-dir graph --provenance graph/provenance.nt
-	python3 tools/staged-build/check_provenance.py graph/provenance.nt \
-	  --graphs $(RULE_GRAPHS) --sources $(SOURCE_GRAPH)
-	# In a named graph, so that the web queries don't see it.
-	{ echo '<https://dkglab.github.io/ns/artists-books/graph/provenance> {'; \
-	  cat graph/provenance.nt; echo '}'; } > graph/provenance.trig
-	python3 tools/staged-build/build_record.py \
-	  --used $(MARC_DIRS) $(TABLES) queries/marc.rq queries/tables.rq $(RULES) \
-	    tools/shacl-rules/Rules.java tools/shacl-rules/Skolemizer.java \
-	  --generated $(RULE_GRAPHS) graph/provenance.trig > graph/build.trig
-	@touch $@
+$(SOURCE_GRAPH) graph/.agents-checked $(TRANSFORM:%=rules/%.ttl) $(RUN_TOOLS) \
+graph/.works-checked graph/.titles-checked graph/.concepts-checked
+	$(call run-rules,$(TRANSFORM),$(SOURCE_GRAPH),$(SOURCE_GRAPH),,$(MARC_DIRS) $(TABLES) \
+	  queries/marc.rq queries/tables.rq queries/tables.csv)
 
 # The run writes these before its stamp, so make them newer than it.
 $(RULE_OUTPUTS): graph/.rules-run
+	@touch $@
+
+# The second run. publishers.csv has a copy of its own, and isn't in queries/tables.csv,
+# because it is made from graph/publications.ttl, which the first run writes.
+graph/.enrich-run: $(if $(filter-out $(wildcard $(ENRICH_OUTPUTS)),$(ENRICH_OUTPUTS)),FORCE) \
+$(RULE_GRAPHS) $(FROZEN) graph/source/enrich-tables.nt graph/.publishers-checked \
+$(ENRICHMENT:%=rules/%.ttl) $(RUN_TOOLS)
+	$(call run-rules,$(ENRICHMENT),$(RULE_GRAPHS) $(FROZEN) graph/source/enrich-tables.nt,\
+	  graph/source/enrich-tables.nt,enrich-,$(RULE_GRAPHS) $(FROZEN) $(ENRICH_TABLES) \
+	  queries/tables.rq queries/enrich-tables.csv)
+
+$(ENRICH_OUTPUTS): graph/.enrich-run
+	@touch $@
+
+# The table of publishers (#197), which sources/publishers/build.py resolves from the
+# credits mined out of graph/publications.ttl itself. It is committed and rebuilt by
+# sources/Makefile (GNU Make >= 4.3), not here. So before rules/publishers.ttl runs,
+# mine.py --check reads the publications again (~8 s), and fails if the table no longer has
+# exactly their credits, or names a creator agent as agents.csv no longer does. A stale
+# table would otherwise drop new publishers silently, or give a relabelled agent two
+# labels.
+graph/.publishers-checked: \
+sources/publishers/publishers.csv \
+sources/publishers/mine.py \
+sources/creators/agents.csv \
+sources/artists-books.csv \
+graph/publications.ttl \
+| tools/jena/bin/riot
+	@mkdir -p graph
+	python3 sources/publishers/mine.py --check
 	@touch $@
 
 # tools/fuzzy-match/marc_oclc.py is a copy of the OCLC rules for the review sheets,
@@ -196,57 +254,6 @@ why-credited: graph/.rules-run | tools/jena/bin/riot
 	  graph/agents.ttl graph/provenance.trig rules/contributions.ttl graph/why-credited.nt \
 	  graph/source/tables.nt)
 
-# ---- The construct queries -------------------------------------------------
-
-# Each lists the source files that its query reads, so that the graph is rebuilt when any
-# of them changes. What the rules don't build yet is here: publication statements and
-# publishers.
-
-# The publication statement of both tracks (#21): one query over both
-# canonical lists and both MARC directories, so the MARC 264/260 + 008 reading
-# and the Zotero fallback are written once.
-#
-# The MARC is a per-record directory (#81), one <key>.xml per record, read via nested
-# Folder -> XML triplifiers. It is listed file by file, so that editing one record, which
-# leaves the directory's own mtime alone, still rebuilds.
-#
-# A graph also lists its record directories themselves, not just the files
-# in them: deleting a record (`make -C sources marc-prune`, #261) leaves every
-# remaining file's mtime alone and only drops one from the wildcard, so without
-# the directory, whose mtime a deletion does change, the graph wouldn't rebuild
-# and the deleted record's data would stay in it.
-graph/publications.ttl: \
-sources/artists-books.csv \
-sources/reference-works.csv \
-sources/dates/decisions.csv \
-sources/marc/artists-books-marc \
-sources/marc/reference-works-marc \
-$(wildcard sources/marc/artists-books-marc/*.xml) \
-$(wildcard sources/marc/reference-works-marc/*.xml)
-
-# The publishers (#197): a bf:agent on each publication, from the join table
-# sources/publishers/publishers.csv, which sources/publishers/build.py resolves
-# from the credits mined out of graph/publications.ttl itself. That table is
-# committed and rebuilt by sources/Makefile (GNU Make >= 4.3), not here, so
-# before this graph is built, mine.py --check re-reads the publication graph
-# (~8 s) and fails if the table no longer has exactly its credits, or names a
-# creator agent as agents.csv no longer does. A stale table would otherwise
-# drop new publishers silently, or give a relabelled agent two labels.
-graph/publishers.ttl: \
-sources/publishers/publishers.csv \
-graph/.publishers-checked
-
-graph/.publishers-checked: \
-sources/publishers/publishers.csv \
-sources/publishers/mine.py \
-sources/creators/agents.csv \
-sources/artists-books.csv \
-graph/publications.ttl \
-| tools/jena/bin/riot
-	@mkdir -p graph
-	python3 sources/publishers/mine.py --check
-	@touch $@
-
 # agents.csv is joined on each creator field's position in its record (#184),
 # and a re-harvest shifts positions. A stale agents.csv doesn't fail to join: a
 # shifted position can match another field with the same tag and credit the
@@ -266,29 +273,7 @@ $(wildcard sources/marc/reference-works-marc/*.xml)
 	python3 sources/creators/check_positions.py
 	@touch $@
 
-# The sort keys (#182) are computed from the graphs themselves, not from the
-# sources: queries/sort-keys.rq runs with arq over the files Fuseki loads and
-# gives every labelled node an ab:sortKey, the one copy of the folding the
-# index pages order by. This explicit rule overrides the SPARQL-Anything
-# pattern rule above.
-SORT_KEY_INPUTS := \
-graph/publications.ttl \
-graph/publishers.ttl \
-$(RULE_GRAPHS) \
-sources/citations.ttl \
-sources/construction-methods.ttl \
-sources/subject-terms.ttl \
-sources/image-view-types.ttl
-
-# The directory rules/ is here for when the last rule set is deleted.
-graph/sort-keys.ttl: queries/sort-keys.rq $(SORT_KEY_INPUTS) rules | tools/jena/bin/riot
-	@mkdir -p graph
-	./tools/jena/bin/arq --query $< --results=TTL $(addprefix --data ,$(SORT_KEY_INPUTS)) > $@
-
 # ---- Comparing a build with main's (PLAN.md, "How each step is checked") ----
-
-# The graphs `make` constructs, which `make graph-diff` compares.
-CONSTRUCTED_GRAPHS := $(filter graph/%,$(SORT_KEY_INPUTS)) graph/sort-keys.ttl
 
 # What main builds, from its own queries and sources but with the tools
 # installed here. Takes about 3 minutes. Rebuild it whenever main changes.
@@ -311,7 +296,7 @@ graph-baseline: tools/jena/bin/riot tools/sparql-anything/sparql-anything.jar
 	rm -r graph/baseline/tree graph/baseline/tree.tar
 	git rev-parse $(BASELINE) > graph/baseline/commit
 
-graph-diff: $(CONSTRUCTED_GRAPHS) | tools/jena/bin/riot
+graph-diff: $(RULE_GRAPHS) $(ENRICHED_GRAPHS) | tools/jena/bin/riot
 	@test "$$(cat graph/baseline/commit)" = "$$(git rev-parse $(BASELINE))" \
 	  || { echo "graph/baseline is not from $(BASELINE); run make graph-baseline" >&2; exit 1; }
 	python3 tools/staged-build/graph_diff.py graph/baseline $^
@@ -322,16 +307,16 @@ test-rules: $(RUNNER)/.built tools/purrdf/venv/.installed | tools/jena/bin/riot
 	tools/purrdf/venv/bin/python tools/staged-build/fixtures.py test \
 	  --classpath '$(RUNNER):tools/jena/lib/*' $(if $(UPDATE),--update)
 
-fixture: $(SOURCE_GRAPH)
+fixture: source-graph
 	python3 tools/staged-build/fixtures.py extract $(NAME) $(OF)
 
 # sources/citations.ttl is a committed frozen graph (issue #82, task 3) — no
 # recipe; Fuseki loads it alongside the constructed graphs, so the site
 # rebuilds when it changes.
 web/site/index.html: \
-$(SORT_KEY_INPUTS) \
+$(FROZEN) \
 $(RULE_OUTPUTS) \
-graph/sort-keys.ttl \
+$(ENRICH_OUTPUTS) \
 $(wildcard web/*.yaml) \
 $(wildcard web/queries/*.rq) \
 $(wildcard web/templates/*.html) \

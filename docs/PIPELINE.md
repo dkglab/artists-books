@@ -21,14 +21,12 @@ flowchart TD
     zotero --> extract["Source extraction<br/>(dedup.py · notes_export.sh)"]
     catalogs --> marc["MARC harvest<br/>(marc_harvest.py)"]
 
-    extract --> pubg{{"Build publication statements"}}
-    marc --> pubg
     marc --> credits{{"① ② Describe books and<br/>reference works (rules/)"}}
     extract --> credits
     extract --> cit{{"③ Build citation links"}}
 
     credits --> crttl["graph/works.ttl<br/>graph/contributions.ttl<br/>graph/agents.ttl<br/>graph/related-works.ttl<br/>graph/identifiers.ttl<br/>graph/titles.ttl<br/>graph/languages.ttl<br/>graph/descriptions.ttl<br/>graph/construction.ttl<br/>graph/subjects.ttl<br/>graph/images.ttl"]
-    pubg --> pubttl["graph/publications.ttl"]
+    credits --> pubttl["graph/publications.ttl"]
     pubttl --> pubag{{"Resolve publishers<br/>(publishers/build.py)"}}
     pubag --> publttl["graph/publishers.ttl"]
     cit --> citttl["sources/citations.ttl"]
@@ -47,8 +45,8 @@ flowchart TD
 
 `dedup.py` collapses the three Zotero libraries into the canonical
 `artists-books.csv` / `reference-works.csv` lists (issue #82) that feed all three
-build stages. The MARC harvest feeds the rules and the publication statements, which
-each cover both tracks. The four stages are detailed below.
+build stages. The MARC harvest feeds the rules, which cover both
+tracks. The four stages are detailed below.
 
 ## ① Building the artists' books graph
 
@@ -101,14 +99,14 @@ flowchart TD
     %% ---- CONSTRUCT ----
     cragents --> crrules{{"rules/*.ttl<br/>(see The rules)"}}
     marc --> crrules
-    abcsv -->|"which books there are,<br/>title, ISBN, language"| crrules
+    abcsv -->|"which books there are,<br/>title, ISBN, language, imprint"| crrules
     cocc -->|"ab:constructedUsing"| crrules
     cdec --> crrules
     socc -->|"ab:hasSubject"| crrules
     sdec --> crrules
     assid -->|"ab:sourceImage"| crrules
     smedia --> crrules
-    crrules --> crttl["graph/works.ttl<br/>graph/contributions.ttl<br/>graph/agents.ttl<br/>graph/related-works.ttl<br/>graph/identifiers.ttl<br/>graph/titles.ttl<br/>graph/languages.ttl<br/>graph/descriptions.ttl<br/>graph/construction.ttl<br/>graph/subjects.ttl<br/>graph/images.ttl"]
+    crrules --> crttl["graph/works.ttl<br/>graph/contributions.ttl<br/>graph/agents.ttl<br/>graph/related-works.ttl<br/>graph/identifiers.ttl<br/>graph/titles.ttl<br/>graph/languages.ttl<br/>graph/descriptions.ttl<br/>graph/construction.ttl<br/>graph/subjects.ttl<br/>graph/images.ttl<br/>graph/publications.ttl"]
 
     classDef input fill:#e8f0fe,stroke:#4285f4,stroke-width:2px;
     classDef output fill:#e6f4ea,stroke:#34a853,stroke-width:2px;
@@ -149,10 +147,11 @@ one label per person — plus a Zotero-creator fallback for books with no MARC. 
 
 ### The rules
 
-Everything the graphs say about a work, except its publication statement and its
-citations, is built by **rules** rather than a construct query
+Everything the graphs say about a work, except its citations, is built by **rules**
 ([`PLAN.md`](../PLAN.md)). `queries/marc.rq` and `queries/tables.rq` copy both MARC
-directories and the tables that the rules need to RDF as they are.
+directories and the tables that the rules need to RDF as they are. The rules run twice:
+first over those copies, and then, for `rules/publishers.ttl` and `rules/sort-keys.ttl`,
+over the graphs that the first run made.
 
 - `rules/works.ttl` says which works there are (#82, #113): the rows of
   `artists-books.csv` for which `rules/titles.ttl` found a title, and those of
@@ -186,26 +185,39 @@ directories and the tables that the rules need to RDF as they are.
   (#105).
 - `rules/images.ttl` gives a book its images on JSTOR's IIIF server, what each shows, and
   a thumbnail (#9).
+- `rules/publications.ttl` gives each work the publisher, place and date in its 260 or 264
+  and its 008 (#21), for books and reference works alike. A work published in several
+  places has a `bf:Publication` for each (#196). Zotero's values fill what is missing, or
+  replace it all if the record's year is more than one from Zotero's (#193).
+- `rules/publishers.ttl` says who those publishers are (#197, see *Publishers* below).
+- `rules/sort-keys.ttl` gives everything with a label the key that the site's indexes are
+  ordered by (#182).
 
 `graph/provenance.trig` says which rule gave each statement, and which field and
-row each work, title, credit, related work, identifier, language, description, concept or
-image came from. `make why-credited KEY=225WX3DB` shows the credits of one work. See [`rules/README.md`](../rules/README.md).
+row each work, title, credit, related work, identifier, language, description, concept,
+image or publication came from. `graph/enrich-provenance.trig` says it for the second run.
+`make why-credited KEY=225WX3DB` shows the credits of one work. See [`rules/README.md`](../rules/README.md).
 
 ```mermaid
 flowchart TD
     marc["artists-books-marc/ + reference-works-marc/"]
-    tables["creators/agents.csv (see above)<br/>relators.csv<br/>titles/740-variant-titles.csv<br/>titles/display-titles.csv<br/>artists-books.csv<br/>reference-works.csv<br/>languages.csv<br/>construction/ + subjects/ occurrences.csv, decisions.csv<br/>artstor-ssid.csv<br/>ssid-media.csv"]
+    tables["creators/agents.csv (see above)<br/>relators.csv<br/>titles/740-variant-titles.csv<br/>titles/display-titles.csv<br/>artists-books.csv<br/>reference-works.csv<br/>languages.csv<br/>construction/ + subjects/ occurrences.csv, decisions.csv<br/>artstor-ssid.csv<br/>ssid-media.csv<br/>dates/decisions.csv"]
 
     marc -->|"marc.rq"| copy["graph/source/<br/>(plain RDF copies)"]
     tables -->|"tables.rq"| copy
-    copy --> rules{{"rules/works.ttl<br/>rules/contributions.ttl<br/>rules/agents.ttl<br/>rules/related-works.ttl<br/>rules/identifiers.ttl<br/>rules/titles.ttl<br/>rules/languages.ttl<br/>rules/descriptions.ttl<br/>rules/construction.ttl<br/>rules/subjects.ttl<br/>rules/images.ttl<br/>(tools/shacl-rules)"}}
-    rules --> crttl["graph/works.ttl<br/>graph/contributions.ttl<br/>graph/agents.ttl<br/>graph/related-works.ttl<br/>graph/identifiers.ttl<br/>graph/titles.ttl<br/>graph/languages.ttl<br/>graph/descriptions.ttl<br/>graph/construction.ttl<br/>graph/subjects.ttl<br/>graph/images.ttl"]
+    copy --> rules{{"rules/works.ttl<br/>rules/contributions.ttl<br/>rules/agents.ttl<br/>rules/related-works.ttl<br/>rules/identifiers.ttl<br/>rules/titles.ttl<br/>rules/languages.ttl<br/>rules/descriptions.ttl<br/>rules/construction.ttl<br/>rules/subjects.ttl<br/>rules/images.ttl<br/>rules/publications.ttl<br/>(tools/shacl-rules)"}}
+    rules --> crttl["graph/works.ttl<br/>graph/contributions.ttl<br/>graph/agents.ttl<br/>graph/related-works.ttl<br/>graph/identifiers.ttl<br/>graph/titles.ttl<br/>graph/languages.ttl<br/>graph/descriptions.ttl<br/>graph/construction.ttl<br/>graph/subjects.ttl<br/>graph/images.ttl<br/>graph/publications.ttl"]
     rules --> prov["graph/provenance.trig"]
+    frozen["sources/citations.ttl<br/>sources/construction-methods.ttl<br/>sources/subject-terms.ttl<br/>sources/image-view-types.ttl"] --> enrich
+    ptab["publishers/publishers.csv<br/>(see Publishers)"] -->|"tables.rq"| enrich
+    crttl --> enrich{{"rules/publishers.ttl<br/>rules/sort-keys.ttl<br/>(tools/shacl-rules, second run)"}}
+    enrich --> enttl["graph/publishers.ttl<br/>graph/sort-keys.ttl"]
+    enrich --> enprov["graph/enrich-provenance.trig"]
 
     classDef input fill:#e8f0fe,stroke:#4285f4,stroke-width:2px;
     classDef output fill:#e6f4ea,stroke:#34a853,stroke-width:2px;
-    class marc,tables input;
-    class crttl,prov output;
+    class marc,tables,frozen,ptab input;
+    class crttl,prov,enttl,enprov output;
 ```
 
 The **image** track (issue #9) is a third enrichment, but a harvest rather than a
@@ -232,33 +244,23 @@ flowchart TD
     dedup --> refcsv["reference-works.csv<br/>(canonical list)"]
     catalogs -->|"marc_harvest.py (YAZ)"| refmarc["reference-works-marc/"]
 
-    refcsv --> pubrq{{"publications.rq<br/>(SPARQL-Anything CONSTRUCT)"}}
-    refmarc -->|"264/260 + 008"| pubrq
-    abinputs(["artists-books.csv + artists-books-marc/<br/>(see ①)"]) --> pubrq
-    pubrq --> pubttl["graph/publications.ttl"]
     refmarc --> rules{{"rules/*.ttl *"}}
-    refcsv -->|"which works there are,<br/>title, ISBN, language"| rules
+    refcsv -->|"which works there are,<br/>title, ISBN, language, imprint"| rules
     rules --> crttl["graph/works.ttl and others<br/>(see The rules)"]
 
     classDef input fill:#e8f0fe,stroke:#4285f4,stroke-width:2px;
     classDef output fill:#e6f4ea,stroke:#34a853,stroke-width:2px;
     class catalogs input;
-    class crttl,pubttl output;
+    class crttl output;
 ```
-
-The publication statement of **both** tracks — the `bf:provisionActivity` edge
-and its `bf:Publication` node — is built by its own query,
-`queries/publications.rq` (#21), so the MARC 264/260 + 008 reading and the
-Zotero fallback are written once rather than once for each track. A work co-published from several places gets one `bf:Publication` per
-place/publisher group (#196).
 
 ### Publishers
 
 The `bflc:simpleAgent` literals stay as catalogued. The publisher authority
 (#197, `sources/publishers/`, see its README) gives each credit a `bf:agent`.
 It reads the credits back out of `graph/publications.ttl`, so its names are
-exactly what `publications.rq` emits, and writes the join table
-`publishers.csv` that `queries/publishers.rq` turns into
+exactly what `rules/publications.ttl` gives, and writes the join table
+`publishers.csv` that `rules/publishers.ttl` turns into
 `graph/publishers.ttl`. Like the creator authority it is
 mine → reconcile → decide → build, and it reuses the creator agents where a
 press is also credited in a 710, or a book's artist is its own publisher.
@@ -278,7 +280,7 @@ flowchart TD
     pbuild --> ptab["publishers/publishers.csv<br/>(join table)"]
     pbuild -.->|"declined cases"| prev["publishers/review.csv<br/>(generated — for review)"]
     prev -.->|"curator reviews & edits"| pdec
-    ptab --> prq{{"publishers.rq<br/>(SPARQL-Anything CONSTRUCT)"}}
+    ptab --> prq{{"rules/publishers.ttl<br/>(second run of the rules)"}}
     prq --> publttl["graph/publishers.ttl"]
 
     classDef input fill:#e8f0fe,stroke:#4285f4,stroke-width:2px;
@@ -292,8 +294,8 @@ flowchart TD
 ```
 
 `*` A reference work's label is its title in the CSV. The creators (every 1xx/7xx field with
-its roles, #40), the OCLC number, the WorldCat page and the ISBN (#51) come from the
-same rules as the books', and the language from a rule of its own (see *The rules*
+its roles, #40), the OCLC number, the WorldCat page and the ISBN (#51), and the publication
+statement (#21) come from the same rules as the books', and the language from a rule of its own (see *The rules*
 above).
 
 ## ③ Building the citation links
@@ -342,7 +344,7 @@ flowchart TD
     cmttl["sources/construction-methods.ttl"]
     smttl["sources/subject-terms.ttl"]
     ivttl["sources/image-view-types.ttl"]
-    crttl & pubttl & publttl & citttl & cmttl & smttl & ivttl -.-> sortrq
+    crttl & pubttl & publttl & citttl & cmttl & smttl & ivttl -.-> sort
 
     crttl --> fuseki[["Apache Fuseki<br/>(SPARQL endpoint)"]]
     pubttl --> fuseki
@@ -351,7 +353,7 @@ flowchart TD
     cmttl -->|"loaded as-is (no query)"| fuseki
     smttl -->|"loaded as-is (no query)"| fuseki
     ivttl -->|"loaded as-is (no query)"| fuseki
-    sortrq{{"sort-keys.rq<br/>(arq CONSTRUCT over the other files)"}} --> sortttl["graph/sort-keys.ttl"]
+    sort{{"rules/sort-keys.ttl<br/>(second run of the rules)"}} --> sortttl["graph/sort-keys.ttl"]
     sortttl --> fuseki
 
     fuseki --> snowman{{"Snowman<br/>(SELECT queries + Go templates)"}}

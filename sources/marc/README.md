@@ -504,7 +504,7 @@ display-title and correction rows, but leaves a `merge` case's split row as it w
 **`reference-works-marc/`** — via its own explicit Makefile target, like the
 books track (not the `marc/%-marc` pattern rule, which is keyed to the
 per-library `zotero/` exports). Each record is stamped with a synthetic
-`999 $a <canonicalKey>`, which is the key that the rules and `publications.rq` find
+`999 $a <canonicalKey>`, which is the key that the rules find
 its work by, and harvest state (resumable) lives under `harvest/<csv-stem>/`
 (gitignored; only the `<stem>-marc/` product is committed). Harvesting the
 deduped canonical list (rather than the pre-dedup 157-row "Reference resources"
@@ -544,5 +544,5 @@ python3 marc/marc_harvest.py --csv reference-works.csv --out marc/reference-work
 > **Partly in the graph.** `rules/works.ttl` builds the `ab:ReferenceWork` nodes
 > from `reference-works.csv` alone. The records give the creators and their roles
 > (`rules/contributions.ttl`), the OCLC number and WorldCat page
-> (`rules/identifiers.ttl`) and the publication statement (`publications.rq`). The
+> (`rules/identifiers.ttl`) and the publication statement (`rules/publications.ttl`). The
 > rest, such as the titles and the extent, isn't in the graph.

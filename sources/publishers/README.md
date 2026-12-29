@@ -6,7 +6,7 @@ everything that publisher issued.
 
 ## What it adds
 
-`queries/publications.rq` gives every publication group (#196) its publisher
+`rules/publications.ttl` gives every publication group (#196) its publisher
 as catalogued, a `bflc:simpleAgent` literal. That stays as it is, the display
 form. This track **adds** a `bf:agent` to each publication whose publisher it
 can resolve:
@@ -47,7 +47,7 @@ Regenerate with `make -C sources <target>` (GNU Make ≥ 4.3).
 | `occurrences.csv` | `mine.py` | Every publisher credit: `source` (`book`/`reference`), `canonicalKey`, publication `group` (1 for `/publication`, n for `/publication/n`), the name's `position` in its literal, and the `name`. |
 | `wikidata.csv` | `wikidata.py` | **Frozen** Wikidata candidates for the cluster labels: `search,qid,label,classes,human`. External; committed. |
 | `decisions.csv` | a person | Hand merges, moves, agents, QIDs and labels (below). Not generated. |
-| `publishers.csv` | `build.py` | **The join table `queries/publishers.rq` reads**: one row per credit and agent, `(source, canonicalKey, group, position, name) → agentKey, agentUri, label, wikidata, basis`, plus `perName` (every name of the group has an agent of its own, read as `ab:agentPerName`) and `cluster` (the cluster the credit was pooled in, for review). A credit with no agent has the agent columns empty. |
+| `publishers.csv` | `build.py` | **The join table `rules/publishers.ttl` reads**: one row per credit and agent, `(source, canonicalKey, group, position, name) → agentKey, agentUri, label, wikidata, basis`, plus `perName` (every name of the group has an agent of its own, read as `ab:agentPerName`) and `cluster` (the cluster the credit was pooled in, for review). A credit with no agent has the agent columns empty. |
 | `authority.csv` | `build.py` | One row per cluster, with its agent, basis, work and credit counts, and every variant seen. For reading and review. |
 | `review.csv` | `build.py` | What the rules declined to decide. |
 
@@ -55,20 +55,20 @@ Regenerate with `make -C sources <target>` (GNU Make ≥ 4.3).
 
 `mine.py` reads the credits back out of `graph/publications.ttl` with `arq`,
 rather than from the MARC. The names are then exactly the strings
-`publications.rq` emits, after its cleanup (#194) and its choice between MARC
+`rules/publications.ttl` gives, after its cleanup (#194) and its choice between MARC
 and Zotero (#193's year guard included), and no cleanup is copied between
 SPARQL and Python. A literal naming several publishers (`"; "`-joined by
-`publications.rq` for a group with several `$b`, or a Zotero
+`rule:publisher-name-marc` for a group with several `$b`, or a Zotero
 `"Brooklyn Museum of Art ; Pratt Institute"`) is split on `;`.
 
-That is also why the join is a graph of its own, `graph/publishers.ttl`, and
-not part of `publications.rq`: the table is derived from that graph, so the
-graph can't read it.
+That is also why `rules/publishers.ttl` is in the second run of the rules, and
+`publishers.csv` in `queries/enrich-tables.csv`: the table is made from a graph that the
+first run writes, so that run can't read it.
 
 Build `graph/publications.ttl` first (top-level `make graph/publications.ttl`).
 After it changes, rebuild with
 `make -C sources publishers-rebuild`.
-The top-level build runs `mine.py --check` before `graph/publishers.ttl`. It
+The top-level build runs `mine.py --check` before that second run. It
 fails if `publishers.csv` no longer has exactly the graph's credits, or names
 a creator agent with a URI, key or label `agents.csv` no longer gives it.
 A stale table would otherwise drop new credits silently, or give a relabelled

@@ -1,0 +1,220 @@
+@base <https://dkglab.github.io/ns/artists-books/> .
+@prefix ab: <https://dkglab.github.io/ns/artists-books/> .
+@prefix bf: <http://id.loc.gov/ontologies/bibframe/> .
+@prefix bflc: <http://id.loc.gov/ontologies/bflc/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix m: <https://dkglab.github.io/ns/artists-books/marc#> .
+@prefix madsrdf: <http://www.loc.gov/mads/rdf/v1#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rule: <https://dkglab.github.io/ns/artists-books/rule/> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix t: <https://dkglab.github.io/ns/artists-books/table#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix xyz: <http://sparql.xyz/facade-x/data/> .
+
+<marc/book/4T6JN287>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/4T6JN287.xml> ;
+  m:key "4T6JN287" ;
+  m:track "book" .
+
+<marc/book/22WD8W35>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/22WD8W35.xml> ;
+  m:key "22WD8W35" ;
+  m:track "book" .
+
+<marc/book/29KG6MMT>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/29KG6MMT.xml> ;
+  m:key "29KG6MMT" ;
+  m:track "book" .
+
+<marc/book/225WX3DB>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/225WX3DB.xml> ;
+  m:key "225WX3DB" ;
+  m:track "book" .
+
+<marc/book/284KKDNU>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/284KKDNU.xml> ;
+  m:key "284KKDNU" ;
+  m:track "book" .
+
+<marc/book/ALZLVYLR>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/ALZLVYLR.xml> ;
+  m:key "ALZLVYLR" ;
+  m:track "book" .
+
+<table/publishers/1>
+  xyz:agentKey "no2002054090" ;
+  xyz:agentUri "http://viaf.org/viaf/129341539" ;
+  xyz:basis "creator" ;
+  xyz:canonicalKey "225WX3DB" ;
+  xyz:cluster "mysticalplaces" ;
+  xyz:group "1" ;
+  xyz:label "Mystical Places Press" ;
+  xyz:name "Mystical Places Press" ;
+  xyz:perName "y" ;
+  xyz:position "1" ;
+  xyz:source "book" ;
+  xyz:wikidata "Q130474362" ;
+  a t:Publisher ;
+  prov:wasDerivedFrom <file/sources/publishers/publishers.csv> ;
+  t:position 1 .
+
+<table/publishers/8>
+  xyz:agentKey "Q3783572" ;
+  xyz:agentUri "http://www.wikidata.org/entity/Q3783572" ;
+  xyz:basis "wikidata" ;
+  xyz:canonicalKey "22WD8W35" ;
+  xyz:cluster "harvarduniversityartmuseums" ;
+  xyz:group "1" ;
+  xyz:label "Harvard University Art Museums" ;
+  xyz:name "Harvard University Art Museums" ;
+  xyz:perName "y" ;
+  xyz:position "1" ;
+  xyz:source "book" ;
+  xyz:wikidata "Q3783572" ;
+  a t:Publisher ;
+  prov:wasDerivedFrom <file/sources/publishers/publishers.csv> ;
+  t:position 8 .
+
+<table/publishers/41>
+  xyz:agentKey "moonkosh-press" ;
+  xyz:agentUri "https://dkglab.github.io/ns/artists-books/creator/moonkosh-press" ;
+  xyz:basis "creator" ;
+  xyz:canonicalKey "284KKDNU" ;
+  xyz:cluster "moonkosh" ;
+  xyz:group "1" ;
+  xyz:label "Moonkosh Press" ;
+  xyz:name "Moonkosh Press" ;
+  xyz:perName "y" ;
+  xyz:position "1" ;
+  xyz:source "book" ;
+  a t:Publisher ;
+  prov:wasDerivedFrom <file/sources/publishers/publishers.csv> ;
+  t:position 41 .
+
+<table/publishers/42>
+  xyz:agentKey "ragpicker-press" ;
+  xyz:agentUri "https://dkglab.github.io/ns/artists-books/creator/ragpicker-press" ;
+  xyz:basis "creator" ;
+  xyz:canonicalKey "284KKDNU" ;
+  xyz:cluster "ragpicker" ;
+  xyz:group "1" ;
+  xyz:label "Ragpicker Press" ;
+  xyz:name "Ragpicker Press" ;
+  xyz:perName "y" ;
+  xyz:position "2" ;
+  xyz:source "book" ;
+  a t:Publisher ;
+  prov:wasDerivedFrom <file/sources/publishers/publishers.csv> ;
+  t:position 42 .
+
+<table/publishers/55>
+  xyz:agentKey "d-agostino-peter-1945" ;
+  xyz:agentUri "https://dkglab.github.io/ns/artists-books/creator/d-agostino-peter-1945" ;
+  xyz:basis "creator" ;
+  xyz:canonicalKey "29KG6MMT" ;
+  xyz:cluster "peterdagostino" ;
+  xyz:group "1" ;
+  xyz:label "D'Agostino, Peter, 1945-" ;
+  xyz:name "Peter D'Agostino" ;
+  xyz:perName "y" ;
+  xyz:position "1" ;
+  xyz:source "book" ;
+  a t:Publisher ;
+  prov:wasDerivedFrom <file/sources/publishers/publishers.csv> ;
+  t:position 55 .
+
+<table/publishers/56>
+  xyz:agentKey "nfs-press" ;
+  xyz:agentUri "https://dkglab.github.io/ns/artists-books/publisher/nfs-press" ;
+  xyz:basis "minted" ;
+  xyz:canonicalKey "29KG6MMT" ;
+  xyz:cluster "nfs" ;
+  xyz:group "2" ;
+  xyz:label "NFS Press" ;
+  xyz:name "Distributed by NFS Press" ;
+  xyz:perName "y" ;
+  xyz:position "1" ;
+  xyz:source "book" ;
+  a t:Publisher ;
+  prov:wasDerivedFrom <file/sources/publishers/publishers.csv> ;
+  t:position 56 .
+
+<table/publishers/109>
+  xyz:basis "self" ;
+  xyz:canonicalKey "2JA5N96B" ;
+  xyz:group "1" ;
+  xyz:name "the artist" ;
+  xyz:position "1" ;
+  xyz:source "book" ;
+  a t:Publisher ;
+  prov:wasDerivedFrom <file/sources/publishers/publishers.csv> ;
+  t:position 109 .
+
+<table/publishers/626>
+  xyz:agentKey "hj-mayer-eaton-house-publishers" ;
+  xyz:agentUri "https://dkglab.github.io/ns/artists-books/publisher/hj-mayer-eaton-house-publishers" ;
+  xyz:basis "minted" ;
+  xyz:canonicalKey "4T6JN287" ;
+  xyz:cluster "eatonhouse" ;
+  xyz:group "1" ;
+  xyz:label "Hj. Mayer : Eaton House Publishers" ;
+  xyz:name "Hj. Mayer : Eaton House Publishers" ;
+  xyz:position "1" ;
+  xyz:source "book" ;
+  a t:Publisher ;
+  prov:wasDerivedFrom <file/sources/publishers/publishers.csv> ;
+  t:position 626 .
+
+<table/publishers/627>
+  xyz:agentKey "no95003755" ;
+  xyz:agentUri "http://viaf.org/viaf/147832564" ;
+  xyz:basis "creator" ;
+  xyz:canonicalKey "4T6JN287" ;
+  xyz:cluster "hansjorgmayer" ;
+  xyz:group "1" ;
+  xyz:label "Edition Hansjörg Mayer" ;
+  xyz:name "Hj. Mayer : Eaton House Publishers" ;
+  xyz:position "1" ;
+  xyz:source "book" ;
+  xyz:wikidata "Q141279136" ;
+  a t:Publisher ;
+  prov:wasDerivedFrom <file/sources/publishers/publishers.csv> ;
+  t:position 627 .
+
+<table/publishers/1808>
+  xyz:agentKey "n83192881" ;
+  xyz:agentUri "http://viaf.org/viaf/147691095" ;
+  xyz:basis "creator" ;
+  xyz:canonicalKey "ALZLVYLR" ;
+  xyz:cluster "visualstudiesworkshop" ;
+  xyz:group "1" ;
+  xyz:label "Visual Studies Workshop" ;
+  xyz:name "Visual Studies Workshop Press" ;
+  xyz:position "1" ;
+  xyz:source "book" ;
+  xyz:wikidata "Q18159081" ;
+  a t:Publisher ;
+  prov:wasDerivedFrom <file/sources/publishers/publishers.csv> ;
+  t:position 1808 .
+
+<table/publishers/1809>
+  xyz:agentKey "n83192881" ;
+  xyz:agentUri "http://viaf.org/viaf/147691095" ;
+  xyz:basis "creator" ;
+  xyz:canonicalKey "ALZLVYLR" ;
+  xyz:cluster "visualstudiesworkshop" ;
+  xyz:group "1" ;
+  xyz:label "Visual Studies Workshop" ;
+  xyz:name "Distributed by the Book Bus, Visual Studies Workshop" ;
+  xyz:position "2" ;
+  xyz:source "book" ;
+  xyz:wikidata "Q18159081" ;
+  a t:Publisher ;
+  prov:wasDerivedFrom <file/sources/publishers/publishers.csv> ;
+  t:position 1809 .

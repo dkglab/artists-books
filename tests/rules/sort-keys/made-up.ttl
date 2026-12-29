@@ -1,0 +1,29 @@
+@base <https://dkglab.github.io/ns/artists-books/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+# This rule set reads only labels, so all of its fixture is written by hand. The things
+# are made up. There is no input.ttl, because `make fixture` copies records and rows.
+
+# Punctuation: at the start, where it goes, and further on, where it stays.
+<work/MADEUP00> rdfs:label "<Usus>, typography" .
+<work/MADEUP01> rdfs:label " \"... and another thing\"" .
+<work/MADEUP02> rdfs:label "1984" .
+# Nothing but punctuation, so the key is empty.
+<work/MADEUP03> rdfs:label "?!" .
+
+# Every letter that the rule changes, in capitals where it has one.
+<creator/a-h> rdfs:label "ÀÁÂÃÄÅĀĂĄ Æ ÇĆĈĊČ ĎĐÐ ÈÉÊËĒĔĖĘĚ ĜĞĠĢ ĤĦ" .
+<creator/i-o> rdfs:label "ÌÍÎÏĨĪĬĮı Ĵ Ķ ĹĻĽĿŁ ÑŃŅŇŉŊ ÒÓÔÕÖØŌŎŐ Œ" .
+<creator/r-z> rdfs:label "ŔŖŘ ŚŜŞŠſ ß ŢŤŦ Þ ÙÚÛÜŨŪŬŮŰŲ Ŵ ÝŸŶ ŹŻŽ" .
+# An accent that is a character of its own ("u" and U+0308).
+<creator/decomposed> rdfs:label "Zu\u0308rich" .
+# A letter that is not Latin stays.
+<creator/greek> rdfs:label "Ωmega" .
+
+# The skos:prefLabel comes before the rdfs:label, whatever they are.
+<subject/both> skos:prefLabel "Zines"@en ; rdfs:label "A zine"@en .
+<subject/preferred> skos:prefLabel "Éditions"@en .
+
+# Two labels. The key is the first of theirs.
+<creator/two> rdfs:label "Beta", "Alpha" .
