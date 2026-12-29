@@ -112,6 +112,17 @@ tools/staged-build/check_rule_sets.py | tools/jena/bin/riot
 	@echo "$(RULES) are valid."
 	@touch $@
 
+# The rules take their works from the records and from agents.csv, not from the
+# lists of works, so a record left behind by a work that the dedup merged into
+# another would give credits and related works to a work that no other graph has.
+# check_works.py (~2 s) fails the build instead. Order-only for the run, which
+# doesn't read the lists: a change to them needs the check again, but not the rules.
+graph/.works-checked: graph/source/marc.nt sources/creators/agents.csv \
+sources/artists-books.csv sources/reference-works.csv \
+tools/staged-build/check_works.py tools/staged-build/check_copy.py
+	python3 tools/staged-build/check_works.py $<
+	@touch $@
+
 # One run of the runner writes every rule set's graph. A stamp stands for the
 # run, because GNU Make 3.81, macOS's, has no grouped targets.
 #
@@ -121,7 +132,7 @@ graph/.rules-run: $(if $(filter-out $(wildcard $(RULE_OUTPUTS)),$(RULE_OUTPUTS))
 $(SOURCE_GRAPH) graph/.agents-checked rules $(RULES) graph/.rules-valid \
 tools/shacl-rules/Rules.java tools/shacl-rules/Skolemizer.java \
 tools/staged-build/check_provenance.py tools/staged-build/build_record.py \
-| $(RUNNER)/.built
+| $(RUNNER)/.built graph/.works-checked
 	@rm -f $@
 	java -Xmx3g -cp '$(RUNNER):tools/jena/lib/*' Rules \
 	  $(RULES:%=--rules %) $(SOURCE_GRAPH:%=--data %) \

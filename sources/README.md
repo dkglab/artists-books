@@ -170,6 +170,13 @@ because lib 1 carries almost no `sameAs` (just 7 of its 1,341 books).
   `marc/artists-books-manual.xml` under the new key (`999 $b manual $c manual`).
   Its hit is still filed under the old key in the harvest state, so a rebuild
   would otherwise drop it.
+  A merge doesn't move the MARC either. One key leaves the list, but its record
+  stays in `marc/artists-books-marc/`, and the build fails
+  (`tools/staged-build/check_works.py`) until it is dealt with. Delete the file. Or, if
+  the work it is now part of has no record, rename the file to that work's key, change
+  its `999 $a`, and copy it into `marc/artists-books-manual.xml` as above. Then run
+  `make -C sources marc-prune`, which rebuilds `creators/agents.csv` and the other
+  tables made from the records.
 - `zotero/corrections.csv` — the **hand-owned** overlay for wrong Zotero values
   (#264). `zotero.sqlite` is frozen as the historical record and is never
   edited, so a value found to be wrong (most often an ISBN that belongs to

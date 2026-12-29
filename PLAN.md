@@ -299,6 +299,10 @@ self-contained query until the pattern is settled.
       `artists-books.rq`.
 - [x] Let `make fixture` take single fields, and leave out those that no rule in the
       set names in its `dct:source`. Whole records made this fixture 11,000 lines.
+- [x] Fail the build if a record or a row of `agents.csv` is for a work that isn't
+      listed (`check_works.py`). The old queries started from the lists of works. The
+      rules start from the records, so they would describe a work that the dedup had
+      merged into another.
 
 ### 4. Identifiers
 
