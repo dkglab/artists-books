@@ -1,0 +1,65 @@
+# SHACL rules runner
+
+Runs [SHACL 1.2 Inference Rules](https://www.w3.org/TR/2026/WD-shacl12-inference-rules-20261218/)
+over RDF files, and records which rule produced each triple. It is one Java file,
+`Rules.java`, on the Jena that `tools/jena` pins. The build doesn't use it yet.
+
+```
+make -C tools/shacl-rules         # compile (needs a JDK, not just a JRE)
+make -C tools/shacl-rules test    # the W3C suite, then our own cases
+
+java -Xmx3g -cp 'tools/shacl-rules/classes-<jena version>:tools/jena/lib/*' Rules \
+  --rules rules.ttl --data marc.nt --data tables.nt \
+  --out graph.ttl --provenance provenance.nt
+```
+
+- `--rule-set IRI` runs only that `sh:RuleSet`, and can be repeated. The default
+  is every rule in the graph.
+- `--out-dir DIR`, instead of `--out`, writes one `<name>.ttl` per `--rule-set`.
+  All the sets still run together.
+- `--max-iterations N` stops a layer that keeps inferring (default 1000).
+
+Output is one triple per line, sorted, so two builds can be compared with `diff`.
+If a run fails, no output file is changed. The exit status is 1 for an error, 2
+for bad usage and 3 for a feature outside the subset.
+
+## What it supports
+
+Global `sh:SPARQLRule`s (not attached to a shape), with `sh:construct`,
+`sh:prefixes`, `sh:layer`, `sh:order`, `sh:runOnce` and `sh:deactivated`; rule sets
+(`sh:hasRule`, `sh:includesRuleSet`); and `urn:graph:base`. Queries must be standard
+SPARQL 1.2, without Jena's extensions, so that the rules can move to another engine.
+
+**Everything else is refused, not skipped**: shape rules (`sh:rule`), triple
+rules, rule templates, `sh:condition`, `sh:expectedPredicate`, `sh:tempTriple`,
+`sh:ruleProcessor`, `FROM`, and any `sh:` property it doesn't know on a rule or rule
+set. Properties from other vocabularies, such as `rdfs:label`, are fine.
+
+`owl:imports` is followed only to find prefixes. Imported files are not fetched, so
+pass each one with `--rules`.
+
+## Provenance
+
+`--provenance` writes two triples for each inferred triple and rule:
+
+```
+<…/derivation/<sha256>> rdf:reifies <<( s p o )>> .
+<…/derivation/<sha256>> sh:sourceRule <the rule> .
+```
+
+The IRI is a hash of the triple and the rule, so it is the same in every build.
+A triple that several rules infer has one for each. Rules can't see any of this.
+
+A rule can also annotate its own triples, for example with the MARC field they
+came from. Give the reifier an IRI of its own, used for nothing else. With
+`--provenance`, these annotations go to that file and not to the data.
+
+Rules need IRIs, and may not infer triples with blank nodes, because those would
+differ on every run.
+
+## Tests
+
+`RulesTest.java` runs the W3C `inference-rules` tests, pinned to a commit in the
+`Makefile`. The 11 in the subset must pass. The other rules tests may be refused,
+but a wrong result is a failure. The suite's validation tests are not run. Our own
+cases follow.
