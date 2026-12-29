@@ -45,7 +45,9 @@ graph/%.ttl: queries/%.rq | tools/sparql-anything/sparql-anything.jar
 	# -Dlog4j2.statusLoggerLevel=OFF: SPARQL-Anything's Log4j StatusLogger can
 	# print onto stdout (first seen with the per-record MARC read, #81), which
 	# would corrupt the Turtle. Silence it so only the RDF reaches $@.
-	java -Dlog4j2.statusLoggerLevel=OFF -jar tools/sparql-anything/sparql-anything.jar -q $< > $@
+	# -Xmx3g: artists-books.rq runs out of memory in 2 GB, which is the JVM's
+	# default heap (a quarter of RAM) on an 8 GB machine.
+	java -Xmx3g -Dlog4j2.statusLoggerLevel=OFF -jar tools/sparql-anything/sparql-anything.jar -q $< > $@
 
 # The construct query reads these source files (its x-sparql-anything SERVICEs);
 # rebuild the graph when any of them changes. The MARC is a per-record directory

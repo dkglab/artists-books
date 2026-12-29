@@ -289,7 +289,10 @@ WHERE {
              (SAMPLE(?variant_part_name_x) AS ?variant_part_name)
              (SAMPLE(?variant_type_x) AS ?variant_type)
              (SAMPLE(?name_x)  AS ?related_creator_name)
-             (SAMPLE(?position_x) AS ?field_position)
+             # "-" for a row that is not a creator field (740, 246, 856 ...).
+             # Left unbound, it would match every agents.csv row of the book in
+             # the join below, crediting the book to its related works' creators.
+             (COALESCE(SAMPLE(?position_x), "-") AS ?field_position)
       WHERE {
         SERVICE <x-sparql-anything:location=sources/marc/artists-books-marc/> {
           # Per-record MARC directory (#81): one MARCXML document per record. The
@@ -1094,10 +1097,8 @@ WHERE {
     # A name/title row (#32) binds a creator too: that agent made the related
     # work, so it is credited there. (A contained work's creator, ind2 2, also
     # has a creator-branch row of the same field, which credits the book.)
-    # Tested on the branch's
-    # own ?name_title flag, not on ?field_position: the agents.csv join above
-    # treats a row's unbound ?ctag/?field_position as a wildcard, so a 740 or
-    # 856 row can come out of it with a creator bound.
+    # A 740, 246 or 856 row never has a creator: its ?field_position is "-",
+    # which no agents.csv row has.
     BIND(IF(BOUND(?creator_key) && !BOUND(?name_title), fx:entity(ab:, "work/", ?canonical_key, "/contribution/", ?creator_key), ?sentinel) AS ?contribution)
     # An organization (x10) or meeting (x11) field types its agent (#145);
     # ?ctag is the agents.csv row's tag, so it is bound whenever ?creator is.
