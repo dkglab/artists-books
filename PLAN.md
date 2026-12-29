@@ -201,7 +201,7 @@ checks that every record is for a listed work,
 [#295](https://github.com/dkglab/artists-books/pull/295) has `rules/languages.ttl`,
 [#296](https://github.com/dkglab/artists-books/pull/296) has `rules/descriptions.ttl`,
 [#298](https://github.com/dkglab/artists-books/pull/298) has `rules/construction.ttl`, `rules/subjects.ttl` and `rules/images.ttl`,
-and the last has `rules/works.ttl`.
+and [#299](https://github.com/dkglab/artists-books/pull/299) has `rules/works.ttl`.
 [`rules/README.md`](rules/README.md) says how to add another rule set.
 
 The rules give the same triples as the queries they replace: 62,275 for contributions,
