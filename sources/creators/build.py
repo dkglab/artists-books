@@ -16,8 +16,9 @@ and writes
                                        rules/contributions.ttl and
                                        rules/agents.ttl read: (source,
                                        canonicalKey, tag, position) -> agent
-                                       URI, key, preferred label (#184) and
-                                       Wikidata QID (#187)
+                                       URI, key, preferred label (#184),
+                                       Wikidata QID (#187) and how the agent
+                                       was chosen (see matched_by)
   sources/creators/review.csv          what the rules declined to decide
 
 Clustering (union-find over field occurrences):
@@ -372,6 +373,47 @@ def wikidata_links(agents, decisions, decision_root, find, review):
                 agents[r]["wikidata"] = agents[r]["wikidataMatchedOn"] = ""
 
 
+def decision_text(d):
+    """A decision as agents.csv names it: "merge lc:n1 lc:n2"."""
+    return f"{d['action']} {d['a']} {d['b']}".strip()
+
+
+def matched_by(o, anchors, phases, merges):
+    """How the MARC field o came to have its agent: (matchedBy, the merge
+    decisions that it took).
+
+    matchedBy is the weakest link that was needed to join the field to what the
+    agent is named from (anchors): its LC, VIAF or ISNI id, or for an agent with
+    none, the other fields with the heading it is labelled with.
+      identifier  the field's own identifiers were enough
+      heading     it also took a shared dated, corporate or meeting heading
+      name        it also took a name alone
+      decision    it also took a merge from decisions.csv
+      new         nothing: only this field has the heading that names the agent
+    phases gives, for each of the first three in turn, the cluster of every
+    occurrence and id once that rule had run. merges has the decisions that
+    joined the clusters of the last of them, by cluster."""
+    me = ("o", o["i"])
+    others = [n for n in anchors if n != me]
+    if not others:
+        return "new", []
+    for kind, cluster in phases:
+        if any(cluster[n] == cluster[me] for n in others):
+            return kind, []
+    # The shortest chain of merges to an anchor.
+    goals, start = {cluster[n] for n in others}, cluster[me]
+    paths, todo = {start: []}, collections.deque([start])
+    while todo:
+        here = todo.popleft()
+        if here in goals:
+            return "decision", paths[here]
+        for there, d in merges[here]:
+            if there not in paths:
+                paths[there] = paths[here] + [d]
+                todo.append(there)
+    raise AssertionError(f"{o['field']}: nothing joins it to its agent")
+
+
 def main():
     occ = read(f"{D}/occurrences.csv")
     # The frozen id.loc.gov lookups (reconcile.py). A deprecated id is read as
@@ -411,7 +453,8 @@ def main():
             bare = lc_rec.get(bare, {}).get("lcId", bare)
         return f"{reject_kinds.get(kind, kind)}:{bare}"
 
-    reject_ids, reject_fields, reject_used = set(), set(), set()
+    # Each rejected id or field, and the decision that rejects it.
+    reject_ids, reject_fields, reject_used = {}, {}, set()
     for d in decisions:
         if d["action"] != "reject":
             continue
@@ -420,11 +463,13 @@ def main():
             review.append({"issue": "bad-decision-key", "key": d["a"],
                            "detail": "reject takes an lc:, viaf:, isni:, gnd: or field: key"})
         elif k.startswith("field:"):
-            reject_fields.add(k)
+            reject_fields.setdefault(k, d)
         else:
-            reject_ids.add(k)
+            reject_ids.setdefault(k, d)
             rec = lc_rec.get(k[5:], {}) if k.startswith("lcId:") else {}
-            reject_ids.update(f"{f}:{rec[f]}" for f in ("viaf", "isni") if rec.get(f))
+            for f in ("viaf", "isni"):
+                if rec.get(f):
+                    reject_ids.setdefault(f"{f}:{rec[f]}", d)
 
     uf = UF()
     for i, o in enumerate(occ):
@@ -455,6 +500,8 @@ def main():
         kept = [] if whole else [k for k in o["ids"] if k not in reject_ids]
         reject_used.update(k for k in o["ids"] if k in reject_ids)
         reject_used.update({o["field"]} if whole else ())
+        o["rejects"] = [reject_ids[k] for k in o["ids"] if k in reject_ids]
+        o["rejects"] += [reject_fields[o["field"]]] if whole else []
         drop_dates = whole and o["personal"]
         if len(kept) < len(o["ids"]) and not any(
                 k.startswith(("lcId:", "gnd:", "wcEntity:")) for k in kept):
@@ -476,6 +523,12 @@ def main():
     for o in occ:
         for k in o["ids"]:
             uf.union(("o", o["i"]), ("id", k))
+
+    # The clusters after each of rules 1-3, for matched_by.
+    phases = []
+    def end_phase(kind):
+        phases.append((kind, {n: uf.find(n) for n in list(uf.p)}))
+    end_phase("identifier")
 
     def lc_ids(root):
         return {k for k in members_ids[root] if k.startswith("lcId:")}
@@ -534,6 +587,7 @@ def main():
             by_heading[o["headingKey"]].append(o)
     for hk, group in sorted(by_heading.items()):
         try_merge([uf.find(("o", o["i"])) for o in group], "same heading", f"heading:{hk}")
+    end_phase("heading")
 
     # 3. Name-level joins, for clusters that rule 1-2 left without an LC, VIAF
     #    or ISNI anchor ("local" clusters, GND-only ones included). A dated local cluster joins the one
@@ -600,6 +654,7 @@ def main():
             uf.union(uf.find(pool[0]), next(iter(cands)))
         elif len(cands) > 1:
             ambiguous.append(("ambiguous-undated-name", nk, pool[0], cands))
+    end_phase("name")
 
     # 4. Hand merges.
     # A key can be held by occurrences in several clusters -- a name: key always
@@ -629,11 +684,16 @@ def main():
             return None
         return next(iter(roots))
 
+    merges = collections.defaultdict(list)
     for d in decisions:
         if d["action"] == "merge":
             ra, rb = decision_root(d["a"], d), decision_root(d["b"], d)
             if ra is not None and rb is not None:
                 uf.union(ra, rb)
+                before = phases[-1][1]
+                ca, cb = before[key_occ[d["a"]][0]], before[key_occ[d["b"]][0]]
+                merges[ca].append((cb, d))
+                merges[cb].append((ca, d))
 
     for issue, nk, local, cands in ambiguous:
         cands = {uf.find(c) for c in cands}
@@ -737,9 +797,8 @@ def main():
         pool = ([o for o in os_ if any(k.startswith("lcId:") for k in o["ids"])]
                 or [o for o in os_ if o["headingKey"] and o["personal"]] or os_)
         heads = collections.Counter(o["label"] for o in pool)
-        label = (label_override.get(root)
-                 or lc_rec.get(lc_id, {}).get("label")
-                 or sorted(heads.items(), key=lambda kv: (-kv[1], -len(kv[0]), kv[0]))[0][0])
+        head = sorted(heads.items(), key=lambda kv: (-kv[1], -len(kv[0]), kv[0]))[0][0]
+        label = label_override.get(root) or lc_rec.get(lc_id, {}).get("label") or head
         base = lc_id or slug(label) or "unnamed"
         used_keys[base] += 1
         key = base if used_keys[base] == 1 else f"{base}-{used_keys[base]}"
@@ -749,12 +808,17 @@ def main():
             uri = f"http://isni.org/isni/{isni_id}"
         else:
             uri = f"{AB}creator/{key}"
+        # What the agent is named from, for matched_by.
+        if lc_id or viaf_id or isni_id:
+            anchors = {("id", f"lcId:{lc_id}" if lc_id else f"viaf:{viaf_id}" if viaf_id else f"isni:{isni_id}")}
+        else:
+            anchors = {("o", o["i"]) for o in pool if o["label"] == head}
         agents[root] = {"agentKey": key, "agentUri": uri, "label": label,
                         "lcId": lc_id, "viaf": viaf_id, "isni": isni_id,
                         "personal": any(o["personal"] for o in os_),
                         "nameKeys": {o["nameKey"] for o in os_},
                         "authIds": held_ids(lc, viaf, isni, ids("gnd")),
-                        "root": root, "occ": os_,
+                        "root": root, "occ": os_, "anchors": anchors,
                         "headings": " | ".join(sorted(collections.Counter(o["heading"] for o in os_))),
                         "occurrences": len(os_),
                         "works": len({(o["source"], o["canonicalKey"]) for o in os_})}
@@ -778,10 +842,14 @@ def main():
     rows = {}
     for o in occ:
         a = agents[uf.find(("o", o["i"]))]
+        how, merged = matched_by(o, a["anchors"], phases, merges)
+        # In the order they are applied, each once.
+        taken = dict.fromkeys(decision_text(d) for d in o["rejects"] + merged)
         k = (o["source"], o["canonicalKey"], o["tag"], o["position"], a["agentKey"])
         rows[k] = {"source": o["source"], "canonicalKey": o["canonicalKey"], "tag": o["tag"],
                    "position": o["position"], "name": o["name"], "agentKey": a["agentKey"],
-                   "agentUri": a["agentUri"], "label": a["label"], "wikidata": a["wikidata"]}
+                   "agentUri": a["agentUri"], "label": a["label"], "wikidata": a["wikidata"],
+                   "matchedBy": how, "decisions": "; ".join(taken)}
 
     # 6. Zotero fallback for books with no MARC creator field. A "related"
     # name/title field (#32: $t, ind2 not 2) credits the related work, not the
@@ -836,13 +904,15 @@ def main():
             first, _ = split_dates(z["firstName"])
             nk = fold(f"{z['lastName']} {first}")
         cands = by_name.get(nk, set())
+        how, taken = "name", ""
         if (z["canonicalKey"], nk) in placed:
             used_places.add((z["canonicalKey"], nk))
-            root, _d = placed[(z["canonicalKey"], nk)]
+            root, d = placed[(z["canonicalKey"], nk)]
             if root is None:
                 zstats["uncredited by decision"] += 1
                 continue
             cands = {root}
+            how, taken = "decision", decision_text(d)
             zstats["placed"] += 1
         elif len(cands) != 1:
             zstats["unmatched" if not cands else "ambiguous"] += 1
@@ -861,7 +931,7 @@ def main():
             "wikidata": a["wikidata"],
             "primary": "y" if z["creatorType"] in ZOTERO_PRIMARY else "",
             "roleUri": f"http://id.loc.gov/vocabulary/relators/{code}" if code else "",
-            "roleTerm": term}
+            "roleTerm": term, "matchedBy": how, "decisions": taken}
 
     for (key, nk), (_r, d) in placed.items():
         if (key, nk) not in used_places:
@@ -869,7 +939,8 @@ def main():
                            "detail": f"place {d['a']} {d['b']}: no Zotero-only credit with that name"})
 
     write(f"{D}/agents.csv", ["source", "canonicalKey", "tag", "position", "name", "agentKey", "agentUri",
-                              "label", "wikidata", "primary", "roleUri", "roleTerm"],
+                              "label", "wikidata", "primary", "roleUri", "roleTerm",
+                              "matchedBy", "decisions"],
           sorted(rows.values(), key=lambda r: (r["source"], r["canonicalKey"], r["tag"],
                                                int(r.get("position") or 0), r["name"], r["agentKey"])))
     write(f"{D}/authority.csv", ["agentKey", "agentUri", "label", "lcId", "viaf", "isni",

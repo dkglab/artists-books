@@ -113,10 +113,9 @@ who it names. `make why-credited KEY=225WX3DB` shows both.
   and the record to its file. The harvest server is already there as `999 $d`,
   except on the 1,290 held records, which came from the Sloane catalogue and have
   none. A table row leads to its CSV.
-- **One gap: who a creator is.** `agents.csv` doesn't say which hand decision or
-  authority match gave a field its agent. Recording that means a change to
-  `sources/creators/build.py` (see [step 2](#2-contributions-and-agents)), and the
-  same goes for the publishers table.
+- **Who a creator is.** `agents.csv` says whether an identifier, a heading, a name
+  or a hand decision gave a field its agent, and which decision (see
+  [step 2](#2-contributions-and-agents)). The publishers table doesn't say so yet.
 - **Field-level links go on the main statement only**: the edge from the work to
   a contribution, title or related work, not every label beneath it. Annotating
   everything would swamp the rules. Rule-level provenance covers every triple.
@@ -188,12 +187,13 @@ change, checked against the W3C tests. The rule bodies are ordinary SPARQL
 
 ## Where things stand
 
-Steps 1 and 2 are done, except for one follow-up listed under step 2. They are three
-stacked PRs awaiting review:
+Steps 1 and 2 are done. They are four stacked PRs awaiting review:
 [#284](https://github.com/dkglab/artists-books/pull/284) has the runner,
-[#285](https://github.com/dkglab/artists-books/pull/285) the foundation, and the PR
-for step 2 the first two rule sets, `rules/contributions.ttl` and
-`rules/agents.ttl`. [`rules/README.md`](rules/README.md) says how to add another.
+[#285](https://github.com/dkglab/artists-books/pull/285) the foundation,
+[#286](https://github.com/dkglab/artists-books/pull/286) the first two rule sets,
+`rules/contributions.ttl` and `rules/agents.ttl`, and the last one records in
+`agents.csv` how each agent was chosen. [`rules/README.md`](rules/README.md) says
+how to add another rule set.
 
 The rules give the same 62,275 contribution, role and agent triples as the queries
 they replace. `artists-books.rq` is about 180 lines shorter, and
@@ -273,12 +273,12 @@ self-contained query until the pattern is settled.
 - [x] Remove the creator logic from both old queries. `artists-books.rq` keeps its
       name/title branch, and its `agents.csv` join, until step 3.
 - [x] Decide whether `agents.csv` should record how each agent was resolved. Yes,
-      but in a PR of its own (below). About half of the MARC creator fields, 5,296 of
+      in a PR of its own (below). About half of the MARC creator fields, 5,296 of
       11,162, have no identifier. Their agent rests on a heading, a name or a hand
       decision, and neither the field nor its row says which.
-- [ ] Add that column to `agents.csv`, saying whether an identifier, a dated
-      heading, a name or a decision placed the field. It changes `build.py` and
-      every row of a committed table, but no triple in the graphs.
+- [x] Add that to `agents.csv`. `matchedBy` says whether an identifier, a heading,
+      a name or a decision placed the field, and `decisions` which decision. No
+      triple in the graphs changes.
 - [x] Keep the `check_positions.py` gate. The rules still find a field by its
       position in `agents.csv`, so the build now makes the check before it runs them.
 

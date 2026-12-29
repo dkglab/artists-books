@@ -19,6 +19,7 @@
   xyz:agentUri "http://viaf.org/viaf/13812524" ;
   xyz:canonicalKey "223XB7SC" ;
   xyz:label "Ellis, Elsi Vassdal" ;
+  xyz:matchedBy "name" ;
   xyz:name "elliselsivassdal" ;
   xyz:primary "y" ;
   xyz:roleTerm "author" ;
@@ -35,6 +36,7 @@
   xyz:agentUri "http://viaf.org/viaf/14439188" ;
   xyz:canonicalKey "225WX3DB" ;
   xyz:label "Timm, Jill" ;
+  xyz:matchedBy "name" ;
   xyz:name "Timm, Jill" ;
   xyz:position "9" ;
   xyz:source "book" ;
@@ -48,6 +50,7 @@
   xyz:agentUri "http://viaf.org/viaf/129341539" ;
   xyz:canonicalKey "225WX3DB" ;
   xyz:label "Mystical Places Press" ;
+  xyz:matchedBy "heading" ;
   xyz:name "Mystical Places Press" ;
   xyz:position "22" ;
   xyz:source "book" ;
@@ -62,6 +65,7 @@
   xyz:agentUri "http://viaf.org/viaf/153892316" ;
   xyz:canonicalKey "2FSKEUR8" ;
   xyz:label "Flying Fish Press" ;
+  xyz:matchedBy "identifier" ;
   xyz:name "Flying Fish Press" ;
   xyz:position "7" ;
   xyz:source "book" ;
@@ -76,6 +80,7 @@
   xyz:agentUri "http://viaf.org/viaf/39578928" ;
   xyz:canonicalKey "473HHCNJ" ;
   xyz:label "Glover, Crispin" ;
+  xyz:matchedBy "name" ;
   xyz:name "glovercrispin" ;
   xyz:roleTerm "editor" ;
   xyz:roleUri "http://id.loc.gov/vocabulary/relators/edt" ;
@@ -91,6 +96,7 @@
   xyz:agentUri "http://viaf.org/viaf/153892316" ;
   xyz:canonicalKey "5GHN94A7" ;
   xyz:label "Flying Fish Press" ;
+  xyz:matchedBy "heading" ;
   xyz:name "Flying Fish Press" ;
   xyz:position "45" ;
   xyz:source "book" ;
@@ -105,6 +111,7 @@
   xyz:agentUri "https://dkglab.github.io/ns/artists-books/creator/molinaro-ursule" ;
   xyz:canonicalKey "HUWYAGZ2" ;
   xyz:label "Molinaro, Ursule" ;
+  xyz:matchedBy "name" ;
   xyz:name "Molinaro, Ursule" ;
   xyz:position "9" ;
   xyz:source "book" ;
@@ -118,6 +125,7 @@
   xyz:agentUri "https://dkglab.github.io/ns/artists-books/creator/molinaro-ursule" ;
   xyz:canonicalKey "HUWYAGZ2" ;
   xyz:label "Molinaro, Ursule" ;
+  xyz:matchedBy "name" ;
   xyz:name "Molinaro, Ursule" ;
   xyz:position "21" ;
   xyz:source "book" ;
@@ -131,6 +139,7 @@
   xyz:agentUri "https://dkglab.github.io/ns/artists-books/creator/melbourne-festival-2001" ;
   xyz:canonicalKey "PZ4IWSGW" ;
   xyz:label "Melbourne Festival, (2001)" ;
+  xyz:matchedBy "new" ;
   xyz:name "Melbourne Festival" ;
   xyz:position "25" ;
   xyz:source "book" ;
@@ -144,6 +153,7 @@
   xyz:agentUri "http://viaf.org/viaf/138626146" ;
   xyz:canonicalKey "AG8A7N6R" ;
   xyz:label "Wexford Arts Centre" ;
+  xyz:matchedBy "identifier" ;
   xyz:name "Wexford Arts Centre" ;
   xyz:position "12" ;
   xyz:source "reference" ;
@@ -158,6 +168,7 @@
   xyz:agentUri "https://dkglab.github.io/ns/artists-books/creator/no2023039807" ;
   xyz:canonicalKey "AG8A7N6R" ;
   xyz:label "Sun Moon & Stars Press" ;
+  xyz:matchedBy "identifier" ;
   xyz:name "Sun, Moon & Stars Press" ;
   xyz:position "13" ;
   xyz:source "reference" ;

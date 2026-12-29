@@ -28,7 +28,7 @@ Regenerate with `make -C sources <target>` (GNU Make ≥ 4.3).
 | `wikidata.csv` | `wikidata.py` | **Frozen** Wikidata Query Service lookup (#187): every LC id (`wdt:P244`), VIAF (`P214`), ISNI (`P213`) and GND id (`P227`) above, as `property,id,qid`. Keyed by id, not by agent, so it holds when the clustering changes. External; committed. |
 | `decisions.csv` | a person | Hand overrides (below). Not generated. |
 | `authority.csv` | `build.py` | One row per resolved agent: key, URI, label, ids, work/occurrence counts, every heading seen. For reading and review. |
-| `agents.csv` | `build.py` | **The join table that the rules read** (and `artists-books.rq`, for the creators of related works): `(source, canonicalKey, tag, position) → agentKey, agentUri, label` (with `name` for reading), plus `tag = zotero` rows for the fallback. |
+| `agents.csv` | `build.py` | **The join table that the rules read** (and `artists-books.rq`, for the creators of related works): `(source, canonicalKey, tag, position) → agentKey, agentUri, label` (with `name` for reading), plus `tag = zotero` rows for the fallback. `matchedBy` and `decisions` say [how the agent was chosen](#how-each-agent-was-chosen). |
 | `review.csv` | `build.py` | What the rules declined to decide. |
 | `wikidata-candidates.csv` | `wikidata_crosscheck.py` | QIDs from the #2 reconciliation that the id lookup misses or contradicts, for review (see *Wikidata*). |
 
@@ -125,6 +125,32 @@ Zotero creators, matched by name key to an agent only when exactly one agent
 carries the name. Unmatched Zotero names are not minted as new agents. Artist,
 author and creator types become `bflc:PrimaryContribution` (the equivalent of a
 1xx) so the site's cards credit them.
+
+### How each agent was chosen
+
+Each row of `agents.csv` says why its field has that agent, so that a doubtful
+credit can be traced. `make why-credited KEY=…` shows it for one work.
+
+`matchedBy` is the weakest link that was needed to join the field to what the
+agent is named from. That is its LC, VIAF or ISNI id. For an agent with none, it
+is the other fields with the heading that gives its label.
+
+| `matchedBy` | what joined the field to its agent | MARC rows | Zotero rows |
+|---|---|---|---|
+| `identifier` | the field's own identifiers (rule 1) | 4,372 | |
+| `heading` | also a shared dated, corporate or meeting heading (rule 2) | 1,788 | |
+| `name` | also a name alone (rule 3, or the Zotero fallback) | 1,853 | 1,073 |
+| `decision` | also a `merge` or `place` in `decisions.csv` | 17 | 12 |
+| `new` | nothing: only this field has the heading that names the agent, which has no LC, VIAF or ISNI id | 3,132 | |
+
+A field can have an identifier of its own and still say `name`. *Miller, John* in
+CQXD8NXU has only a GND id, which doesn't lead to the LC id of its agent.
+
+`decisions` gives the rows of `decisions.csv` that were used for this field, as
+`action a b`, separated by `; `: the `merge` or `place` that joined it, and any
+`reject` that took an identifier or dates from it. The actions that place no
+field (`separate`, `label`, `prefer`, `wikidata`, `distinct`) aren't given. They
+can still affect a row: a `prefer` changes which id the agent is named from.
 
 ## `decisions.csv`
 

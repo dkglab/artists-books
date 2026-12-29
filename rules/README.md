@@ -101,13 +101,12 @@ SELECT ?p ?o ?rule ?source {
 
 [`queries/why-credited.rq`](../queries/why-credited.rq) goes on to the source. For
 each person credited on a work, it gives the rule, what the MARC field says, the file
-it is in and the row of `agents.csv` that says who it names:
+it is in, the row of `agents.csv` that says who it names, and how
+`sources/creators/build.py` chose that agent:
 
 ```
 make why-credited KEY=225WX3DB
 ```
-
-It can't yet say how `sources/creators/build.py` chose the agent in that row.
 
 The records and rows themselves are not in Fuseki: they are 2.9 million triples,
 against fewer than 400,000 in all the graphs that it loads. Query them with `arq`
