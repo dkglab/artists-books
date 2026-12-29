@@ -25,7 +25,7 @@ rule:example-title a sh:SPARQLRule ;
       ?a m:code "a" ; m:value ?raw .
       BIND(REPLACE(?raw, "^\\\\s+|[\\\\s.,;:/]+$", "") AS ?label)
       BIND(IRI(CONCAT(STR(ab:), "work/", ?key)) AS ?work)
-      BIND(IRI(CONCAT(STR(ab:), "annotation/", SHA256(CONCAT("label ", STR(?field))))) AS ?note)
+      BIND(IRI(CONCAT(STR(ab:), "annotation/", SHA256(CONCAT("label ", STR(?field), " ", ?label)))) AS ?note)
     }
   """ .
 
@@ -43,6 +43,6 @@ rule:example-no-title a sh:SPARQLRule ;
       BIND(IRI(CONCAT(STR(ab:), "work/", ?key)) AS ?work)
       FILTER NOT EXISTS { ?work rdfs:label ?any }
       BIND(CONCAT("Untitled (", ?key, ")") AS ?label)
-      BIND(IRI(CONCAT(STR(ab:), "annotation/", SHA256(CONCAT("label ", STR(?record))))) AS ?note)
+      BIND(IRI(CONCAT(STR(ab:), "annotation/", SHA256(CONCAT("label ", STR(?record), " ", ?label)))) AS ?note)
     }
   """ .

@@ -22,3 +22,11 @@
   rdfs:label "Untitled (BBBBBBBB)"
     {| prov:wasDerivedFrom <marc/reference/BBBBBBBB> |}
     {| sh:sourceRule rule:example-no-title |} .
+
+<work/CCCCCCCC>
+  rdfs:label "First"
+    {| prov:wasDerivedFrom <marc/book/CCCCCCCC/2> |}
+    {| sh:sourceRule rule:example-title |} ;
+  rdfs:label "Second"
+    {| prov:wasDerivedFrom <marc/book/CCCCCCCC/2> |}
+    {| sh:sourceRule rule:example-title |} .

@@ -95,20 +95,26 @@ RULE_SETS := $(patsubst rules/%.ttl,%,$(filter-out rules/prefixes.ttl,$(RULES)))
 RULE_GRAPHS := $(RULE_SETS:%=graph/%.ttl)
 
 # Checked before the rules run, not only by `make validate`: the runner would
-# leave out a rule that is in no rule set, with no error.
-graph/.rules-valid: $(RULES) rules/shape.ttl | tools/jena/bin/riot
+# leave out a rule that is in no rule set, or in one that isn't named after its
+# file, with no error.
+#
+# The directory as well as the files, here and for the run: see
+# graph/publications.ttl below.
+graph/.rules-valid: rules $(RULES) rules/shape.ttl \
+tools/staged-build/check_rule_sets.py | tools/jena/bin/riot
 	@mkdir -p graph
-	./tools/jena/bin/riot --validate $^
+	./tools/jena/bin/riot --validate $(RULES) rules/shape.ttl
 	./tools/jena/bin/riot -q --output=nt $(RULES) > graph/rules.nt
 	./tools/jena/bin/shacl validate --text --shapes rules/shape.ttl --data graph/rules.nt \
 	  > graph/rules-report.txt
 	@grep -qx Conforms graph/rules-report.txt || { cat graph/rules-report.txt >&2; exit 1; }
+	@python3 tools/staged-build/check_rule_sets.py graph/rules.nt $(RULE_SETS)
 	@echo "$(RULES) are valid."
 	@touch $@
 
 # One run of the runner writes every rule set's graph. A stamp stands for the
 # run, because GNU Make 3.81, macOS's, has no grouped targets.
-graph/.rules-run: $(SOURCE_GRAPH) $(RULES) graph/.rules-valid \
+graph/.rules-run: $(SOURCE_GRAPH) rules $(RULES) graph/.rules-valid \
 tools/shacl-rules/Rules.java tools/shacl-rules/Skolemizer.java \
 tools/staged-build/check_provenance.py tools/staged-build/build_record.py \
 | $(RUNNER)/.built
@@ -254,7 +260,8 @@ sources/construction-methods.ttl \
 sources/subject-terms.ttl \
 sources/image-view-types.ttl
 
-graph/sort-keys.ttl: queries/sort-keys.rq $(SORT_KEY_INPUTS) | tools/jena/bin/riot
+# The directory rules/ is here for when the last rule set is deleted.
+graph/sort-keys.ttl: queries/sort-keys.rq $(SORT_KEY_INPUTS) rules | tools/jena/bin/riot
 	@mkdir -p graph
 	./tools/jena/bin/arq --query $< --results=TTL $(addprefix --data ,$(SORT_KEY_INPUTS)) > $@
 
@@ -265,13 +272,15 @@ CONSTRUCTED_GRAPHS := $(filter graph/%,$(SORT_KEY_INPUTS)) graph/sort-keys.ttl
 
 # What main builds, from its own queries and sources but with the tools
 # installed here. Takes about 3 minutes. Rebuild it whenever main changes.
-# sources/zotero is left out because it is large and no graph reads it.
+# sources/zotero is left out because it is large and no graph reads it. rules/
+# is named only if $(BASELINE) has it, because git archive fails on a path that
+# doesn't exist.
 BASELINE ?= main
 graph-baseline: tools/jena/bin/riot tools/sparql-anything/sparql-anything.jar
 	rm -rf graph/baseline
 	mkdir -p graph/baseline/tree
 	git archive $(BASELINE) -- Makefile queries sources tools ':!sources/zotero' \
-	  > graph/baseline/tree.tar
+	  $$(git ls-tree --name-only $(BASELINE) rules) > graph/baseline/tree.tar
 	tar xf graph/baseline/tree.tar -C graph/baseline/tree
 	for t in jena sparql-anything; do \
 	  rm -r graph/baseline/tree/tools/$$t && \

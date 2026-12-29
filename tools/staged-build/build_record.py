@@ -26,8 +26,12 @@ def digest(path):
         listing = "".join(f"{digest(os.path.join(path, name))}  {name}\n"
                           for name in sorted(os.listdir(path)))
         return hashlib.sha256(listing.encode()).hexdigest()
+    # Not hashlib.file_digest: it needs Python 3.11, and macOS's python3 is 3.9.
+    sha256 = hashlib.sha256()
     with open(path, "rb") as f:
-        return hashlib.file_digest(f, "sha256").hexdigest()
+        while chunk := f.read(1 << 20):
+            sha256.update(chunk)
+    return sha256.hexdigest()
 
 
 def git(*args):

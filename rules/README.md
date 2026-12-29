@@ -21,7 +21,8 @@ make graph-diff        # compare all the constructed graphs with them
 ## Adding a rule set
 
 1. Write `rules/<name>.ttl`. The Makefiles find it by themselves, and Fuseki
-   loads its graph.
+   loads its graph. The build fails if its rule set isn't `rule:<name>`, or if it
+   has a second one.
 2. If it needs a table, add a line to the list in `queries/tables.rq`, its file
    to `TABLES` in the Makefile, and its class to `docs/vocab.ttl`.
 3. Pick the awkward records and run
@@ -41,12 +42,13 @@ make graph-diff        # compare all the constructed graphs with them
   `sh:construct`. Cover each cleanup pattern in the fixture.
 - **Say which field or row the main triple came from**, by annotating it. The
   runner records the rule by itself. Give the annotation an IRI under
-  `annotation/`, made from what it is about:
+  `annotation/`, made from the source and the value, because one field can give
+  several values:
 
   ```sparql
   CONSTRUCT { ?work rdfs:label ?label ~ ?note {| prov:wasDerivedFrom ?field |} }
   ...
-  BIND(IRI(CONCAT(STR(ab:), "annotation/", SHA256(CONCAT("label ", STR(?field))))) AS ?note)
+  BIND(IRI(CONCAT(STR(ab:), "annotation/", SHA256(CONCAT("label ", STR(?field), " ", ?label)))) AS ?note)
   ```
 - **Put a fallback in a later `sh:layer`**, where it can see what the earlier
   rules gave.

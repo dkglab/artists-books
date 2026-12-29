@@ -17,7 +17,7 @@ make clean        # remove generated files (graph/, web/site/, web/.snowman/)
 make superclean   # also remove downloaded tool binaries under tools/
 ```
 
-The Makefile auto-fetches all tools (Jena, Fuseki, SPARQL-Anything, Snowman) into `tools/<tool>/` on first use — no system installs beyond a JVM and `sqlite3`.
+The Makefile auto-fetches all tools (Jena, Fuseki, SPARQL-Anything, Snowman) into `tools/<tool>/` on first use — no system installs beyond a JDK, Python 3.9 or later and `sqlite3`.
 
 Those four tools are pinned by a `*_VERSION :=` line, and `renovate.json` watches the pins (#175). SPARQL-Anything and Snowman are pinned in their own `tools/<tool>/Makefile` and looked up on GitHub releases. Jena and Fuseki share a single pin, `JENA_VERSION` in `tools/jena/version.mk`, which both of their Makefiles include and which is looked up on the `apache/jena` GitHub tags (`jena-<version>`; the pattern skips module and RC tags). Maven Central was dropped as its source because it rate-limits the hosted Renovate's shared IPs with 429s, which left the Jena lookup failing on every run (#177). They are separate Apache downloads, kept in separate directories, but they come from one release, so one pin keeps them from drifting apart. Renovate runs weekly and never automerges, because a bump can change the build output without any error (#174). If you rename a pin variable, update its `matchStrings` too. Otherwise Renovate silently stops seeing it. yaz-client has no feed Renovate can read, so nothing watches it.
 

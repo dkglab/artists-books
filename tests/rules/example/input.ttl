@@ -9,3 +9,10 @@
 
 <marc/reference/BBBBBBBB> m:track "reference" ; m:key "BBBBBBBB" ; m:field <marc/reference/BBBBBBBB/2> .
 <marc/reference/BBBBBBBB/2> m:tag "100" ; m:ind1 "1" ; m:ind2 " " ; m:position 2 .
+
+# Two labels from one field, each of which must have its source.
+<marc/book/CCCCCCCC> m:track "book" ; m:key "CCCCCCCC" ; m:field <marc/book/CCCCCCCC/2> .
+<marc/book/CCCCCCCC/2> m:tag "245" ; m:ind1 "0" ; m:ind2 "0" ; m:position 2 ;
+  m:subfield <marc/book/CCCCCCCC/2/1> , <marc/book/CCCCCCCC/2/2> .
+<marc/book/CCCCCCCC/2/1> m:code "a" ; m:position 1 ; m:value "First ;" .
+<marc/book/CCCCCCCC/2/2> m:code "a" ; m:position 2 ; m:value "Second /" .

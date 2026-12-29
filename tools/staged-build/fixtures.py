@@ -95,15 +95,18 @@ def raw(path):
 
 def annotated(graph, provenance):
     """The rules' output as Turtle, each triple with its provenance."""
-    reified, said = {}, defaultdict(list)
+    # A rule can use one annotation, and so one reifier, for several triples.
+    reified, said = defaultdict(list), defaultdict(list)
     for s, p, o in raw(provenance):
         if p == f"<{RDF}reifies>":
-            reified[s] = tuple(o.removeprefix("<<( ").removesuffix(" )>>").split(" ", 2))
+            reified[s].append(tuple(o.removeprefix("<<( ").removesuffix(" )>>").split(" ", 2)))
         else:
             said[s].append(f"{turtle(p)} {turtle(o)}")
     notes = defaultdict(list)
-    for reifier, triple in reified.items():
-        notes[triple].append(" ; ".join(sorted(said.pop(reifier, []))))
+    for reifier, annotates in reified.items():
+        note = " ; ".join(sorted(said.pop(reifier, [])))
+        for triple in annotates:
+            notes[triple].append(note)
     rows = [(s, p, o, sorted(notes.pop((s, p, o), []))) for s, p, o in raw(graph)]
     if said or notes:
         raise SystemExit(f"provenance about no triple in the graph: {[*said, *notes][:3]}")
