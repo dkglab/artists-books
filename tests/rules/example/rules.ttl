@@ -1,0 +1,48 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix rule: <https://dkglab.github.io/ns/artists-books/rule/> .
+@prefix marctag: <https://dkglab.github.io/ns/artists-books/marc/tag/> .
+
+# Not part of the build. This tests the test harness, and shows how a rule is
+# written: rules/README.md explains it.
+
+rule:example a sh:RuleSet ;
+  rdfs:label "Example: a label for each work" ;
+  sh:hasRule rule:example-title, rule:example-no-title .
+
+rule:example-title a sh:SPARQLRule ;
+  rdfs:label "Label from the MARC 245" ;
+  dct:description "Uses $a only, without its closing punctuation." ;
+  dct:source marctag:245 ;
+  sh:runOnce true ;
+  sh:prefixes rule:prefixes ;
+  sh:construct """
+    CONSTRUCT { ?work rdfs:label ?label ~ ?note {| prov:wasDerivedFrom ?field |} }
+    WHERE {
+      ?record m:key ?key ; m:field ?field .
+      ?field m:tag "245" ; m:subfield ?a .
+      ?a m:code "a" ; m:value ?raw .
+      BIND(REPLACE(?raw, "^\\\\s+|[\\\\s.,;:/]+$", "") AS ?label)
+      BIND(IRI(CONCAT(STR(ab:), "work/", ?key)) AS ?work)
+      BIND(IRI(CONCAT(STR(ab:), "annotation/", SHA256(CONCAT("label ", STR(?field))))) AS ?note)
+    }
+  """ .
+
+rule:example-no-title a sh:SPARQLRule ;
+  rdfs:label "Label for a record with no 245" ;
+  dct:description "In a later layer, so that it can see which works already have a label." ;
+  dct:source marctag:245 ;
+  sh:layer 1 ;
+  sh:runOnce true ;
+  sh:prefixes rule:prefixes ;
+  sh:construct """
+    CONSTRUCT { ?work rdfs:label ?label ~ ?note {| prov:wasDerivedFrom ?record |} }
+    WHERE {
+      ?record m:key ?key .
+      BIND(IRI(CONCAT(STR(ab:), "work/", ?key)) AS ?work)
+      FILTER NOT EXISTS { ?work rdfs:label ?any }
+      BIND(CONCAT("Untitled (", ?key, ")") AS ?label)
+      BIND(IRI(CONCAT(STR(ab:), "annotation/", SHA256(CONCAT("label ", STR(?record))))) AS ?note)
+    }
+  """ .

@@ -1,0 +1,25 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rule: <https://dkglab.github.io/ns/artists-books/rule/> .
+
+# The prefixes that every rule's query can use, through sh:prefixes rule:prefixes.
+rule:prefixes a owl:Ontology ;
+  rdfs:label "The rules that build the artists' books graphs" ;
+  dct:conformsTo <https://www.w3.org/TR/2026/WD-shacl12-inference-rules-20261218/> ;
+  sh:declare
+    # What the rules write.
+    [ sh:prefix "ab"    ; sh:namespace "https://dkglab.github.io/ns/artists-books/"^^xsd:anyURI ] ,
+    [ sh:prefix "bf"    ; sh:namespace "http://id.loc.gov/ontologies/bibframe/"^^xsd:anyURI ] ,
+    [ sh:prefix "bflc"  ; sh:namespace "http://id.loc.gov/ontologies/bflc/"^^xsd:anyURI ] ,
+    [ sh:prefix "owl"   ; sh:namespace "http://www.w3.org/2002/07/owl#"^^xsd:anyURI ] ,
+    [ sh:prefix "prov"  ; sh:namespace "http://www.w3.org/ns/prov#"^^xsd:anyURI ] ,
+    [ sh:prefix "rdf"   ; sh:namespace "http://www.w3.org/1999/02/22-rdf-syntax-ns#"^^xsd:anyURI ] ,
+    [ sh:prefix "rdfs"  ; sh:namespace "http://www.w3.org/2000/01/rdf-schema#"^^xsd:anyURI ] ,
+    [ sh:prefix "xsd"   ; sh:namespace "http://www.w3.org/2001/XMLSchema#"^^xsd:anyURI ] ,
+    # What they read: the copies that queries/marc.rq and queries/tables.rq make.
+    [ sh:prefix "m"     ; sh:namespace "https://dkglab.github.io/ns/artists-books/marc#"^^xsd:anyURI ] ,
+    [ sh:prefix "t"     ; sh:namespace "https://dkglab.github.io/ns/artists-books/table#"^^xsd:anyURI ] ,
+    [ sh:prefix "xyz"   ; sh:namespace "http://sparql.xyz/facade-x/data/"^^xsd:anyURI ] .

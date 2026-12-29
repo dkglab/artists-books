@@ -1,0 +1,11 @@
+@base <https://dkglab.github.io/ns/artists-books/> .
+@prefix m: <https://dkglab.github.io/ns/artists-books/marc#> .
+
+<marc/book/AAAAAAAA> m:track "book" ; m:key "AAAAAAAA" ; m:field <marc/book/AAAAAAAA/3> .
+<marc/book/AAAAAAAA/3> m:tag "245" ; m:ind1 "1" ; m:ind2 "0" ; m:position 3 ;
+  m:subfield <marc/book/AAAAAAAA/3/1> , <marc/book/AAAAAAAA/3/2> .
+<marc/book/AAAAAAAA/3/1> m:code "a" ; m:position 1 ; m:value "  \"Slash\\\" — a book :" .
+<marc/book/AAAAAAAA/3/2> m:code "b" ; m:position 2 ; m:value "a subtitle /" .
+
+<marc/reference/BBBBBBBB> m:track "reference" ; m:key "BBBBBBBB" ; m:field <marc/reference/BBBBBBBB/2> .
+<marc/reference/BBBBBBBB/2> m:tag "100" ; m:ind1 "1" ; m:ind2 " " ; m:position 2 .

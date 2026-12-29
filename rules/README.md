@@ -1,0 +1,97 @@
+# Rules
+
+The rules of the staged build ([`PLAN.md`](../PLAN.md)). Each `<name>.ttl` holds
+one `sh:RuleSet`, `rule:<name>`, and builds `graph/<name>.ttl`. There are none
+yet: the first come with step 2 of the plan. [`tests/rules/example/rules.ttl`](../tests/rules/example/rules.ttl)
+is a complete small example.
+
+- `prefixes.ttl` has the prefixes that every rule can use, and names the version
+  of the SHACL draft that the rules follow.
+- `shape.ttl` is the SHACL shape that every rule must meet.
+
+```
+make source-graph      # copy the MARC and the tables to graph/source/
+make graph/titles.ttl  # run the rules (every rule set runs together)
+make validate          # check the rules against shape.ttl
+make test-rules        # run each fixture, in our runner and in PurRDF
+make graph-baseline    # build main's graphs, for comparison
+make graph-diff        # compare all the constructed graphs with them
+```
+
+## Adding a rule set
+
+1. Write `rules/<name>.ttl`. The Makefiles find it by themselves, and Fuseki
+   loads its graph.
+2. If it needs a table, add a line to the list in `queries/tables.rq`, its file
+   to `TABLES` in the Makefile, and its class to `docs/vocab.ttl`.
+3. Pick the awkward records and run
+   `make fixture NAME=<name> OF="225WX3DB 23XXDBF4 relators"`.
+   This writes `tests/rules/<name>/input.ttl`, with the MARC records of those two
+   works, the table rows that mention their keys, and the whole of `relators`.
+4. Run `make test-rules UPDATE=1`, and read `expected.ttl` before committing it.
+   It gives each triple with its rule and its source.
+
+`make test-rules` fails for a rule set with no fixture.
+
+## Writing a rule
+
+- **Give each rule one source and one kind of statement.** The provenance is only
+  as precise as the rules.
+- **Double every backslash.** `\s` is `\\s` in a SPARQL string and `\\\\s` inside
+  `sh:construct`. Cover each cleanup pattern in the fixture.
+- **Say which field or row the main triple came from**, by annotating it. The
+  runner records the rule by itself. Give the annotation an IRI under
+  `annotation/`, made from what it is about:
+
+  ```sparql
+  CONSTRUCT { ?work rdfs:label ?label ~ ?note {| prov:wasDerivedFrom ?field |} }
+  ...
+  BIND(IRI(CONCAT(STR(ab:), "annotation/", SHA256(CONCAT("label ", STR(?field))))) AS ?note)
+  ```
+- **Put a fallback in a later `sh:layer`**, where it can see what the earlier
+  rules gave.
+- **Don't join on a variable that may be unbound.** It matches everything.
+- **`BIND` sees only its own group**, not the variables bound outside a `UNION`
+  branch.
+
+## Names
+
+Everything is under `https://dkglab.github.io/ns/artists-books/`.
+
+| IRI | What it is | Written by |
+|---|---|---|
+| `marc/book/KEY`, `…/9`, `…/9/1` | A MARC record, its 9th field, and that field's 1st subfield | `queries/marc.rq` |
+| `table/agents/5` | The 5th row of `agents.csv`, not counting the header | `queries/tables.rq` |
+| `file/sources/relators.csv` | A file of this repository | both, and the build record |
+| `marc#`, `table#` | The terms that describe records and rows ([`vocab.ttl`](../docs/vocab.ttl)) | |
+| `rule/<name>` | A rule or a rule set | this directory |
+| `marc/tag/245`, `table/agents` | What a rule reads, in its `dct:source` | this directory |
+| `annotation/<sha256>` | A rule's own statement about a triple | the rules |
+| `derivation/<sha256>` | The runner's statement of which rule gave a triple | the runner |
+| `graph/provenance`, `graph/build` | The named graphs of the provenance and the build record | the Makefile |
+| `build/<time>`, `tool/<name>-<version>` | A build, and a tool that it used | `build_record.py` |
+
+## Asking where a triple came from
+
+`graph/provenance.trig` holds the annotations and derivations, and `graph/build.trig`
+the commit, the tool versions and the digest of every input and output of the last
+run. Fuseki loads each as a named graph, so a query sees them only with `GRAPH`:
+
+```sparql
+PREFIX ab: <https://dkglab.github.io/ns/artists-books/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+
+SELECT ?p ?o ?rule ?source {
+  GRAPH <https://dkglab.github.io/ns/artists-books/graph/provenance> {
+    ?note rdf:reifies <<( <https://dkglab.github.io/ns/artists-books/work/225WX3DB> ?p ?o )>> .
+    OPTIONAL { ?note sh:sourceRule ?rule }
+    OPTIONAL { ?note prov:wasDerivedFrom ?source }
+  }
+}
+```
+
+The records and rows themselves are not in Fuseki: they are 2.9 million triples,
+against fewer than 400,000 in all the graphs that it loads. Query them with `arq`
+in `graph/source/`.

@@ -27,6 +27,8 @@ tools/shacl-rules/*
 !tools/shacl-rules/Makefile
 !tools/shacl-rules/README.md
 !tools/shacl-rules/*.java
+# purrdf: likewise a generated venv
+tools/purrdf/venv/
 # fuzzy-match: commit the scripts, ignore the generated venv (issue #55)
 tools/fuzzy-match/venv/
 /graph/

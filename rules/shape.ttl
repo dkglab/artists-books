@@ -1,0 +1,47 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rule: <https://dkglab.github.io/ns/artists-books/rule/> .
+
+# What every rule and rule set in this directory must have. `make validate`
+# checks it, and so does the build, before it runs the rules.
+#
+# Several of these are not needed to run a rule, but a rule without them would
+# leave provenance that explains nothing, or would be left out with no error.
+
+rule:RuleShape a sh:NodeShape ;
+  sh:targetClass sh:SPARQLRule ;
+  sh:targetSubjectsOf sh:construct ;
+  sh:targetObjectsOf sh:hasRule ;
+  sh:class sh:SPARQLRule ;
+  sh:nodeKind sh:IRI ;
+  sh:pattern "^https://dkglab\\.github\\.io/ns/artists-books/rule/[a-z0-9-]+$" ;
+  sh:property
+    [ sh:path rdfs:label ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 1 ;
+      sh:message "A rule needs one rdfs:label." ] ,
+    [ sh:path dct:description ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 1 ;
+      sh:message "A rule needs one dct:description, saying what it does and why." ] ,
+    [ sh:path dct:source ; sh:minCount 1 ; sh:nodeKind sh:IRI ;
+      sh:pattern "^https://dkglab\\.github\\.io/ns/artists-books/(marc/tag/(LDR|[0-9]{3})|table/[a-z0-9-]+|graph/[a-z0-9-]+)$" ;
+      sh:message "A rule needs a dct:source for each thing it reads: marc/tag/<tag>, table/<name> or graph/<name>." ] ,
+    [ sh:path dct:references ; sh:nodeKind sh:IRI ] ,
+    [ sh:path dct:modified ; sh:maxCount 1 ; sh:datatype xsd:date ] ,
+    [ sh:path sh:construct ; sh:minCount 1 ; sh:maxCount 1 ] ,
+    [ sh:path sh:prefixes ; sh:hasValue rule:prefixes ;
+      sh:message "A rule must use the shared prefixes: sh:prefixes rule:prefixes." ] ,
+    [ sh:path sh:runOnce ; sh:hasValue true ;
+      sh:message "A rule must have sh:runOnce true. Put a rule that depends on another in a later sh:layer." ] ,
+    [ sh:path [ sh:inversePath sh:hasRule ] ; sh:minCount 1 ; sh:maxCount 1 ;
+      sh:message "A rule must be in exactly one rule set, or the build would skip it or write it twice." ] .
+
+rule:RuleSetShape a sh:NodeShape ;
+  sh:targetClass sh:RuleSet ;
+  sh:targetSubjectsOf sh:hasRule ;
+  sh:class sh:RuleSet ;
+  sh:nodeKind sh:IRI ;
+  sh:pattern "^https://dkglab\\.github\\.io/ns/artists-books/rule/[a-z0-9-]+$" ;
+  sh:property
+    [ sh:path rdfs:label ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 1 ;
+      sh:message "A rule set needs one rdfs:label." ] ,
+    [ sh:path sh:hasRule ; sh:minCount 1 ] .

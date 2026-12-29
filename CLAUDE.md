@@ -9,7 +9,10 @@ See `README.md` for the project overview and pipeline diagram. This file capture
 ```
 make all          # full pipeline: graph/{artists-books,reference-works,publications,publishers}.ttl, then web/site/index.html
 make serve        # build if needed, then snowman server on port 8080
-make validate     # run Jena riot --validate on docs/vocab.ttl + docs/description.ttl
+make validate     # run Jena riot --validate on docs/vocab.ttl + docs/description.ttl, and check rules/ against rules/shape.ttl
+make test-rules   # run each rule set's fixture (tests/rules/) in our runner and in PurRDF
+make graph-baseline  # build main's graphs into graph/baseline/ (~2 min) ...
+make graph-diff      # ... and compare all the constructed graphs with them, as one dataset
 make clean        # remove generated files (graph/, web/site/, web/.snowman/)
 make superclean   # also remove downloaded tool binaries under tools/
 ```
@@ -19,6 +22,12 @@ The Makefile auto-fetches all tools (Jena, Fuseki, SPARQL-Anything, Snowman) int
 Those four tools are pinned by a `*_VERSION :=` line, and `renovate.json` watches the pins (#175). SPARQL-Anything and Snowman are pinned in their own `tools/<tool>/Makefile` and looked up on GitHub releases. Jena and Fuseki share a single pin, `JENA_VERSION` in `tools/jena/version.mk`, which both of their Makefiles include and which is looked up on the `apache/jena` GitHub tags (`jena-<version>`; the pattern skips module and RC tags). Maven Central was dropped as its source because it rate-limits the hosted Renovate's shared IPs with 429s, which left the Jena lookup failing on every run (#177). They are separate Apache downloads, kept in separate directories, but they come from one release, so one pin keeps them from drifting apart. Renovate runs weekly and never automerges, because a bump can change the build output without any error (#174). If you rename a pin variable, update its `matchStrings` too. Otherwise Renovate silently stops seeing it. yaz-client has no feed Renovate can read, so nothing watches it.
 
 `sources/Makefile` is the one exception: it uses grouped targets and so needs **GNU Make ≥ 4.3**. macOS's `/usr/bin/make` is GNU Make 3.81, where grouped targets silently degrade and generators run twice, so on macOS regenerate sources with `gmake -C sources <target>` (`brew install make`). The guard at the top of that file errors out rather than letting it misbuild (#124). The top-level build is unaffected.
+
+### The staged build (in progress)
+
+`PLAN.md` is moving the construct queries to small SHACL 1.2 rules, one concern at a time. `queries/marc.rq` and `queries/tables.rq` copy the MARC and the CSVs to `graph/source/` as they are, `tools/shacl-rules` runs every `rules/<name>.ttl` over the copies to build `graph/<name>.ttl`, and `graph/provenance.trig` records which rule and which field gave each triple. The Makefile and `tools/fuseki/Makefile` find the rule sets by wildcard, so adding a rules file is enough to build and load its graph. **There are no rule sets yet**, so `make all` runs none of this and the sections below still describe the whole build. Read `rules/README.md` before writing a rule.
+
+The scripts are in `tools/staged-build/`. The copies are compared with the XML and CSVs triple by triple each time they are made, and the build fails on any difference. PurRDF (`tools/purrdf`, a pinned PyPI wheel that needs Python 3.13) is used only by `make test-rules`; nothing watches its pin.
 
 ### Iterating on queries and templates
 

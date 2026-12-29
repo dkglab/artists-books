@@ -1,0 +1,216 @@
+#!/usr/bin/env python3
+"""Test each rule set on a few records, and compare with a committed result.
+
+    make test-rules                      # every fixture in tests/rules/
+    make test-rules UPDATE=1             # accept what the rules give now
+    make fixture NAME=titles OF="225WX3DB 23XXDBF4 relators"
+
+A fixture is a directory, tests/rules/<name>/:
+
+  input.ttl     what the rules read: records and rows from graph/source/
+  expected.ttl  every triple they should give, each annotated with the rule and
+                the field or row it came from
+  rules.ttl     the rules, only if they are not rules/<name>.ttl
+
+The rules run in our runner and again in PurRDF, an independent engine, which
+must infer the same. `make fixture` writes input.ttl: OF lists works by key, each
+of which brings its MARC records and the table rows with its key in a cell, and
+whole tables by name.
+"""
+import argparse
+import difflib
+import os
+import re
+import subprocess
+import sys
+import tempfile
+from collections import defaultdict
+
+from ntriples import AB, RDF, SH, XSD, triples
+
+HOME = "tests/rules"
+PREFIXES = {
+    "ab": AB,
+    "bf": "http://id.loc.gov/ontologies/bibframe/",
+    "bflc": "http://id.loc.gov/ontologies/bflc/",
+    "m": AB + "marc#",
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "prov": "http://www.w3.org/ns/prov#",
+    "rdf": RDF,
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "rule": AB + "rule/",
+    "sh": SH,
+    "t": AB + "table#",
+    "xsd": XSD,
+    "xyz": "http://sparql.xyz/facade-x/data/",
+}
+HEADER = f"@base <{AB}> .\n" + "".join(f"@prefix {p}: <{ns}> .\n" for p, ns in PREFIXES.items())
+
+
+# ---- Turtle that is short enough to review ---------------------------------
+
+def shorten(match):
+    iri = match[1]
+    for prefix, namespace in sorted(PREFIXES.items(), key=lambda item: -len(item[1])):
+        if iri.startswith(namespace) and re.fullmatch(r"[A-Za-z_][\w-]*", iri[len(namespace):]):
+            return f"{prefix}:{iri[len(namespace):]}"
+    return f"<{iri.removeprefix(AB)}>"
+
+
+def turtle(term):
+    """An N-Triples term in Turtle, for a file that starts with HEADER."""
+    if match := re.fullmatch(rf'"(-?[0-9]+)"\^\^<{XSD}integer>', term):
+        return match[1]
+    if term.startswith('"'):
+        end = term.rindex('"') + 1
+        return term[:end] + re.sub(r"<([^>]*)>", shorten, term[end:])
+    return re.sub(r"<([^<>\s]+)>", shorten, term)
+
+
+def write_turtle(rows):
+    """rows are (subject, predicate, object, notes), the last a list of the
+    strings to put in annotations. One predicate and object a line."""
+    out, last = [HEADER], None
+    for s, p, o, notes in rows:
+        if s != last:
+            out.append((" .\n" if last else "") + f"\n{turtle(s)}")
+        else:
+            out.append(" ;")
+        out.append(f"\n  {'a' if p == f'<{RDF}type>' else turtle(p)} {turtle(o)}")
+        out.extend(f"\n    {{| {note} |}}" for note in notes)
+        last = s
+    return "".join(out) + " .\n"
+
+
+def natural(term):
+    """Sort key that puts field 9 before field 10."""
+    return [int(part) if part.isdigit() else part for part in re.split(r"(\d+)", term)]
+
+
+def raw(path):
+    """Like triples(), but with the literals' escapes left in, for writing."""
+    with open(path, encoding="utf-8", newline="\n") as lines:
+        return [line.rstrip("\n").removesuffix(" .").split(" ", 2) for line in lines]
+
+
+def annotated(graph, provenance):
+    """The rules' output as Turtle, each triple with its provenance."""
+    reified, said = {}, defaultdict(list)
+    for s, p, o in raw(provenance):
+        if p == f"<{RDF}reifies>":
+            reified[s] = tuple(o.removeprefix("<<( ").removesuffix(" )>>").split(" ", 2))
+        else:
+            said[s].append(f"{turtle(p)} {turtle(o)}")
+    notes = defaultdict(list)
+    for reifier, triple in reified.items():
+        notes[triple].append(" ; ".join(sorted(said.pop(reifier, []))))
+    rows = [(s, p, o, sorted(notes.pop((s, p, o), []))) for s, p, o in raw(graph)]
+    if said or notes:
+        raise SystemExit(f"provenance about no triple in the graph: {[*said, *notes][:3]}")
+    return write_turtle(sorted(rows, key=lambda row: [natural(term) for term in row[:3]]))
+
+
+# ---- The commands ----------------------------------------------------------
+
+def run_ours(name, rules, data, classpath, tmp):
+    graph, provenance = f"{tmp}/graph.nt", f"{tmp}/provenance.nt"
+    done = subprocess.run(
+        ["java", "-cp", classpath, "Rules", "--rules", "rules/prefixes.ttl", "--rules", rules,
+         "--rule-set", f"{AB}rule/{name}", "--data", data, "--out", graph, "--provenance", provenance],
+        capture_output=True, text=True)
+    if done.returncode:
+        raise SystemExit(done.stderr)
+    return graph, provenance
+
+
+def run_purrdf(rules, data):
+    try:
+        import purrdf
+    except ImportError:
+        raise SystemExit("PurRDF is not installed; run this through `make test-rules`")
+    text = "".join(open(path, encoding="utf-8").read() for path in ("rules/prefixes.ttl", rules))
+    nt = subprocess.run(["tools/jena/bin/riot", "-q", "--output=nt", data], check=True,
+                        capture_output=True, encoding="utf-8").stdout
+    return purrdf.shacl.apply_rules(nt, text, shapes_base=AB)["inferred"]
+
+
+def test(name, classpath, update):
+    """Whether the fixture passes."""
+    folder = f"{HOME}/{name}"
+    own = f"{folder}/rules.ttl"
+    rules = own if os.path.exists(own) else f"rules/{name}.ttl"
+    expected_file, problems = f"{folder}/expected.ttl", []
+    with tempfile.TemporaryDirectory() as tmp:
+        graph, provenance = run_ours(name, rules, f"{folder}/input.ttl", classpath, tmp)
+        actual = annotated(graph, provenance)
+        if update:
+            with open(expected_file, "w", encoding="utf-8") as out:
+                out.write(actual)
+        expected = open(expected_file, encoding="utf-8").read() if os.path.exists(expected_file) else ""
+        if actual != expected:
+            problems += difflib.unified_diff(expected.splitlines(), actual.splitlines(),
+                                             expected_file, "actual", lineterm="")
+        # PurRDF gives one list, with the rules' own annotations among the data
+        # and no sh:sourceRule, which it can't record from Python.
+        ours = set(triples(graph)) | {t for t in triples(provenance) if not t[0].startswith(f"<{AB}derivation/")}
+        with open(f"{tmp}/purrdf.nt", "w", encoding="utf-8") as out:
+            out.write(run_purrdf(rules, f"{folder}/input.ttl"))
+        theirs = set(triples(f"{tmp}/purrdf.nt"))
+        problems += [f"only our runner infers: {' '.join(t)}" for t in sorted(ours - theirs)[:10]]
+        problems += [f"only PurRDF infers: {' '.join(t)}" for t in sorted(theirs - ours)[:10]]
+    print(f"{'FAIL' if problems else 'ok'}  {name}: {len(ours):,} triples")
+    for line in problems:
+        print("  " + line)
+    return not problems
+
+
+def extract(name, wanted):
+    keys = {w for w in wanted if re.fullmatch("[A-Z0-9]{8}", w)}
+    tables = set(wanted) - keys
+    rows, found = defaultdict(list), set()
+    for s, p, o in raw("graph/source/marc.nt"):
+        key = re.split("[/>]", s.removeprefix(f"<{AB}marc/"))[1]
+        if key in keys:
+            rows[s].append((p, o))
+            found.add(key)
+    table_rows = defaultdict(list)
+    for s, p, o in raw("graph/source/tables.nt"):
+        table_rows[s].append((p, o))
+    for s, cells in table_rows.items():
+        table = s.removeprefix(f"<{AB}table/").split("/")[0]
+        mentioned = {o.strip('"') for _, o in cells} & keys
+        if table in tables or mentioned:
+            rows[s] = cells
+            found |= {table} | mentioned
+    if missing := (keys | tables) - found:
+        raise SystemExit(f"not in graph/source/: {', '.join(sorted(missing))}")
+    os.makedirs(f"{HOME}/{name}", exist_ok=True)
+    with open(f"{HOME}/{name}/input.ttl", "w", encoding="utf-8") as out:
+        out.write(write_turtle((s, p, o, []) for s in sorted(rows, key=natural) for p, o in sorted(rows[s])))
+    print(f"wrote {HOME}/{name}/input.ttl")
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    commands = parser.add_subparsers(dest="command", required=True)
+    p = commands.add_parser("test")
+    p.add_argument("--classpath", required=True)
+    p.add_argument("--update", action="store_true")
+    p = commands.add_parser("extract")
+    p.add_argument("name")
+    p.add_argument("wanted", nargs="+")
+    args = parser.parse_args()
+    if args.command == "extract":
+        return extract(args.name, args.wanted)
+    names = sorted(entry.name for entry in os.scandir(HOME) if entry.is_dir())
+    # Every rule set needs a fixture.
+    untested = {f.removesuffix(".ttl") for f in os.listdir("rules") if f.endswith(".ttl")} - {"prefixes", "shape", *names}
+    for name in sorted(untested):
+        print(f"FAIL  {name}: rules/{name}.ttl has no fixture in {HOME}/{name}/")
+    results = [test(name, args.classpath, args.update) for name in names]
+    if untested or not all(results):
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,24 @@
+@base <https://dkglab.github.io/ns/artists-books/> .
+@prefix ab: <https://dkglab.github.io/ns/artists-books/> .
+@prefix bf: <http://id.loc.gov/ontologies/bibframe/> .
+@prefix bflc: <http://id.loc.gov/ontologies/bflc/> .
+@prefix m: <https://dkglab.github.io/ns/artists-books/marc#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rule: <https://dkglab.github.io/ns/artists-books/rule/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix t: <https://dkglab.github.io/ns/artists-books/table#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix xyz: <http://sparql.xyz/facade-x/data/> .
+
+<work/AAAAAAAA>
+  rdfs:label "\"Slash\\\" — a book"
+    {| prov:wasDerivedFrom <marc/book/AAAAAAAA/3> |}
+    {| sh:sourceRule rule:example-title |} .
+
+<work/BBBBBBBB>
+  rdfs:label "Untitled (BBBBBBBB)"
+    {| prov:wasDerivedFrom <marc/reference/BBBBBBBB> |}
+    {| sh:sourceRule rule:example-no-title |} .

@@ -1,6 +1,9 @@
 START_FUSEKI ?= true
 
-.PHONY: all clean superclean validate serve FORCE
+include tools/jena/version.mk
+
+.PHONY: all clean superclean validate serve source-graph graph-baseline graph-diff \
+  test-rules fixture FORCE
 
 # A failed recipe must not leave its target behind looking up to date: a
 # java error half-way through `> $@` would otherwise leave a truncated
@@ -18,6 +21,8 @@ superclean: clean
 	@$(MAKE) -s -C tools/fuseki clean
 	@$(MAKE) -s -C tools/snowman clean
 	@$(MAKE) -s -C tools/yaz-client clean
+	@$(MAKE) -s -C tools/shacl-rules clean
+	@$(MAKE) -s -C tools/purrdf clean
 
 # Each version-pinned tool gates its download on a version stamp (see the
 # tools/*/Makefile), but Make would never ask: the binary already exists, so
@@ -31,11 +36,18 @@ tools/fuseki/fuseki-server \
 tools/snowman/snowman: FORCE
 	$(MAKE) -s -C $(shell echo $@ | cut -d/ -f1-2)
 
+# The rules runner (compiled here) and PurRDF (a venv) work the same way.
+RUNNER := tools/shacl-rules/classes-$(JENA_VERSION)
+$(RUNNER)/.built \
+tools/purrdf/venv/.installed: FORCE
+	$(MAKE) -s -C $(shell echo $@ | cut -d/ -f1-2)
+
 FORCE:
 
-validate: docs/vocab.ttl docs/description.ttl | tools/jena/bin/riot
-	./tools/jena/bin/riot --validate $^
-	@echo "docs/vocab.ttl and docs/description.ttl are valid."
+VOCABULARY := docs/vocab.ttl docs/description.ttl
+validate: $(VOCABULARY) graph/.rules-valid | tools/jena/bin/riot
+	./tools/jena/bin/riot --validate $(VOCABULARY)
+	@echo "$(VOCABULARY) are valid."
 
 serve: web/site/index.html | tools/snowman/snowman
 	cd web && ../tools/snowman/snowman server --port 8080
@@ -48,6 +60,80 @@ graph/%.ttl: queries/%.rq | tools/sparql-anything/sparql-anything.jar
 	# -Xmx3g: artists-books.rq runs out of memory in 2 GB, which is the JVM's
 	# default heap (a quarter of RAM) on an 8 GB machine.
 	java -Xmx3g -Dlog4j2.statusLoggerLevel=OFF -jar tools/sparql-anything/sparql-anything.jar -q $< > $@
+
+# ---- The staged build (PLAN.md) --------------------------------------------
+#
+# 1. Copy the sources to RDF, in graph/source/.
+# 2. Run the rule sets in rules/ over the copies. Each rules/<name>.ttl builds
+#    graph/<name>.ttl, which Fuseki then loads like any other graph, and
+#    graph/provenance.trig says which rule and which field gave each triple.
+#
+# There are no rule sets yet, so `make all` does none of this.
+
+MARC_DIRS := sources/marc/artists-books-marc sources/marc/reference-works-marc
+TABLES := sources/creators/agents.csv sources/relators.csv
+SOURCE_GRAPH := graph/source/marc.nt graph/source/tables.nt
+
+source-graph: $(SOURCE_GRAPH)
+
+# The directories as well as the files: see graph/publications.ttl below.
+graph/source/marc.nt: queries/marc.rq \
+$(MARC_DIRS) $(foreach d,$(MARC_DIRS),$(wildcard $(d)/*.xml))
+
+graph/source/tables.nt: queries/tables.rq $(TABLES)
+
+# A copy that differs from its sources in any way fails the build.
+$(SOURCE_GRAPH): graph/source/%.nt: \
+tools/staged-build/check_copy.py | tools/sparql-anything/sparql-anything.jar
+	@mkdir -p graph/source
+	java -Xmx3g -Dlog4j2.statusLoggerLevel=OFF -jar tools/sparql-anything/sparql-anything.jar \
+	  -f NT -q queries/$*.rq > $@
+	python3 tools/staged-build/check_copy.py $* $@ $(if $(filter tables,$*),$(TABLES))
+
+RULES := $(filter-out rules/shape.ttl,$(wildcard rules/*.ttl))
+RULE_SETS := $(patsubst rules/%.ttl,%,$(filter-out rules/prefixes.ttl,$(RULES)))
+RULE_GRAPHS := $(RULE_SETS:%=graph/%.ttl)
+
+# Checked before the rules run, not only by `make validate`: the runner would
+# leave out a rule that is in no rule set, with no error.
+graph/.rules-valid: $(RULES) rules/shape.ttl | tools/jena/bin/riot
+	@mkdir -p graph
+	./tools/jena/bin/riot --validate $^
+	./tools/jena/bin/riot -q --output=nt $(RULES) > graph/rules.nt
+	./tools/jena/bin/shacl validate --text --shapes rules/shape.ttl --data graph/rules.nt \
+	  > graph/rules-report.txt
+	@grep -qx Conforms graph/rules-report.txt || { cat graph/rules-report.txt >&2; exit 1; }
+	@echo "$(RULES) are valid."
+	@touch $@
+
+# One run of the runner writes every rule set's graph. A stamp stands for the
+# run, because GNU Make 3.81, macOS's, has no grouped targets.
+graph/.rules-run: $(SOURCE_GRAPH) $(RULES) graph/.rules-valid \
+tools/shacl-rules/Rules.java tools/shacl-rules/Skolemizer.java \
+tools/staged-build/check_provenance.py tools/staged-build/build_record.py \
+| $(RUNNER)/.built
+	java -Xmx3g -cp '$(RUNNER):tools/jena/lib/*' Rules \
+	  $(RULES:%=--rules %) $(SOURCE_GRAPH:%=--data %) \
+	  $(RULE_SETS:%=--rule-set https://dkglab.github.io/ns/artists-books/rule/%) \
+	  --out-dir graph --provenance graph/provenance.nt
+	python3 tools/staged-build/check_provenance.py graph/provenance.nt \
+	  --graphs $(RULE_GRAPHS) --sources $(SOURCE_GRAPH)
+	# In a named graph, so that the web queries don't see it.
+	{ echo '<https://dkglab.github.io/ns/artists-books/graph/provenance> {'; \
+	  cat graph/provenance.nt; echo '}'; } > graph/provenance.trig
+	python3 tools/staged-build/build_record.py \
+	  --used $(MARC_DIRS) $(TABLES) queries/marc.rq queries/tables.rq $(RULES) \
+	    tools/shacl-rules/Rules.java tools/shacl-rules/Skolemizer.java \
+	  --generated $(RULE_GRAPHS) graph/provenance.trig > graph/build.trig
+	@touch $@
+
+# The run writes these before its stamp, so make them newer than it. If one has
+# been deleted since, -W runs the rules again.
+$(RULE_GRAPHS): graph/.rules-run
+	@test -e $@ || $(MAKE) -W rules/prefixes.ttl graph/.rules-run
+	@touch $@
+
+# ---- The construct queries -------------------------------------------------
 
 # The construct query reads these source files (its x-sparql-anything SERVICEs);
 # rebuild the graph when any of them changes. The MARC is a per-record directory
@@ -162,6 +248,7 @@ graph/artists-books.ttl \
 graph/reference-works.ttl \
 graph/publications.ttl \
 graph/publishers.ttl \
+$(RULE_GRAPHS) \
 sources/citations.ttl \
 sources/construction-methods.ttl \
 sources/subject-terms.ttl \
@@ -170,6 +257,44 @@ sources/image-view-types.ttl
 graph/sort-keys.ttl: queries/sort-keys.rq $(SORT_KEY_INPUTS) | tools/jena/bin/riot
 	@mkdir -p graph
 	./tools/jena/bin/arq --query $< --results=TTL $(addprefix --data ,$(SORT_KEY_INPUTS)) > $@
+
+# ---- Comparing a build with main's (PLAN.md, "How each step is checked") ----
+
+# The graphs `make` constructs, which `make graph-diff` compares.
+CONSTRUCTED_GRAPHS := $(filter graph/%,$(SORT_KEY_INPUTS)) graph/sort-keys.ttl
+
+# What main builds, from its own queries and sources but with the tools
+# installed here. Takes about 3 minutes. Rebuild it whenever main changes.
+# sources/zotero is left out because it is large and no graph reads it.
+BASELINE ?= main
+graph-baseline: tools/jena/bin/riot tools/sparql-anything/sparql-anything.jar
+	rm -rf graph/baseline
+	mkdir -p graph/baseline/tree
+	git archive $(BASELINE) -- Makefile queries sources tools ':!sources/zotero' \
+	  > graph/baseline/tree.tar
+	tar xf graph/baseline/tree.tar -C graph/baseline/tree
+	for t in jena sparql-anything; do \
+	  rm -r graph/baseline/tree/tools/$$t && \
+	  ln -s "$(CURDIR)/tools/$$t" graph/baseline/tree/tools/$$t || exit 1; \
+	done
+	$(MAKE) -C graph/baseline/tree graph/sort-keys.ttl
+	mv graph/baseline/tree/graph/*.ttl graph/baseline/
+	rm -r graph/baseline/tree graph/baseline/tree.tar
+	git rev-parse $(BASELINE) > graph/baseline/commit
+
+graph-diff: $(CONSTRUCTED_GRAPHS) | tools/jena/bin/riot
+	@test "$$(cat graph/baseline/commit)" = "$$(git rev-parse $(BASELINE))" \
+	  || { echo "graph/baseline is not from $(BASELINE); run make graph-baseline" >&2; exit 1; }
+	python3 tools/staged-build/graph_diff.py graph/baseline $^
+
+# Each rule set on a few records (tests/rules/), in our runner and in PurRDF.
+# `make fixture NAME=titles OF="225WX3DB relators"` starts a new one.
+test-rules: $(RUNNER)/.built tools/purrdf/venv/.installed | tools/jena/bin/riot
+	tools/purrdf/venv/bin/python tools/staged-build/fixtures.py test \
+	  --classpath '$(RUNNER):tools/jena/lib/*' $(if $(UPDATE),--update)
+
+fixture: $(SOURCE_GRAPH)
+	python3 tools/staged-build/fixtures.py extract $(NAME) $(OF)
 
 # sources/citations.ttl is a committed frozen graph (issue #82, task 3) — no
 # recipe; Fuseki loads it alongside the two constructed graphs, so the site

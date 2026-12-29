@@ -9,6 +9,8 @@
 @prefix ab: <https://dkglab.github.io/ns/artists-books/> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix m: <https://dkglab.github.io/ns/artists-books/marc#> .
+@prefix t: <https://dkglab.github.io/ns/artists-books/table#> .
 
 
 ab:ArtistsBook a rdfs:Class ;
@@ -156,3 +158,71 @@ ab:imageViewType a rdf:Property ;
     rdfs:comment "What this image actually depicts: a skos:Concept in the ab:image-view-types scheme (cover, interior view, or enclosure). Most images are covers, but where the catalogue record holds no cover the image is an interior view or the enclosure, so a template should consult this before captioning one as the cover. Normalized by queries/artists-books.rq from the free-text \"Image View Type\" field JSTOR Forum carries in sources/ssid-media.csv." ;
     rdfs:domain ab:IIIFImageNode ;
     rdfs:range skos:Concept .
+
+
+# ---- The copies of the sources that the rules read (rules/README.md) --------
+#
+# These terms describe MARC records and CSV rows as they are, not the works
+# they are about. queries/marc.rq and queries/tables.rq emit them into
+# graph/source/, which is not published with the other graphs.
+
+m:track a rdf:Property ;
+    rdfs:label "track" ;
+    rdfs:comment "Which set of records a MARC record belongs to: \"book\" (sources/marc/artists-books-marc) or \"reference\" (sources/marc/reference-works-marc)." ;
+    rdfs:range xsd:string .
+
+m:key a rdf:Property ;
+    rdfs:label "key" ;
+    rdfs:comment "The canonical key of the work a MARC record describes, from its 999 $a. The work's URI ends with it." ;
+    rdfs:range xsd:string .
+
+m:field a rdf:Property ;
+    rdfs:label "field" ;
+    rdfs:comment "Relates a MARC record to one of its fields. The leader counts as a field, with the tag \"LDR\"." .
+
+m:tag a rdf:Property ;
+    rdfs:label "tag" ;
+    rdfs:comment "The three-character tag of a MARC field, or \"LDR\" for the leader." ;
+    rdfs:range xsd:string .
+
+m:ind1 a rdf:Property ;
+    rdfs:label "first indicator" ;
+    rdfs:comment "The first indicator of a MARC data field. A blank one is a space." ;
+    rdfs:range xsd:string .
+
+m:ind2 a rdf:Property ;
+    rdfs:label "second indicator" ;
+    rdfs:comment "The second indicator of a MARC data field. A blank one is a space." ;
+    rdfs:range xsd:string .
+
+m:subfield a rdf:Property ;
+    rdfs:label "subfield" ;
+    rdfs:comment "Relates a MARC data field to one of its subfields." .
+
+m:code a rdf:Property ;
+    rdfs:label "code" ;
+    rdfs:comment "The one-character code of a MARC subfield." ;
+    rdfs:range xsd:string .
+
+m:position a rdf:Property ;
+    rdfs:label "position" ;
+    rdfs:comment "The position of a field in its record, or of a subfield in its field, counting from 1. The leader and the control fields count. A field's is the position that sources/creators/agents.csv gives it." ;
+    rdfs:range xsd:integer .
+
+m:value a rdf:Property ;
+    rdfs:label "value" ;
+    rdfs:comment "The text of a MARC subfield, control field or leader, exactly as recorded. Absent if it is blank." ;
+    rdfs:range xsd:string .
+
+t:Agent a rdfs:Class ;
+    rdfs:label "Agent row" ;
+    rdfs:comment "A row of sources/creators/agents.csv, which names the agent that a creator field or a Zotero creator refers to." .
+
+t:Relator a rdfs:Class ;
+    rdfs:label "Relator row" ;
+    rdfs:comment "A row of sources/relators.csv, which gives the LC relator code of a role term." .
+
+t:position a rdf:Property ;
+    rdfs:label "position" ;
+    rdfs:comment "The position of a row in its table, counting from 1 and leaving out the header." ;
+    rdfs:range xsd:integer .

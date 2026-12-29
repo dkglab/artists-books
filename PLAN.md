@@ -97,7 +97,7 @@ Four levels, all in RDF:
 | What does this rule do, and why? | Properties of the rule itself, as above | Rule author |
 | Which rule produced this triple? | `sh:sourceRule` on a reifier of the triple, as in the spec's section 9 | Runner |
 | Which record and field did it come from? | `prov:wasDerivedFrom` on a reifier, pointing to the MARC field or table row | The rule's `CONSTRUCT` |
-| Which build was this? | A `prov:Activity` with the commit, tool versions and input digests | Runner |
+| Which build was this? | A `prov:Activity` with the commit, tool versions and input digests | `build_record.py`, after the runner |
 
 For example, the credit in "why is this person on this book?" would be:
 
@@ -108,9 +108,9 @@ For example, the credit in "why is this person on this book?" would be:
 ```
 
 - **Follow the chain back to the source.** The MARC field leads to its record,
-  and `marc.rq` will add the record's file. The harvest server is already there
-  as `999 $d`, except on the 1,290 held records, which came from the Sloane
-  catalogue and have none. A table row leads to its CSV.
+  and the record to its file. The harvest server is already there as `999 $d`,
+  except on the 1,290 held records, which came from the Sloane catalogue and have
+  none. A table row leads to its CSV.
 - **One gap: who a creator is.** `agents.csv` doesn't say which hand decision or
   authority match gave a field its agent. Recording that means a change to
   `sources/creators/build.py`, and the same goes for the publishers table.
@@ -185,16 +185,16 @@ change, checked against the W3C tests. The rule bodies are ordinary SPARQL
 
 ## Where things stand
 
-The prototype on this branch covers step 1's two source queries and most of
-step 2, as plain queries rather than SHACL rules. It isn't wired into the
-Makefile. The rules runner is in [#284](https://github.com/dkglab/artists-books/pull/284),
-and the build doesn't use it yet either.
+Step 1 is done, on this branch. The runner it needs is merged in from
+[#284](https://github.com/dkglab/artists-books/pull/284), which is awaiting review.
+There are no rule sets yet, so `make all` builds what it did before.
+[`rules/README.md`](rules/README.md) says how to add one.
 
-| Query | Result |
-|---|---|
-| `marc.rq` | All 5,842 records. Every field and subfield matches the XML, except 74 completely blank `008`s, which are absent. |
-| `tables.rq` | `agents.csv` and `relators.csv` only |
-| `contributions.rq`, `agents.rq` | Match the current graphs' 62,275 contribution, role and agent triples exactly, after #283 |
+`contributions.rq` and `agents.rq` are still the prototype's plain queries, for
+step 2 to turn into rules. They match the current graphs' 62,275 contribution, role
+and agent triples exactly, after #283. A trial run of them as rules, outside the
+repository, went through the whole of step 1: the build, both engines, the
+provenance and the site.
 
 ## How each step is checked
 
@@ -233,24 +233,30 @@ self-contained query until the pattern is settled.
 - [x] Write the runner, and run the whole W3C `inference-rules` suite against
       it, pinned to a commit. Tests within its subset must pass, and it must
       refuse the rest. Done in [#284](https://github.com/dkglab/artists-books/pull/284), awaiting review.
-- [ ] Record each build as a `prov:Activity`. [#284](https://github.com/dkglab/artists-books/pull/284) doesn't do this yet.
-- [ ] Run each fixture through PurRDF as well, as an independent check that the
-      rules don't depend on Jena. One sample matched when run by hand.
-- [ ] Add Make targets for the MARC copy, the table copy and the rules.
-- [ ] Give `marc.rq` the record directories as prerequisites as well as the
+- [x] Record each build as a `prov:Activity`, in `graph/build.trig`. A script does
+      this rather than the runner, which knows nothing of the sources, SPARQL
+      Anything or the commit.
+- [x] Run each fixture through PurRDF as well, as an independent check that the
+      rules don't depend on Jena. Part of `make test-rules`.
+- [x] Add Make targets for the MARC copy, the table copy and the rules. A new
+      `rules/<concern>.ttl` is picked up by the Makefiles without further changes.
+- [x] Give `marc.rq` the record directories as prerequisites as well as the
       files, so that deleting a record triggers a rebuild (#261), and add each
       record's file to its output.
-- [ ] Give table rows IRIs in `tables.rq`. They are blank nodes in the prototype.
-- [ ] Add a `make graph-diff` target that does the whole-dataset diff, and a
-      runner for fixture tests.
-- [ ] Settle the namespaces for the source graph (`marc#`, `table#`), the rules
-      and the provenance, and define any new terms in `docs/vocab.ttl`.
-- [ ] Write the shape that validates the rules graph, and add it to
-      `make validate`.
-- [ ] Load provenance into Fuseki as a named graph. Check that startup time is
-      acceptable and that the web queries don't see it.
-- [ ] Extend the exact XML comparison used for the prototype into a committed
-      check.
+- [x] Give table rows IRIs in `tables.rq`, such as `table/agents/5`.
+- [x] Add `make graph-diff`, which does the whole-dataset diff, with `make
+      graph-baseline` for the other side of it, and `make test-rules` for the
+      fixtures.
+- [x] Settle the namespaces for the source graph, the rules and the provenance
+      (listed in `rules/README.md`), and define the new terms in `docs/vocab.ttl`.
+- [x] Write the shape that validates the rules graph (`rules/shape.ttl`), and add
+      it to `make validate`. The build checks it too, because the runner would
+      leave out a rule that is in no rule set.
+- [x] Load provenance into Fuseki as a named graph. The web queries don't see it.
+      Startup is acceptable (see [Costs](#costs)).
+- [x] Extend the exact XML comparison used for the prototype into a committed
+      check, `check_copy.py`. It covers the tables as well, and runs whenever a
+      copy is made.
 
 ### 2. Contributions and agents
 
@@ -366,22 +372,30 @@ on, so treat them as approximate.
 
 | Now | Time | Staged | Time |
 |---|---|---|---|
-| `artists-books.rq` | 84 s | `marc.rq` | 41–47 s |
-| `publications.rq` | 59 s | `tables.rq` (two tables) | 4 s |
-| `reference-works.rq` | 4 s | Runner: load the source graph | 9 s |
+| `artists-books.rq` | 84 s | `marc.rq` | 41–50 s |
+| `publications.rq` | 59 s | Check of the MARC copy | 10 s |
+| `reference-works.rq` | 4 s | `tables.rq` (two tables) | 4 s |
+| | | Runner: load the source graph | 8–9 s |
 | | | Runner: contributions and agents | 1.5 s |
+| | | Runner: write the graph and the provenance | 3 s |
 
 - **The end state should be faster**, but only the contributions and agents rules
   have been timed.
 - **Builds are slower partway through.** Until steps 9 and 10, a full build runs
   the old queries and the new stages.
-- **Editing one record rebuilds the whole MARC copy**, about 45 s before any
-  rule runs. If that hurts, copy records in batches.
+- **Editing one record rebuilds the whole MARC copy**, about a minute with its
+  check, before any rule runs. If that hurts, copy records in batches.
 - **Provenance is bigger than the data.** Rule-level provenance adds two triples
   for each one produced: 124,550 triples (36 MB) for contributions and agents
   alone. All the constructed graphs together have about 341,000 triples, so
   expect around 680,000 more, plus the field-level links.
-- **Disk:** about 430 MB for the MARC copy, gitignored under `graph/`.
+- **Fuseki starts more slowly once everything has provenance.** It takes 6 s now, and
+  took no longer with provenance for the contributions and agents. With made-up
+  provenance for every triple, 674,370 more in all, it took 13 s and 2.1 GB of
+  memory instead of 0.9 GB. It starts once in each build.
+- **Disk:** about 430 MB for the MARC copy, gitignored under `graph/`. Provenance for
+  everything would add about 400 MB, because it is written twice, as N-Triples and
+  as the TriG that Fuseki loads.
 
 ## When to stop and reconsider
 
