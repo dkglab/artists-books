@@ -47,13 +47,20 @@ rule:related-title-740 a sh:SPARQLRule ;
     }
     WHERE {
       ?record m:track "book" ; m:key ?key ; m:field ?field .
-      ?field m:tag "740" ; m:subfield ?sa .
+      ?field m:subfield ?sa .
       ?sa m:code "a" ; m:value ?a .
-      OPTIONAL { ?field m:subfield ?sn . ?sn m:code "n" ; m:value ?n }
-      # $a keeps its period before a $n: "Tabe. #11".
-      BIND(IF(BOUND(?n),
-              CONCAT(REPLACE(?a, "^\\\\s+|\\\\s+$", ""), " ", REPLACE(?n, "^\\\\s+|[\\\\s.,;:/]+$", "")),
-              REPLACE(?a, "^\\\\s+|[\\\\s.,;:/]+$", "")) AS ?title)
+      {
+        # Every part but the last keeps its punctuation: "Tabe. #11". They are in
+        # order for the reason given in rule:related-work-730.
+        SELECT ?field (REPLACE(GROUP_CONCAT(?part; separator=" "), "[\\\\s.,;:/]+$", "") AS ?title) WHERE {
+          SELECT ?field ?part WHERE {
+            VALUES ?code { "a" "n" }
+            ?field m:tag "740" ; m:subfield ?s .
+            ?s m:code ?code ; m:position ?position ; m:value ?value .
+            BIND(REPLACE(?value, "^\\\\s+|\\\\s+$", "") AS ?part)
+          } ORDER BY ?field ?position
+        } GROUP BY ?field
+      }
       FILTER(?title != "")
       FILTER NOT EXISTS {
         VALUES ?tag { "700" "710" "711" }
@@ -172,7 +179,7 @@ rule:related-work-creator a sh:SPARQLRule ;
 
 rule:related-work-authority a sh:SPARQLRule ;
   rdfs:label "LC authority of a related work, from a MARC $0" ;
-  dct:description """Links a related work to the LC authority record in its field's $0. A field with a $l or $s names a version of the work, such as a translation. LC has a separate record for that, so the $0 is not used.""" ;
+  dct:description """Links a related work to the LC authority record in its field's $0, or to one of them if it has several. A field with a $l or $s names a version of the work, such as a translation. LC has a separate record for that, so the $0 is not used.""" ;
   dct:source marctag:700, marctag:710, marctag:711, marctag:730 ;
   dct:references issue:32 ;
   sh:layer 1 ;
@@ -181,12 +188,20 @@ rule:related-work-authority a sh:SPARQLRule ;
   sh:construct """
     CONSTRUCT { ?related madsrdf:isIdentifiedByAuthority ?authority ~ ?note {| prov:wasDerivedFrom ?field |} }
     WHERE {
-      ?from rdf:reifies <<( ?work bf:relatedTo ?related )>> ; prov:wasDerivedFrom ?field .
-      ?field m:subfield ?s .
-      ?s m:code "0" ; m:value ?value .
-      FILTER NOT EXISTS { VALUES ?version { "l" "s" } ?field m:subfield/m:code ?version }
-      BIND(REPLACE(?value, "^\\\\s+|[\\\\s.]+$", "") AS ?id)
-      FILTER(STRSTARTS(?id, "http://id.loc.gov/authorities/"))
+      {
+        # One for each field, because a field names one work. Nothing in the MARC says
+        # which of two to use, so it is the first in alphabetical order.
+        SELECT ?related ?field (MIN(?one) AS ?id) WHERE {
+          ?from rdf:reifies <<( ?work bf:relatedTo ?related )>> ; prov:wasDerivedFrom ?field .
+          ?field m:subfield ?s .
+          ?s m:code "0" ; m:value ?value .
+          FILTER NOT EXISTS { VALUES ?version { "l" "s" } ?field m:subfield/m:code ?version }
+          BIND(REPLACE(?value, "^\\\\s+|[\\\\s.]+$", "") AS ?one)
+          FILTER(STRSTARTS(?one, "http://id.loc.gov/authorities/"))
+          # False for an id with a space in it, say, which can't be an IRI.
+          FILTER(ISIRI(IRI(?one)))
+        } GROUP BY ?related ?field
+      }
       BIND(IRI(?id) AS ?authority)
       BIND(IRI(CONCAT(STR(ab:), "annotation/", SHA256(CONCAT("related-work-authority ", STR(?field), " ", ?id)))) AS ?note)
     }
@@ -209,6 +224,8 @@ rule:related-work-same-as a sh:SPARQLRule ;
       FILTER NOT EXISTS { VALUES ?version { "l" "s" } ?field m:subfield/m:code ?version }
       BIND(REPLACE(?value, "^\\\\s+|[\\\\s.]+$", "") AS ?id)
       FILTER(REGEX(?id, "^https?://"))
+      # Without this, an id that can't be an IRI would leave its annotation behind.
+      FILTER(ISIRI(IRI(?id)))
       BIND(IRI(?id) AS ?same)
       BIND(IRI(CONCAT(STR(ab:), "annotation/", SHA256(CONCAT("related-work-same-as ", STR(?field), " ", ?id)))) AS ?note)
     }
@@ -242,7 +259,7 @@ rule:relation-stated a sh:SPARQLRule ;
 
 rule:relation-contained a sh:SPARQLRule ;
   rdfs:label "Contained work, from a MARC second indicator" ;
-  dct:description """Says that a book contains a work, where the field's ind2 is 2 and it has no $i to say so itself. The relationship is the one that an $i would state, "Container of (work)". Most such 740s are pieces of a collection, or later works in a 245 that has no title for the whole. The few 730s with ind2 2 are not included.""" ;
+  dct:description """Says that a book contains a work, where the field's ind2 is 2 and it has no $i, or a blank one, to say so itself. The relationship is the one that an $i would state, "Container of (work)". Most such 740s are pieces of a collection, or later works in a 245 that has no title for the whole. The few 730s with ind2 2 are not included.""" ;
   dct:source marctag:700, marctag:710, marctag:711, marctag:740 ;
   dct:references issue:32 ;
   sh:layer 1 ;
@@ -258,7 +275,8 @@ rule:relation-contained a sh:SPARQLRule ;
       VALUES ?tag { "700" "710" "711" "740" }
       ?from rdf:reifies <<( ?work bf:relatedTo ?related )>> ; prov:wasDerivedFrom ?field .
       ?field m:tag ?tag ; m:ind2 "2" .
-      FILTER NOT EXISTS { ?field m:subfield/m:code "i" }
+      # A blank $i has no m:value, and says nothing.
+      FILTER NOT EXISTS { ?field m:subfield ?s . ?s m:code "i" ; m:value ?stated }
       BIND(IRI(CONCAT(STR(ab:), "relationship/container-of-work")) AS ?relationship)
       BIND(IRI(CONCAT(STR(?related), "/relation/container-of-work")) AS ?relation)
       BIND(IRI(CONCAT(STR(ab:), "annotation/", SHA256(CONCAT("relation ", STR(?field))))) AS ?note)

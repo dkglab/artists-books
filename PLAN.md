@@ -443,7 +443,7 @@ What step 3 showed:
 - **The runner needed no change.** Temporary triples weren't needed either, because the
   rules in layer 1 find their field through layer 0's annotations.
 - **There is no less code.** Without comments, `artists-books.rq` lost 186 lines, and
-  `rules/related-works.ttl` has 233, of which 79 are labels, descriptions and sources.
+  `rules/related-works.ttl` has 245, of which 79 are labels, descriptions and sources.
   What improves is that each of the eight rules can be read, tested and traced alone.
 - **The rules themselves add 1.3 s.** The extra build time is still in making the copies
   and loading them.

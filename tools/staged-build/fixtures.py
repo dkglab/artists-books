@@ -8,6 +8,8 @@
 A fixture is a directory, tests/rules/<name>/:
 
   input.ttl     what the rules read: records and rows from graph/source/
+  made-up.ttl   more of it, written by hand, for a case that no record has yet;
+                only if there is one, and `make fixture` leaves it alone
   expected.ttl  every triple they should give, each annotated with the rule and
                 the field or row it came from
   rules.ttl     the rules, only if they are not rules/<name>.ttl
@@ -130,7 +132,8 @@ def run_ours(name, rules, data, classpath, tmp):
     graph, provenance = f"{tmp}/graph.nt", f"{tmp}/provenance.nt"
     done = subprocess.run(
         ["java", "-cp", classpath, "Rules", "--rules", "rules/prefixes.ttl", "--rules", rules,
-         "--rule-set", f"{AB}rule/{name}", "--data", data, "--out", graph, "--provenance", provenance],
+         "--rule-set", f"{AB}rule/{name}", *(arg for path in data for arg in ("--data", path)),
+         "--out", graph, "--provenance", provenance],
         capture_output=True, text=True)
     if done.returncode:
         raise SystemExit(done.stderr)
@@ -143,7 +146,7 @@ def run_purrdf(rules, data):
     except ImportError:
         raise SystemExit("PurRDF is not installed; run this through `make test-rules`")
     text = "".join(open(path, encoding="utf-8").read() for path in ("rules/prefixes.ttl", rules))
-    nt = subprocess.run(["tools/jena/bin/riot", "-q", "--output=nt", data], check=True,
+    nt = subprocess.run(["tools/jena/bin/riot", "-q", "--output=nt", *data], check=True,
                         capture_output=True, encoding="utf-8").stdout
     return purrdf.shacl.apply_rules(nt, text, shapes_base=AB)["inferred"]
 
@@ -152,8 +155,9 @@ def test(name, classpath, update):
     """Whether the fixture passes."""
     folder, rules = f"{HOME}/{name}", rules_file(name)
     expected_file, problems = f"{folder}/expected.ttl", []
+    data = [path for path in (f"{folder}/input.ttl", f"{folder}/made-up.ttl") if os.path.exists(path)]
     with tempfile.TemporaryDirectory() as tmp:
-        graph, provenance = run_ours(name, rules, f"{folder}/input.ttl", classpath, tmp)
+        graph, provenance = run_ours(name, rules, data, classpath, tmp)
         actual = annotated(graph, provenance)
         if update:
             with open(expected_file, "w", encoding="utf-8") as out:
@@ -166,7 +170,7 @@ def test(name, classpath, update):
         # and no sh:sourceRule, which it can't record from Python.
         ours = set(triples(graph)) | {t for t in triples(provenance) if not t[0].startswith(f"<{AB}derivation/")}
         with open(f"{tmp}/purrdf.nt", "w", encoding="utf-8") as out:
-            out.write(run_purrdf(rules, f"{folder}/input.ttl"))
+            out.write(run_purrdf(rules, data))
         theirs = set(triples(f"{tmp}/purrdf.nt"))
         problems += [f"only our runner infers: {' '.join(t)}" for t in sorted(ours - theirs)[:10]]
         problems += [f"only PurRDF infers: {' '.join(t)}" for t in sorted(theirs - ours)[:10]]

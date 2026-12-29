@@ -327,6 +327,69 @@
     {| prov:wasDerivedFrom <marc/book/KQ6DNBBQ/63> |}
     {| sh:sourceRule rule:relation-stated |} .
 
+<work/MADEUP00/related-work/789c2acee93a24c6d557b944daae0ac88085226dfbf0d641d4fb710c44868bb8>
+  a bf:Work
+    {| sh:sourceRule rule:related-work-name-title |} ;
+  rdfs:label "Bad ids"
+    {| sh:sourceRule rule:related-work-name-title |} .
+
+<work/MADEUP00/related-work/6567039cafff3da862102f5ed3d136fa27dfb611a98e4d2d92204ea73ac75d58>
+  madsrdf:isIdentifiedByAuthority <http://id.loc.gov/authorities/names/n00000002>
+    {| prov:wasDerivedFrom <marc/book/MADEUP00/4> |}
+    {| sh:sourceRule rule:related-work-authority |} ;
+  a bf:Work
+    {| sh:sourceRule rule:related-work-name-title |} ;
+  rdfs:label "Three ids"
+    {| sh:sourceRule rule:related-work-name-title |} .
+
+<work/MADEUP00/related-work/ced55155749f9b07a0451bc35593a1a055889a5b94b7bac30c84dbf9c3aec91b/relation/container-of-work>
+  bf:associatedResource <work/MADEUP00/related-work/ced55155749f9b07a0451bc35593a1a055889a5b94b7bac30c84dbf9c3aec91b>
+    {| sh:sourceRule rule:relation-contained |} ;
+  bf:relationship <relationship/container-of-work>
+    {| sh:sourceRule rule:relation-contained |} ;
+  a bf:Relation
+    {| sh:sourceRule rule:relation-contained |} .
+
+<work/MADEUP00/related-work/ced55155749f9b07a0451bc35593a1a055889a5b94b7bac30c84dbf9c3aec91b>
+  a bf:Work
+    {| sh:sourceRule rule:related-title-740 |} ;
+  rdfs:label "Tabe. Vol. 1, no. 2"
+    {| sh:sourceRule rule:related-title-740 |} .
+
+<work/MADEUP00/related-work/e9a57c7e1ce04b28403b038f8752310e2f59222538edb25ffada139aad061a46/relation/container-of-work>
+  bf:associatedResource <work/MADEUP00/related-work/e9a57c7e1ce04b28403b038f8752310e2f59222538edb25ffada139aad061a46>
+    {| sh:sourceRule rule:relation-contained |} ;
+  bf:relationship <relationship/container-of-work>
+    {| sh:sourceRule rule:relation-contained |} ;
+  a bf:Relation
+    {| sh:sourceRule rule:relation-contained |} .
+
+<work/MADEUP00/related-work/e9a57c7e1ce04b28403b038f8752310e2f59222538edb25ffada139aad061a46>
+  a bf:Work
+    {| sh:sourceRule rule:related-work-name-title |} ;
+  rdfs:label "Blank relationship"
+    {| sh:sourceRule rule:related-work-name-title |} .
+
+<work/MADEUP00>
+  bf:relatedTo <work/MADEUP00/related-work/789c2acee93a24c6d557b944daae0ac88085226dfbf0d641d4fb710c44868bb8>
+    {| prov:wasDerivedFrom <marc/book/MADEUP00/3> |}
+    {| sh:sourceRule rule:related-work-name-title |} ;
+  bf:relatedTo <work/MADEUP00/related-work/6567039cafff3da862102f5ed3d136fa27dfb611a98e4d2d92204ea73ac75d58>
+    {| prov:wasDerivedFrom <marc/book/MADEUP00/4> |}
+    {| sh:sourceRule rule:related-work-name-title |} ;
+  bf:relatedTo <work/MADEUP00/related-work/ced55155749f9b07a0451bc35593a1a055889a5b94b7bac30c84dbf9c3aec91b>
+    {| prov:wasDerivedFrom <marc/book/MADEUP00/1> |}
+    {| sh:sourceRule rule:related-title-740 |} ;
+  bf:relatedTo <work/MADEUP00/related-work/e9a57c7e1ce04b28403b038f8752310e2f59222538edb25ffada139aad061a46>
+    {| prov:wasDerivedFrom <marc/book/MADEUP00/2> |}
+    {| sh:sourceRule rule:related-work-name-title |} ;
+  bf:relation <work/MADEUP00/related-work/ced55155749f9b07a0451bc35593a1a055889a5b94b7bac30c84dbf9c3aec91b/relation/container-of-work>
+    {| prov:wasDerivedFrom <marc/book/MADEUP00/1> |}
+    {| sh:sourceRule rule:relation-contained |} ;
+  bf:relation <work/MADEUP00/related-work/e9a57c7e1ce04b28403b038f8752310e2f59222538edb25ffada139aad061a46/relation/container-of-work>
+    {| prov:wasDerivedFrom <marc/book/MADEUP00/2> |}
+    {| sh:sourceRule rule:relation-contained |} .
+
 <work/SBHTIS7I/related-work/c671a487112b46b8f1de671e63e68de706d778fdcbda690c1fd7425fe6e5a2f9/contribution/n50015746>
   bf:agent <http://viaf.org/viaf/51836797>
     {| sh:sourceRule rule:related-work-creator |} ;

@@ -37,6 +37,8 @@ make graph-diff        # compare all the constructed graphs with them
    keeps only the MARC fields that the rules name in their `dct:source`, so write the
    rules first. From a long record, take single fields by position, such as
    `225WX3DB/9`. For rules that read only a table, list its rows: `agents/1 agents/5`.
+   For a case that no record has yet, write the fields by hand in `made-up.ttl` beside
+   it, as [`related-works`](../tests/rules/related-works/made-up.ttl) does.
 4. Run `make test-rules UPDATE=1`, and read `expected.ttl` before committing it.
    It gives each triple with its rule and its source.
 
@@ -67,6 +69,8 @@ make graph-diff        # compare all the constructed graphs with them
   so `rule:related-work-creator`, whose credits are on another work, is in the same
   layer, where neither sees the other. A fixture runs one rule set by itself, so only
   `make graph-diff` can catch this kind of mistake.
+- **Check an IRI made from a source's text**, with `FILTER(ISIRI(IRI(?id)))`. If the
+  text can't be an IRI, the main triple is dropped, but its annotation is not.
 - **Don't join on a variable that may be unbound.** It matches everything.
 - **`BIND` sees only its own group**, not the variables bound outside a `UNION`
   branch.

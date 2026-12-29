@@ -1,0 +1,48 @@
+@base <https://dkglab.github.io/ns/artists-books/> .
+@prefix m: <https://dkglab.github.io/ns/artists-books/marc#> .
+
+# Fields that no record has yet, but that MARC allows or a cataloguer could mistype.
+# The record is made up, and this file is written by hand: `make fixture` doesn't
+# touch it.
+
+<marc/book/MADEUP00> m:track "book" ; m:key "MADEUP00" ;
+  m:field <marc/book/MADEUP00/1>, <marc/book/MADEUP00/2>, <marc/book/MADEUP00/3>,
+          <marc/book/MADEUP00/4>, <marc/book/MADEUP00/5> .
+
+# Two $n in a 740 are parts of one title: "Tabe. Vol. 1, no. 2".
+<marc/book/MADEUP00/1> m:tag "740" ; m:ind1 "0" ; m:ind2 "2" ; m:position 1 ;
+  m:subfield <marc/book/MADEUP00/1/1>, <marc/book/MADEUP00/1/2>, <marc/book/MADEUP00/1/3> .
+<marc/book/MADEUP00/1/1> m:code "a" ; m:position 1 ; m:value "Tabe." .
+<marc/book/MADEUP00/1/2> m:code "n" ; m:position 2 ; m:value "Vol. 1," .
+<marc/book/MADEUP00/1/3> m:code "n" ; m:position 3 ; m:value "no. 2." .
+
+# A blank $i (it has no m:value) states no relationship, so ind2 does.
+<marc/book/MADEUP00/2> m:tag "700" ; m:ind1 "1" ; m:ind2 "2" ; m:position 2 ;
+  m:subfield <marc/book/MADEUP00/2/1>, <marc/book/MADEUP00/2/2>, <marc/book/MADEUP00/2/3> .
+<marc/book/MADEUP00/2/1> m:code "i" ; m:position 1 .
+<marc/book/MADEUP00/2/2> m:code "a" ; m:position 2 ; m:value "Doe, A." .
+<marc/book/MADEUP00/2/3> m:code "t" ; m:position 3 ; m:value "Blank relationship." .
+
+# A $0 and a $1 that can't be IRIs give nothing, and no provenance without a triple.
+<marc/book/MADEUP00/3> m:tag "700" ; m:ind1 "1" ; m:ind2 " " ; m:position 3 ;
+  m:subfield <marc/book/MADEUP00/3/1>, <marc/book/MADEUP00/3/2>, <marc/book/MADEUP00/3/3>,
+             <marc/book/MADEUP00/3/4> .
+<marc/book/MADEUP00/3/1> m:code "a" ; m:position 1 ; m:value "Doe, A." .
+<marc/book/MADEUP00/3/2> m:code "t" ; m:position 2 ; m:value "Bad ids." .
+<marc/book/MADEUP00/3/3> m:code "0" ; m:position 3 ; m:value "http://id.loc.gov/authorities/names/n 00000001" .
+<marc/book/MADEUP00/3/4> m:code "1" ; m:position 4 ; m:value "http://viaf.org/viaf/1 2" .
+
+# Of three LC $0s, the work gets one: not the bad one, though it sorts first.
+<marc/book/MADEUP00/4> m:tag "700" ; m:ind1 "1" ; m:ind2 " " ; m:position 4 ;
+  m:subfield <marc/book/MADEUP00/4/1>, <marc/book/MADEUP00/4/2>, <marc/book/MADEUP00/4/3>,
+             <marc/book/MADEUP00/4/4>, <marc/book/MADEUP00/4/5> .
+<marc/book/MADEUP00/4/1> m:code "a" ; m:position 1 ; m:value "Doe, A." .
+<marc/book/MADEUP00/4/2> m:code "t" ; m:position 2 ; m:value "Three ids." .
+<marc/book/MADEUP00/4/3> m:code "0" ; m:position 3 ; m:value "http://id.loc.gov/authorities/names/n00000003" .
+<marc/book/MADEUP00/4/4> m:code "0" ; m:position 4 ; m:value "http://id.loc.gov/authorities/names/n00000002" .
+<marc/book/MADEUP00/4/5> m:code "0" ; m:position 5 ; m:value "http://id.loc.gov/authorities/names/n 00000001" .
+
+# A 740 with an $n but no $a names no work.
+<marc/book/MADEUP00/5> m:tag "740" ; m:ind1 "0" ; m:ind2 " " ; m:position 5 ;
+  m:subfield <marc/book/MADEUP00/5/1> .
+<marc/book/MADEUP00/5/1> m:code "n" ; m:position 1 ; m:value "No. 5." .
