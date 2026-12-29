@@ -126,8 +126,8 @@ For example, the credit in "why is this person on this book?" would be:
 ## The engine
 
 **Decision: write a small runner on the Jena version we already pin**, and check
-it against the W3C tests and a second engine. It would be one Java file that
-needs no build step or new dependency.
+it against the W3C tests and a second engine. It is in [#284](https://github.com/dkglab/artists-books/pull/284): one
+Java file with no new dependency, though compiling it needs a JDK.
 
 The W3C [test suite](https://github.com/w3c/data-shapes/tree/gh-pages/shacl12-test-suite)
 has an `inference-rules` section, and its implementation reports list engines
@@ -151,21 +151,17 @@ even the simplest. The Python function has no option for `sh:sourceRule`. It is 
 young project, begun in July 2026 and written mostly by one person, but it
 releases often, so try it again at the review after step 3.
 
-**The spike.** A 59-line version of our own runner, not committed, ran the
-prototype's queries as SHACL rules over the full source graph. It produced
-exactly the same 62,275 triples, with a source rule for each, in 12.5 s
-including loading. Splitting the contributions query into a MARC rule and a
-Zotero rule gave the same triples. It also gave the expected triples in the five
-W3C tests that use only global SPARQL rules and expect a result. Most of the
-others use shape rules, which it doesn't support.
+**Our runner on our data.** Run over the full source graph, the prototype's contributions and agents queries produced exactly
+the same 62,275 triples, with a source rule for each, in 12.5 s including
+loading. It passes the 11 W3C `inference-rules` tests in its subset and refuses
+the other 31 rules tests. Six more test validation and are not run.
 
 - **It implements a subset:** global SPARQL rules, `sh:layer`, `sh:order`,
   `sh:runOnce`, `sh:deactivated`, rule sets, prefixes, `urn:graph:base` and
   `sh:sourceRule`. Add temporary triples (`sh:tempTriple`) if shared
   intermediate values turn out to need them.
 - **It must refuse anything else.** The spec requires a failure for an
-  unsupported rule type. The spike silently skipped one, which here would mean
-  missing data with no error.
+  unsupported rule type. A skipped rule would mean missing data with no error.
 - **The rules stay portable.** They use only standard vocabulary, so a complete
   engine such as PurRDF can replace the runner later.
 
@@ -191,7 +187,8 @@ change, checked against the W3C tests. The rule bodies are ordinary SPARQL
 
 The prototype on this branch covers step 1's two source queries and most of
 step 2, as plain queries rather than SHACL rules. It isn't wired into the
-Makefile.
+Makefile. The rules runner is in [#284](https://github.com/dkglab/artists-books/pull/284),
+and the build doesn't use it yet either.
 
 | Query | Result |
 |---|---|
@@ -233,11 +230,12 @@ self-contained query until the pattern is settled.
 
 ### 1. Foundation (no change to the output)
 
-- [ ] Write the runner, and run the whole W3C `inference-rules` suite against
+- [x] Write the runner, and run the whole W3C `inference-rules` suite against
       it, pinned to a commit. Tests within its subset must pass, and it must
-      refuse the rest.
+      refuse the rest. Done in [#284](https://github.com/dkglab/artists-books/pull/284), awaiting review.
+- [ ] Record each build as a `prov:Activity`. [#284](https://github.com/dkglab/artists-books/pull/284) doesn't do this yet.
 - [ ] Run each fixture through PurRDF as well, as an independent check that the
-      rules don't depend on Jena.
+      rules don't depend on Jena. One sample matched when run by hand.
 - [ ] Add Make targets for the MARC copy, the table copy and the rules.
 - [ ] Give `marc.rq` the record directories as prerequisites as well as the
       files, so that deleting a record triggers a rebuild (#261), and add each
