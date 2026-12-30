@@ -91,6 +91,7 @@ WHERE {
   ?book
     a ab:ArtistsBook ;
     rdfs:label ?title ;
+    ab:sortKey ?sortKey ;
     ab:itemKey ?itemKey ;
     .
 
@@ -689,8 +690,9 @@ WHERE {
   }
 
 }
-GROUP BY ?book ?title ?itemKey ?publisher ?publisherToken ?place ?imprints ?imprintTokens ?imprint ?date ?year ?extent ?illustrativeContent ?dimensions ?edition
+GROUP BY ?book ?title ?sortKey ?itemKey ?publisher ?publisherToken ?place ?imprints ?imprintTokens ?imprint ?date ?year ?extent ?illustrativeContent ?dimensions ?edition
          ?thumbUrl ?thumbWidth ?thumbHeight ?thumbView ?images
-# The item key breaks ties between identically titled books, keeping the build
-# deterministic.
-ORDER BY LCASE(?title) ?itemKey
+# By title, less its leading punctuation and accents (ab:sortKey, #216). A title with
+# no letter or digit ("&&&") has an empty key, so it comes first. The item key breaks
+# ties between identically titled books, keeping the build deterministic.
+ORDER BY ?sortKey ?itemKey

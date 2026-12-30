@@ -37,6 +37,10 @@
   ab:sortKey "rrr sssss ss ttt th uuuuuuuuuu w yyy zzz"
     {| sh:sourceRule rule:sort-key |} .
 
+<creator/transliterated>
+  ab:sortKey "stdhza abcd"
+    {| sh:sourceRule rule:sort-key |} .
+
 <creator/two>
   ab:sortKey "alpha"
     {| sh:sourceRule rule:sort-key |} .
