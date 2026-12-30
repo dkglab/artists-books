@@ -314,7 +314,7 @@ Each of these files is edited by a person, or with a review page, and never writ
 | `titles/740-variant-titles.csv` | `rules/related-works.ttl` | makes a 740 a variant title, not a related work |
 | `dates/decisions.csv` | `rules/publications.ttl` | replaces or removes a date from Zotero (#22) |
 | `publishers/decisions.csv` | `publishers/build.py` | merges or moves a publisher, or gives it its agent, Wikidata item or label |
-| `citations-decisions.csv` | `freeze_citations.py` | `yes` accepts an uncertain citation. `no` and `unsure` drop it |
+| `citations-decisions.csv` | `freeze_citations.py` | `yes` accepts an uncertain citation. `no` and `unsure` drop it. `imagePages` names pages (separated by `;`) that show the book, where the note doesn't mark them |
 
 Before changing one, you can
 [ask which statements depend on it](PROVENANCE.md#what-depends-on-this-row-or-this-field).

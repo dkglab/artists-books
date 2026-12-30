@@ -10188,7 +10188,8 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/D2HD5CJR> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/BBMF5QD2> ;
     rdfs:label "Courtney, Cathy. Speaking of Book Art: Interviews with British and American Book Artists. Los Altos Hills, Calif: Anderson-Lovelace, 1999. p.126, 131." ;
-    ab:onPageNumber "126" , "131" .
+    ab:onPageNumber "131" ;
+    ab:imagesOnPageNumber "126" .
 
 <https://dkglab.github.io/ns/artists-books/work/D2HD5CJR/citation/BCIJ8482> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/D2HD5CJR> ;
