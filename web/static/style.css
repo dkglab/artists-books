@@ -175,6 +175,9 @@ h3 { font-size: 1.25rem; margin: 2rem 0 1rem; }
   text-align: center;
 }
 .images img { max-height: 600px; width: auto; }
+/* The strip's overflow would clip a focus outline outside the image (#254). */
+.images figure > a:focus-visible { outline: none; }
+.images figure > a:focus-visible img { outline: 3px auto; outline-offset: -4px; }
 .images figcaption { font-size: .875rem; color: var(--muted); }
 .images-hint { font-size: .875rem; color: var(--muted); margin: 0 0 .5rem; }
 
