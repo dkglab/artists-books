@@ -62,7 +62,7 @@ A wrong or stale input usually gives missing or wrong triples with no error, so 
 
 The top-level Makefile runs the two `mine-occurrences.rq` in `arq`, over `graph/source/headings.nt`: the heading fields, picked out of the MARC copy by `extract_fields.py`. A tag that a query starts to read must be added to that recipe too.
 
-PurRDF (`tools/purrdf`, a pinned PyPI wheel that needs Python 3.13) is used only by `make test-rules`. Nothing watches its pin.
+PurRDF (`tools/purrdf`, a pinned PyPI wheel that needs Python 3.13 or later) is used only by `make test-rules`. Nothing watches its pin.
 
 ### Iterating on queries and templates
 
