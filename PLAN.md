@@ -187,7 +187,7 @@ change, checked against the W3C tests. The rule bodies are ordinary SPARQL
 
 ## Where things stand
 
-Steps 1 to 5 are done. They are eight stacked PRs awaiting review:
+Steps 1 to 6 are done. They are nine stacked PRs awaiting review:
 [#284](https://github.com/dkglab/artists-books/pull/284) has the runner,
 [#285](https://github.com/dkglab/artists-books/pull/285) the foundation,
 [#286](https://github.com/dkglab/artists-books/pull/286) the first two rule sets,
@@ -196,15 +196,17 @@ Steps 1 to 5 are done. They are eight stacked PRs awaiting review:
 each agent was chosen, [#288](https://github.com/dkglab/artists-books/pull/288) has
 `rules/related-works.ttl`, [#290](https://github.com/dkglab/artists-books/pull/290)
 checks that every record is for a listed work,
-[#291](https://github.com/dkglab/artists-books/pull/291) has `rules/identifiers.ttl`, and
-[#294](https://github.com/dkglab/artists-books/pull/294) has `rules/titles.ttl`.
+[#291](https://github.com/dkglab/artists-books/pull/291) has `rules/identifiers.ttl`,
+[#294](https://github.com/dkglab/artists-books/pull/294) has `rules/titles.ttl`, and
+[#295](https://github.com/dkglab/artists-books/pull/295) has `rules/languages.ttl`.
 [`rules/README.md`](rules/README.md) says how to add another rule set.
 
 The rules give the same triples as the queries they replace: 62,275 for contributions,
-roles and agents, 3,405 for related works, 29,090 for identifiers and 48,305 for titles,
-except that one book's title now has its parts in the right order (step 5).
-`artists-books.rq` is 763 lines shorter than on `main`, about half, and
-`reference-works.rq` 283. That query now reads no MARC.
+roles and agents, 3,405 for related works, 29,090 for identifiers, 48,305 for titles and
+7,997 for languages, except that one book's title now has its parts in the right order
+(step 5) and two books have a second language note (step 6).
+`artists-books.rq` is 962 lines shorter than on `main`, about two thirds, and
+`reference-works.rq` 285. That query now reads no MARC.
 
 ## How each step is checked
 
@@ -347,9 +349,14 @@ self-contained query until the pattern is settled.
 
 ### 6. Languages
 
-- [ ] Port 008, 041 `$a` and `$h`, 546, and the Zotero fallback, which applies
-      only when the 008 has no language code.
-- [ ] Port the reference works' language, which comes from Zotero alone.
+- [x] Port 008, 041 `$a` and `$h`, 546, and the Zotero fallback, which applies
+      only when the 008 has no language code. The 008's rule is in a layer of its own, so
+      that the Zotero rule only has to ask whether the book has a language yet.
+- [x] Keep every 546. The old query took one, not always the first. Two books have two,
+      and now show both: `8ABPWW6Z` and `VPHMSVHB`. The second is `/language-note/2`.
+- [x] Port the reference works' language, which comes from Zotero alone. It stays text
+      ("English"), and is not made an LC language as a book's is.
+- [x] Copy `languages.csv` to the source graph.
 
 ### 7. Physical description and the rest of the record
 
@@ -365,7 +372,7 @@ self-contained query until the pattern is settled.
 - [ ] Move what is left (type, `ab:itemKey`, `ab:heldBySloane`, the reference
       works' label) into a `works` rule set.
 - [ ] Ask the title rules' output whether a book has a title, instead of repeating the
-      test (step 5), here and in `rule:isbn-zotero`.
+      test (step 5), here, in `rule:isbn-zotero` and in `rule:language-zotero`.
 - [ ] Delete `artists-books.rq` and `reference-works.rq`, and update the file
       lists in the Makefile and `tools/fuseki/Makefile`, and the reader of
       `graph/artists-books.ttl` in `sources/Makefile` (`oclc-groups.rq`).
@@ -399,13 +406,15 @@ self-contained query until the pattern is settled.
   when a record has several. That affects 44 book records for 300 `$a`, 39 for
   300 `$c`, 21 for 520 `$a`, and 2 each for 250 and 546. The new rules should
   take the first by position, or keep them all. Either way, expect differences
-  at step 7 (and for 546 at step 6), and list them in the PR.
+  at step 7, and list them in the PR. Step 6 kept them all for 546.
 - **Repeated `$0` and `$1`** are common in 7xx fields, but not in those that name a
   related work: none has two of either.
 - **Annotations are slow to look up from one end.** `<<( ?work ?p ?o )>>` with an unbound
   `?work` makes Jena go through every annotation. `rule:worldcat-page` took 19 s that way,
-  and 0.1 s after its pattern named the work first. The time grows with the provenance,
-  so check the runner's time for each rule.
+  and 0.1 s after its pattern named the work first. `rule:language-zotero` took 14 s when it
+  looked up which field gave a book its language, though it named the work, and 0.6 s when
+  it left that to the layers. The time grows with the provenance, so check the runner's
+  time for each rule.
 - **Rule sets see each other.** They all run in one graph, so a rule can pick up what
   another file's rules gave in an earlier layer. A fixture runs one set by itself and
   can't show this. The whole-dataset diff can.
@@ -436,15 +445,16 @@ on, so treat them as approximate.
 |---|---|---|---|
 | `artists-books.rq` | 84 s | `marc.rq` | 41–50 s |
 | `publications.rq` | 59 s | Check of the MARC copy | 10 s |
-| `reference-works.rq` | 4 s | `tables.rq` (six tables) | 5 s |
+| `reference-works.rq` | 4 s | `tables.rq` (seven tables) | 5 s |
 | | | Runner: load the source graph | 8–9 s |
 | | | Runner: contributions and agents | 1.5 s |
 | | | Runner: related works | 1.3 s |
 | | | Runner: identifiers | 0.7 s |
 | | | Runner: titles | 1.6 s |
+| | | Runner: languages | 1.1 s |
 | | | Runner: write the graph and the provenance | 3 s |
 
-- **The end state should be faster**, but only the rules of steps 2 to 5 have been
+- **The end state should be faster**, but only the rules of steps 2 to 6 have been
   timed.
 - **Builds are slower partway through.** Until steps 9 and 10, a full build runs
   the old queries and the new stages.

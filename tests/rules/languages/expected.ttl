@@ -1,0 +1,426 @@
+@base <https://dkglab.github.io/ns/artists-books/> .
+@prefix ab: <https://dkglab.github.io/ns/artists-books/> .
+@prefix bf: <http://id.loc.gov/ontologies/bibframe/> .
+@prefix bflc: <http://id.loc.gov/ontologies/bflc/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix m: <https://dkglab.github.io/ns/artists-books/marc#> .
+@prefix madsrdf: <http://www.loc.gov/mads/rdf/v1#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rule: <https://dkglab.github.io/ns/artists-books/rule/> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix t: <https://dkglab.github.io/ns/artists-books/table#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix xyz: <http://sparql.xyz/facade-x/data/> .
+
+<http://id.loc.gov/vocabulary/languages/eng>
+  a bf:Language
+    {| sh:sourceRule rule:language-008 |}
+    {| sh:sourceRule rule:language-041 |}
+    {| sh:sourceRule rule:language-zotero |} ;
+  rdfs:label "English"
+    {| sh:sourceRule rule:language-label |} .
+
+<http://id.loc.gov/vocabulary/languages/fre>
+  a bf:Language
+    {| sh:sourceRule rule:language-008 |}
+    {| sh:sourceRule rule:language-041 |}
+    {| sh:sourceRule rule:language-zotero |} ;
+  rdfs:label "French"
+    {| sh:sourceRule rule:language-label |} .
+
+<http://id.loc.gov/vocabulary/languages/ger>
+  a bf:Language
+    {| sh:sourceRule rule:language-008 |}
+    {| sh:sourceRule rule:language-041 |}
+    {| sh:sourceRule rule:language-zotero |}
+    {| sh:sourceRule rule:original-language |} ;
+  rdfs:label "German"
+    {| sh:sourceRule rule:language-label |} .
+
+<http://id.loc.gov/vocabulary/languages/ita>
+  a bf:Language
+    {| sh:sourceRule rule:language-008 |}
+    {| sh:sourceRule rule:language-041 |} ;
+  rdfs:label "Italian"
+    {| sh:sourceRule rule:language-label |} .
+
+<http://id.loc.gov/vocabulary/languages/jpn>
+  a bf:Language
+    {| sh:sourceRule rule:language-041 |}
+    {| sh:sourceRule rule:original-language |} ;
+  rdfs:label "Japanese"
+    {| sh:sourceRule rule:language-label |} .
+
+<http://id.loc.gov/vocabulary/languages/mao>
+  a bf:Language
+    {| sh:sourceRule rule:original-language |} ;
+  rdfs:label "Maori"
+    {| sh:sourceRule rule:language-label |} .
+
+<http://id.loc.gov/vocabulary/languages/per>
+  a bf:Language
+    {| sh:sourceRule rule:original-language |} ;
+  rdfs:label "Persian"
+    {| sh:sourceRule rule:language-label |} .
+
+<http://id.loc.gov/vocabulary/languages/rus>
+  a bf:Language
+    {| sh:sourceRule rule:language-041 |} ;
+  rdfs:label "Russian"
+    {| sh:sourceRule rule:language-label |} .
+
+<http://id.loc.gov/vocabulary/languages/spa>
+  a bf:Language
+    {| sh:sourceRule rule:language-041 |} ;
+  rdfs:label "Spanish"
+    {| sh:sourceRule rule:language-label |} .
+
+<http://id.loc.gov/vocabulary/languages/ton>
+  a bf:Language
+    {| sh:sourceRule rule:original-language |} ;
+  rdfs:label "Tongan"
+    {| sh:sourceRule rule:language-label |} .
+
+<http://id.loc.gov/vocabulary/languages/urd>
+  a bf:Language
+    {| sh:sourceRule rule:language-008 |}
+    {| sh:sourceRule rule:language-041 |}
+    {| sh:sourceRule rule:original-language |} ;
+  rdfs:label "Urdu"
+    {| sh:sourceRule rule:language-label |} .
+
+<http://id.loc.gov/vocabulary/languages/xho>
+  a bf:Language
+    {| sh:sourceRule rule:language-008 |} .
+
+<http://id.loc.gov/vocabulary/languages/zxx>
+  a bf:Language
+    {| sh:sourceRule rule:language-zotero |} ;
+  rdfs:label "No linguistic content"
+    {| sh:sourceRule rule:language-label |} .
+
+<work/2D3SM5AZ/language-note>
+  a bf:Note
+    {| sh:sourceRule rule:language-note |} ;
+  rdfs:label "In Italian and with a separate contents page in English."
+    {| sh:sourceRule rule:language-note |} .
+
+<work/2D3SM5AZ>
+  bf:language <http://id.loc.gov/vocabulary/languages/ita>
+    {| prov:wasDerivedFrom <marc/book/2D3SM5AZ/4> |}
+    {| prov:wasDerivedFrom <marc/book/2D3SM5AZ/9> |}
+    {| sh:sourceRule rule:language-008 |}
+    {| sh:sourceRule rule:language-041 |} ;
+  bf:note <work/2D3SM5AZ/language-note>
+    {| prov:wasDerivedFrom <marc/book/2D3SM5AZ/23> |}
+    {| sh:sourceRule rule:language-note |} .
+
+<work/2I5PRIGX/original-language>
+  bf:language <http://id.loc.gov/vocabulary/languages/mao>
+    {| sh:sourceRule rule:original-language |} ;
+  bf:language <http://id.loc.gov/vocabulary/languages/ton>
+    {| sh:sourceRule rule:original-language |} ;
+  a bf:Note
+    {| sh:sourceRule rule:original-language |} .
+
+<work/2I5PRIGX>
+  bf:language <http://id.loc.gov/vocabulary/languages/eng>
+    {| prov:wasDerivedFrom <marc/book/2I5PRIGX/12> |}
+    {| prov:wasDerivedFrom <marc/book/2I5PRIGX/4> |}
+    {| sh:sourceRule rule:language-008 |}
+    {| sh:sourceRule rule:language-041 |} ;
+  bf:note <work/2I5PRIGX/original-language>
+    {| prov:wasDerivedFrom <marc/book/2I5PRIGX/12> |}
+    {| sh:sourceRule rule:original-language |} .
+
+<work/4MMJW8HE>
+  bf:language <http://id.loc.gov/vocabulary/languages/zxx>
+    {| prov:wasDerivedFrom <table/artists-books/3548> ; prov:wasDerivedFrom <table/languages/55> |}
+    {| sh:sourceRule rule:language-zotero |} .
+
+<work/8ABPWW6Z/language-note/2>
+  a bf:Note
+    {| sh:sourceRule rule:language-note |} ;
+  rdfs:label "The poem was previously published in English in the journal \"Cuban Studies,\" volume 42, 2011, pp. 186-195."
+    {| sh:sourceRule rule:language-note |} .
+
+<work/8ABPWW6Z/language-note>
+  a bf:Note
+    {| sh:sourceRule rule:language-note |} ;
+  rdfs:label "English and Spanish."
+    {| sh:sourceRule rule:language-note |} .
+
+<work/8ABPWW6Z>
+  bf:language <http://id.loc.gov/vocabulary/languages/eng>
+    {| prov:wasDerivedFrom <marc/book/8ABPWW6Z/5> |}
+    {| prov:wasDerivedFrom <marc/book/8ABPWW6Z/9> |}
+    {| sh:sourceRule rule:language-008 |}
+    {| sh:sourceRule rule:language-041 |} ;
+  bf:language <http://id.loc.gov/vocabulary/languages/spa>
+    {| prov:wasDerivedFrom <marc/book/8ABPWW6Z/9> |}
+    {| sh:sourceRule rule:language-041 |} ;
+  bf:note <work/8ABPWW6Z/language-note/2>
+    {| prov:wasDerivedFrom <marc/book/8ABPWW6Z/24> |}
+    {| sh:sourceRule rule:language-note |} ;
+  bf:note <work/8ABPWW6Z/language-note>
+    {| prov:wasDerivedFrom <marc/book/8ABPWW6Z/23> |}
+    {| sh:sourceRule rule:language-note |} .
+
+<work/9QHDV2FU>
+  bf:language <http://id.loc.gov/vocabulary/languages/eng>
+    {| prov:wasDerivedFrom <marc/book/9QHDV2FU/11> |}
+    {| prov:wasDerivedFrom <marc/book/9QHDV2FU/4> |}
+    {| sh:sourceRule rule:language-008 |}
+    {| sh:sourceRule rule:language-041 |} ;
+  bf:language <http://id.loc.gov/vocabulary/languages/jpn>
+    {| prov:wasDerivedFrom <marc/book/9QHDV2FU/11> |}
+    {| sh:sourceRule rule:language-041 |} .
+
+<work/9VKZKKJU>
+  bf:language <http://id.loc.gov/vocabulary/languages/eng>
+    {| prov:wasDerivedFrom <table/artists-books/125> ; prov:wasDerivedFrom <table/languages/10> |}
+    {| sh:sourceRule rule:language-zotero |} .
+
+<work/37UX3HTQ>
+  bf:language "Greek, Modern"
+    {| prov:wasDerivedFrom <table/artists-books/6421> |}
+    {| sh:sourceRule rule:language-zotero |} .
+
+<work/98NFNKRF/language-note>
+  a bf:Note
+    {| sh:sourceRule rule:language-note |} ;
+  rdfs:label "Text in English, French, German, Italian, Russian, Spanish."
+    {| sh:sourceRule rule:language-note |} .
+
+<work/98NFNKRF>
+  bf:language <http://id.loc.gov/vocabulary/languages/eng>
+    {| prov:wasDerivedFrom <marc/book/98NFNKRF/9> |}
+    {| sh:sourceRule rule:language-041 |} ;
+  bf:language <http://id.loc.gov/vocabulary/languages/fre>
+    {| prov:wasDerivedFrom <marc/book/98NFNKRF/4> |}
+    {| prov:wasDerivedFrom <marc/book/98NFNKRF/9> |}
+    {| sh:sourceRule rule:language-008 |}
+    {| sh:sourceRule rule:language-041 |} ;
+  bf:language <http://id.loc.gov/vocabulary/languages/ger>
+    {| prov:wasDerivedFrom <marc/book/98NFNKRF/9> |}
+    {| sh:sourceRule rule:language-041 |} ;
+  bf:language <http://id.loc.gov/vocabulary/languages/ita>
+    {| prov:wasDerivedFrom <marc/book/98NFNKRF/9> |}
+    {| sh:sourceRule rule:language-041 |} ;
+  bf:language <http://id.loc.gov/vocabulary/languages/rus>
+    {| prov:wasDerivedFrom <marc/book/98NFNKRF/9> |}
+    {| sh:sourceRule rule:language-041 |} ;
+  bf:language <http://id.loc.gov/vocabulary/languages/spa>
+    {| prov:wasDerivedFrom <marc/book/98NFNKRF/9> |}
+    {| sh:sourceRule rule:language-041 |} ;
+  bf:note <work/98NFNKRF/language-note>
+    {| prov:wasDerivedFrom <marc/book/98NFNKRF/20> |}
+    {| sh:sourceRule rule:language-note |} .
+
+<work/AA4X6M4H/language-note>
+  a bf:Note
+    {| sh:sourceRule rule:language-note |} ;
+  rdfs:label "Urdu and English"
+    {| sh:sourceRule rule:language-note |} .
+
+<work/AA4X6M4H/original-language>
+  bf:language <http://id.loc.gov/vocabulary/languages/urd>
+    {| sh:sourceRule rule:original-language |} ;
+  a bf:Note
+    {| sh:sourceRule rule:original-language |} .
+
+<work/AA4X6M4H>
+  bf:language <http://id.loc.gov/vocabulary/languages/eng>
+    {| prov:wasDerivedFrom <marc/book/AA4X6M4H/9> |}
+    {| sh:sourceRule rule:language-041 |} ;
+  bf:language <http://id.loc.gov/vocabulary/languages/urd>
+    {| prov:wasDerivedFrom <marc/book/AA4X6M4H/5> |}
+    {| prov:wasDerivedFrom <marc/book/AA4X6M4H/9> |}
+    {| sh:sourceRule rule:language-008 |}
+    {| sh:sourceRule rule:language-041 |} ;
+  bf:note <work/AA4X6M4H/language-note>
+    {| prov:wasDerivedFrom <marc/book/AA4X6M4H/23> |}
+    {| sh:sourceRule rule:language-note |} ;
+  bf:note <work/AA4X6M4H/original-language>
+    {| prov:wasDerivedFrom <marc/book/AA4X6M4H/9> |}
+    {| sh:sourceRule rule:original-language |} .
+
+<work/CQBCU8G9>
+  bf:language <http://id.loc.gov/vocabulary/languages/ger>
+    {| prov:wasDerivedFrom <marc/book/CQBCU8G9/4> |}
+    {| sh:sourceRule rule:language-008 |} .
+
+<work/CYNVQWIV>
+  bf:language "Text in English and Italian."
+    {| prov:wasDerivedFrom <table/artists-books/2004> |}
+    {| sh:sourceRule rule:language-zotero |} .
+
+<work/F8ESBPVN>
+  bf:language "English"
+    {| prov:wasDerivedFrom <table/reference-works/1> |}
+    {| sh:sourceRule rule:language-reference |} .
+
+<work/G7JSCVKQ>
+  bf:language "English, Old"
+    {| prov:wasDerivedFrom <table/artists-books/4139> |}
+    {| sh:sourceRule rule:language-zotero |} .
+
+<work/HZHHDM4K>
+  bf:language "Text in English and Japanese."
+    {| prov:wasDerivedFrom <table/artists-books/3445> |}
+    {| sh:sourceRule rule:language-zotero |} .
+
+<work/KK7KVWQT>
+  bf:language "en"
+    {| prov:wasDerivedFrom <table/reference-works/68> |}
+    {| sh:sourceRule rule:language-reference |} .
+
+<work/MADEUP00>
+  bf:language "Text in French and English."
+    {| prov:wasDerivedFrom <table/artists-books/900000> |}
+    {| sh:sourceRule rule:language-zotero |} ;
+  bf:language <http://id.loc.gov/vocabulary/languages/fre>
+    {| prov:wasDerivedFrom <marc/book/MADEUP00/2> |}
+    {| sh:sourceRule rule:language-041 |} .
+
+<work/MADEUP01/original-language>
+  bf:language <http://id.loc.gov/vocabulary/languages/ger>
+    {| sh:sourceRule rule:original-language |} ;
+  bf:language <http://id.loc.gov/vocabulary/languages/jpn>
+    {| sh:sourceRule rule:original-language |} ;
+  a bf:Note
+    {| sh:sourceRule rule:original-language |} .
+
+<work/MADEUP01>
+  bf:language <http://id.loc.gov/vocabulary/languages/eng>
+    {| prov:wasDerivedFrom <marc/book/MADEUP01/1> |}
+    {| sh:sourceRule rule:language-008 |} ;
+  bf:language <http://id.loc.gov/vocabulary/languages/fre>
+    {| prov:wasDerivedFrom <marc/book/MADEUP01/2> |}
+    {| sh:sourceRule rule:language-041 |} ;
+  bf:note <work/MADEUP01/original-language>
+    {| prov:wasDerivedFrom <marc/book/MADEUP01/2> |}
+    {| sh:sourceRule rule:original-language |} .
+
+<work/MADEUP02>
+  bf:language <http://id.loc.gov/vocabulary/languages/eng>
+    {| prov:wasDerivedFrom <table/artists-books/900001> ; prov:wasDerivedFrom <table/languages/10> |}
+    {| sh:sourceRule rule:language-zotero |} .
+
+<work/MADEUP04>
+  bf:language <http://id.loc.gov/vocabulary/languages/fre>
+    {| prov:wasDerivedFrom <table/artists-books/900003> ; prov:wasDerivedFrom <table/languages/13> |}
+    {| sh:sourceRule rule:language-zotero |} .
+
+<work/MADEUP05>
+  bf:language "English"
+    {| prov:wasDerivedFrom <table/reference-works/900000> |}
+    {| sh:sourceRule rule:language-reference |} ;
+  bf:language <http://id.loc.gov/vocabulary/languages/ger>
+    {| prov:wasDerivedFrom <table/artists-books/900004> ; prov:wasDerivedFrom <table/languages/14> |}
+    {| sh:sourceRule rule:language-zotero |} .
+
+<work/MADEUP07/language-note/2>
+  a bf:Note
+    {| sh:sourceRule rule:language-note |} ;
+  rdfs:label "Colophon in English."
+    {| sh:sourceRule rule:language-note |} .
+
+<work/MADEUP07/language-note>
+  a bf:Note
+    {| sh:sourceRule rule:language-note |} ;
+  rdfs:label "Text in Xhosa."
+    {| sh:sourceRule rule:language-note |} .
+
+<work/MADEUP07>
+  bf:language <http://id.loc.gov/vocabulary/languages/xho>
+    {| prov:wasDerivedFrom <marc/book/MADEUP07/1> |}
+    {| sh:sourceRule rule:language-008 |} ;
+  bf:note <work/MADEUP07/language-note/2>
+    {| prov:wasDerivedFrom <marc/book/MADEUP07/4> |}
+    {| sh:sourceRule rule:language-note |} ;
+  bf:note <work/MADEUP07/language-note>
+    {| prov:wasDerivedFrom <marc/book/MADEUP07/3> |}
+    {| sh:sourceRule rule:language-note |} .
+
+<work/MADEUP08/language-note/2>
+  a bf:Note
+    {| sh:sourceRule rule:language-note |} ;
+  rdfs:label "Colophon in German."
+    {| sh:sourceRule rule:language-note |} .
+
+<work/MADEUP08/language-note>
+  a bf:Note
+    {| sh:sourceRule rule:language-note |} ;
+  rdfs:label "Also in French."
+    {| sh:sourceRule rule:language-note |} ;
+  rdfs:label "Text in English."
+    {| sh:sourceRule rule:language-note |} .
+
+<work/MADEUP08>
+  bf:note <work/MADEUP08/language-note/2>
+    {| prov:wasDerivedFrom <marc/book/MADEUP08/3> |}
+    {| sh:sourceRule rule:language-note |} ;
+  bf:note <work/MADEUP08/language-note>
+    {| prov:wasDerivedFrom <marc/book/MADEUP08/2> |}
+    {| sh:sourceRule rule:language-note |} .
+
+<work/SZZF6TQN/language-note>
+  a bf:Note
+    {| sh:sourceRule rule:language-note |} ;
+  rdfs:label "Text in English."
+    {| sh:sourceRule rule:language-note |} .
+
+<work/SZZF6TQN>
+  bf:note <work/SZZF6TQN/language-note>
+    {| prov:wasDerivedFrom <marc/book/SZZF6TQN/10> |}
+    {| sh:sourceRule rule:language-note |} .
+
+<work/XB3YVX25/language-note>
+  a bf:Note
+    {| sh:sourceRule rule:language-note |} ;
+  rdfs:label "Audio in English or Spanish, optional Spanish and French subtitles; closed-captioned for the hearing impaired."
+    {| sh:sourceRule rule:language-note |} .
+
+<work/XB3YVX25>
+  bf:language <http://id.loc.gov/vocabulary/languages/eng>
+    {| prov:wasDerivedFrom <marc/book/XB3YVX25/14> |}
+    {| prov:wasDerivedFrom <marc/book/XB3YVX25/6> |}
+    {| sh:sourceRule rule:language-008 |}
+    {| sh:sourceRule rule:language-041 |} ;
+  bf:language <http://id.loc.gov/vocabulary/languages/spa>
+    {| prov:wasDerivedFrom <marc/book/XB3YVX25/14> |}
+    {| sh:sourceRule rule:language-041 |} ;
+  bf:note <work/XB3YVX25/language-note>
+    {| prov:wasDerivedFrom <marc/book/XB3YVX25/21> |}
+    {| sh:sourceRule rule:language-note |} .
+
+<work/ZLY2F2LB/language-note>
+  a bf:Note
+    {| sh:sourceRule rule:language-note |} ;
+  rdfs:label "In English (translated from the Persian) and in Persian."
+    {| sh:sourceRule rule:language-note |} .
+
+<work/ZLY2F2LB/original-language>
+  bf:language <http://id.loc.gov/vocabulary/languages/per>
+    {| sh:sourceRule rule:original-language |} ;
+  a bf:Note
+    {| sh:sourceRule rule:original-language |} .
+
+<work/ZLY2F2LB>
+  bf:language <http://id.loc.gov/vocabulary/languages/eng>
+    {| prov:wasDerivedFrom <marc/book/ZLY2F2LB/10> |}
+    {| prov:wasDerivedFrom <marc/book/ZLY2F2LB/5> |}
+    {| sh:sourceRule rule:language-008 |}
+    {| sh:sourceRule rule:language-041 |} ;
+  bf:note <work/ZLY2F2LB/language-note>
+    {| prov:wasDerivedFrom <marc/book/ZLY2F2LB/29> |}
+    {| sh:sourceRule rule:language-note |} ;
+  bf:note <work/ZLY2F2LB/original-language>
+    {| prov:wasDerivedFrom <marc/book/ZLY2F2LB/10> |}
+    {| sh:sourceRule rule:original-language |} .

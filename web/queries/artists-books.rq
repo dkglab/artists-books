@@ -30,7 +30,8 @@ SELECT
   ?year
   (GROUP_CONCAT(DISTINCT STR(?languageDisplay); separator=", ") AS ?language)
   (GROUP_CONCAT(DISTINCT ?originalLanguageDisplay; separator=", ") AS ?originalLanguage)
-  (SAMPLE(?languageNoteLabel) AS ?languageNote)
+  # The language notes (MARC 546), newline-separated.
+  (SAMPLE(?languageNotesAgg) AS ?languageNotes)
   ?extent
   ?illustrativeContent
   ?dimensions
@@ -269,11 +270,23 @@ WHERE {
     )
   }
 
+  # In the record's order, which is the order of their IRIs (/language-note,
+  # /language-note/2).
   OPTIONAL {
-    ?book bf:note ?languageNoteNode .
-    ?languageNoteNode
-      a bf:Note ;
-      rdfs:label ?languageNoteLabel .
+    {
+      SELECT ?book (GROUP_CONCAT(?languageNoteLabel; separator="\n") AS ?languageNotesAgg)
+      WHERE {
+        {
+          SELECT ?book ?languageNoteLabel
+          WHERE {
+            ?book bf:note ?languageNoteNode .
+            ?languageNoteNode a bf:Note ; rdfs:label ?languageNoteLabel .
+          }
+          ORDER BY ?book STR(?languageNoteNode)
+        }
+      }
+      GROUP BY ?book
+    }
   }
 
   OPTIONAL {

@@ -54,7 +54,7 @@ The stages, and where each is documented in depth:
    concern at a time by small SHACL rules (`rules/`), which run over a
    plain RDF copy of the sources and record where each statement came
    from: so far, a book's titles, who is credited on a work, what works it
-   is related to, and its OCLC number and ISBN. → [`PLAN.md`](PLAN.md),
+   is related to, its OCLC number and ISBN, and its languages. → [`PLAN.md`](PLAN.md),
    [`rules/README.md`](rules/README.md). The citation edges are not
    constructed here — they are the frozen `sources/citations.ttl` (issue #82): 5,022
    citations link 3,896 books to 54 reference works. Two parallel local

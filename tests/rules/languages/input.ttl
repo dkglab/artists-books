@@ -1,0 +1,1160 @@
+@base <https://dkglab.github.io/ns/artists-books/> .
+@prefix ab: <https://dkglab.github.io/ns/artists-books/> .
+@prefix bf: <http://id.loc.gov/ontologies/bibframe/> .
+@prefix bflc: <http://id.loc.gov/ontologies/bflc/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix m: <https://dkglab.github.io/ns/artists-books/marc#> .
+@prefix madsrdf: <http://www.loc.gov/mads/rdf/v1#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rule: <https://dkglab.github.io/ns/artists-books/rule/> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix t: <https://dkglab.github.io/ns/artists-books/table#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix xyz: <http://sparql.xyz/facade-x/data/> .
+
+<marc/book/2D3SM5AZ/4>
+  m:position 4 ;
+  m:tag "008" ;
+  m:value "990607c19uu9999it fu p       0   b0ita d" .
+
+<marc/book/2D3SM5AZ/9/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "ita" .
+
+<marc/book/2D3SM5AZ/9/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "eng" .
+
+<marc/book/2D3SM5AZ/9>
+  m:ind1 "1" ;
+  m:ind2 " " ;
+  m:position 9 ;
+  m:subfield <marc/book/2D3SM5AZ/9/1> ;
+  m:subfield <marc/book/2D3SM5AZ/9/2> ;
+  m:tag "041" .
+
+<marc/book/2D3SM5AZ/23/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "In Italian and with a separate contents page in English." .
+
+<marc/book/2D3SM5AZ/23>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 23 ;
+  m:subfield <marc/book/2D3SM5AZ/23/1> ;
+  m:tag "546" .
+
+<marc/book/2D3SM5AZ>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/2D3SM5AZ.xml> ;
+  m:field <marc/book/2D3SM5AZ/23> ;
+  m:field <marc/book/2D3SM5AZ/4> ;
+  m:field <marc/book/2D3SM5AZ/9> ;
+  m:key "2D3SM5AZ" ;
+  m:track "book" .
+
+<marc/book/2I5PRIGX/4>
+  m:position 4 ;
+  m:tag "008" ;
+  m:value "901204s1989    nbua          000 0 eng  " .
+
+<marc/book/2I5PRIGX/12/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "eng" .
+
+<marc/book/2I5PRIGX/12/2>
+  m:code "h" ;
+  m:position 2 ;
+  m:value "mao" .
+
+<marc/book/2I5PRIGX/12/3>
+  m:code "h" ;
+  m:position 3 ;
+  m:value "ton" .
+
+<marc/book/2I5PRIGX/12>
+  m:ind1 "1" ;
+  m:ind2 " " ;
+  m:position 12 ;
+  m:subfield <marc/book/2I5PRIGX/12/1> ;
+  m:subfield <marc/book/2I5PRIGX/12/2> ;
+  m:subfield <marc/book/2I5PRIGX/12/3> ;
+  m:tag "041" .
+
+<marc/book/2I5PRIGX>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/2I5PRIGX.xml> ;
+  m:field <marc/book/2I5PRIGX/12> ;
+  m:field <marc/book/2I5PRIGX/4> ;
+  m:key "2I5PRIGX" ;
+  m:track "book" .
+
+<marc/book/8ABPWW6Z/5>
+  m:position 5 ;
+  m:tag "008" ;
+  m:value "140408s2013    cu a          000 p eng d" .
+
+<marc/book/8ABPWW6Z/9/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "spa" .
+
+<marc/book/8ABPWW6Z/9/2>
+  m:code "a" ;
+  m:position 2 ;
+  m:value "eng" .
+
+<marc/book/8ABPWW6Z/9>
+  m:ind1 "0" ;
+  m:ind2 " " ;
+  m:position 9 ;
+  m:subfield <marc/book/8ABPWW6Z/9/1> ;
+  m:subfield <marc/book/8ABPWW6Z/9/2> ;
+  m:tag "041" .
+
+<marc/book/8ABPWW6Z/23/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "English and Spanish." .
+
+<marc/book/8ABPWW6Z/23>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 23 ;
+  m:subfield <marc/book/8ABPWW6Z/23/1> ;
+  m:tag "546" .
+
+<marc/book/8ABPWW6Z/24/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "The poem was previously published in English in the journal \"Cuban Studies,\" volume 42, 2011, pp. 186-195." .
+
+<marc/book/8ABPWW6Z/24>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 24 ;
+  m:subfield <marc/book/8ABPWW6Z/24/1> ;
+  m:tag "546" .
+
+<marc/book/8ABPWW6Z>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/8ABPWW6Z.xml> ;
+  m:field <marc/book/8ABPWW6Z/23> ;
+  m:field <marc/book/8ABPWW6Z/24> ;
+  m:field <marc/book/8ABPWW6Z/5> ;
+  m:field <marc/book/8ABPWW6Z/9> ;
+  m:key "8ABPWW6Z" ;
+  m:track "book" .
+
+<marc/book/9QHDV2FU/4>
+  m:position 4 ;
+  m:tag "008" ;
+  m:value "750204s1964    ja            000 0 eng  " .
+
+<marc/book/9QHDV2FU/11/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "eng" .
+
+<marc/book/9QHDV2FU/11/2>
+  m:code "a" ;
+  m:position 2 ;
+  m:value "jap" .
+
+<marc/book/9QHDV2FU/11>
+  m:ind1 "0" ;
+  m:ind2 " " ;
+  m:position 11 ;
+  m:subfield <marc/book/9QHDV2FU/11/1> ;
+  m:subfield <marc/book/9QHDV2FU/11/2> ;
+  m:tag "041" .
+
+<marc/book/9QHDV2FU>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/9QHDV2FU.xml> ;
+  m:field <marc/book/9QHDV2FU/11> ;
+  m:field <marc/book/9QHDV2FU/4> ;
+  m:key "9QHDV2FU" ;
+  m:track "book" .
+
+<marc/book/55RKWFGD/4>
+  m:position 4 ;
+  m:tag "008" ;
+  m:value "140318s2013    paua          000|0 ||| d" .
+
+<marc/book/55RKWFGD>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/55RKWFGD.xml> ;
+  m:field <marc/book/55RKWFGD/4> ;
+  m:key "55RKWFGD" ;
+  m:track "book" .
+
+<marc/book/98NFNKRF/4>
+  m:position 4 ;
+  m:tag "008" ;
+  m:value "970502s1994    fr a          000 0 fre d" .
+
+<marc/book/98NFNKRF/9/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "engfregeritarusspa" .
+
+<marc/book/98NFNKRF/9>
+  m:ind1 "1" ;
+  m:ind2 " " ;
+  m:position 9 ;
+  m:subfield <marc/book/98NFNKRF/9/1> ;
+  m:tag "041" .
+
+<marc/book/98NFNKRF/20/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Text in English, French, German, Italian, Russian, Spanish." .
+
+<marc/book/98NFNKRF/20>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 20 ;
+  m:subfield <marc/book/98NFNKRF/20/1> ;
+  m:tag "546" .
+
+<marc/book/98NFNKRF>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/98NFNKRF.xml> ;
+  m:field <marc/book/98NFNKRF/20> ;
+  m:field <marc/book/98NFNKRF/4> ;
+  m:field <marc/book/98NFNKRF/9> ;
+  m:key "98NFNKRF" ;
+  m:track "book" .
+
+<marc/book/AA4X6M4H/5>
+  m:position 5 ;
+  m:tag "008" ;
+  m:value "190805m20199999nyua          000 0 urd d" .
+
+<marc/book/AA4X6M4H/9/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "urd" .
+
+<marc/book/AA4X6M4H/9/2>
+  m:code "a" ;
+  m:position 2 ;
+  m:value "eng" .
+
+<marc/book/AA4X6M4H/9/3>
+  m:code "h" ;
+  m:position 3 ;
+  m:value "urd" .
+
+<marc/book/AA4X6M4H/9>
+  m:ind1 "1" ;
+  m:ind2 " " ;
+  m:position 9 ;
+  m:subfield <marc/book/AA4X6M4H/9/1> ;
+  m:subfield <marc/book/AA4X6M4H/9/2> ;
+  m:subfield <marc/book/AA4X6M4H/9/3> ;
+  m:tag "041" .
+
+<marc/book/AA4X6M4H/23/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Urdu and English" .
+
+<marc/book/AA4X6M4H/23/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "(Urdu also in Roman)" .
+
+<marc/book/AA4X6M4H/23>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 23 ;
+  m:subfield <marc/book/AA4X6M4H/23/1> ;
+  m:subfield <marc/book/AA4X6M4H/23/2> ;
+  m:tag "546" .
+
+<marc/book/AA4X6M4H>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/AA4X6M4H.xml> ;
+  m:field <marc/book/AA4X6M4H/23> ;
+  m:field <marc/book/AA4X6M4H/5> ;
+  m:field <marc/book/AA4X6M4H/9> ;
+  m:key "AA4X6M4H" ;
+  m:track "book" .
+
+<marc/book/CQBCU8G9/4>
+  m:position 4 ;
+  m:tag "008" ;
+  m:value "900215s1974    gw a     c    000 0 ger d" .
+
+<marc/book/CQBCU8G9/11/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "enger" .
+
+<marc/book/CQBCU8G9/11>
+  m:ind1 "0" ;
+  m:ind2 " " ;
+  m:position 11 ;
+  m:subfield <marc/book/CQBCU8G9/11/1> ;
+  m:tag "041" .
+
+<marc/book/CQBCU8G9>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/CQBCU8G9.xml> ;
+  m:field <marc/book/CQBCU8G9/11> ;
+  m:field <marc/book/CQBCU8G9/4> ;
+  m:key "CQBCU8G9" ;
+  m:track "book" .
+
+<marc/book/CYNVQWIV>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/CYNVQWIV.xml> ;
+  m:key "CYNVQWIV" ;
+  m:track "book" .
+
+<marc/book/G7JSCVKQ>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/G7JSCVKQ.xml> ;
+  m:key "G7JSCVKQ" ;
+  m:track "book" .
+
+<marc/book/SZZF6TQN/2>
+  m:position 2 ;
+  m:tag "008" .
+
+<marc/book/SZZF6TQN/10/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Text in English.  " .
+
+<marc/book/SZZF6TQN/10>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 10 ;
+  m:subfield <marc/book/SZZF6TQN/10/1> ;
+  m:tag "546" .
+
+<marc/book/SZZF6TQN>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/SZZF6TQN.xml> ;
+  m:field <marc/book/SZZF6TQN/10> ;
+  m:field <marc/book/SZZF6TQN/2> ;
+  m:key "SZZF6TQN" ;
+  m:track "book" .
+
+<marc/book/XB3YVX25/6>
+  m:position 6 ;
+  m:tag "008" ;
+  m:value "000712s2000    cau087 g          vleng d" .
+
+<marc/book/XB3YVX25/14/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "eng" .
+
+<marc/book/XB3YVX25/14/2>
+  m:code "a" ;
+  m:position 2 ;
+  m:value "spa" .
+
+<marc/book/XB3YVX25/14/3>
+  m:code "j" ;
+  m:position 3 ;
+  m:value "eng" .
+
+<marc/book/XB3YVX25/14/4>
+  m:code "j" ;
+  m:position 4 ;
+  m:value "fre" .
+
+<marc/book/XB3YVX25/14/5>
+  m:code "a" ;
+  m:position 5 ;
+  m:value "spa" .
+
+<marc/book/XB3YVX25/14>
+  m:ind1 "1" ;
+  m:ind2 " " ;
+  m:position 14 ;
+  m:subfield <marc/book/XB3YVX25/14/1> ;
+  m:subfield <marc/book/XB3YVX25/14/2> ;
+  m:subfield <marc/book/XB3YVX25/14/3> ;
+  m:subfield <marc/book/XB3YVX25/14/4> ;
+  m:subfield <marc/book/XB3YVX25/14/5> ;
+  m:tag "041" .
+
+<marc/book/XB3YVX25/21/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Audio in English or Spanish, optional Spanish and French subtitles; closed-captioned for the hearing impaired." .
+
+<marc/book/XB3YVX25/21>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 21 ;
+  m:subfield <marc/book/XB3YVX25/21/1> ;
+  m:tag "546" .
+
+<marc/book/XB3YVX25>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/XB3YVX25.xml> ;
+  m:field <marc/book/XB3YVX25/14> ;
+  m:field <marc/book/XB3YVX25/21> ;
+  m:field <marc/book/XB3YVX25/6> ;
+  m:key "XB3YVX25" ;
+  m:track "book" .
+
+<marc/book/ZLY2F2LB/5>
+  m:position 5 ;
+  m:tag "008" ;
+  m:value "181031s2018    nyua          000 p eng  " .
+
+<marc/book/ZLY2F2LB/10/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "eng" .
+
+<marc/book/ZLY2F2LB/10/2>
+  m:code "h" ;
+  m:position 2 ;
+  m:value "per" .
+
+<marc/book/ZLY2F2LB/10/3>
+  m:code "h" ;
+  m:position 3 ;
+  m:value "per" .
+
+<marc/book/ZLY2F2LB/10>
+  m:ind1 "1" ;
+  m:ind2 " " ;
+  m:position 10 ;
+  m:subfield <marc/book/ZLY2F2LB/10/1> ;
+  m:subfield <marc/book/ZLY2F2LB/10/2> ;
+  m:subfield <marc/book/ZLY2F2LB/10/3> ;
+  m:tag "041" .
+
+<marc/book/ZLY2F2LB/29/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "In English (translated from the Persian) and in Persian." .
+
+<marc/book/ZLY2F2LB/29>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 29 ;
+  m:subfield <marc/book/ZLY2F2LB/29/1> ;
+  m:tag "546" .
+
+<marc/book/ZLY2F2LB>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/ZLY2F2LB.xml> ;
+  m:field <marc/book/ZLY2F2LB/10> ;
+  m:field <marc/book/ZLY2F2LB/29> ;
+  m:field <marc/book/ZLY2F2LB/5> ;
+  m:key "ZLY2F2LB" ;
+  m:track "book" .
+
+<marc/reference/F8ESBPVN/4>
+  m:position 4 ;
+  m:tag "008" ;
+  m:value "781121s1975    enka     bc   001 0 eng d" .
+
+<marc/reference/F8ESBPVN/7/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "eng" .
+
+<marc/reference/F8ESBPVN/7/2>
+  m:code "a" ;
+  m:position 2 ;
+  m:value "ger" .
+
+<marc/reference/F8ESBPVN/7>
+  m:ind1 "0" ;
+  m:ind2 " " ;
+  m:position 7 ;
+  m:subfield <marc/reference/F8ESBPVN/7/1> ;
+  m:subfield <marc/reference/F8ESBPVN/7/2> ;
+  m:tag "041" .
+
+<marc/reference/F8ESBPVN/24/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Parallel text in English and German" .
+
+<marc/reference/F8ESBPVN/24>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 24 ;
+  m:subfield <marc/reference/F8ESBPVN/24/1> ;
+  m:tag "546" .
+
+<marc/reference/F8ESBPVN>
+  prov:wasDerivedFrom <file/sources/marc/reference-works-marc/F8ESBPVN.xml> ;
+  m:field <marc/reference/F8ESBPVN/24> ;
+  m:field <marc/reference/F8ESBPVN/4> ;
+  m:field <marc/reference/F8ESBPVN/7> ;
+  m:key "F8ESBPVN" ;
+  m:track "reference" .
+
+<table/artists-books/125>
+  xyz:canonicalKey "9VKZKKJU" ;
+  xyz:canonicalLib "3" ;
+  xyz:creators "Mark Wyse" ;
+  xyz:date "2000-00-00 2000" ;
+  xyz:language "English" ;
+  xyz:place "[Santa Monica]" ;
+  xyz:publisher "[M. Wyse]" ;
+  xyz:sourceKeys "3:9VKZKKJU; 2:SV8XQP2P" ;
+  xyz:title "17 parked cars in various parking lots along Pacific Coast Highway between my house and Ed Ruscha's." ;
+  xyz:url "http://www.worldcat.org/oclc/701467638" ;
+  a t:ArtistsBook ;
+  prov:wasDerivedFrom <file/sources/artists-books.csv> ;
+  t:position 125 .
+
+<table/artists-books/1286>
+  xyz:canonicalKey "8ABPWW6Z" ;
+  xyz:canonicalLib "3" ;
+  xyz:creators "Ruth Behar; Ediciones Vigía; Rolando Estévez Jordán" ;
+  xyz:date "2013-00-00 2013" ;
+  xyz:held "true" ;
+  xyz:place "Matanzas, Cuba" ;
+  xyz:publisher "Ediciones Vigía" ;
+  xyz:sourceKeys "3:8ABPWW6Z; 2:VX5I9NK9; 1:MFS2JKMD" ;
+  xyz:title "Broken streets of my city = Las calles rotas de mi ciudad" ;
+  a t:ArtistsBook ;
+  prov:wasDerivedFrom <file/sources/artists-books.csv> ;
+  t:position 1286 .
+
+<table/artists-books/1374>
+  xyz:ISBN "978-0-9979735-1-8" ;
+  xyz:callNumber "N7433.4.V67 A86 2018" ;
+  xyz:canonicalKey "ZLY2F2LB" ;
+  xyz:canonicalLib "1" ;
+  xyz:creators "Ghazaal Vojdani Forugh Farrokhzad ; translated from the Persian by Farzaneh Milani ; design" ;
+  xyz:date "2018-00-00 2018" ;
+  xyz:edition "Bilingual edition." ;
+  xyz:held "true" ;
+  xyz:place "[New York]" ;
+  xyz:publisher "Rhombus Press" ;
+  xyz:sourceKeys "1:ZLY2F2LB" ;
+  xyz:title "Captive = Asīr" ;
+  xyz:url "https://catalog.lib.unc.edu/catalog/UNCb9478840" ;
+  a t:ArtistsBook ;
+  prov:wasDerivedFrom <file/sources/artists-books.csv> ;
+  t:position 1374 .
+
+<table/artists-books/1668>
+  xyz:canonicalKey "2D3SM5AZ" ;
+  xyz:canonicalLib "3" ;
+  xyz:creators "Nancy Cusick" ;
+  xyz:date "1993-00-00 1993" ;
+  xyz:sourceKeys "3:2D3SM5AZ" ;
+  xyz:title "Countdown" ;
+  xyz:url "[No Worldcat Record Found- 11/15/21]" ;
+  a t:ArtistsBook ;
+  prov:wasDerivedFrom <file/sources/artists-books.csv> ;
+  t:position 1668 .
+
+<table/artists-books/1794>
+  xyz:canonicalKey "CQBCU8G9" ;
+  xyz:canonicalLib "3" ;
+  xyz:creators "Gerrit Jan de Rook" ;
+  xyz:date "1974-00-00 1974" ;
+  xyz:extra "ID: VCU_ALMA21365728440001101" ;
+  xyz:place "Amsterdam" ;
+  xyz:publisher "In-Out Productions" ;
+  xyz:sourceKeys "3:CQBCU8G9; 2:ZGBGXI5Z" ;
+  xyz:title "Days" ;
+  a t:ArtistsBook ;
+  prov:wasDerivedFrom <file/sources/artists-books.csv> ;
+  t:position 1794 .
+
+<table/artists-books/2004>
+  xyz:canonicalKey "CYNVQWIV" ;
+  xyz:canonicalLib "3" ;
+  xyz:creators "Donato Cinicolo" ;
+  xyz:date "1972-00-00 1972" ;
+  xyz:language "Text in English and Italian." ;
+  xyz:place "St. Albans [Herts.]" ;
+  xyz:publisher "Liberis Editions" ;
+  xyz:sourceKeys "3:CYNVQWIV; 2:B2ZS53SA" ;
+  xyz:title "Domo" ;
+  xyz:url "http://www.worldcat.org/oclc/9832769" ;
+  a t:ArtistsBook ;
+  prov:wasDerivedFrom <file/sources/artists-books.csv> ;
+  t:position 2004 .
+
+<table/artists-books/2512>
+  xyz:canonicalKey "2I5PRIGX" ;
+  xyz:canonicalLib "3" ;
+  xyz:creators "Karen S Kunc; Taufa; Blue Heron Press; Press Collection (Library of Congress)" ;
+  xyz:date "1989-00-00 1989" ;
+  xyz:extra "OCLC: 22908965" ;
+  xyz:language "English" ;
+  xyz:place "Lincoln, Neb." ;
+  xyz:publisher "Blue Heron Press" ;
+  xyz:sourceKeys "3:2I5PRIGX; 1:R6GP39UG" ;
+  xyz:title "First night. Day skies." ;
+  xyz:url "http://www.worldcat.org/oclc/22908965" ;
+  a t:ArtistsBook ;
+  prov:wasDerivedFrom <file/sources/artists-books.csv> ;
+  t:position 2512 .
+
+<table/artists-books/2873>
+  xyz:canonicalKey "9QHDV2FU" ;
+  xyz:canonicalLib "3" ;
+  xyz:creators "Yōko Ono" ;
+  xyz:date "1964-00-00 1964" ;
+  xyz:extra "Additional WorldCat records available" ;
+  xyz:language "English" ;
+  xyz:place "Tokyo ; Bellport, NY" ;
+  xyz:publisher "Wunternaum Press" ;
+  xyz:sourceKeys "3:9QHDV2FU; 2:ERMWR5TD" ;
+  xyz:title "Grapefruit" ;
+  xyz:url "http://www.worldcat.org/oclc/1273667" ;
+  a t:ArtistsBook ;
+  prov:wasDerivedFrom <file/sources/artists-books.csv> ;
+  t:position 2873 .
+
+<table/artists-books/3445>
+  xyz:canonicalKey "HZHHDM4K" ;
+  xyz:canonicalLib "3" ;
+  xyz:creators "Taii Ashizawa; 小杉武久; 吉田秀樹; Felipe Ehrenberg; Hideki Yoshida; Beau Geste Press; Libro Acción Libre" ;
+  xyz:date "1976-00-00 1976" ;
+  xyz:language "Text in English and Japanese." ;
+  xyz:place "Barhatch Farm, Cranleigh, Surrey, UK" ;
+  xyz:publisher "Beau Geste Press" ;
+  xyz:sourceKeys "3:HZHHDM4K; 2:BENKA2BN" ;
+  xyz:title "Japanese Schmuck." ;
+  xyz:url "http://www.worldcat.org/oclc/714111166" ;
+  a t:ArtistsBook ;
+  prov:wasDerivedFrom <file/sources/artists-books.csv> ;
+  t:position 3445 .
+
+<table/artists-books/3548>
+  xyz:canonicalKey "4MMJW8HE" ;
+  xyz:canonicalLib "3" ;
+  xyz:creators "Denise Hawrysio" ;
+  xyz:date "1989-00-00 1989" ;
+  xyz:language "No Linguistic Content" ;
+  xyz:place "[London]" ;
+  xyz:publisher "[Denise Hawrysio]" ;
+  xyz:sourceKeys "3:4MMJW8HE; 2:HFKZJRX7" ;
+  xyz:title "Killing" ;
+  xyz:url "http://www.worldcat.org/oclc/21176058" ;
+  a t:ArtistsBook ;
+  prov:wasDerivedFrom <file/sources/artists-books.csv> ;
+  t:position 3548 .
+
+<table/artists-books/3550>
+  xyz:canonicalKey "SZZF6TQN" ;
+  xyz:canonicalLib "3" ;
+  xyz:creators "Martin Golena" ;
+  xyz:date "0000-00-00 c2009" ;
+  xyz:numPages "16" ;
+  xyz:place "Braunschweig, Germany" ;
+  xyz:publisher "Golena Martin" ;
+  xyz:sourceKeys "3:SZZF6TQN; 2:TCGT7C2X" ;
+  xyz:title "Kimaka X25" ;
+  a t:ArtistsBook ;
+  prov:wasDerivedFrom <file/sources/artists-books.csv> ;
+  t:position 3550 .
+
+<table/artists-books/3602>
+  xyz:canonicalKey "98NFNKRF" ;
+  xyz:canonicalLib "3" ;
+  xyz:creators "Christophe Boutin; Florence Loewy (Firm)" ;
+  xyz:date "1994-00-00 1994" ;
+  xyz:language "Text in English, French, German, Italian, Russian, Spanish." ;
+  xyz:place "Paris" ;
+  xyz:publisher "Editions Florence Loewy" ;
+  xyz:sourceKeys "3:98NFNKRF; 2:CWHW296A" ;
+  xyz:title "L'artiste = The artist = Der Kunstler = L'artista ..." ;
+  xyz:url "http://www.worldcat.org/oclc/83648371" ;
+  a t:ArtistsBook ;
+  prov:wasDerivedFrom <file/sources/artists-books.csv> ;
+  t:position 3602 .
+
+<table/artists-books/4139>
+  xyz:canonicalKey "G7JSCVKQ" ;
+  xyz:canonicalLib "3" ;
+  xyz:creators "Keith A Smith" ;
+  xyz:date "1976-00-00 1976" ;
+  xyz:language "English, Old" ;
+  xyz:place "Rochester, NY" ;
+  xyz:publisher "Visual Studies Workshop" ;
+  xyz:sourceKeys "3:G7JSCVKQ; 2:VQHVGIR2" ;
+  xyz:title "Masturbation Meditation:  Book Number 65" ;
+  xyz:url "[no worldcat record found-- 9/21/21]" ;
+  a t:ArtistsBook ;
+  prov:wasDerivedFrom <file/sources/artists-books.csv> ;
+  t:position 4139 .
+
+<table/artists-books/5865>
+  xyz:canonicalKey "XB3YVX25" ;
+  xyz:canonicalLib "3" ;
+  xyz:creators "Lisa Beth Robinson" ;
+  xyz:date "2007-00-00 2007" ;
+  xyz:numPages "8" ;
+  xyz:place "Greenville, NC" ;
+  xyz:sourceKeys "3:XB3YVX25; 2:EN22KXC4" ;
+  xyz:title "Sleeper" ;
+  xyz:url "http://www.worldcat.org/oclc/954145607" ;
+  a t:ArtistsBook ;
+  prov:wasDerivedFrom <file/sources/artists-books.csv> ;
+  t:position 5865 .
+
+<table/artists-books/6421>
+  xyz:canonicalKey "37UX3HTQ" ;
+  xyz:canonicalLib "3" ;
+  xyz:creators "Maria Karametou" ;
+  xyz:date "1990-00-00 1990" ;
+  xyz:extra "OCLC: 897475457" ;
+  xyz:language "Greek, Modern" ;
+  xyz:sourceKeys "3:37UX3HTQ; 1:4UMPZ593" ;
+  xyz:title "The Books I'd Write: In Athens, Once..." ;
+  xyz:url "http://www.worldcat.org/oclc/897475457" ;
+  a t:ArtistsBook ;
+  prov:wasDerivedFrom <file/sources/artists-books.csv> ;
+  t:position 6421 .
+
+<table/artists-books/7836>
+  xyz:canonicalKey "55RKWFGD" ;
+  xyz:canonicalLib "3" ;
+  xyz:creators "Colette Fu" ;
+  xyz:date "2013-00-00 2013" ;
+  xyz:extra "ID: VCU_ALMA21462763700001101" ;
+  xyz:place "Philadelphia" ;
+  xyz:publisher "Colette Fu" ;
+  xyz:sourceKeys "3:55RKWFGD; 2:ZBSAUFMT" ;
+  xyz:title "Yi costume festival" ;
+  a t:ArtistsBook ;
+  prov:wasDerivedFrom <file/sources/artists-books.csv> ;
+  t:position 7836 .
+
+<table/artists-books/7927>
+  xyz:callNumber "N7433.4.S218 M3 2019" ;
+  xyz:canonicalKey "AA4X6M4H" ;
+  xyz:canonicalLib "1" ;
+  xyz:creators "Saad Khan" ;
+  xyz:date "2019-00-00 2019" ;
+  xyz:held "true" ;
+  xyz:language "Urdu" ;
+  xyz:place "New York City" ;
+  xyz:publisher "Savta" ;
+  xyz:sourceKeys "1:AA4X6M4H" ;
+  xyz:title "ما شاء الله بهت زبردست / Mā shāʼ Allāh buhut zabardast" ;
+  xyz:url "https://catalog.lib.unc.edu/catalog/UNCb9637918" ;
+  a t:ArtistsBook ;
+  prov:wasDerivedFrom <file/sources/artists-books.csv> ;
+  t:position 7927 .
+
+<table/languages/1>
+  xyz:code "ara" ;
+  xyz:label "Arabic" ;
+  a t:Language ;
+  prov:wasDerivedFrom <file/sources/languages.csv> ;
+  t:position 1 .
+
+<table/languages/2>
+  xyz:code "ben" ;
+  xyz:label "Bengali" ;
+  a t:Language ;
+  prov:wasDerivedFrom <file/sources/languages.csv> ;
+  t:position 2 .
+
+<table/languages/3>
+  xyz:code "bul" ;
+  xyz:label "Bulgarian" ;
+  a t:Language ;
+  prov:wasDerivedFrom <file/sources/languages.csv> ;
+  t:position 3 .
+
+<table/languages/4>
+  xyz:code "cat" ;
+  xyz:label "Catalan" ;
+  a t:Language ;
+  prov:wasDerivedFrom <file/sources/languages.csv> ;
+  t:position 4 .
+
+<table/languages/5>
+  xyz:code "chi" ;
+  xyz:label "Chinese" ;
+  a t:Language ;
+  prov:wasDerivedFrom <file/sources/languages.csv> ;
+  t:position 5 .
+
+<table/languages/6>
+  xyz:code "cpe" ;
+  xyz:label "Creoles and pidgins, English-based" ;
+  a t:Language ;
+  prov:wasDerivedFrom <file/sources/languages.csv> ;
+  t:position 6 .
+
+<table/languages/7>
+  xyz:code "cze" ;
+  xyz:label "Czech" ;
+  a t:Language ;
+  prov:wasDerivedFrom <file/sources/languages.csv> ;
+  t:position 7 .
+
+<table/languages/8>
+  xyz:code "dan" ;
+  xyz:label "Danish" ;
+  a t:Language ;
+  prov:wasDerivedFrom <file/sources/languages.csv> ;
+  t:position 8 .
+
+<table/languages/9>
+  xyz:code "dut" ;
+  xyz:label "Dutch" ;
+  a t:Language ;
+  prov:wasDerivedFrom <file/sources/languages.csv> ;
+  t:position 9 .
+
+<table/languages/10>
+  xyz:code "eng" ;
+  xyz:label "English" ;
+  a t:Language ;
+  prov:wasDerivedFrom <file/sources/languages.csv> ;
+  t:position 10 .
+
+<table/languages/11>
+  xyz:code "fil" ;
+  xyz:label "Filipino" ;
+  a t:Language ;
+  prov:wasDerivedFrom <file/sources/languages.csv> ;
+  t:position 11 .
+
+<table/languages/12>
+  xyz:code "fin" ;
+  xyz:label "Finnish" ;
+  a t:Language ;
+  prov:wasDerivedFrom <file/sources/languages.csv> ;
+  t:position 12 .
+
+<table/languages/13>
+  xyz:code "fre" ;
+  xyz:label "French" ;
+  a t:Language ;
+  prov:wasDerivedFrom <file/sources/languages.csv> ;
+  t:position 13 .
+
+<table/languages/14>
+  xyz:code "ger" ;
+  xyz:label "German" ;
+  a t:Language ;
+  prov:wasDerivedFrom <file/sources/languages.csv> ;
+  t:position 14 .
+
+<table/languages/15>
+  xyz:code "gle" ;
+  xyz:label "Irish" ;
+  a t:Language ;
+  prov:wasDerivedFrom <file/sources/languages.csv> ;
+  t:position 15 .
+
+<table/languages/16>
+  xyz:code "gmh" ;
+  xyz:label "German, Middle High" ;
+  a t:Language ;
+  prov:wasDerivedFrom <file/sources/languages.csv> ;
+  t:position 16 .
+
+<table/languages/17>
+  xyz:code "grc" ;
+  xyz:label "Greek, Ancient" ;
+  a t:Language ;
+  prov:wasDerivedFrom <file/sources/languages.csv> ;
+  t:position 17 .
+
+<table/languages/18>
+  xyz:code "gre" ;
+  xyz:label "Greek" ;
+  a t:Language ;
+  prov:wasDerivedFrom <file/sources/languages.csv> ;
+  t:position 18 .
+
+<table/languages/19>
+  xyz:code "heb" ;
+  xyz:label "Hebrew" ;
+  a t:Language ;
+  prov:wasDerivedFrom <file/sources/languages.csv> ;
+  t:position 19 .
+
+<table/languages/20>
+  xyz:code "hit" ;
+  xyz:label "Hittite" ;
+  a t:Language ;
+  prov:wasDerivedFrom <file/sources/languages.csv> ;
+  t:position 20 .
+
+<table/languages/21>
+  xyz:code "hrv" ;
+  xyz:label "Croatian" ;
+  a t:Language ;
+  prov:wasDerivedFrom <file/sources/languages.csv> ;
+  t:position 21 .
+
+<table/languages/22>
+  xyz:code "hun" ;
+  xyz:label "Hungarian" ;
+  a t:Language ;
+  prov:wasDerivedFrom <file/sources/languages.csv> ;
+  t:position 22 .
+
+<table/languages/23>
+  xyz:code "ice" ;
+  xyz:label "Icelandic" ;
+  a t:Language ;
+  prov:wasDerivedFrom <file/sources/languages.csv> ;
+  t:position 23 .
+
+<table/languages/24>
+  xyz:code "ita" ;
+  xyz:label "Italian" ;
+  a t:Language ;
+  prov:wasDerivedFrom <file/sources/languages.csv> ;
+  t:position 24 .
+
+<table/languages/25>
+  xyz:code "jpn" ;
+  xyz:label "Japanese" ;
+  a t:Language ;
+  prov:wasDerivedFrom <file/sources/languages.csv> ;
+  t:position 25 .
+
+<table/languages/26>
+  xyz:code "kor" ;
+  xyz:label "Korean" ;
+  a t:Language ;
+  prov:wasDerivedFrom <file/sources/languages.csv> ;
+  t:position 26 .
+
+<table/languages/27>
+  xyz:code "lat" ;
+  xyz:label "Latin" ;
+  a t:Language ;
+  prov:wasDerivedFrom <file/sources/languages.csv> ;
+  t:position 27 .
+
+<table/languages/28>
+  xyz:code "mao" ;
+  xyz:label "Maori" ;
+  a t:Language ;
+  prov:wasDerivedFrom <file/sources/languages.csv> ;
+  t:position 28 .
+
+<table/languages/29>
+  xyz:code "mul" ;
+  xyz:label "Multiple languages" ;
+  a t:Language ;
+  prov:wasDerivedFrom <file/sources/languages.csv> ;
+  t:position 29 .
+
+<table/languages/30>
+  xyz:code "myn" ;
+  xyz:label "Mayan languages" ;
+  a t:Language ;
+  prov:wasDerivedFrom <file/sources/languages.csv> ;
+  t:position 30 .
+
+<table/languages/31>
+  xyz:code "nah" ;
+  xyz:label "Nahuatl" ;
+  a t:Language ;
+  prov:wasDerivedFrom <file/sources/languages.csv> ;
+  t:position 31 .
+
+<table/languages/32>
+  xyz:code "nav" ;
+  xyz:label "Navajo" ;
+  a t:Language ;
+  prov:wasDerivedFrom <file/sources/languages.csv> ;
+  t:position 32 .
+
+<table/languages/33>
+  xyz:code "nep" ;
+  xyz:label "Nepali" ;
+  a t:Language ;
+  prov:wasDerivedFrom <file/sources/languages.csv> ;
+  t:position 33 .
+
+<table/languages/34>
+  xyz:code "nor" ;
+  xyz:label "Norwegian" ;
+  a t:Language ;
+  prov:wasDerivedFrom <file/sources/languages.csv> ;
+  t:position 34 .
+
+<table/languages/35>
+  xyz:code "oto" ;
+  xyz:label "Otomian languages" ;
+  a t:Language ;
+  prov:wasDerivedFrom <file/sources/languages.csv> ;
+  t:position 35 .
+
+<table/languages/36>
+  xyz:code "pan" ;
+  xyz:label "Panjabi" ;
+  a t:Language ;
+  prov:wasDerivedFrom <file/sources/languages.csv> ;
+  t:position 36 .
+
+<table/languages/37>
+  xyz:code "per" ;
+  xyz:label "Persian" ;
+  a t:Language ;
+  prov:wasDerivedFrom <file/sources/languages.csv> ;
+  t:position 37 .
+
+<table/languages/38>
+  xyz:code "pli" ;
+  xyz:label "Pali" ;
+  a t:Language ;
+  prov:wasDerivedFrom <file/sources/languages.csv> ;
+  t:position 38 .
+
+<table/languages/39>
+  xyz:code "pol" ;
+  xyz:label "Polish" ;
+  a t:Language ;
+  prov:wasDerivedFrom <file/sources/languages.csv> ;
+  t:position 39 .
+
+<table/languages/40>
+  xyz:code "por" ;
+  xyz:label "Portuguese" ;
+  a t:Language ;
+  prov:wasDerivedFrom <file/sources/languages.csv> ;
+  t:position 40 .
+
+<table/languages/41>
+  xyz:code "que" ;
+  xyz:label "Quechua" ;
+  a t:Language ;
+  prov:wasDerivedFrom <file/sources/languages.csv> ;
+  t:position 41 .
+
+<table/languages/42>
+  xyz:code "rus" ;
+  xyz:label "Russian" ;
+  a t:Language ;
+  prov:wasDerivedFrom <file/sources/languages.csv> ;
+  t:position 42 .
+
+<table/languages/43>
+  xyz:code "slv" ;
+  xyz:label "Slovenian" ;
+  a t:Language ;
+  prov:wasDerivedFrom <file/sources/languages.csv> ;
+  t:position 43 .
+
+<table/languages/44>
+  xyz:code "spa" ;
+  xyz:label "Spanish" ;
+  a t:Language ;
+  prov:wasDerivedFrom <file/sources/languages.csv> ;
+  t:position 44 .
+
+<table/languages/45>
+  xyz:code "swe" ;
+  xyz:label "Swedish" ;
+  a t:Language ;
+  prov:wasDerivedFrom <file/sources/languages.csv> ;
+  t:position 45 .
+
+<table/languages/46>
+  xyz:code "ton" ;
+  xyz:label "Tongan" ;
+  a t:Language ;
+  prov:wasDerivedFrom <file/sources/languages.csv> ;
+  t:position 46 .
+
+<table/languages/47>
+  xyz:code "tur" ;
+  xyz:label "Turkish" ;
+  a t:Language ;
+  prov:wasDerivedFrom <file/sources/languages.csv> ;
+  t:position 47 .
+
+<table/languages/48>
+  xyz:code "ukr" ;
+  xyz:label "Ukrainian" ;
+  a t:Language ;
+  prov:wasDerivedFrom <file/sources/languages.csv> ;
+  t:position 48 .
+
+<table/languages/49>
+  xyz:code "und" ;
+  xyz:label "Undetermined" ;
+  a t:Language ;
+  prov:wasDerivedFrom <file/sources/languages.csv> ;
+  t:position 49 .
+
+<table/languages/50>
+  xyz:code "urd" ;
+  xyz:label "Urdu" ;
+  a t:Language ;
+  prov:wasDerivedFrom <file/sources/languages.csv> ;
+  t:position 50 .
+
+<table/languages/51>
+  xyz:code "vie" ;
+  xyz:label "Vietnamese" ;
+  a t:Language ;
+  prov:wasDerivedFrom <file/sources/languages.csv> ;
+  t:position 51 .
+
+<table/languages/52>
+  xyz:code "wel" ;
+  xyz:label "Welsh" ;
+  a t:Language ;
+  prov:wasDerivedFrom <file/sources/languages.csv> ;
+  t:position 52 .
+
+<table/languages/53>
+  xyz:code "yid" ;
+  xyz:label "Yiddish" ;
+  a t:Language ;
+  prov:wasDerivedFrom <file/sources/languages.csv> ;
+  t:position 53 .
+
+<table/languages/54>
+  xyz:code "zap" ;
+  xyz:label "Zapotec" ;
+  a t:Language ;
+  prov:wasDerivedFrom <file/sources/languages.csv> ;
+  t:position 54 .
+
+<table/languages/55>
+  xyz:code "zxx" ;
+  xyz:label "No linguistic content" ;
+  a t:Language ;
+  prov:wasDerivedFrom <file/sources/languages.csv> ;
+  t:position 55 .
+
+<table/reference-works/1>
+  xyz:canonicalKey "F8ESBPVN" ;
+  xyz:canonicalLib "3" ;
+  xyz:creators "Martin. Attwood; British Council.; Fine Arts Department." ;
+  xyz:date "1975-00-00 1975" ;
+  xyz:language "English" ;
+  xyz:place "London" ;
+  xyz:publisher "British Council" ;
+  xyz:shortTitle "\"Artists' bookworks\" = \"Kunstwerke in Buchform\"" ;
+  xyz:sourceKeys "3:F8ESBPVN; 2:U6MMZDRW" ;
+  xyz:title "\"Artists' bookworks\" = \"Kunstwerke in Buchform\": [a traveling exhibition ... arranged for the Fine Arts Department of the British Council, London" ;
+  a t:ReferenceWork ;
+  prov:wasDerivedFrom <file/sources/reference-works.csv> ;
+  t:position 1 .
+
+<table/reference-works/68>
+  xyz:canonicalKey "KK7KVWQT" ;
+  xyz:canonicalLib "3" ;
+  xyz:language "en" ;
+  xyz:sourceKeys "3:KK7KVWQT; 1:QTXK5GV3" ;
+  xyz:title "Design Indaba" ;
+  xyz:url "https://www.designindaba.com/" ;
+  a t:ReferenceWork ;
+  prov:wasDerivedFrom <file/sources/reference-works.csv> ;
+  t:position 68 .

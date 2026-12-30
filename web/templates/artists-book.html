@@ -78,9 +78,11 @@
   <dd>{{ . }}</dd>
   {{ end }}
 
-  {{ with .languageNote }}
+  {{ with .languageNotes }}
   <dt>Language note</dt>
+  {{- range (split . "\n") }}
   <dd>{{ . }}</dd>
+  {{- end }}
   {{ end }}
 
   {{ with .originalLanguage }}
