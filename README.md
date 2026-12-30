@@ -10,11 +10,11 @@ literature.
 ## Pipeline
 
 The pipeline has **two parallel tracks** that meet in the graphs: the
-**artists' books**, and the **reference works** that cite them. The same
+**artists' books**, and the **reference works** about them. The same
 rules describe both. On the website, a book lists the reference works
-that cite it, and a reference work lists the books that it cites. Only
-reference works that cite a book in the collection get a page (55 of
-the 155).
+that cite it, and a reference work lists the books that it cites. All
+155 reference works have a page, though only 55 of them cite a book in
+the collection.
 
 [`docs/PIPELINE.md`](docs/PIPELINE.md) has diagrams of each stage, and
 [`docs/README.md`](docs/README.md) is an index of the documentation.

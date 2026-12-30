@@ -5,12 +5,12 @@
 {{ define "content" }}
 <div class="page-intro">
   <h1>Reference Works</h1>
-  <p>Scholarly books and publications that document artists' books in the collection.</p>
+  <p>Scholarly books and publications about artists' books.</p>
 </div>
 
 <div class="section">
 <ol class="ref-list">
-{{- range . }}
+{{- range $entry := . }}
 {{- /* Catalogue titles separate title from subtitle with " : " (ISBD); the
        wireframe sets the subtitle on its own line. */}}
 {{- $parts := split .title " : " }}
@@ -33,7 +33,10 @@
     {{- if and $credit .date }} · {{ end }}{{ with .date }}{{ . }}{{ end -}}
   </span>
   {{- end }}
-  <a class="cites arrow" href="/reference/{{ .itemKey }}">{{ .citationCount }} artists' books cited</a>
+  {{- /* Unbound for a work with no citation of a book in the collection (#259). */}}
+  {{- with .citationCount }}
+  <a class="cites arrow" href="/reference/{{ $entry.itemKey }}">{{ . }} artists' books cited</a>
+  {{- end }}
 </li>
 {{- end }}
 </ol>
