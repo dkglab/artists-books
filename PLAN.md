@@ -1,0 +1,410 @@
+# Plan: a staged build
+
+Today's construct queries go straight from the MARC XML and the CSVs to
+BIBFRAME. This plan splits that into stages: copy the sources to RDF, transform
+that copy with small rules, then enrich the result. The rules are written in
+[SHACL 1.2 Inference Rules](https://www.w3.org/TR/shacl12-inference-rules/), and
+the build records in RDF which rule and which source each statement came from.
+The work moves one concern at a time, and each step is checked against the
+graph the current queries build.
+
+The model is the advice in Matdata's ISWC 2026 talk, [Building the Norwegian
+Railway Knowledge Graph](https://iswc2026.matdata.eu/#/22) (slides 18–23):
+triplify, transform, enrich, and test each step on its own.
+
+## Why
+
+- **One query does too much.** `artists-books.rq` is over 1,400 lines: MARC
+  traversal, cleanup, joins to a dozen CSVs and BIBFRAME modelling, with every
+  field type sharing one `GROUP BY`.
+- **That causes bugs.** In #283, rows for 740, 246 and 856 fields leaked into
+  the creator join and gave 25 books 30 wrong credits. A query that reads only
+  creator fields can't do that.
+- **Logic is copied.** The creator and OCLC logic is written out in both
+  `artists-books.rq` and `reference-works.rq`, and the OCLC rule a third time
+  in `tools/fuzzy-match/marc_oclc.py`.
+- **Provenance is lost.** Nothing in the graph says why a statement is there.
+  Tracing the 30 wrong credits in #283 meant working back through the query and
+  the MARC by hand. Which rule made a triple, and from which field, should be
+  something you can query.
+- **It is hard to test.** Checking a change to one field means rebuilding
+  everything.
+
+Speed is not the reason. The staged build may turn out somewhat faster, but
+that is unproven (see [Costs](#costs)).
+
+## Target
+
+```
+sources/marc/*-marc/*.xml ── marc.rq ───┐
+                                        ├─► source graph ── SHACL rules ──► graph/<concern>.ttl
+sources/**/*.csv ─────────── tables.rq ─┘                   (one rule set        │
+                                                             per concern) ──► provenance
+                                                                                 │
+                                                                  enrichment rules (publishers,
+                                                                  sort keys) ◄───┘
+```
+
+1. **Replicate.** `marc.rq` and `tables.rq` run in SPARQL Anything and copy the
+   sources to RDF. They do no cleanup and no selection of fields. They stay
+   plain queries, since they read files rather than a graph. Every record,
+   field, subfield and table row gets an IRI, so provenance can point at it.
+2. **Transform.** Each concern is one Turtle file, `rules/<concern>.ttl`, holding
+   a `sh:RuleSet` of small, named `sh:SPARQLRule`s. It covers both books and
+   reference works.
+3. **Enrich.** Rule sets that read built graphs rather than sources.
+   `publishers.rq` and `sort-keys.rq` already work this way and become rules.
+
+Fuseki still loads the constructed graphs into one default graph, so the web
+queries and templates don't change. Provenance goes in a separate named graph.
+
+## The rules
+
+```turtle
+rule:contribution-marc a sh:SPARQLRule ;
+  rdfs:label "Credit from a MARC 1xx/7xx field" ;
+  dct:description "Skips fields with $5, and those with $t unless ind2 is 2." ;
+  dct:source marctag:100, marctag:700 ;       # and 110, 111, 710, 711
+  dct:references issue:145, issue:170 ;
+  dct:modified "2026-12-29"^^xsd:date ;
+  sh:runOnce true ;
+  sh:prefixes rule:prefixes ;
+  sh:construct """CONSTRUCT { … } WHERE { … }""" .
+
+rule:contributions a sh:RuleSet ;
+  sh:hasRule rule:contribution-marc, rule:contribution-zotero .
+```
+
+- **Many small rules.** Provenance is only as precise as the rules, so a rule
+  covers one source for one kind of statement. Today's MARC and Zotero branches
+  become separate rules.
+- **Global rules, not shape rules.** A shape rule runs its query once for each
+  focus node, which means thousands of runs per rule here, and pre-binding
+  `$this` restricts the SPARQL it can use. A global rule runs once over the
+  whole graph.
+- **Run-once rules, in layers.** No rule here needs to repeat until nothing
+  changes. Where one depends on another's output, such as a Zotero fallback that
+  applies only when MARC gave nothing, it goes in a later `sh:layer`.
+- **The rules graph is validated.** A SHACL shape requires every rule to be an
+  IRI with a label, a description and a source. `make validate` checks it.
+
+## Provenance
+
+Four levels, all in RDF:
+
+| Question | How it is recorded | Written by |
+|---|---|---|
+| What does this rule do, and why? | Properties of the rule itself, as above | Rule author |
+| Which rule produced this triple? | `sh:sourceRule` on a reifier of the triple, as in the spec's section 9 | Runner |
+| Which record and field did it come from? | `prov:wasDerivedFrom` on a reifier, pointing to the MARC field or table row | The rule's `CONSTRUCT` |
+| Which build was this? | A `prov:Activity` with the commit, tool versions and input digests | `build_record.py`, after the runner |
+
+For example, the credit in "why is this person on this book?" would be:
+
+```turtle
+<…/work/225WX3DB> bf:contribution <…/contribution/no2002057895>
+  {| sh:sourceRule rule:contribution-marc |}
+  {| prov:wasDerivedFrom <…/marc/book/225WX3DB/9> |} .
+```
+
+- **Follow the chain back to the source.** The MARC field leads to its record,
+  and the record to its file. The harvest server is already there as `999 $d`,
+  except on the 1,290 held records, which came from the Sloane catalogue and have
+  none. A table row leads to its CSV.
+- **One gap: who a creator is.** `agents.csv` doesn't say which hand decision or
+  authority match gave a field its agent. Recording that means a change to
+  `sources/creators/build.py`, and the same goes for the publishers table.
+- **Field-level links go on the main statement only**: the edge from the work to
+  a contribution, title or related work, not every label beneath it. Annotating
+  everything would swamp the rules. Rule-level provenance covers every triple.
+- **Reifiers are IRIs**, hashed from the triple and the rule, so the provenance is
+  the same from one build to the next and can be diffed.
+- **Build details are kept in a file of their own**, because they change every
+  time.
+- **Not covered:** the frozen `citations.ttl`, which no rule produces.
+
+## The engine
+
+**Decision: write a small runner on the Jena version we already pin**, and check
+it against the W3C tests and a second engine. It is in [#284](https://github.com/dkglab/artists-books/pull/284): one
+Java file with no new dependency, though compiling it needs a JDK.
+
+The W3C [test suite](https://github.com/w3c/data-shapes/tree/gh-pages/shacl12-test-suite)
+has an `inference-rules` section, and its implementation reports list engines
+that pass it. Checked on 29 December 2026:
+
+| Engine | Finding |
+|---|---|
+| [PurRDF](https://github.com/Blackcat-Informatics/purrdf) (Rust, Apache-2.0) | The closest fit. Reports no failures, supports `sh:sourceRule` in its Rust library, and refuses what it can't run. But version 5.1.5 couldn't run our full data (see below). |
+| [sparq](https://github.com/sparq-org/sparq) (Rust, MIT) | Passes the rules tests it reports. Calls itself experimental. A code search found no `sh:sourceRule`. Not tried. |
+| [eyemind](https://github.com/eyereasoner/eyemind) (JavaScript, MIT) | Passes the rules tests. A logic reasoner that produces proofs. A code search found no `sh:sourceRule`. Not tried. |
+| [Shacler](https://github.com/abaronbo/shacler) (Rust) | Passes the rules tests. GitHub shows no licence. |
+| TopQuadrant | Passes the rules tests. The report doesn't say which product, and a code search of its open-source SHACL API found neither `sh:runOnce` nor `sh:sourceRule`. |
+| maplib | Rules only in the paid Enterprise Edition, without `sh:sourceRule`. |
+| Jena, pySHACL | Jena has no SHACL rules engine. pySHACL runs the older SHACL-AF rules. |
+
+**PurRDF on our data.** Through its Python package it gave exactly the same
+26,020 triples as Jena on a small fixture, but was killed for lack of memory on
+the full source graph (it was sharing the 8 GB sprite with another run). Its
+command-line tool stopped with a stack-limit error on every rule we gave it,
+even the simplest. The Python function has no option for `sh:sourceRule`. It is a
+young project, begun in July 2026 and written mostly by one person, but it
+releases often, so try it again at the review after step 3.
+
+**Our runner on our data.** Run over the full source graph, the prototype's contributions and agents queries produced exactly
+the same 62,275 triples, with a source rule for each, in 12.5 s including
+loading. It passes the 11 W3C `inference-rules` tests in its subset and refuses
+the other 31 rules tests. Six more test validation and are not run.
+
+- **It implements a subset:** global SPARQL rules, `sh:layer`, `sh:order`,
+  `sh:runOnce`, `sh:deactivated`, rule sets, prefixes, `urn:graph:base` and
+  `sh:sourceRule`. Add temporary triples (`sh:tempTriple`) if shared
+  intermediate values turn out to need them.
+- **It must refuse anything else.** The spec requires a failure for an
+  unsupported rule type. A skipped rule would mean missing data with no error.
+- **The rules stay portable.** They use only standard vocabulary, so a complete
+  engine such as PurRDF can replace the runner later.
+
+**The spec is a moving target.** It is a W3C Working Draft that has changed
+through December 2026. We target the
+[18 December 2026 version](https://www.w3.org/TR/2026/WD-shacl12-inference-rules-20261218/)
+and record that in the rules graph. Moving to a newer draft is a deliberate
+change, checked against the W3C tests. The rule bodies are ordinary SPARQL
+`CONSTRUCT`s, so little is lost if the vocabulary shifts.
+
+### Other decisions
+
+- **One process, in memory.** The runner loads the source graph once and runs
+  every rule set, so no on-disk store is needed. It can also run a single rule
+  set, for working on one concern.
+- **No updates or deletes.** A rule only adds triples, and each rule set writes
+  its own file.
+- **Keep the filename `graph/publications.ttl`.** `sources/publishers/mine.py`
+  and `review_cases.py` read it. The publishers rule set runs separately, after
+  the `mine.py --check` gate that depends on that file.
+
+## Where things stand
+
+Step 1 is done, on this branch. The runner it needs is merged in from
+[#284](https://github.com/dkglab/artists-books/pull/284), which is awaiting review.
+There are no rule sets yet, so `make all` builds what it did before.
+[`rules/README.md`](rules/README.md) says how to add one.
+
+`contributions.rq` and `agents.rq` are still the prototype's plain queries, for
+step 2 to turn into rules. They match the current graphs' 62,275 contribution, role
+and agent triples exactly, after #283. A trial run of them as rules, outside the
+repository, went through the whole of step 1: the build, both engines, the
+provenance and the site.
+
+## How each step is checked
+
+None of the constructed graphs contains blank nodes, so a sorted N-Triples diff
+is an exact comparison.
+
+Provenance is left out of these comparisons, because today's build has none.
+
+1. **Baseline.** Build the current graphs from `main`, using the same sources
+   and tool versions, and keep them in `graph/baseline/` (gitignored). Rebuild
+   the baseline whenever `main` changes.
+2. **Whole-dataset diff.** Compare the union of all constructed graphs before
+   and after the step. This catches a triple lost between two concerns, which a
+   diff of one concern would miss.
+3. **Explain every difference.** A step merges with an empty diff, or with each
+   difference listed in the PR as an old bug or a deliberate change. Bugs in the
+   current queries are fixed on `main` first, as #283 was.
+4. **Site diff.** Build the site before and after, and compare the pages.
+5. **Fixture test.** Run the new rule set over a handful of records chosen for
+   that concern's awkward cases, and compare with a committed expected result,
+   including its provenance.
+6. **Provenance check.** Every triple the rules produce has at least one
+   `sh:sourceRule`, and every annotated statement links to a source that exists.
+
+**Each step moves a concern; it never copies it.** The PR that adds the new
+rules also removes that logic from the old one, so `main` never has two versions
+and can be released, or the migration paused, after any step.
+
+## Steps
+
+One PR each. The order puts shared pieces first and leaves the hardest, most
+self-contained query until the pattern is settled.
+
+### 1. Foundation (no change to the output)
+
+- [x] Write the runner, and run the whole W3C `inference-rules` suite against
+      it, pinned to a commit. Tests within its subset must pass, and it must
+      refuse the rest. Done in [#284](https://github.com/dkglab/artists-books/pull/284), awaiting review.
+- [x] Record each build as a `prov:Activity`, in `graph/build.trig`. A script does
+      this rather than the runner, which knows nothing of the sources, SPARQL
+      Anything or the commit.
+- [x] Run each fixture through PurRDF as well, as an independent check that the
+      rules don't depend on Jena. Part of `make test-rules`.
+- [x] Add Make targets for the MARC copy, the table copy and the rules. A new
+      `rules/<concern>.ttl` is picked up by the Makefiles without further changes.
+- [x] Give `marc.rq` the record directories as prerequisites as well as the
+      files, so that deleting a record triggers a rebuild (#261), and add each
+      record's file to its output.
+- [x] Give table rows IRIs in `tables.rq`, such as `table/agents/5`.
+- [x] Add `make graph-diff`, which does the whole-dataset diff, with `make
+      graph-baseline` for the other side of it, and `make test-rules` for the
+      fixtures.
+- [x] Settle the namespaces for the source graph, the rules and the provenance
+      (listed in `rules/README.md`), and define the new terms in `docs/vocab.ttl`.
+- [x] Write the shape that validates the rules graph (`rules/shape.ttl`), and add
+      it to `make validate`. The build checks it too, because the runner would
+      leave out a rule that is in no rule set.
+- [x] Load provenance into Fuseki as a named graph. The web queries don't see it.
+      Startup is acceptable (see [Costs](#costs)).
+- [x] Extend the exact XML comparison used for the prototype into a committed
+      check, `check_copy.py`. It covers the tables as well, and runs whenever a
+      copy is made.
+
+### 2. Contributions and agents
+
+- [ ] Turn `contributions.rq` and `agents.rq` into rules, for both tracks,
+      including the Zotero fallback.
+- [ ] Add the first field-level provenance, and write the query that answers
+      "why is this person credited on this book?"
+- [ ] Remove the creator logic from both old queries. `artists-books.rq` must
+      keep its name/title branch, and its `agents.csv` join, until step 3.
+- [ ] Decide whether `agents.csv` should record how each agent was resolved.
+- [ ] Keep the `check_positions.py` gate. The new query still finds a field by
+      its position in `agents.csv`.
+
+### 3. Related works
+
+- [ ] Port 740, 730 and 7xx name/title entries: `bf:relatedTo`, `bf:Relation`,
+      work identifiers, and the related work's own contribution.
+- [ ] Include 740s that are really variant titles
+      (`740-variant-titles.csv`). The same field becomes one or the other, so
+      the decision belongs in one query.
+- [ ] Keep the hash inputs for the related-work URIs byte for byte, or every
+      URI changes.
+
+### 4. Identifiers
+
+- [ ] Port the OCLC number, WorldCat link and ISBN for both tracks. This merges
+      the two SPARQL copies of the OCLC rule.
+- [ ] Decide whether `marc_oclc.py` should read the result instead of repeating
+      the rule.
+
+### 5. Titles
+
+- [ ] Port 245, 246, `display-titles.csv` and the Zotero fallback, plus the
+      book's `rdfs:label`.
+- [ ] Preserve two rules that cross concerns: a hand-set title turns the 245
+      into a variant title, and a 246 equal to the hand-set title is dropped.
+- [ ] Preserve the rule that a book with no title from any source is not
+      emitted. Later steps need the same test.
+
+### 6. Languages
+
+- [ ] Port 008, 041 `$a` and `$h`, 546, and the Zotero fallback, which applies
+      only when the 008 has no language code.
+- [ ] Port the reference works' language, which comes from Zotero alone.
+
+### 7. Physical description and the rest of the record
+
+- [ ] Port 300 `$a`/`$b`/`$c`, 250, 520 and the 856 image links.
+
+### 8. Tables with no MARC
+
+- [ ] Port construction methods, genre/form, subjects and the JSTOR images.
+      These are joins between CSVs, so they need only `tables.rq`.
+
+### 9. Works, and retiring the old queries
+
+- [ ] Move what is left (type, `ab:itemKey`, `ab:heldBySloane`, the reference
+      works' label) into a `works` rule set.
+- [ ] Delete `artists-books.rq` and `reference-works.rq`, and update the file
+      lists in the Makefile and `tools/fuseki/Makefile`, and the reader of
+      `graph/artists-books.ttl` in `sources/Makefile` (`oclc-groups.rq`).
+
+### 10. Publications
+
+- [ ] Port `publications.rq`, which already serves both tracks. The grouping of
+      places and publishers (#196) can use `m:position` directly.
+- [ ] Split it if that helps: MARC statement, Zotero cleanup, then the choice
+      between them, including the year guard (#193).
+- [ ] Confirm that `sources/publishers/mine.py --check` still passes unchanged.
+- [ ] Turn `publishers.rq` and `sort-keys.rq` into rules.
+
+### 11. The other MARC readers (optional)
+
+- [ ] Point the construction and subject miners at the source graph. Each now
+      walks the XML itself.
+- [ ] Consider the same for `sources/creators/mine.py`. It takes about 2 s in
+      Python, so the only gain is one fewer MARC reader.
+
+### 12. Documentation
+
+- [ ] Document how to write a rule and how to query provenance.
+- [ ] Rewrite the affected parts of `CLAUDE.md`, `README.md`,
+      `docs/PIPELINE.md` and `docs/QUERY-PERFORMANCE.md`. Update them within
+      each step too, where that step makes them wrong.
+
+## Known traps
+
+- **Repeated fields.** The current query takes an arbitrary value (`SAMPLE`)
+  when a record has several. That affects 44 book records for 300 `$a`, 39 for
+  300 `$c`, 21 for 520 `$a`, and 2 each for 250 and 546. The new rules should
+  take the first by position, or keep them all. Either way, expect differences
+  at step 7 (and for 546 at step 6), and list them in the PR.
+- **Repeated `$0` and `$1`** are common in 7xx fields. Check how step 3 picks a
+  related work's identifiers.
+- **Unbound join variables match everything.** This caused #283. Don't join on a
+  variable that may be unbound.
+- **`BIND` sees only its own group.** Variables bound outside a `UNION` branch
+  are invisible inside it. The first version of `contributions.rq` got this
+  wrong and ran for ten minutes without finishing.
+- **Empty cells differ.** Read directly, an empty CSV cell usually arrives as
+  `""`. `tables.rq` drops it, so the variable is unbound instead.
+- **Heap.** SPARQL Anything needs more than 2 GB for `artists-books.rq`.
+  `marc.rq` runs in 3 GB, the Makefile's setting.
+- **Backslashes double in Turtle.** A regex written `"^\\s+"` in a `.rq` file
+  becomes `"^\\\\s+"` inside `sh:construct`. Getting it wrong can fail silently, so
+  the fixture tests must cover each cleanup pattern.
+- **Blank-node reifiers are new on every run.** Always give a reifier an IRI.
+
+## Costs
+
+Measured on the 8 GB sprite. These are single runs, some with other work going
+on, so treat them as approximate.
+
+| Now | Time | Staged | Time |
+|---|---|---|---|
+| `artists-books.rq` | 84 s | `marc.rq` | 41–50 s |
+| `publications.rq` | 59 s | Check of the MARC copy | 10 s |
+| `reference-works.rq` | 4 s | `tables.rq` (two tables) | 4 s |
+| | | Runner: load the source graph | 8–9 s |
+| | | Runner: contributions and agents | 1.5 s |
+| | | Runner: write the graph and the provenance | 3 s |
+
+- **The end state should be faster**, but only the contributions and agents rules
+  have been timed.
+- **Builds are slower partway through.** Until steps 9 and 10, a full build runs
+  the old queries and the new stages.
+- **Editing one record rebuilds the whole MARC copy**, about a minute with its
+  check, before any rule runs. If that hurts, copy records in batches.
+- **Provenance is bigger than the data.** Rule-level provenance adds two triples
+  for each one produced: 124,550 triples (36 MB) for contributions and agents
+  alone. All the constructed graphs together have about 341,000 triples, so
+  expect around 680,000 more, plus the field-level links.
+- **Fuseki starts more slowly once everything has provenance.** It takes 6 s now, and
+  took no longer with provenance for the contributions and agents. With made-up
+  provenance for every triple, 674,370 more in all, it took 13 s and 2.1 GB of
+  memory instead of 0.9 GB. It starts once in each build.
+- **Disk:** about 430 MB for the MARC copy, gitignored under `graph/`. Provenance for
+  everything would add about 400 MB, because it is written twice, as N-Triples and
+  as the TriG that Fuseki loads.
+
+## When to stop and reconsider
+
+Steps 1–3 are the real test, since they replace the most tangled part of
+`artists-books.rq`. Review after step 3, and stop there if:
+
+- the runner needs much more than its planned subset of the spec;
+- the new rules aren't clearly easier to read and change than what they
+  replaced;
+- the extra build time during the migration gets in the way of other work; or
+- the differences keep turning out to be quirks that need copying, not bugs
+  worth fixing.

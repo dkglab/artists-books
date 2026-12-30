@@ -1,0 +1,75 @@
+PREFIX xyz: <http://sparql.xyz/facade-x/data/>
+PREFIX fx: <http://sparql.xyz/facade-x/ns/>
+PREFIX fxe: <http://sparql.xyz/facade-x/engine/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX marc: <http://www.loc.gov/MARC21/slim#>
+PREFIX m: <https://dkglab.github.io/ns/artists-books/marc#>
+
+# The harvested MARC of both tracks, copied to RDF for the rules to read
+# (PLAN.md). No cleanup, no selection of fields, no BIBFRAME.
+# tools/staged-build/check_copy.py checks that nothing is lost.
+#
+#   <…/marc/book/KEY>       m:track "book" ; m:key "KEY" ; m:field <…/9> ;
+#                           prov:wasDerivedFrom <…/file/sources/marc/…/KEY.xml> .
+#   <…/marc/book/KEY/9>     m:tag "100" ; m:ind1 "1" ; m:ind2 " " ;
+#                           m:position 9 ; m:subfield <…/9/1> .
+#   <…/marc/book/KEY/9/1>   m:code "a" ; m:position 1 ; m:value "Timm, Jill." .
+#
+# A control field and the leader (tag "LDR") carry m:value directly. A blank
+# value (74 records have a blank 008) is left out, but its field is not.
+# Positions are the rdf:_N slots, so a field's is the one that
+# sources/creators/mine.py counts.
+CONSTRUCT {
+  ?rec m:track ?track ; m:key ?key ; m:field ?field ; prov:wasDerivedFrom ?source .
+  ?field m:tag ?tag ; m:ind1 ?ind1 ; m:ind2 ?ind2 ; m:position ?pos ;
+         m:value ?control ; m:subfield ?subfield .
+  ?subfield m:code ?code ; m:position ?sfpos ; m:value ?value .
+}
+WHERE {
+  # A variable fxe:location resolves only when an enclosing SERVICE binds it,
+  # hence an inline CSV rather than VALUES (see publications.rq).
+  SERVICE <x-sparql-anything:> {
+    fxe:properties
+      fxe:content "track,dir\nbook,sources/marc/artists-books-marc/\nreference,sources/marc/reference-works-marc/" ;
+      fxe:media-type "text/csv" ;
+      fxe:csv.headers "true" .
+    ?trackRow xyz:track ?track ; xyz:dir ?dir .
+
+    SERVICE <x-sparql-anything:> {
+      fxe:properties fxe:location ?dir ; fxe:archive.matches ".*\\.xml" .
+      ?folder fx:anySlot ?file .
+
+      SERVICE <x-sparql-anything:> {
+        fxe:properties fxe:location ?file ; fxe:media-type "application/xml" .
+        ?record a marc:record .
+        ?record fx:anySlot ?f999 .
+        ?f999 a marc:datafield ; xyz:tag "999" .
+        ?f999 fx:anySlot ?sf999 .
+        ?sf999 xyz:code "a" ; rdf:_1 ?key .
+
+        ?record fx:anySlot ?f .
+        ?record ?slot ?f .
+        {
+          ?f a marc:datafield ; xyz:tag ?tag ; xyz:ind1 ?ind1 ; xyz:ind2 ?ind2 .
+          ?f fx:anySlot ?sf .
+          ?f ?sfslot ?sf .
+          ?sf xyz:code ?code .
+          OPTIONAL { ?sf rdf:_1 ?value }
+        }
+        UNION
+        { ?f a marc:controlfield ; xyz:tag ?tag . OPTIONAL { ?f rdf:_1 ?control } }
+        UNION
+        { ?f a marc:leader . BIND("LDR" AS ?tag) OPTIONAL { ?f rdf:_1 ?control } }
+      }
+    }
+  }
+  BIND(IRI(CONCAT("https://dkglab.github.io/ns/artists-books/marc/", ?track, "/", ?key)) AS ?rec)
+  BIND(IRI(CONCAT("https://dkglab.github.io/ns/artists-books/file/", ?dir, REPLACE(STR(?file), "^.*/", ""))) AS ?source)
+  BIND(STRAFTER(STR(?slot), "#_") AS ?posStr)
+  BIND(IRI(CONCAT(STR(?rec), "/", ?posStr)) AS ?field)
+  BIND(<http://www.w3.org/2001/XMLSchema#integer>(?posStr) AS ?pos)
+  BIND(STRAFTER(STR(?sfslot), "#_") AS ?sfposStr)
+  BIND(IRI(CONCAT(STR(?field), "/", ?sfposStr)) AS ?subfield)
+  BIND(<http://www.w3.org/2001/XMLSchema#integer>(?sfposStr) AS ?sfpos)
+}

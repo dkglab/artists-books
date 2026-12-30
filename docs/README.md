@@ -15,6 +15,9 @@ for operational and architecture detail see [`CLAUDE.md`](../CLAUDE.md).
 - [`LOCAL_GENRE_TECHNIQUE_TERMS.md`](LOCAL_GENRE_TECHNIQUE_TERMS.md) — the local
   and un-reconciled genre/form (`655`) and topical (`650`) heading terms found
   in the MARC records.
+- [`../rules/README.md`](../rules/README.md) — how to write a SHACL rule for the
+  staged build ([`PLAN.md`](../PLAN.md)), and how to ask which rule and which
+  field a triple came from.
 - [`QUERY-PERFORMANCE.md`](QUERY-PERFORMANCE.md) — notes on keeping the
   `queries/` SPARQL-Anything step fast (avoiding the variable-predicate
   blowup when walking Facade-X containers).

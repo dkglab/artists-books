@@ -91,8 +91,9 @@ make serve     # build if needed, then serve at http://127.0.0.1:8080
 
 All tools are fetched (and, for YAZ, built from source) on first use —
 no third-party binaries need a system-wide install. The only system
-prerequisites are a JVM, `sqlite3`, `make`, and a C toolchain (to
-compile the vendored
+prerequisites are a JDK (a JRE can't compile the rules runner), Python 3.9
+or later (3.13 for `make test-rules`), `sqlite3`, `make`, and a C
+toolchain (to compile the vendored
 [YAZ](https://www.indexdata.com/resources/software/yaz/)); GitHub
 Codespaces gets these via `.devcontainer/devcontainer.json`. See
 [`CLAUDE.md`](CLAUDE.md) for the full target list and build details.

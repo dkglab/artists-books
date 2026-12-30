@@ -2,8 +2,11 @@
 	// Codespaces dev container for the artists-books pipeline. A lightweight
 	// Ubuntu base (the universal image is ~10 GB and slow to provision) plus the
 	// repo's system dependencies installed from apt:
-	//   - default-jre-headless : runs the Jena/Fuseki/SPARQL-Anything tools fetched under tools/
-	//   - python3              : marc_harvest.py
+	//   - default-jdk-headless : runs the Jena/Fuseki/SPARQL-Anything tools fetched under tools/,
+	//                            and compiles the rules runner (tools/shacl-rules/)
+	//   - python3              : marc_harvest.py and the build's checks
+	//   - python3-venv         : PurRDF (tools/purrdf/), for `make test-rules`. It needs
+	//                            Python 3.13 or later, which Ubuntu has from 26.04
 	//   - sqlite3              : the Zotero export scripts
 	//   - make                 : the Makefiles
 	//   - build-essential      : C toolchain to build the vendored YAZ
@@ -16,5 +19,5 @@
 	"features": {
 		"ghcr.io/devcontainers/features/sshd:1": {}
 	},
-	"postCreateCommand": "sudo apt-get update && sudo apt-get install -y default-jre-headless python3 sqlite3 make build-essential"
+	"postCreateCommand": "sudo apt-get update && sudo apt-get install -y default-jdk-headless python3 python3-venv sqlite3 make build-essential"
 }

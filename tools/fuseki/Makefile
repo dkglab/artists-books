@@ -4,6 +4,13 @@ SHELL := /usr/bin/env bash
 include ../jena/version.mk
 ENDPOINT := http://localhost:3030/artists-books/sparql
 
+# What the staged build adds (PLAN.md): a graph for each rule set, and the
+# provenance and build record. Those two are TriG, with a named graph each,
+# which a query sees only if it asks with GRAPH.
+RULE_SETS := $(filter-out prefixes shape,$(patsubst ../../rules/%.ttl,%,$(wildcard ../../rules/*.ttl)))
+STAGED_FILES := $(RULE_SETS:%=../../graph/%.ttl) \
+$(if $(RULE_SETS),../../graph/provenance.trig ../../graph/build.trig)
+
 # The extracted tree records no version of its own, and fuseki-server exists
 # whatever version installed it -- so a bump to JENA_VERSION would
 # otherwise be ignored on any machine that already built once. Gate the
@@ -36,7 +43,8 @@ start: fuseki-server
 	--file=../../sources/citations.ttl \
 	--file=../../sources/construction-methods.ttl \
 	--file=../../sources/subject-terms.ttl \
-	--file=../../sources/image-view-types.ttl /artists-books \
+	--file=../../sources/image-view-types.ttl \
+	$(STAGED_FILES:%=--file=%) /artists-books \
 	2> run/fuseki.log \
 	& echo $$! \
 	> run/fuseki.pid; \
