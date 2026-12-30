@@ -1,8 +1,10 @@
 # Every pull request, and every push to main: the tests, and the whole build.
 #
 # The build is a test too. Its checks (CLAUDE.md, "Checks that stop the build") fail on a
-# stale or wrong input, and it catches a query or template that no longer works. It does
-# not say whether the graphs changed: for that, run `make graph-diff`.
+# stale or wrong input, and it catches a query or template that no longer works.
+#
+# On a pull request, the graphs are also compared with main's, and a comment says what
+# changed. A difference is not a failure: it is for a person to read.
 name: CI
 
 on:
@@ -65,7 +67,8 @@ jobs:
       - *checkout
       - *java
       - *python
-      - name: Cache the build tools
+      - &tools
+        name: Cache the build tools
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
@@ -76,3 +79,115 @@ jobs:
           key: build-tools-${{ runner.os }}-${{ hashFiles('tools/jena/Makefile', 'tools/jena/version.mk', 'tools/fuseki/Makefile', 'tools/snowman/Makefile', 'tools/sparql-anything/Makefile') }}
       - name: Build the graphs and the site
         run: make all
+      # For `Graph diff`: on main as the baseline of later pull requests, by commit, and
+      # on a pull request as the graphs to compare with it.
+      - name: Keep main's graphs
+        if: github.event_name == 'push'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: graph/*.ttl
+          key: graphs-${{ github.sha }}
+      - name: Keep the pull request's graphs
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: graphs
+          path: graph/*.ttl
+          retention-days: 7
+
+  graph-diff:
+    name: Graph diff
+    if: github.event_name == 'pull_request'
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      # The pull request merged into main, and its parents. The first is main.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - *java
+      - *python
+      # Main's own tools make the baseline, so that a new version of a tool shows what it
+      # changes. (`make graph-baseline` uses the installed ones.)
+      - name: Switch to main
+        id: main
+        run: |
+          git switch --detach HEAD^1
+          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - *tools
+      - name: Get main's graphs
+        id: baseline
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: graph/*.ttl
+          key: graphs-${{ steps.main.outputs.commit }}
+      # As when main's own run hasn't finished yet.
+      - name: Build main's graphs
+        if: steps.baseline.outputs.cache-hit != 'true'
+        run: make graph/sort-keys.ttl
+      # A copy, because the cache step saves graph/ when the job ends.
+      - name: Switch to the pull request
+        run: |
+          mkdir "$RUNNER_TEMP/baseline"
+          cp graph/*.ttl "$RUNNER_TEMP/baseline/"
+          git switch --detach "$GITHUB_SHA"
+          make tools/jena/bin/riot
+      - name: Get the pull request's graphs
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: graphs
+          path: ${{ runner.temp }}/new
+      - name: Compare them
+        env:
+          MAIN: ${{ steps.main.outputs.commit }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          mkdir -p graph
+          python3 tools/staged-build/graph_diff.py --markdown "$RUNNER_TEMP/diff.md" \
+            "$RUNNER_TEMP/baseline" "$RUNNER_TEMP"/new/*.ttl
+          {
+            # Finds this comment again, to update it.
+            echo '<!-- graph-diff -->'
+            echo '### Graph diff'
+            echo
+            cat "$RUNNER_TEMP/diff.md"
+            echo
+            echo "Compared with main at ${MAIN::8}. The full list is \`diff.txt\`, in the \`graph-diff\` artifact of [this run]($RUN_URL)."
+          } > graph/comment.md
+          cat graph/comment.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: graph-diff
+          path: |
+            graph/diff.txt
+            graph/comment.md
+
+  # Apart from the job above, so that nothing from the pull request runs with a token that
+  # can write. On a pull request from a fork no token can: read the run's summary instead.
+  comment:
+    name: Post the graph diff
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    needs: graph-diff
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      pull-requests: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: graph-diff
+      - name: Post the comment, or update the one from an earlier run
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COMMENTS: repos/${{ github.repository }}/issues/${{ github.event.pull_request.number }}/comments
+        run: |
+          id=$(gh api --paginate "$COMMENTS" --jq '.[]
+            | select(.user.login == "github-actions[bot]" and (.body | startswith("<!-- graph-diff -->")))
+            | .id' | head -n 1)
+          if [ -n "$id" ]; then
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$id" -F body=@comment.md --jq .html_url
+          else
+            gh api "$COMMENTS" -F body=@comment.md --jq .html_url
+          fi
