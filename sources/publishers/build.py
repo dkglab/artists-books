@@ -483,7 +483,8 @@ def main():
         pos = by_group[(r["source"], r["canonicalKey"], r["group"])]
         keys = [next(iter(v)) for v in pos.values() if len(v) == 1]
         r["perName"] = "y" if len(keys) == len(pos) and all(keys) and len(set(keys)) == len(keys) else ""
-    rows.sort(key=lambda r: (r["source"], r["canonicalKey"], int(r["group"]), int(r["position"]), r.get("agentKey", "")))
+    rows.sort(key=lambda r: (r["source"], r["canonicalKey"], r["group"].startswith("d"),
+                             int(r["group"].lstrip("d")), int(r["position"]), r.get("agentKey", "")))
     write(f"{D}/publishers.csv", ["source", "canonicalKey", "group", "position", "name",
                                    "agentKey", "agentUri", "label", "wikidata", "basis", "perName", "cluster"], rows)
     write(f"{D}/authority.csv", ["agentKey", "agentUri", "label", "wikidata", "basis", "clusterKey",

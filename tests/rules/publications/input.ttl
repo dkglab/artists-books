@@ -17,6 +17,152 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix xyz: <http://sparql.xyz/facade-x/data/> .
 
+<marc/book/3GXJDW6J/5>
+  m:position 5 ;
+  m:tag "008" ;
+  m:value "100111t20082008sz a          000 0 eng d" .
+
+<marc/book/3GXJDW6J/15/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Baden, Switzerland :" .
+
+<marc/book/3GXJDW6J/15/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "Kodoji Press," .
+
+<marc/book/3GXJDW6J/15/3>
+  m:code "c" ;
+  m:position 3 ;
+  m:value "[2008]" .
+
+<marc/book/3GXJDW6J/15>
+  m:ind1 " " ;
+  m:ind2 "1" ;
+  m:position 15 ;
+  m:subfield <marc/book/3GXJDW6J/15/1> ;
+  m:subfield <marc/book/3GXJDW6J/15/2> ;
+  m:subfield <marc/book/3GXJDW6J/15/3> ;
+  m:tag "264" .
+
+<marc/book/3GXJDW6J/16/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Maastricht :" .
+
+<marc/book/3GXJDW6J/16/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "Jan van Eyck Academie [distr]" .
+
+<marc/book/3GXJDW6J/16>
+  m:ind1 " " ;
+  m:ind2 "2" ;
+  m:position 16 ;
+  m:subfield <marc/book/3GXJDW6J/16/1> ;
+  m:subfield <marc/book/3GXJDW6J/16/2> ;
+  m:tag "264" .
+
+<marc/book/3GXJDW6J/17/1>
+  m:code "c" ;
+  m:position 1 ;
+  m:value "©2008." .
+
+<marc/book/3GXJDW6J/17>
+  m:ind1 " " ;
+  m:ind2 "4" ;
+  m:position 17 ;
+  m:subfield <marc/book/3GXJDW6J/17/1> ;
+  m:tag "264" .
+
+<marc/book/3GXJDW6J>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/3GXJDW6J.xml> ;
+  m:field <marc/book/3GXJDW6J/15> ;
+  m:field <marc/book/3GXJDW6J/16> ;
+  m:field <marc/book/3GXJDW6J/17> ;
+  m:field <marc/book/3GXJDW6J/5> ;
+  m:key "3GXJDW6J" ;
+  m:track "book" .
+
+<marc/book/3XKK4V6H/4>
+  m:position 4 ;
+  m:tag "008" ;
+  m:value "860421s1979    gw a          000 0 fre  " .
+
+<marc/book/3XKK4V6H/15/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "[Berlin] :" .
+
+<marc/book/3XKK4V6H/15/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "Der Künstlerprogramm :" .
+
+<marc/book/3XKK4V6H/15/3>
+  m:code "b" ;
+  m:position 3 ;
+  m:value "Vertrieb, DAAD, Büro Berlin," .
+
+<marc/book/3XKK4V6H/15/4>
+  m:code "c" ;
+  m:position 4 ;
+  m:value "c1979." .
+
+<marc/book/3XKK4V6H/15>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 15 ;
+  m:subfield <marc/book/3XKK4V6H/15/1> ;
+  m:subfield <marc/book/3XKK4V6H/15/2> ;
+  m:subfield <marc/book/3XKK4V6H/15/3> ;
+  m:subfield <marc/book/3XKK4V6H/15/4> ;
+  m:tag "260" .
+
+<marc/book/3XKK4V6H>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/3XKK4V6H.xml> ;
+  m:field <marc/book/3XKK4V6H/15> ;
+  m:field <marc/book/3XKK4V6H/4> ;
+  m:key "3XKK4V6H" ;
+  m:track "book" .
+
+<marc/book/5MZS38T4/6>
+  m:position 6 ;
+  m:tag "008" ;
+  m:value "200415r20201979it ||||| c    00| ||eng c" .
+
+<marc/book/5MZS38T4/23/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Milan, Italy" .
+
+<marc/book/5MZS38T4/23/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "Mousse Publishing" .
+
+<marc/book/5MZS38T4/23/3>
+  m:code "c" ;
+  m:position 3 ;
+  m:value "2020" .
+
+<marc/book/5MZS38T4/23>
+  m:ind1 " " ;
+  m:ind2 "1" ;
+  m:position 23 ;
+  m:subfield <marc/book/5MZS38T4/23/1> ;
+  m:subfield <marc/book/5MZS38T4/23/2> ;
+  m:subfield <marc/book/5MZS38T4/23/3> ;
+  m:tag "264" .
+
+<marc/book/5MZS38T4>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/5MZS38T4.xml> ;
+  m:field <marc/book/5MZS38T4/23> ;
+  m:field <marc/book/5MZS38T4/6> ;
+  m:key "5MZS38T4" ;
+  m:track "book" .
+
 <marc/book/6YWZ5K35/4>
   m:position 4 ;
   m:tag "008" ;
@@ -51,6 +197,128 @@
   m:field <marc/book/6YWZ5K35/17> ;
   m:field <marc/book/6YWZ5K35/4> ;
   m:key "6YWZ5K35" ;
+  m:track "book" .
+
+<marc/book/9F6Y5QBP/5>
+  m:position 5 ;
+  m:tag "008" ;
+  m:value "120524s2012    nyua   f      000 0 eng d" .
+
+<marc/book/9F6Y5QBP/16/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "New York, New York :" .
+
+<marc/book/9F6Y5QBP/16/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "Primary Information," .
+
+<marc/book/9F6Y5QBP/16/3>
+  m:code "c" ;
+  m:position 3 ;
+  m:value "[2012]" .
+
+<marc/book/9F6Y5QBP/16>
+  m:ind1 " " ;
+  m:ind2 "1" ;
+  m:position 16 ;
+  m:subfield <marc/book/9F6Y5QBP/16/1> ;
+  m:subfield <marc/book/9F6Y5QBP/16/2> ;
+  m:subfield <marc/book/9F6Y5QBP/16/3> ;
+  m:tag "264" .
+
+<marc/book/9F6Y5QBP/17/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "New York, New York :" .
+
+<marc/book/9F6Y5QBP/17/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "Distributed in North America by D.A.P., Distributed Art Publishers," .
+
+<marc/book/9F6Y5QBP/17/3>
+  m:code "c" ;
+  m:position 3 ;
+  m:value "[2012]" .
+
+<marc/book/9F6Y5QBP/17>
+  m:ind1 " " ;
+  m:ind2 "2" ;
+  m:position 17 ;
+  m:subfield <marc/book/9F6Y5QBP/17/1> ;
+  m:subfield <marc/book/9F6Y5QBP/17/2> ;
+  m:subfield <marc/book/9F6Y5QBP/17/3> ;
+  m:tag "264" .
+
+<marc/book/9F6Y5QBP/18/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Reykjavik, Iceland :" .
+
+<marc/book/9F6Y5QBP/18/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "Oddi Printing." .
+
+<marc/book/9F6Y5QBP/18>
+  m:ind1 " " ;
+  m:ind2 "3" ;
+  m:position 18 ;
+  m:subfield <marc/book/9F6Y5QBP/18/1> ;
+  m:subfield <marc/book/9F6Y5QBP/18/2> ;
+  m:tag "264" .
+
+<marc/book/9F6Y5QBP>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/9F6Y5QBP.xml> ;
+  m:field <marc/book/9F6Y5QBP/16> ;
+  m:field <marc/book/9F6Y5QBP/17> ;
+  m:field <marc/book/9F6Y5QBP/18> ;
+  m:field <marc/book/9F6Y5QBP/5> ;
+  m:key "9F6Y5QBP" ;
+  m:track "book" .
+
+<marc/book/65AK6JBW/4>
+  m:position 4 ;
+  m:tag "008" ;
+  m:value "970711s1998    nyua     bc   001 0 eng  " .
+
+<marc/book/65AK6JBW/16/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "New York :" .
+
+<marc/book/65AK6JBW/16/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "Distributed Art Publishers :" .
+
+<marc/book/65AK6JBW/16/3>
+  m:code "b" ;
+  m:position 3 ;
+  m:value "American Federation of Arts," .
+
+<marc/book/65AK6JBW/16/4>
+  m:code "c" ;
+  m:position 4 ;
+  m:value "1998." .
+
+<marc/book/65AK6JBW/16>
+  m:ind1 " " ;
+  m:ind2 "2" ;
+  m:position 16 ;
+  m:subfield <marc/book/65AK6JBW/16/1> ;
+  m:subfield <marc/book/65AK6JBW/16/2> ;
+  m:subfield <marc/book/65AK6JBW/16/3> ;
+  m:subfield <marc/book/65AK6JBW/16/4> ;
+  m:tag "264" .
+
+<marc/book/65AK6JBW>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/65AK6JBW.xml> ;
+  m:field <marc/book/65AK6JBW/16> ;
+  m:field <marc/book/65AK6JBW/4> ;
+  m:key "65AK6JBW" ;
   m:track "book" .
 
 <marc/book/69DDF8IF/5>
@@ -166,6 +434,516 @@
   m:field <marc/book/E8XCM6LH/18> ;
   m:field <marc/book/E8XCM6LH/6> ;
   m:key "E8XCM6LH" ;
+  m:track "book" .
+
+<marc/book/ESSDX4JS/5>
+  m:position 5 ;
+  m:tag "008" ;
+  m:value "060522t20042004ag a          000 0 spa d" .
+
+<marc/book/ESSDX4JS/14/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Buenos Aires, Argentina :" .
+
+<marc/book/ESSDX4JS/14/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "La Marca Editora ;" .
+
+<marc/book/ESSDX4JS/14/3>
+  m:code "a" ;
+  m:position 3 ;
+  m:value "New York, N.Y. :" .
+
+<marc/book/ESSDX4JS/14/4>
+  m:code "b" ;
+  m:position 4 ;
+  m:value "Available through D.A.P.," .
+
+<marc/book/ESSDX4JS/14/5>
+  m:code "c" ;
+  m:position 5 ;
+  m:value "[2004]" .
+
+<marc/book/ESSDX4JS/14>
+  m:ind1 " " ;
+  m:ind2 "1" ;
+  m:position 14 ;
+  m:subfield <marc/book/ESSDX4JS/14/1> ;
+  m:subfield <marc/book/ESSDX4JS/14/2> ;
+  m:subfield <marc/book/ESSDX4JS/14/3> ;
+  m:subfield <marc/book/ESSDX4JS/14/4> ;
+  m:subfield <marc/book/ESSDX4JS/14/5> ;
+  m:tag "264" .
+
+<marc/book/ESSDX4JS/15/1>
+  m:code "c" ;
+  m:position 1 ;
+  m:value "©2004." .
+
+<marc/book/ESSDX4JS/15>
+  m:ind1 " " ;
+  m:ind2 "4" ;
+  m:position 15 ;
+  m:subfield <marc/book/ESSDX4JS/15/1> ;
+  m:tag "264" .
+
+<marc/book/ESSDX4JS>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/ESSDX4JS.xml> ;
+  m:field <marc/book/ESSDX4JS/14> ;
+  m:field <marc/book/ESSDX4JS/15> ;
+  m:field <marc/book/ESSDX4JS/5> ;
+  m:key "ESSDX4JS" ;
+  m:track "book" .
+
+<marc/book/FW7FC4RZ/4>
+  m:position 4 ;
+  m:tag "008" ;
+  m:value "780623r19741920sz a          000 0 eng d" .
+
+<marc/book/FW7FC4RZ/17/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Lausanne :" .
+
+<marc/book/FW7FC4RZ/17/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "Éditions des Massons, distributed in the U.S.A. by Artists Books Distribution Co., Inc.," .
+
+<marc/book/FW7FC4RZ/17/3>
+  m:code "c" ;
+  m:position 3 ;
+  m:value "c1974." .
+
+<marc/book/FW7FC4RZ/17>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 17 ;
+  m:subfield <marc/book/FW7FC4RZ/17/1> ;
+  m:subfield <marc/book/FW7FC4RZ/17/2> ;
+  m:subfield <marc/book/FW7FC4RZ/17/3> ;
+  m:tag "260" .
+
+<marc/book/FW7FC4RZ>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/FW7FC4RZ.xml> ;
+  m:field <marc/book/FW7FC4RZ/17> ;
+  m:field <marc/book/FW7FC4RZ/4> ;
+  m:key "FW7FC4RZ" ;
+  m:track "book" .
+
+<marc/book/I6EBR9D8/5>
+  m:position 5 ;
+  m:tag "008" ;
+  m:value "091231t20092009sz a          000 0 eng d" .
+
+<marc/book/I6EBR9D8/14/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Zurich :" .
+
+<marc/book/I6EBR9D8/14/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "JRP/Ringer," .
+
+<marc/book/I6EBR9D8/14/3>
+  m:code "c" ;
+  m:position 3 ;
+  m:value "[2009]" .
+
+<marc/book/I6EBR9D8/14>
+  m:ind1 " " ;
+  m:ind2 "1" ;
+  m:position 14 ;
+  m:subfield <marc/book/I6EBR9D8/14/1> ;
+  m:subfield <marc/book/I6EBR9D8/14/2> ;
+  m:subfield <marc/book/I6EBR9D8/14/3> ;
+  m:tag "264" .
+
+<marc/book/I6EBR9D8/15/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "New York, NY :" .
+
+<marc/book/I6EBR9D8/15/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "Distribution, USA, Canada, Asia, and Australia, D.A.P./Distributed Art Publishers." .
+
+<marc/book/I6EBR9D8/15>
+  m:ind1 " " ;
+  m:ind2 "2" ;
+  m:position 15 ;
+  m:subfield <marc/book/I6EBR9D8/15/1> ;
+  m:subfield <marc/book/I6EBR9D8/15/2> ;
+  m:tag "264" .
+
+<marc/book/I6EBR9D8/16/1>
+  m:code "c" ;
+  m:position 1 ;
+  m:value "©2009." .
+
+<marc/book/I6EBR9D8/16>
+  m:ind1 " " ;
+  m:ind2 "4" ;
+  m:position 16 ;
+  m:subfield <marc/book/I6EBR9D8/16/1> ;
+  m:tag "264" .
+
+<marc/book/I6EBR9D8>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/I6EBR9D8.xml> ;
+  m:field <marc/book/I6EBR9D8/14> ;
+  m:field <marc/book/I6EBR9D8/15> ;
+  m:field <marc/book/I6EBR9D8/16> ;
+  m:field <marc/book/I6EBR9D8/5> ;
+  m:key "I6EBR9D8" ;
+  m:track "book" .
+
+<marc/book/I72RBA6P/4>
+  m:position 4 ;
+  m:tag "008" ;
+  m:value "900321s1988    fr a          000 0 fre d" .
+
+<marc/book/I72RBA6P/13/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Dijon :" .
+
+<marc/book/I72RBA6P/13/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "Association pour la diffusion de l'art contemporain," .
+
+<marc/book/I72RBA6P/13/3>
+  m:code "c" ;
+  m:position 3 ;
+  m:value "1988." .
+
+<marc/book/I72RBA6P/13>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 13 ;
+  m:subfield <marc/book/I72RBA6P/13/1> ;
+  m:subfield <marc/book/I72RBA6P/13/2> ;
+  m:subfield <marc/book/I72RBA6P/13/3> ;
+  m:tag "260" .
+
+<marc/book/I72RBA6P>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/I72RBA6P.xml> ;
+  m:field <marc/book/I72RBA6P/13> ;
+  m:field <marc/book/I72RBA6P/4> ;
+  m:key "I72RBA6P" ;
+  m:track "book" .
+
+<marc/book/J3PGLNEL/4>
+  m:position 4 ;
+  m:tag "008" ;
+  m:value "730316s1972    nyua          000 0 eng  " .
+
+<marc/book/J3PGLNEL/13/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "[New York] :" .
+
+<marc/book/J3PGLNEL/13/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "[American distributor: Wittenborn]," .
+
+<marc/book/J3PGLNEL/13/3>
+  m:code "c" ;
+  m:position 3 ;
+  m:value "1972." .
+
+<marc/book/J3PGLNEL/13>
+  m:ind1 " " ;
+  m:ind2 "1" ;
+  m:position 13 ;
+  m:subfield <marc/book/J3PGLNEL/13/1> ;
+  m:subfield <marc/book/J3PGLNEL/13/2> ;
+  m:subfield <marc/book/J3PGLNEL/13/3> ;
+  m:tag "264" .
+
+<marc/book/J3PGLNEL>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/J3PGLNEL.xml> ;
+  m:field <marc/book/J3PGLNEL/13> ;
+  m:field <marc/book/J3PGLNEL/4> ;
+  m:key "J3PGLNEL" ;
+  m:track "book" .
+
+<marc/book/JCQCDTEB/4>
+  m:position 4 ;
+  m:tag "008" ;
+  m:value "030210s2002    gw a     b    000 0 ger c" .
+
+<marc/book/JCQCDTEB/18/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Ostfildern-Ruit :" .
+
+<marc/book/JCQCDTEB/18/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "Hatje Cantz ;" .
+
+<marc/book/JCQCDTEB/18/3>
+  m:code "a" ;
+  m:position 3 ;
+  m:value "New York, N.Y. :" .
+
+<marc/book/JCQCDTEB/18/4>
+  m:code "b" ;
+  m:position 4 ;
+  m:value "Distribution in the US, D.A.P., Distributed Art Publishers," .
+
+<marc/book/JCQCDTEB/18/5>
+  m:code "c" ;
+  m:position 5 ;
+  m:value "c2002." .
+
+<marc/book/JCQCDTEB/18>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 18 ;
+  m:subfield <marc/book/JCQCDTEB/18/1> ;
+  m:subfield <marc/book/JCQCDTEB/18/2> ;
+  m:subfield <marc/book/JCQCDTEB/18/3> ;
+  m:subfield <marc/book/JCQCDTEB/18/4> ;
+  m:subfield <marc/book/JCQCDTEB/18/5> ;
+  m:tag "260" .
+
+<marc/book/JCQCDTEB>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/JCQCDTEB.xml> ;
+  m:field <marc/book/JCQCDTEB/18> ;
+  m:field <marc/book/JCQCDTEB/4> ;
+  m:key "JCQCDTEB" ;
+  m:track "book" .
+
+<marc/book/KTYGFT5K/5>
+  m:position 5 ;
+  m:tag "008" ;
+  m:value "130826s1875    stka          000 0 eng d" .
+
+<marc/book/KTYGFT5K>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/KTYGFT5K.xml> ;
+  m:field <marc/book/KTYGFT5K/5> ;
+  m:key "KTYGFT5K" ;
+  m:track "book" .
+
+<marc/book/L5E9I4UG/4>
+  m:position 4 ;
+  m:tag "008" ;
+  m:value "830908s1963    fr ac         000 0 fre d" .
+
+<marc/book/L5E9I4UG/14/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Paris :" .
+
+<marc/book/L5E9I4UG/14/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "Distributor in France, Le Minotaure," .
+
+<marc/book/L5E9I4UG/14/3>
+  m:code "c" ;
+  m:position 3 ;
+  m:value "c1963." .
+
+<marc/book/L5E9I4UG/14>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 14 ;
+  m:subfield <marc/book/L5E9I4UG/14/1> ;
+  m:subfield <marc/book/L5E9I4UG/14/2> ;
+  m:subfield <marc/book/L5E9I4UG/14/3> ;
+  m:tag "260" .
+
+<marc/book/L5E9I4UG>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/L5E9I4UG.xml> ;
+  m:field <marc/book/L5E9I4UG/14> ;
+  m:field <marc/book/L5E9I4UG/4> ;
+  m:key "L5E9I4UG" ;
+  m:track "book" .
+
+<marc/book/LJRAQL55/4>
+  m:position 4 ;
+  m:tag "008" ;
+  m:value "990427s1999    sz a          000 0 eng c" .
+
+<marc/book/LJRAQL55/14/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Zurich, Switzerland :" .
+
+<marc/book/LJRAQL55/14/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "Edition Patrick Frey," .
+
+<marc/book/LJRAQL55/14/3>
+  m:code "c" ;
+  m:position 3 ;
+  m:value "1999." .
+
+<marc/book/LJRAQL55/14>
+  m:ind1 " " ;
+  m:ind2 "1" ;
+  m:position 14 ;
+  m:subfield <marc/book/LJRAQL55/14/1> ;
+  m:subfield <marc/book/LJRAQL55/14/2> ;
+  m:subfield <marc/book/LJRAQL55/14/3> ;
+  m:tag "264" .
+
+<marc/book/LJRAQL55/15/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "New York City :" .
+
+<marc/book/LJRAQL55/15/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "Distributed in North America by D.A.P." .
+
+<marc/book/LJRAQL55/15>
+  m:ind1 " " ;
+  m:ind2 "2" ;
+  m:position 15 ;
+  m:subfield <marc/book/LJRAQL55/15/1> ;
+  m:subfield <marc/book/LJRAQL55/15/2> ;
+  m:tag "264" .
+
+<marc/book/LJRAQL55/16/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "London :" .
+
+<marc/book/LJRAQL55/16/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "Distributed in Europe, Africa and Asia by Thames and Hudson." .
+
+<marc/book/LJRAQL55/16>
+  m:ind1 " " ;
+  m:ind2 "2" ;
+  m:position 16 ;
+  m:subfield <marc/book/LJRAQL55/16/1> ;
+  m:subfield <marc/book/LJRAQL55/16/2> ;
+  m:tag "264" .
+
+<marc/book/LJRAQL55>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/LJRAQL55.xml> ;
+  m:field <marc/book/LJRAQL55/14> ;
+  m:field <marc/book/LJRAQL55/15> ;
+  m:field <marc/book/LJRAQL55/16> ;
+  m:field <marc/book/LJRAQL55/4> ;
+  m:key "LJRAQL55" ;
+  m:track "book" .
+
+<marc/book/NT97YK5X/4>
+  m:position 4 ;
+  m:tag "008" ;
+  m:value "800714s1968    nyua          000 0 eng d" .
+
+<marc/book/NT97YK5X/10/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "[New York] :" .
+
+<marc/book/NT97YK5X/10/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "[distributed by Wittenborn]," .
+
+<marc/book/NT97YK5X/10/3>
+  m:code "c" ;
+  m:position 3 ;
+  m:value "1968." .
+
+<marc/book/NT97YK5X/10>
+  m:ind1 " " ;
+  m:ind2 "1" ;
+  m:position 10 ;
+  m:subfield <marc/book/NT97YK5X/10/1> ;
+  m:subfield <marc/book/NT97YK5X/10/2> ;
+  m:subfield <marc/book/NT97YK5X/10/3> ;
+  m:tag "264" .
+
+<marc/book/NT97YK5X>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/NT97YK5X.xml> ;
+  m:field <marc/book/NT97YK5X/10> ;
+  m:field <marc/book/NT97YK5X/4> ;
+  m:key "NT97YK5X" ;
+  m:track "book" .
+
+<marc/book/PZPPQ3IY/4>
+  m:position 4 ;
+  m:tag "008" ;
+  m:value "911029t19931993caua          000 0 eng  " .
+
+<marc/book/PZPPQ3IY/16/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "San Francisco :" .
+
+<marc/book/PZPPQ3IY/16/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "Artspace Books," .
+
+<marc/book/PZPPQ3IY/16/3>
+  m:code "c" ;
+  m:position 3 ;
+  m:value "[1993]" .
+
+<marc/book/PZPPQ3IY/16>
+  m:ind1 " " ;
+  m:ind2 "1" ;
+  m:position 16 ;
+  m:subfield <marc/book/PZPPQ3IY/16/1> ;
+  m:subfield <marc/book/PZPPQ3IY/16/2> ;
+  m:subfield <marc/book/PZPPQ3IY/16/3> ;
+  m:tag "264" .
+
+<marc/book/PZPPQ3IY/17/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "St. Paul, MN :" .
+
+<marc/book/PZPPQ3IY/17/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "U.S. [distributor] Serpent's Tail c/o Consortium." .
+
+<marc/book/PZPPQ3IY/17>
+  m:ind1 " " ;
+  m:ind2 "2" ;
+  m:position 17 ;
+  m:subfield <marc/book/PZPPQ3IY/17/1> ;
+  m:subfield <marc/book/PZPPQ3IY/17/2> ;
+  m:tag "264" .
+
+<marc/book/PZPPQ3IY/18/1>
+  m:code "c" ;
+  m:position 1 ;
+  m:value "©1993." .
+
+<marc/book/PZPPQ3IY/18>
+  m:ind1 " " ;
+  m:ind2 "4" ;
+  m:position 18 ;
+  m:subfield <marc/book/PZPPQ3IY/18/1> ;
+  m:tag "264" .
+
+<marc/book/PZPPQ3IY>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/PZPPQ3IY.xml> ;
+  m:field <marc/book/PZPPQ3IY/16> ;
+  m:field <marc/book/PZPPQ3IY/17> ;
+  m:field <marc/book/PZPPQ3IY/18> ;
+  m:field <marc/book/PZPPQ3IY/4> ;
+  m:key "PZPPQ3IY" ;
   m:track "book" .
 
 <marc/book/REW7278Y/4>
@@ -535,6 +1313,74 @@
   m:key "VBBTJ22F" ;
   m:track "book" .
 
+<marc/book/VE6TCWY6/5>
+  m:position 5 ;
+  m:tag "008" ;
+  m:value "990316t19981998ilua          000 0 eng d" .
+
+<marc/book/VE6TCWY6/14/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "[Place of publication not identified] :" .
+
+<marc/book/VE6TCWY6/14/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "[publisher not identified]," .
+
+<marc/book/VE6TCWY6/14/3>
+  m:code "c" ;
+  m:position 3 ;
+  m:value "[1998]" .
+
+<marc/book/VE6TCWY6/14>
+  m:ind1 " " ;
+  m:ind2 "1" ;
+  m:position 14 ;
+  m:subfield <marc/book/VE6TCWY6/14/1> ;
+  m:subfield <marc/book/VE6TCWY6/14/2> ;
+  m:subfield <marc/book/VE6TCWY6/14/3> ;
+  m:tag "264" .
+
+<marc/book/VE6TCWY6/15/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Urbana, Ill. :" .
+
+<marc/book/VE6TCWY6/15/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "Distributed by Prairie Book Arts Center." .
+
+<marc/book/VE6TCWY6/15>
+  m:ind1 " " ;
+  m:ind2 "2" ;
+  m:position 15 ;
+  m:subfield <marc/book/VE6TCWY6/15/1> ;
+  m:subfield <marc/book/VE6TCWY6/15/2> ;
+  m:tag "264" .
+
+<marc/book/VE6TCWY6/16/1>
+  m:code "c" ;
+  m:position 1 ;
+  m:value "©1998." .
+
+<marc/book/VE6TCWY6/16>
+  m:ind1 " " ;
+  m:ind2 "4" ;
+  m:position 16 ;
+  m:subfield <marc/book/VE6TCWY6/16/1> ;
+  m:tag "264" .
+
+<marc/book/VE6TCWY6>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/VE6TCWY6.xml> ;
+  m:field <marc/book/VE6TCWY6/14> ;
+  m:field <marc/book/VE6TCWY6/15> ;
+  m:field <marc/book/VE6TCWY6/16> ;
+  m:field <marc/book/VE6TCWY6/5> ;
+  m:key "VE6TCWY6" ;
+  m:track "book" .
+
 <marc/book/W8CEVX5V/4>
   m:position 4 ;
   m:tag "008" ;
@@ -632,6 +1478,109 @@
   m:key "23XXDBF4" ;
   m:track "reference" .
 
+<marc/reference/FR6ZX92N/4>
+  m:position 4 ;
+  m:tag "008" ;
+  m:value "941006t19941994nyua     bc   001 0 eng d" .
+
+<marc/reference/FR6ZX92N/17/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "New York :" .
+
+<marc/reference/FR6ZX92N/17/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "Museum of Modern Art : distributed by Harry N. Abrams," .
+
+<marc/reference/FR6ZX92N/17/3>
+  m:code "c" ;
+  m:position 3 ;
+  m:value "[1994]" .
+
+<marc/reference/FR6ZX92N/17>
+  m:ind1 " " ;
+  m:ind2 "2" ;
+  m:position 17 ;
+  m:subfield <marc/reference/FR6ZX92N/17/1> ;
+  m:subfield <marc/reference/FR6ZX92N/17/2> ;
+  m:subfield <marc/reference/FR6ZX92N/17/3> ;
+  m:tag "264" .
+
+<marc/reference/FR6ZX92N/18/1>
+  m:code "c" ;
+  m:position 1 ;
+  m:value "©1994." .
+
+<marc/reference/FR6ZX92N/18>
+  m:ind1 " " ;
+  m:ind2 "4" ;
+  m:position 18 ;
+  m:subfield <marc/reference/FR6ZX92N/18/1> ;
+  m:tag "264" .
+
+<marc/reference/FR6ZX92N>
+  prov:wasDerivedFrom <file/sources/marc/reference-works-marc/FR6ZX92N.xml> ;
+  m:field <marc/reference/FR6ZX92N/17> ;
+  m:field <marc/reference/FR6ZX92N/18> ;
+  m:field <marc/reference/FR6ZX92N/4> ;
+  m:key "FR6ZX92N" ;
+  m:track "reference" .
+
+<marc/reference/Q4UQLA6T/4>
+  m:position 4 ;
+  m:tag "008" ;
+  m:value "930416s1993    fr a     bc   001 0 fre  " .
+
+<marc/reference/Q4UQLA6T/18/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "[Marseille] :" .
+
+<marc/reference/Q4UQLA6T/18/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "Musées de Marseille ;" .
+
+<marc/reference/Q4UQLA6T/18/3>
+  m:code "a" ;
+  m:position 3 ;
+  m:value "[Paris] :" .
+
+<marc/reference/Q4UQLA6T/18/4>
+  m:code "b" ;
+  m:position 4 ;
+  m:value "Réunion des musées nationaux :" .
+
+<marc/reference/Q4UQLA6T/18/5>
+  m:code "b" ;
+  m:position 5 ;
+  m:value "Distribution, Seuil," .
+
+<marc/reference/Q4UQLA6T/18/6>
+  m:code "c" ;
+  m:position 6 ;
+  m:value "[1993]" .
+
+<marc/reference/Q4UQLA6T/18>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 18 ;
+  m:subfield <marc/reference/Q4UQLA6T/18/1> ;
+  m:subfield <marc/reference/Q4UQLA6T/18/2> ;
+  m:subfield <marc/reference/Q4UQLA6T/18/3> ;
+  m:subfield <marc/reference/Q4UQLA6T/18/4> ;
+  m:subfield <marc/reference/Q4UQLA6T/18/5> ;
+  m:subfield <marc/reference/Q4UQLA6T/18/6> ;
+  m:tag "260" .
+
+<marc/reference/Q4UQLA6T>
+  prov:wasDerivedFrom <file/sources/marc/reference-works-marc/Q4UQLA6T.xml> ;
+  m:field <marc/reference/Q4UQLA6T/18> ;
+  m:field <marc/reference/Q4UQLA6T/4> ;
+  m:key "Q4UQLA6T" ;
+  m:track "reference" .
+
 <table/artists-books/866>
   xyz:canonicalKey "TWILX53Y" ;
   xyz:canonicalLib "3" ;
@@ -645,6 +1594,21 @@
   a t:ArtistsBook ;
   prov:wasDerivedFrom <file/sources/artists-books.csv> ;
   t:position 866 .
+
+<table/artists-books/870>
+  xyz:ISBN "1-881616-94-0" ;
+  xyz:canonicalKey "65AK6JBW" ;
+  xyz:canonicalLib "3" ;
+  xyz:creators "Cornelia Lauf; Clive Phillpot; Renee Green; Cornelia Lauf; Martha Wilson Thomas Padon" ;
+  xyz:date "1998-00-00 1998" ;
+  xyz:numPages "183" ;
+  xyz:place "New York" ;
+  xyz:publisher "Distributed Art Publishers : American Federation of Arts" ;
+  xyz:sourceKeys "3:65AK6JBW; 2:P7IAEE8P" ;
+  xyz:title "Artist/author : contemporary artists' books" ;
+  a t:ArtistsBook ;
+  prov:wasDerivedFrom <file/sources/artists-books.csv> ;
+  t:position 870 .
 
 <table/artists-books/1245>
   xyz:canonicalKey "W8CEVX5V" ;
@@ -663,6 +1627,21 @@
   prov:wasDerivedFrom <file/sources/artists-books.csv> ;
   t:position 1245 .
 
+<table/artists-books/1416>
+  xyz:ISBN "950-889-078-9" ;
+  xyz:canonicalKey "ESSDX4JS" ;
+  xyz:canonicalLib "3" ;
+  xyz:creators "Oscar Grillo" ;
+  xyz:date "2004-00-00 2004" ;
+  xyz:held "true" ;
+  xyz:place "Buenos Aires, Argentina" ;
+  xyz:publisher "Available through D.A.P." ;
+  xyz:sourceKeys "3:ESSDX4JS; 2:VRFEM5GU; 1:S42V8EBK" ;
+  xyz:title "Caído del cielo" ;
+  a t:ArtistsBook ;
+  prov:wasDerivedFrom <file/sources/artists-books.csv> ;
+  t:position 1416 .
+
 <table/artists-books/1515>
   xyz:canonicalKey "6YWZ5K35" ;
   xyz:canonicalLib "3" ;
@@ -678,6 +1657,22 @@
   a t:ArtistsBook ;
   prov:wasDerivedFrom <file/sources/artists-books.csv> ;
   t:position 1515 .
+
+<table/artists-books/1565>
+  xyz:canonicalKey "J3PGLNEL" ;
+  xyz:canonicalLib "3" ;
+  xyz:creators "Edward Ruscha" ;
+  xyz:date "1972-00-00 1972" ;
+  xyz:extra "Additional WorldCat records available" ;
+  xyz:held "true" ;
+  xyz:place "New York, American distributor" ;
+  xyz:publisher "American distributor: Wittenborn" ;
+  xyz:sourceKeys "3:J3PGLNEL; 2:48QG8I9X; 1:MHQJXPU4" ;
+  xyz:title "Colored people" ;
+  xyz:url "http://www.worldcat.org/oclc/921036239" ;
+  a t:ArtistsBook ;
+  prov:wasDerivedFrom <file/sources/artists-books.csv> ;
+  t:position 1565 .
 
 <table/artists-books/1615>
   xyz:canonicalKey "9PPNQYXC" ;
@@ -704,6 +1699,71 @@
   prov:wasDerivedFrom <file/sources/artists-books.csv> ;
   t:position 2670 .
 
+<table/artists-books/3347>
+  xyz:ISBN "3-03764-042-1" ;
+  xyz:canonicalKey "I6EBR9D8" ;
+  xyz:canonicalLib "3" ;
+  xyz:creators "Yann Sérandour; Brian O'Doherty; Jérôme Saint-Loubert Bié" ;
+  xyz:date "2009-00-00 2009" ;
+  xyz:held "true" ;
+  xyz:place "Zurich" ;
+  xyz:publisher "Distribution, USA, Canada, Asia, and Australia, D.A.P./Distributed Art Publishers" ;
+  xyz:shortTitle "Inside the white cube" ;
+  xyz:sourceKeys "3:I6EBR9D8; 2:AJW9CFQ3; 1:VE243JVL" ;
+  xyz:title "Inside the white cube : overprinted edition" ;
+  a t:ArtistsBook ;
+  prov:wasDerivedFrom <file/sources/artists-books.csv> ;
+  t:position 3347 .
+
+<table/artists-books/3469>
+  xyz:ISBN "0963109510 :" ;
+  xyz:canonicalKey "PZPPQ3IY" ;
+  xyz:canonicalLib "3" ;
+  xyz:creators "Nayland Blake; Dennis Cooper" ;
+  xyz:date "1993-00-00 1993" ;
+  xyz:edition "1st ed." ;
+  xyz:held "true" ;
+  xyz:place "San Francisco ; St. Paul, MN" ;
+  xyz:publisher "Artspace Books ; U.S. distributor Serpent's Tail c/o Consortium" ;
+  xyz:sourceKeys "3:PZPPQ3IY; 2:7NK2CICI; 1:W8GSJ37L" ;
+  xyz:title "Jerk" ;
+  a t:ArtistsBook ;
+  prov:wasDerivedFrom <file/sources/artists-books.csv> ;
+  t:position 3469 .
+
+<table/artists-books/3471>
+  xyz:ISBN "3037470135 (pbk.)" ;
+  xyz:canonicalKey "3GXJDW6J" ;
+  xyz:canonicalLib "3" ;
+  xyz:creators "Mischa Andriessen; Saara Hacklin; Ṭali Hayosh; Corina Künzli; Salome Schmuki" ;
+  xyz:date "2008-00-00 2008" ;
+  xyz:edition "1st ed." ;
+  xyz:held "true" ;
+  xyz:place "Baden, Switzerland" ;
+  xyz:publisher "Jan van Eyck Academie [distr.]" ;
+  xyz:shortTitle "Jet master" ;
+  xyz:sourceKeys "3:3GXJDW6J; 2:IDMANZI9; 1:AZLNYTA7" ;
+  xyz:title "Jet master : a visual strategy" ;
+  a t:ArtistsBook ;
+  prov:wasDerivedFrom <file/sources/artists-books.csv> ;
+  t:position 3471 .
+
+<table/artists-books/3616>
+  xyz:canonicalKey "L5E9I4UG" ;
+  xyz:canonicalLib "3" ;
+  xyz:creators "Daniel Spoerri; François Dufrêne" ;
+  xyz:date "1963-00-00 1963" ;
+  xyz:language "French" ;
+  xyz:place "Paris" ;
+  xyz:publisher "Distributed in France by Le Minotaure" ;
+  xyz:shortTitle "L'optique moderne" ;
+  xyz:sourceKeys "3:L5E9I4UG; 2:UTZPXRC5" ;
+  xyz:title "L'optique moderne: collection de lunettes" ;
+  xyz:url "http://www.worldcat.org/oclc/9886341" ;
+  a t:ArtistsBook ;
+  prov:wasDerivedFrom <file/sources/artists-books.csv> ;
+  t:position 3616 .
+
 <table/artists-books/3768>
   xyz:canonicalKey "E8XCM6LH" ;
   xyz:canonicalLib "3" ;
@@ -719,6 +1779,52 @@
   prov:wasDerivedFrom <file/sources/artists-books.csv> ;
   t:position 3768 .
 
+<table/artists-books/3837>
+  xyz:ISBN "0-89822-009-2 978-0-89822-009-4" ;
+  xyz:canonicalKey "5MZS38T4" ;
+  xyz:canonicalLib "3" ;
+  xyz:creators "Patricia Hill" ;
+  xyz:date "1979-00-00 1979" ;
+  xyz:extra "[additional worldcat records available- 9/23/21]" ;
+  xyz:language "English" ;
+  xyz:place "New York ; Rochester, NY" ;
+  xyz:publisher "Kornblee Gallery ; Book Bus [distributor]" ;
+  xyz:shortTitle "Letters to Jill" ;
+  xyz:sourceKeys "3:5MZS38T4; 2:DRD5JMF4" ;
+  xyz:title "Letters to Jill: a catalogue and some notes on copying" ;
+  xyz:url "http://www.worldcat.org/oclc/9482477" ;
+  a t:ArtistsBook ;
+  prov:wasDerivedFrom <file/sources/artists-books.csv> ;
+  t:position 3837 .
+
+<table/artists-books/4078>
+  xyz:canonicalKey "DYQH4HL7" ;
+  xyz:canonicalLib "3" ;
+  xyz:creators "Leslie Krims" ;
+  xyz:date "0000-00-00 c1972" ;
+  xyz:numPages "[4] p. 28 plates [6]" ;
+  xyz:place "Rochester, NY" ;
+  xyz:publisher "Humpy Press; distributed by Light Impressions" ;
+  xyz:sourceKeys "3:DYQH4HL7; 2:ZFACPR8N" ;
+  xyz:title "Making chicken soup; a book Les Krims" ;
+  a t:ArtistsBook ;
+  prov:wasDerivedFrom <file/sources/artists-books.csv> ;
+  t:position 4078 .
+
+<table/artists-books/4082>
+  xyz:canonicalKey "FW7FC4RZ" ;
+  xyz:canonicalLib "3" ;
+  xyz:date "1974-00-00 1974" ;
+  xyz:edition "Facsimile" ;
+  xyz:extra "[1 v.] illus. 22 cm." ;
+  xyz:place "Lausanne" ;
+  xyz:publisher "Editions des Massons" ;
+  xyz:sourceKeys "3:FW7FC4RZ; 2:U88RCNNR" ;
+  xyz:title "Malevitch suprematism, 34 drawings" ;
+  a t:ArtistsBook ;
+  prov:wasDerivedFrom <file/sources/artists-books.csv> ;
+  t:position 4082 .
+
 <table/artists-books/4163>
   xyz:canonicalKey "RPQ8WPTA" ;
   xyz:canonicalLib "3" ;
@@ -731,6 +1837,66 @@
   a t:ArtistsBook ;
   prov:wasDerivedFrom <file/sources/artists-books.csv> ;
   t:position 4163 .
+
+<table/artists-books/4204>
+  xyz:canonicalKey "I72RBA6P" ;
+  xyz:canonicalLib "3" ;
+  xyz:creators "Annette Messager" ;
+  xyz:date "1988-00-00 1988" ;
+  xyz:extra "[additional worldcat records available- 9/21/21]" ;
+  xyz:language "French" ;
+  xyz:place "Dijon" ;
+  xyz:publisher "Art & art" ;
+  xyz:sourceKeys "3:I72RBA6P; 2:WHB6CEQQ" ;
+  xyz:title "Mes enluminures" ;
+  xyz:url "http://www.worldcat.org/oclc/34144622" ;
+  a t:ArtistsBook ;
+  prov:wasDerivedFrom <file/sources/artists-books.csv> ;
+  t:position 4204 .
+
+<table/artists-books/4546>
+  xyz:canonicalKey "NT97YK5X" ;
+  xyz:canonicalLib "3" ;
+  xyz:creators "Edward Ruscha" ;
+  xyz:date "1968-00-00 1968" ;
+  xyz:held "true" ;
+  xyz:publisher "Wittenborn" ;
+  xyz:sourceKeys "3:NT97YK5X; 2:HHRI4G32; 1:ZYHSNVXL" ;
+  xyz:title "Nine swimming pools and a broken glass." ;
+  xyz:url "http://www.worldcat.org/oclc/835478449" ;
+  a t:ArtistsBook ;
+  prov:wasDerivedFrom <file/sources/artists-books.csv> ;
+  t:position 4546 .
+
+<table/artists-books/4595>
+  xyz:ISBN "978-0-8150-0889-7" ;
+  xyz:canonicalKey "KTYGFT5K" ;
+  xyz:canonicalLib "3" ;
+  xyz:creators "Laurie Anderson" ;
+  xyz:date "1977-00-00 1977" ;
+  xyz:language "English" ;
+  xyz:place "New York" ;
+  xyz:publisher "Collation Center : Distributed by Wittenborn Art Books" ;
+  xyz:sourceKeys "3:KTYGFT5K; 2:T8V9XQV5" ;
+  xyz:title "Notebook" ;
+  xyz:url "http://www.worldcat.org/oclc/1008107986" ;
+  a t:ArtistsBook ;
+  prov:wasDerivedFrom <file/sources/artists-books.csv> ;
+  t:position 4595 .
+
+<table/artists-books/5175>
+  xyz:canonicalKey "JCQCDTEB" ;
+  xyz:canonicalLib "3" ;
+  xyz:creators "Susan Lowdermilk" ;
+  xyz:date "2002-00-00 2002" ;
+  xyz:numPages "1 v. (un" ;
+  xyz:place "Eugene, OR" ;
+  xyz:publisher "S. Lowdermilk" ;
+  xyz:sourceKeys "3:JCQCDTEB; 2:ABTW3JR8" ;
+  xyz:title "Power play" ;
+  a t:ArtistsBook ;
+  prov:wasDerivedFrom <file/sources/artists-books.csv> ;
+  t:position 5175 .
 
 <table/artists-books/5501>
   xyz:canonicalKey "S4LK2R8J" ;
@@ -746,6 +1912,23 @@
   prov:wasDerivedFrom <file/sources/artists-books.csv> ;
   t:position 5501 .
 
+<table/artists-books/5620>
+  xyz:callNumber "N7433.4.C79 F67 2012" ;
+  xyz:canonicalKey "9F6Y5QBP" ;
+  xyz:canonicalLib "1" ;
+  xyz:creators "Sarah Crowner; Primary Information (Organization)" ;
+  xyz:date "2012-00-00 2012" ;
+  xyz:held "true" ;
+  xyz:language "English" ;
+  xyz:place "New York, New York" ;
+  xyz:publisher "Primary Information" ;
+  xyz:sourceKeys "1:9F6Y5QBP" ;
+  xyz:title "Sarah Crowner : Format." ;
+  xyz:url "https://catalog.lib.unc.edu/catalog/UNCb9358825" ;
+  a t:ArtistsBook ;
+  prov:wasDerivedFrom <file/sources/artists-books.csv> ;
+  t:position 5620 .
+
 <table/artists-books/5656>
   xyz:canonicalKey "69DDF8IF" ;
   xyz:canonicalLib "3" ;
@@ -758,6 +1941,22 @@
   a t:ArtistsBook ;
   prov:wasDerivedFrom <file/sources/artists-books.csv> ;
   t:position 5656 .
+
+<table/artists-books/5668>
+  xyz:ISBN "0-930810-12-0" ;
+  xyz:canonicalKey "VE6TCWY6" ;
+  xyz:canonicalLib "3" ;
+  xyz:creators "Bea Nettles" ;
+  xyz:date "1998-00-00 1998" ;
+  xyz:held "true" ;
+  xyz:place "Urbana, IL" ;
+  xyz:publisher "Distributed by Prairie Book Arts Center" ;
+  xyz:shortTitle "Seasonal turns" ;
+  xyz:sourceKeys "3:VE6TCWY6; 2:25GSMN4I; 1:5IMTCWXD" ;
+  xyz:title "Seasonal turns : four accordion books" ;
+  a t:ArtistsBook ;
+  prov:wasDerivedFrom <file/sources/artists-books.csv> ;
+  t:position 5668 .
 
 <table/artists-books/5677>
   xyz:canonicalKey "H2KM6DYY" ;
@@ -817,6 +2016,38 @@
   prov:wasDerivedFrom <file/sources/artists-books.csv> ;
   t:position 6225 .
 
+<table/artists-books/6720>
+  xyz:callNumber "N7433.4.U33 N39 1999" ;
+  xyz:canonicalKey "LJRAQL55" ;
+  xyz:canonicalLib "1" ;
+  xyz:creators "Piotr, 1968- Uklański" ;
+  xyz:date "1999-00-00 1999" ;
+  xyz:held "true" ;
+  xyz:language "English" ;
+  xyz:publisher "Zurich, Switzerland: Edition Patrick Frey ; New York City : Distributed in North America by D.A.P. ; London : Distributed in Europe, Africa and Asia by Thames and Hudson" ;
+  xyz:sourceKeys "1:LJRAQL55" ;
+  xyz:title "The Nazis" ;
+  xyz:url "https://catalog.lib.unc.edu/catalog/UNCb3398760" ;
+  a t:ArtistsBook ;
+  prov:wasDerivedFrom <file/sources/artists-books.csv> ;
+  t:position 6720 .
+
+<table/artists-books/7320>
+  xyz:canonicalKey "3XKK4V6H" ;
+  xyz:canonicalLib "3" ;
+  xyz:creators "Didier Bay" ;
+  xyz:date "1979-00-00 1979" ;
+  xyz:language "Text dt. u. franz." ;
+  xyz:place "Berlin" ;
+  xyz:publisher "Berliner Künsterprogramm des DAAD" ;
+  xyz:shortTitle "Un si beau jour" ;
+  xyz:sourceKeys "3:3XKK4V6H; 2:37ZZ4Z6R" ;
+  xyz:title "Un si beau jour: mes marriages" ;
+  xyz:url "http://www.worldcat.org/oclc/180670530" ;
+  a t:ArtistsBook ;
+  prov:wasDerivedFrom <file/sources/artists-books.csv> ;
+  t:position 7320 .
+
 <table/date-decisions/1>
   xyz:canonicalKey "9PPNQYXC" ;
   xyz:date "19--" ;
@@ -848,6 +2079,38 @@
   prov:wasDerivedFrom <file/sources/dates/decisions.csv> ;
   t:position 12 .
 
+<table/reference-works/12>
+  xyz:ISBN "0-87070-151-7" ;
+  xyz:canonicalKey "FR6ZX92N" ;
+  xyz:canonicalLib "3" ;
+  xyz:creators "Riva Castleman; N. Y. ) Museum of Modern Art (New York" ;
+  xyz:date "1994-00-00 1994" ;
+  xyz:language "English" ;
+  xyz:numPages "263" ;
+  xyz:place "New York" ;
+  xyz:publisher "Museum of Modern Art : Distributed by Harry N. Abrams" ;
+  xyz:sourceKeys "3:FR6ZX92N; 2:AHZDA5NP" ;
+  xyz:title "A century of artists books" ;
+  a t:ReferenceWork ;
+  prov:wasDerivedFrom <file/sources/reference-works.csv> ;
+  t:position 12 .
+
+<table/reference-works/106>
+  xyz:ISBN "2-7118-2767-4" ;
+  xyz:canonicalKey "Q4UQLA6T" ;
+  xyz:canonicalLib "3" ;
+  xyz:creators "Centre de la Vieille Charité; Musées de Marseille." ;
+  xyz:date "1993-00-00 1993" ;
+  xyz:language "French" ;
+  xyz:numPages "655" ;
+  xyz:publisher "[Marseille] : Musées de Marseille ; [Paris] : Réunion des musées nationaux : Distribution, Seuil" ;
+  xyz:shortTitle "Poésure et peintrie" ;
+  xyz:sourceKeys "3:Q4UQLA6T; 2:TBFKABIJ" ;
+  xyz:title "Poésure et peintrie: \"d'un art, l'autre\": Centre de la Vieille Charité, 12 février 1993-23 mai 1993" ;
+  a t:ReferenceWork ;
+  prov:wasDerivedFrom <file/sources/reference-works.csv> ;
+  t:position 106 .
+
 <table/reference-works/148>
   xyz:canonicalKey "23XXDBF4" ;
   xyz:canonicalLib "3" ;
@@ -863,9 +2126,27 @@
   prov:wasDerivedFrom <file/sources/reference-works.csv> ;
   t:position 148 .
 
+<work/3GXJDW6J>
+  a ab:ArtistsBook ;
+  ab:heldBySloane "true"^^xsd:boolean ;
+  ab:itemKey "3GXJDW6J" .
+
+<work/3XKK4V6H>
+  a ab:ArtistsBook ;
+  ab:itemKey "3XKK4V6H" .
+
+<work/5MZS38T4>
+  a ab:ArtistsBook ;
+  ab:itemKey "5MZS38T4" .
+
 <work/6YWZ5K35>
   a ab:ArtistsBook ;
   ab:itemKey "6YWZ5K35" .
+
+<work/9F6Y5QBP>
+  a ab:ArtistsBook ;
+  ab:heldBySloane "true"^^xsd:boolean ;
+  ab:itemKey "9F6Y5QBP" .
 
 <work/9PPNQYXC>
   a ab:ArtistsBook ;
@@ -876,17 +2157,85 @@
   rdfs:label "Two decades of Hamady and the Perishable Press Limited: an anecdotally annotated check list for an exhibition at Gallery 210, University of Missouri/St. Louis, 3 October 1984 to 4 November 1984 entitled: Hamady's Perishable Press, a 20th anniversary sampling of handcrafted books." ;
   ab:itemKey "23XXDBF4" .
 
+<work/65AK6JBW>
+  a ab:ArtistsBook ;
+  ab:itemKey "65AK6JBW" .
+
 <work/69DDF8IF>
   a ab:ArtistsBook ;
   ab:itemKey "69DDF8IF" .
+
+<work/DYQH4HL7>
+  a ab:ArtistsBook ;
+  ab:itemKey "DYQH4HL7" .
 
 <work/E8XCM6LH>
   a ab:ArtistsBook ;
   ab:itemKey "E8XCM6LH" .
 
+<work/ESSDX4JS>
+  a ab:ArtistsBook ;
+  ab:heldBySloane "true"^^xsd:boolean ;
+  ab:itemKey "ESSDX4JS" .
+
+<work/FR6ZX92N>
+  a ab:ReferenceWork ;
+  rdfs:label "A century of artists books" ;
+  ab:itemKey "FR6ZX92N" .
+
+<work/FW7FC4RZ>
+  a ab:ArtistsBook ;
+  ab:itemKey "FW7FC4RZ" .
+
 <work/H2KM6DYY>
   a ab:ArtistsBook ;
   ab:itemKey "H2KM6DYY" .
+
+<work/I6EBR9D8>
+  a ab:ArtistsBook ;
+  ab:heldBySloane "true"^^xsd:boolean ;
+  ab:itemKey "I6EBR9D8" .
+
+<work/I72RBA6P>
+  a ab:ArtistsBook ;
+  ab:itemKey "I72RBA6P" .
+
+<work/J3PGLNEL>
+  a ab:ArtistsBook ;
+  ab:heldBySloane "true"^^xsd:boolean ;
+  ab:itemKey "J3PGLNEL" .
+
+<work/JCQCDTEB>
+  a ab:ArtistsBook ;
+  ab:itemKey "JCQCDTEB" .
+
+<work/KTYGFT5K>
+  a ab:ArtistsBook ;
+  ab:itemKey "KTYGFT5K" .
+
+<work/L5E9I4UG>
+  a ab:ArtistsBook ;
+  ab:itemKey "L5E9I4UG" .
+
+<work/LJRAQL55>
+  a ab:ArtistsBook ;
+  ab:heldBySloane "true"^^xsd:boolean ;
+  ab:itemKey "LJRAQL55" .
+
+<work/NT97YK5X>
+  a ab:ArtistsBook ;
+  ab:heldBySloane "true"^^xsd:boolean ;
+  ab:itemKey "NT97YK5X" .
+
+<work/PZPPQ3IY>
+  a ab:ArtistsBook ;
+  ab:heldBySloane "true"^^xsd:boolean ;
+  ab:itemKey "PZPPQ3IY" .
+
+<work/Q4UQLA6T>
+  a ab:ReferenceWork ;
+  rdfs:label "Poésure et peintrie: \"d'un art, l'autre\": Centre de la Vieille Charité, 12 février 1993-23 mai 1993" ;
+  ab:itemKey "Q4UQLA6T" .
 
 <work/REW7278Y>
   a ab:ArtistsBook ;
@@ -911,6 +2260,11 @@
 <work/VBBTJ22F>
   a ab:ArtistsBook ;
   ab:itemKey "VBBTJ22F" .
+
+<work/VE6TCWY6>
+  a ab:ArtistsBook ;
+  ab:heldBySloane "true"^^xsd:boolean ;
+  ab:itemKey "VE6TCWY6" .
 
 <work/W8CEVX5V>
   a ab:ArtistsBook ;

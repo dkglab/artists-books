@@ -91,7 +91,8 @@ WHERE {
               {
                 SELECT DISTINCT ?publisher ?book WHERE {
                   ?book a ab:ArtistsBook ;
-                        bf:provisionActivity/bf:agent ?publisher .
+                        bf:provisionActivity ?its .
+                  ?its a bf:Publication ; bf:agent ?publisher .
                 }
               }
               ?book ab:itemKey ?bookKey ;
@@ -118,6 +119,7 @@ WHERE {
                     {
                       SELECT ?book ?d ?y ?pl ?pb ?pub ?part WHERE {
                         ?book bf:provisionActivity ?pub .
+                        ?pub a bf:Publication .   # not a bf:Distribution (#199)
                         OPTIONAL { ?pub bflc:simpleDate  ?d . }
                         OPTIONAL { ?pub bf:date          ?y . }
                         OPTIONAL { ?pub bflc:simplePlace ?pl . }
@@ -172,7 +174,8 @@ WHERE {
               {
                 SELECT DISTINCT ?publisher ?ref WHERE {
                   ?ref a ab:ReferenceWork ;
-                       bf:provisionActivity/bf:agent ?publisher .
+                       bf:provisionActivity ?its .
+                  ?its a bf:Publication ; bf:agent ?publisher .
                 }
               }
               # Only reference works with a page (see references.rq).
@@ -186,7 +189,7 @@ WHERE {
               OPTIONAL {
                 {
                   SELECT ?ref (SAMPLE(?d) AS ?refDate)
-                  WHERE { ?ref bf:provisionActivity/bflc:simpleDate ?d . }
+                  WHERE { ?ref bf:provisionActivity ?pub . ?pub a bf:Publication ; bflc:simpleDate ?d . }
                   GROUP BY ?ref
                 }
               }

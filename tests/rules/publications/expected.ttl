@@ -17,11 +17,27 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix xyz: <http://sparql.xyz/facade-x/data/> .
 
+<http://id.loc.gov/vocabulary/countries/ag>
+  a bf:Place
+    {| sh:sourceRule rule:publication-country |} .
+
+<http://id.loc.gov/vocabulary/countries/cau>
+  a bf:Place
+    {| sh:sourceRule rule:publication-country |} .
+
 <http://id.loc.gov/vocabulary/countries/enk>
   a bf:Place
     {| sh:sourceRule rule:publication-country |} .
 
 <http://id.loc.gov/vocabulary/countries/fr>
+  a bf:Place
+    {| sh:sourceRule rule:publication-country |} .
+
+<http://id.loc.gov/vocabulary/countries/gw>
+  a bf:Place
+    {| sh:sourceRule rule:publication-country |} .
+
+<http://id.loc.gov/vocabulary/countries/ilu>
   a bf:Place
     {| sh:sourceRule rule:publication-country |} .
 
@@ -33,9 +49,112 @@
   a bf:Place
     {| sh:sourceRule rule:publication-country |} .
 
+<http://id.loc.gov/vocabulary/countries/sz>
+  a bf:Place
+    {| sh:sourceRule rule:publication-country |} .
+
 <http://id.loc.gov/vocabulary/countries/wiu>
   a bf:Place
     {| sh:sourceRule rule:publication-country |} .
+
+<work/3GXJDW6J/distribution>
+  bflc:simpleAgent "Jan van Eyck Academie"
+    {| prov:wasDerivedFrom <marc/book/3GXJDW6J/16> |}
+    {| sh:sourceRule rule:distribution-marc |} ;
+  bflc:simplePlace "Maastricht"
+    {| prov:wasDerivedFrom <marc/book/3GXJDW6J/16> |}
+    {| sh:sourceRule rule:publication-place-marc |} ;
+  a bf:Distribution
+    {| sh:sourceRule rule:distribution-marc |} .
+
+<work/3GXJDW6J/publication>
+  bflc:simpleAgent "Kodoji Press"
+    {| prov:wasDerivedFrom <marc/book/3GXJDW6J/15> |}
+    {| sh:sourceRule rule:publisher-name-marc |} ;
+  bflc:simpleDate "2008"
+    {| prov:wasDerivedFrom <marc/book/3GXJDW6J/5> |}
+    {| sh:sourceRule rule:publication-date-008 |} ;
+  bflc:simplePlace "Baden, Switzerland"
+    {| prov:wasDerivedFrom <marc/book/3GXJDW6J/15> |}
+    {| sh:sourceRule rule:publication-place-marc |} ;
+  bf:date "2008"^^xsd:gYear
+    {| sh:sourceRule rule:publication-year |} ;
+  bf:place <http://id.loc.gov/vocabulary/countries/sz>
+    {| prov:wasDerivedFrom <marc/book/3GXJDW6J/5> |}
+    {| sh:sourceRule rule:publication-country |} ;
+  a bf:Publication
+    {| sh:sourceRule rule:publication-marc |} .
+
+<work/3GXJDW6J>
+  bf:provisionActivity <work/3GXJDW6J/distribution>
+    {| prov:wasDerivedFrom <marc/book/3GXJDW6J/16/1> ; prov:wasDerivedFrom <marc/book/3GXJDW6J/16/2> ; prov:wasDerivedFrom <marc/book/3GXJDW6J> |}
+    {| sh:sourceRule rule:distribution-marc |} ;
+  bf:provisionActivity <work/3GXJDW6J/publication>
+    {| prov:wasDerivedFrom <marc/book/3GXJDW6J/15/1> ; prov:wasDerivedFrom <marc/book/3GXJDW6J/15/2> ; prov:wasDerivedFrom <marc/book/3GXJDW6J> |}
+    {| sh:sourceRule rule:publication-marc |} .
+
+<work/3XKK4V6H/distribution>
+  bflc:simpleAgent "DAAD, Büro Berlin"
+    {| prov:wasDerivedFrom <marc/book/3XKK4V6H/15> |}
+    {| sh:sourceRule rule:distribution-marc |} ;
+  a bf:Distribution
+    {| sh:sourceRule rule:distribution-marc |} .
+
+<work/3XKK4V6H/publication>
+  bflc:simpleAgent "Der Künstlerprogramm"
+    {| prov:wasDerivedFrom <marc/book/3XKK4V6H/15> |}
+    {| sh:sourceRule rule:publisher-name-marc |} ;
+  bflc:simpleDate "1979"
+    {| prov:wasDerivedFrom <marc/book/3XKK4V6H/4> |}
+    {| sh:sourceRule rule:publication-date-008 |} ;
+  bflc:simplePlace "Berlin"
+    {| prov:wasDerivedFrom <marc/book/3XKK4V6H/15> |}
+    {| sh:sourceRule rule:publication-place-marc |} ;
+  bf:date "1979"^^xsd:gYear
+    {| sh:sourceRule rule:publication-year |} ;
+  bf:place <http://id.loc.gov/vocabulary/countries/gw>
+    {| prov:wasDerivedFrom <marc/book/3XKK4V6H/4> |}
+    {| sh:sourceRule rule:publication-country |} ;
+  a bf:Publication
+    {| sh:sourceRule rule:publication-marc |} .
+
+<work/3XKK4V6H>
+  bf:provisionActivity <work/3XKK4V6H/distribution>
+    {| prov:wasDerivedFrom <marc/book/3XKK4V6H/15/3> ; prov:wasDerivedFrom <marc/book/3XKK4V6H> |}
+    {| sh:sourceRule rule:distribution-marc |} ;
+  bf:provisionActivity <work/3XKK4V6H/publication>
+    {| prov:wasDerivedFrom <marc/book/3XKK4V6H/15/1> ; prov:wasDerivedFrom <marc/book/3XKK4V6H/15/2> ; prov:wasDerivedFrom <marc/book/3XKK4V6H> |}
+    {| sh:sourceRule rule:publication-marc |} .
+
+<work/5MZS38T4/distribution>
+  bflc:simpleAgent "Book Bus"
+    {| prov:wasDerivedFrom <table/artists-books/3837> |}
+    {| sh:sourceRule rule:distribution-zotero |} ;
+  a bf:Distribution
+    {| sh:sourceRule rule:distribution-zotero |} .
+
+<work/5MZS38T4/publication>
+  bflc:simpleAgent "Kornblee Gallery"
+    {| prov:wasDerivedFrom <table/artists-books/3837> |}
+    {| sh:sourceRule rule:publisher-name-zotero |} ;
+  bflc:simpleDate "1979"
+    {| prov:wasDerivedFrom <table/artists-books/3837> |}
+    {| sh:sourceRule rule:publication-date-zotero |} ;
+  bflc:simplePlace "New York ; Rochester, NY"
+    {| prov:wasDerivedFrom <table/artists-books/3837> |}
+    {| sh:sourceRule rule:publication-place-zotero |} ;
+  bf:date "1979"^^xsd:gYear
+    {| sh:sourceRule rule:publication-year |} ;
+  a bf:Publication
+    {| sh:sourceRule rule:publication-other-edition |} .
+
+<work/5MZS38T4>
+  bf:provisionActivity <work/5MZS38T4/distribution>
+    {| prov:wasDerivedFrom <table/artists-books/3837> |}
+    {| sh:sourceRule rule:distribution-zotero |} ;
+  bf:provisionActivity <work/5MZS38T4/publication>
+    {| prov:wasDerivedFrom <table/artists-books/3837> |}
+    {| sh:sourceRule rule:publication-other-edition |} .
 
 <work/6YWZ5K35/publication>
   bflc:simpleAgent "Tarasque Press"
@@ -58,6 +177,45 @@
 <work/6YWZ5K35>
   bf:provisionActivity <work/6YWZ5K35/publication>
     {| prov:wasDerivedFrom <marc/book/6YWZ5K35/17/1> ; prov:wasDerivedFrom <marc/book/6YWZ5K35/17/2> ; prov:wasDerivedFrom <marc/book/6YWZ5K35> |}
+    {| sh:sourceRule rule:publication-marc |} .
+
+<work/9F6Y5QBP/distribution>
+  bflc:simpleAgent "D.A.P., Distributed Art Publishers"
+    {| prov:wasDerivedFrom <marc/book/9F6Y5QBP/17> |}
+    {| sh:sourceRule rule:distribution-marc |} ;
+  bflc:simpleDate "2012"
+    {| prov:wasDerivedFrom <marc/book/9F6Y5QBP/17> |}
+    {| sh:sourceRule rule:distribution-date |} ;
+  bflc:simplePlace "New York, New York"
+    {| prov:wasDerivedFrom <marc/book/9F6Y5QBP/17> |}
+    {| sh:sourceRule rule:publication-place-marc |} ;
+  a bf:Distribution
+    {| sh:sourceRule rule:distribution-marc |} .
+
+<work/9F6Y5QBP/publication>
+  bflc:simpleAgent "Primary Information"
+    {| prov:wasDerivedFrom <marc/book/9F6Y5QBP/16> |}
+    {| sh:sourceRule rule:publisher-name-marc |} ;
+  bflc:simpleDate "2012"
+    {| prov:wasDerivedFrom <marc/book/9F6Y5QBP/5> |}
+    {| sh:sourceRule rule:publication-date-008 |} ;
+  bflc:simplePlace "New York, New York"
+    {| prov:wasDerivedFrom <marc/book/9F6Y5QBP/16> |}
+    {| sh:sourceRule rule:publication-place-marc |} ;
+  bf:date "2012"^^xsd:gYear
+    {| sh:sourceRule rule:publication-year |} ;
+  bf:place <http://id.loc.gov/vocabulary/countries/nyu>
+    {| prov:wasDerivedFrom <marc/book/9F6Y5QBP/5> |}
+    {| sh:sourceRule rule:publication-country |} ;
+  a bf:Publication
+    {| sh:sourceRule rule:publication-marc |} .
+
+<work/9F6Y5QBP>
+  bf:provisionActivity <work/9F6Y5QBP/distribution>
+    {| prov:wasDerivedFrom <marc/book/9F6Y5QBP/17/1> ; prov:wasDerivedFrom <marc/book/9F6Y5QBP/17/2> ; prov:wasDerivedFrom <marc/book/9F6Y5QBP> |}
+    {| sh:sourceRule rule:distribution-marc |} ;
+  bf:provisionActivity <work/9F6Y5QBP/publication>
+    {| prov:wasDerivedFrom <marc/book/9F6Y5QBP/16/1> ; prov:wasDerivedFrom <marc/book/9F6Y5QBP/16/2> ; prov:wasDerivedFrom <marc/book/9F6Y5QBP> |}
     {| sh:sourceRule rule:publication-marc |} .
 
 <work/9PPNQYXC/publication>
@@ -95,6 +253,52 @@
     {| prov:wasDerivedFrom <marc/reference/23XXDBF4/17/1> ; prov:wasDerivedFrom <marc/reference/23XXDBF4/17/2> ; prov:wasDerivedFrom <marc/reference/23XXDBF4> |}
     {| sh:sourceRule rule:publication-marc |} .
 
+<work/65AK6JBW/distribution/2>
+  bflc:simpleAgent "American Federation of Arts"
+    {| prov:wasDerivedFrom <marc/book/65AK6JBW/16> |}
+    {| sh:sourceRule rule:distribution-marc |} ;
+  bflc:simpleDate "1998"
+    {| prov:wasDerivedFrom <marc/book/65AK6JBW/16> |}
+    {| sh:sourceRule rule:distribution-date |} ;
+  a bf:Distribution
+    {| sh:sourceRule rule:distribution-marc |} .
+
+<work/65AK6JBW/distribution>
+  bflc:simpleAgent "Distributed Art Publishers"
+    {| prov:wasDerivedFrom <marc/book/65AK6JBW/16> |}
+    {| sh:sourceRule rule:distribution-marc |} ;
+  bflc:simpleDate "1998"
+    {| prov:wasDerivedFrom <marc/book/65AK6JBW/16> |}
+    {| sh:sourceRule rule:distribution-date |} ;
+  bflc:simplePlace "New York"
+    {| prov:wasDerivedFrom <marc/book/65AK6JBW/16> |}
+    {| sh:sourceRule rule:publication-place-marc |} ;
+  a bf:Distribution
+    {| sh:sourceRule rule:distribution-marc |} .
+
+<work/65AK6JBW/publication>
+  bflc:simpleDate "1998"
+    {| prov:wasDerivedFrom <marc/book/65AK6JBW/4> |}
+    {| sh:sourceRule rule:publication-date-008 |} ;
+  bf:date "1998"^^xsd:gYear
+    {| sh:sourceRule rule:publication-year |} ;
+  bf:place <http://id.loc.gov/vocabulary/countries/nyu>
+    {| prov:wasDerivedFrom <marc/book/65AK6JBW/4> |}
+    {| sh:sourceRule rule:publication-country |} ;
+  a bf:Publication
+    {| sh:sourceRule rule:publication-marc |} .
+
+<work/65AK6JBW>
+  bf:provisionActivity <work/65AK6JBW/distribution/2>
+    {| prov:wasDerivedFrom <marc/book/65AK6JBW/16/3> ; prov:wasDerivedFrom <marc/book/65AK6JBW> |}
+    {| sh:sourceRule rule:distribution-marc |} ;
+  bf:provisionActivity <work/65AK6JBW/distribution>
+    {| prov:wasDerivedFrom <marc/book/65AK6JBW/16/1> ; prov:wasDerivedFrom <marc/book/65AK6JBW/16/2> ; prov:wasDerivedFrom <marc/book/65AK6JBW> |}
+    {| sh:sourceRule rule:distribution-marc |} ;
+  bf:provisionActivity <work/65AK6JBW/publication>
+    {| prov:wasDerivedFrom <marc/book/65AK6JBW> |}
+    {| sh:sourceRule rule:publication-marc |} .
+
 <work/69DDF8IF/publication>
   bflc:simpleDate "2014"
     {| prov:wasDerivedFrom <table/artists-books/5656> |}
@@ -111,6 +315,36 @@
   bf:provisionActivity <work/69DDF8IF/publication>
     {| prov:wasDerivedFrom <table/artists-books/5656> |}
     {| sh:sourceRule rule:publication-other-edition |} .
+
+<work/DYQH4HL7/distribution>
+  bflc:simpleAgent "Light Impressions"
+    {| prov:wasDerivedFrom <table/artists-books/4078> |}
+    {| sh:sourceRule rule:distribution-zotero |} ;
+  a bf:Distribution
+    {| sh:sourceRule rule:distribution-zotero |} .
+
+<work/DYQH4HL7/publication>
+  bflc:simpleAgent "Humpy Press"
+    {| prov:wasDerivedFrom <table/artists-books/4078> |}
+    {| sh:sourceRule rule:publisher-name-zotero |} ;
+  bflc:simpleDate "1972"
+    {| prov:wasDerivedFrom <table/artists-books/4078> |}
+    {| sh:sourceRule rule:publication-date-zotero |} ;
+  bflc:simplePlace "Rochester, NY"
+    {| prov:wasDerivedFrom <table/artists-books/4078> |}
+    {| sh:sourceRule rule:publication-place-zotero |} ;
+  bf:date "1972"^^xsd:gYear
+    {| sh:sourceRule rule:publication-year |} ;
+  a bf:Publication
+    {| sh:sourceRule rule:publication-zotero |} .
+
+<work/DYQH4HL7>
+  bf:provisionActivity <work/DYQH4HL7/distribution>
+    {| prov:wasDerivedFrom <table/artists-books/4078> |}
+    {| sh:sourceRule rule:distribution-zotero |} ;
+  bf:provisionActivity <work/DYQH4HL7/publication>
+    {| prov:wasDerivedFrom <table/artists-books/4078> |}
+    {| sh:sourceRule rule:publication-zotero |} .
 
 <work/E8XCM6LH/publication>
   bflc:simpleAgent "Adrien Maeght"
@@ -132,6 +366,111 @@
     {| prov:wasDerivedFrom <table/artists-books/3768> |}
     {| sh:sourceRule rule:publication-other-edition |} .
 
+<work/ESSDX4JS/distribution>
+  bflc:simpleAgent "D.A.P."
+    {| prov:wasDerivedFrom <marc/book/ESSDX4JS/14> |}
+    {| sh:sourceRule rule:distribution-marc |} ;
+  bflc:simplePlace "New York, N.Y."
+    {| prov:wasDerivedFrom <marc/book/ESSDX4JS/14> |}
+    {| sh:sourceRule rule:publication-place-marc |} ;
+  a bf:Distribution
+    {| sh:sourceRule rule:distribution-marc |} .
+
+<work/ESSDX4JS/publication>
+  bflc:simpleAgent "La Marca Editora"
+    {| prov:wasDerivedFrom <marc/book/ESSDX4JS/14> |}
+    {| sh:sourceRule rule:publisher-name-marc |} ;
+  bflc:simpleDate "2004"
+    {| prov:wasDerivedFrom <marc/book/ESSDX4JS/5> |}
+    {| sh:sourceRule rule:publication-date-008 |} ;
+  bflc:simplePlace "Buenos Aires, Argentina"
+    {| prov:wasDerivedFrom <marc/book/ESSDX4JS/14> |}
+    {| sh:sourceRule rule:publication-place-marc |} ;
+  bf:date "2004"^^xsd:gYear
+    {| sh:sourceRule rule:publication-year |} ;
+  bf:place <http://id.loc.gov/vocabulary/countries/ag>
+    {| prov:wasDerivedFrom <marc/book/ESSDX4JS/5> |}
+    {| sh:sourceRule rule:publication-country |} ;
+  a bf:Publication
+    {| sh:sourceRule rule:publication-marc |} .
+
+<work/ESSDX4JS>
+  bf:provisionActivity <work/ESSDX4JS/distribution>
+    {| prov:wasDerivedFrom <marc/book/ESSDX4JS/14/3> ; prov:wasDerivedFrom <marc/book/ESSDX4JS/14/4> ; prov:wasDerivedFrom <marc/book/ESSDX4JS> |}
+    {| sh:sourceRule rule:distribution-marc |} ;
+  bf:provisionActivity <work/ESSDX4JS/publication>
+    {| prov:wasDerivedFrom <marc/book/ESSDX4JS/14/1> ; prov:wasDerivedFrom <marc/book/ESSDX4JS/14/2> ; prov:wasDerivedFrom <marc/book/ESSDX4JS> |}
+    {| sh:sourceRule rule:publication-marc |} .
+
+<work/FR6ZX92N/distribution>
+  bflc:simpleAgent "Harry N. Abrams"
+    {| prov:wasDerivedFrom <marc/reference/FR6ZX92N/17> |}
+    {| sh:sourceRule rule:distribution-marc |} ;
+  bflc:simpleDate "1994"
+    {| prov:wasDerivedFrom <marc/reference/FR6ZX92N/17> |}
+    {| sh:sourceRule rule:distribution-date |} ;
+  a bf:Distribution
+    {| sh:sourceRule rule:distribution-marc |} .
+
+<work/FR6ZX92N/publication>
+  bflc:simpleAgent "Museum of Modern Art"
+    {| prov:wasDerivedFrom <table/reference-works/12> |}
+    {| sh:sourceRule rule:publisher-name-zotero |} ;
+  bflc:simpleDate "1994"
+    {| prov:wasDerivedFrom <marc/reference/FR6ZX92N/4> |}
+    {| sh:sourceRule rule:publication-date-008 |} ;
+  bflc:simplePlace "New York"
+    {| prov:wasDerivedFrom <table/reference-works/12> |}
+    {| sh:sourceRule rule:publication-place-zotero |} ;
+  bf:date "1994"^^xsd:gYear
+    {| sh:sourceRule rule:publication-year |} ;
+  bf:place <http://id.loc.gov/vocabulary/countries/nyu>
+    {| prov:wasDerivedFrom <marc/reference/FR6ZX92N/4> |}
+    {| sh:sourceRule rule:publication-country |} ;
+  a bf:Publication
+    {| sh:sourceRule rule:publication-marc |} .
+
+<work/FR6ZX92N>
+  bf:provisionActivity <work/FR6ZX92N/distribution>
+    {| prov:wasDerivedFrom <marc/reference/FR6ZX92N/17> ; prov:wasDerivedFrom <marc/reference/FR6ZX92N> |}
+    {| sh:sourceRule rule:distribution-marc |} ;
+  bf:provisionActivity <work/FR6ZX92N/publication>
+    {| prov:wasDerivedFrom <marc/reference/FR6ZX92N> |}
+    {| sh:sourceRule rule:publication-marc |} .
+
+<work/FW7FC4RZ/distribution>
+  bflc:simpleAgent "Artists Books Distribution Co., Inc."
+    {| prov:wasDerivedFrom <marc/book/FW7FC4RZ/17> |}
+    {| sh:sourceRule rule:distribution-marc |} ;
+  a bf:Distribution
+    {| sh:sourceRule rule:distribution-marc |} .
+
+<work/FW7FC4RZ/publication>
+  bflc:simpleAgent "Éditions des Massons"
+    {| prov:wasDerivedFrom <marc/book/FW7FC4RZ/17> |}
+    {| sh:sourceRule rule:publisher-name-marc |} ;
+  bflc:simpleDate "1974"
+    {| prov:wasDerivedFrom <marc/book/FW7FC4RZ/4> |}
+    {| sh:sourceRule rule:publication-date-008 |} ;
+  bflc:simplePlace "Lausanne"
+    {| prov:wasDerivedFrom <marc/book/FW7FC4RZ/17> |}
+    {| sh:sourceRule rule:publication-place-marc |} ;
+  bf:date "1974"^^xsd:gYear
+    {| sh:sourceRule rule:publication-year |} ;
+  bf:place <http://id.loc.gov/vocabulary/countries/sz>
+    {| prov:wasDerivedFrom <marc/book/FW7FC4RZ/4> |}
+    {| sh:sourceRule rule:publication-country |} ;
+  a bf:Publication
+    {| sh:sourceRule rule:publication-marc |} .
+
+<work/FW7FC4RZ>
+  bf:provisionActivity <work/FW7FC4RZ/distribution>
+    {| prov:wasDerivedFrom <marc/book/FW7FC4RZ/17> ; prov:wasDerivedFrom <marc/book/FW7FC4RZ> |}
+    {| sh:sourceRule rule:distribution-marc |} ;
+  bf:provisionActivity <work/FW7FC4RZ/publication>
+    {| prov:wasDerivedFrom <marc/book/FW7FC4RZ/17/1> ; prov:wasDerivedFrom <marc/book/FW7FC4RZ/17/2> ; prov:wasDerivedFrom <marc/book/FW7FC4RZ> |}
+    {| sh:sourceRule rule:publication-marc |} .
+
 <work/H2KM6DYY/publication>
   bflc:simpleAgent "Future Akins"
     {| prov:wasDerivedFrom <table/artists-books/5677> |}
@@ -148,6 +487,240 @@
   bf:provisionActivity <work/H2KM6DYY/publication>
     {| prov:wasDerivedFrom <table/artists-books/5677> |}
     {| sh:sourceRule rule:publication-zotero |} .
+
+<work/I6EBR9D8/distribution>
+  bflc:simpleAgent "D.A.P./Distributed Art Publishers."
+    {| prov:wasDerivedFrom <marc/book/I6EBR9D8/15> |}
+    {| sh:sourceRule rule:distribution-marc |} ;
+  bflc:simplePlace "New York, NY"
+    {| prov:wasDerivedFrom <marc/book/I6EBR9D8/15> |}
+    {| sh:sourceRule rule:publication-place-marc |} ;
+  a bf:Distribution
+    {| sh:sourceRule rule:distribution-marc |} .
+
+<work/I6EBR9D8/publication>
+  bflc:simpleAgent "JRP/Ringer"
+    {| prov:wasDerivedFrom <marc/book/I6EBR9D8/14> |}
+    {| sh:sourceRule rule:publisher-name-marc |} ;
+  bflc:simpleDate "2009"
+    {| prov:wasDerivedFrom <marc/book/I6EBR9D8/5> |}
+    {| sh:sourceRule rule:publication-date-008 |} ;
+  bflc:simplePlace "Zurich"
+    {| prov:wasDerivedFrom <marc/book/I6EBR9D8/14> |}
+    {| sh:sourceRule rule:publication-place-marc |} ;
+  bf:date "2009"^^xsd:gYear
+    {| sh:sourceRule rule:publication-year |} ;
+  bf:place <http://id.loc.gov/vocabulary/countries/sz>
+    {| prov:wasDerivedFrom <marc/book/I6EBR9D8/5> |}
+    {| sh:sourceRule rule:publication-country |} ;
+  a bf:Publication
+    {| sh:sourceRule rule:publication-marc |} .
+
+<work/I6EBR9D8>
+  bf:provisionActivity <work/I6EBR9D8/distribution>
+    {| prov:wasDerivedFrom <marc/book/I6EBR9D8/15/1> ; prov:wasDerivedFrom <marc/book/I6EBR9D8/15/2> ; prov:wasDerivedFrom <marc/book/I6EBR9D8> |}
+    {| sh:sourceRule rule:distribution-marc |} ;
+  bf:provisionActivity <work/I6EBR9D8/publication>
+    {| prov:wasDerivedFrom <marc/book/I6EBR9D8/14/1> ; prov:wasDerivedFrom <marc/book/I6EBR9D8/14/2> ; prov:wasDerivedFrom <marc/book/I6EBR9D8> |}
+    {| sh:sourceRule rule:publication-marc |} .
+
+<work/I72RBA6P/publication>
+  bflc:simpleAgent "Association pour la diffusion de l'art contemporain"
+    {| prov:wasDerivedFrom <marc/book/I72RBA6P/13> |}
+    {| sh:sourceRule rule:publisher-name-marc |} ;
+  bflc:simpleDate "1988"
+    {| prov:wasDerivedFrom <marc/book/I72RBA6P/4> |}
+    {| sh:sourceRule rule:publication-date-008 |} ;
+  bflc:simplePlace "Dijon"
+    {| prov:wasDerivedFrom <marc/book/I72RBA6P/13> |}
+    {| sh:sourceRule rule:publication-place-marc |} ;
+  bf:date "1988"^^xsd:gYear
+    {| sh:sourceRule rule:publication-year |} ;
+  bf:place <http://id.loc.gov/vocabulary/countries/fr>
+    {| prov:wasDerivedFrom <marc/book/I72RBA6P/4> |}
+    {| sh:sourceRule rule:publication-country |} ;
+  a bf:Publication
+    {| sh:sourceRule rule:publication-marc |} .
+
+<work/I72RBA6P>
+  bf:provisionActivity <work/I72RBA6P/publication>
+    {| prov:wasDerivedFrom <marc/book/I72RBA6P/13/1> ; prov:wasDerivedFrom <marc/book/I72RBA6P/13/2> ; prov:wasDerivedFrom <marc/book/I72RBA6P> |}
+    {| sh:sourceRule rule:publication-marc |} .
+
+<work/J3PGLNEL/distribution>
+  bflc:simpleAgent "Wittenborn"
+    {| prov:wasDerivedFrom <marc/book/J3PGLNEL/13> |}
+    {| sh:sourceRule rule:distribution-marc |} ;
+  bflc:simplePlace "New York"
+    {| prov:wasDerivedFrom <marc/book/J3PGLNEL/13> |}
+    {| sh:sourceRule rule:publication-place-marc |} ;
+  a bf:Distribution
+    {| sh:sourceRule rule:distribution-marc |} .
+
+<work/J3PGLNEL/publication>
+  bflc:simpleDate "1972"
+    {| prov:wasDerivedFrom <marc/book/J3PGLNEL/4> |}
+    {| sh:sourceRule rule:publication-date-008 |} ;
+  bf:date "1972"^^xsd:gYear
+    {| sh:sourceRule rule:publication-year |} ;
+  bf:place <http://id.loc.gov/vocabulary/countries/nyu>
+    {| prov:wasDerivedFrom <marc/book/J3PGLNEL/4> |}
+    {| sh:sourceRule rule:publication-country |} ;
+  a bf:Publication
+    {| sh:sourceRule rule:publication-marc |} .
+
+<work/J3PGLNEL>
+  bf:provisionActivity <work/J3PGLNEL/distribution>
+    {| prov:wasDerivedFrom <marc/book/J3PGLNEL/13/1> ; prov:wasDerivedFrom <marc/book/J3PGLNEL/13/2> ; prov:wasDerivedFrom <marc/book/J3PGLNEL> |}
+    {| sh:sourceRule rule:distribution-marc |} ;
+  bf:provisionActivity <work/J3PGLNEL/publication>
+    {| prov:wasDerivedFrom <marc/book/J3PGLNEL> |}
+    {| sh:sourceRule rule:publication-marc |} .
+
+<work/JCQCDTEB/distribution>
+  bflc:simpleAgent "D.A.P., Distributed Art Publishers"
+    {| prov:wasDerivedFrom <marc/book/JCQCDTEB/18> |}
+    {| sh:sourceRule rule:distribution-marc |} ;
+  bflc:simplePlace "New York, N.Y."
+    {| prov:wasDerivedFrom <marc/book/JCQCDTEB/18> |}
+    {| sh:sourceRule rule:publication-place-marc |} ;
+  a bf:Distribution
+    {| sh:sourceRule rule:distribution-marc |} .
+
+<work/JCQCDTEB/publication>
+  bflc:simpleAgent "Hatje Cantz"
+    {| prov:wasDerivedFrom <marc/book/JCQCDTEB/18> |}
+    {| sh:sourceRule rule:publisher-name-marc |} ;
+  bflc:simpleDate "2002"
+    {| prov:wasDerivedFrom <marc/book/JCQCDTEB/4> |}
+    {| sh:sourceRule rule:publication-date-008 |} ;
+  bflc:simplePlace "Ostfildern-Ruit"
+    {| prov:wasDerivedFrom <marc/book/JCQCDTEB/18> |}
+    {| sh:sourceRule rule:publication-place-marc |} ;
+  bf:date "2002"^^xsd:gYear
+    {| sh:sourceRule rule:publication-year |} ;
+  bf:place <http://id.loc.gov/vocabulary/countries/gw>
+    {| prov:wasDerivedFrom <marc/book/JCQCDTEB/4> |}
+    {| sh:sourceRule rule:publication-country |} ;
+  a bf:Publication
+    {| sh:sourceRule rule:publication-marc |} .
+
+<work/JCQCDTEB>
+  bf:provisionActivity <work/JCQCDTEB/distribution>
+    {| prov:wasDerivedFrom <marc/book/JCQCDTEB/18/3> ; prov:wasDerivedFrom <marc/book/JCQCDTEB/18/4> ; prov:wasDerivedFrom <marc/book/JCQCDTEB> |}
+    {| sh:sourceRule rule:distribution-marc |} ;
+  bf:provisionActivity <work/JCQCDTEB/publication>
+    {| prov:wasDerivedFrom <marc/book/JCQCDTEB/18/1> ; prov:wasDerivedFrom <marc/book/JCQCDTEB/18/2> ; prov:wasDerivedFrom <marc/book/JCQCDTEB> |}
+    {| sh:sourceRule rule:publication-marc |} .
+
+<work/KTYGFT5K/distribution>
+  bflc:simpleAgent "Wittenborn Art Books"
+    {| prov:wasDerivedFrom <table/artists-books/4595> |}
+    {| sh:sourceRule rule:distribution-zotero |} ;
+  a bf:Distribution
+    {| sh:sourceRule rule:distribution-zotero |} .
+
+<work/KTYGFT5K/publication>
+  bflc:simpleAgent "Collation Center"
+    {| prov:wasDerivedFrom <table/artists-books/4595> |}
+    {| sh:sourceRule rule:publisher-name-zotero |} ;
+  bflc:simpleDate "1977"
+    {| prov:wasDerivedFrom <table/artists-books/4595> |}
+    {| sh:sourceRule rule:publication-date-zotero |} ;
+  bflc:simplePlace "New York"
+    {| prov:wasDerivedFrom <table/artists-books/4595> |}
+    {| sh:sourceRule rule:publication-place-zotero |} ;
+  bf:date "1977"^^xsd:gYear
+    {| sh:sourceRule rule:publication-year |} ;
+  a bf:Publication
+    {| sh:sourceRule rule:publication-other-edition |} .
+
+<work/KTYGFT5K>
+  bf:provisionActivity <work/KTYGFT5K/distribution>
+    {| prov:wasDerivedFrom <table/artists-books/4595> |}
+    {| sh:sourceRule rule:distribution-zotero |} ;
+  bf:provisionActivity <work/KTYGFT5K/publication>
+    {| prov:wasDerivedFrom <table/artists-books/4595> |}
+    {| sh:sourceRule rule:publication-other-edition |} .
+
+<work/L5E9I4UG/distribution>
+  bflc:simpleAgent "Le Minotaure"
+    {| prov:wasDerivedFrom <marc/book/L5E9I4UG/14> |}
+    {| sh:sourceRule rule:distribution-marc |} ;
+  bflc:simplePlace "Paris"
+    {| prov:wasDerivedFrom <marc/book/L5E9I4UG/14> |}
+    {| sh:sourceRule rule:publication-place-marc |} ;
+  a bf:Distribution
+    {| sh:sourceRule rule:distribution-marc |} .
+
+<work/L5E9I4UG/publication>
+  bflc:simpleDate "1963"
+    {| prov:wasDerivedFrom <marc/book/L5E9I4UG/4> |}
+    {| sh:sourceRule rule:publication-date-008 |} ;
+  bf:date "1963"^^xsd:gYear
+    {| sh:sourceRule rule:publication-year |} ;
+  bf:place <http://id.loc.gov/vocabulary/countries/fr>
+    {| prov:wasDerivedFrom <marc/book/L5E9I4UG/4> |}
+    {| sh:sourceRule rule:publication-country |} ;
+  a bf:Publication
+    {| sh:sourceRule rule:publication-marc |} .
+
+<work/L5E9I4UG>
+  bf:provisionActivity <work/L5E9I4UG/distribution>
+    {| prov:wasDerivedFrom <marc/book/L5E9I4UG/14/1> ; prov:wasDerivedFrom <marc/book/L5E9I4UG/14/2> ; prov:wasDerivedFrom <marc/book/L5E9I4UG> |}
+    {| sh:sourceRule rule:distribution-marc |} ;
+  bf:provisionActivity <work/L5E9I4UG/publication>
+    {| prov:wasDerivedFrom <marc/book/L5E9I4UG> |}
+    {| sh:sourceRule rule:publication-marc |} .
+
+<work/LJRAQL55/distribution/2>
+  bflc:simpleAgent "Thames and Hudson"
+    {| prov:wasDerivedFrom <marc/book/LJRAQL55/16> |}
+    {| sh:sourceRule rule:distribution-marc |} ;
+  bflc:simplePlace "London"
+    {| prov:wasDerivedFrom <marc/book/LJRAQL55/16> |}
+    {| sh:sourceRule rule:publication-place-marc |} ;
+  a bf:Distribution
+    {| sh:sourceRule rule:distribution-marc |} .
+
+<work/LJRAQL55/distribution>
+  bflc:simpleAgent "D.A.P."
+    {| prov:wasDerivedFrom <marc/book/LJRAQL55/15> |}
+    {| sh:sourceRule rule:distribution-marc |} ;
+  bflc:simplePlace "New York City"
+    {| prov:wasDerivedFrom <marc/book/LJRAQL55/15> |}
+    {| sh:sourceRule rule:publication-place-marc |} ;
+  a bf:Distribution
+    {| sh:sourceRule rule:distribution-marc |} .
+
+<work/LJRAQL55/publication>
+  bflc:simpleAgent "Edition Patrick Frey"
+    {| prov:wasDerivedFrom <marc/book/LJRAQL55/14> |}
+    {| sh:sourceRule rule:publisher-name-marc |} ;
+  bflc:simpleDate "1999"
+    {| prov:wasDerivedFrom <marc/book/LJRAQL55/4> |}
+    {| sh:sourceRule rule:publication-date-008 |} ;
+  bflc:simplePlace "Zurich, Switzerland"
+    {| prov:wasDerivedFrom <marc/book/LJRAQL55/14> |}
+    {| sh:sourceRule rule:publication-place-marc |} ;
+  bf:date "1999"^^xsd:gYear
+    {| sh:sourceRule rule:publication-year |} ;
+  bf:place <http://id.loc.gov/vocabulary/countries/sz>
+    {| prov:wasDerivedFrom <marc/book/LJRAQL55/4> |}
+    {| sh:sourceRule rule:publication-country |} ;
+  a bf:Publication
+    {| sh:sourceRule rule:publication-marc |} .
+
+<work/LJRAQL55>
+  bf:provisionActivity <work/LJRAQL55/distribution/2>
+    {| prov:wasDerivedFrom <marc/book/LJRAQL55/16/1> ; prov:wasDerivedFrom <marc/book/LJRAQL55/16/2> ; prov:wasDerivedFrom <marc/book/LJRAQL55> |}
+    {| sh:sourceRule rule:distribution-marc |} ;
+  bf:provisionActivity <work/LJRAQL55/distribution>
+    {| prov:wasDerivedFrom <marc/book/LJRAQL55/15/1> ; prov:wasDerivedFrom <marc/book/LJRAQL55/15/2> ; prov:wasDerivedFrom <marc/book/LJRAQL55> |}
+    {| sh:sourceRule rule:distribution-marc |} ;
+  bf:provisionActivity <work/LJRAQL55/publication>
+    {| prov:wasDerivedFrom <marc/book/LJRAQL55/14/1> ; prov:wasDerivedFrom <marc/book/LJRAQL55/14/2> ; prov:wasDerivedFrom <marc/book/LJRAQL55> |}
+    {| sh:sourceRule rule:publication-marc |} .
 
 <work/MADEUP00/publication>
   bflc:simpleAgent "Book Press"
@@ -185,6 +758,16 @@
   bf:provisionActivity <work/MADEUP01/publication>
     {| prov:wasDerivedFrom <table/artists-books/900001> |}
     {| sh:sourceRule rule:publication-zotero |} .
+
+<work/MADEUP03/distribution>
+  bflc:simpleAgent "A"
+    {| prov:wasDerivedFrom <marc/book/MADEUP03/2> |}
+    {| sh:sourceRule rule:distribution-marc |} ;
+  bflc:simpleDate "1960"
+    {| prov:wasDerivedFrom <marc/book/MADEUP03/2> |}
+    {| sh:sourceRule rule:distribution-date |} ;
+  a bf:Distribution
+    {| sh:sourceRule rule:distribution-marc |} .
 
 <work/MADEUP03/publication/2>
   bflc:simpleDate "1992"
@@ -226,6 +809,9 @@
     {| sh:sourceRule rule:publication-marc |} .
 
 <work/MADEUP03>
+  bf:provisionActivity <work/MADEUP03/distribution>
+    {| prov:wasDerivedFrom <marc/book/MADEUP03/2/1> ; prov:wasDerivedFrom <marc/book/MADEUP03> |}
+    {| sh:sourceRule rule:distribution-marc |} ;
   bf:provisionActivity <work/MADEUP03/publication/2>
     {| prov:wasDerivedFrom <marc/book/MADEUP03/3/5> ; prov:wasDerivedFrom <marc/book/MADEUP03/3/6> ; prov:wasDerivedFrom <marc/book/MADEUP03> |}
     {| sh:sourceRule rule:publication-marc |} ;
@@ -476,6 +1062,16 @@
     {| prov:wasDerivedFrom <table/artists-books/900019> |}
     {| sh:sourceRule rule:publication-other-edition |} .
 
+<work/MADEUP20/distribution>
+  bflc:simpleAgent "A"
+    {| prov:wasDerivedFrom <marc/book/MADEUP20/3> |}
+    {| sh:sourceRule rule:distribution-marc |} ;
+  bflc:simplePlace "Lyon"
+    {| prov:wasDerivedFrom <marc/book/MADEUP20/3> |}
+    {| sh:sourceRule rule:publication-place-marc |} ;
+  a bf:Distribution
+    {| sh:sourceRule rule:distribution-marc |} .
+
 <work/MADEUP20/publication>
   bflc:simpleAgent "Smith Co."
     {| prov:wasDerivedFrom <marc/book/MADEUP20/2> |}
@@ -495,6 +1091,9 @@
     {| sh:sourceRule rule:publication-marc |} .
 
 <work/MADEUP20>
+  bf:provisionActivity <work/MADEUP20/distribution>
+    {| prov:wasDerivedFrom <marc/book/MADEUP20/3/1> ; prov:wasDerivedFrom <marc/book/MADEUP20/3/2> ; prov:wasDerivedFrom <marc/book/MADEUP20> |}
+    {| sh:sourceRule rule:distribution-marc |} ;
   bf:provisionActivity <work/MADEUP20/publication>
     {| prov:wasDerivedFrom <marc/book/MADEUP20/2/1> ; prov:wasDerivedFrom <marc/book/MADEUP20/2/2> ; prov:wasDerivedFrom <marc/book/MADEUP20> |}
     {| sh:sourceRule rule:publication-marc |} .
@@ -601,20 +1200,553 @@
     {| prov:wasDerivedFrom <table/artists-books/900024> |}
     {| sh:sourceRule rule:publication-zotero |} .
 
-<work/REW7278Y/publication/2>
-  bflc:simpleAgent "distributed by Light Impressions Corp., by Light Impressions"
-    {| prov:wasDerivedFrom <marc/book/REW7278Y/16> |}
-    {| sh:sourceRule rule:publisher-name-marc |} ;
-  bflc:simpleDate "1976"
-    {| prov:wasDerivedFrom <marc/book/REW7278Y/4> |}
-    {| sh:sourceRule rule:publication-date-008 |} ;
-  bflc:simplePlace "Rochester, N.Y."
-    {| prov:wasDerivedFrom <marc/book/REW7278Y/16> |}
+<work/MADEUP25/distribution>
+  bflc:simpleAgent "Two"
+    {| prov:wasDerivedFrom <marc/book/MADEUP25/1> |}
+    {| sh:sourceRule rule:distribution-marc |} ;
+  bflc:simplePlace "Paris; Lyon"
+    {| prov:wasDerivedFrom <marc/book/MADEUP25/1> |}
     {| sh:sourceRule rule:publication-place-marc |} ;
-  bf:date "1976"^^xsd:gYear
+  a bf:Distribution
+    {| sh:sourceRule rule:distribution-marc |} .
+
+<work/MADEUP25/publication/2>
+  bflc:simpleAgent "Three"
+    {| prov:wasDerivedFrom <marc/book/MADEUP25/1> |}
+    {| sh:sourceRule rule:publisher-name-marc |} ;
+  bflc:simplePlace "Rome"
+    {| prov:wasDerivedFrom <marc/book/MADEUP25/1> |}
+    {| sh:sourceRule rule:publication-place-marc |} ;
+  a bf:Publication
+    {| sh:sourceRule rule:publication-marc |} .
+
+<work/MADEUP25/publication>
+  bflc:simpleAgent "One"
+    {| prov:wasDerivedFrom <marc/book/MADEUP25/1> |}
+    {| sh:sourceRule rule:publisher-name-marc |} ;
+  bflc:simplePlace "London"
+    {| prov:wasDerivedFrom <marc/book/MADEUP25/1> |}
+    {| sh:sourceRule rule:publication-place-marc |} ;
+  a bf:Publication
+    {| sh:sourceRule rule:publication-marc |} .
+
+<work/MADEUP25>
+  bf:provisionActivity <work/MADEUP25/distribution>
+    {| prov:wasDerivedFrom <marc/book/MADEUP25/1/3> ; prov:wasDerivedFrom <marc/book/MADEUP25/1/4> ; prov:wasDerivedFrom <marc/book/MADEUP25/1/5> ; prov:wasDerivedFrom <marc/book/MADEUP25> |}
+    {| sh:sourceRule rule:distribution-marc |} ;
+  bf:provisionActivity <work/MADEUP25/publication/2>
+    {| prov:wasDerivedFrom <marc/book/MADEUP25/1/6> ; prov:wasDerivedFrom <marc/book/MADEUP25/1/7> ; prov:wasDerivedFrom <marc/book/MADEUP25> |}
+    {| sh:sourceRule rule:publication-marc |} ;
+  bf:provisionActivity <work/MADEUP25/publication>
+    {| prov:wasDerivedFrom <marc/book/MADEUP25/1/1> ; prov:wasDerivedFrom <marc/book/MADEUP25/1/2> ; prov:wasDerivedFrom <marc/book/MADEUP25> |}
+    {| sh:sourceRule rule:publication-marc |} .
+
+<work/MADEUP26/distribution>
+  bflc:simpleAgent "One"
+    {| prov:wasDerivedFrom <marc/book/MADEUP26/1> |}
+    {| sh:sourceRule rule:distribution-marc |} ;
+  bflc:simplePlace "London"
+    {| prov:wasDerivedFrom <marc/book/MADEUP26/1> |}
+    {| sh:sourceRule rule:publication-place-marc |} ;
+  a bf:Distribution
+    {| sh:sourceRule rule:distribution-marc |} .
+
+<work/MADEUP26/publication>
+  bflc:simpleAgent "Two"
+    {| prov:wasDerivedFrom <marc/book/MADEUP26/2> |}
+    {| sh:sourceRule rule:publisher-name-marc |} ;
+  bflc:simpleDate "1990"
+    {| prov:wasDerivedFrom <marc/book/MADEUP26/2> |}
+    {| sh:sourceRule rule:publication-date-imprint |} ;
+  bflc:simplePlace "Paris"
+    {| prov:wasDerivedFrom <marc/book/MADEUP26/2> |}
+    {| sh:sourceRule rule:publication-place-marc |} ;
+  bf:date "1990"^^xsd:gYear
     {| sh:sourceRule rule:publication-year |} ;
   a bf:Publication
     {| sh:sourceRule rule:publication-marc |} .
+
+<work/MADEUP26>
+  bf:provisionActivity <work/MADEUP26/distribution>
+    {| prov:wasDerivedFrom <marc/book/MADEUP26/1/1> ; prov:wasDerivedFrom <marc/book/MADEUP26/1/2> ; prov:wasDerivedFrom <marc/book/MADEUP26> |}
+    {| sh:sourceRule rule:distribution-marc |} ;
+  bf:provisionActivity <work/MADEUP26/publication>
+    {| prov:wasDerivedFrom <marc/book/MADEUP26/2/1> ; prov:wasDerivedFrom <marc/book/MADEUP26/2/2> ; prov:wasDerivedFrom <marc/book/MADEUP26> |}
+    {| sh:sourceRule rule:publication-marc |} .
+
+<work/MADEUP27/distribution>
+  bflc:simpleAgent "Two"
+    {| prov:wasDerivedFrom <marc/book/MADEUP27/4> |}
+    {| sh:sourceRule rule:distribution-marc |} ;
+  bflc:simpleDate "1982"
+    {| prov:wasDerivedFrom <marc/book/MADEUP27/4> |}
+    {| sh:sourceRule rule:distribution-date |} ;
+  bflc:simplePlace "Paris"
+    {| prov:wasDerivedFrom <marc/book/MADEUP27/4> |}
+    {| sh:sourceRule rule:publication-place-marc |} ;
+  a bf:Distribution
+    {| sh:sourceRule rule:distribution-marc |} .
+
+<work/MADEUP27/publication>
+  bflc:simpleAgent "Three"
+    {| prov:wasDerivedFrom <marc/book/MADEUP27/5> |}
+    {| sh:sourceRule rule:publisher-name-marc |} ;
+  a bf:Publication
+    {| sh:sourceRule rule:publication-marc |} .
+
+<work/MADEUP27>
+  bf:provisionActivity <work/MADEUP27/distribution>
+    {| prov:wasDerivedFrom <marc/book/MADEUP27/4/1> ; prov:wasDerivedFrom <marc/book/MADEUP27/4/2> ; prov:wasDerivedFrom <marc/book/MADEUP27> |}
+    {| sh:sourceRule rule:distribution-marc |} ;
+  bf:provisionActivity <work/MADEUP27/publication>
+    {| prov:wasDerivedFrom <marc/book/MADEUP27/5/1> ; prov:wasDerivedFrom <marc/book/MADEUP27> |}
+    {| sh:sourceRule rule:publication-marc |} .
+
+<work/MADEUP28/publication>
+  bflc:simpleAgent "VOID Distributors; Distributed Art Publishers; Art Diffusion"
+    {| prov:wasDerivedFrom <marc/book/MADEUP28/1> |}
+    {| sh:sourceRule rule:publisher-name-marc |} ;
+  bflc:simplePlace "London"
+    {| prov:wasDerivedFrom <marc/book/MADEUP28/1> |}
+    {| sh:sourceRule rule:publication-place-marc |} ;
+  a bf:Publication
+    {| sh:sourceRule rule:publication-marc |} .
+
+<work/MADEUP28>
+  bf:provisionActivity <work/MADEUP28/publication>
+    {| prov:wasDerivedFrom <marc/book/MADEUP28/1/1> ; prov:wasDerivedFrom <marc/book/MADEUP28/1/2> ; prov:wasDerivedFrom <marc/book/MADEUP28/1/3> ; prov:wasDerivedFrom <marc/book/MADEUP28/1/4> ; prov:wasDerivedFrom <marc/book/MADEUP28> |}
+    {| sh:sourceRule rule:publication-marc |} .
+
+<work/MADEUP29/distribution>
+  bflc:simpleAgent "One Press"
+    {| prov:wasDerivedFrom <marc/book/MADEUP29/1> |}
+    {| sh:sourceRule rule:distribution-marc |} ;
+  bflc:simpleDate "1990"
+    {| prov:wasDerivedFrom <marc/book/MADEUP29/1> |}
+    {| sh:sourceRule rule:distribution-date |} ;
+  bflc:simplePlace "London"
+    {| prov:wasDerivedFrom <marc/book/MADEUP29/1> |}
+    {| sh:sourceRule rule:publication-place-marc |} ;
+  a bf:Distribution
+    {| sh:sourceRule rule:distribution-marc |} .
+
+<work/MADEUP29/publication>
+  bflc:simpleDate "1990"
+    {| prov:wasDerivedFrom <table/artists-books/900029> |}
+    {| sh:sourceRule rule:publication-date-zotero |} ;
+  bf:date "1990"^^xsd:gYear
+    {| sh:sourceRule rule:publication-year |} ;
+  a bf:Publication
+    {| sh:sourceRule rule:publication-marc |} .
+
+<work/MADEUP29>
+  bf:provisionActivity <work/MADEUP29/distribution>
+    {| prov:wasDerivedFrom <marc/book/MADEUP29/1/1> ; prov:wasDerivedFrom <marc/book/MADEUP29/1/2> ; prov:wasDerivedFrom <marc/book/MADEUP29> |}
+    {| sh:sourceRule rule:distribution-marc |} ;
+  bf:provisionActivity <work/MADEUP29/publication>
+    {| prov:wasDerivedFrom <marc/book/MADEUP29> |}
+    {| sh:sourceRule rule:publication-marc |} .
+
+<work/MADEUP30/distribution>
+  bflc:simpleAgent "One Press"
+    {| prov:wasDerivedFrom <marc/book/MADEUP30/1> |}
+    {| sh:sourceRule rule:distribution-marc |} ;
+  bflc:simpleDate "1990"
+    {| prov:wasDerivedFrom <marc/book/MADEUP30/1> |}
+    {| sh:sourceRule rule:distribution-date |} ;
+  bflc:simplePlace "London"
+    {| prov:wasDerivedFrom <marc/book/MADEUP30/1> |}
+    {| sh:sourceRule rule:publication-place-marc |} ;
+  a bf:Distribution
+    {| sh:sourceRule rule:distribution-marc |} .
+
+<work/MADEUP30/publication>
+  bflc:simpleAgent "Two"
+    {| prov:wasDerivedFrom <table/artists-books/900030> |}
+    {| sh:sourceRule rule:publisher-name-zotero |} ;
+  bflc:simpleDate "1990"
+    {| prov:wasDerivedFrom <table/artists-books/900030> |}
+    {| sh:sourceRule rule:publication-date-zotero |} ;
+  bflc:simplePlace "Paris"
+    {| prov:wasDerivedFrom <table/artists-books/900030> |}
+    {| sh:sourceRule rule:publication-place-zotero |} ;
+  bf:date "1990"^^xsd:gYear
+    {| sh:sourceRule rule:publication-year |} ;
+  a bf:Publication
+    {| sh:sourceRule rule:publication-marc |} .
+
+<work/MADEUP30>
+  bf:provisionActivity <work/MADEUP30/distribution>
+    {| prov:wasDerivedFrom <marc/book/MADEUP30/1/1> ; prov:wasDerivedFrom <marc/book/MADEUP30/1/2> ; prov:wasDerivedFrom <marc/book/MADEUP30> |}
+    {| sh:sourceRule rule:distribution-marc |} ;
+  bf:provisionActivity <work/MADEUP30/publication>
+    {| prov:wasDerivedFrom <marc/book/MADEUP30> |}
+    {| sh:sourceRule rule:publication-marc |} .
+
+<work/MADEUP31/publication>
+  bflc:simpleAgent "Two"
+    {| prov:wasDerivedFrom <table/artists-books/900031> |}
+    {| sh:sourceRule rule:publisher-name-zotero |} ;
+  bflc:simpleDate "1950"
+    {| prov:wasDerivedFrom <table/artists-books/900031> |}
+    {| sh:sourceRule rule:publication-date-zotero |} ;
+  bf:date "1950"^^xsd:gYear
+    {| sh:sourceRule rule:publication-year |} ;
+  a bf:Publication
+    {| sh:sourceRule rule:publication-other-edition |} .
+
+<work/MADEUP31>
+  bf:provisionActivity <work/MADEUP31/publication>
+    {| prov:wasDerivedFrom <table/artists-books/900031> |}
+    {| sh:sourceRule rule:publication-other-edition |} .
+
+<work/MADEUP32/publication>
+  bflc:simpleAgent "One"
+    {| prov:wasDerivedFrom <marc/book/MADEUP32/1> |}
+    {| sh:sourceRule rule:publisher-name-marc |} ;
+  bflc:simpleDate "1990"
+    {| prov:wasDerivedFrom <marc/book/MADEUP32/1> |}
+    {| sh:sourceRule rule:publication-date-imprint |} ;
+  bf:date "1990"^^xsd:gYear
+    {| sh:sourceRule rule:publication-year |} ;
+  a bf:Publication
+    {| sh:sourceRule rule:publication-marc |} .
+
+<work/MADEUP32>
+  bf:provisionActivity <work/MADEUP32/publication>
+    {| prov:wasDerivedFrom <marc/book/MADEUP32/1/1> ; prov:wasDerivedFrom <marc/book/MADEUP32> |}
+    {| sh:sourceRule rule:publication-marc |} .
+
+<work/MADEUP33/distribution>
+  bflc:simpleAgent "A Shop"
+    {| prov:wasDerivedFrom <table/artists-books/900033> |}
+    {| sh:sourceRule rule:distribution-zotero |} ;
+  a bf:Distribution
+    {| sh:sourceRule rule:distribution-zotero |} .
+
+<work/MADEUP33/publication>
+  a bf:Publication
+    {| sh:sourceRule rule:publication-zotero |} .
+
+<work/MADEUP33>
+  bf:provisionActivity <work/MADEUP33/distribution>
+    {| prov:wasDerivedFrom <table/artists-books/900033> |}
+    {| sh:sourceRule rule:distribution-zotero |} ;
+  bf:provisionActivity <work/MADEUP33/publication>
+    {| prov:wasDerivedFrom <table/artists-books/900033> |}
+    {| sh:sourceRule rule:publication-zotero |} .
+
+<work/MADEUP34/distribution>
+  bflc:simpleAgent "C Shop"
+    {| prov:wasDerivedFrom <table/artists-books/900034> |}
+    {| sh:sourceRule rule:distribution-zotero |} ;
+  a bf:Distribution
+    {| sh:sourceRule rule:distribution-zotero |} .
+
+<work/MADEUP34/publication>
+  bflc:simpleAgent "A Press ; B Press"
+    {| prov:wasDerivedFrom <table/artists-books/900034> |}
+    {| sh:sourceRule rule:publisher-name-zotero |} ;
+  a bf:Publication
+    {| sh:sourceRule rule:publication-zotero |} .
+
+<work/MADEUP34>
+  bf:provisionActivity <work/MADEUP34/distribution>
+    {| prov:wasDerivedFrom <table/artists-books/900034> |}
+    {| sh:sourceRule rule:distribution-zotero |} ;
+  bf:provisionActivity <work/MADEUP34/publication>
+    {| prov:wasDerivedFrom <table/artists-books/900034> |}
+    {| sh:sourceRule rule:publication-zotero |} .
+
+<work/MADEUP35/distribution/2>
+  bflc:simpleAgent "Three"
+    {| prov:wasDerivedFrom <marc/book/MADEUP35/1> |}
+    {| sh:sourceRule rule:distribution-marc |} ;
+  a bf:Distribution
+    {| sh:sourceRule rule:distribution-marc |} .
+
+<work/MADEUP35/distribution>
+  bflc:simpleAgent "One"
+    {| prov:wasDerivedFrom <marc/book/MADEUP35/1> |}
+    {| sh:sourceRule rule:distribution-marc |} ;
+  bflc:simplePlace "London"
+    {| prov:wasDerivedFrom <marc/book/MADEUP35/1> |}
+    {| sh:sourceRule rule:publication-place-marc |} ;
+  a bf:Distribution
+    {| sh:sourceRule rule:distribution-marc |} .
+
+<work/MADEUP35/publication>
+  bflc:simpleAgent "Two"
+    {| prov:wasDerivedFrom <marc/book/MADEUP35/1> |}
+    {| sh:sourceRule rule:publisher-name-marc |} ;
+  bflc:simpleDate "1990"
+    {| prov:wasDerivedFrom <marc/book/MADEUP35/1> |}
+    {| sh:sourceRule rule:publication-date-imprint |} ;
+  bflc:simplePlace "Paris"
+    {| prov:wasDerivedFrom <marc/book/MADEUP35/1> |}
+    {| sh:sourceRule rule:publication-place-marc |} ;
+  bf:date "1990"^^xsd:gYear
+    {| sh:sourceRule rule:publication-year |} ;
+  a bf:Publication
+    {| sh:sourceRule rule:publication-marc |} .
+
+<work/MADEUP35>
+  bf:provisionActivity <work/MADEUP35/distribution/2>
+    {| prov:wasDerivedFrom <marc/book/MADEUP35/1/5> ; prov:wasDerivedFrom <marc/book/MADEUP35> |}
+    {| sh:sourceRule rule:distribution-marc |} ;
+  bf:provisionActivity <work/MADEUP35/distribution>
+    {| prov:wasDerivedFrom <marc/book/MADEUP35/1/1> ; prov:wasDerivedFrom <marc/book/MADEUP35/1/2> ; prov:wasDerivedFrom <marc/book/MADEUP35> |}
+    {| sh:sourceRule rule:distribution-marc |} ;
+  bf:provisionActivity <work/MADEUP35/publication>
+    {| prov:wasDerivedFrom <marc/book/MADEUP35/1/3> ; prov:wasDerivedFrom <marc/book/MADEUP35/1/4> ; prov:wasDerivedFrom <marc/book/MADEUP35> |}
+    {| sh:sourceRule rule:publication-marc |} .
+
+<work/MADEUP36/distribution>
+  bflc:simpleAgent "One"
+    {| prov:wasDerivedFrom <marc/book/MADEUP36/2> |}
+    {| sh:sourceRule rule:distribution-marc |} ;
+  a bf:Distribution
+    {| sh:sourceRule rule:distribution-marc |} .
+
+<work/MADEUP36/publication>
+  bflc:simpleDate "199-?"
+    {| prov:wasDerivedFrom <marc/book/MADEUP36/9> |}
+    {| sh:sourceRule rule:publication-decade-008 |} ;
+  bf:date "1990"^^xsd:gYear
+    {| sh:sourceRule rule:publication-year |} ;
+  a bf:Publication
+    {| sh:sourceRule rule:publication-marc |} .
+
+<work/MADEUP36>
+  bf:provisionActivity <work/MADEUP36/distribution>
+    {| prov:wasDerivedFrom <marc/book/MADEUP36/2/1> ; prov:wasDerivedFrom <marc/book/MADEUP36> |}
+    {| sh:sourceRule rule:distribution-marc |} ;
+  bf:provisionActivity <work/MADEUP36/publication>
+    {| prov:wasDerivedFrom <marc/book/MADEUP36> |}
+    {| sh:sourceRule rule:publication-marc |} .
+
+<work/MADEUP37/distribution>
+  bflc:simpleAgent "One"
+    {| prov:wasDerivedFrom <marc/book/MADEUP37/1> |}
+    {| sh:sourceRule rule:distribution-marc |} ;
+  a bf:Distribution
+    {| sh:sourceRule rule:distribution-marc |} .
+
+<work/MADEUP37/publication>
+  bflc:simplePlace "Paris"
+    {| prov:wasDerivedFrom <table/artists-books/900037> |}
+    {| sh:sourceRule rule:publication-place-zotero |} ;
+  a bf:Publication
+    {| sh:sourceRule rule:publication-marc |} .
+
+<work/MADEUP37>
+  bf:provisionActivity <work/MADEUP37/distribution>
+    {| prov:wasDerivedFrom <marc/book/MADEUP37/1/1> ; prov:wasDerivedFrom <marc/book/MADEUP37> |}
+    {| sh:sourceRule rule:distribution-marc |} ;
+  bf:provisionActivity <work/MADEUP37/publication>
+    {| prov:wasDerivedFrom <marc/book/MADEUP37> |}
+    {| sh:sourceRule rule:publication-marc |} .
+
+<work/MADEUP38/publication/2>
+  bflc:simplePlace "Rome"
+    {| prov:wasDerivedFrom <marc/book/MADEUP38/1> |}
+    {| sh:sourceRule rule:publication-place-marc |} ;
+  a bf:Publication
+    {| sh:sourceRule rule:publication-marc |} .
+
+<work/MADEUP38/publication>
+  bflc:simpleAgent "One"
+    {| prov:wasDerivedFrom <marc/book/MADEUP38/1> |}
+    {| sh:sourceRule rule:publisher-name-marc |} ;
+  bflc:simplePlace "London"
+    {| prov:wasDerivedFrom <marc/book/MADEUP38/1> |}
+    {| sh:sourceRule rule:publication-place-marc |} ;
+  a bf:Publication
+    {| sh:sourceRule rule:publication-marc |} .
+
+<work/MADEUP38>
+  bf:provisionActivity <work/MADEUP38/publication/2>
+    {| prov:wasDerivedFrom <marc/book/MADEUP38/1/3> ; prov:wasDerivedFrom <marc/book/MADEUP38/1/4> ; prov:wasDerivedFrom <marc/book/MADEUP38> |}
+    {| sh:sourceRule rule:publication-marc |} ;
+  bf:provisionActivity <work/MADEUP38/publication>
+    {| prov:wasDerivedFrom <marc/book/MADEUP38/1/1> ; prov:wasDerivedFrom <marc/book/MADEUP38/1/2> ; prov:wasDerivedFrom <marc/book/MADEUP38> |}
+    {| sh:sourceRule rule:publication-marc |} .
+
+<work/MADEUP39/publication>
+  bflc:simpleAgent "One"
+    {| prov:wasDerivedFrom <marc/book/MADEUP39/1> |}
+    {| sh:sourceRule rule:publisher-name-marc |} ;
+  a bf:Publication
+    {| sh:sourceRule rule:publication-marc |} .
+
+<work/MADEUP39>
+  bf:provisionActivity <work/MADEUP39/publication>
+    {| prov:wasDerivedFrom <marc/book/MADEUP39/1/1> ; prov:wasDerivedFrom <marc/book/MADEUP39> |}
+    {| sh:sourceRule rule:publication-marc |} .
+
+<work/MADEUP40/publication>
+  bflc:simpleAgent "One"
+    {| prov:wasDerivedFrom <table/artists-books/900040> |}
+    {| sh:sourceRule rule:publisher-name-zotero |} ;
+  a bf:Publication
+    {| sh:sourceRule rule:publication-zotero |} .
+
+<work/MADEUP40>
+  bf:provisionActivity <work/MADEUP40/publication>
+    {| prov:wasDerivedFrom <table/artists-books/900040> |}
+    {| sh:sourceRule rule:publication-zotero |} .
+
+<work/MADEUP41/distribution>
+  bflc:simpleAgent "One"
+    {| prov:wasDerivedFrom <marc/book/MADEUP41/1> |}
+    {| sh:sourceRule rule:distribution-marc |} ;
+  bflc:simplePlace "London"
+    {| prov:wasDerivedFrom <marc/book/MADEUP41/1> |}
+    {| sh:sourceRule rule:publication-place-marc |} ;
+  a bf:Distribution
+    {| sh:sourceRule rule:distribution-marc |} .
+
+<work/MADEUP41/publication>
+  bflc:simpleAgent "Two"
+    {| prov:wasDerivedFrom <marc/book/MADEUP41/1> |}
+    {| sh:sourceRule rule:publisher-name-marc |} ;
+  a bf:Publication
+    {| sh:sourceRule rule:publication-marc |} .
+
+<work/MADEUP41>
+  bf:provisionActivity <work/MADEUP41/distribution>
+    {| prov:wasDerivedFrom <marc/book/MADEUP41/1/1> ; prov:wasDerivedFrom <marc/book/MADEUP41/1/2> ; prov:wasDerivedFrom <marc/book/MADEUP41> |}
+    {| sh:sourceRule rule:distribution-marc |} ;
+  bf:provisionActivity <work/MADEUP41/publication>
+    {| prov:wasDerivedFrom <marc/book/MADEUP41/1/3> ; prov:wasDerivedFrom <marc/book/MADEUP41> |}
+    {| sh:sourceRule rule:publication-marc |} .
+
+<work/NT97YK5X/distribution>
+  bflc:simpleAgent "Wittenborn"
+    {| prov:wasDerivedFrom <marc/book/NT97YK5X/10> |}
+    {| sh:sourceRule rule:distribution-marc |} ;
+  bflc:simplePlace "New York"
+    {| prov:wasDerivedFrom <marc/book/NT97YK5X/10> |}
+    {| sh:sourceRule rule:publication-place-marc |} ;
+  a bf:Distribution
+    {| sh:sourceRule rule:distribution-marc |} .
+
+<work/NT97YK5X/publication>
+  bflc:simpleDate "1968"
+    {| prov:wasDerivedFrom <marc/book/NT97YK5X/4> |}
+    {| sh:sourceRule rule:publication-date-008 |} ;
+  bf:date "1968"^^xsd:gYear
+    {| sh:sourceRule rule:publication-year |} ;
+  bf:place <http://id.loc.gov/vocabulary/countries/nyu>
+    {| prov:wasDerivedFrom <marc/book/NT97YK5X/4> |}
+    {| sh:sourceRule rule:publication-country |} ;
+  a bf:Publication
+    {| sh:sourceRule rule:publication-marc |} .
+
+<work/NT97YK5X>
+  bf:provisionActivity <work/NT97YK5X/distribution>
+    {| prov:wasDerivedFrom <marc/book/NT97YK5X/10/1> ; prov:wasDerivedFrom <marc/book/NT97YK5X/10/2> ; prov:wasDerivedFrom <marc/book/NT97YK5X> |}
+    {| sh:sourceRule rule:distribution-marc |} ;
+  bf:provisionActivity <work/NT97YK5X/publication>
+    {| prov:wasDerivedFrom <marc/book/NT97YK5X> |}
+    {| sh:sourceRule rule:publication-marc |} .
+
+<work/PZPPQ3IY/distribution>
+  bflc:simpleAgent "Serpent's Tail c/o Consortium"
+    {| prov:wasDerivedFrom <marc/book/PZPPQ3IY/17> |}
+    {| sh:sourceRule rule:distribution-marc |} ;
+  bflc:simplePlace "St. Paul, MN"
+    {| prov:wasDerivedFrom <marc/book/PZPPQ3IY/17> |}
+    {| sh:sourceRule rule:publication-place-marc |} ;
+  a bf:Distribution
+    {| sh:sourceRule rule:distribution-marc |} .
+
+<work/PZPPQ3IY/publication>
+  bflc:simpleAgent "Artspace Books"
+    {| prov:wasDerivedFrom <marc/book/PZPPQ3IY/16> |}
+    {| sh:sourceRule rule:publisher-name-marc |} ;
+  bflc:simpleDate "1993"
+    {| prov:wasDerivedFrom <marc/book/PZPPQ3IY/4> |}
+    {| sh:sourceRule rule:publication-date-008 |} ;
+  bflc:simplePlace "San Francisco"
+    {| prov:wasDerivedFrom <marc/book/PZPPQ3IY/16> |}
+    {| sh:sourceRule rule:publication-place-marc |} ;
+  bf:date "1993"^^xsd:gYear
+    {| sh:sourceRule rule:publication-year |} ;
+  bf:place <http://id.loc.gov/vocabulary/countries/cau>
+    {| prov:wasDerivedFrom <marc/book/PZPPQ3IY/4> |}
+    {| sh:sourceRule rule:publication-country |} ;
+  a bf:Publication
+    {| sh:sourceRule rule:publication-marc |} .
+
+<work/PZPPQ3IY>
+  bf:provisionActivity <work/PZPPQ3IY/distribution>
+    {| prov:wasDerivedFrom <marc/book/PZPPQ3IY/17/1> ; prov:wasDerivedFrom <marc/book/PZPPQ3IY/17/2> ; prov:wasDerivedFrom <marc/book/PZPPQ3IY> |}
+    {| sh:sourceRule rule:distribution-marc |} ;
+  bf:provisionActivity <work/PZPPQ3IY/publication>
+    {| prov:wasDerivedFrom <marc/book/PZPPQ3IY/16/1> ; prov:wasDerivedFrom <marc/book/PZPPQ3IY/16/2> ; prov:wasDerivedFrom <marc/book/PZPPQ3IY> |}
+    {| sh:sourceRule rule:publication-marc |} .
+
+<work/Q4UQLA6T/distribution>
+  bflc:simpleAgent "Seuil"
+    {| prov:wasDerivedFrom <marc/reference/Q4UQLA6T/18> |}
+    {| sh:sourceRule rule:distribution-marc |} ;
+  a bf:Distribution
+    {| sh:sourceRule rule:distribution-marc |} .
+
+<work/Q4UQLA6T/publication/2>
+  bflc:simpleAgent "Réunion des musées nationaux"
+    {| prov:wasDerivedFrom <marc/reference/Q4UQLA6T/18> |}
+    {| sh:sourceRule rule:publisher-name-marc |} ;
+  bflc:simpleDate "1993"
+    {| prov:wasDerivedFrom <marc/reference/Q4UQLA6T/4> |}
+    {| sh:sourceRule rule:publication-date-008 |} ;
+  bflc:simplePlace "Paris"
+    {| prov:wasDerivedFrom <marc/reference/Q4UQLA6T/18> |}
+    {| sh:sourceRule rule:publication-place-marc |} ;
+  bf:date "1993"^^xsd:gYear
+    {| sh:sourceRule rule:publication-year |} ;
+  a bf:Publication
+    {| sh:sourceRule rule:publication-marc |} .
+
+<work/Q4UQLA6T/publication>
+  bflc:simpleAgent "Musées de Marseille"
+    {| prov:wasDerivedFrom <marc/reference/Q4UQLA6T/18> |}
+    {| sh:sourceRule rule:publisher-name-marc |} ;
+  bflc:simpleDate "1993"
+    {| prov:wasDerivedFrom <marc/reference/Q4UQLA6T/4> |}
+    {| sh:sourceRule rule:publication-date-008 |} ;
+  bflc:simplePlace "Marseille"
+    {| prov:wasDerivedFrom <marc/reference/Q4UQLA6T/18> |}
+    {| sh:sourceRule rule:publication-place-marc |} ;
+  bf:date "1993"^^xsd:gYear
+    {| sh:sourceRule rule:publication-year |} ;
+  bf:place <http://id.loc.gov/vocabulary/countries/fr>
+    {| prov:wasDerivedFrom <marc/reference/Q4UQLA6T/4> |}
+    {| sh:sourceRule rule:publication-country |} ;
+  a bf:Publication
+    {| sh:sourceRule rule:publication-marc |} .
+
+<work/Q4UQLA6T>
+  bf:provisionActivity <work/Q4UQLA6T/distribution>
+    {| prov:wasDerivedFrom <marc/reference/Q4UQLA6T/18/5> ; prov:wasDerivedFrom <marc/reference/Q4UQLA6T> |}
+    {| sh:sourceRule rule:distribution-marc |} ;
+  bf:provisionActivity <work/Q4UQLA6T/publication/2>
+    {| prov:wasDerivedFrom <marc/reference/Q4UQLA6T/18/3> ; prov:wasDerivedFrom <marc/reference/Q4UQLA6T/18/4> ; prov:wasDerivedFrom <marc/reference/Q4UQLA6T> |}
+    {| sh:sourceRule rule:publication-marc |} ;
+  bf:provisionActivity <work/Q4UQLA6T/publication>
+    {| prov:wasDerivedFrom <marc/reference/Q4UQLA6T/18/1> ; prov:wasDerivedFrom <marc/reference/Q4UQLA6T/18/2> ; prov:wasDerivedFrom <marc/reference/Q4UQLA6T> |}
+    {| sh:sourceRule rule:publication-marc |} .
+
+<work/REW7278Y/distribution>
+  bflc:simpleAgent "Light Impressions"
+    {| prov:wasDerivedFrom <marc/book/REW7278Y/16> |}
+    {| sh:sourceRule rule:distribution-marc |} ;
+  bflc:simplePlace "Rochester, N.Y."
+    {| prov:wasDerivedFrom <marc/book/REW7278Y/16> |}
+    {| sh:sourceRule rule:publication-place-marc |} ;
+  a bf:Distribution
+    {| sh:sourceRule rule:distribution-marc |} .
 
 <work/REW7278Y/publication>
   bflc:simpleAgent "S. Mihal"
@@ -623,15 +1755,18 @@
   bflc:simpleDate "1976"
     {| prov:wasDerivedFrom <marc/book/REW7278Y/4> |}
     {| sh:sourceRule rule:publication-date-008 |} ;
+  bflc:simplePlace "Rochester, NY"
+    {| prov:wasDerivedFrom <table/artists-books/6225> |}
+    {| sh:sourceRule rule:publication-place-zotero |} ;
   bf:date "1976"^^xsd:gYear
     {| sh:sourceRule rule:publication-year |} ;
   a bf:Publication
     {| sh:sourceRule rule:publication-marc |} .
 
 <work/REW7278Y>
-  bf:provisionActivity <work/REW7278Y/publication/2>
+  bf:provisionActivity <work/REW7278Y/distribution>
     {| prov:wasDerivedFrom <marc/book/REW7278Y/16/3> ; prov:wasDerivedFrom <marc/book/REW7278Y/16/4> ; prov:wasDerivedFrom <marc/book/REW7278Y> |}
-    {| sh:sourceRule rule:publication-marc |} ;
+    {| sh:sourceRule rule:distribution-marc |} ;
   bf:provisionActivity <work/REW7278Y/publication>
     {| prov:wasDerivedFrom <marc/book/REW7278Y/16/1> ; prov:wasDerivedFrom <marc/book/REW7278Y/16/2> ; prov:wasDerivedFrom <marc/book/REW7278Y> |}
     {| sh:sourceRule rule:publication-marc |} .
@@ -679,35 +1814,25 @@
     {| prov:wasDerivedFrom <marc/book/S4LK2R8J/7/1> ; prov:wasDerivedFrom <marc/book/S4LK2R8J/7/2> ; prov:wasDerivedFrom <marc/book/S4LK2R8J> |}
     {| sh:sourceRule rule:publication-marc |} .
 
-<work/SQ3TMN5P/publication/2>
-  bflc:simpleAgent "IDEA Booksdistributor"
-    {| prov:wasDerivedFrom <marc/book/SQ3TMN5P/21> |}
-    {| sh:sourceRule rule:publisher-name-marc |} ;
-  bflc:simpleDate "2011"
-    {| prov:wasDerivedFrom <marc/book/SQ3TMN5P/6> |}
-    {| sh:sourceRule rule:publication-date-008 |} ;
-  bflc:simplePlace "Amsterdam"
-    {| prov:wasDerivedFrom <marc/book/SQ3TMN5P/21> |}
-    {| sh:sourceRule rule:publication-place-marc |} ;
-  bf:date "2011"^^xsd:gYear
-    {| sh:sourceRule rule:publication-year |} ;
-  a bf:Publication
-    {| sh:sourceRule rule:publication-marc |} .
-
-<work/SQ3TMN5P/publication/3>
-  bflc:simpleAgent "Ram Publicationsdistributor"
+<work/SQ3TMN5P/distribution/2>
+  bflc:simpleAgent "Ram Publications"
     {| prov:wasDerivedFrom <marc/book/SQ3TMN5P/22> |}
-    {| sh:sourceRule rule:publisher-name-marc |} ;
-  bflc:simpleDate "2011"
-    {| prov:wasDerivedFrom <marc/book/SQ3TMN5P/6> |}
-    {| sh:sourceRule rule:publication-date-008 |} ;
+    {| sh:sourceRule rule:distribution-marc |} ;
   bflc:simplePlace "Santa Monica"
     {| prov:wasDerivedFrom <marc/book/SQ3TMN5P/22> |}
     {| sh:sourceRule rule:publication-place-marc |} ;
-  bf:date "2011"^^xsd:gYear
-    {| sh:sourceRule rule:publication-year |} ;
-  a bf:Publication
-    {| sh:sourceRule rule:publication-marc |} .
+  a bf:Distribution
+    {| sh:sourceRule rule:distribution-marc |} .
+
+<work/SQ3TMN5P/distribution>
+  bflc:simpleAgent "IDEA Books"
+    {| prov:wasDerivedFrom <marc/book/SQ3TMN5P/21> |}
+    {| sh:sourceRule rule:distribution-marc |} ;
+  bflc:simplePlace "Amsterdam"
+    {| prov:wasDerivedFrom <marc/book/SQ3TMN5P/21> |}
+    {| sh:sourceRule rule:publication-place-marc |} ;
+  a bf:Distribution
+    {| sh:sourceRule rule:distribution-marc |} .
 
 <work/SQ3TMN5P/publication>
   bflc:simpleAgent "Raking Leaves"
@@ -722,12 +1847,12 @@
     {| sh:sourceRule rule:publication-marc |} .
 
 <work/SQ3TMN5P>
-  bf:provisionActivity <work/SQ3TMN5P/publication/2>
-    {| prov:wasDerivedFrom <marc/book/SQ3TMN5P/21/1> ; prov:wasDerivedFrom <marc/book/SQ3TMN5P/21/2> ; prov:wasDerivedFrom <marc/book/SQ3TMN5P> |}
-    {| sh:sourceRule rule:publication-marc |} ;
-  bf:provisionActivity <work/SQ3TMN5P/publication/3>
+  bf:provisionActivity <work/SQ3TMN5P/distribution/2>
     {| prov:wasDerivedFrom <marc/book/SQ3TMN5P/22/1> ; prov:wasDerivedFrom <marc/book/SQ3TMN5P/22/2> ; prov:wasDerivedFrom <marc/book/SQ3TMN5P> |}
-    {| sh:sourceRule rule:publication-marc |} ;
+    {| sh:sourceRule rule:distribution-marc |} ;
+  bf:provisionActivity <work/SQ3TMN5P/distribution>
+    {| prov:wasDerivedFrom <marc/book/SQ3TMN5P/21/1> ; prov:wasDerivedFrom <marc/book/SQ3TMN5P/21/2> ; prov:wasDerivedFrom <marc/book/SQ3TMN5P> |}
+    {| sh:sourceRule rule:distribution-marc |} ;
   bf:provisionActivity <work/SQ3TMN5P/publication>
     {| prov:wasDerivedFrom <marc/book/SQ3TMN5P/20/1> ; prov:wasDerivedFrom <marc/book/SQ3TMN5P/20/2> ; prov:wasDerivedFrom <marc/book/SQ3TMN5P> |}
     {| sh:sourceRule rule:publication-marc |} .
@@ -792,6 +1917,39 @@
   bf:provisionActivity <work/VBBTJ22F/publication>
     {| prov:wasDerivedFrom <table/artists-books/5960> |}
     {| sh:sourceRule rule:publication-other-edition |} .
+
+<work/VE6TCWY6/distribution>
+  bflc:simpleAgent "Prairie Book Arts Center"
+    {| prov:wasDerivedFrom <marc/book/VE6TCWY6/15> |}
+    {| sh:sourceRule rule:distribution-marc |} ;
+  bflc:simplePlace "Urbana, Ill."
+    {| prov:wasDerivedFrom <marc/book/VE6TCWY6/15> |}
+    {| sh:sourceRule rule:publication-place-marc |} ;
+  a bf:Distribution
+    {| sh:sourceRule rule:distribution-marc |} .
+
+<work/VE6TCWY6/publication>
+  bflc:simpleDate "1998"
+    {| prov:wasDerivedFrom <marc/book/VE6TCWY6/5> |}
+    {| sh:sourceRule rule:publication-date-008 |} ;
+  bflc:simplePlace "Urbana, IL"
+    {| prov:wasDerivedFrom <table/artists-books/5668> |}
+    {| sh:sourceRule rule:publication-place-zotero |} ;
+  bf:date "1998"^^xsd:gYear
+    {| sh:sourceRule rule:publication-year |} ;
+  bf:place <http://id.loc.gov/vocabulary/countries/ilu>
+    {| prov:wasDerivedFrom <marc/book/VE6TCWY6/5> |}
+    {| sh:sourceRule rule:publication-country |} ;
+  a bf:Publication
+    {| sh:sourceRule rule:publication-marc |} .
+
+<work/VE6TCWY6>
+  bf:provisionActivity <work/VE6TCWY6/distribution>
+    {| prov:wasDerivedFrom <marc/book/VE6TCWY6/15/1> ; prov:wasDerivedFrom <marc/book/VE6TCWY6/15/2> ; prov:wasDerivedFrom <marc/book/VE6TCWY6> |}
+    {| sh:sourceRule rule:distribution-marc |} ;
+  bf:provisionActivity <work/VE6TCWY6/publication>
+    {| prov:wasDerivedFrom <marc/book/VE6TCWY6/14/1> ; prov:wasDerivedFrom <marc/book/VE6TCWY6/14/2> ; prov:wasDerivedFrom <marc/book/VE6TCWY6> |}
+    {| sh:sourceRule rule:publication-marc |} .
 
 <work/W8CEVX5V/publication>
   bflc:simpleAgent "David Stairs"

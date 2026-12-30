@@ -127,6 +127,7 @@ WHERE {
                       # being group 1), which Jena's GROUP_CONCAT preserves.
                       SELECT ?book ?d ?pl ?pb ?pub ?part WHERE {
                         ?book bf:provisionActivity ?pub .
+                        ?pub a bf:Publication .   # not a bf:Distribution (#199)
                         OPTIONAL { ?pub bflc:simpleDate  ?d . }
                         OPTIONAL { ?pub bflc:simplePlace ?pl . }
                         OPTIONAL { ?pub bflc:simpleAgent ?pb . }
@@ -208,7 +209,7 @@ WHERE {
               OPTIONAL {
                 {
                   SELECT ?ref (SAMPLE(?d) AS ?refDate)
-                  WHERE { ?ref bf:provisionActivity/bflc:simpleDate ?d . }
+                  WHERE { ?ref bf:provisionActivity ?pub . ?pub a bf:Publication ; bflc:simpleDate ?d . }
                   GROUP BY ?ref
                 }
               }

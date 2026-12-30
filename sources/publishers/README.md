@@ -44,12 +44,19 @@ Regenerate with `make -C sources <target>` (GNU Make ≥ 4.3).
 
 | File | Made by | What |
 |---|---|---|
-| `occurrences.csv` | `mine.py` | Every publisher credit: `source` (`book`/`reference`), `canonicalKey`, publication `group` (1 for `/publication`, n for `/publication/n`), the name's `position` in its literal, and the `name`. |
+| `occurrences.csv` | `mine.py` | Every publisher credit: `source` (`book`/`reference`), `canonicalKey`, publication `group` (1 for `/publication`, n for `/publication/n`, and d1, dn for `/distribution`, `/distribution/n`), the name's `position` in its literal, and the `name`. |
 | `wikidata.csv` | `wikidata.py` | **Frozen** Wikidata candidates for the cluster labels: `search,qid,label,classes,human`. External; committed. |
 | `decisions.csv` | a person | Hand merges, moves, agents, QIDs and labels (below). Not generated. |
 | `publishers.csv` | `build.py` | **The join table `rules/publishers.ttl` reads**: one row per credit and agent, `(source, canonicalKey, group, position, name) → agentKey, agentUri, label, wikidata, basis`, plus `perName` (every name of the group has an agent of its own, read as `ab:agentPerName`) and `cluster` (the cluster the credit was pooled in, for review). A credit with no agent has the agent columns empty. |
 | `authority.csv` | `build.py` | One row per cluster, with its agent, basis, work and credit counts, and every variant seen. For reading and review. |
 | `review.csv` | `build.py` | What the rules declined to decide. |
+
+### Distributors
+
+A distributor (`bf:Distribution`, #199) is resolved exactly as a publisher is, so a press that
+publishes some books and distributes others is one agent. Its credits have a `group` that
+starts with `d`, in the `field:` keys too (`field:book:ALZLVYLR:d1:1`). The publisher pages
+list only what an agent published.
 
 ### Mining from the graph
 

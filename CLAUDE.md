@@ -129,7 +129,8 @@ BIBFRAME, with an `ab:` namespace of our own (`https://dkglab.github.io/ns/artis
 | Credits, with `bf:agent` and `bf:role` | `…/contribution/<agentKey>` | `contributions` |
 | Agents, with one label and an `ab:agentKey` | the VIAF or else ISNI IRI, or `creator/<LC id or slug>` if there is neither | `agents` |
 | Publications, one for each place and its publishers (#196) | `…/publication`, `…/publication/2` | `publications` |
-| Publishers, as the publication's `bf:agent` (#197) | a creator agent, a Wikidata item or `publisher/<slug>` | `publishers` |
+| Distributors, each a `bf:Distribution` (#199) | `…/distribution`, `…/distribution/2` | `publications` |
+| Publishers and distributors, as the `bf:agent` of either (#197) | a creator agent, a Wikidata item or `publisher/<slug>` | `publishers` |
 | OCLC number, ISBN | `…/oclc`, `…/identifier` | `identifiers` |
 | Languages, original languages, language notes (#26, #144) | LC's IRI, `…/original-language`, `…/language-note`, `…/language-note/2` | `languages` |
 | Extents, summaries | `…/extent`, `…/extent/2`, `…/summary` | `descriptions` |
@@ -142,6 +143,7 @@ BIBFRAME, with an `ab:` namespace of our own (`https://dkglab.github.io/ns/artis
 - **The canonical key** is mostly the library 3 Zotero `itemKey` (#82).
 - **A title set by hand wins** (`display-titles.csv`, #263), then the 245, then Zotero's. It is for a book whose record is right but titled otherwise than by the artist, or whose Zotero title is bad.
 - **There is no `bf:Person`.** An agent from a 110/710 is a `bf:Organization` and from a 111/711 a `bf:Meeting`, but catalogues sometimes enter a press in a 100/700. An agent has an `owl:sameAs` to its Wikidata item where there is one (#187).
+- **`bf:provisionActivity` leads to distributions too** (#199), so a rule or query that wants the publications must also ask for `a bf:Publication`. A distributor is a 264 with ind2 2, or a `$b` or Zotero publisher that says so ("Distributed by X", "X [distributor]"), and the name is kept without those words. It has a date only from its own `$c`, and never a `bf:date`. If a record's distributor is what Zotero has as the publisher, the work has no publisher.
 - **The publication is the record's or Zotero's.** If the record's year is more than one off Zotero's, it is probably for another edition, and all of the publication is Zotero's (#193). Otherwise Zotero fills in what is missing, but only if the work has one publication. The `bflc:simpleAgent` text stays as catalogued beside the `bf:agent`.
 - **`bflc:simpleDate` is the date as recorded**, and the site shows it. `bf:date` is one `xsd:gYear` made from it (#22), **only** for sorting and filtering. The homepage cards carry it as `data-year`.
 - **A related work belongs to one book**, and isn't reconciled with the others. Its creator is credited on the book itself only if the field's ind2 is 2, which means that the book *contains* the work, and not if the book is based on it. The links from a related work to its own copies in the collection are worked out in `web/queries/artists-books.rq`: a book by the same agent with the same normalized title. That query starts from the related works in a sub-SELECT of their own (0.2 s), because Jena's own join order takes about 10 s.

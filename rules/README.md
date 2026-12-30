@@ -37,9 +37,9 @@ the sets of a run share one graph and run in layers, lowest first.
 | `construction` | how a book is made, and what its genre is | books | 0–1 |
 | `subjects` | what a book is about | books | 0 |
 | `images` | the images from JSTOR, and a thumbnail | books | 0–2 |
-| `publications` | who published a work, where and when | both | 4–10 |
+| `publications` | who published and distributed a work, where and when | both | 4–11 |
 | **Second run** | | | |
-| `publishers` | who the publishers named in `graph/publications.ttl` are | both | 0 |
+| `publishers` | who the publishers and distributors named in `graph/publications.ttl` are | both | 0 |
 | `sort-keys` | a key to order everything with a label by | everything | 1 |
 
 The other files here are not rule sets. `prefixes.ttl` has the prefixes that every rule can
