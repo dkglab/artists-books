@@ -18,6 +18,8 @@
 <creator/r-z> rdfs:label "ŔŖŘ ŚŜŞŠſ ß ŢŤŦ Þ ÙÚÛÜŨŪŬŮŰŲ Ŵ ÝŸŶ ŹŻŽ" .
 # An accent that is a character of its own ("u" and U+0308).
 <creator/decomposed> rdfs:label "Zu\u0308rich" .
+# The dotted letters of transliterations, and the marks that aren't letters to file by.
+<creator/transliterated> rdfs:label "ʻṢṬḌḤẒẬ ʿaʼbʾcʹdʺ" .
 # A letter that is not Latin stays.
 <creator/greek> rdfs:label "Ωmega" .
 

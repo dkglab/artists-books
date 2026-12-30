@@ -115,7 +115,7 @@ The copies and the rules do **not** touch Fuseki. The Makefile lists the record 
 
 **`web/queries/`** runs against Fuseki, with one query per Snowman view, or one for an index and its detail pages. Fuseki merges **eighteen** files into one default graph, so a query can join any of them: the fourteen graphs of the rules, `sources/citations.ttl` and the three SKOS schemes. The provenance and the build record are in named graphs, which these queries don't see.
 
-- **Order an index by `?x ab:sortKey ?sortKey`** (#182), as plain text. `rules/sort-keys.ttl` gives a key to everything with a label (lower case, no leading punctuation, accents folded). It is the only copy of that folding, because SPARQL has no functions. `arq:collation` is no substitute, because it ignores spaces.
+- **Order an index by `?x ab:sortKey ?sortKey`** (#182), as plain text. `rules/sort-keys.ttl` gives a key to everything with a label (lower case, no leading punctuation, accents folded, no ayn or hamza marks). It is the only copy of that folding, because SPARQL has no functions. `arq:collation` is no substitute, because it ignores spaces.
 - `references.rq` requires the citation join, so only the reference works that cite a book in the collection get a page (55 of 155). `artists-books.rq` has it `OPTIONAL`, for the "Cited by" list.
 
 ### What is in the graphs, and its IRIs

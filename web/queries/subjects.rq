@@ -76,6 +76,7 @@ WHERE {
             ab:hasSubject ?concept ;
             ab:itemKey ?bookKey ;
             rdfs:label ?title ;
+            ab:sortKey ?titleSortKey ;
             .
 
           # Card details for each book. Creators and the imprint are aggregated per
@@ -144,7 +145,7 @@ WHERE {
                  COALESCE(STR(?thumbHeight), "")
                ) AS ?bookToken)
         }
-        ORDER BY LCASE(?title) ?bookKey
+        ORDER BY ?titleSortKey ?bookKey
       }
     }
     GROUP BY ?concept
