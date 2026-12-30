@@ -636,6 +636,87 @@
     {| prov:wasDerivedFrom <table/display-titles/900003> |}
     {| sh:sourceRule rule:book-label |} .
 
+<work/MADEUP09/title>
+  bf:mainTitle "¡El título!"
+    {| sh:sourceRule rule:title-by-hand |} ;
+  a bf:Title
+    {| sh:sourceRule rule:title-by-hand |} ;
+  rdfs:label "¡El título!"
+    {| sh:sourceRule rule:title-by-hand |} .
+
+<work/MADEUP09/variant-title/e977d795356a05f8feda3187a5abd3725cfc4b8ca6b7b91173819743cdae7b9b>
+  bf:mainTitle "El título"
+    {| sh:sourceRule rule:title-parts |} ;
+  bf:variantType "cover"
+    {| sh:sourceRule rule:title-marc |} ;
+  a bf:VariantTitle
+    {| sh:sourceRule rule:title-marc |} ;
+  rdfs:label "El título"
+    {| sh:sourceRule rule:title-marc |} .
+
+<work/MADEUP09>
+  bf:title <work/MADEUP09/title>
+    {| prov:wasDerivedFrom <table/display-titles/900004> |}
+    {| sh:sourceRule rule:title-by-hand |} ;
+  bf:title <work/MADEUP09/variant-title/e977d795356a05f8feda3187a5abd3725cfc4b8ca6b7b91173819743cdae7b9b>
+    {| prov:wasDerivedFrom <marc/book/MADEUP09/2> |}
+    {| sh:sourceRule rule:title-marc |} ;
+  rdfs:label "¡El título!"
+    {| prov:wasDerivedFrom <table/display-titles/900004> |}
+    {| sh:sourceRule rule:book-label |} .
+
+<work/MADEUP10/title>
+  bf:mainTitle "Das Buch"
+    {| sh:sourceRule rule:title-parts |} ;
+  a bf:Title
+    {| sh:sourceRule rule:title-marc |} ;
+  rdfs:label "Das Buch"
+    {| sh:sourceRule rule:title-marc |} .
+
+<work/MADEUP10>
+  bf:title <work/MADEUP10/title>
+    {| prov:wasDerivedFrom <marc/book/MADEUP10/1> |}
+    {| sh:sourceRule rule:title-marc |} ;
+  rdfs:label "Das Buch"
+    {| prov:wasDerivedFrom <marc/book/MADEUP10/1> |}
+    {| sh:sourceRule rule:book-label |} .
+
+<work/MADEUP11/title>
+  bf:mainTitle "[A book"
+    {| sh:sourceRule rule:title-parts |} ;
+  bf:partName "Set A"
+    {| sh:sourceRule rule:title-parts |} ;
+  bf:subtitle "and others]"
+    {| sh:sourceRule rule:title-parts |} ;
+  a bf:Title
+    {| sh:sourceRule rule:title-marc |} ;
+  rdfs:label "[A book: and others]. Set A"
+    {| sh:sourceRule rule:title-marc |} .
+
+<work/MADEUP11>
+  bf:title <work/MADEUP11/title>
+    {| prov:wasDerivedFrom <marc/book/MADEUP11/1> |}
+    {| sh:sourceRule rule:title-marc |} ;
+  rdfs:label "[A book: and others]. Set A"
+    {| prov:wasDerivedFrom <marc/book/MADEUP11/1> |}
+    {| sh:sourceRule rule:book-label |} .
+
+<work/MADEUP12/title>
+  bf:mainTitle "Frame[ D"
+    {| sh:sourceRule rule:title-parts |} ;
+  a bf:Title
+    {| sh:sourceRule rule:title-marc |} ;
+  rdfs:label "Frame[ D"
+    {| sh:sourceRule rule:title-marc |} .
+
+<work/MADEUP12>
+  bf:title <work/MADEUP12/title>
+    {| prov:wasDerivedFrom <marc/book/MADEUP12/1> |}
+    {| sh:sourceRule rule:title-marc |} ;
+  rdfs:label "Frame[ D"
+    {| prov:wasDerivedFrom <marc/book/MADEUP12/1> |}
+    {| sh:sourceRule rule:book-label |} .
+
 <work/MP5E5D44/title>
   bf:mainTitle "Gesammelte Werke"
     {| sh:sourceRule rule:title-parts |} ;

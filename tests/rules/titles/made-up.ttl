@@ -102,3 +102,41 @@
 <marc/book/MADEUP08/1/1> m:code "a" ; m:position 1 ; m:value "L'exposition /" .
 <table/display-titles/900003> a t:DisplayTitle ; t:position 900003 ;
   xyz:canonicalKey "MADEUP08" ; xyz:mainTitle "The artist's title" .
+
+# A 245 that differs from the title set by hand only in punctuation or spaces is a mistake,
+# and not a variant title. A 246 that does is one.
+<marc/book/MADEUP09> m:track "book" ; m:key "MADEUP09" ;
+  m:field <marc/book/MADEUP09/1>, <marc/book/MADEUP09/2> .
+<marc/book/MADEUP09/1> m:tag "245" ; m:ind1 "0" ; m:ind2 "0" ; m:position 1 ;
+  m:subfield <marc/book/MADEUP09/1/1> .
+<marc/book/MADEUP09/1/1> m:code "a" ; m:position 1 ; m:value "!El título !" .
+<marc/book/MADEUP09/2> m:tag "246" ; m:ind1 "3" ; m:ind2 "4" ; m:position 2 ;
+  m:subfield <marc/book/MADEUP09/2/1> .
+<marc/book/MADEUP09/2/1> m:code "a" ; m:position 1 ; m:value "El título" .
+<table/display-titles/900004> a t:DisplayTitle ; t:position 900004 ;
+  xyz:canonicalKey "MADEUP09" ; xyz:mainTitle "¡El título!" .
+
+# The control characters around a leading article are dropped.
+<marc/book/MADEUP10> m:track "book" ; m:key "MADEUP10" ; m:field <marc/book/MADEUP10/1> .
+<marc/book/MADEUP10/1> m:tag "245" ; m:ind1 "1" ; m:ind2 "0" ; m:position 1 ;
+  m:subfield <marc/book/MADEUP10/1/1> .
+<marc/book/MADEUP10/1/1> m:code "a" ; m:position 1 ; m:value "\u0098Das\u009C Buch" .
+
+# A bracket that is closed in the $c is closed at the end of the title, here in the $b
+# though it was opened in the $a. The $p is after the $c, so it is not that end.
+<marc/book/MADEUP11> m:track "book" ; m:key "MADEUP11" ; m:field <marc/book/MADEUP11/1> .
+<marc/book/MADEUP11/1> m:tag "245" ; m:ind1 "1" ; m:ind2 "0" ; m:position 1 ;
+  m:subfield <marc/book/MADEUP11/1/1>, <marc/book/MADEUP11/1/2>, <marc/book/MADEUP11/1/3>,
+             <marc/book/MADEUP11/1/4> .
+<marc/book/MADEUP11/1/1> m:code "a" ; m:position 1 ; m:value "[A book :" .
+<marc/book/MADEUP11/1/2> m:code "b" ; m:position 2 ; m:value "and others /" .
+<marc/book/MADEUP11/1/3> m:code "c" ; m:position 3 ; m:value "by an artist]." .
+<marc/book/MADEUP11/1/4> m:code "p" ; m:position 4 ; m:value "Set A." .
+
+# But one that is never closed is left, since it may be the artist's, and so is one if the
+# $c's brackets are its own.
+<marc/book/MADEUP12> m:track "book" ; m:key "MADEUP12" ; m:field <marc/book/MADEUP12/1> .
+<marc/book/MADEUP12/1> m:tag "245" ; m:ind1 "1" ; m:ind2 "0" ; m:position 1 ;
+  m:subfield <marc/book/MADEUP12/1/1>, <marc/book/MADEUP12/1/2> .
+<marc/book/MADEUP12/1/1> m:code "a" ; m:position 1 ; m:value "Frame[ D /" .
+<marc/book/MADEUP12/1/2> m:code "c" ; m:position 2 ; m:value "[by an artist]" .
