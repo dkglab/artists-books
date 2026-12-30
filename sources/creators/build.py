@@ -147,14 +147,21 @@ def split_dates(heading):
     return heading[:m.start()].rstrip(" ,"), heading[m.start():].strip(" ,")
 
 
-def strip_roles(heading):
-    """A personal heading without relator terms stuck on its end: 'Chen, Julie'
-    from 'Chen, Julie, artist'. Only an inverted name (one with a comma left)
-    is stripped, so the forename is never mistaken for a role."""
+def split_roles(heading):
+    """('Chen, Julie', ['artist']) from 'Chen, Julie, artist': a personal
+    heading without the relator terms stuck on its end, and those terms. Only an
+    inverted name (one with a comma left) is split, so the forename is never
+    mistaken for a role. marc_harvest.py uses it for UW-Madison's names (#245)."""
     m = ROLE_TAIL.search(heading)
     if not m or "," not in heading[:m.start()]:
-        return heading
-    return heading[:m.start()].rstrip(" ,")
+        return heading, []
+    return heading[:m.start()].rstrip(" ,"), \
+        [t.lower() for t in re.findall(_ROLE, m.group(0), re.I)]
+
+
+def strip_roles(heading):
+    """A personal heading without relator terms stuck on its end."""
+    return split_roles(heading)[0]
 
 
 def personal_heading(tag, heading):

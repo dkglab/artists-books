@@ -88,6 +88,9 @@ import xml.etree.ElementTree as ET
 import zipfile
 
 HERE        = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, os.pardir, "creators"))
+from build import split_roles  # noqa: E402  -- one list of role words for both (#245)
+
 MARC_DIR    = os.path.join(HERE, "harvest")  # gitignored harvest state, per-CSV subdir
 # The committed reject lists (#261), one per track. Both are read for every
 # run: canonical keys are unique across the tracks, so a row can only ever
@@ -1289,6 +1292,9 @@ def uw_to_marcxml(data):
       020  isbns.
       100/700  display_author and the remaining names, already inverted as MARC
            expects, with $0 from infocard_data where the heading matches.
+           display_author can end in the author's roles ("Chen, Julie, artist"),
+           which go in $e; the names never do, so without that the same person
+           would be repeated in a 700 (#245).
       245  title, split on ISBD " : " into $a/$b, with responsibility in $c.
            The graph does not read 245 (the title is a plain rdfs:label off the
            CSV, #11) but verify_title does, so this is what gates a title hit.
@@ -1308,8 +1314,10 @@ def uw_to_marcxml(data):
     rec = ET.Element(f"{{{MARC_NS}}}record")
 
     def datafield(tag, ind1=" ", ind2=" ", **subs):
-        """Append tag with the given subfields, skipping empty ones."""
-        pairs = [(c, v) for c, v in subs.items() if v]
+        """Append tag with the given subfields, skipping empty ones. A list of
+        values repeats the subfield."""
+        pairs = [(c, v) for c, vs in subs.items()
+                 for v in (vs if isinstance(vs, list) else [vs]) if v]
         if not pairs:
             return
         df = ET.SubElement(rec, f"{{{MARC_NS}}}datafield")
@@ -1327,12 +1335,13 @@ def uw_to_marcxml(data):
         datafield("020", a=isbn)
 
     authorities = uw_authority_ids(data)
-    primary = (data.get("display_author") or "").strip()
+    primary, roles = split_roles((data.get("display_author") or "").strip())
     if primary:
-        datafield("100", ind1="1", a=primary, **{"0": authorities.get(norm(primary), "")})
+        datafield("100", ind1="1", a=primary, e=roles,
+                  **{"0": authorities.get(norm(primary), "")})
     for name in (data.get("names") or []):
         name = (name or "").strip()
-        if name and name != primary:
+        if name and norm(name) != norm(primary):
             datafield("700", ind1="1", a=name, **{"0": authorities.get(norm(name), "")})
 
     title = (data.get("title") or "").strip()
