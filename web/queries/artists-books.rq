@@ -577,7 +577,7 @@ WHERE {
                   {
                     SELECT DISTINCT ?citation ?page
                     WHERE { ?citation ab:onPageNumber ?page . }
-                    ORDER BY xsd:integer(REPLACE(STR(?page), "[^0-9].*$", ""))
+                    ORDER BY (IF(REGEX(STR(?page), "^[0-9]"), xsd:integer(REPLACE(STR(?page), "[^0-9].*$", "")), IF(STR(?page) = "back cover", 100000, 0))) ?page
                   }
                 }
                 GROUP BY ?citation
@@ -590,7 +590,7 @@ WHERE {
                   {
                     SELECT DISTINCT ?citation ?imagePage
                     WHERE { ?citation ab:imagesOnPageNumber ?imagePage . }
-                    ORDER BY xsd:integer(REPLACE(STR(?imagePage), "[^0-9].*$", ""))
+                    ORDER BY (IF(REGEX(STR(?imagePage), "^[0-9]"), xsd:integer(REPLACE(STR(?imagePage), "[^0-9].*$", "")), IF(STR(?imagePage) = "back cover", 100000, 0))) ?imagePage
                   }
                 }
                 GROUP BY ?citation
