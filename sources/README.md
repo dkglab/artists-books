@@ -399,7 +399,7 @@ ssid,uuid,datePath,iiifPath,width,height,filename,fileCount,imageViewType,status
 > rows are never touched. For any future SSIDs, the same by-hand route (see the
 > prompt in #168) plus `make -C sources ssid-media-import` is the way in. Four more
 > came in that way for #262, so `ssid-media.csv` now has 1,190 images: all of the
-> SSIDs but the 9 below.
+> SSIDs but the 9 below and two still to collect (#315).
 
 **Of the 1,127 SSIDs harvested by redirect, all resolve and 1,118 have a IIIF path.** The remaining 9 are
 `restricted`: the redirect chain gives their UUID and date partition, but every
