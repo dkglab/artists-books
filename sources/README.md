@@ -215,7 +215,9 @@ because lib 1 carries almost no `sameAs` (just 7 of its 1,341 books).
   publisher are those of the MARC record. A group with no `yes` isn't merged. Then
   see "A merge" above. The `wrong-marc` records are on the
   reject list (#214), which leaves some rows here whose group is gone from the
-  sheet: keep them, since they still say which books to merge.
+  sheet: keep them, since they still say which books to merge. A group can also be
+  added by hand for one book catalogued under two OCLC numbers (#233), when a `same` in
+  the split decisions would keep the wrong key. Its `groupId` is the kept book's number.
 - `cross-track-review.csv` — the **generated** review surface for works that may
   be in **both** lists (#113). The dedup runs each list on its own, so a work
   that is both an artist's book and a reference work (Keith Smith's *Two hundred
