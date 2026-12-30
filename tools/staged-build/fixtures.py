@@ -18,9 +18,9 @@ The rules run in our runner and again in PurRDF, an independent engine, which
 must infer the same. `make fixture` writes input.ttl: OF lists works by key, each
 of which brings its MARC records and the table rows with its key in a cell, single
 fields by key and position (225WX3DB/9), whole tables by name, and single rows as
-they are in their IRIs (agents/5). Of a record, it keeps only the fields that the
-rules name in a dct:source. A rule that reads another field, and doesn't say so,
-finds nothing here.
+they are in their IRIs (agents/5). Of what a work brings, it keeps only the fields
+and the tables that the rules name in a dct:source. A rule that reads another, and
+doesn't say so, finds nothing here.
 """
 import argparse
 import difflib
@@ -38,6 +38,7 @@ PREFIXES = {
     "ab": AB,
     "bf": "http://id.loc.gov/ontologies/bibframe/",
     "bflc": "http://id.loc.gov/ontologies/bflc/",
+    "foaf": "http://xmlns.com/foaf/0.1/",
     "m": AB + "marc#",
     "madsrdf": "http://www.loc.gov/mads/rdf/v1#",
     "owl": "http://www.w3.org/2002/07/owl#",
@@ -193,8 +194,9 @@ def extract(name, wanted):
             found |= {key, "/".join([key, *field[:1]])}
     # Leave out the fields with a tag that the rules don't name, then every link to
     # a field that is not here.
-    with open(rules_file(name), encoding="utf-8") as rules:
-        tags = set(re.findall(r"\bmarctag:(\w+)", rules.read()))
+    with open(rules_file(name), encoding="utf-8") as file:
+        rules = file.read()
+    tags, named_tables = (set(re.findall(rf"\b{prefix}:([\w-]+)", rules)) for prefix in ("marctag", "table"))
     unread = {s for s, cells in rows.items() for p, o in cells
               if p == f"<{AB}marc#tag>" and o.strip('"') not in tags}
     rows = {s: cells for s, cells in rows.items()
@@ -206,9 +208,15 @@ def extract(name, wanted):
         table_rows[s].append((p, o))
     for s, cells in table_rows.items():
         row = s.removeprefix(f"<{AB}table/").rstrip(">")
-        named = {row, row.split("/")[0]} & tables
-        values = {o.strip('"') for _, o in cells}
-        if named or values & works or any(set(f.split("/")) <= values for f in fields):
+        table = row.split("/")[0]
+        named = {row, table} & tables
+        # The keys of the works wanted, in a table that the rules read, or the key of a
+        # field wanted and its position. Any other number, such as a book's numPages, is
+        # not a position.
+        values = {o.strip('"') for _, o in cells} if table in named_tables else set()
+        positions = {o.strip('"') for p, o in cells if p == f"<{PREFIXES['xyz']}position>"}
+        if named or values & works or any(
+                key in values and position in positions for key, position in (f.split("/") for f in fields)):
             rows[s] = cells
             found |= named | values & works
     if missing := set(wanted) - found:

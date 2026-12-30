@@ -9,6 +9,7 @@ small example.
 - `agents.ttl` describes the people and bodies credited.
 - `related-works.ttl` relates a book to the works that it contains, derives from or
   belongs to.
+- `identifiers.ttl` gives a work its OCLC number, WorldCat page and ISBN.
 
 - `prefixes.ttl` has the prefixes that every rule can use, and names the version
   of the SHACL draft that the rules follow.
@@ -33,10 +34,10 @@ make graph-diff        # compare all the constructed graphs with them
 3. Pick the awkward records and run
    `make fixture NAME=<name> OF="225WX3DB 23XXDBF4 relators"`.
    This writes `tests/rules/<name>/input.ttl`, with the MARC records of those two
-   works, the table rows that mention their keys, and the whole of `relators`. It
-   keeps only the MARC fields that the rules name in their `dct:source`, so write the
-   rules first. From a long record, take single fields by position, such as
-   `225WX3DB/9`. For rules that read only a table, list its rows: `agents/1 agents/5`.
+   works, the table rows that mention their keys, and the whole of `relators`. Of what
+   the works bring, it keeps only the MARC fields and the tables that the rules name in
+   their `dct:source`, so write the rules first. From a long record, take single fields
+   by position, such as `225WX3DB/9`. For rules that read only a table, list its rows: `agents/1 agents/5`.
    For a case that no record has yet, write the fields by hand in `made-up.ttl` beside
    it, as [`related-works`](../tests/rules/related-works/made-up.ttl) does.
 4. Run `make test-rules UPDATE=1`, and read `expected.ttl` before committing it.
@@ -74,6 +75,10 @@ make graph-diff        # compare all the constructed graphs with them
 - **Every record is for a work in its track's list.** The build checks that first
   ([`check_works.py`](../tools/staged-build/check_works.py)), so a rule can start from
   the records without reading `artists-books.csv` or `reference-works.csv`.
+- **Match the triple itself before asking for its annotation.** Jena can look up an
+  annotation of `<<( ?work ?p ?o )>>` only if it knows all three. If not, it goes through
+  every annotation, and may do that for each row. `rule:worldcat-page` took 19 s without
+  its first line, and 0.1 s with it.
 - **Don't join on a variable that may be unbound.** It matches everything.
 - **`BIND` sees only its own group**, not the variables bound outside a `UNION`
   branch.

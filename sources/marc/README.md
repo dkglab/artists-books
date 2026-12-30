@@ -131,7 +131,7 @@ rather than a per-source footnote: **a discovery layer's result list is a
 shortlist, never a record.**
 
 What the synthesis maps, and what it does not: `001` (the OCLC control number in
-its prefixed `ocm`/`ocn`/`on` form, so the WorldCat link `artists-books.rq` mints
+its prefixed `ocm`/`ocn`/`on` form, so the WorldCat link `identifiers.ttl` makes
 from `001` is correct — unlike eHive, this source has a real one; where it does
 not, no `001` is emitted rather than a fabricated one, per #130), `020`,
 `100`/`700` with `$0` from `infocard_data`'s LC name-authority ids, `245` split
@@ -504,8 +504,8 @@ display-title and correction rows, but leaves a `merge` case's split row as it w
 **`reference-works-marc/`** — via its own explicit Makefile target, like the
 books track (not the `marc/%-marc` pattern rule, which is keyed to the
 per-library `zotero/` exports). Each record is stamped with a synthetic
-`999 $a <canonicalKey>` so it joins its `reference-works.rq` row directly on
-`?canonical_key`, and harvest state (resumable) lives under `harvest/<csv-stem>/`
+`999 $a <canonicalKey>`, which is the key that the rules and `publications.rq` find
+its work by, and harvest state (resumable) lives under `harvest/<csv-stem>/`
 (gitignored; only the `<stem>-marc/` product is committed). Harvesting the
 deduped canonical list (rather than the pre-dedup 157-row "Reference resources"
 collection) keeps the directory to exactly the 155 canonical works — an earlier
@@ -541,9 +541,8 @@ make -C sources marc/reference-works-marc
 python3 marc/marc_harvest.py --csv reference-works.csv --out marc/reference-works-marc
 ```
 
-> **Minimally wired into the graph.** `reference-works.rq` builds the
-> `ab:ReferenceWork` nodes from the canonical `reference-works.csv`, and now also
-> reads a **basic slice** of `reference-works-marc/` — just the primary
-> creator (`100 $a`), joined by `999 $a` — emitted as a `bflc:PrimaryContribution`.
-> The rest of the MARC's richer data (OCLC/WorldCat, secondary creators,
-> relator roles, identity URIs, extent/dimensions) isn't in the graph yet.
+> **Partly in the graph.** `reference-works.rq` builds the `ab:ReferenceWork` nodes
+> from `reference-works.csv` alone. The records give the creators and their roles
+> (`rules/contributions.ttl`), the OCLC number and WorldCat page
+> (`rules/identifiers.ttl`) and the publication statement (`publications.rq`). The
+> rest, such as the titles and the extent, isn't in the graph.

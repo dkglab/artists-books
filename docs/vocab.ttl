@@ -226,6 +226,14 @@ t:VariantTitle a rdfs:Class ;
     rdfs:label "Variant title row" ;
     rdfs:comment "A row of sources/titles/740-variant-titles.csv, which lists by hand the MARC 740 titles that are another title of the book itself, not a related work." .
 
+t:ArtistsBook a rdfs:Class ;
+    rdfs:label "Artists' book row" ;
+    rdfs:comment "A row of sources/artists-books.csv, the list of artists' books that tools/fuzzy-match/dedup.py makes from Zotero. The row, not the book, which is an ab:ArtistsBook." .
+
+t:ReferenceWork a rdfs:Class ;
+    rdfs:label "Reference work row" ;
+    rdfs:comment "A row of sources/reference-works.csv, the list of reference works that tools/fuzzy-match/dedup.py makes from Zotero. The row, not the work, which is an ab:ReferenceWork." .
+
 t:position a rdf:Property ;
     rdfs:label "position" ;
     rdfs:comment "The position of a row in its table, counting from 1 and leaving out the header." ;

@@ -69,7 +69,8 @@ graph/%.ttl: queries/%.rq | tools/sparql-anything/sparql-anything.jar
 #    graph/provenance.trig says which rule and which field gave each triple.
 
 MARC_DIRS := sources/marc/artists-books-marc sources/marc/reference-works-marc
-TABLES := sources/creators/agents.csv sources/relators.csv sources/titles/740-variant-titles.csv
+TABLES := sources/creators/agents.csv sources/relators.csv sources/titles/740-variant-titles.csv \
+sources/artists-books.csv sources/reference-works.csv
 SOURCE_GRAPH := graph/source/marc.nt graph/source/tables.nt
 
 source-graph: $(SOURCE_GRAPH)
@@ -112,11 +113,10 @@ tools/staged-build/check_rule_sets.py | tools/jena/bin/riot
 	@echo "$(RULES) are valid."
 	@touch $@
 
-# The rules take their works from the records and from agents.csv, not from the
+# Most rules take their works from the records and from agents.csv, not from the
 # lists of works, so a record left behind by a work that the dedup merged into
 # another would give credits and related works to a work that no other graph has.
-# check_works.py (~2 s) fails the build instead. Order-only for the run, which
-# doesn't read the lists: a change to them needs the check again, but not the rules.
+# check_works.py (~2 s) fails the build instead.
 graph/.works-checked: graph/source/marc.nt sources/creators/agents.csv \
 sources/artists-books.csv sources/reference-works.csv \
 tools/staged-build/check_works.py tools/staged-build/check_copy.py
@@ -153,6 +153,14 @@ tools/staged-build/check_provenance.py tools/staged-build/build_record.py \
 $(RULE_OUTPUTS): graph/.rules-run
 	@touch $@
 
+# tools/fuzzy-match/marc_oclc.py is a copy of the OCLC rules for the review sheets,
+# which read the records themselves. This fails the build if the two disagree on
+# any record (~1 s), so that a change to one can't leave the other behind (#222).
+graph/.oclc-checked: graph/identifiers.ttl tools/fuzzy-match/marc_oclc.py \
+tools/staged-build/check_oclc.py tools/staged-build/check_copy.py
+	python3 tools/staged-build/check_oclc.py $<
+	@touch $@
+
 # Which rule credited each person on a work, and what the field it read says:
 # `make why-credited KEY=225WX3DB`. Only that work's MARC is loaded, because the
 # whole copy takes 20 s.
@@ -182,8 +190,8 @@ why-credited: graph/.rules-run | tools/jena/bin/riot
 # JSTOR IIIF imagery (#9), joining canonical key -> SSID -> IIIF identifier.
 # The concept URIs it emits resolve against sources/construction-methods.ttl,
 # sources/subject-terms.ttl and sources/image-view-types.ttl, which Fuseki loads
-# separately. Who is credited on a book is rules/contributions.ttl, and the works
-# it is related to are rules/related-works.ttl.
+# separately. Who is credited on a book is rules/contributions.ttl, the works it is
+# related to are rules/related-works.ttl, and its identifiers rules/identifiers.ttl.
 graph/artists-books.ttl: \
 sources/artists-books.csv \
 sources/marc/artists-books-marc \
@@ -197,10 +205,7 @@ sources/languages.csv \
 sources/artstor-ssid.csv \
 sources/ssid-media.csv
 
-graph/reference-works.ttl: \
-sources/reference-works.csv \
-sources/marc/reference-works-marc \
-$(wildcard sources/marc/reference-works-marc/*.xml)
+graph/reference-works.ttl: sources/reference-works.csv
 
 # The publication statement of both tracks (#21): one query over both
 # canonical lists and both MARC directories, so the MARC 264/260 + 008 reading
@@ -337,7 +342,7 @@ $(wildcard web/templates/*.json) \
 $(wildcard web/templates/layouts/*.html) \
 $(wildcard web/templates/includes/*.html) \
 $(wildcard web/static/*) \
-| tools/fuseki/fuseki-server tools/snowman/snowman
+| graph/.oclc-checked tools/fuseki/fuseki-server tools/snowman/snowman
 ifeq ($(START_FUSEKI),true)
 	$(MAKE) -s -C tools/fuseki start
 endif

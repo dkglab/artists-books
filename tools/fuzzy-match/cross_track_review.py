@@ -124,7 +124,7 @@ def isbns(field):
 
 def marc_ids(marc_dir, key):
     """(OCLC number, (server, 001) record id) of the key's MARC record, by the
-    construct queries' rule (marc_oclc.py, #222); ("", None) without one."""
+    same rule as the graph (marc_oclc.py, #222); ("", None) without one."""
     path = os.path.join(marc_dir, f"{key}.xml")
     rec = ET.parse(path).getroot().find("m:record", NS) if os.path.exists(path) else None
     return (oclc_number(rec), record_id(rec)) if rec is not None else ("", None)

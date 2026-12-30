@@ -1,13 +1,15 @@
 """Which number in a MARC record is its OCLC number, and whose record it is (#222).
 
-The rule mirrors the construct queries (queries/artists-books.rq and
-queries/reference-works.rq), so the review sheets group on the same value the
-graph carries:
+The rule is a copy of rule:oclc-number-001 and rule:oclc-number-035
+(rules/identifiers.ttl), so the review sheets group on the same value the graph
+carries. The build fails if the two disagree on any record
+(tools/staged-build/check_oclc.py), so change them together:
 
 - The 001 is an OCLC number only when it has an on/ocn/ocm prefix or the 003
   is "OCoLC". Most servers in the harvest waterfall put their own record id in
   001 (a K10plus PPN, an LC, LIBRIS or SIRSI id, an Alma MMS id), and reading
-  the first digit run of a short one makes up an OCLC number.
+  the first digit run of a short one makes up an OCLC number. Of several 001s,
+  one with the prefix comes before one without, and then the first.
 - Otherwise the record's first 035 $a "(OCoLC)..." is used.
 - Either way the number is the first digit run, leading zeros dropped, and at
   most 10 digits: a longer one is a local id.
@@ -23,9 +25,13 @@ OCLC_PREFIX = re.compile(r"\s*(on|ocn|ocm)", re.I)
 OCLC_035 = re.compile(r"\s*\(OCoLC\)\D*(\d+)")
 
 
+def _controls(rec, tag):
+    """The values of the record's `tag` control fields, in order."""
+    return [el.text for el in rec.iterfind(f"m:controlfield[@tag='{tag}']", NS) if el.text]
+
+
 def _control(rec, tag):
-    el = rec.find(f"m:controlfield[@tag='{tag}']", NS)
-    return (el.text or "") if el is not None else ""
+    return next(iter(_controls(rec, tag)), "")
 
 
 def _number(digits):
@@ -34,19 +40,20 @@ def _number(digits):
 
 
 def oclc_001(rec):
-    """True when the record's 001 is an OCLC number (prefix, or 003 OCoLC)."""
-    c001 = _control(rec, "001")
-    return bool(c001) and bool(OCLC_PREFIX.match(c001)
-                               or re.sub(r"\s", "", _control(rec, "003")) == "OCoLC")
+    """The record's 001 that is an OCLC number (prefix, or 003 OCoLC), or ""."""
+    c001s = _controls(rec, "001")
+    if prefixed := [c001 for c001 in c001s if OCLC_PREFIX.match(c001)]:
+        return prefixed[0]
+    ours = any(re.sub(r"\s", "", c003) == "OCoLC" for c003 in _controls(rec, "003"))
+    return c001s[0] if c001s and ours else ""
 
 
 def oclc_number(rec):
     """The record's OCLC number, or "" when it has none."""
-    if oclc_001(rec):
-        m = re.search(r"\d+", _control(rec, "001"))
-        n = _number(m.group(0)) if m else ""
-        if n:
-            return n
+    m = re.search(r"\d+", oclc_001(rec))
+    n = _number(m.group(0)) if m else ""
+    if n:
+        return n
     for sf in rec.iterfind("m:datafield[@tag='035']/m:subfield[@code='a']", NS):
         m = OCLC_035.match(sf.text or "")
         if m:
@@ -63,7 +70,7 @@ def server(rec):
 
 
 def record_id(rec):
-    """(server, 001) for a record whose 001 is a local record id, else None.
+    """(server, 001) for a record with no OCLC 001, only a local record id, else None.
 
     Keyed by server rather than 003, because a server's 003 is not consistent
     (LC's records carry DLC or nothing)."""

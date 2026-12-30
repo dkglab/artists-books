@@ -3,7 +3,8 @@
 # duplicates the canonical dedup missed (#70). oclc_review.py adds the books
 # that share a catalogue's own record id in 001, which the graph doesn't carry.
 # Run by `make -C sources artists-books-oclc-review.csv` against the built
-# graph/artists-books.ttl; oclc_review.py turns the rows into the review sheet.
+# graph/artists-books.ttl (the books) and graph/identifiers.ttl (their numbers);
+# oclc_review.py turns the rows into the review sheet.
 PREFIX ab:  <https://dkglab.github.io/ns/artists-books/>
 PREFIX bf:  <http://id.loc.gov/ontologies/bibframe/>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>

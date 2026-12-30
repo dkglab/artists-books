@@ -24,16 +24,15 @@ flowchart TD
     extract --> abg{{"① Build artists' books graph"}}
     marc --> abg
     extract --> refg{{"② Build reference-works graph"}}
-    marc --> refg
     extract --> pubg{{"Build publication statements"}}
     marc --> pubg
-    marc --> credits{{"Credit creators, relate works<br/>(rules/)"}}
+    marc --> credits{{"Credit creators, relate works,<br/>identify works (rules/)"}}
     extract --> credits
     extract --> cit{{"③ Build citation links"}}
 
     abg --> abttl["graph/artists-books.ttl<br/>+ SKOS schemes"]
     refg --> refttl["graph/reference-works.ttl"]
-    credits --> crttl["graph/contributions.ttl<br/>graph/agents.ttl<br/>graph/related-works.ttl"]
+    credits --> crttl["graph/contributions.ttl<br/>graph/agents.ttl<br/>graph/related-works.ttl<br/>graph/identifiers.ttl"]
     pubg --> pubttl["graph/publications.ttl"]
     pubttl --> pubag{{"Resolve publishers<br/>(publishers/build.py)"}}
     pubag --> publttl["graph/publishers.ttl"]
@@ -55,8 +54,9 @@ flowchart TD
 
 `dedup.py` collapses the three Zotero libraries into the canonical
 `artists-books.csv` / `reference-works.csv` lists (issue #82) that feed all three
-build stages; the MARC harvest enriches the two graph stages. The four stages are
-detailed below.
+build stages. The MARC harvest feeds stage ①, and the publication statements and the
+rules, which cover both tracks. Stage ② reads no MARC. The four stages are detailed
+below.
 
 ## ① Building the artists' books graph
 
@@ -116,9 +116,10 @@ flowchart TD
     assid -->|"ab:sourceImage join"| abrq
     smedia --> abrq
     abrq --> abttl["graph/artists-books.ttl"]
-    cragents --> crrules{{"rules/*.ttl<br/>(see Credits and related works)"}}
+    cragents --> crrules{{"rules/*.ttl<br/>(see Credits, related works and identifiers)"}}
     marc --> crrules
-    crrules --> crttl["graph/contributions.ttl<br/>graph/agents.ttl<br/>graph/related-works.ttl"]
+    abcsv -->|"ISBN"| crrules
+    crrules --> crttl["graph/contributions.ttl<br/>graph/agents.ttl<br/>graph/related-works.ttl<br/>graph/identifiers.ttl"]
 
     classDef input fill:#e8f0fe,stroke:#4285f4,stroke-width:2px;
     classDef output fill:#e6f4ea,stroke:#34a853,stroke-width:2px;
@@ -157,7 +158,7 @@ hand `decisions.csv`) into `creators/agents.csv`, which gives one agent URI and
 one label per person — plus a Zotero-creator fallback for books with no MARC. See
 [`sources/creators/README.md`](../sources/creators/README.md).
 
-### Credits and related works
+### Credits, related works and identifiers
 
 These are the first concerns built by **rules** rather than a construct query
 ([`PLAN.md`](../PLAN.md)). `queries/marc.rq` and `queries/tables.rq` copy both MARC
@@ -170,20 +171,23 @@ directories and the tables that the rules need to RDF as they are.
   name/title fields name (#32): what it contains, what it is based on, the serial it
   was issued in. A 740 listed in `titles/740-variant-titles.csv` is another title of
   the book instead.
+- `rules/identifiers.ttl` gives each work its OCLC number and WorldCat page, from the
+  `001` if that is an OCLC number and else the first `035 $a (OCoLC)…` (#51, #222),
+  and the ISBN that Zotero has, for books and reference works alike.
 
 `graph/provenance.trig` says which rule gave each statement, and which field and
-row each credit or related work came from. `make why-credited KEY=225WX3DB` shows
-the credits of one work. See [`rules/README.md`](../rules/README.md).
+row each credit, related work or identifier came from. `make why-credited
+KEY=225WX3DB` shows the credits of one work. See [`rules/README.md`](../rules/README.md).
 
 ```mermaid
 flowchart TD
     marc["artists-books-marc/ + reference-works-marc/"]
-    tables["creators/agents.csv (see above)<br/>relators.csv<br/>titles/740-variant-titles.csv"]
+    tables["creators/agents.csv (see above)<br/>relators.csv<br/>titles/740-variant-titles.csv<br/>artists-books.csv<br/>reference-works.csv"]
 
     marc -->|"marc.rq"| copy["graph/source/<br/>(plain RDF copies)"]
     tables -->|"tables.rq"| copy
-    copy --> rules{{"rules/contributions.ttl<br/>rules/agents.ttl<br/>rules/related-works.ttl<br/>(tools/shacl-rules)"}}
-    rules --> crttl["graph/contributions.ttl<br/>graph/agents.ttl<br/>graph/related-works.ttl"]
+    copy --> rules{{"rules/contributions.ttl<br/>rules/agents.ttl<br/>rules/related-works.ttl<br/>rules/identifiers.ttl<br/>(tools/shacl-rules)"}}
+    rules --> crttl["graph/contributions.ttl<br/>graph/agents.ttl<br/>graph/related-works.ttl<br/>graph/identifiers.ttl"]
     rules --> prov["graph/provenance.trig"]
 
     classDef input fill:#e8f0fe,stroke:#4285f4,stroke-width:2px;
@@ -214,16 +218,17 @@ flowchart TD
     catalogs[("Library catalogs")]
 
     dedup --> refcsv["reference-works.csv<br/>(canonical list)"]
-    catalogs -->|"marc_harvest.py (YAZ)"| refmarc["reference-works-marc/ *"]
+    catalogs -->|"marc_harvest.py (YAZ)"| refmarc["reference-works-marc/"]
 
     refcsv --> refrq{{"reference-works.rq<br/>(SPARQL-Anything CONSTRUCT)"}}
-    refmarc -->|"OCLC number *"| refrq
     refrq --> refttl["graph/reference-works.ttl"]
 
     refcsv --> pubrq{{"publications.rq<br/>(SPARQL-Anything CONSTRUCT)"}}
     refmarc -->|"264/260 + 008"| pubrq
     abinputs(["artists-books.csv + artists-books-marc/<br/>(see ①)"]) --> pubrq
     pubrq --> pubttl["graph/publications.ttl"]
+    refmarc --> rules{{"rules/*.ttl *"}}
+    refcsv -->|"ISBN"| rules
 
     classDef input fill:#e8f0fe,stroke:#4285f4,stroke-width:2px;
     classDef output fill:#e6f4ea,stroke:#34a853,stroke-width:2px;
@@ -276,10 +281,9 @@ flowchart TD
     class publttl output;
 ```
 
-`*` `reference-works.rq` reads `reference-works-marc/` only for the OCLC number /
-WorldCat link (`001`, #51), joined by `999 $a`; the rest of the reference graph
-comes from the CSV. The creators (every 1xx/7xx field with its roles, #40) come
-from the same rules as the books' (see *Credits* above).
+`*` `reference-works.rq` reads only the CSV. The creators (every 1xx/7xx field with
+its roles, #40), the OCLC number, the WorldCat page and the ISBN (#51) come from the
+same rules as the books' (see *Credits, related works and identifiers* above).
 
 ## ③ Building the citation links
 
@@ -324,7 +328,7 @@ flowchart TD
     refttl["graph/reference-works.ttl"]
     pubttl["graph/publications.ttl"]
     publttl["graph/publishers.ttl"]
-    crttl["graph/contributions.ttl<br/>graph/agents.ttl<br/>graph/related-works.ttl"]
+    crttl["graph/contributions.ttl<br/>graph/agents.ttl<br/>graph/related-works.ttl<br/>graph/identifiers.ttl"]
     citttl["sources/citations.ttl"]
     cmttl["sources/construction-methods.ttl"]
     smttl["sources/subject-terms.ttl"]
@@ -340,7 +344,7 @@ flowchart TD
     cmttl -->|"loaded as-is (no query)"| fuseki
     smttl -->|"loaded as-is (no query)"| fuseki
     ivttl -->|"loaded as-is (no query)"| fuseki
-    sortrq{{"sort-keys.rq<br/>(arq CONSTRUCT over the ten files)"}} --> sortttl["graph/sort-keys.ttl"]
+    sortrq{{"sort-keys.rq<br/>(arq CONSTRUCT over the other files)"}} --> sortttl["graph/sort-keys.ttl"]
     sortttl --> fuseki
 
     fuseki --> snowman{{"Snowman<br/>(SELECT queries + Go templates)"}}

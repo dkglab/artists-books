@@ -1,0 +1,105 @@
+@base <https://dkglab.github.io/ns/artists-books/> .
+@prefix m: <https://dkglab.github.io/ns/artists-books/marc#> .
+@prefix t: <https://dkglab.github.io/ns/artists-books/table#> .
+@prefix xyz: <http://sparql.xyz/facade-x/data/> .
+
+# Records and rows that we don't have, but could get. They are made up, and this file
+# is written by hand: `make fixture` doesn't touch it.
+
+# A 001 with no prefix is an OCLC number if the 003 says so, spaces or not.
+<marc/book/MADEUP01> m:track "book" ; m:key "MADEUP01" ;
+  m:field <marc/book/MADEUP01/2>, <marc/book/MADEUP01/3> .
+<marc/book/MADEUP01/2> m:tag "001" ; m:position 2 ; m:value " 00123456 " .
+<marc/book/MADEUP01/3> m:tag "003" ; m:position 3 ; m:value "OCoLC " .
+
+# A short one with another library's 003 is not, and there is no 035.
+<marc/book/MADEUP02> m:track "book" ; m:key "MADEUP02" ;
+  m:field <marc/book/MADEUP02/2>, <marc/book/MADEUP02/3> .
+<marc/book/MADEUP02/2> m:tag "001" ; m:position 2 ; m:value "123456" .
+<marc/book/MADEUP02/3> m:tag "003" ; m:position 3 ; m:value "DLC" .
+
+# A 001 of 11 digits is not, even with a prefix, so the 035 gives the number: its
+# first $a, not its second, nor the $z, which is a cancelled number.
+<marc/book/MADEUP03> m:track "book" ; m:key "MADEUP03" ;
+  m:field <marc/book/MADEUP03/2>, <marc/book/MADEUP03/9> .
+<marc/book/MADEUP03/2> m:tag "001" ; m:position 2 ; m:value "ocn12345678901" .
+<marc/book/MADEUP03/9> m:tag "035" ; m:ind1 " " ; m:ind2 " " ; m:position 9 ;
+  m:subfield <marc/book/MADEUP03/9/1>, <marc/book/MADEUP03/9/2>, <marc/book/MADEUP03/9/3> .
+<marc/book/MADEUP03/9/1> m:code "z" ; m:position 1 ; m:value "(OCoLC)111" .
+<marc/book/MADEUP03/9/2> m:code "a" ; m:position 2 ; m:value " (OCoLC)ocm00000222 " .
+<marc/book/MADEUP03/9/3> m:code "a" ; m:position 3 ; m:value "(OCoLC)333" .
+
+# Field 9 is before field 10. Field 8 has no number, and field 7 is not OCLC's.
+<marc/book/MADEUP04> m:track "book" ; m:key "MADEUP04" ;
+  m:field <marc/book/MADEUP04/7>, <marc/book/MADEUP04/8>, <marc/book/MADEUP04/9>,
+          <marc/book/MADEUP04/10> .
+<marc/book/MADEUP04/7> m:tag "035" ; m:ind1 " " ; m:ind2 " " ; m:position 7 ;
+  m:subfield <marc/book/MADEUP04/7/1> .
+<marc/book/MADEUP04/7/1> m:code "a" ; m:position 1 ; m:value "(DE-599)777" .
+<marc/book/MADEUP04/8> m:tag "035" ; m:ind1 " " ; m:ind2 " " ; m:position 8 ;
+  m:subfield <marc/book/MADEUP04/8/1> .
+<marc/book/MADEUP04/8/1> m:code "a" ; m:position 1 ; m:value "(OCoLC)" .
+<marc/book/MADEUP04/9> m:tag "035" ; m:ind1 " " ; m:ind2 " " ; m:position 9 ;
+  m:subfield <marc/book/MADEUP04/9/1> .
+<marc/book/MADEUP04/9/1> m:code "a" ; m:position 1 ; m:value "(OCoLC)999" .
+<marc/book/MADEUP04/10> m:tag "035" ; m:ind1 " " ; m:ind2 " " ; m:position 10 ;
+  m:subfield <marc/book/MADEUP04/10/1> .
+<marc/book/MADEUP04/10/1> m:code "a" ; m:position 1 ; m:value "(OCoLC)1010" .
+
+# The first 035 has too many digits, and the second is not the record's own, so
+# there is no number. A 001 of zeros is no number either.
+<marc/book/MADEUP05> m:track "book" ; m:key "MADEUP05" ;
+  m:field <marc/book/MADEUP05/2>, <marc/book/MADEUP05/8>, <marc/book/MADEUP05/9> .
+<marc/book/MADEUP05/2> m:tag "001" ; m:position 2 ; m:value "ocm00000000" .
+<marc/book/MADEUP05/8> m:tag "035" ; m:ind1 " " ; m:ind2 " " ; m:position 8 ;
+  m:subfield <marc/book/MADEUP05/8/1> .
+<marc/book/MADEUP05/8/1> m:code "a" ; m:position 1 ; m:value "(OCoLC)12345678901" .
+<marc/book/MADEUP05/9> m:tag "035" ; m:ind1 " " ; m:ind2 " " ; m:position 9 ;
+  m:subfield <marc/book/MADEUP05/9/1> .
+<marc/book/MADEUP05/9/1> m:code "a" ; m:position 1 ; m:value "(OCoLC)555" .
+
+# A prefix in capitals.
+<marc/reference/MADEUP06> m:track "reference" ; m:key "MADEUP06" ;
+  m:field <marc/reference/MADEUP06/2> .
+<marc/reference/MADEUP06/2> m:tag "001" ; m:position 2 ; m:value "OCM00000666" .
+
+# Two 001s, and a 003 that would make either an OCLC number. The one with the prefix is
+# taken, though it is second. 549UMUL6 has the same two, but its 003 is SIRSI.
+<marc/book/MADEUP07> m:track "book" ; m:key "MADEUP07" ;
+  m:field <marc/book/MADEUP07/2>, <marc/book/MADEUP07/3>, <marc/book/MADEUP07/4> .
+<marc/book/MADEUP07/2> m:tag "001" ; m:position 2 ; m:value "a2624236" .
+<marc/book/MADEUP07/3> m:tag "001" ; m:position 3 ; m:value "ocm50932604" .
+<marc/book/MADEUP07/4> m:tag "003" ; m:position 4 ; m:value "OCoLC" .
+
+# Neither has the prefix, so the first is taken: field 9, not field 10.
+<marc/book/MADEUP08> m:track "book" ; m:key "MADEUP08" ;
+  m:field <marc/book/MADEUP08/3>, <marc/book/MADEUP08/9>, <marc/book/MADEUP08/10> .
+<marc/book/MADEUP08/3> m:tag "003" ; m:position 3 ; m:value "OCoLC" .
+<marc/book/MADEUP08/9> m:tag "001" ; m:position 9 ; m:value "888" .
+<marc/book/MADEUP08/10> m:tag "001" ; m:position 10 ; m:value "8810" .
+
+# Two works in both lists (#113), each with two records. Only the book's record is read:
+# its 001 and not the other's 035, and its 035 and not the other's 001.
+<marc/book/MADEUP09> m:track "book" ; m:key "MADEUP09" ; m:field <marc/book/MADEUP09/2> .
+<marc/book/MADEUP09/2> m:tag "001" ; m:position 2 ; m:value "ocm00000901" .
+<marc/reference/MADEUP09> m:track "reference" ; m:key "MADEUP09" ;
+  m:field <marc/reference/MADEUP09/8> .
+<marc/reference/MADEUP09/8> m:tag "035" ; m:ind1 " " ; m:ind2 " " ; m:position 8 ;
+  m:subfield <marc/reference/MADEUP09/8/1> .
+<marc/reference/MADEUP09/8/1> m:code "a" ; m:position 1 ; m:value "(OCoLC)902" .
+<marc/book/MADEUP10> m:track "book" ; m:key "MADEUP10" ; m:field <marc/book/MADEUP10/8> .
+<marc/book/MADEUP10/8> m:tag "035" ; m:ind1 " " ; m:ind2 " " ; m:position 8 ;
+  m:subfield <marc/book/MADEUP10/8/1> .
+<marc/book/MADEUP10/8/1> m:code "a" ; m:position 1 ; m:value "(OCoLC)1001" .
+<marc/reference/MADEUP10> m:track "reference" ; m:key "MADEUP10" ;
+  m:field <marc/reference/MADEUP10/2> .
+<marc/reference/MADEUP10/2> m:tag "001" ; m:position 2 ; m:value "ocm00001002" .
+
+# Rows with an ISBN but no title. The book with a MARC record (above) gets its ISBN. The
+# one without, and the reference work, which needs a title of its own, get nothing.
+<table/artists-books/900001> a t:ArtistsBook ; t:position 900001 ;
+  xyz:canonicalKey "MADEUP02" ; xyz:ISBN "0-00-000002-0" .
+<table/artists-books/900002> a t:ArtistsBook ; t:position 900002 ;
+  xyz:canonicalKey "MADEUP11" ; xyz:ISBN "0-00-000011-0" .
+<table/reference-works/900001> a t:ReferenceWork ; t:position 900001 ;
+  xyz:canonicalKey "MADEUP06" ; xyz:ISBN "0-00-000006-0" .
