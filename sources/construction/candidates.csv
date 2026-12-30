@@ -1,11 +1,11 @@
 cluster,authorityURI,schemes,tags,recs,labels
 http://id.loc.gov/authorities/genreForms/gf2017027220.,http://id.loc.gov/authorities/genreForms/gf2017027220.,lcgft,655,1004,Artists' books.
 http://id.worldcat.org/fast/1750153.,http://id.worldcat.org/fast/1750153.,fast,655,993,Artists' books.
-aat|artists-books,,aat,655 650,651,Artists' books | Artists' books. | Artists'books.
-aat|artists-books-books,,aat,650 655,643,Artists' books (books) | artists' books (books)
-rbgenr|artists-books,,rbgenr,655 650,405,Artists books | Artists' books | Artists' books.
+aat|artists-books,,aat,655 650,654,Artists' books | Artists' books. | Artists'books.
+aat|artists-books-books,,aat,650 655,639,Artists' books (books) | artists' books (books)
+rbgenr|artists-books,,rbgenr,655 650,412,Artists books | Artists' books | Artists' books.
 http://id.worldcat.org/fast/1423861.,http://id.worldcat.org/fast/1423861.,fast,655,353,Specimens.
-rbmscv|artists-books,,rbmscv,655,320,Artists' books | Artists' books.
+rbmscv|artists-books,,rbmscv,655,321,Artists' books | Artists' books.
 (DE-576)210335815,(DE-576)210335815,gnd-content,655,270,Künstlerbuch
 (DE-588)4229053-3,(DE-588)4229053-3,gnd-content,655,270,Künstlerbuch
 (DE-627)10495146X,(DE-627)10495146X,gnd-content,655,270,Künstlerbuch
@@ -15,17 +15,17 @@ lcgft|photography-artistic,,lcgft,655,128,"Photography, Artistic."
 (DE-576)209741139,(DE-576)209741139,gnd-content,655,116,Bildband
 (DE-588)4145395-5,(DE-588)4145395-5,gnd-content,655,116,Bildband
 (DE-627)104450835,(DE-627)104450835,gnd-content,655,116,Bildband
-lcgft|artists-books,,lcgft,655,101,Artists' books | Artists' books.
+lcgft|artists-books,,lcgft,655,100,Artists' books | Artists' books.
 (DE-576)209660988,(DE-576)209660988,gnd-content,655,95,Ausstellungskatalog
 (DE-588)4135467-9,(DE-588)4135467-9,gnd-content,655,95,Ausstellungskatalog
 (DE-627)10566491X,(DE-627)10566491X,gnd-content,655,95,Ausstellungskatalog
 http://id.worldcat.org/fast/1424028.,http://id.worldcat.org/fast/1424028.,fast,655,84,Exhibition catalogs.
-aat|photobooks,,aat,655,72,Photobooks | photobooks | photobooks.
 http://id.worldcat.org/fast/1423828.,http://id.worldcat.org/fast/1423828.,fast,655,72,Poetry.
+aat|photobooks,,aat,655,68,Photobooks
 http://id.loc.gov/authorities/genreForms/gf2014026339.,http://id.loc.gov/authorities/genreForms/gf2014026339.,lcgft,655,66,Fiction.
 http://id.worldcat.org/fast/1411628.,http://id.worldcat.org/fast/1411628.,fast,655,58,History.
 http://id.loc.gov/vocabulary/rbmscv/cv00024.,http://id.loc.gov/vocabulary/rbmscv/cv00024.,rbmscv,655,55,Accordion fold format.
-none|artists-books,,"",655,53,Artists' books | Artists' books.
+none|artists-books,,"",655,55,Artists' books | Artists' books.
 abo.org|photographic-sequence,,abo.org,650 655,50,Photographic sequence.
 https://id.loc.gov/authorities/genreForms/gf2014026111,https://id.loc.gov/authorities/genreForms/gf2014026111,lcgft,655,48,Illustrated works.
 abo.org|appropriated-text,,abo.org,650 655,45,Appropriated text.
@@ -33,9 +33,9 @@ http://id.loc.gov/authorities/genreForms/gf2014026144.,http://id.loc.gov/authori
 http://id.worldcat.org/fast/1919950.,http://id.worldcat.org/fast/1919950.,fast,655,41,Photobooks.
 http://id.loc.gov/authorities/genreForms/gf2014026266.,http://id.loc.gov/authorities/genreForms/gf2014026266.,lcgft,655,37,Comics (Graphic works)
 http://id.worldcat.org/fast/1921613.,http://id.worldcat.org/fast/1921613.,fast,655,37,Comics (Graphic works)
+rbbin|accordion-fold-format-binding,,rbbin,655,35,Accordion fold format (Binding) | Accordion fold format (Binding). | Accordion fold format (binding) | Accordion-fold format (Binding).
 (OCoLC)fst01750153,(OCoLC)fst01750153,fast,655,34,Artists' books | Artists' books.
 http://id.loc.gov/vocabulary/rbmscv/cv00146.,http://id.loc.gov/vocabulary/rbmscv/cv00146.,rbmscv,655,34,Artists' books.
-rbbin|accordion-fold-format-binding,,rbbin,655,34,Accordion fold format (Binding) | Accordion fold format (Binding). | Accordion fold format (binding)
 http://vocab.getty.edu/aat/300138699.,http://vocab.getty.edu/aat/300138699.,aat,650 655,33,Collage (technique)
 http://vocab.getty.edu/aat/300123016.,http://vocab.getty.edu/aat/300123016.,aat,650 655,32,Artists' books (books)
 http://id.loc.gov/authorities/genreForms/gf2014026210.,http://id.loc.gov/authorities/genreForms/gf2014026210.,lcgft,655,30,Zines.
@@ -46,23 +46,21 @@ http://id.worldcat.org/fast/1423787.,http://id.worldcat.org/fast/1423787.,fast,6
 http://id.worldcat.org/fast/1423843.,http://id.worldcat.org/fast/1423843.,fast,655,27,Personal narratives.
 http://id.worldcat.org/fast/1919896.,http://id.worldcat.org/fast/1919896.,fast,655,27,Biographies.
 abo.org|visual-narrative,,abo.org,650 655,26,Visual narrative.
-rvmgf|livres-d-artistes,,rvmgf,655,26,Livres d'artistes.
+aat|miniature-books,,aat,655,25,Miniature books | Miniature books.
 http://id.worldcat.org/fast/1411642.,http://id.worldcat.org/fast/1411642.,fast,655,25,Facsimiles.
+rvmgf|livres-d-artistes,,rvmgf,655,25,Livres d'artistes.
 (OCoLC)fst01423861,(OCoLC)fst01423861,fast,655,24,Specimens | Specimens.
-aat|miniature-books,,aat,655,24,Miniature books | Miniature books.
 http://id.worldcat.org/fast/1423831.,http://id.worldcat.org/fast/1423831.,fast,655,24,Portraits.
 http://id.worldcat.org/fast/1726766.,http://id.worldcat.org/fast/1726766.,fast,655,23,Toy and movable books.
 local|typographic-art,,local,650 655,21,Typographic art.
 aat|comic-books,,aat,655,20,Comic books
-aat|bookworks,,aat,655 650,18,Bookworks. | bookworks | bookworks.
 aat|fanzines,,aat,655,18,Fanzines
 https://id.loc.gov/authorities/genreForms/gf2014026481,https://id.loc.gov/authorities/genreForms/gf2014026481,lcgft,655,18,Poetry.
 rbmscv|corrugated-board-bindings,,rbmscv,655,18,Corrugated board bindings | Corrugated board bindings.
+aat|bookworks,,aat,655 650,17,Bookworks. | bookworks | bookworks.
 aat|letterpress-printing,,aat,655,17,Letterpress printing | Letterpress printing.
 http://id.loc.gov/authorities/genreForms/gf2014026588.,http://id.loc.gov/authorities/genreForms/gf2014026588.,lcgft,655,17,Visual poetry.
 http://id.worldcat.org/fast/1726771.,http://id.worldcat.org/fast/1726771.,fast,655,17,Visual poetry.
-lcgft|poetry,,lcgft,655,17,Poetry | Poetry.
-(OCoLC)fst01424028,(OCoLC)fst01424028,fast,655,16,Exhibition catalogs | Exhibition catalogs.
 http://id.loc.gov/vocabulary/rbmscv/cv01435.,http://id.loc.gov/vocabulary/rbmscv/cv01435.,rbmscv,655,16,Handmade papers.
 http://id.worldcat.org/fast/1423692.,http://id.worldcat.org/fast/1423692.,fast,655,16,Catalogs.
 http://id.worldcat.org/fast/1423702.,http://id.worldcat.org/fast/1423702.,fast,655,16,Art.
@@ -70,41 +68,41 @@ rbmscv|limitation-statements,,rbmscv,655,16,Limitation statements
 rbmscv|miniature-books,,rbmscv,655,16,Miniature books | Miniature books.
 http://vocab.getty.edu/aat/300200572.,http://vocab.getty.edu/aat/300200572.,aat,655,15,Folded books.
 https://id.loc.gov/authorities/genreForms/gf2014026098,https://id.loc.gov/authorities/genreForms/gf2014026098,lcgft,655,15,Exhibition catalogs.
-(OCoLC)fst01423874,(OCoLC)fst01423874,fast,655,14,Pictorial works | Pictorial works.
 http://id.loc.gov/authorities/genreForms/gf2014026197.,http://id.loc.gov/authorities/genreForms/gf2014026197.,lcgft,655,14,Toy and movable books.
 http://id.worldcat.org/fast/1423689.,http://id.worldcat.org/fast/1423689.,fast,655,14,Photographs.
 https://id.kb.se/term/ktg/NonFictionLiterature,https://id.kb.se/term/ktg/NonFictionLiterature,"",655,14,Ej skönlitteratur
 rbmscv|painted-bindings,,rbmscv,655,14,Painted bindings
-fast|artists-books,,fast,655,13,Artists' books | Artists' books.
 http://id.loc.gov/authorities/genreForms/gf2014026270.,http://id.loc.gov/authorities/genreForms/gf2014026270.,lcgft,655,13,Concrete poetry.
 http://id.loc.gov/authorities/genreForms/gf2014026542.,http://id.loc.gov/authorities/genreForms/gf2014026542.,lcgft,655,13,Short stories.
 http://id.worldcat.org/fast/1726570.,http://id.worldcat.org/fast/1726570.,fast,655,13,Concrete poetry.
 http://vocab.getty.edu/aat/300178688.,http://vocab.getty.edu/aat/300178688.,aat,650 655,13,Screen prints.
+(OCoLC)fst01423874,(OCoLC)fst01423874,fast,655,12,Pictorial works | Pictorial works.
+(OCoLC)fst01424028,(OCoLC)fst01424028,fast,655,12,Exhibition catalogs | Exhibition catalogs.
+fast|artists-books,,fast,655,12,Artists' books | Artists' books.
 http://id.loc.gov/authorities/genreForms/gf2014026150.,http://id.loc.gov/authorities/genreForms/gf2014026150.,lcgft,655,12,Pop-up books.
 http://vocab.getty.edu/aat/300068579.,http://vocab.getty.edu/aat/300068579.,aat,655,12,Cut-paper work.
-aat|flip-books,,aat,655,11,Flip books | Flip books.
 http://id.loc.gov/authorities/genreForms/gf2014026111.,http://id.loc.gov/authorities/genreForms/gf2014026111.,lcgft,655,11,Illustrated works.
 http://id.loc.gov/authorities/genreForms/gf2014026170.,http://id.loc.gov/authorities/genreForms/gf2014026170.,lcgft,655,11,Sayings.
+http://id.loc.gov/authorities/genreForms/gf2017027220,http://id.loc.gov/authorities/genreForms/gf2017027220,lcgft,655,11,Artists' books | Artists' books.
 http://id.worldcat.org/fast/1411637.,http://id.worldcat.org/fast/1411637.,fast,655,11,Juvenile works.
 http://id.worldcat.org/fast/1423792.,http://id.worldcat.org/fast/1423792.,fast,655,11,Quotations.
 http://rdaregistry.info/termList/RDAMaterial/1025.,http://rdaregistry.info/termList/RDAMaterial/1025.,rdamat,340,11,paper
 lcgft|accordion-fold-books,,lcgft,655,11,Accordion fold books.
 lcgft|flip-books,,lcgft,655,11,Flip books.
+lcgft|poetry,,lcgft,655,11,Poetry | Poetry.
 rbmscv|fanzines,,rbmscv,655,11,Fanzines
 rbmscv|zines,,rbmscv,655,11,Zines
+aat|flip-books,,aat,655,10,Flip books.
 aat|mail-art,,aat,655,10,Mail art | Mail art.
 http://id.loc.gov/authorities/genreForms/gf2014026201.,http://id.loc.gov/authorities/genreForms/gf2014026201.,lcgft,655,10,Trivia and miscellanea.
 http://vocab.getty.edu/aat/300041393.,http://vocab.getty.edu/aat/300041393.,aat,655,10,Linocuts (prints)
-(OCoLC)fst01423828,(OCoLC)fst01423828,fast,655,9,Poetry | Poetry.
 http://id.loc.gov/authorities/genreForms/gf2014026342.,http://id.loc.gov/authorities/genreForms/gf2014026342.,lcgft,655,9,Folk literature.
-http://id.loc.gov/authorities/genreForms/gf2017027220,http://id.loc.gov/authorities/genreForms/gf2017027220,lcgft,655,9,Artists' books | Artists' books.
 http://id.worldcat.org/fast/1423832.,http://id.worldcat.org/fast/1423832.,fast,655,9,Interviews.
 rbmscv|decorated-paper-bindings,,rbmscv,655,9,Decorated paper bindings
 rbtyp|typefaces-type-evidence,,rbtyp,655,9,Typefaces (Type evidence)
 (DE-576)433375485,(DE-576)433375485,gnd-content,655,8,Konferenzschrift
 (DE-588)1071861417,(DE-588)1071861417,gnd-content,655,8,Konferenzschrift
 (DE-627)826484824,(DE-627)826484824,gnd-content,655,8,Konferenzschrift
-aat|folded-books,,aat,655,8,Folded books | Folded books.
 aat|multiples,,aat,655,8,Multiples | Multiples. | multiples.
 aat|photocopies,,aat,655,8,Photocopies. | photocopies.
 aat|postcards,,aat,655,8,Postcards | Postcards.
@@ -115,19 +113,18 @@ http://id.worldcat.org/fast/1919955.,http://id.worldcat.org/fast/1919955.,fast,6
 http://vocab.getty.edu/aat/300178926.,http://vocab.getty.edu/aat/300178926.,aat,655,8,Letterpress printing.
 http://vocab.getty.edu/aat/300201034.,http://vocab.getty.edu/aat/300201034.,aat,655,8,Pop-up books.
 https://homosaurus.org/v4/homoit0001102.,https://homosaurus.org/v4/homoit0001102.,homoit,650,8,LGBTQ+ performance art.
-lcgft|photobooks,,lcgft,655,8,Photobooks | Photobooks.
 rbmscv|accordion-fold-format,,rbmscv,655,8,Accordion fold format
-(OCoLC)fst01411628,(OCoLC)fst01411628,fast,655,7,History | History.
-(OCoLC)fst01411641,(OCoLC)fst01411641,fast,655,7,Periodicals | Periodicals.
-(OCoLC)fst01423787,(OCoLC)fst01423787,fast,655,7,Fiction | Fiction.
 (OCoLC)fst01423861.,(OCoLC)fst01423861.,fast,655,7,Specimens.
+aat|folded-books,,aat,655,7,Folded books | Folded books.
 http://id.worldcat.org/fast/1921748.,http://id.worldcat.org/fast/1921748.,fast,655,7,Trivia and miscellanea.
 http://id.worldcat.org/fast/2008859.,http://id.worldcat.org/fast/2008859.,fast,655,7,Art and the war.
 lcgft|conceptual-art,,lcgft,655,7,Conceptual art.
 aat|authors-presentation-copies,,aat,655,6,Authors' presentation copies. | authors' presentation copies.
 aat|boxes-containers,,aat,655,6,Boxes (containers) | Boxes (containers).
+aat|etchings,,aat,655,6,Etchings | Etchings.
+aat|limited-editions,,aat,655,6,Limited editions. | limited editions.
+aat|linocuts,,aat,655,6,Linocuts | Linocuts.
 aat|perfect-binding-process,,aat,655,6,Perfect binding (process). | Perfect binding (process.
-fast|pictorial-works,,fast,655,6,Pictorial works | Pictorial works.
 http://id.loc.gov/authorities/genreForms/gf2014026110.,http://id.loc.gov/authorities/genreForms/gf2014026110.,lcgft,655,6,Humor.
 http://id.loc.gov/authorities/genreForms/gf2017027251.,http://id.loc.gov/authorities/genreForms/gf2017027251.,lcgft,655,6,Pictures.
 http://id.worldcat.org/fast/1423691.,http://id.worldcat.org/fast/1423691.,fast,655,6,Caricatures and cartoons.
@@ -140,14 +137,11 @@ rbmscv|typefaces-type-evidence,,rbmscv,655,6,Typefaces (Type evidence)
 rbms|miniature-books,,rbms,655,6,Miniature books.
 rbpri|miniature-books-printing,,rbpri,655,6,Miniature books (Printing)
 (CStmoGRI)aatgf300123016,(CStmoGRI)aatgf300123016,aat,655,5,artists' books (books)
+(OCoLC)fst01423828,(OCoLC)fst01423828,fast,655,5,Poetry | Poetry.
 aat|book-objects,,aat,655,5,Book objects | Book objects.
 aat|digital-prints,,aat,655,5,Digital prints.
-aat|limited-editions,,aat,655,5,Limited editions. | limited editions.
-aat|linocuts,,aat,655,5,Linocuts | Linocuts.
 aat|pop-up-books,,aat,655,5,Pop-up books | Pop-up books.
 aat|slipcases,,aat,655,5,Slipcases.
-fast|history,,fast,655,5,History
-fast|poetry,,fast,655,5,Poetry | Poetry.
 http://id.loc.gov/authorities/genreForms/gf2014026098.,http://id.loc.gov/authorities/genreForms/gf2014026098.,lcgft,655,5,Exhibition catalogs.
 http://id.loc.gov/authorities/genreForms/gf2014026151.,http://id.loc.gov/authorities/genreForms/gf2014026151.,lcgft,655,5,Postcards.
 http://id.loc.gov/authorities/genreForms/gf2015026020.,http://id.loc.gov/authorities/genreForms/gf2015026020.,lcgft,655,5,Novels.
@@ -162,25 +156,23 @@ http://vocab.getty.edu/aat/300041273.,http://vocab.getty.edu/aat/300041273.,aat,
 https://id.loc.gov/authorities/genreForms/gf2014026049,https://id.loc.gov/authorities/genreForms/gf2014026049,lcgft,655,5,Biographies.
 https://id.loc.gov/authorities/genreForms/gf2014026110,https://id.loc.gov/authorities/genreForms/gf2014026110,lcgft,655,5,Humor.
 https://id.loc.gov/authorities/genreForms/gf2014026339,https://id.loc.gov/authorities/genreForms/gf2014026339,lcgft,655,5,Fiction.
+lcgft|photobooks,,lcgft,655,5,Photobooks | Photobooks.
 lcgft|pop-up-books,,lcgft,655,5,Pop-up books.
 lcgft|toy-and-movable-books,,lcgft,655,5,Toy and movable books | Toy and movable books.
+(OCoLC)fst01411628,(OCoLC)fst01411628,fast,655,4,History | History.
 (OCoLC)fst01423874.,(OCoLC)fst01423874.,fast,655,4,Pictorial works.
 aat|artists-periodicals,,aat,655,4,Artists' periodicals
 aat|concrete-poetry,,aat,655,4,Concrete poetry | Concrete poetry. | concrete poetry.
 aat|copy-art,,aat,655,4,Copy art | Copy art.
 aat|cut-paper-work,,aat,655,4,Cut-paper work.
-aat|etchings,,aat,655,4,Etchings | Etchings.
 aat|handmade-paper,,aat,655,4,Handmade paper.
-aat|lithographs,,aat,655,4,Lithographs | Lithographs.
 aat|offset-lithographs,,aat,655,4,Offset lithographs | offset lithographs.
 aat|offset-lithography,,aat,655,4,Offset lithography | Offset lithography.
-aat|poetry,,aat,655,4,poetry.
 aat|shaped-books,,aat,655,4,Shaped books | Shaped books.
 aat|side-stitching,,aat,655,4,Side stitching.
 aat|stamping-marking,,aat,655,4,Stamping (marking) | Stamping (marking).
 aat|staple-bindings,,aat,655,4,Staple bindings.
 aat|thread,,aat,655,4,Thread.
-fast|exhibition-catalogs,,fast,655,4,Exhibition catalogs
 http://id.loc.gov/authorities/genreForms/gf2014026047.,http://id.loc.gov/authorities/genreForms/gf2014026047.,lcgft,655,4,Autobiographies.
 http://id.loc.gov/authorities/genreForms/gf2014026084.,http://id.loc.gov/authorities/genreForms/gf2014026084.,lcgft,655,4,Derivative works.
 http://id.loc.gov/vocabulary/rbmscv/cv00514.,http://id.loc.gov/vocabulary/rbmscv/cv00514.,rbmscv,655,4,Dust jackets.
@@ -193,23 +185,17 @@ http://vocab.getty.edu/aat/300045643.,http://vocab.getty.edu/aat/300045643.,aat,
 http://vocab.getty.edu/aat/300411543.,http://vocab.getty.edu/aat/300411543.,aat,655,4,Handmade paper.
 https://homosaurus.org/v4/homoit0001321.,https://homosaurus.org/v4/homoit0001321.,homoit,650,4,Social media.
 https://id.loc.gov/authorities/genreForms/gf2014026142,https://id.loc.gov/authorities/genreForms/gf2014026142,lcgft,655,4,Personal narratives.
-lcgft|feature-films,,lcgft,655,4,Feature films.
-lcgft|periodicals,,lcgft,655,4,Periodicals.
 none|exhibition-catalogs,,"",655,4,Exhibition catalogs | Exhibition catalogs.
 rbgenr|concrete-poems,,rbgenr,655,4,Concrete poems | Concrete poems.
 rbmscv|comic-books,,rbmscv,655,4,Comic books
 rbmscv|inscriptions,,rbmscv,655,4,Inscriptions | Inscriptions.
 rbmscv|unique-books,,rbmscv,655,4,Unique books | Unique books.
-rvmgf|poe-sie,,rvmgf,655,4,Poésie.
 (DE-576)209726091,(DE-576)209726091,gnd-content,655,3,Aufsatzsammlung
 (DE-576)209847085,(DE-576)209847085,gnd-content,655,3,Pressendruck
 (DE-588)4143413-4,(DE-588)4143413-4,gnd-content,655,3,Aufsatzsammlung
 (DE-588)4159043-0,(DE-588)4159043-0,gnd-content,655,3,Pressendruck
 (DE-627)105488402,(DE-627)105488402,gnd-content,655,3,Pressendruck
 (DE-627)105605727,(DE-627)105605727,gnd-content,655,3,Aufsatzsammlung
-(OCoLC)fst01423702,(OCoLC)fst01423702,fast,655,3,Art | Art.
-(OCoLC)fst01919896,(OCoLC)fst01919896,fast,655,3,Biographies
-aat|art-photography,,aat,650,3,art photography | art photography.
 aat|blind-embossing,,aat,655,3,Blind embossing.
 aat|collages-visual-works,,aat,655,3,Collages (visual works)
 aat|comics,,aat,655,3,Comics.
@@ -218,14 +204,16 @@ aat|drawings-visual-works,,aat,655,3,Drawings (visual works)
 aat|exhibition-catalogs,,aat,655,3,Exhibition catalogs | Exhibition catalogs. | exhibition catalogs.
 aat|handwriting,,aat,655,3,Handwriting.
 aat|inkjet-prints,,aat,655,3,Inkjet prints | Inkjet prints.
+aat|lithographs,,aat,655,3,Lithographs | Lithographs.
 aat|movable-books,,aat,655,3,Movable books | Movable books.
 aat|offset-printing,,aat,655,3,Offset printing | Offset printing.
 aat|performance-art-documents,,aat,655,3,Performance art documents.
-aat|periodicals,,aat,655,3,Periodicals | periodicals.
 aat|pigment-prints,,aat,655,3,Pigment prints | Pigment prints.
-aat|poems,,aat,655,3,Poems | poems.
 aat|transparent-paper,,aat,655,3,Transparent paper. | transparent paper.
 aat|woodcuts-prints,,aat,655,3,Woodcuts (prints) | woodcuts (prints)
+fast|exhibition-catalogs,,fast,655,3,Exhibition catalogs
+fast|pictorial-works,,fast,655,3,Pictorial works | Pictorial works.
+fast|poetry,,fast,655,3,Poetry | Poetry.
 http://id.loc.gov/authorities/genreForms/gf2014026133.,http://id.loc.gov/authorities/genreForms/gf2014026133.,lcgft,655,3,Notebooks.
 http://id.loc.gov/authorities/genreForms/gf2017027262.,http://id.loc.gov/authorities/genreForms/gf2017027262.,lcgft,655,3,Sketchbooks.
 http://id.loc.gov/authorities/genreForms/gf2022026082.,http://id.loc.gov/authorities/genreForms/gf2022026082.,lcgft,655,3,Accordion fold books.
@@ -257,44 +245,39 @@ https://id.loc.gov/authorities/genreForms/gf2014026201,https://id.loc.gov/author
 lcgft|artistamps,,lcgft,655,3,Artistamps.
 lcgft|collage,,lcgft,655,3,Collage.
 lcgft|documentary-photography,,lcgft,655,3,Documentary photography.
-lcgft|fiction,,lcgft,655,3,Fiction | Fiction.
 lcgft|illustrated-books,,lcgft,655,3,Illustrated books.
 lcgft|landscape-photography,,lcgft,655,3,Landscape photography.
 lcgft|mail-art,,lcgft,655,3,Mail art.
 lcgft|miniature-books,,lcgft,655,3,Miniature books.
 lcgft|performance-art,,lcgft,655,3,Performance art.
 lcgft|screen-prints,,lcgft,655,3,Screen prints.
-lcgft|short-stories,,lcgft,655,3,Short stories | Short stories.
 lcsh|paper-handmade,,lcsh,655,3,"Paper, Handmade. | Paper, handmade."
 lcsh|wood,,lcsh,655,3,Wood.
 local|altered-books,,local,655,3,Altered books | Altered books.
 local|photographs-original,,local,655,3,"Photographs, Original | Photographs, Original."
 none|accordion-bindings,,"",655,3,Accordion bindings.
-none|poetry,,"",655,3,Poetry
 none|tracts-ephemera,,"",655,3,Tracts (Ephemera)
 ram|livres-d-artistes,,ram,650,3,Livres d'artistes | Livres d'artistes.
 rbbin|accordion-fold-format,,rbbin,655,3,Accordion fold format | Accordion fold format.
 rbmscv|authors-autographs,,rbmscv,655,3,Authors' autographs
 rbmscv|handmade-papers,,rbmscv,655,3,Handmade papers
 rbmscv|private-press-books,,rbmscv,655,3,Private press books
-(CStmoGRI)aatgf300055931,(CStmoGRI)aatgf300055931,aat,655,2,Poetry. | poetry.
 (CStmoGRI)aatgf300178688,(CStmoGRI)aatgf300178688,aat,655,2,screen prints.
 (CStmoGRI)aatgf300264218,(CStmoGRI)aatgf300264218,aat,655,2,pamphlet bindings.
 (CStmoGRI)aatgf300375674,(CStmoGRI)aatgf300375674,aat,655,2,staple bindings.
 (CaQQLa)RVMGF-000000187,(CaQQLa)RVMGF-000000187,rvmgf,655,2,Livres d'artistes.
-(CaQQLa)RVMGF-000000476,(CaQQLa)RVMGF-000000476,rvmgf,655,2,Poésie.
-(OCoLC)fst01411635,(OCoLC)fst01411635,fast,655,2,"Criticism, interpretation, etc."
+(OCoLC)fst01411641,(OCoLC)fst01411641,fast,655,2,Periodicals | Periodicals.
 (OCoLC)fst01423692,(OCoLC)fst01423692,fast,655,2,Catalogs
-(OCoLC)fst01423718,(OCoLC)fst01423718,fast,655,2,Drawings
-(OCoLC)fst01423791,(OCoLC)fst01423791,fast,655,2,Translations
-(OCoLC)fst01423832,(OCoLC)fst01423832,fast,655,2,Interviews | Interviews.
-(OCoLC)fst01423873,(OCoLC)fst01423873,fast,655,2,Illustrated works.
-(OCoLC)fst01424028.,(OCoLC)fst01424028.,fast,655,2,Exhibition catalogs.
-(OCoLC)fst01726740,(OCoLC)fst01726740,fast,655,2,Short stories
+(OCoLC)fst01423702,(OCoLC)fst01423702,fast,655,2,Art | Art.
+(OCoLC)fst01423787,(OCoLC)fst01423787,fast,655,2,Fiction | Fiction.
+(OCoLC)fst01919896,(OCoLC)fst01919896,fast,655,2,Biographies
 (OCoLC)fst01921613.,(OCoLC)fst01921613.,fast,655,2,Comics (Graphic works)
 (OCoLC)fst01986255,(OCoLC)fst01986255,fast,655,2,Screen prints
+aat|accordion-books,,aat,655,2,Accordion books. | accordion books.
 aat|alphabet-books,,aat,655,2,Alphabet books.
 aat|anthologies,,aat,655,2,anthologies.
+aat|art-photography,,aat,650,2,art photography | art photography.
+aat|bas-reliefs-sculpture,,aat,655,2,Bas-reliefs (sculpture)
 aat|binding,,aat,655,2,Binding
 aat|broadsides,,aat,655,2,Broadsides | Broadsides.
 aat|canvas-textile-material,,aat,655,2,Canvas (textile material).
@@ -310,6 +293,7 @@ aat|gelatin-silver-prints,,aat,655,2,Gelatin silver prints
 aat|hand-composition,,aat,655,2,Hand composition.
 aat|hardcover-books,,aat,655,2,Hardcover books.
 aat|hinges-hardware,,aat,655,2,Hinges (hardware).
+aat|japanese-paper-handmade-paper,,aat,655,2,Japanese paper (handmade paper) | Japanese paper (handmade paper).
 aat|laser-beam-cutting,,aat,655,2,Laser beam cutting.
 aat|mixed-media,,aat,655,2,Mixed media.
 aat|organic-materials,,aat,655,2,Organic materials.
@@ -317,15 +301,14 @@ aat|original-color,,aat,655,2,Original color.
 aat|pamphlet-bindings,,aat,655,2,Pamphlet bindings.
 aat|photomontages-visual-works,,aat,655,2,Photomontages (visual works).
 aat|pochoir,,aat,655,2,Pochoir | Pochoir.
+aat|poems,,aat,655,2,Poems | poems.
+aat|poetry,,aat,655,2,poetry.
 aat|posters,,aat,655,2,Posters
 aat|printing-production-method,,aat,655,2,Printing/production method
-aat|prints,,aat,655,2,Prints
 aat|publication-format,,aat,655,2,Publication format
-aat|reproductive-prints,,aat,655,2,Reproductive prints
 aat|rubber-stamp-printing,,aat,655,2,Rubber stamp printing.
 aat|sand,,aat,655,2,Sand.
 aat|screen-printing,,aat,655,2,Screen printing
-aat|sound-recordings,,aat,655,2,Sound recordings. | sound recordings.
 aat|stenciling-process,,aat,655,2,Stenciling (process) | Stenciling (process).
 aat|stone-worked-rock,,aat,655,2,Stone (worked rock).
 aat|twine,,aat,655,2,Twine.
@@ -333,18 +316,14 @@ aat|visual-poetry,,aat,655,2,Visual poetry | visual poetry.
 aat|watercolors-paintings,,aat,655,2,Watercolors (paintings)
 aat|wood-plant-material,,aat,655,2,Wood (plant material).
 fast|humor,,fast,655,2,Humor
-fast|illustrated-works,,fast,655,2,Illustrated works
-fast|photobooks,,fast,655,2,Photobooks
 gmgpc|etchings,,gmgpc,655,2,Etchings | Etchings.
 gmgpc|photographs,,gmgpc,655,2,Photographs | Photographs.
 gnd-content|ausstellungskatalog,,gnd-content,655,2,Ausstellungskatalog
-homoit|family-members,,homoit,650,2,Family members.
 http://id.loc.gov/authorities/genreForms/gf2014026053.,http://id.loc.gov/authorities/genreForms/gf2014026053.,lcgft,655,2,Braille books.
 http://id.loc.gov/authorities/genreForms/gf2014026057,http://id.loc.gov/authorities/genreForms/gf2014026057,lcgft,655,2,Catalogs
 http://id.loc.gov/authorities/genreForms/gf2014026086.,http://id.loc.gov/authorities/genreForms/gf2014026086.,lcgft,655,2,Dictionaries.
 http://id.loc.gov/authorities/genreForms/gf2014026105.,http://id.loc.gov/authorities/genreForms/gf2014026105.,lcgft,655,2,Flip books.
 http://id.loc.gov/authorities/genreForms/gf2014026158.,http://id.loc.gov/authorities/genreForms/gf2014026158.,lcgft,655,2,Puzzles and games.
-http://id.loc.gov/authorities/genreForms/gf2014026339,http://id.loc.gov/authorities/genreForms/gf2014026339,lcgft,655,2,Fiction
 http://id.loc.gov/authorities/genreForms/gf2014026346.,http://id.loc.gov/authorities/genreForms/gf2014026346.,lcgft,655,2,Found poetry.
 http://id.loc.gov/authorities/genreForms/gf2014026362.,http://id.loc.gov/authorities/genreForms/gf2014026362.,lcgft,655,2,Graphic novels.
 http://id.loc.gov/authorities/genreForms/gf2014026481,http://id.loc.gov/authorities/genreForms/gf2014026481,lcgft,655,2,Poetry
@@ -409,12 +388,11 @@ lcgft|collages,,lcgft,655,2,Collages.
 lcgft|comedy-films,,lcgft,655,2,Comedy films.
 lcgft|concrete-poetry,,lcgft,655,2,Concrete poetry | Concrete poetry.
 lcgft|exhibition-catalogs,,lcgft,655,2,Exhibition catalogs
+lcgft|feature-films,,lcgft,655,2,Feature films.
 lcgft|flag-books,,lcgft,655,2,Flag books.
-lcgft|illustrated-works,,lcgft,655,2,Illustrated works | Illustrated works.
 lcgft|instrumental-music,,lcgft,655,2,Instrumental music.
-lcgft|novels,,lcgft,655,2,Novels | Novels.
+lcgft|short-stories,,lcgft,655,2,Short stories.
 lcgft|tunnel-books,,lcgft,655,2,Tunnel books.
-lcgft|video-recordings-for-hard-of-hearing-people,,lcgft,655,2,Video recordings for hard of hearing people.
 lcgft|woodcuts,,lcgft,655,2,Woodcuts | Woodcuts.
 lcgft|zines,,lcgft,655,2,Zines | Zines.
 lcsh|artists-books,,lcsh,655,2,Artists' books
@@ -427,7 +405,6 @@ local|sales-catalogs,,local,650,2,Sales catalogs
 local|zines,,local,655,2,Zines
 none|bok,,"",655,2,Bok
 none|conceptual-art,,"",655,2,Conceptual art.
-none|electronic-books,,"",655,2,Electronic books.
 none|non-adhesive-bindings,,"",655,2,Non-adhesive bindings.
 none|offset-prints,,"",655,2,Offset prints.
 none|paper-bindings,,"",655,2,Paper bindings.
@@ -435,7 +412,6 @@ none|toy-and-movable-books,,"",655,2,Toy and movable books | Toy and movable boo
 none|visual-literature,,"",655,2,Visual literature.
 rbgenr|poems,,rbgenr,655,2,Poems | Poems.
 rbmscv|authors-inscriptions,,rbmscv,655,2,Authors' inscriptions
-rbmscv|autographs,,rbmscv,655,2,Autographs.
 rbmscv|endpapers,,rbmscv,655,2,Endpapers
 rbmscv|poems,,rbmscv,655,2,Poems
 rbmscv|wooden-bindings,,rbmscv,655,2,Wooden bindings
@@ -446,16 +422,18 @@ rbprov|presentation-inscriptions-provenance,,rbprov,655,2,Presentation inscripti
 rbpub|limitation-statements,,rbpub,655,2,Limitation statements.
 rbpub|miniature-books,,rbpub,655,2,Miniature books
 rdamat|paper,,rdamat,340,2,paper
-rvmgf|livres-de-photographies,,rvmgf,655,2,Livres de photographies.
+rvmgf|poe-sie,,rvmgf,655,2,Poésie.
 sao|konstn-rer,,sao,650,2,Konstnärer
 (CStmoGRI)aat300123016,(CStmoGRI)aat300123016,aat,650,1,artists' books (books)
 (CStmoGRI)aat300178842,(CStmoGRI)aat300178842,aat,650,1,bookworks.
 (CStmoGRI)aatgf300014502,(CStmoGRI)aatgf300014502,aat,655,1,vinyl.
+(CStmoGRI)aatgf300055931,(CStmoGRI)aatgf300055931,aat,655,1,poetry.
 (CStmoGRI)aatgf300121295,(CStmoGRI)aatgf300121295,aat,655,1,limited editions.
 (CStmoGRI)aatgf300194509,(CStmoGRI)aatgf300194509,aat,655,1,bags (generic containers)
 (CStmoGRI)aatgf300200341,(CStmoGRI)aatgf300200341,aat,655,1,slipcases.
 (CStmoGRI)aatgf300201735,(CStmoGRI)aatgf300201735,aat,655,1,limp bindings.
 (CStmoGRI)aatgf300202607,(CStmoGRI)aatgf300202607,aat,655,1,short stories.
+(CaQQLa)RVMGF-000000476,(CaQQLa)RVMGF-000000476,rvmgf,655,1,Poésie.
 (DE-576)208846182,(DE-576)208846182,gnd-content,655,1,Anthologie
 (DE-576)208859845,(DE-576)208859845,gnd-content,655,1,Umfrage
 (DE-576)208865578,(DE-576)208865578,gnd-content,655,1,Bibliografie
@@ -515,21 +493,19 @@ sao|konstn-rer,,sao,650,2,Konstnärer
 (DE-627)556092260,(DE-627)556092260,gnd-carrier,655,1,Blu-Ray-Disc
 (NL-LeOCL)077600088,(NL-LeOCL)077600088,bcl,650,1,21.22 history of drawing.
 (OCoLC)fst01411635.,(OCoLC)fst01411635.,fast,655,1,"Criticism, interpretation, etc."
-(OCoLC)fst01411637,(OCoLC)fst01411637,fast,655,1,Juvenile works.
 (OCoLC)fst01423687,(OCoLC)fst01423687,fast,655,1,Aerial views.
 (OCoLC)fst01423702.,(OCoLC)fst01423702.,fast,655,1,Art.
-(OCoLC)fst01423760,(OCoLC)fst01423760,fast,655,1,Reviews.
+(OCoLC)fst01423718,(OCoLC)fst01423718,fast,655,1,Drawings
 (OCoLC)fst01423792,(OCoLC)fst01423792,fast,655,1,Quotations.
+(OCoLC)fst01423832,(OCoLC)fst01423832,fast,655,1,Interviews
 (OCoLC)fst01423840,(OCoLC)fst01423840,fast,655,1,"Parodies, imitations, etc."
+(OCoLC)fst01423873,(OCoLC)fst01423873,fast,655,1,Illustrated works.
 (OCoLC)fst01423877.,(OCoLC)fst01423877.,fast,655,1,Handbooks and manuals.
-(OCoLC)fst01423879,(OCoLC)fst01423879,fast,655,1,Drama.
-(OCoLC)fst01423883,(OCoLC)fst01423883,fast,655,1,Discographies.
+(OCoLC)fst01424028.,(OCoLC)fst01424028.,fast,655,1,Exhibition catalogs.
 (OCoLC)fst01424187,(OCoLC)fst01424187,fast,655,1,"Exhibition, pictorial works"
-(OCoLC)fst01726453,(OCoLC)fst01726453,fast,655,1,Academic theses
 (OCoLC)fst01726603,(OCoLC)fst01726603,fast,655,1,Experimental poetry
-(OCoLC)fst01726604,(OCoLC)fst01726604,fast,655,1,Fables
 (OCoLC)fst01726630.,(OCoLC)fst01726630.,fast,655,1,Graphic novels.
-(OCoLC)fst01726649,(OCoLC)fst01726649,fast,655,1,Humorous fiction
+(OCoLC)fst01726740,(OCoLC)fst01726740,fast,655,1,Short stories
 (OCoLC)fst01726766,(OCoLC)fst01726766,fast,655,1,Toy and movable books.
 (OCoLC)fst01726767.,(OCoLC)fst01726767.,fast,655,1,Underground comics.
 (OCoLC)fst01726771,(OCoLC)fst01726771,fast,655,1,Visual poetry
@@ -537,31 +513,24 @@ sao|konstn-rer,,sao,650,2,Konstnärer
 (OCoLC)fst01752725,(OCoLC)fst01752725,fast,655,1,Cookbooks
 (OCoLC)fst01919950,(OCoLC)fst01919950,fast,655,1,Photobooks
 (OCoLC)fst01919955.,(OCoLC)fst01919955.,fast,655,1,Pop-up books.
-(OCoLC)fst01919987.,(OCoLC)fst01919987.,fast,655,1,Zines.
-(OCoLC)fst01922510,(OCoLC)fst01922510,fast,655,1,Prose poems
-(OCoLC)fst01922539,(OCoLC)fst01922539,fast,655,1,Satirical literature
 (OCoLC)fst01985328,(OCoLC)fst01985328,fast,655,1,Songs and music
-(OCoLC)fst01986487,(OCoLC)fst01986487,fast,655,1,Autobiographical fiction
 (uri) http://id.loc.gov/authorities/genreForms/gf2014026057,(uri) http://id.loc.gov/authorities/genreForms/gf2014026057,lcgft,655,1,Catalogs
 (uri) http://id.loc.gov/authorities/genreForms/gf2014026139,(uri) http://id.loc.gov/authorities/genreForms/gf2014026139,lcgft,655,1,Periodicals
-(uri) http://id.loc.gov/authorities/genreForms/gf2014026339,(uri) http://id.loc.gov/authorities/genreForms/gf2014026339,lcgft,655,1,Fiction
 (uri) http://id.worldcat.org/fast/fst01411641,(uri) http://id.worldcat.org/fast/fst01411641,lcgft,655,1,Periodicals
-aat|accordion-books,,aat,655,1,accordion books.
 aat|acrylic-sheet,,aat,655,1,Acrylic sheet.
-aat|altered-books,,aat,655,1,Altered books.
+aat|alchemists-symbols,,aat,655,1,Alchemists' symbols.
+aat|aluminum-metal,,aat,655,1,Aluminum (metal)
 aat|anaglyphs,,aat,655,1,Anaglyphs.
 aat|appropriation-art,,aat,655,1,Appropriation art.
-aat|aquatints,,aat,655,1,Aquatints
 aat|aritsts-books,,aat,655,1,Aritsts' books.
 aat|artificial-fur,,aat,655,1,Artificial fur.
 aat|artist-s-books,,aat,655,1,Artist's books.
 aat|artist-s-books-books,,aat,655,1,Artist's books (books)
-aat|auction-catalogs,,aat,655,1,auction catalogs.
+aat|astrological-symbols,,aat,655,1,Astrological symbols.
 aat|autobiographies-literary-genre,,aat,655,1,Autobiographies (literary genre)
 aat|avant-garde,,aat,655,1,Avant-garde.
 aat|axonometric-projections-images,,aat,650,1,axonometric projections (images)
 aat|bamboo,,aat,655,1,Bamboo
-aat|bas-reliefs-sculpture,,aat,655,1,Bas-reliefs (sculpture)
 aat|bestiaries,,aat,650 655,1,bestiaries | bestiaries.
 aat|biomorphic-abstraction,,aat,655,1,biomorphic abstraction.
 aat|book-cloth-textile-material,,aat,655,1,Book cloth (textile material)
@@ -574,14 +543,12 @@ aat|chevron-twill,,aat,655,1,Chevron twill.
 aat|chine-coll-process,,aat,655,1,Chine collé (process).
 aat|cigar-boxes,,aat,655,1,Cigar boxes.
 aat|cloth,,aat,655,1,Cloth.
-aat|collaboration,,aat,655,1,Collaboration.
 aat|collage,,aat,655,1,Collage.
 aat|collage-technique,,aat,655,1,Collage (technique)
 aat|collograph-printing,,aat,655,1,Collograph printing.
 aat|collographs,,aat,655,1,Collographs.
 aat|color-ink-jet-printing,,aat,655,1,Color ink jet printing
 aat|color-lithographs,,aat,655,1,Color lithographs
-aat|color-prints,,aat,655,1,Color prints
 aat|comics-documents,,aat,655,1,Comics (documents)
 aat|computer-graphics,,aat,655,1,Computer graphics.
 aat|concrete-poems,,aat,655,1,Concrete poems
@@ -590,15 +557,13 @@ aat|debossing,,aat,655,1,Debossing.
 aat|digital-art-visual-works,,aat,655,1,Digital art (visual works)
 aat|dioramas,,aat,655,1,Dioramas.
 aat|dowels,,aat,655,1,Dowels
-aat|e-books,,aat,655,1,e-books.
+aat|emblems-symbols,,aat,655,1,Emblems (symbols).
+aat|embossed-prints,,aat,655,1,Embossed prints.
 aat|embossing-technique,,aat,655,1,Embossing (technique)
-aat|encyclopedias,,aat,655,1,Encyclopedias.
-aat|engravings,,aat,655,1,Engravings
 aat|engravings-prints,,aat,655,1,Engravings (prints)
 aat|ephemera-general-object-genre,,aat,655,1,Ephemera (general object genre).
 aat|etching-printing-process,,aat,655,1,Etching (printing process).
 aat|etchings-prints,,aat,655,1,Etchings (prints).
-aat|fables,,aat,655,1,fables.
 aat|felt-textile,,aat,655,1,Felt (textile).
 aat|felt-work,,aat,655,1,Felt work.
 aat|film-canisters,,aat,655,1,Film canisters.
@@ -613,19 +578,19 @@ aat|greeting-cards,,aat,655,1,Greeting cards.
 aat|handmade-books,,aat,655,1,Handmade books
 aat|handmade-papers,,aat,655,1,Handmade papers.
 aat|handmade-papers-fiber-product,,aat,655,1,Handmade papers (fiber product)
-aat|illustrated-books,,aat,655,1,illustrated books.
 aat|ink,,aat,655,1,Ink.
 aat|intaglio-prints,,aat,655,1,Intaglio prints.
-aat|japanese-paper-handmade-paper,,aat,655,1,Japanese paper (handmade paper).
 aat|jigsaw-puzzles,,aat,655,1,Jigsaw puzzles
 aat|labels-identifying-artifacts,,aat,655,1,Labels (identifying artifacts)
 aat|leterpress-printing,,aat,655,1,Leterpress printing
 aat|letters-correspondence,,aat,655,1,Letters (correspondence).
 aat|limp-bindings,,aat,655,1,Limp bindings.
 aat|line-drawings,,aat,655,1,Line drawings
+aat|linen-material,,aat,655,1,Linen (material)
 aat|linocuts-prints,,aat,655,1,Linocuts (prints)
 aat|literary-format,,aat,655,1,Literary format
 aat|lithography,,aat,655,1,Lithography
+aat|livres-d-artistes,,aat,655,1,Livres d'artistes.
 aat|livres-de-peintres,,aat,655,1,livres de peintres
 aat|manipulated-photographs,,aat,655,1,Manipulated photographs
 aat|materials,,aat,655,1,Materials
@@ -637,7 +602,6 @@ aat|moveable-books,,aat,655,1,Moveable books.
 aat|multimedia-works,,aat,655,1,Multimedia works
 aat|multiple,,aat,655,1,Multiple.
 aat|mylar-tm,,aat,655,1,Mylar (TM)
-aat|novels,,aat,655,1,novels.
 aat|numbered-limited-editions,,aat,655,1,Numbered limited editions
 aat|nylon,,aat,655,1,Nylon.
 aat|offset-halftones,,aat,655,1,Offset halftones
@@ -649,7 +613,7 @@ aat|paper-scupltors,,aat,655,1,Paper scupltors.
 aat|paperwork,,aat,655,1,Paperwork.
 aat|papier-m-ch,,aat,655,1,Papier mâché.
 aat|papier-m-ch-sculpture,,aat,655,1,Papier-mâché sculpture
-aat|pdf,,aat,655,1,PDF.
+aat|periodicals,,aat,655,1,periodicals.
 aat|phonograph-records,,aat,655,1,phonograph records.
 aat|photocollages-photographic-compositions,,aat,655,1,Photocollages (photographic compositions).
 aat|photographic-prints,,aat,655,1,Photographic prints.
@@ -658,6 +622,7 @@ aat|photography,,aat,655,1,Photography.
 aat|photogravures,,aat,655,1,Photogravures
 aat|photogravures-prints,,aat,655,1,Photogravures (prints)
 aat|photopolymer-plates-printing-plates,,aat,655,1,Photopolymer plates (printing plates).
+aat|photoscreenprints,,aat,655,1,Photoscreenprints.
 aat|pins-fasteners,,aat,655,1,Pins (fasteners).
 aat|plant-material,,aat,655,1,Plant material.
 aat|plastic-laminate,,aat,655,1,Plastic laminate
@@ -665,7 +630,7 @@ aat|playing-cards,,aat,655,1,Playing cards.
 aat|plays,,aat,655,1,Plays
 aat|postage-stamps,,aat,655,1,Postage stamps.
 aat|printed-cloth-bindings-gathered-matter-components,,aat,655,1,Printed cloth bindings (gathered matter components.
-aat|prints-visual-works,,aat,655,1,Prints (visual works)
+aat|prints,,aat,655,1,Prints
 aat|production-format,,aat,655,1,Production format
 aat|pyrography,,aat,655,1,Pyrography
 aat|rabbit-hair,,aat,655,1,Rabbit hair.
@@ -680,10 +645,10 @@ aat|samples,,aat,655,1,Samples.
 aat|satin,,aat,655,1,Satin.
 aat|screenprints,,aat,655,1,Screenprints
 aat|scrolls-information-artifacts,,aat,655,1,Scrolls (information artifacts)
-aat|short-stories,,aat,655,1,short stories.
 aat|signed-limited-editions,,aat,655,1,Signed limited editions
 aat|silhouettes,,aat,655,1,silhouettes.
 aat|soft-ground-etchings,,aat,655,1,Soft-ground etchings
+aat|sound-recordings,,aat,655,1,Sound recordings.
 aat|stabbing-binding,,aat,655,1,Stabbing (Binding).
 aat|stamps-marks,,aat,655,1,Stamps (marks)
 aat|staple-binding,,aat,655,1,Staple binding.
@@ -700,12 +665,10 @@ aat|watercolor-paint,,aat,655,1,Watercolor (paint)
 aat|wood-pulp-paper,,aat,655,1,Wood pulp paper
 aat|woodcuts,,aat,655,1,Woodcuts
 abo.org|visiual-narrative,,abo.org,655,1,Visiual narrative.
-bisacsh|poetry-american-general,,bisacsh,650,1,POETRY / American / General.
 cct|science-fiction,,cct,650,1,Science fiction.
 cct|sea-stories,,cct,650,1,Sea stories.
 cct|submarines-ships,,cct,650,1,Submarines (Ships)
 cct|toy-and-movable-books,,cct,650,1,Toy and movable books | Toy and movable books.
-change the subject project|criminals,,change the subject project,650,1,Criminals
 czenas|den-ky,,czenas,655,1,Deníky.
 czenas|diaries,,czenas,655,1,Diaries.
 czenas|documents,,czenas,655,1,Documents.
@@ -718,28 +681,20 @@ fast|art,,fast,655,1,Art
 fast|bestiaries,,fast,655,1,Bestiaries
 fast|biographies,,fast,655,1,Biographies
 fast|commemorative-works,,fast,655,1,Commemorative works
-fast|criticism-interpretation-etc,,fast,655,1,"Criticism, interpretation, etc."
 fast|fiction,,fast,655,1,Fiction
 fast|handbooks-and-manuals,,fast,655,1,Handbooks and manuals | Handbooks and manuals.
-fast|hip-hop-music,,fast,655,1,Hip-hop (Music)
-fast|interviews,,fast,655,1,Interviews
-fast|juvenile-works,,fast,655,1,Juvenile works
+fast|history,,fast,655,1,History
+fast|illustrated-works,,fast,655,1,Illustrated works
 fast|love-poetry,,fast,655,1,Love poetry
 fast|periodicals,,fast,655,1,Periodicals
 fast|personal-narratives,,fast,655,1,Personal narratives
-fast|popular-music,,fast,655,1,Popular music
 fast|portraits,,fast,655,1,Portraits
-fast|rap-music,,fast,655,1,Rap (Music)
-fast|rock-music,,fast,655,1,Rock music
-fast|sound-recordings,,fast,655,1,Sound recordings
 fast|toy-and-movable-books,,fast,655,1,Toy and movable books
 fast|woodcuts,,fast,655,1,Woodcuts
 gmgpc|artists-books,,gmgpc,655,1,Artists' books
 gmgpc|banners,,gmgpc,655,1,Banners
 gmgpc|baseball-cards,,gmgpc,655,1,Baseball cards
 gmgpc|digital-prints,,gmgpc,655,1,Digital prints
-gmgpc|drawings,,gmgpc,655,1,Drawings
-gmgpc|frontispieces,,gmgpc,655,1,Frontispieces
 gmgpc|glass-negatives,,gmgpc,655,1,Glass negatives.
 gmgpc|inkjet-prints,,gmgpc,655,1,Inkjet prints
 gmgpc|lithographs,,gmgpc,655,1,Lithographs.
@@ -753,13 +708,11 @@ gmgpc|woodcuts,,gmgpc,655,1,Woodcuts.
 gnd-content|k-nstlerbuch,,gnd-content,655,1,Künstlerbuch
 gnd|bildband,,gnd,650,1,Bildband
 gnd|zeichnung,,gnd,650,1,Zeichnung
-gsafd|mystery-fiction,,gsafd,655,1,Mystery fiction.
 gsafd|tragedies,,gsafd,655,1,Tragedies.
 gtt|foto-s,,gtt,650,1,Foto's.
 gtt|jongeren,,gtt,650,1,Jongeren.
 gtt|tekeningen,,gtt,650,1,Tekeningen.
-homoit|children,,homoit,650,1,Children.
-homoit|girls,,homoit,650,1,Girls.
+homoit|family-members,,homoit,650,1,Family members.
 http://homosaurus.org/v4/homoit0001102.,http://homosaurus.org/v4/homoit0001102.,homoit,650,1,LGBTQ+ performance art.
 http://homosaurus.org/v4/homoit0002579.,http://homosaurus.org/v4/homoit0002579.,homoit,650,1,LGBTQ+ erotic art.
 http://id.loc.gov/authorities/genreForms/gf2011026169.,http://id.loc.gov/authorities/genreForms/gf2011026169.,lcgft,655,1,Cookbooks.
@@ -783,7 +736,6 @@ http://id.loc.gov/authorities/genreForms/gf2014026179.,http://id.loc.gov/authori
 http://id.loc.gov/authorities/genreForms/gf2014026197,http://id.loc.gov/authorities/genreForms/gf2014026197,lcgft,655,1,Toy and movable books.
 http://id.loc.gov/authorities/genreForms/gf2014026198.,http://id.loc.gov/authorities/genreForms/gf2014026198.,lcgft,655,1,Trade catalogs.
 http://id.loc.gov/authorities/genreForms/gf2014026204,http://id.loc.gov/authorities/genreForms/gf2014026204,lcgft,655,1,Tunnel books
-http://id.loc.gov/authorities/genreForms/gf2014026210,http://id.loc.gov/authorities/genreForms/gf2014026210,lcgft,655,1,Zines.
 http://id.loc.gov/authorities/genreForms/gf2014026231.,http://id.loc.gov/authorities/genreForms/gf2014026231.,lcgft,655,1,Autobiographical fiction.
 http://id.loc.gov/authorities/genreForms/gf2014026246.,http://id.loc.gov/authorities/genreForms/gf2014026246.,lcgft,655,1,Biographical fiction.
 http://id.loc.gov/authorities/genreForms/gf2014026266,http://id.loc.gov/authorities/genreForms/gf2014026266,lcgft,655,1,Comics (Graphic works)
@@ -810,17 +762,16 @@ http://id.loc.gov/authorities/genreForms/gf2016026017.,http://id.loc.gov/authori
 http://id.loc.gov/authorities/genreForms/gf2016026082.,http://id.loc.gov/authorities/genreForms/gf2016026082.,lcgft,655,1,Festschriften.
 http://id.loc.gov/authorities/genreForms/gf2016026085.,http://id.loc.gov/authorities/genreForms/gf2016026085.,lcgft,655,1,Political poetry.
 http://id.loc.gov/authorities/genreForms/gf2017027227.,http://id.loc.gov/authorities/genreForms/gf2017027227.,lcgft,655,1,Collages.
-http://id.loc.gov/authorities/genreForms/gf2017027230,http://id.loc.gov/authorities/genreForms/gf2017027230,lcgft,655,1,Documentary photographs.
 http://id.loc.gov/authorities/genreForms/gf2017027230.,http://id.loc.gov/authorities/genreForms/gf2017027230.,lcgft,655,1,Documentary photographs.
 http://id.loc.gov/authorities/genreForms/gf2017027240.,http://id.loc.gov/authorities/genreForms/gf2017027240.,lcgft,655,1,Linocuts.
 http://id.loc.gov/authorities/genreForms/gf2017027241.,http://id.loc.gov/authorities/genreForms/gf2017027241.,lcgft,655,1,Lithographs.
 http://id.loc.gov/authorities/genreForms/gf2017027252.,http://id.loc.gov/authorities/genreForms/gf2017027252.,lcgft,655,1,Playing cards.
 http://id.loc.gov/authorities/genreForms/gf2017027256.,http://id.loc.gov/authorities/genreForms/gf2017027256.,lcgft,655,1,Relief prints.
+http://id.loc.gov/authorities/genreForms/gf2017027258,http://id.loc.gov/authorities/genreForms/gf2017027258,lcgft,655,1,Screen prints.
 http://id.loc.gov/authorities/genreForms/gf2017027258.,http://id.loc.gov/authorities/genreForms/gf2017027258.,lcgft,655,1,Screen prints.
 http://id.loc.gov/authorities/genreForms/gf2017027269.,http://id.loc.gov/authorities/genreForms/gf2017027269.,lcgft,655,1,Woodcuts.
 http://id.loc.gov/authorities/genreForms/gf2018026002.,http://id.loc.gov/authorities/genreForms/gf2018026002.,lcgft,655,1,Gay poetry.
 http://id.loc.gov/authorities/genreForms/gf2020026003.,http://id.loc.gov/authorities/genreForms/gf2020026003.,lcgft,655,1,Alphabet books.
-http://id.loc.gov/authorities/genreForms/gf2025026022,http://id.loc.gov/authorities/genreForms/gf2025026022,lcgft,655,1,Translations.
 http://id.loc.gov/authorities/genreForms/gf2026026032,http://id.loc.gov/authorities/genreForms/gf2026026032,lcgft,655,1,Miniature books
 http://id.loc.gov/authorities/subjects/sh85008302,http://id.loc.gov/authorities/subjects/sh85008302,aat,650,1,Artists' books.
 http://id.loc.gov/vocabulary/rbmscv/cv00063.,http://id.loc.gov/vocabulary/rbmscv/cv00063.,rbmscv,655,1,Marbled papers.
@@ -849,7 +800,6 @@ http://id.worldcat.org/fast/1423729.,http://id.worldcat.org/fast/1423729.,fast,6
 http://id.worldcat.org/fast/1423772.,http://id.worldcat.org/fast/1423772.,fast,655,1,Conference papers and proceedings.
 http://id.worldcat.org/fast/1423783.,http://id.worldcat.org/fast/1423783.,fast,655,1,Problems and exercises.
 http://id.worldcat.org/fast/1423786.,http://id.worldcat.org/fast/1423786.,fast,655,1,"Glossaries, vocabularies, etc."
-http://id.worldcat.org/fast/1423787,http://id.worldcat.org/fast/1423787,fast,655,1,Fiction
 http://id.worldcat.org/fast/1423807.,http://id.worldcat.org/fast/1423807.,fast,655,1,Pictorial maps.
 http://id.worldcat.org/fast/1423846.,http://id.worldcat.org/fast/1423846.,fast,655,1,Popular works.
 http://id.worldcat.org/fast/1423855.,http://id.worldcat.org/fast/1423855.,fast,655,1,Music.
@@ -1021,23 +971,17 @@ https://homosaurus.org/v4/homoit0002398.,https://homosaurus.org/v4/homoit0002398
 https://id.kb.se/term/sao/Anarkism,https://id.kb.se/term/sao/Anarkism,sao,650,1,Anarkism
 https://id.kb.se/term/sao/Artists%27%20books,https://id.kb.se/term/sao/Artists%27%20books,sao,650,1,Artists' books
 https://id.kb.se/term/sao/Handel,https://id.kb.se/term/sao/Handel,sao,650,1,Handel
-https://id.kb.se/term/sao/Hemligheter,https://id.kb.se/term/sao/Hemligheter,sao,650,1,Hemligheter
 https://id.kb.se/term/sao/Kapitalism,https://id.kb.se/term/sao/Kapitalism,sao,650,1,Kapitalism
 https://id.kb.se/term/sao/Konst,https://id.kb.se/term/sao/Konst,sao,650,1,Konst
 https://id.kb.se/term/sao/Konstn%C3%A4rer,https://id.kb.se/term/sao/Konstn%C3%A4rer,sao,650,1,Konstnärer
-https://id.kb.se/term/sao/Kvinnor,https://id.kb.se/term/sao/Kvinnor,sao,650,1,Kvinnor
 https://id.kb.se/term/sao/Modern%20konst,https://id.kb.se/term/sao/Modern%20konst,sao,650,1,Modern konst
 https://id.kb.se/term/sao/Parodier,https://id.kb.se/term/sao/Parodier,sao,650,1,Parodier
-https://id.kb.se/term/sao/Patienter,https://id.kb.se/term/sao/Patienter,sao,650,1,Patienter
-https://id.kb.se/term/sao/Patologer,https://id.kb.se/term/sao/Patologer,sao,650,1,Patologer
 https://id.kb.se/term/sao/Politik,https://id.kb.se/term/sao/Politik,sao,650,1,Politik
 https://id.kb.se/term/sao/Socialism,https://id.kb.se/term/sao/Socialism,sao,650,1,Socialism
 https://id.kb.se/term/saogf/Biografier,https://id.kb.se/term/saogf/Biografier,saogf,655,1,Biografier
 https://id.kb.se/term/saogf/Konferenser,https://id.kb.se/term/saogf/Konferenser,saogf,655,1,Konferenser
 https://id.kb.se/term/saogf/Parodier,https://id.kb.se/term/saogf/Parodier,saogf,655,1,Parodier
-https://id.kb.se/term/saogf/Romaner,https://id.kb.se/term/saogf/Romaner,saogf,655,1,Romaner
 https://id.kb.se/term/saogf/Tecknade%20serier,https://id.kb.se/term/saogf/Tecknade%20serier,saogf,655,1,Tecknade serier
-https://id.kb.se/term/saogf/Thrillers,https://id.kb.se/term/saogf/Thrillers,saogf,655,1,Thrillers
 https://id.loc.gov/authorities/genreForms/gf2014026099,https://id.loc.gov/authorities/genreForms/gf2014026099,lcgft,655,1,Facsimiles.
 https://id.loc.gov/authorities/genreForms/gf2014026297,https://id.loc.gov/authorities/genreForms/gf2014026297,lcgft,655,1,Drama.
 https://id.loc.gov/authorities/genreForms/gf2017026140,https://id.loc.gov/authorities/genreForms/gf2017026140,lcgft,655,1,Case studies.
@@ -1050,64 +994,37 @@ kao|1900-talet,,kao,650,1,1900-talet
 kao|f-renta-staterna,,kao,650,1,Förenta staterna
 kao|konstn-rer,,kao,650,1,Konstnärer
 kao|kruger-barbara,,kao,650,1,"Kruger, Barbara"
-lcgft|academic-theses,,lcgft,655,1,Academic theses
 lcgft|address-books,,lcgft,655,1,Address books.
-lcgft|animated-films,,lcgft,655,1,Animated films
 lcgft|architectural-photography,,lcgft,655,1,Architectural photography.
-lcgft|art,,lcgft,655,1,Art
 lcgft|art-calendars,,lcgft,655,1,Art calendars.
 lcgft|artists-boks,,lcgft,655,1,Artists' boks.
 lcgft|artists-book,,lcgft,655,1,Artists' book.
-lcgft|autobiographical-fiction,,lcgft,655,1,Autobiographical fiction
-lcgft|autobiographies,,lcgft,655,1,Autobiographies
 lcgft|bestiaries,,lcgft,655,1,Bestiaries
-lcgft|biographies,,lcgft,655,1,Biographies
 lcgft|board-books,,lcgft,655,1,Board books.
 lcgft|comics-graphic-works,,lcgft,655,1,Comics (Graphic works)
 lcgft|commemorative-works,,lcgft,655,1,Commemorative works
 lcgft|cookbooks,,lcgft,655,1,Cookbooks
 lcgft|creative,,lcgft,655,1,Creative
-lcgft|cutout-animation-films,,lcgft,655,1,Cutout animation films
-lcgft|discographies,,lcgft,655,1,Discographies.
-lcgft|documentary-films,,lcgft,655,1,Documentary films.
 lcgft|documentary-photographs,,lcgft,655,1,Documentary photographs.
-lcgft|documentary-television-programs,,lcgft,655,1,Documentary television programs.
 lcgft|drawings,,lcgft,655,1,Drawings.
-lcgft|encyclopedias,,lcgft,655,1,Encyclopedias.
 lcgft|experimental-poetry,,lcgft,655,1,Experimental poetry
-lcgft|fables,,lcgft,655,1,Fables
+lcgft|fiction,,lcgft,655,1,Fiction.
 lcgft|fiction-films,,lcgft,655,1,Fiction films.
-lcgft|film-adaptations,,lcgft,655,1,Film adaptations
 lcgft|firecrackers,,lcgft,655,1,Firecrackers.
-lcgft|hip-hop-music,,lcgft,655,1,Hip-hop (Music)
-lcgft|horror-films,,lcgft,655,1,Horror films.
 lcgft|imaginary-biography,,lcgft,655,1,Imaginary biography.
-lcgft|independent-films,,lcgft,655,1,Independent films
 lcgft|linocuts,,lcgft,655,1,Linocuts.
 lcgft|literature-experimental,,lcgft,655,1,"Literature, Experimental."
 lcgft|lithographs,,lcgft,655,1,Lithographs.
 lcgft|love-poetry,,lcgft,655,1,Love poetry
-lcgft|mad-scientist-films,,lcgft,655,1,Mad scientist films.
 lcgft|miniature-maps,,lcgft,655,1,Miniature maps.
-lcgft|motion-pictures,,lcgft,655,1,Motion pictures
-lcgft|nonfiction-films,,lcgft,655,1,Nonfiction films.
-lcgft|nonfiction-television-programs,,lcgft,655,1,Nonfiction television programs.
 lcgft|oral-interpretation-of-poetry,,lcgft,655,1,Oral interpretation of poetry.
-lcgft|popular-music,,lcgft,655,1,Popular music.
+lcgft|periodicals,,lcgft,655,1,Periodicals.
 lcgft|portraits,,lcgft,650,1,Portraits.
 lcgft|postcards,,lcgft,655,1,Postcards.
-lcgft|prose-poems,,lcgft,655,1,Prose poems
-lcgft|rap-music,,lcgft,655,1,Rap (Music)
-lcgft|reviews,,lcgft,655,1,Reviews.
-lcgft|rock-music,,lcgft,655,1,Rock music.
-lcgft|satirical-literature,,lcgft,655,1,Satirical literature
 lcgft|science-fiction-films,,lcgft,655,1,Science fiction films.
-lcgft|short-films,,lcgft,655,1,Short films
 lcgft|songs,,lcgft,655,1,Songs
-lcgft|sound-recordings,,lcgft,655,1,Sound recordings.
 lcgft|specimens,,lcgft,655,1,Specimens.
 lcgft|split-page-books,,lcgft,655,1,Split-page books.
-lcgft|streaming-audio,,lcgft,655,1,Streaming audio.
 lcgft|telegraphs,,lcgft,655,1,Telegraphs.
 lcgft|toy-and-moveable-books,,lcgft,655,1,Toy and moveable books.
 lcgft|toys-and-movable-books,,lcgft,655,1,Toys and movable books.
@@ -1125,7 +1042,6 @@ lctgm|photographers,,lctgm,650,1,Photographers
 lctgm|snapshots,,lctgm,650,1,Snapshots.
 local|ab-smfa,,local,655,1,AB (SMFA).
 local|accordion-bindings,,local,655,1,Accordion bindings.
-local|african-americans,,local,655,1,African Americans
 local|artists-books,,local,655,1,Artists' books
 local|books-with-movable-illustrations,,local,655,1,Books with movable illustrations
 local|books-with-pop-up-illustrations,,local,655,1,Books with pop-up illustrations
@@ -1144,22 +1060,22 @@ local|shaped-books,,local,655,1,Shaped books
 local|slipcases,,local,655,1,Slipcases.
 local|stab-binding,,local,655,1,Stab binding.
 local|tab-closure,,local,655,1,Tab closure.
+local|visual-literature,,local,655,1,Visual literature.
 local|wordless-books,,local,655,1,Wordless books.
-nli|photography,,nli,650,1,Photography
 nli|photography-artistic,,nli,650,1,"Photography, Artistic"
 none|alphabet-books,,"",655,1,Alphabet books
 none|altered-books,,"",655,1,Altered books.
 none|american-poetry,,"",655,1,American poetry
-none|art,,"",655,1,Art
 none|artist-s-books,,"",655,1,Artist's books.
-none|children-s-periodicals,,"",655,1,Children's periodicals.
 none|children-s-stories,,"",655,1,Children's stories
 none|concertina-bindings,,"",655,1,Concertina bindings.
 none|dadaist-poetry,,"",655,1,Dadaist poetry.
 none|downtown-writers,,"",655,1,Downtown writers.
+none|electronic-books,,"",655,1,Electronic books.
 none|fantasy-fiction,,"",655,1,Fantasy fiction.
 none|flag-books-toy-and-movable-books,,"",655,1,Flag books (Toy and movable books)
 none|fliers-printed-matter,,"",655,1,Fliers (printed matter)
+none|flipbooks,,"",655,1,Flipbooks.
 none|graphic-novels,,"",655,1,Graphic novels.
 none|group-work-in-art,,"",655,1,Group work in art.
 none|hand-bound-books,,"",655,1,Hand-bound books.
@@ -1168,7 +1084,6 @@ none|letterpress-prints,,"",655,1,Letterpress prints.
 none|limp-bindings,,"",655,1,Limp bindings.
 none|love-poetry,,"",655,1,Love poetry
 none|miniature-books,,"",655,1,Miniature books.
-none|photography-artistic,,"",655,1,"Photography, Artistic."
 none|photogravures,,"",655,1,Photogravures.
 none|pop-up-books,,"",655,1,Pop-up books.
 none|postcards-aat,,"",655,1,Postcards.aat.
@@ -1201,13 +1116,13 @@ rbgenr|alphabet-books,,rbgenr,655,1,Alphabet books
 rbgenr|arists-books,,rbgenr,655,1,Arists' books
 rbgenr|broadsides,,rbgenr,655,1,Broadsides
 rbgenr|coloring-books,,rbgenr,655,1,Coloring Books
-rbgenr|exhibition-catalogs,,rbgenr,655,1,Exhibition catalogs.
 rbgenr|metamorphic-pictures,,rbgenr,655,1,Metamorphic pictures.
 rbgenr|sample-books,,rbgenr,655,1,Sample books.
 rbgen|artists-books,,rbgen,655,1,Artists' books
 rbmscv|alphabet-books,,rbmscv,655,1,Alphabet books
 rbmscv|artists-books-provenance,,rbmscv,655,1,Artists' books (Provenance)
 rbmscv|artists-bookszunited-states,,rbmscv,655,1,Artists' bookszUnited States.
+rbmscv|autographs,,rbmscv,655,1,Autographs.
 rbmscv|bookmarks,,rbmscv,655,1,Bookmarks
 rbmscv|chapbooks,,rbmscv,655,1,Chapbooks
 rbmscv|clamshell-boxes,,rbmscv,655,1,Clamshell boxes.
@@ -1227,29 +1142,14 @@ rbpap|paper-evidence-paper,,rbpap,655,1,Paper evidence (Paper)
 rbpap|straw-fibers,,rbpap,655,1,Straw fibers.
 rbpri|facsimiles-printing,,rbpri,655,1,Facsimiles (Printing)
 rbpri|minature-books-printing,,rbpri,655,1,Minature books (Printing)
-rbpri|page-proofs-printing,,rbpri,655,1,Page proofs (Printing)
 rbpri|shaped-books-printing,,rbpri,655,1,Shaped books (Printing)
-rbprov|association-copies-provenance,,rbprov,655,1,Association copies (Provenance)
 rbtyp|wood-types,,rbtyp,655,1,Wood types
-rdamat|metal,,rdamat,340,1,metal
-rdamat|plastic,,rdamat,340,1,plastic
 rswk|photoalbum,,rswk,650,1,Photoalbum
 rvmgf|bestiaires,,rvmgf,655,1,Bestiaires.
 rvmgf|catalogues-d-exposition,,rvmgf,655,1,Catalogues d'exposition.
-rvmgf|encyclope-dies,,rvmgf,655,1,Encyclopédies.
-rvmgf|enregistrements-sonores,,rvmgf,655,1,Enregistrements sonores.
-rvmgf|fables,,rvmgf,655,1,Fables.
-rvmgf|hip-hop-musique,,rvmgf,655,1,Hip-hop (Musique)
-rvmgf|musique-populaire,,rvmgf,655,1,Musique populaire.
-rvmgf|nouvelles,,rvmgf,655,1,Nouvelles.
-rvmgf|ouvrages-illustre-s,,rvmgf,655,1,Ouvrages illustrés.
-rvmgf|p-riodiques,,rvmgf,655,1,Périodiques.
 rvmgf|pe-riodiques,,rvmgf,655,1,Périodiques.
 rvmgf|poe-sie-concre-te,,rvmgf,655,1,Poésie concrète.
 rvmgf|poe-sie-expe-rimentale,,rvmgf,655,1,Poésie expérimentale.
-rvmgf|rap,,rvmgf,655,1,Rap.
-rvmgf|rock-musique,,rvmgf,655,1,Rock (Musique)
-rvmgf|romans,,rvmgf,655,1,Romans.
 rvmgf|uvres-comme-moratives,,rvmgf,655,1,Œuvres commémoratives.
 sao|amerikansk-konst,,sao,650,1,Amerikansk konst
 sao|konstutst-llningar,,sao,650,1,Konstutställningar

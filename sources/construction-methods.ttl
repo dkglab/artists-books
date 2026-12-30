@@ -37,12 +37,12 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
 <https://dkglab.github.io/ns/artists-books/construction/music>
         rdf:type         skos:Concept;
         rdfs:label       "Music"@en;
-        skos:altLabel    "Instrumental music."@en , "Popular music."@en , "Rock music."@en , "Aleatory music"@en , "Songs, Spanish -- Cuba"@en , "Music -- Manuscripts"@en , "Music -- Manuscripts -- Facsimiles"@en , "Songs (High voice) with piano"@en , "Songs, Spanish"@en , "Environmental protection -- Songs and music"@en , "Mills and mill-work -- Songs and music"@en , "Nature -- Songs and music"@en , "Nature -- Songs and music -- Texts"@en , "Song cycles"@en , "Songs (Medium voice) with synthesizer"@en , "Songs with piano"@en , "Music."@en , "Soundscapes (Music)"@en , "Rock music"@en , "Rap (Music)"@en , "Popular music"@en , "Hip-hop (Music)"@en , "Songs"@en , "Songs."@en , "Love songs."@en , "Songs and music."@en , "Songs and music"@en , "Song cycles."@en;
+        skos:altLabel    "Instrumental music."@en , "Aleatory music"@en , "Songs, Spanish -- Cuba"@en , "Music -- Manuscripts"@en , "Music -- Manuscripts -- Facsimiles"@en , "Songs (High voice) with piano"@en , "Songs, Spanish"@en , "Environmental protection -- Songs and music"@en , "Mills and mill-work -- Songs and music"@en , "Nature -- Songs and music"@en , "Nature -- Songs and music -- Texts"@en , "Song cycles"@en , "Songs (Medium voice) with synthesizer"@en , "Songs with piano"@en , "Music."@en , "Soundscapes (Music)"@en , "Songs"@en , "Songs."@en , "Love songs."@en , "Songs and music."@en , "Songs and music"@en , "Song cycles."@en;
         skos:broader     <https://dkglab.github.io/ns/artists-books/construction/category/genre-form>;
         skos:exactMatch  <http://id.worldcat.org/fast/1921743> , <http://id.loc.gov/authorities/subjects/sh85022486> , <http://id.worldcat.org/fast/804693> , <http://id.loc.gov/authorities/subjects/sh2008107384> , <http://id.loc.gov/authorities/subjects/sh2010114197> , <http://id.loc.gov/authorities/subjects/sh85125033> , <http://id.loc.gov/authorities/subjects/sh85125149> , <http://id.worldcat.org/fast/1030385> , <http://id.worldcat.org/fast/1030388> , <http://id.worldcat.org/fast/1126153> , <http://id.worldcat.org/fast/1126526> , <http://id.worldcat.org/fast/1423855> , <http://id.loc.gov/authorities/genreForms/gf2014027107> , <http://id.worldcat.org/fast/1726744> , <http://id.worldcat.org/fast/1726743> , <http://id.loc.gov/authorities/genreForms/gf2014027103> , <http://id.loc.gov/authorities/genreForms/gf2014026912> , <http://id.worldcat.org/fast/1726662> , <http://id.worldcat.org/fast/1985328> , <http://id.loc.gov/authorities/genreForms/gf2014027101>;
         skos:inScheme    ab:construction-methods;
         skos:prefLabel   "Music"@en;
-        ab:matchKey      "instrumental-music" , "aleatory-music" , "songs-spanish-cuba" , "music-manuscripts" , "music-manuscripts-facsimiles" , "songs-high-voice-with-piano" , "songs-spanish" , "environmental-protection-songs-and-music" , "mills-and-mill-work-songs-and-music" , "nature-songs-and-music" , "nature-songs-and-music-texts" , "songs-medium-voice-with-synthesizer" , "songs-with-piano" , "music" , "soundscapes-music" , "rock-music" , "rap-music" , "popular-music" , "hip-hop-music" , "songs" , "love-songs" , "songs-and-music" , "song-cycles" .
+        ab:matchKey      "instrumental-music" , "aleatory-music" , "songs-spanish-cuba" , "music-manuscripts" , "music-manuscripts-facsimiles" , "songs-high-voice-with-piano" , "songs-spanish" , "environmental-protection-songs-and-music" , "mills-and-mill-work-songs-and-music" , "nature-songs-and-music" , "nature-songs-and-music-texts" , "songs-medium-voice-with-synthesizer" , "songs-with-piano" , "music" , "soundscapes-music" , "songs" , "love-songs" , "songs-and-music" , "song-cycles" .
 
 <https://dkglab.github.io/ns/artists-books/construction/short-stories>
         rdf:type         skos:Concept;
@@ -67,12 +67,12 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
 <https://dkglab.github.io/ns/artists-books/construction/poetry>
         rdf:type         skos:Concept;
         rdfs:label       "Poetry"@en;
-        skos:altLabel    "Poésie expérimentale."@en , "Poésie concrète"@en , "Poésie concrète."@en , "Dadaist poetry."@en , "American poetry"@en , "Prose poems"@en , "Gay poetry."@en , "Spoken word poetry."@en , "Love poetry."@en , "Love poetry"@en , "POETRY / American / General"@en , "POETRY / American / General."@en , "visual poetry."@en , "poems."@en , "concrete poetry."@en , "Concrete poetry"@en , "Concrete poems"@en , "Visual poetry"@en , "Experimental poetry"@en , "Poésie."@en , "poetry."@en , "Poems."@en , "Political poetry."@en , "Haiku."@en , "Poems"@en , "Concrete poems."@en , "Poetry."@en , "Visual poetry."@en , "Concrete poetry."@en;
+        skos:altLabel    "Poésie expérimentale."@en , "Poésie concrète"@en , "Poésie concrète."@en , "Dadaist poetry."@en , "American poetry"@en , "Gay poetry."@en , "Spoken word poetry."@en , "Love poetry."@en , "Love poetry"@en , "visual poetry."@en , "poems."@en , "concrete poetry."@en , "Concrete poetry"@en , "Concrete poems"@en , "Visual poetry"@en , "Experimental poetry"@en , "Poésie."@en , "poetry."@en , "Poems."@en , "Political poetry."@en , "Haiku."@en , "Poems"@en , "Concrete poems."@en , "Poetry."@en , "Visual poetry."@en , "Concrete poetry."@en;
         skos:broader     <https://dkglab.github.io/ns/artists-books/construction/category/genre-form>;
         skos:exactMatch  <https://id.loc.gov/authorities/genreForms/gf2014026481> , <http://id.worldcat.org/fast/1921737> , <http://id.worldcat.org/fast/1726661> , <http://id.nlm.nih.gov/mesh/D055821> , <http://id.loc.gov/authorities/genreForms/gf2018026002> , <http://id.loc.gov/authorities/genreForms/gf2014026552> , <http://id.loc.gov/authorities/genreForms/gf2014026419> , <http://vocab.getty.edu/aat/300251499> , <http://vocab.getty.edu/aat/300194347> , <http://vocab.getty.edu/aat/300055932> , <http://vocab.getty.edu/aat/300055931> , <http://id.worldcat.org/fast/1941332> , <http://id.worldcat.org/fast/1921680> , <http://id.loc.gov/vocabulary/rbmscv/cv00203> , <http://id.loc.gov/authorities/genreForms/gf2016026085> , <http://id.loc.gov/authorities/genreForms/gf2014026366> , <http://id.loc.gov/vocabulary/rbmscv/cv01163> , <http://id.worldcat.org/fast/1726570> , <http://id.loc.gov/authorities/genreForms/gf2014026481> , <http://id.worldcat.org/fast/1423828> , <http://id.loc.gov/authorities/genreForms/gf2014026588> , <http://id.worldcat.org/fast/1726771> , <http://id.loc.gov/authorities/genreForms/gf2014026270>;
         skos:inScheme    ab:construction-methods;
         skos:prefLabel   "Poetry"@en;
-        ab:matchKey      "poe-sie-expe-rimentale" , "poe-sie-concre-te" , "dadaist-poetry" , "american-poetry" , "prose-poems" , "gay-poetry" , "spoken-word-poetry" , "love-poetry" , "poetry-american-general" , "experimental-poetry" , "poe-sie" , "political-poetry" , "haiku" , "poems" , "concrete-poems" , "poetry" , "visual-poetry" , "concrete-poetry" .
+        ab:matchKey      "poe-sie-expe-rimentale" , "poe-sie-concre-te" , "dadaist-poetry" , "american-poetry" , "gay-poetry" , "spoken-word-poetry" , "love-poetry" , "experimental-poetry" , "poe-sie" , "political-poetry" , "haiku" , "poems" , "concrete-poems" , "poetry" , "visual-poetry" , "concrete-poetry" .
 
 <https://dkglab.github.io/ns/artists-books/construction/play-script>
         rdf:type        skos:Concept;
@@ -86,7 +86,7 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
 <https://dkglab.github.io/ns/artists-books/construction/photobook>
         rdf:type         skos:Concept;
         rdfs:label       "Photobook"@en;
-        skos:altLabel    "Photobooks."@en , "photobooks"@en , "photobooks."@en , "Photobooks"@en;
+        skos:altLabel    "Photobooks."@en , "Photobooks"@en;
         skos:broader     <https://dkglab.github.io/ns/artists-books/construction/category/genre-form>;
         skos:exactMatch  <http://vocab.getty.edu/aat/300265728> , <http://id.worldcat.org/fast/1919950> , <http://id.loc.gov/authorities/genreForms/gf2014026144>;
         skos:inScheme    ab:construction-methods;
@@ -106,7 +106,7 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
 <https://dkglab.github.io/ns/artists-books/construction/novel>
         rdf:type         skos:Concept;
         rdfs:label       "Novel"@en;
-        skos:altLabel    "Novels"@en , "novels."@en , "Novels."@en;
+        skos:altLabel    "Novels."@en;
         skos:broader     <https://dkglab.github.io/ns/artists-books/construction/category/genre-form>;
         skos:exactMatch  <http://id.loc.gov/authorities/genreForms/gf2015026020>;
         skos:inScheme    ab:construction-methods;
@@ -153,12 +153,12 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
 <https://dkglab.github.io/ns/artists-books/construction/guide-manual-reference>
         rdf:type         skos:Concept;
         rdfs:label       "Guidebook/manual/reference"@en;
-        skos:altLabel    "Encyclopédies."@en , "Encyclopedias."@en , "Handbooks and manuals."@en , "Guidebooks."@en , "Handbooks and manuals"@en , "Bibliographies."@en , "Bibliografie"@en;
+        skos:altLabel    "Handbooks and manuals."@en , "Guidebooks."@en , "Handbooks and manuals"@en , "Bibliographies."@en , "Bibliografie"@en;
         skos:broader     <https://dkglab.github.io/ns/artists-books/construction/category/genre-form>;
         skos:exactMatch  <http://id.worldcat.org/fast/1423877> , <http://id.worldcat.org/fast/1423871> , <http://id.worldcat.org/fast/1919895>;
         skos:inScheme    ab:construction-methods;
         skos:prefLabel   "Guidebook/manual/reference"@en;
-        ab:matchKey      "encyclope-dies" , "encyclopedias" , "bibliografie" , "handbooks-and-manuals" , "guidebooks" , "bibliographies" .
+        ab:matchKey      "bibliografie" , "handbooks-and-manuals" , "guidebooks" , "bibliographies" .
 
 <https://dkglab.github.io/ns/artists-books/construction/graphic-novel>
         rdf:type         skos:Concept;
@@ -183,12 +183,12 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
 <https://dkglab.github.io/ns/artists-books/construction/fiction>
         rdf:type         skos:Concept;
         rdfs:label       "Fiction"@en;
-        skos:altLabel    "Fantasy fiction."@en , "Political fiction."@en , "Experimental fiction."@en , "Domestic fiction."@en , "Mystery fiction."@en , "Science fiction"@en , "Science fiction."@en , "Humorous fiction"@en , "Western fiction."@en , "Utopian fiction."@en , "Road fiction."@en , "Fiction."@en , "Flash fiction."@en , "Biographical fiction."@en;
+        skos:altLabel    "Fantasy fiction."@en , "Political fiction."@en , "Experimental fiction."@en , "Domestic fiction."@en , "Science fiction"@en , "Science fiction."@en , "Western fiction."@en , "Utopian fiction."@en , "Road fiction."@en , "Fiction."@en , "Flash fiction."@en , "Biographical fiction."@en;
         skos:broader     <https://dkglab.github.io/ns/artists-books/construction/category/genre-form>;
         skos:exactMatch  <https://id.loc.gov/authorities/genreForms/gf2014026339> , <http://id.worldcat.org/fast/1726589> , <http://id.worldcat.org/fast/1726489> , <http://id.loc.gov/authorities/genreForms/gf2014026529> , <http://id.loc.gov/authorities/genreForms/gf2014026295> , <http://id.worldcat.org/fast/1922578> , <http://id.worldcat.org/fast/1922530> , <http://id.worldcat.org/fast/1726776> , <http://id.worldcat.org/fast/1726537> , <http://id.loc.gov/authorities/genreForms/gf2014026594> , <http://id.loc.gov/authorities/genreForms/gf2014026583> , <http://id.loc.gov/authorities/genreForms/gf2014026513> , <http://id.loc.gov/authorities/genreForms/gf2014026339> , <http://id.worldcat.org/fast/1423787> , <http://id.loc.gov/authorities/genreForms/gf2014026543> , <http://id.worldcat.org/fast/1922440> , <http://id.loc.gov/authorities/genreForms/gf2014026246>;
         skos:inScheme    ab:construction-methods;
         skos:prefLabel   "Fiction"@en;
-        ab:matchKey      "fantasy-fiction" , "political-fiction" , "experimental-fiction" , "domestic-fiction" , "mystery-fiction" , "science-fiction" , "humorous-fiction" , "western-fiction" , "utopian-fiction" , "road-fiction" , "fiction" , "flash-fiction" , "biographical-fiction" .
+        ab:matchKey      "fantasy-fiction" , "political-fiction" , "experimental-fiction" , "domestic-fiction" , "science-fiction" , "western-fiction" , "utopian-fiction" , "road-fiction" , "fiction" , "flash-fiction" , "biographical-fiction" .
 
 <https://dkglab.github.io/ns/artists-books/construction/facsimile>
         rdf:type         skos:Concept;
@@ -203,7 +203,7 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
 <https://dkglab.github.io/ns/artists-books/construction/fable>
         rdf:type         skos:Concept;
         rdfs:label       "Fable"@en;
-        skos:altLabel    "Fables."@en , "fables."@en , "Fables"@en;
+        skos:altLabel    "Fables."@en;
         skos:broader     <https://dkglab.github.io/ns/artists-books/construction/category/genre-form>;
         skos:exactMatch  <http://id.worldcat.org/fast/1726604> , <http://id.loc.gov/authorities/genreForms/gf2014026327>;
         skos:inScheme    ab:construction-methods;
@@ -229,23 +229,14 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
         skos:prefLabel  "Ephemera"@en;
         ab:matchKey     "ephemera-general-object-genre" .
 
-<https://dkglab.github.io/ns/artists-books/construction/discography>
-        rdf:type        skos:Concept;
-        rdfs:label      "Discography"@en;
-        skos:altLabel   "Discographies."@en;
-        skos:broader    <https://dkglab.github.io/ns/artists-books/construction/category/genre-form>;
-        skos:inScheme   ab:construction-methods;
-        skos:prefLabel  "Discography"@en;
-        ab:matchKey     "discographies" .
-
 <https://dkglab.github.io/ns/artists-books/construction/digital-bookwork>
         rdf:type        skos:Concept;
         rdfs:label      "Digital bookwork"@en;
-        skos:altLabel   "Electronic books."@en , "e-books."@en;
+        skos:altLabel   "Electronic books."@en;
         skos:broader    <https://dkglab.github.io/ns/artists-books/construction/category/genre-form>;
         skos:inScheme   ab:construction-methods;
         skos:prefLabel  "Digital bookwork"@en;
-        ab:matchKey     "electronic-books" , "e-books" .
+        ab:matchKey     "electronic-books" .
 
 <https://dkglab.github.io/ns/artists-books/construction/dictionary>
         rdf:type         skos:Concept;
@@ -306,15 +297,6 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
         skos:prefLabel   "Collective work"@en;
         ab:matchKey      "festschriften" .
 
-<https://dkglab.github.io/ns/artists-books/construction/collaborative-work>
-        rdf:type        skos:Concept;
-        rdfs:label      "Collaborative work"@en;
-        skos:altLabel   "Collaboration."@en;
-        skos:broader    <https://dkglab.github.io/ns/artists-books/construction/category/genre-form>;
-        skos:inScheme   ab:construction-methods;
-        skos:prefLabel  "Collaborative work"@en;
-        ab:matchKey     "collaboration" .
-
 <https://dkglab.github.io/ns/artists-books/construction/chart-diagram>
         rdf:type         skos:Concept;
         rdfs:label       "Chart or diagram"@en;
@@ -357,7 +339,7 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
 <https://dkglab.github.io/ns/artists-books/construction/biography>
         rdf:type         skos:Concept;
         rdfs:label       "Biography"@en;
-        skos:altLabel    "Autobiographies"@en , "Imaginary biography."@en , "Biografier"@en , "Biographies."@en , "Autobiographies."@en , "Biographies"@en , "Autobiographies (literary genre)"@en;
+        skos:altLabel    "Imaginary biography."@en , "Biografier"@en , "Biographies."@en , "Autobiographies."@en , "Biographies"@en , "Autobiographies (literary genre)"@en;
         skos:broader     <https://dkglab.github.io/ns/artists-books/construction/category/genre-form>;
         skos:exactMatch  <https://id.loc.gov/authorities/genreForms/gf2014026049> , <https://id.kb.se/term/saogf/Biografier> , <http://id.worldcat.org/fast/1919896> , <http://id.loc.gov/authorities/genreForms/gf2014026047> , <http://id.worldcat.org/fast/1919894> , <http://id.loc.gov/authorities/genreForms/gf2014026049>;
         skos:inScheme    ab:construction-methods;
@@ -534,15 +516,6 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
         skos:prefLabel  "Volvelle"@en;
         ab:matchKey     "volvelles" .
 
-<https://dkglab.github.io/ns/artists-books/construction/video-recording>
-        rdf:type        skos:Concept;
-        rdfs:label      "Video recording"@en;
-        skos:altLabel   "Video recordings for hard of hearing people."@en;
-        skos:broader    <https://dkglab.github.io/ns/artists-books/construction/category/structure-physical-format>;
-        skos:inScheme   ab:construction-methods;
-        skos:prefLabel  "Video recording"@en;
-        ab:matchKey     "video-recordings-for-hard-of-hearing-people" .
-
 <https://dkglab.github.io/ns/artists-books/construction/unopened-book>
         rdf:type         skos:Concept;
         rdfs:label       "Unopened book"@en;
@@ -670,7 +643,7 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
 <https://dkglab.github.io/ns/artists-books/construction/sound-recording>
         rdf:type        skos:Concept;
         rdfs:label      "Sound recording"@en;
-        skos:altLabel   "Sound recordings"@en , "sound recordings."@en , "Sound recordings."@en;
+        skos:altLabel   "Sound recordings."@en;
         skos:broader    <https://dkglab.github.io/ns/artists-books/construction/category/structure-physical-format>;
         skos:inScheme   ab:construction-methods;
         skos:prefLabel  "Sound recording"@en;
@@ -895,15 +868,6 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
         skos:prefLabel   "Game"@en;
         ab:matchKey      "jigsaw-puzzles" , "games" .
 
-<https://dkglab.github.io/ns/artists-books/construction/frontispiece>
-        rdf:type        skos:Concept;
-        rdfs:label      "Frontispiece"@en;
-        skos:altLabel   "Frontispieces"@en;
-        skos:broader    <https://dkglab.github.io/ns/artists-books/construction/category/structure-physical-format>;
-        skos:inScheme   ab:construction-methods;
-        skos:prefLabel  "Frontispiece"@en;
-        ab:matchKey     "frontispieces" .
-
 <https://dkglab.github.io/ns/artists-books/construction/folded-form>
         rdf:type         skos:Concept;
         rdfs:label       "Folded form"@en;
@@ -945,7 +909,7 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
 <https://dkglab.github.io/ns/artists-books/construction/flip-book>
         rdf:type         skos:Concept;
         rdfs:label       "Flip book"@en;
-        skos:altLabel    "Flip books"@en , "Flip books."@en;
+        skos:altLabel    "Flip books."@en;
         skos:broader     <https://dkglab.github.io/ns/artists-books/construction/category/structure-physical-format>;
         skos:exactMatch  <http://id.worldcat.org/fast/1726615> , <http://id.loc.gov/authorities/genreForms/gf2014026105> , <http://vocab.getty.edu/aat/300201033>;
         skos:inScheme    ab:construction-methods;
@@ -1152,7 +1116,7 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
 <https://dkglab.github.io/ns/artists-books/construction/accordion-binding>
         rdf:type         skos:Concept;
         rdfs:label       "Accordion"@en;
-        skos:altLabel    "Acordion fold format (binding)"@en , "Accordion fold format (Binding)."@en , "Accordion fold format (binding)"@en , "Accordian fold format (Binding)"@en , "Accordion fold format (Binding)"@en , "Accordion bindings."@en , "accordion books."@en , "Accordion fold format."@en , "Accordion fold format"@en , "Accordion fold books."@en , "Accordion books."@en , "Accordion folding."@en;
+        skos:altLabel    "Acordion fold format (binding)"@en , "Accordion fold format (Binding)."@en , "Accordion fold format (binding)"@en , "Accordion-fold format (Binding)."@en , "Accordian fold format (Binding)"@en , "Accordion fold format (Binding)"@en , "Accordion bindings."@en , "accordion books."@en , "Accordion fold format."@en , "Accordion fold format"@en , "Accordion fold books."@en , "Accordion books."@en , "Accordion folding."@en;
         skos:broader     <https://dkglab.github.io/ns/artists-books/construction/category/structure-physical-format>;
         skos:exactMatch  <http://vocab.getty.edu/aat/300417532> , <http://id.loc.gov/vocabulary/rbmscv/cv00024> , <http://id.loc.gov/authorities/genreForms/gf2022026082> , <http://vocab.getty.edu/aat/300438814>;
         skos:inScheme    ab:construction-methods;
@@ -1170,7 +1134,7 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
 <https://dkglab.github.io/ns/artists-books/construction/hand-papermaking-japan>
         rdf:type         skos:Concept;
         rdfs:label       "Hand papermaking traditions (Japan)"@en;
-        skos:altLabel    "Hosho."@en , "Japanese paper (handmade paper)."@en;
+        skos:altLabel    "Hosho."@en , "Japanese paper (handmade paper)."@en , "Japanese paper (handmade paper)"@en;
         skos:broader     <https://dkglab.github.io/ns/artists-books/construction/category/hand-papermaking-traditions>;
         skos:exactMatch  <http://vocab.getty.edu/aat/300183813>;
         skos:inScheme    ab:construction-methods;
@@ -1577,11 +1541,11 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
 <https://dkglab.github.io/ns/artists-books/construction/engraving>
         rdf:type        skos:Concept;
         rdfs:label      "Engraving"@en;
-        skos:altLabel   "Engravings (prints)"@en , "Engravings"@en;
+        skos:altLabel   "Engravings (prints)"@en;
         skos:broader    <https://dkglab.github.io/ns/artists-books/construction/category/process-technique>;
         skos:inScheme   ab:construction-methods;
         skos:prefLabel  "Engraving"@en;
-        ab:matchKey     "engravings-prints" , "engravings" .
+        ab:matchKey     "engravings-prints" .
 
 <https://dkglab.github.io/ns/artists-books/construction/embroidery>
         rdf:type        skos:Concept;
@@ -1719,12 +1683,12 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
 <https://dkglab.github.io/ns/artists-books/construction/aquatint>
         rdf:type         skos:Concept;
         rdfs:label       "Aquatint"@en;
-        skos:altLabel    "Aquatints"@en , "Aquatints (prints)"@en;
+        skos:altLabel    "Aquatints (prints)"@en;
         skos:broader     <https://dkglab.github.io/ns/artists-books/construction/category/process-technique>;
         skos:exactMatch  <http://vocab.getty.edu/aat/300041366>;
         skos:inScheme    ab:construction-methods;
         skos:prefLabel   "Aquatint"@en;
-        ab:matchKey      "aquatints" , "aquatints-prints" .
+        ab:matchKey      "aquatints-prints" .
 
 <https://dkglab.github.io/ns/artists-books/construction/category/process-technique>
         rdf:type           skos:Concept;

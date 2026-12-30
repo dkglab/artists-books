@@ -1,110 +1,103 @@
 <?xml version='1.0' encoding='utf-8'?>
 <collection xmlns="http://www.loc.gov/MARC21/slim"><record>
-  <leader>01068cam a22003015i 4500</leader>
-  <controlfield tag="001">991007400819707141</controlfield>
-  <controlfield tag="005">20200618051352.0</controlfield>
-  <controlfield tag="008">011118         xx                0 eng^^</controlfield>
+  <leader>01531cam a2200325Ii 4500</leader>
+  <controlfield tag="001">990036030230302486</controlfield>
+  <controlfield tag="005">20160112003749.0</controlfield>
+  <controlfield tag="008">100615s2007    snca          000 0 eng d</controlfield>
   <datafield tag="035" ind1=" " ind2=" ">
-    <subfield code="a">(nynyarc)b6208216-01nya_inst</subfield>
+    <subfield code="a">(Aleph)003603023EMU01</subfield>
   </datafield>
   <datafield tag="035" ind1=" " ind2=" ">
-    <subfield code="a">260239</subfield>
+    <subfield code="a">(OCoLC)641693476</subfield>
   </datafield>
   <datafield tag="040" ind1=" " ind2=" ">
-    <subfield code="d">UtOrBLW</subfield>
+    <subfield code="a">VGM</subfield>
+    <subfield code="b">eng</subfield>
+    <subfield code="e">rda</subfield>
+    <subfield code="c">VGM</subfield>
+    <subfield code="d">OCLCF</subfield>
+    <subfield code="d">AJ#</subfield>
+  </datafield>
+  <datafield tag="049" ind1=" " ind2=" ">
+    <subfield code="a">AJ#A</subfield>
+  </datafield>
+  <datafield tag="090" ind1=" " ind2=" ">
+    <subfield code="a">N7433.4.M54</subfield>
+    <subfield code="b">D38 2007</subfield>
   </datafield>
   <datafield tag="100" ind1="1" ind2=" ">
-    <subfield code="a">Depew, Wally.</subfield>
-    <subfield code="0">http://id.loc.gov/authorities/names/n86014796</subfield>
-    <subfield code="1">http://viaf.org/viaf/16241540</subfield>
+    <subfield code="a">Miller, Cathryn.</subfield>
   </datafield>
   <datafield tag="245" ind1="1" ind2="0">
-    <subfield code="a">DATURA.</subfield>
+    <subfield code="a">Datura /</subfield>
+    <subfield code="c">Cathryn Miller.</subfield>
   </datafield>
-  <datafield tag="260" ind1=" " ind2=" ">
-    <subfield code="a">COTTONWOOD, AZ:</subfield>
-    <subfield code="b">BRIGHT MOMENTS</subfield>
+  <datafield tag="264" ind1=" " ind2="1">
+    <subfield code="a">[Grasswood, Saskatchewan] :</subfield>
+    <subfield code="b">Byopia Press,</subfield>
+    <subfield code="c">2007.</subfield>
   </datafield>
-  <datafield tag="336" ind1=" " ind2=" ">
-    <subfield code="a">text</subfield>
-    <subfield code="b">txt</subfield>
-    <subfield code="2">rdacontent</subfield>
+  <datafield tag="300" ind1=" " ind2=" ">
+    <subfield code="a">6 unnumbered leaves, folded :</subfield>
+    <subfield code="b">color illustrations ;</subfield>
+    <subfield code="c">15.2 x 91 cm (15.2 x 15.2 cm folded).</subfield>
   </datafield>
-  <datafield tag="337" ind1=" " ind2=" ">
-    <subfield code="a">unmediated</subfield>
-    <subfield code="b">n</subfield>
-    <subfield code="2">rdamedia</subfield>
+  <datafield tag="500" ind1=" " ind2=" ">
+    <subfield code="a">"Typeset in Caflisch Script Pro. Giclée printed on Legion Domestic Etching" -- Colophon.</subfield>
   </datafield>
-  <datafield tag="338" ind1=" " ind2=" ">
-    <subfield code="a">unspecified</subfield>
-    <subfield code="b">nz</subfield>
-    <subfield code="2">rdacarrier</subfield>
+  <datafield tag="500" ind1=" " ind2=" ">
+    <subfield code="a">Accordion style book, laid into a giclée-printed paper envelope folder.</subfield>
   </datafield>
-  <datafield tag="902" ind1=" " ind2=" ">
-    <subfield code="a">200722</subfield>
-    <subfield code="d">081122</subfield>
+  <datafield tag="520" ind1=" " ind2=" ">
+    <subfield code="a">"Datura celebrates the night bloomer, opening as 'the evening light fades,' perfuming the air until the 'moths are giddy.'" -- description from vendor website: http://www.vampandtramp.com/finepress/b/byopia-press.html</subfield>
   </datafield>
-  <datafield tag="902" ind1=" " ind2=" ">
-    <subfield code="d">081207</subfield>
+  <datafield tag="590" ind1=" " ind2=" ">
+    <subfield code="a">Manuscript, Archives, and Rare Book Library copy is no. 21 of 24.</subfield>
+  </datafield>
+  <datafield tag="650" ind1=" " ind2="0">
+    <subfield code="a">Artists' books</subfield>
+    <subfield code="v">Specimens.</subfield>
+  </datafield>
+  <datafield tag="650" ind1=" " ind2="0">
+    <subfield code="a">Datura.</subfield>
+  </datafield>
+  <datafield tag="650" ind1=" " ind2="0">
+    <subfield code="a">Flowers in art.</subfield>
+  </datafield>
+  <datafield tag="655" ind1=" " ind2="7">
+    <subfield code="a">Artists' books</subfield>
+    <subfield code="y">2007.</subfield>
+    <subfield code="2">rbgenr</subfield>
+  </datafield>
+  <datafield tag="710" ind1="2" ind2=" ">
+    <subfield code="a">Byopia Press.</subfield>
   </datafield>
   <datafield tag="910" ind1=" " ind2=" ">
-    <subfield code="a">.b6208216</subfield>
-  </datafield>
-  <datafield tag="935" ind1=" " ind2=" ">
-    <subfield code="a">260239 (NNMoMA)</subfield>
-  </datafield>
-  <datafield tag="945" ind1=" " ind2=" ">
-    <subfield code="a">10 0298</subfield>
-    <subfield code="g">0</subfield>
-    <subfield code="i">300179453</subfield>
-    <subfield code="j">0</subfield>
-    <subfield code="l">mma</subfield>
-    <subfield code="o">-</subfield>
-    <subfield code="p">$0.00</subfield>
-    <subfield code="q">-</subfield>
-    <subfield code="r">-</subfield>
-    <subfield code="s">-</subfield>
-    <subfield code="t">2</subfield>
-    <subfield code="u">0</subfield>
-    <subfield code="v">0</subfield>
-    <subfield code="w">0</subfield>
-    <subfield code="x">0</subfield>
-    <subfield code="y">.i16060957</subfield>
-    <subfield code="z">081207</subfield>
-  </datafield>
-  <datafield tag="948" ind1=" " ind2=" ">
-    <subfield code="a">RDA ENRICHED</subfield>
-  </datafield>
-  <datafield tag="948" ind1=" " ind2=" ">
-    <subfield code="a">LTI 11/14/2008</subfield>
-  </datafield>
-  <datafield tag="948" ind1=" " ind2=" ">
     <subfield code="a">MARS</subfield>
   </datafield>
-  <datafield tag="996" ind1=" " ind2=" ">
-    <subfield code="b">1</subfield>
-    <subfield code="c">081119</subfield>
-    <subfield code="d">m</subfield>
-    <subfield code="e">1</subfield>
-    <subfield code="f">-</subfield>
-    <subfield code="g">0</subfield>
-    <subfield code="l">mm</subfield>
+  <datafield tag="945" ind1=" " ind2=" ">
+    <subfield code="a">EMU</subfield>
+    <subfield code="b">emumarbl rg</subfield>
+    <subfield code="2">20150804</subfield>
+  </datafield>
+  <datafield tag="994" ind1=" " ind2=" ">
+    <subfield code="a">C0</subfield>
+    <subfield code="b">AJ#</subfield>
   </datafield>
   <datafield tag="AVA" ind1=" " ind2=" ">
-    <subfield code="0">991007400819707141</subfield>
-    <subfield code="8">2272839020007141</subfield>
-    <subfield code="a">01NYA_INST</subfield>
-    <subfield code="b">MoMA</subfield>
-    <subfield code="c">MoMA Manhattan Artists' Books</subfield>
-    <subfield code="d">10 0298</subfield>
+    <subfield code="0">990036030230302486</subfield>
+    <subfield code="8">22264349340002486</subfield>
+    <subfield code="a">01GALI_EMORY</subfield>
+    <subfield code="b">MARBL</subfield>
+    <subfield code="c">Locked Stacks</subfield>
+    <subfield code="d">2015 808</subfield>
     <subfield code="e">available</subfield>
     <subfield code="f">1</subfield>
     <subfield code="g">0</subfield>
-    <subfield code="i">moma</subfield>
-    <subfield code="j">mma</subfield>
-    <subfield code="k">1</subfield>
+    <subfield code="j">STACK</subfield>
+    <subfield code="k">4</subfield>
     <subfield code="p">1</subfield>
-    <subfield code="q">Museum of Modern Art Library</subfield>
+    <subfield code="q">Stuart A. Rose Manuscript, Archives, and Rare Book Library</subfield>
   </datafield>
-<datafield tag="999" ind1=" " ind2=" "><subfield code="a">ZVU2X2GK</subfield><subfield code="b">miller / datura</subfield><subfield code="c">title-author</subfield><subfield code="d">nyarc</subfield></datafield></record>
+<datafield tag="999" ind1=" " ind2=" "><subfield code="a">ZVU2X2GK</subfield><subfield code="b">miller / datura</subfield><subfield code="c">title-author</subfield><subfield code="d">emory</subfield></datafield></record>
 </collection>

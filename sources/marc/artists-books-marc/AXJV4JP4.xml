@@ -1,28 +1,53 @@
 <?xml version='1.0' encoding='utf-8'?>
 <collection xmlns="http://www.loc.gov/MARC21/slim"><record>
-  <leader>01082cam a22003015i 4500</leader>
-  <controlfield tag="001">991007389639707141</controlfield>
-  <controlfield tag="005">20200618051347.0</controlfield>
-  <controlfield tag="008">010828 2001    xx                0 eng^^</controlfield>
+  <leader>02548nam a2200457Ia 4500</leader>
+  <controlfield tag="001">991002864749707141</controlfield>
+  <controlfield tag="005">20210305225337.0</controlfield>
+  <controlfield tag="008">110413s2001    ilu           000 0 eng d</controlfield>
   <datafield tag="035" ind1=" " ind2=" ">
-    <subfield code="a">(nynyarc)b6206013-01nya_inst</subfield>
+    <subfield code="a">(nynyarc)b11598943-01nya_inst</subfield>
   </datafield>
   <datafield tag="035" ind1=" " ind2=" ">
-    <subfield code="a">257326</subfield>
+    <subfield code="a">(OCoLC)712600860</subfield>
   </datafield>
   <datafield tag="040" ind1=" " ind2=" ">
-    <subfield code="d">UtOrBLW</subfield>
+    <subfield code="a">ESR</subfield>
+    <subfield code="c">ESR</subfield>
+    <subfield code="d">MMX</subfield>
+  </datafield>
+  <datafield tag="043" ind1=" " ind2=" ">
+    <subfield code="a">n-us-il</subfield>
+  </datafield>
+  <datafield tag="049" ind1=" " ind2=" ">
+    <subfield code="a">MMXA</subfield>
+  </datafield>
+  <datafield tag="090" ind1=" " ind2=" ">
+    <subfield code="a">TT896.3</subfield>
+    <subfield code="b">.F57 2001</subfield>
   </datafield>
   <datafield tag="100" ind1="1" ind2=" ">
-    <subfield code="a">Brown, Shirley.</subfield>
-    <subfield code="0">http://id.loc.gov/authorities/names/nb2006026882</subfield>
-    <subfield code="1">http://viaf.org/viaf/66611791</subfield>
+    <subfield code="a">Fischer, Marc</subfield>
+    <subfield code="c">(Artist)</subfield>
+    <subfield code="0">http://id.loc.gov/authorities/names/nb2015012117</subfield>
+    <subfield code="1">http://viaf.org/viaf/316555958</subfield>
   </datafield>
-  <datafield tag="245" ind1="1" ind2="4">
-    <subfield code="a">THE LIBRARY PROJECT.</subfield>
+  <datafield tag="245" ind1="1" ind2="0">
+    <subfield code="a">Temporary services :</subfield>
+    <subfield code="b">the Library Project /</subfield>
+    <subfield code="c">by Marc Fischer].</subfield>
+  </datafield>
+  <datafield tag="246" ind1="3" ind2=" ">
+    <subfield code="a">Library Project</subfield>
   </datafield>
   <datafield tag="260" ind1=" " ind2=" ">
-    <subfield code="b">MANITOBA ARTS COUNCIL</subfield>
+    <subfield code="a">Chicago, IL :</subfield>
+    <subfield code="b">Temporary Services,</subfield>
+    <subfield code="c">[2001]</subfield>
+  </datafield>
+  <datafield tag="300" ind1=" " ind2=" ">
+    <subfield code="a">1 v. (unpaged) :</subfield>
+    <subfield code="b">ill. ;</subfield>
+    <subfield code="c">22 cm.</subfield>
   </datafield>
   <datafield tag="336" ind1=" " ind2=" ">
     <subfield code="a">text</subfield>
@@ -35,75 +60,119 @@
     <subfield code="2">rdamedia</subfield>
   </datafield>
   <datafield tag="338" ind1=" " ind2=" ">
-    <subfield code="a">unspecified</subfield>
-    <subfield code="b">nz</subfield>
+    <subfield code="a">volume</subfield>
+    <subfield code="b">nc</subfield>
     <subfield code="2">rdacarrier</subfield>
   </datafield>
-  <datafield tag="902" ind1=" " ind2=" ">
-    <subfield code="a">200722</subfield>
-    <subfield code="d">081122</subfield>
+  <datafield tag="520" ind1=" " ind2=" ">
+    <subfield code="a">In 2001, the artist collective Temporary Services launched the Library Project, in which 100 books were surreptitiously placed on the shelves at the Harold Washington Library Center. Some of the books were previously published works by artists and small presses. Others were artists' books, unique works of art in book form. The donated books were altered with call numbers, stamps, and other identification so that they would pass as regular library books. This is the pamphlet describing the Library Project which includes an inventory of the books and artists represented.</subfield>
+  </datafield>
+  <datafield tag="650" ind1=" " ind2="0">
+    <subfield code="a">Altered books</subfield>
+    <subfield code="z">Illinois</subfield>
+    <subfield code="z">Chicago.</subfield>
+    <subfield code="0">http://id.loc.gov/authorities/subjects/sh2003001210</subfield>
+  </datafield>
+  <datafield tag="650" ind1=" " ind2="0">
+    <subfield code="a">Artists' books</subfield>
+    <subfield code="z">Illinois</subfield>
+    <subfield code="z">Chicago.</subfield>
+    <subfield code="0">http://id.loc.gov/authorities/subjects/sh85008302</subfield>
+  </datafield>
+  <datafield tag="610" ind1="2" ind2="0">
+    <subfield code="a">Temporary Services (Group of artists)</subfield>
+    <subfield code="0">http://id.loc.gov/authorities/names/no2003108110</subfield>
+    <subfield code="1">http://viaf.org/viaf/142239717</subfield>
+  </datafield>
+  <datafield tag="655" ind1=" " ind2="7">
+    <subfield code="a">Artists' books</subfield>
+    <subfield code="y">2001.</subfield>
+    <subfield code="2">aat</subfield>
+  </datafield>
+  <datafield tag="710" ind1="2" ind2=" ">
+    <subfield code="a">Temporary Services (Group of artists)</subfield>
+    <subfield code="0">http://id.loc.gov/authorities/names/no2003108110</subfield>
+    <subfield code="1">http://viaf.org/viaf/142239717</subfield>
+  </datafield>
+  <datafield tag="752" ind1=" " ind2=" ">
+    <subfield code="a">North America.</subfield>
+  </datafield>
+  <datafield tag="752" ind1=" " ind2=" ">
+    <subfield code="a">United States</subfield>
+    <subfield code="d">Chicago.</subfield>
+  </datafield>
+  <datafield tag="852" ind1="8" ind2=" ">
+    <subfield code="a">NNMoMA</subfield>
+    <subfield code="h">T299 A12l</subfield>
+    <subfield code="x">MO20110116ds</subfield>
   </datafield>
   <datafield tag="902" ind1=" " ind2=" ">
-    <subfield code="d">081207</subfield>
+    <subfield code="a">210315</subfield>
+    <subfield code="d">120117</subfield>
+  </datafield>
+  <datafield tag="902" ind1=" " ind2=" ">
+    <subfield code="d">120117</subfield>
   </datafield>
   <datafield tag="910" ind1=" " ind2=" ">
-    <subfield code="a">.b6206013</subfield>
-  </datafield>
-  <datafield tag="935" ind1=" " ind2=" ">
-    <subfield code="a">257326 (NNMoMA)</subfield>
+    <subfield code="a">.b11598943</subfield>
   </datafield>
   <datafield tag="945" ind1=" " ind2=" ">
-    <subfield code="a">GEC 2001 0047</subfield>
+    <subfield code="a">T299 A12l</subfield>
     <subfield code="g">0</subfield>
-    <subfield code="i">300205961</subfield>
+    <subfield code="i">300306162</subfield>
     <subfield code="j">0</subfield>
-    <subfield code="l">mqg</subfield>
-    <subfield code="o">-</subfield>
+    <subfield code="l">mma</subfield>
+    <subfield code="o">4</subfield>
     <subfield code="p">$0.00</subfield>
     <subfield code="q">-</subfield>
     <subfield code="r">-</subfield>
     <subfield code="s">-</subfield>
-    <subfield code="t">0</subfield>
-    <subfield code="u">0</subfield>
+    <subfield code="t">2</subfield>
+    <subfield code="u">2</subfield>
     <subfield code="v">0</subfield>
-    <subfield code="w">0</subfield>
+    <subfield code="w">2</subfield>
     <subfield code="x">0</subfield>
-    <subfield code="y">.i16038046</subfield>
-    <subfield code="z">081207</subfield>
+    <subfield code="y">.i2200922x</subfield>
+    <subfield code="z">120117</subfield>
   </datafield>
   <datafield tag="948" ind1=" " ind2=" ">
     <subfield code="a">RDA ENRICHED</subfield>
   </datafield>
   <datafield tag="948" ind1=" " ind2=" ">
-    <subfield code="a">LTI 11/14/2008</subfield>
+    <subfield code="a">LTI 04/05/2012</subfield>
   </datafield>
   <datafield tag="948" ind1=" " ind2=" ">
     <subfield code="a">MARS</subfield>
   </datafield>
+  <datafield tag="952" ind1="8" ind2=" ">
+    <subfield code="a">NNMoMA</subfield>
+    <subfield code="h">T299 A12l</subfield>
+    <subfield code="x">MO20110116ds</subfield>
+  </datafield>
   <datafield tag="996" ind1=" " ind2=" ">
     <subfield code="b">1</subfield>
-    <subfield code="c">081119</subfield>
+    <subfield code="c">120117</subfield>
     <subfield code="d">m</subfield>
-    <subfield code="e">a</subfield>
+    <subfield code="e">1</subfield>
     <subfield code="f">-</subfield>
-    <subfield code="g">4</subfield>
-    <subfield code="l">mq</subfield>
+    <subfield code="g">0</subfield>
+    <subfield code="l">mm</subfield>
   </datafield>
   <datafield tag="AVA" ind1=" " ind2=" ">
-    <subfield code="0">991007389639707141</subfield>
-    <subfield code="8">2293777170007141</subfield>
+    <subfield code="0">991002864749707141</subfield>
+    <subfield code="8">2281797470007141</subfield>
     <subfield code="a">01NYA_INST</subfield>
-    <subfield code="b">MoMAQNS</subfield>
-    <subfield code="c">MoMA Offsite GEC</subfield>
-    <subfield code="d">GEC 2001 0047</subfield>
+    <subfield code="b">MoMA</subfield>
+    <subfield code="c">MoMA Manhattan Artists' Books</subfield>
+    <subfield code="d">T299 A12l</subfield>
     <subfield code="e">available</subfield>
     <subfield code="f">1</subfield>
     <subfield code="g">0</subfield>
     <subfield code="i">moma</subfield>
-    <subfield code="j">mqg</subfield>
-    <subfield code="k">8</subfield>
+    <subfield code="j">mma</subfield>
+    <subfield code="k">1</subfield>
     <subfield code="p">1</subfield>
-    <subfield code="q">MoMA QNS Library Offsite Storage</subfield>
+    <subfield code="q">Museum of Modern Art Library</subfield>
   </datafield>
 <datafield tag="999" ind1=" " ind2=" "><subfield code="a">AXJV4JP4</subfield><subfield code="b">services / the library project</subfield><subfield code="c">title-author</subfield><subfield code="d">nyarc</subfield></datafield></record>
 </collection>

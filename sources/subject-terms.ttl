@@ -85,14 +85,6 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
         skos:prefLabel  "Wenham (Mass.) -- History -- Poetry"@en;
         ab:matchKey     "wenham-mass-history-poetry" .
 
-<https://dkglab.github.io/ns/artists-books/subject/virginia-fiction>
-        rdf:type        skos:Concept;
-        rdfs:label      "Virginia -- Fiction"@en;
-        skos:broader    <https://dkglab.github.io/ns/artists-books/subject/category/geographic>;
-        skos:inScheme   ab:subject-terms;
-        skos:prefLabel  "Virginia -- Fiction"@en;
-        ab:matchKey     "virginia-fiction" .
-
 <https://dkglab.github.io/ns/artists-books/subject/vietnam-pictorial-works-exhibitions>
         rdf:type        skos:Concept;
         rdfs:label      "Vietnam -- Pictorial works -- Exhibitions"@en;
@@ -100,14 +92,6 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
         skos:inScheme   ab:subject-terms;
         skos:prefLabel  "Vietnam -- Pictorial works -- Exhibitions"@en;
         ab:matchKey     "vietnam-pictorial-works-exhibitions" .
-
-<https://dkglab.github.io/ns/artists-books/subject/vickburg-miss-fiction>
-        rdf:type        skos:Concept;
-        rdfs:label      "Vickburg (Miss.) -- Fiction"@en;
-        skos:broader    <https://dkglab.github.io/ns/artists-books/subject/category/geographic>;
-        skos:inScheme   ab:subject-terms;
-        skos:prefLabel  "Vickburg (Miss.) -- Fiction"@en;
-        ab:matchKey     "vickburg-miss-fiction" .
 
 <https://dkglab.github.io/ns/artists-books/subject/vermont-in-art>
         rdf:type        skos:Concept;
@@ -244,14 +228,6 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
         skos:inScheme   ab:subject-terms;
         skos:prefLabel  "United States -- History -- Revolution, 1775-1783 -- Personal narratives"@en;
         ab:matchKey     "united-states-history-revolution-1775-1783-personal-narratives" .
-
-<https://dkglab.github.io/ns/artists-books/subject/united-states-history-revolution-1775-1783-fiction>
-        rdf:type        skos:Concept;
-        rdfs:label      "United States -- History -- Revolution, 1775-1783 -- Fiction"@en;
-        skos:broader    <https://dkglab.github.io/ns/artists-books/subject/category/geographic>;
-        skos:inScheme   ab:subject-terms;
-        skos:prefLabel  "United States -- History -- Revolution, 1775-1783 -- Fiction"@en;
-        ab:matchKey     "united-states-history-revolution-1775-1783-fiction" .
 
 <https://dkglab.github.io/ns/artists-books/subject/united-states-history-civil-war-1861-1865-prisoners-and-prisons>
         rdf:type        skos:Concept;
@@ -453,14 +429,6 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
         skos:prefLabel  "Southern States -- Pictorial works"@en;
         ab:matchKey     "southern-states-pictorial-works" .
 
-<https://dkglab.github.io/ns/artists-books/subject/south-africa-pictorial-works>
-        rdf:type        skos:Concept;
-        rdfs:label      "South Africa -- Pictorial works"@en;
-        skos:broader    <https://dkglab.github.io/ns/artists-books/subject/category/geographic>;
-        skos:inScheme   ab:subject-terms;
-        skos:prefLabel  "South Africa -- Pictorial works"@en;
-        ab:matchKey     "south-africa-pictorial-works" .
-
 <https://dkglab.github.io/ns/artists-books/subject/skagastr-nd-iceland-pictorial-works>
         rdf:type        skos:Concept;
         rdfs:label      "Skagaströnd (Iceland) -- Pictorial works"@en;
@@ -532,14 +500,6 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
         skos:inScheme   ab:subject-terms;
         skos:prefLabel  "Scotland -- Drama"@en;
         ab:matchKey     "scotland-drama" .
-
-<https://dkglab.github.io/ns/artists-books/subject/scarborough-england-fiction>
-        rdf:type        skos:Concept;
-        rdfs:label      "Scarborough (England) -- Fiction"@en;
-        skos:broader    <https://dkglab.github.io/ns/artists-books/subject/category/geographic>;
-        skos:inScheme   ab:subject-terms;
-        skos:prefLabel  "Scarborough (England) -- Fiction"@en;
-        ab:matchKey     "scarborough-england-fiction" .
 
 <https://dkglab.github.io/ns/artists-books/subject/scampia-naples-italy-pictorial-works>
         rdf:type        skos:Concept;
@@ -629,14 +589,6 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
         skos:prefLabel  "Ringsjön (Sweden) -- Pictorial works"@en;
         ab:matchKey     "ringsjo-n-sweden-pictorial-works" .
 
-<https://dkglab.github.io/ns/artists-books/subject/richmond-va-fiction>
-        rdf:type        skos:Concept;
-        rdfs:label      "Richmond (Va.) -- Fiction"@en;
-        skos:broader    <https://dkglab.github.io/ns/artists-books/subject/category/geographic>;
-        skos:inScheme   ab:subject-terms;
-        skos:prefLabel  "Richmond (Va.) -- Fiction"@en;
-        ab:matchKey     "richmond-va-fiction" .
-
 <https://dkglab.github.io/ns/artists-books/subject/rhone-glacier-switzerland-in-art-exhibitions>
         rdf:type        skos:Concept;
         rdfs:label      "Rhone Glacier (Switzerland) -- In art -- Exhibitions"@en;
@@ -694,14 +646,6 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
         skos:prefLabel  "Philadelphia (Pa.)"@en;
         ab:matchKey     "philadelphia-pa-in-art" .
 
-<https://dkglab.github.io/ns/artists-books/subject/paris-france-everyday-life-1940-1944>
-        rdf:type        skos:Concept;
-        rdfs:label      "Paris (France) -- Everyday life -- 1940-1944"@en;
-        skos:broader    <https://dkglab.github.io/ns/artists-books/subject/category/geographic>;
-        skos:inScheme   ab:subject-terms;
-        skos:prefLabel  "Paris (France) -- Everyday life -- 1940-1944"@en;
-        ab:matchKey     "paris-france-everyday-life-1940-1944" .
-
 <https://dkglab.github.io/ns/artists-books/subject/paris>
         rdf:type        skos:Concept;
         rdfs:label      "Paris (France)"@en;
@@ -727,22 +671,6 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
         skos:inScheme   ab:subject-terms;
         skos:prefLabel  "Palmetto (Fla.)"@en;
         ab:matchKey     "palmetto-fla-biography" .
-
-<https://dkglab.github.io/ns/artists-books/subject/oxfordshire-england-social-life-and-customs>
-        rdf:type        skos:Concept;
-        rdfs:label      "Oxfordshire (England) -- Social life and customs"@en;
-        skos:broader    <https://dkglab.github.io/ns/artists-books/subject/category/geographic>;
-        skos:inScheme   ab:subject-terms;
-        skos:prefLabel  "Oxfordshire (England) -- Social life and customs"@en;
-        ab:matchKey     "oxfordshire-england-social-life-and-customs" .
-
-<https://dkglab.github.io/ns/artists-books/subject/outer-space-exploration-united-states>
-        rdf:type        skos:Concept;
-        rdfs:label      "Outer space -- Exploration -- United States"@en;
-        skos:broader    <https://dkglab.github.io/ns/artists-books/subject/category/geographic>;
-        skos:inScheme   ab:subject-terms;
-        skos:prefLabel  "Outer space -- Exploration -- United States"@en;
-        ab:matchKey     "outer-space-exploration-united-states" .
 
 <https://dkglab.github.io/ns/artists-books/subject/ossabaw-island>
         rdf:type        skos:Concept;
@@ -777,22 +705,6 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
         skos:inScheme   ab:subject-terms;
         skos:prefLabel  "Oakland (Calif.)"@en;
         ab:matchKey     "oakland-calif-in-art" .
-
-<https://dkglab.github.io/ns/artists-books/subject/nord-kivu-congo-social-conditions>
-        rdf:type        skos:Concept;
-        rdfs:label      "Nord-Kivu (Congo) -- Social conditions"@en;
-        skos:broader    <https://dkglab.github.io/ns/artists-books/subject/category/geographic>;
-        skos:inScheme   ab:subject-terms;
-        skos:prefLabel  "Nord-Kivu (Congo) -- Social conditions"@en;
-        ab:matchKey     "nord-kivu-congo-social-conditions" .
-
-<https://dkglab.github.io/ns/artists-books/subject/nile-river>
-        rdf:type        skos:Concept;
-        rdfs:label      "Nile River"@en;
-        skos:broader    <https://dkglab.github.io/ns/artists-books/subject/category/geographic>;
-        skos:inScheme   ab:subject-terms;
-        skos:prefLabel  "Nile River"@en;
-        ab:matchKey     "nile-river" .
 
 <https://dkglab.github.io/ns/artists-books/subject/new-york-state-biography-portraits>
         rdf:type        skos:Concept;
@@ -874,15 +786,6 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
         skos:inScheme   ab:subject-terms;
         skos:prefLabel  "Nebraska"@en;
         ab:matchKey     "nebraska-poetry" .
-
-<https://dkglab.github.io/ns/artists-books/subject/nassau>
-        rdf:type        skos:Concept;
-        rdfs:label      "Nassau (Bahamas)"@en;
-        skos:altLabel   "Nassau (Bahamas) -- Fiction"@en;
-        skos:broader    <https://dkglab.github.io/ns/artists-books/subject/category/geographic>;
-        skos:inScheme   ab:subject-terms;
-        skos:prefLabel  "Nassau (Bahamas)"@en;
-        ab:matchKey     "nassau-bahamas-fiction" .
 
 <https://dkglab.github.io/ns/artists-books/subject/naples-italy-social-conditions-pictorial-works>
         rdf:type        skos:Concept;
@@ -1145,14 +1048,6 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
         skos:prefLabel  "Israel -- Social conditions -- 20th century -- Pictorial works"@en;
         ab:matchKey     "israel-social-conditions-20th-century-pictorial-works" .
 
-<https://dkglab.github.io/ns/artists-books/subject/ireland-social-life-and-customs-fiction>
-        rdf:type        skos:Concept;
-        rdfs:label      "Ireland -- Social life and customs -- Fiction"@en;
-        skos:broader    <https://dkglab.github.io/ns/artists-books/subject/category/geographic>;
-        skos:inScheme   ab:subject-terms;
-        skos:prefLabel  "Ireland -- Social life and customs -- Fiction"@en;
-        ab:matchKey     "ireland-social-life-and-customs-fiction" .
-
 <https://dkglab.github.io/ns/artists-books/subject/ireland-politics-and-government>
         rdf:type        skos:Concept;
         rdfs:label      "Ireland -- Politics and government"@en;
@@ -1160,14 +1055,6 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
         skos:inScheme   ab:subject-terms;
         skos:prefLabel  "Ireland -- Politics and government"@en;
         ab:matchKey     "ireland-politics-and-government" .
-
-<https://dkglab.github.io/ns/artists-books/subject/ireland-in-literature>
-        rdf:type        skos:Concept;
-        rdfs:label      "Ireland -- In literature"@en;
-        skos:broader    <https://dkglab.github.io/ns/artists-books/subject/category/geographic>;
-        skos:inScheme   ab:subject-terms;
-        skos:prefLabel  "Ireland -- In literature"@en;
-        ab:matchKey     "ireland-in-literature" .
 
 <https://dkglab.github.io/ns/artists-books/subject/iceland>
         rdf:type        skos:Concept;
@@ -1214,15 +1101,6 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
         skos:prefLabel  "Hebrides (Scotland)"@en;
         ab:matchKey     "hebrides-scotland-in-art" .
 
-<https://dkglab.github.io/ns/artists-books/subject/hamptons>
-        rdf:type        skos:Concept;
-        rdfs:label      "Hamptons (N.Y.)"@en;
-        skos:altLabel   "Hamptons (N.Y.) -- Fiction"@en;
-        skos:broader    <https://dkglab.github.io/ns/artists-books/subject/category/geographic>;
-        skos:inScheme   ab:subject-terms;
-        skos:prefLabel  "Hamptons (N.Y.)"@en;
-        ab:matchKey     "hamptons-n-y-fiction" .
-
 <https://dkglab.github.io/ns/artists-books/subject/guerrero-mexico-state-politics-and-government-21st-century>
         rdf:type        skos:Concept;
         rdfs:label      "Guerrero (Mexico : State) -- Politics and government -- 21st century"@en;
@@ -1234,11 +1112,11 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
 <https://dkglab.github.io/ns/artists-books/subject/glasgow>
         rdf:type        skos:Concept;
         rdfs:label      "Glasgow (Scotland)"@en;
-        skos:altLabel   "Glasgow (Scotland) -- In art"@en , "Glasgow (Scotland) -- Fiction"@en;
+        skos:altLabel   "Glasgow (Scotland) -- In art"@en;
         skos:broader    <https://dkglab.github.io/ns/artists-books/subject/category/geographic>;
         skos:inScheme   ab:subject-terms;
         skos:prefLabel  "Glasgow (Scotland)"@en;
-        ab:matchKey     "glasgow-scotland-in-art" , "glasgow-scotland-fiction" .
+        ab:matchKey     "glasgow-scotland-in-art" .
 
 <https://dkglab.github.io/ns/artists-books/subject/aachen>
         rdf:type        skos:Concept;
@@ -1329,15 +1207,6 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
         skos:prefLabel  "Forbidden City (Beijing, China) -- Pictorial works"@en;
         ab:matchKey     "forbidden-city-beijing-china-pictorial-works" .
 
-<https://dkglab.github.io/ns/artists-books/subject/florida>
-        rdf:type        skos:Concept;
-        rdfs:label      "Florida"@en;
-        skos:altLabel   "Florida -- Fiction"@en;
-        skos:broader    <https://dkglab.github.io/ns/artists-books/subject/category/geographic>;
-        skos:inScheme   ab:subject-terms;
-        skos:prefLabel  "Florida"@en;
-        ab:matchKey     "florida-fiction" .
-
 <https://dkglab.github.io/ns/artists-books/subject/florence>
         rdf:type        skos:Concept;
         rdfs:label      "Florence (Italy)"@en;
@@ -1418,14 +1287,6 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
         skos:inScheme   ab:subject-terms;
         skos:prefLabel  "England -- Poetry"@en;
         ab:matchKey     "england-poetry" .
-
-<https://dkglab.github.io/ns/artists-books/subject/england-drama>
-        rdf:type        skos:Concept;
-        rdfs:label      "England -- Drama"@en;
-        skos:broader    <https://dkglab.github.io/ns/artists-books/subject/category/geographic>;
-        skos:inScheme   ab:subject-terms;
-        skos:prefLabel  "England -- Drama"@en;
-        ab:matchKey     "england-drama" .
 
 <https://dkglab.github.io/ns/artists-books/subject/el-paso>
         rdf:type        skos:Concept;
@@ -1508,14 +1369,6 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
         skos:inScheme   ab:subject-terms;
         skos:prefLabel  "Crux (Constellation)"@en;
         ab:matchKey     "crux-constellation" .
-
-<https://dkglab.github.io/ns/artists-books/subject/cotswold-hills-england-description-and-travel>
-        rdf:type        skos:Concept;
-        rdfs:label      "Cotswold Hills (England) -- Description and travel"@en;
-        skos:broader    <https://dkglab.github.io/ns/artists-books/subject/category/geographic>;
-        skos:inScheme   ab:subject-terms;
-        skos:prefLabel  "Cotswold Hills (England) -- Description and travel"@en;
-        ab:matchKey     "cotswold-hills-england-description-and-travel" .
 
 <https://dkglab.github.io/ns/artists-books/subject/corner-brook-n-l>
         rdf:type        skos:Concept;
@@ -1613,15 +1466,6 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
         skos:inScheme   ab:subject-terms;
         skos:prefLabel  "Chattanooga (Tenn.)"@en;
         ab:matchKey     "chattanooga-tenn-pictorial-works" .
-
-<https://dkglab.github.io/ns/artists-books/subject/charlottesville>
-        rdf:type        skos:Concept;
-        rdfs:label      "Charlottesville (Va.)"@en;
-        skos:altLabel   "Charlottesville (Va.) -- Fiction"@en;
-        skos:broader    <https://dkglab.github.io/ns/artists-books/subject/category/geographic>;
-        skos:inScheme   ab:subject-terms;
-        skos:prefLabel  "Charlottesville (Va.)"@en;
-        ab:matchKey     "charlottesville-va-fiction" .
 
 <https://dkglab.github.io/ns/artists-books/subject/cayuga-nation-history-pictorial-works>
         rdf:type        skos:Concept;
@@ -1795,14 +1639,6 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
         skos:inScheme   ab:subject-terms;
         skos:prefLabel  "Bangkok (Thailand) -- Description and travel"@en;
         ab:matchKey     "bangkok-thailand-description-and-travel" .
-
-<https://dkglab.github.io/ns/artists-books/subject/atlanta-ga-fiction>
-        rdf:type        skos:Concept;
-        rdfs:label      "Atlanta (Ga.) -- Fiction"@en;
-        skos:broader    <https://dkglab.github.io/ns/artists-books/subject/category/geographic>;
-        skos:inScheme   ab:subject-terms;
-        skos:prefLabel  "Atlanta (Ga.) -- Fiction"@en;
-        ab:matchKey     "atlanta-ga-fiction" .
 
 <https://dkglab.github.io/ns/artists-books/subject/assisi-italy-in-art>
         rdf:type        skos:Concept;
@@ -3217,33 +3053,6 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
         skos:prefLabel   "United States -- History, Military"@en;
         ab:matchKey      "united-states-history-military" .
 
-<https://dkglab.github.io/ns/artists-books/subject/united-states-description-and-travel>
-        rdf:type         skos:Concept;
-        rdfs:label       "United States -- Description and travel"@en;
-        skos:broader     <https://dkglab.github.io/ns/artists-books/subject/category/geographic>;
-        skos:exactMatch  <http://id.loc.gov/authorities/subjects/sh85139993>;
-        skos:inScheme    ab:subject-terms;
-        skos:prefLabel   "United States -- Description and travel"@en;
-        ab:matchKey      "united-states-description-and-travel" .
-
-<https://dkglab.github.io/ns/artists-books/subject/united-states-civilization-1945>
-        rdf:type         skos:Concept;
-        rdfs:label       "United States -- Civilization -- 1945-"@en;
-        skos:broader     <https://dkglab.github.io/ns/artists-books/subject/category/geographic>;
-        skos:exactMatch  <http://id.loc.gov/authorities/subjects/sh85139945>;
-        skos:inScheme    ab:subject-terms;
-        skos:prefLabel   "United States -- Civilization -- 1945-"@en;
-        ab:matchKey      "united-states-civilization-1945" .
-
-<https://dkglab.github.io/ns/artists-books/subject/united-states-civilization-1918-1945>
-        rdf:type         skos:Concept;
-        rdfs:label       "United States -- Civilization -- 1918-1945"@en;
-        skos:broader     <https://dkglab.github.io/ns/artists-books/subject/category/geographic>;
-        skos:exactMatch  <http://id.loc.gov/authorities/subjects/sh85139943>;
-        skos:inScheme    ab:subject-terms;
-        skos:prefLabel   "United States -- Civilization -- 1918-1945"@en;
-        ab:matchKey      "united-states-civilization-1918-1945" .
-
 <https://dkglab.github.io/ns/artists-books/subject/spain-social-conditions>
         rdf:type         skos:Concept;
         rdfs:label       "Spain -- Social conditions"@en;
@@ -3706,31 +3515,6 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
         skos:prefLabel  "Rhode Island -- Providence"@en;
         ab:matchKey     "rhode-island-providence" .
 
-<https://dkglab.github.io/ns/artists-books/subject/alberta>
-        rdf:type         skos:Concept;
-        rdfs:label       "Alberta"@en;
-        skos:broader     <https://dkglab.github.io/ns/artists-books/subject/category/geographic>;
-        skos:exactMatch  <http://id.worldcat.org/fast/1204828>;
-        skos:inScheme    ab:subject-terms;
-        skos:prefLabel   "Alberta"@en;
-        ab:matchKey      "alberta" .
-
-<https://dkglab.github.io/ns/artists-books/subject/kentucky>
-        rdf:type        skos:Concept;
-        rdfs:label      "Kentucky"@en;
-        skos:broader    <https://dkglab.github.io/ns/artists-books/subject/category/geographic>;
-        skos:inScheme   ab:subject-terms;
-        skos:prefLabel  "Kentucky"@en;
-        ab:matchKey     "kentucky" .
-
-<https://dkglab.github.io/ns/artists-books/subject/virginia-charlottesville>
-        rdf:type        skos:Concept;
-        rdfs:label      "Virginia -- Charlottesville"@en;
-        skos:broader    <https://dkglab.github.io/ns/artists-books/subject/category/geographic>;
-        skos:inScheme   ab:subject-terms;
-        skos:prefLabel  "Virginia -- Charlottesville"@en;
-        ab:matchKey     "virginia-charlottesville" .
-
 <https://dkglab.github.io/ns/artists-books/subject/massachusetts>
         rdf:type         skos:Concept;
         rdfs:label       "Massachusetts"@en;
@@ -4021,12 +3805,11 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
 <https://dkglab.github.io/ns/artists-books/subject/ireland>
         rdf:type         skos:Concept;
         rdfs:label       "Ireland"@en;
-        skos:altLabel    "Ireland -- Social life and customs -- 19th century -- Fiction"@en;
         skos:broader     <https://dkglab.github.io/ns/artists-books/subject/category/geographic>;
         skos:exactMatch  <http://id.worldcat.org/fast/1205427>;
         skos:inScheme    ab:subject-terms;
         skos:prefLabel   "Ireland"@en;
-        ab:matchKey      "ireland-social-life-and-customs-19th-century-fiction" , "ireland" .
+        ab:matchKey      "ireland" .
 
 <https://dkglab.github.io/ns/artists-books/subject/philippines>
         rdf:type         skos:Concept;
@@ -4270,12 +4053,12 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
 <https://dkglab.github.io/ns/artists-books/subject/india>
         rdf:type         skos:Concept;
         rdfs:label       "India"@en;
-        skos:altLabel    "India -- History"@en , "India -- Pictorial works"@en;
+        skos:altLabel    "India -- Pictorial works"@en;
         skos:broader     <https://dkglab.github.io/ns/artists-books/subject/category/geographic>;
         skos:exactMatch  <http://id.loc.gov/authorities/subjects/sh2008115428> , <http://id.worldcat.org/fast/1210276>;
         skos:inScheme    ab:subject-terms;
         skos:prefLabel   "India"@en;
-        ab:matchKey      "india-history" , "india-pictorial-works" , "india" .
+        ab:matchKey      "india-pictorial-works" , "india" .
 
 <https://dkglab.github.io/ns/artists-books/subject/pakistan>
         rdf:type         skos:Concept;
@@ -4752,15 +4535,6 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
         skos:prefLabel  "Chess"@en;
         ab:matchKey     "chess-in-art" , "chess" .
 
-<https://dkglab.github.io/ns/artists-books/subject/canadian-poetry>
-        rdf:type        skos:Concept;
-        rdfs:label      "Poetry, Canadian"@en;
-        skos:altLabel   "Canadian poetry"@en;
-        skos:broader    <https://dkglab.github.io/ns/artists-books/subject/category/topical>;
-        skos:inScheme   ab:subject-terms;
-        skos:prefLabel  "Poetry, Canadian"@en;
-        ab:matchKey     "canadian-poetry" .
-
 <https://dkglab.github.io/ns/artists-books/subject/buses>
         rdf:type        skos:Concept;
         rdfs:label      "Buses"@en;
@@ -4803,14 +4577,6 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
         skos:inScheme   ab:subject-terms;
         skos:prefLabel  "Breakfasts"@en;
         ab:matchKey     "breakfasts" .
-
-<https://dkglab.github.io/ns/artists-books/subject/boxes>
-        rdf:type        skos:Concept;
-        rdfs:label      "Boxes"@en;
-        skos:broader    <https://dkglab.github.io/ns/artists-books/subject/category/topical>;
-        skos:inScheme   ab:subject-terms;
-        skos:prefLabel  "Boxes"@en;
-        ab:matchKey     "boxes" .
 
 <https://dkglab.github.io/ns/artists-books/subject/bop-music>
         rdf:type        skos:Concept;
@@ -4883,14 +4649,6 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
         skos:prefLabel  "Beds"@en;
         ab:matchKey     "beds-in-art" .
 
-<https://dkglab.github.io/ns/artists-books/subject/beauty-personal>
-        rdf:type        skos:Concept;
-        rdfs:label      "Beauty, Personal"@en;
-        skos:broader    <https://dkglab.github.io/ns/artists-books/subject/category/topical>;
-        skos:inScheme   ab:subject-terms;
-        skos:prefLabel  "Beauty, Personal"@en;
-        ab:matchKey     "beauty-personal" .
-
 <https://dkglab.github.io/ns/artists-books/subject/battles>
         rdf:type        skos:Concept;
         rdfs:label      "Battles"@en;
@@ -4926,6 +4684,14 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
         skos:inScheme   ab:subject-terms;
         skos:prefLabel  "Art For Art's Sake (movement)"@en;
         ab:matchKey     "art-for-art-s-sake-movement" .
+
+<https://dkglab.github.io/ns/artists-books/subject/art-canadian>
+        rdf:type        skos:Concept;
+        rdfs:label      "Art, Canadian"@en;
+        skos:broader    <https://dkglab.github.io/ns/artists-books/subject/category/topical>;
+        skos:inScheme   ab:subject-terms;
+        skos:prefLabel  "Art, Canadian"@en;
+        ab:matchKey     "art-canadian" .
 
 <https://dkglab.github.io/ns/artists-books/subject/arabic-alphabet>
         rdf:type         skos:Concept;
@@ -5003,16 +4769,6 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
         skos:prefLabel   "Acronyms"@en;
         ab:matchKey      "acronyms" .
 
-<https://dkglab.github.io/ns/artists-books/subject/absence>
-        rdf:type         skos:Concept;
-        rdfs:label       "Absence"@en;
-        skos:altLabel    "Absence in art"@en;
-        skos:broader     <https://dkglab.github.io/ns/artists-books/subject/category/topical>;
-        skos:exactMatch  <https://lccn.loc.gov/sh2019000118>;
-        skos:inScheme    ab:subject-terms;
-        skos:prefLabel   "Absence"@en;
-        ab:matchKey      "absence-in-art" .
-
 <https://dkglab.github.io/ns/artists-books/subject/politik>
         rdf:type         skos:Concept;
         rdfs:label       "Politik"@en;
@@ -5021,26 +4777,6 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
         skos:inScheme    ab:subject-terms;
         skos:prefLabel   "Politik"@en;
         ab:matchKey      "politik" .
-
-<https://dkglab.github.io/ns/artists-books/subject/patients>
-        rdf:type         skos:Concept;
-        rdfs:label       "Patients"@en;
-        skos:altLabel    "Patienter"@en;
-        skos:broader     <https://dkglab.github.io/ns/artists-books/subject/category/topical>;
-        skos:exactMatch  <https://id.kb.se/term/sao/Patienter>;
-        skos:inScheme    ab:subject-terms;
-        skos:prefLabel   "Patients"@en;
-        ab:matchKey      "patienter" .
-
-<https://dkglab.github.io/ns/artists-books/subject/secrets>
-        rdf:type         skos:Concept;
-        rdfs:label       "Secrets"@en;
-        skos:altLabel    "Hemligheter"@en;
-        skos:broader     <https://dkglab.github.io/ns/artists-books/subject/category/topical>;
-        skos:exactMatch  <https://id.kb.se/term/sao/Hemligheter>;
-        skos:inScheme    ab:subject-terms;
-        skos:prefLabel   "Secrets"@en;
-        ab:matchKey      "hemligheter" .
 
 <https://dkglab.github.io/ns/artists-books/subject/trans-men>
         rdf:type         skos:Concept;
@@ -7141,6 +6877,16 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
         skos:prefLabel   "Conservatives"@en;
         ab:matchKey      "conservatives" .
 
+<https://dkglab.github.io/ns/artists-books/subject/culture>
+        rdf:type         skos:Concept;
+        rdfs:label       "Culture"@en;
+        skos:altLabel    "Culture in art"@en;
+        skos:broader     <https://dkglab.github.io/ns/artists-books/subject/category/topical>;
+        skos:exactMatch  <http://id.worldcat.org/fast/1200589>;
+        skos:inScheme    ab:subject-terms;
+        skos:prefLabel   "Culture"@en;
+        ab:matchKey      "culture-in-art" .
+
 <https://dkglab.github.io/ns/artists-books/subject/memorialization>
         rdf:type         skos:Concept;
         rdfs:label       "Memorialization"@en;
@@ -8171,6 +7917,16 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
         skos:prefLabel   "Popcorn"@en;
         ab:matchKey      "popcorn" .
 
+<https://dkglab.github.io/ns/artists-books/subject/pop-art>
+        rdf:type         skos:Concept;
+        rdfs:label       "Pop Art"@en;
+        skos:altLabel    "Pop art"@en;
+        skos:broader     <https://dkglab.github.io/ns/artists-books/subject/category/topical>;
+        skos:exactMatch  <http://id.worldcat.org/fast/1071250>;
+        skos:inScheme    ab:subject-terms;
+        skos:prefLabel   "Pop Art"@en;
+        ab:matchKey      "pop-art" .
+
 <https://dkglab.github.io/ns/artists-books/subject/political-refugees>
         rdf:type         skos:Concept;
         rdfs:label       "Political Refugees"@en;
@@ -9117,16 +8873,6 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
         skos:inScheme    ab:subject-terms;
         skos:prefLabel   "Television"@en;
         ab:matchKey      "television-in-art" .
-
-<https://dkglab.github.io/ns/artists-books/subject/sharks>
-        rdf:type         skos:Concept;
-        rdfs:label       "Animals, Sharks"@en;
-        skos:altLabel    "Sharks in art"@en;
-        skos:broader     <https://dkglab.github.io/ns/artists-books/subject/category/topical>;
-        skos:exactMatch  <http://id.loc.gov/authorities/subjects/sh97001450>;
-        skos:inScheme    ab:subject-terms;
-        skos:prefLabel   "Animals, Sharks"@en;
-        ab:matchKey      "sharks-in-art" .
 
 <https://dkglab.github.io/ns/artists-books/subject/senses-and-sensation>
         rdf:type         skos:Concept;
@@ -10285,15 +10031,6 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
         skos:prefLabel   "Unicorns"@en;
         ab:matchKey      "unicorns-in-art" .
 
-<https://dkglab.github.io/ns/artists-books/subject/typesetting>
-        rdf:type         skos:Concept;
-        rdfs:label       "Typesetting"@en;
-        skos:broader     <https://dkglab.github.io/ns/artists-books/subject/category/topical>;
-        skos:exactMatch  <http://id.loc.gov/authorities/subjects/sh85139123>;
-        skos:inScheme    ab:subject-terms;
-        skos:prefLabel   "Typesetting"@en;
-        ab:matchKey      "typesetting" .
-
 <https://dkglab.github.io/ns/artists-books/subject/truthfulness-and-falsehood>
         rdf:type         skos:Concept;
         rdfs:label       "Truthfulness And Falsehood"@en;
@@ -10907,16 +10644,6 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
         skos:prefLabel   "Pornography"@en;
         ab:matchKey      "pornography" .
 
-<https://dkglab.github.io/ns/artists-books/subject/pop-art>
-        rdf:type         skos:Concept;
-        rdfs:label       "Pop Art"@en;
-        skos:altLabel    "Pop art"@en;
-        skos:broader     <https://dkglab.github.io/ns/artists-books/subject/category/topical>;
-        skos:exactMatch  <http://id.worldcat.org/fast/1071250> , <http://id.loc.gov/authorities/subjects/sh85104862>;
-        skos:inScheme    ab:subject-terms;
-        skos:prefLabel   "Pop Art"@en;
-        ab:matchKey      "pop-art" .
-
 <https://dkglab.github.io/ns/artists-books/subject/political-posters-russian>
         rdf:type         skos:Concept;
         rdfs:label       "Political Posters, Russian"@en;
@@ -11144,16 +10871,6 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
         skos:inScheme    ab:subject-terms;
         skos:prefLabel   "Observation (psychology)"@en;
         ab:matchKey      "observation-psychology" .
-
-<https://dkglab.github.io/ns/artists-books/subject/numbers>
-        rdf:type         skos:Concept;
-        rdfs:label       "Numbers"@en;
-        skos:altLabel    "Numbers in art"@en;
-        skos:broader     <https://dkglab.github.io/ns/artists-books/subject/category/topical>;
-        skos:exactMatch  <http://id.loc.gov/authorities/subjects/sh85093225>;
-        skos:inScheme    ab:subject-terms;
-        skos:prefLabel   "Numbers"@en;
-        ab:matchKey      "numbers-in-art" .
 
 <https://dkglab.github.io/ns/artists-books/subject/nude>
         rdf:type         skos:Concept;
@@ -11801,16 +11518,6 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
         skos:prefLabel   "Animals, Giant Squids"@en;
         ab:matchKey      "giant-squids" .
 
-<https://dkglab.github.io/ns/artists-books/subject/german-poetry>
-        rdf:type         skos:Concept;
-        rdfs:label       "German Poetry"@en;
-        skos:altLabel    "German poetry"@en;
-        skos:broader     <https://dkglab.github.io/ns/artists-books/subject/category/topical>;
-        skos:exactMatch  <http://id.loc.gov/authorities/subjects/sh85054413>;
-        skos:inScheme    ab:subject-terms;
-        skos:prefLabel   "German Poetry"@en;
-        ab:matchKey      "german-poetry" .
-
 <https://dkglab.github.io/ns/artists-books/subject/geography>
         rdf:type         skos:Concept;
         rdfs:label       "Geography"@en;
@@ -12052,16 +11759,6 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
         skos:prefLabel   "Detention Of Persons"@en;
         ab:matchKey      "detention-of-persons" .
 
-<https://dkglab.github.io/ns/artists-books/subject/deadly-sins>
-        rdf:type         skos:Concept;
-        rdfs:label       "Deadly Sins"@en;
-        skos:altLabel    "Deadly sins"@en;
-        skos:broader     <https://dkglab.github.io/ns/artists-books/subject/category/topical>;
-        skos:exactMatch  <http://id.loc.gov/authorities/subjects/sh85036044>;
-        skos:inScheme    ab:subject-terms;
-        skos:prefLabel   "Deadly Sins"@en;
-        ab:matchKey      "deadly-sins" .
-
 <https://dkglab.github.io/ns/artists-books/subject/dead>
         rdf:type         skos:Concept;
         rdfs:label       "Dead"@en;
@@ -12089,16 +11786,6 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
         skos:inScheme    ab:subject-terms;
         skos:prefLabel   "Cyclecars"@en;
         ab:matchKey      "cyclecars" .
-
-<https://dkglab.github.io/ns/artists-books/subject/culture>
-        rdf:type         skos:Concept;
-        rdfs:label       "Culture"@en;
-        skos:altLabel    "Culture in art"@en;
-        skos:broader     <https://dkglab.github.io/ns/artists-books/subject/category/topical>;
-        skos:exactMatch  <http://id.worldcat.org/fast/1200589> , <http://id.loc.gov/authorities/subjects/sh85034755>;
-        skos:inScheme    ab:subject-terms;
-        skos:prefLabel   "Culture"@en;
-        ab:matchKey      "culture-in-art" , "culture" .
 
 <https://dkglab.github.io/ns/artists-books/subject/cube>
         rdf:type         skos:Concept;
@@ -12148,16 +11835,6 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
         skos:inScheme    ab:subject-terms;
         skos:prefLabel   "Concrete Poetry, English"@en;
         ab:matchKey      "concrete-poetry-english" .
-
-<https://dkglab.github.io/ns/artists-books/subject/computer-graphics>
-        rdf:type         skos:Concept;
-        rdfs:label       "Computer Graphics"@en;
-        skos:altLabel    "Computer graphics"@en;
-        skos:broader     <https://dkglab.github.io/ns/artists-books/subject/category/topical>;
-        skos:exactMatch  <http://id.loc.gov/authorities/subjects/sh85029500>;
-        skos:inScheme    ab:subject-terms;
-        skos:prefLabel   "Computer Graphics"@en;
-        ab:matchKey      "computer-graphics" .
 
 <https://dkglab.github.io/ns/artists-books/subject/comprehension-theory-of-knowledge>
         rdf:type         skos:Concept;
@@ -12554,12 +12231,12 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
 <https://dkglab.github.io/ns/artists-books/subject/aesthetics-modern>
         rdf:type         skos:Concept;
         rdfs:label       "Aesthetics, Modern"@en;
-        skos:altLabel    "Aesthetics, Modern -- 20th century -- Periodicals"@en , "Aesthetics, Modern -- 20th century"@en;
+        skos:altLabel    "Aesthetics, Modern -- 20th century"@en;
         skos:broader     <https://dkglab.github.io/ns/artists-books/subject/category/topical>;
         skos:exactMatch  <http://id.loc.gov/authorities/subjects/sh85001474.> , <http://id.worldcat.org/fast/798800> , <http://id.loc.gov/authorities/subjects/sh85001474>;
         skos:inScheme    ab:subject-terms;
         skos:prefLabel   "Aesthetics, Modern"@en;
-        ab:matchKey      "aesthetics-modern-20th-century-periodicals" , "aesthetics-modern" , "aesthetics-modern-20th-century" .
+        ab:matchKey      "aesthetics-modern" , "aesthetics-modern-20th-century" .
 
 <https://dkglab.github.io/ns/artists-books/subject/aesthetics-japanese>
         rdf:type         skos:Concept;
@@ -13330,15 +13007,6 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
         skos:prefLabel  "Cabala"@en;
         ab:matchKey     "cabala" .
 
-<https://dkglab.github.io/ns/artists-books/subject/artists-as-collectors>
-        rdf:type        skos:Concept;
-        rdfs:label      "Artists As Collectors"@en;
-        skos:altLabel   "Artists as collectors"@en;
-        skos:broader    <https://dkglab.github.io/ns/artists-books/subject/category/topical>;
-        skos:inScheme   ab:subject-terms;
-        skos:prefLabel  "Artists As Collectors"@en;
-        ab:matchKey     "artists-as-collectors" .
-
 <https://dkglab.github.io/ns/artists-books/subject/sound-art>
         rdf:type        skos:Concept;
         rdfs:label      "Sound Art"@en;
@@ -13402,23 +13070,6 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
         skos:prefLabel  "Biology"@en;
         ab:matchKey     "biology" .
 
-<https://dkglab.github.io/ns/artists-books/subject/bgp-computer-network-protocol>
-        rdf:type        skos:Concept;
-        rdfs:label      "Bgp (computer Network Protocol)"@en;
-        skos:altLabel   "BGP (Computer network protocol)"@en;
-        skos:broader    <https://dkglab.github.io/ns/artists-books/subject/category/topical>;
-        skos:inScheme   ab:subject-terms;
-        skos:prefLabel  "Bgp (computer Network Protocol)"@en;
-        ab:matchKey     "bgp-computer-network-protocol" .
-
-<https://dkglab.github.io/ns/artists-books/subject/authors-american>
-        rdf:type        skos:Concept;
-        rdfs:label      "Authors, American"@en;
-        skos:broader    <https://dkglab.github.io/ns/artists-books/subject/category/topical>;
-        skos:inScheme   ab:subject-terms;
-        skos:prefLabel  "Authors, American"@en;
-        ab:matchKey     "authors-american" .
-
 <https://dkglab.github.io/ns/artists-books/subject/art-german>
         rdf:type         skos:Concept;
         rdfs:label       "Art, German"@en;
@@ -13427,14 +13078,6 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
         skos:inScheme    ab:subject-terms;
         skos:prefLabel   "Art, German"@en;
         ab:matchKey      "art-german" .
-
-<https://dkglab.github.io/ns/artists-books/subject/art-canadian>
-        rdf:type        skos:Concept;
-        rdfs:label      "Art, Canadian"@en;
-        skos:broader    <https://dkglab.github.io/ns/artists-books/subject/category/topical>;
-        skos:inScheme   ab:subject-terms;
-        skos:prefLabel  "Art, Canadian"@en;
-        ab:matchKey     "art-canadian" .
 
 <https://dkglab.github.io/ns/artists-books/subject/art-abstract>
         rdf:type        skos:Concept;
@@ -13462,16 +13105,6 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
         skos:inScheme    ab:subject-terms;
         skos:prefLabel   "Animals, Apes"@en;
         ab:matchKey      "apes-in-art" .
-
-<https://dkglab.github.io/ns/artists-books/subject/accounting>
-        rdf:type         skos:Concept;
-        rdfs:label       "Accounting"@en;
-        skos:altLabel    "Accounting -- Periodicals"@en;
-        skos:broader     <https://dkglab.github.io/ns/artists-books/subject/category/topical>;
-        skos:exactMatch  <http://id.loc.gov/authorities/subjects/sh2007100516> , <http://id.worldcat.org/fast/795379>;
-        skos:inScheme    ab:subject-terms;
-        skos:prefLabel   "Accounting"@en;
-        ab:matchKey      "accounting-periodicals" , "accounting" .
 
 <https://dkglab.github.io/ns/artists-books/subject/abstraction>
         rdf:type         skos:Concept;
@@ -13534,7 +13167,7 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
         skos:broader    <https://dkglab.github.io/ns/artists-books/subject/category/topical>;
         skos:inScheme   ab:subject-terms;
         skos:prefLabel  "Beaches"@en;
-        ab:matchKey     "beaches" , "beaches-in-art" .
+        ab:matchKey     "beaches-in-art" .
 
 <https://dkglab.github.io/ns/artists-books/subject/american-wit-and-humor>
         rdf:type         skos:Concept;
@@ -14578,16 +14211,6 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
         skos:prefLabel   "Stars"@en;
         ab:matchKey      "stars" , "stars-in-art" .
 
-<https://dkglab.github.io/ns/artists-books/subject/souvenirs-keepsakes>
-        rdf:type         skos:Concept;
-        rdfs:label       "Souvenirs (keepsakes)"@en;
-        skos:altLabel    "Souvenirs (Keepsakes)"@en;
-        skos:broader     <https://dkglab.github.io/ns/artists-books/subject/category/topical>;
-        skos:exactMatch  <http://id.loc.gov/authorities/subjects/sh85125691>;
-        skos:inScheme    ab:subject-terms;
-        skos:prefLabel   "Souvenirs (keepsakes)"@en;
-        ab:matchKey      "souvenirs-keepsakes" .
-
 <https://dkglab.github.io/ns/artists-books/subject/signs-and-symbols>
         rdf:type         skos:Concept;
         rdfs:label       "Signs And Symbols"@en;
@@ -14856,16 +14479,6 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
         skos:inScheme    ab:subject-terms;
         skos:prefLabel   "Camping"@en;
         ab:matchKey      "camping" .
-
-<https://dkglab.github.io/ns/artists-books/subject/blue-color>
-        rdf:type         skos:Concept;
-        rdfs:label       "Color, Blue"@en;
-        skos:altLabel    "Blue in art"@en;
-        skos:broader     <https://dkglab.github.io/ns/artists-books/subject/category/topical>;
-        skos:exactMatch  <http://id.loc.gov/authorities/subjects/sh85015069>;
-        skos:inScheme    ab:subject-terms;
-        skos:prefLabel   "Color, Blue"@en;
-        ab:matchKey      "blue-in-art" .
 
 <https://dkglab.github.io/ns/artists-books/subject/authorship>
         rdf:type         skos:Concept;
@@ -15192,12 +14805,12 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
 <https://dkglab.github.io/ns/artists-books/subject/the-arts>
         rdf:type         skos:Concept;
         rdfs:label       "The Arts"@en;
-        skos:altLabel    "Art"@en , "Arts"@en;
+        skos:altLabel    "Arts"@en;
         skos:broader     <https://dkglab.github.io/ns/artists-books/subject/category/topical>;
         skos:exactMatch  <https://www.ncbi.nlm.nih.gov/mesh/68001154> , <http://id.loc.gov/authorities/subjects/sh85008324> , <http://id.worldcat.org/fast/817721>;
         skos:inScheme    ab:subject-terms;
         skos:prefLabel   "The Arts"@en;
-        ab:matchKey      "art" , "arts" .
+        ab:matchKey      "arts" .
 
 <https://dkglab.github.io/ns/artists-books/subject/art-american>
         rdf:type         skos:Concept;
@@ -16391,12 +16004,12 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
 <https://dkglab.github.io/ns/artists-books/subject/women>
         rdf:type         skos:Concept;
         rdfs:label       "Women"@en;
-        skos:altLabel    "Kvinnor"@en , "Women in art"@en;
+        skos:altLabel    "Women in art"@en;
         skos:broader     <https://dkglab.github.io/ns/artists-books/subject/category/topical>;
-        skos:exactMatch  <https://id.kb.se/term/sao/Kvinnor> , <http://id.worldcat.org/fast/1177826> , <http://id.loc.gov/authorities/subjects/sh85147554> , <http://id.loc.gov/authorities/subjects/sh85147274> , <http://id.worldcat.org/fast/1176568>;
+        skos:exactMatch  <http://id.worldcat.org/fast/1177826> , <http://id.loc.gov/authorities/subjects/sh85147554> , <http://id.loc.gov/authorities/subjects/sh85147274> , <http://id.worldcat.org/fast/1176568>;
         skos:inScheme    ab:subject-terms;
         skos:prefLabel   "Women"@en;
-        ab:matchKey      "kvinnor" , "women-in-art" , "women" .
+        ab:matchKey      "women-in-art" , "women" .
 
 <https://dkglab.github.io/ns/artists-books/subject/artists>
         rdf:type         skos:Concept;

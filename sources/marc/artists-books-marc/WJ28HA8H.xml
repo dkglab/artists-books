@@ -1,106 +1,119 @@
 <?xml version='1.0' encoding='utf-8'?>
 <collection xmlns="http://www.loc.gov/MARC21/slim"><record>
-  <leader>01486nam a2200361 a 4500</leader>
-  <controlfield tag="001">990005179220203941</controlfield>
-  <controlfield tag="005">20020606090541.3</controlfield>
-  <controlfield tag="008">850411s1984    onca          00010 eng^^</controlfield>
-  <datafield tag="010" ind1=" " ind2=" ">
-    <subfield code="a">^^^84189634^</subfield>
-  </datafield>
-  <datafield tag="020" ind1=" " ind2=" ">
-    <subfield code="a">0771044216 (pbk.)</subfield>
-  </datafield>
+  <leader>02229cam a2200349 a 4500</leader>
+  <controlfield tag="001">991001796049708431</controlfield>
+  <controlfield tag="005">20250612225002.0</controlfield>
+  <controlfield tag="008">080709t20082008ilua          000 p eng d</controlfield>
   <datafield tag="035" ind1=" " ind2=" ">
-    <subfield code="a">(OCoLC)11123652</subfield>
-    <subfield code="z">(OCoLC)317671924</subfield>
-    <subfield code="z">(OCoLC)1330553482</subfield>
-    <subfield code="z">(OCoLC)1576066416</subfield>
+    <subfield code="a">(OCoLC)233592579</subfield>
   </datafield>
   <datafield tag="040" ind1=" " ind2=" ">
-    <subfield code="a">DLC</subfield>
-    <subfield code="c">DLC</subfield>
+    <subfield code="a">JNA</subfield>
+    <subfield code="c">JNA</subfield>
+    <subfield code="d">CLART</subfield>
   </datafield>
-  <datafield tag="041" ind1="0" ind2=" ">
-    <subfield code="a">eng</subfield>
-    <subfield code="b">fre</subfield>
+  <datafield tag="043" ind1=" " ind2=" ">
+    <subfield code="a">n-us---</subfield>
   </datafield>
-  <datafield tag="050" ind1="0" ind2="0">
-    <subfield code="a">PR9199.3.J54</subfield>
-    <subfield code="b">C4 1984</subfield>
-  </datafield>
-  <datafield tag="050" ind1="1" ind2="4">
-    <subfield code="a">J54.37P</subfield>
-    <subfield code="a">1984</subfield>
-    <subfield code="a">C44</subfield>
-    <subfield code="a">1.1</subfield>
+  <datafield tag="090" ind1=" " ind2=" ">
+    <subfield code="a">NF237 .H242.8c</subfield>
   </datafield>
   <datafield tag="100" ind1="1" ind2=" ">
-    <subfield code="a">Jiles, Paulette,</subfield>
-    <subfield code="d">1943-2025</subfield>
+    <subfield code="a">Hanmer, Karen.</subfield>
+    <subfield code="0">http://id.loc.gov/authorities/names/no2006059926</subfield>
   </datafield>
   <datafield tag="245" ind1="1" ind2="0">
-    <subfield code="a">Celestial navigation :</subfield>
-    <subfield code="b">poems /</subfield>
-    <subfield code="c">Paulette Jiles.</subfield>
+    <subfield code="a">Celestial navigation /</subfield>
+    <subfield code="c">Karen Hanmer</subfield>
   </datafield>
   <datafield tag="260" ind1=" " ind2=" ">
-    <subfield code="a">Toronto :</subfield>
-    <subfield code="b">McClelland and Stewart,</subfield>
-    <subfield code="c">c1984.</subfield>
+    <subfield code="a">[Glenview, Ill.] :</subfield>
+    <subfield code="b">Karen Hanmer,</subfield>
+    <subfield code="c">[2008], ©2008</subfield>
   </datafield>
   <datafield tag="300" ind1=" " ind2=" ">
-    <subfield code="a">137 p. :</subfield>
-    <subfield code="b">ill. ;</subfield>
-    <subfield code="c">22 cm.</subfield>
+    <subfield code="a">28 unnumbered pages :</subfield>
+    <subfield code="b">illustrations ;</subfield>
+    <subfield code="c">17 x 17 cm (opens to 45 x 68 cm)</subfield>
   </datafield>
-  <datafield tag="520" ind1=" " ind2=" ">
-    <subfield code="a">"Now back in print, Paulette Jiles's celebrated, multi-award-winning poetry collection. These are poems of scorching intensity, which examine the politics of childhood and love; explore the rigours and blessings of living in the far north; mark the way stations of a life of discovery and exploration. The result is a poetry of singular, telling immediacy"--Publisher.</subfield>
+  <datafield tag="336" ind1=" " ind2=" ">
+    <subfield code="a">text</subfield>
+    <subfield code="b">txt</subfield>
+    <subfield code="2">rdacontent</subfield>
+  </datafield>
+  <datafield tag="337" ind1=" " ind2=" ">
+    <subfield code="a">unmediated</subfield>
+    <subfield code="b">n</subfield>
+    <subfield code="2">rdamedia</subfield>
+  </datafield>
+  <datafield tag="338" ind1=" " ind2=" ">
+    <subfield code="a">volume</subfield>
+    <subfield code="b">nc</subfield>
+    <subfield code="2">rdacarrier</subfield>
+  </datafield>
+  <datafield tag="500" ind1=" " ind2=" ">
+    <subfield code="a">Poem</subfield>
+  </datafield>
+  <datafield tag="500" ind1=" " ind2=" ">
+    <subfield code="a">In cardboard jacket</subfield>
+  </datafield>
+  <datafield tag="500" ind1=" " ind2=" ">
+    <subfield code="a">Issued in board box with closures; pigment inkjet prints; accordion structure</subfield>
+  </datafield>
+  <datafield tag="500" ind1=" " ind2=" ">
+    <subfield code="a">"Celestial Navigation is constructed of ink-jet printed, hinged triangles that can be held in the hand and read page by page like a traditional book. Unfolded flat, it references historical star charts or contemporary NASA composite photographs. The book can also be folded into myriad sculptural shapes ... The diamond-shaped page-spread offers text printed against a star field on the left, mirrored by a 19th-century star chart on the right. The book has three possible spaceways: the textual narrative occupying one path, and the other two taken up with lists of astronomical instruments--particularly instruments of navigation--juxtaposed against 17th-century images of astrolabes, sextants, telescopes, and the like."--Artist's Website</subfield>
+  </datafield>
+  <datafield tag="500" ind1=" " ind2=" ">
+    <subfield code="a">Clark Art Institute Library has no. 12 of an edition of 30, signed by the artist</subfield>
+    <subfield code="5">CLART</subfield>
+  </datafield>
+  <datafield tag="585" ind1=" " ind2=" ">
+    <subfield code="a">Exhibited: "Great explorations" Member rare book talk held May, 2017</subfield>
   </datafield>
   <datafield tag="650" ind1=" " ind2="0">
-    <subfield code="a">Canadian poetry</subfield>
-  </datafield>
-  <datafield tag="655" ind1=" " ind2="2">
-    <subfield code="a">Poetry</subfield>
+    <subfield code="a">Astronomy in art.</subfield>
+    <subfield code="0">http://id.loc.gov/authorities/subjects/sh96011443</subfield>
   </datafield>
   <datafield tag="655" ind1=" " ind2="7">
-    <subfield code="a">poetry.</subfield>
+    <subfield code="a">Artists' books (books)</subfield>
+    <subfield code="z">United States.</subfield>
     <subfield code="2">aat</subfield>
   </datafield>
-  <datafield tag="655" ind1=" " ind2="7">
-    <subfield code="a">Poetry</subfield>
-    <subfield code="2">fast</subfield>
-    <subfield code="0">(OCoLC)fst01423828</subfield>
+  <datafield tag="902" ind1=" " ind2=" ">
+    <subfield code="a">Processed by Backstage 2020-04</subfield>
   </datafield>
-  <datafield tag="655" ind1=" " ind2="7">
-    <subfield code="a">Poetry</subfield>
-    <subfield code="2">lcgft</subfield>
+  <datafield tag="907" ind1=" " ind2=" ">
+    <subfield code="a">.b11925759</subfield>
+    <subfield code="b">01-04-24</subfield>
+    <subfield code="c">07-01-09</subfield>
   </datafield>
-  <datafield tag="655" ind1=" " ind2="7">
-    <subfield code="a">Poésie.</subfield>
-    <subfield code="2">rvmgf</subfield>
-  </datafield>
-  <datafield tag="900" ind1=" " ind2=" ">
-    <subfield code="a">000517922</subfield>
-  </datafield>
-  <datafield tag="901" ind1="6" ind2=" ">
-    <subfield code="a">ACP4469</subfield>
-  </datafield>
-  <datafield tag="903" ind1=" " ind2=" ">
-    <subfield code="a">MHACP44696HU</subfield>
-  </datafield>
-  <datafield tag="905" ind1=" " ind2=" ">
-    <subfield code="a">PR^9199</subfield>
-  </datafield>
-  <datafield tag="991" ind1=" " ind2=" ">
-    <subfield code="b">2025-07-25</subfield>
-    <subfield code="c">WorldCat record variable field(s) change: 100</subfield>
-  </datafield>
-  <datafield tag="991" ind1=" " ind2=" ">
-    <subfield code="b">2026-04-08</subfield>
-    <subfield code="c">WorldCat record variable field(s) change: 019</subfield>
+  <datafield tag="990" ind1=" " ind2=" ">
+    <subfield code="a">Artists' books</subfield>
   </datafield>
   <datafield tag="998" ind1=" " ind2=" ">
-    <subfield code="a">NO-OVERLAY</subfield>
+    <subfield code="a">abbib</subfield>
+    <subfield code="b">07-07-09</subfield>
+    <subfield code="c">m</subfield>
+    <subfield code="d">-</subfield>
+    <subfield code="e">-</subfield>
+    <subfield code="f">eng</subfield>
+    <subfield code="g">ilu</subfield>
+    <subfield code="h">0</subfield>
   </datafield>
-<datafield tag="999" ind1=" " ind2=" "><subfield code="a">WJ28HA8H</subfield><subfield code="b">hanmer / celestial navigation</subfield><subfield code="c">title-author</subfield><subfield code="d">harvard</subfield></datafield></record>
+  <datafield tag="AVA" ind1=" " ind2=" ">
+    <subfield code="0">991001796049708431</subfield>
+    <subfield code="8">2215338830008431</subfield>
+    <subfield code="a">01CLARKART_INST</subfield>
+    <subfield code="b">MAIN</subfield>
+    <subfield code="c">Artists Books</subfield>
+    <subfield code="d">NF237 .H242.8c</subfield>
+    <subfield code="e">available</subfield>
+    <subfield code="f">1</subfield>
+    <subfield code="g">0</subfield>
+    <subfield code="j">ABX</subfield>
+    <subfield code="k">0</subfield>
+    <subfield code="p">1</subfield>
+    <subfield code="q">Clark</subfield>
+  </datafield>
+<datafield tag="999" ind1=" " ind2=" "><subfield code="a">WJ28HA8H</subfield><subfield code="b">hanmer / celestial navigation</subfield><subfield code="c">title-author</subfield><subfield code="d">clark</subfield></datafield></record>
 </collection>

@@ -1,115 +1,80 @@
 <?xml version='1.0' encoding='utf-8'?>
 <collection xmlns="http://www.loc.gov/MARC21/slim"><record>
-  <leader>01222cam a2200373I  4500</leader>
-  <controlfield tag="001">990015369970302486</controlfield>
-  <controlfield tag="005">20200426130354.0</controlfield>
-  <controlfield tag="008">910907r19120000xx            000 0 eng^^</controlfield>
-  <datafield tag="010" ind1=" " ind2=" ">
-    <subfield code="a">12024596</subfield>
-  </datafield>
+  <leader>01183nam a2200313Ia 4500</leader>
+  <controlfield tag="001">ocn144651412</controlfield>
+  <controlfield tag="003">OCoLC</controlfield>
+  <controlfield tag="005">20070620095341.0</controlfield>
+  <controlfield tag="008">070620s2004    xxua          000 0 eng d</controlfield>
   <datafield tag="035" ind1=" " ind2=" ">
-    <subfield code="a">(Aleph)001536997EMU01</subfield>
-  </datafield>
-  <datafield tag="035" ind1="9" ind2=" ">
-    <subfield code="a">u801957</subfield>
-  </datafield>
-  <datafield tag="035" ind1=" " ind2=" ">
-    <subfield code="a">(OCoLC)04862852</subfield>
-  </datafield>
-  <datafield tag="035" ind1=" " ind2=" ">
-    <subfield code="a">(DOBI)31799026</subfield>
+    <subfield code="a">(OCoLC)144651412</subfield>
   </datafield>
   <datafield tag="040" ind1=" " ind2=" ">
-    <subfield code="a">DLC</subfield>
-    <subfield code="c">CLE</subfield>
-    <subfield code="d">EMU</subfield>
-    <subfield code="d">UtOrBLW</subfield>
+    <subfield code="a">GSE</subfield>
+    <subfield code="c">GSE</subfield>
   </datafield>
   <datafield tag="049" ind1=" " ind2=" ">
-    <subfield code="a">EMUU</subfield>
+    <subfield code="a">GSEM</subfield>
   </datafield>
-  <datafield tag="050" ind1=" " ind2="0">
-    <subfield code="a">TX731</subfield>
-    <subfield code="b">.F3</subfield>
-  </datafield>
-  <datafield tag="092" ind1=" " ind2=" ">
-    <subfield code="a">642.4</subfield>
-    <subfield code="b">4</subfield>
+  <datafield tag="090" ind1=" " ind2=" ">
+    <subfield code="a">N 7433.4 .S457</subfield>
+    <subfield code="b">P2 2004</subfield>
   </datafield>
   <datafield tag="100" ind1="1" ind2=" ">
-    <subfield code="a">Fales, Winnifred Shaw,</subfield>
-    <subfield code="d">1875-</subfield>
+    <subfield code="a">Shishkin, Dasha.</subfield>
   </datafield>
-  <datafield tag="245" ind1="1" ind2="4">
-    <subfield code="a">The party book /</subfield>
-    <subfield code="c">by Winnifred Fales and Mary H. Northend.</subfield>
+  <datafield tag="245" ind1="1" ind2="5">
+    <subfield code="a">[the party book]</subfield>
   </datafield>
-  <datafield tag="264" ind1=" " ind2="1">
-    <subfield code="a">Boston :</subfield>
-    <subfield code="b">Little, Brown, and company,</subfield>
-    <subfield code="c">1912.</subfield>
+  <datafield tag="246" ind1="0" ind2="3">
+    <subfield code="a">A bb&amp;ppinc book.</subfield>
+  </datafield>
+  <datafield tag="260" ind1=" " ind2=" ">
+    <subfield code="a">[Place of publication not identified] : </subfield>
+    <subfield code="b"> [publisher not identified], </subfield>
+    <subfield code="c"> 2004.</subfield>
   </datafield>
   <datafield tag="300" ind1=" " ind2=" ">
-    <subfield code="a">xi, 354 pages, LIX preliminary leaves ;</subfield>
-    <subfield code="c">21 cm</subfield>
-  </datafield>
-  <datafield tag="336" ind1=" " ind2=" ">
-    <subfield code="a">text</subfield>
-    <subfield code="b">txt</subfield>
-    <subfield code="2">rdacontent</subfield>
-  </datafield>
-  <datafield tag="337" ind1=" " ind2=" ">
-    <subfield code="a">unmediated</subfield>
-    <subfield code="b">n</subfield>
-    <subfield code="2">rdamedia</subfield>
-  </datafield>
-  <datafield tag="338" ind1=" " ind2=" ">
-    <subfield code="a">volume</subfield>
-    <subfield code="b">nc</subfield>
-    <subfield code="2">rdacarrier</subfield>
+    <subfield code="a">1 volume (unpaged) : </subfield>
+    <subfield code="b"> all illustrations ; </subfield>
+    <subfield code="c"> 13 cm.</subfield>
   </datafield>
   <datafield tag="500" ind1=" " ind2=" ">
-    <subfield code="a">Some of the plates printed on both sides.</subfield>
+    <subfield code="a">"Baby Bear and Pezya [the book's cartoon characters] are unsuspecting party guests in their first book adventure. The book is 18 pages of fun including a tear-out postcard! Each cover is a hand printed linocut, and each book is handmade."--bbandppinc website.</subfield>
   </datafield>
   <datafield tag="500" ind1=" " ind2=" ">
-    <subfield code="a">Reprinted from various periodicals.</subfield>
+    <subfield code="a">Title from bbandppinc website.</subfield>
+  </datafield>
+  <datafield tag="650" ind1=" " ind2="0">
+    <subfield code="a">Artists' books.</subfield>
+  </datafield>
+  <datafield tag="655" ind1=" " ind2="7">
+    <subfield code="a">Linocuts.</subfield>
+    <subfield code="2">aat.</subfield>
+  </datafield>
+  <datafield tag="655" ind1=" " ind2="7">
+    <subfield code="a">Postcards</subfield>
+    <subfield code="2">aat.</subfield>
+  </datafield>
+  <datafield tag="650" ind1=" " ind2="0">
+    <subfield code="a">Caricatures and cartoons.</subfield>
   </datafield>
   <datafield tag="650" ind1=" " ind2="0">
     <subfield code="a">Entertaining.</subfield>
   </datafield>
+  <datafield tag="600" ind1="1" ind2="0">
+    <subfield code="a">Shishkin, Dasha.</subfield>
+    <subfield code="x">Artists' books.</subfield>
+  </datafield>
+  <datafield tag="600" ind1="1" ind2="0">
+    <subfield code="a">Guertin, Robbie.</subfield>
+    <subfield code="x">Artists' books.</subfield>
+  </datafield>
   <datafield tag="700" ind1="1" ind2=" ">
-    <subfield code="a">Northend, Mary Harrod,</subfield>
-    <subfield code="d">1850-1926.</subfield>
+    <subfield code="a">Guertin, Robbie.</subfield>
   </datafield>
-  <datafield tag="910" ind1=" " ind2=" ">
-    <subfield code="a">RDA ENRICHED</subfield>
+  <datafield tag="994" ind1=" " ind2=" ">
+    <subfield code="a">C0</subfield>
+    <subfield code="b">GSE</subfield>
   </datafield>
-  <datafield tag="910" ind1=" " ind2=" ">
-    <subfield code="a">recon mel</subfield>
-  </datafield>
-  <datafield tag="910" ind1=" " ind2=" ">
-    <subfield code="a">MARS</subfield>
-  </datafield>
-  <datafield tag="940" ind1=" " ind2=" ">
-    <subfield code="a">COVID19</subfield>
-  </datafield>
-  <datafield tag="945" ind1=" " ind2=" ">
-    <subfield code="a">9DT</subfield>
-    <subfield code="2">19940531</subfield>
-  </datafield>
-  <datafield tag="AVA" ind1=" " ind2=" ">
-    <subfield code="0">990015369970302486</subfield>
-    <subfield code="8">22315664070002486</subfield>
-    <subfield code="a">01GALI_EMORY</subfield>
-    <subfield code="b">LSC</subfield>
-    <subfield code="d">TX731 .F3</subfield>
-    <subfield code="e">available</subfield>
-    <subfield code="f">1</subfield>
-    <subfield code="g">0</subfield>
-    <subfield code="j">USTOR</subfield>
-    <subfield code="k">0</subfield>
-    <subfield code="p">1</subfield>
-    <subfield code="q">Library Service Center</subfield>
-  </datafield>
-<datafield tag="999" ind1=" " ind2=" "><subfield code="a">5TDRF2CM</subfield><subfield code="b">shishkin / the party book</subfield><subfield code="c">title-author</subfield><subfield code="d">emory</subfield></datafield></record>
+<datafield tag="999" ind1=" " ind2=" "><subfield code="a">5TDRF2CM</subfield><subfield code="b">shishkin / the party book</subfield><subfield code="c">title-author</subfield><subfield code="d">scad</subfield></datafield></record>
 </collection>

@@ -1,45 +1,41 @@
 <?xml version='1.0' encoding='utf-8'?>
 <collection xmlns="http://www.loc.gov/MARC21/slim"><record>
-  <leader>01710cam a2200421 a 4500</leader>
-  <controlfield tag="001">991003575949707141</controlfield>
-  <controlfield tag="005">20200618044625.0</controlfield>
-  <controlfield tag="008">960117s1986    xx a          000 0 eng d</controlfield>
+  <leader>01693cam a2200445ui 4500</leader>
+  <controlfield tag="001">991005546959707141</controlfield>
+  <controlfield tag="005">20260204130042.0</controlfield>
+  <controlfield tag="008">860911s1979    wiu           000 0 eng d</controlfield>
   <datafield tag="035" ind1=" " ind2=" ">
-    <subfield code="a">(nynyarc)b5408556-01nya_inst</subfield>
+    <subfield code="a">(nynyarc)b5796337-01nya_inst</subfield>
   </datafield>
   <datafield tag="035" ind1=" " ind2=" ">
-    <subfield code="a">(OCoLC)80348880</subfield>
-    <subfield code="9">ExL</subfield>
-  </datafield>
-  <datafield tag="035" ind1=" " ind2=" ">
-    <subfield code="9">NYMX96-B468</subfield>
+    <subfield code="9">NYMX86-B4842</subfield>
   </datafield>
   <datafield tag="040" ind1=" " ind2=" ">
     <subfield code="a">NNMoMA</subfield>
     <subfield code="c">NNMoMA</subfield>
   </datafield>
   <datafield tag="090" ind1=" " ind2=" ">
-    <subfield code="a">H3474 A12n</subfield>
-    <subfield code="i">02/26/96 C  3:us</subfield>
+    <subfield code="a">O575 A12n</subfield>
+    <subfield code="f">RECON</subfield>
+    <subfield code="i">10/02/86 X</subfield>
+    <subfield code="h">10/01/86 C  3:us  10:sl</subfield>
+    <subfield code="h">09/11/86 C  3:us  10:sl</subfield>
   </datafield>
   <datafield tag="100" ind1="1" ind2=" ">
-    <subfield code="a">Helfgott, Gloria.</subfield>
-    <subfield code="0">http://id.loc.gov/authorities/names/no2002081435</subfield>
-    <subfield code="1">http://viaf.org/viaf/31669505</subfield>
+    <subfield code="a">Oslon, Richard.</subfield>
   </datafield>
   <datafield tag="245" ind1="1" ind2="0">
     <subfield code="a">No strings attached /</subfield>
-    <subfield code="c">Gloria Helfgott.</subfield>
+    <subfield code="c">[Richard Oslon].</subfield>
   </datafield>
   <datafield tag="260" ind1=" " ind2=" ">
-    <subfield code="a">[S.l.] :</subfield>
-    <subfield code="b">G. Helfgott,</subfield>
-    <subfield code="c">1986.</subfield>
+    <subfield code="a">Beloit, Wis. :</subfield>
+    <subfield code="b">R. Oslon,</subfield>
+    <subfield code="c">[1979?]</subfield>
   </datafield>
   <datafield tag="300" ind1=" " ind2=" ">
-    <subfield code="a">1 v. (unpaged) :</subfield>
-    <subfield code="b">all ill. ;</subfield>
-    <subfield code="c">12 x 14 cm.</subfield>
+    <subfield code="a">[7] leaves ;</subfield>
+    <subfield code="c">9 x 13 cm.</subfield>
   </datafield>
   <datafield tag="336" ind1=" " ind2=" ">
     <subfield code="a">text</subfield>
@@ -57,44 +53,50 @@
     <subfield code="2">rdacarrier</subfield>
   </datafield>
   <datafield tag="500" ind1=" " ind2=" ">
-    <subfield code="a">Sewn binding; full leather cover with beads and thread attachments; beads glued to 2 sheets inside the book.</subfield>
-  </datafield>
-  <datafield tag="500" ind1=" " ind2=" ">
     <subfield code="3">MoMA:</subfield>
-    <subfield code="a">Signed by the artist.</subfield>
+    <subfield code="a">7 leaves tied togather with pink string in a blue envelope.</subfield>
     <subfield code="5">NNMoMA</subfield>
   </datafield>
-  <datafield tag="541" ind1=" " ind2=" ">
-    <subfield code="3">MoMA:</subfield>
-    <subfield code="a">Franklin Furnace Collection.</subfield>
-    <subfield code="5">NNMoMA</subfield>
+  <datafield tag="510" ind1=" " ind2=" ">
+    <subfield code="a">Printed Matter catalog,</subfield>
+    <subfield code="c">1427.</subfield>
   </datafield>
-  <datafield tag="655" ind1=" " ind2="7">
-    <subfield code="a">Artists' books</subfield>
-    <subfield code="y">1986.</subfield>
-    <subfield code="2">aat</subfield>
+  <datafield tag="510" ind1="4" ind2=" ">
+    <subfield code="a">Umbrella,</subfield>
+    <subfield code="c">vol. 2, no. 4, June 1979, p. 85.</subfield>
   </datafield>
-  <datafield tag="655" ind1=" " ind2="7">
-    <subfield code="a">Bookworks.</subfield>
-    <subfield code="2">aat</subfield>
+  <datafield tag="752" ind1=" " ind2=" ">
+    <subfield code="a">North America.</subfield>
+  </datafield>
+  <datafield tag="752" ind1=" " ind2=" ">
+    <subfield code="a">United States</subfield>
+    <subfield code="b">Wisconsin</subfield>
+    <subfield code="d">Beloit.</subfield>
+  </datafield>
+  <datafield tag="852" ind1=" " ind2=" ">
+    <subfield code="a">NNMoMA</subfield>
+    <subfield code="x">ABGEO2012</subfield>
+  </datafield>
+  <datafield tag="852" ind1=" " ind2=" ">
+    <subfield code="a">NNMoMA</subfield>
+    <subfield code="x">MO20120320 kl</subfield>
   </datafield>
   <datafield tag="902" ind1=" " ind2=" ">
     <subfield code="a">200722</subfield>
-    <subfield code="d">081119</subfield>
+    <subfield code="d">081121</subfield>
   </datafield>
   <datafield tag="902" ind1=" " ind2=" ">
-    <subfield code="d">081206</subfield>
+    <subfield code="d">081205</subfield>
   </datafield>
   <datafield tag="910" ind1=" " ind2=" ">
-    <subfield code="a">.b5408556</subfield>
+    <subfield code="a">.b5796337</subfield>
   </datafield>
   <datafield tag="935" ind1=" " ind2=" ">
-    <subfield code="a">116579 (NNMoMA)</subfield>
+    <subfield code="a">16751 (NNMoMA)</subfield>
   </datafield>
   <datafield tag="945" ind1=" " ind2=" ">
-    <subfield code="a">H3474 A12n</subfield>
+    <subfield code="a">O575 A12n</subfield>
     <subfield code="g">0</subfield>
-    <subfield code="i">300162865</subfield>
     <subfield code="j">0</subfield>
     <subfield code="l">mma</subfield>
     <subfield code="o">-</subfield>
@@ -103,12 +105,12 @@
     <subfield code="r">-</subfield>
     <subfield code="s">-</subfield>
     <subfield code="t">2</subfield>
-    <subfield code="u">1</subfield>
+    <subfield code="u">0</subfield>
     <subfield code="v">0</subfield>
     <subfield code="w">0</subfield>
     <subfield code="x">0</subfield>
-    <subfield code="y">.i15166594</subfield>
-    <subfield code="z">081206</subfield>
+    <subfield code="y">.i1412466x</subfield>
+    <subfield code="z">081205</subfield>
   </datafield>
   <datafield tag="948" ind1=" " ind2=" ">
     <subfield code="a">RDA ENRICHED</subfield>
@@ -122,12 +124,16 @@
   <datafield tag="950" ind1=" " ind2=" ">
     <subfield code="3">MoMA:</subfield>
     <subfield code="l">AB</subfield>
+    <subfield code="h">10/01/86 N</subfield>
+    <subfield code="h">09/11/86 N</subfield>
   </datafield>
-  <datafield tag="955" ind1=" " ind2=" ">
-    <subfield code="3">MoMA:</subfield>
-    <subfield code="l">AB</subfield>
-    <subfield code="q">960117ab-CRE</subfield>
-    <subfield code="i">02/26/96 C</subfield>
+  <datafield tag="952" ind1=" " ind2=" ">
+    <subfield code="a">NNMoMA</subfield>
+    <subfield code="x">ABGEO2012</subfield>
+  </datafield>
+  <datafield tag="952" ind1=" " ind2=" ">
+    <subfield code="a">NNMoMA</subfield>
+    <subfield code="x">MO20120320 kl</subfield>
   </datafield>
   <datafield tag="996" ind1=" " ind2=" ">
     <subfield code="b">1</subfield>
@@ -140,23 +146,22 @@
   </datafield>
   <datafield tag="998" ind1=" " ind2=" ">
     <subfield code="3">MoMA:</subfield>
-    <subfield code="a">02/26/96</subfield>
+    <subfield code="a">10/02/86</subfield>
     <subfield code="t">c</subfield>
-    <subfield code="s">9114</subfield>
+    <subfield code="s">9924</subfield>
     <subfield code="n">NNMoMA</subfield>
-    <subfield code="w">NYMX96B468</subfield>
-    <subfield code="d">01/17/96</subfield>
-    <subfield code="c">AHB</subfield>
-    <subfield code="b">AB</subfield>
+    <subfield code="w">NYMX86B4842</subfield>
+    <subfield code="d">09/11/86</subfield>
+    <subfield code="b">DL</subfield>
     <subfield code="l">NYMX</subfield>
   </datafield>
   <datafield tag="AVA" ind1=" " ind2=" ">
-    <subfield code="0">991003575949707141</subfield>
-    <subfield code="8">2297321630007141</subfield>
+    <subfield code="0">991005546959707141</subfield>
+    <subfield code="8">2283630480007141</subfield>
     <subfield code="a">01NYA_INST</subfield>
     <subfield code="b">MoMA</subfield>
     <subfield code="c">MoMA Manhattan Artists' Books</subfield>
-    <subfield code="d">H3474 A12n</subfield>
+    <subfield code="d">O575 A12n</subfield>
     <subfield code="e">available</subfield>
     <subfield code="f">1</subfield>
     <subfield code="g">0</subfield>
@@ -166,5 +171,5 @@
     <subfield code="p">1</subfield>
     <subfield code="q">Museum of Modern Art Library</subfield>
   </datafield>
-<datafield tag="999" ind1=" " ind2=" "><subfield code="a">N55VXDA9</subfield><subfield code="b">olson / no strings attached</subfield><subfield code="c">title-author</subfield><subfield code="d">nyarc</subfield></datafield></record>
+<datafield tag="999" ind1=" " ind2=" "><subfield code="a">N55VXDA9</subfield><subfield code="b">no strings attached</subfield><subfield code="c">title</subfield><subfield code="d">nyarc</subfield></datafield></record>
 </collection>

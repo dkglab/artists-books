@@ -1,56 +1,54 @@
 <?xml version='1.0' encoding='utf-8'?>
 <collection xmlns="http://www.loc.gov/MARC21/slim"><record>
-  <leader>01963cam a2200469Ia 4500</leader>
-  <controlfield tag="001">991005038729707141</controlfield>
-  <controlfield tag="005">20200618045624.0</controlfield>
-  <controlfield tag="008">900705s1947    nyuaf         000 0 eng d</controlfield>
+  <leader>01584nam a2200421 a 4500</leader>
+  <controlfield tag="001">991003111139707141</controlfield>
+  <controlfield tag="005">20230215113913.0</controlfield>
+  <controlfield tag="008">911204s1991    xx a          000 0 eng d</controlfield>
   <datafield tag="035" ind1=" " ind2=" ">
-    <subfield code="a">(nynyarc)b5695879-01nya_inst</subfield>
+    <subfield code="a">(nynyarc)b5313806-01nya_inst</subfield>
   </datafield>
   <datafield tag="035" ind1=" " ind2=" ">
-    <subfield code="a">(OCoLC)2729592</subfield>
+    <subfield code="a">(OCoLC)80412576</subfield>
     <subfield code="9">ExL</subfield>
   </datafield>
   <datafield tag="035" ind1=" " ind2=" ">
-    <subfield code="9">NYMX90-B10882</subfield>
+    <subfield code="9">NYMX91-B13340</subfield>
   </datafield>
   <datafield tag="040" ind1=" " ind2=" ">
-    <subfield code="a">RPB</subfield>
-    <subfield code="c">RPB</subfield>
+    <subfield code="a">NNMoMA</subfield>
+    <subfield code="c">NNMoMA</subfield>
   </datafield>
   <datafield tag="043" ind1=" " ind2=" ">
     <subfield code="a">n-us---</subfield>
   </datafield>
-  <datafield tag="045" ind1=" " ind2=" ">
-    <subfield code="a">x3x4</subfield>
-  </datafield>
-  <datafield tag="050" ind1=" " ind2="4">
-    <subfield code="a">PS3525.I5454</subfield>
-    <subfield code="b">R4 1947</subfield>
-  </datafield>
   <datafield tag="090" ind1=" " ind2=" ">
-    <subfield code="a">1 M425</subfield>
-    <subfield code="i">07/05/90 C  3:</subfield>
+    <subfield code="a">L6242 J66r</subfield>
+    <subfield code="i">12/04/91 C</subfield>
   </datafield>
   <datafield tag="100" ind1="1" ind2=" ">
-    <subfield code="a">Miller, Henry,</subfield>
-    <subfield code="d">1891-1980</subfield>
-    <subfield code="0">http://id.loc.gov/authorities/names/n79069799</subfield>
-    <subfield code="1">http://viaf.org/viaf/59086729</subfield>
+    <subfield code="a">Jones, Michael</subfield>
+    <subfield code="0">http://id.loc.gov/authorities/names/n78033581</subfield>
+    <subfield code="1">http://viaf.org/viaf/304975969</subfield>
   </datafield>
   <datafield tag="245" ind1="1" ind2="0">
     <subfield code="a">Remember to remember /</subfield>
-    <subfield code="c">Henry Miller.</subfield>
+    <subfield code="c">text = Michael Jones ; images = Michael Loderstedt.</subfield>
+  </datafield>
+  <datafield tag="246" ind1="3" ind2="1">
+    <subfield code="a">Michael Jones</subfield>
+  </datafield>
+  <datafield tag="246" ind1="3" ind2="1">
+    <subfield code="a">Michael Loderstedt</subfield>
   </datafield>
   <datafield tag="260" ind1=" " ind2=" ">
-    <subfield code="a">New York :</subfield>
-    <subfield code="b">New Directions,</subfield>
-    <subfield code="c">1947.</subfield>
+    <subfield code="a">[S.l. :</subfield>
+    <subfield code="b">s.n.],</subfield>
+    <subfield code="c">c1991.</subfield>
   </datafield>
   <datafield tag="300" ind1=" " ind2=" ">
-    <subfield code="a">xxxvii, 427 p., [8] leaves of plates :</subfield>
-    <subfield code="b">ill. ;</subfield>
-    <subfield code="c">22 cm.</subfield>
+    <subfield code="a">1 v. (unpaged) :</subfield>
+    <subfield code="b">col. ill. ;</subfield>
+    <subfield code="c">28 cm.</subfield>
   </datafield>
   <datafield tag="336" ind1=" " ind2=" ">
     <subfield code="a">text</subfield>
@@ -67,66 +65,47 @@
     <subfield code="b">nc</subfield>
     <subfield code="2">rdacarrier</subfield>
   </datafield>
-  <datafield tag="500" ind1=" " ind2=" ">
-    <subfield code="a">"A New Directions book."</subfield>
+  <datafield tag="510" ind1="3" ind2=" ">
+    <subfield code="a">Printed Matter catalog.</subfield>
   </datafield>
-  <datafield tag="500" ind1=" " ind2=" ">
-    <subfield code="a">Published as v. 2 of The air-conditioned nightmare.</subfield>
+  <datafield tag="655" ind1=" " ind2="7">
+    <subfield code="a">Artists' books</subfield>
+    <subfield code="y">1991.</subfield>
+    <subfield code="2">aat</subfield>
   </datafield>
-  <datafield tag="651" ind1=" " ind2="0">
-    <subfield code="a">United States</subfield>
-    <subfield code="x">Description and travel.</subfield>
-    <subfield code="0">http://id.loc.gov/authorities/subjects/sh85139993</subfield>
-  </datafield>
-  <datafield tag="651" ind1=" " ind2="0">
-    <subfield code="a">United States</subfield>
-    <subfield code="x">Civilization</subfield>
-    <subfield code="y">1918-1945.</subfield>
-    <subfield code="0">http://id.loc.gov/authorities/subjects/sh85139943</subfield>
-  </datafield>
-  <datafield tag="651" ind1=" " ind2="0">
-    <subfield code="a">United States</subfield>
-    <subfield code="x">Civilization</subfield>
-    <subfield code="y">1945-</subfield>
-    <subfield code="0">http://id.loc.gov/authorities/subjects/sh85139945</subfield>
-  </datafield>
-  <datafield tag="852" ind1=" " ind2=" ">
-    <subfield code="a">NNMoMA</subfield>
-    <subfield code="x">MO20080304 rb</subfield>
+  <datafield tag="700" ind1="1" ind2=" ">
+    <subfield code="a">Loderstedt, Michael.</subfield>
   </datafield>
   <datafield tag="902" ind1=" " ind2=" ">
     <subfield code="a">200722</subfield>
-    <subfield code="d">081120</subfield>
+    <subfield code="d">081119</subfield>
   </datafield>
   <datafield tag="902" ind1=" " ind2=" ">
-    <subfield code="d">081205</subfield>
+    <subfield code="d">081206</subfield>
   </datafield>
   <datafield tag="910" ind1=" " ind2=" ">
-    <subfield code="a">.b5695879</subfield>
+    <subfield code="a">.b5313806</subfield>
   </datafield>
   <datafield tag="935" ind1=" " ind2=" ">
-    <subfield code="a">49759 (NNMoMA)</subfield>
+    <subfield code="a">77102 (NNMoMA)</subfield>
   </datafield>
   <datafield tag="945" ind1=" " ind2=" ">
-    <subfield code="a">PS3525.I5454</subfield>
-    <subfield code="a">R4 1947</subfield>
+    <subfield code="a">L6242 J66r</subfield>
     <subfield code="g">0</subfield>
-    <subfield code="i">300056310</subfield>
     <subfield code="j">0</subfield>
-    <subfield code="l">mqb</subfield>
-    <subfield code="n">(1 M425)</subfield>
+    <subfield code="l">mma</subfield>
     <subfield code="o">-</subfield>
     <subfield code="p">$0.00</subfield>
     <subfield code="q">-</subfield>
     <subfield code="r">-</subfield>
     <subfield code="s">-</subfield>
-    <subfield code="t">0</subfield>
-    <subfield code="u">2</subfield>
+    <subfield code="t">2</subfield>
+    <subfield code="u">0</subfield>
     <subfield code="v">0</subfield>
     <subfield code="w">0</subfield>
     <subfield code="x">0</subfield>
-    <subfield code="y">.i14486222</subfield>
-    <subfield code="z">081205</subfield>
+    <subfield code="y">.i14767302</subfield>
+    <subfield code="z">081206</subfield>
   </datafield>
   <datafield tag="948" ind1=" " ind2=" ">
     <subfield code="a">RDA ENRICHED</subfield>
@@ -139,47 +118,46 @@
   </datafield>
   <datafield tag="950" ind1=" " ind2=" ">
     <subfield code="3">MoMA:</subfield>
-    <subfield code="l">1</subfield>
-  </datafield>
-  <datafield tag="952" ind1=" " ind2=" ">
-    <subfield code="a">NNMoMA</subfield>
-    <subfield code="x">MO20080304 rb</subfield>
+    <subfield code="l">AB</subfield>
+    <subfield code="u">AB per CP</subfield>
+    <subfield code="i">12/04/91 C</subfield>
   </datafield>
   <datafield tag="996" ind1=" " ind2=" ">
     <subfield code="b">1</subfield>
     <subfield code="c">081119</subfield>
     <subfield code="d">m</subfield>
-    <subfield code="e">a</subfield>
+    <subfield code="e">1</subfield>
     <subfield code="f">-</subfield>
     <subfield code="g">0</subfield>
-    <subfield code="l">mq</subfield>
+    <subfield code="l">mm</subfield>
   </datafield>
   <datafield tag="998" ind1=" " ind2=" ">
     <subfield code="3">MoMA:</subfield>
-    <subfield code="a">07/05/90</subfield>
+    <subfield code="a">12/04/91</subfield>
     <subfield code="t">c</subfield>
     <subfield code="s">9114</subfield>
     <subfield code="n">NNMoMA</subfield>
-    <subfield code="w">RIBG82B10946</subfield>
-    <subfield code="d">07/05/90</subfield>
-    <subfield code="b">DLN</subfield>
+    <subfield code="w">NYMX91B13340</subfield>
+    <subfield code="d">12/04/91</subfield>
+    <subfield code="c">DAS</subfield>
+    <subfield code="b">CV</subfield>
     <subfield code="l">NYMX</subfield>
   </datafield>
   <datafield tag="AVA" ind1=" " ind2=" ">
-    <subfield code="0">991005038729707141</subfield>
-    <subfield code="8">22105992710007141</subfield>
+    <subfield code="0">991003111139707141</subfield>
+    <subfield code="8">2299812250007141</subfield>
     <subfield code="a">01NYA_INST</subfield>
-    <subfield code="b">MoMAQNS</subfield>
-    <subfield code="c">MoMA Offsite Stacks</subfield>
-    <subfield code="d">PS3525.I5454 R4 1947</subfield>
+    <subfield code="b">MoMA</subfield>
+    <subfield code="c">MoMA Manhattan Artists' Books</subfield>
+    <subfield code="d">L6242 J66r</subfield>
     <subfield code="e">available</subfield>
     <subfield code="f">1</subfield>
     <subfield code="g">0</subfield>
     <subfield code="i">moma</subfield>
-    <subfield code="j">mqb</subfield>
-    <subfield code="k">0</subfield>
+    <subfield code="j">mma</subfield>
+    <subfield code="k">1</subfield>
     <subfield code="p">1</subfield>
-    <subfield code="q">MoMA QNS Library Offsite Storage</subfield>
+    <subfield code="q">Museum of Modern Art Library</subfield>
   </datafield>
 <datafield tag="999" ind1=" " ind2=" "><subfield code="a">K7YCDUZC</subfield><subfield code="b">jones / remember to remember</subfield><subfield code="c">title-author</subfield><subfield code="d">nyarc</subfield></datafield></record>
 </collection>

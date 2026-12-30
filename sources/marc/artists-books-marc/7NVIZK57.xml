@@ -1,127 +1,197 @@
 <?xml version='1.0' encoding='utf-8'?>
 <collection xmlns="http://www.loc.gov/MARC21/slim"><record>
-  <leader>01503cam a2200421I  4500</leader>
-  <controlfield tag="001">990051132920203941</controlfield>
-  <controlfield tag="005">20020606095253.2</controlfield>
-  <controlfield tag="008">720128s1969    sp            000 0 spa d</controlfield>
+  <leader>01807nam a2200493ua 4500</leader>
+  <controlfield tag="001">991005819449707141</controlfield>
+  <controlfield tag="005">20230215121219.0</controlfield>
+  <controlfield tag="008">880823s1973    uy a          000 0 spa d</controlfield>
   <datafield tag="035" ind1=" " ind2=" ">
-    <subfield code="a">(OCoLC)230317</subfield>
-    <subfield code="z">(OCoLC)995613856</subfield>
-    <subfield code="z">(OCoLC)1270814639</subfield>
-    <subfield code="z">(OCoLC)1271133241</subfield>
+    <subfield code="a">(nynyarc)b5855822-01nya_inst</subfield>
+  </datafield>
+  <datafield tag="035" ind1=" " ind2=" ">
+    <subfield code="a">(OCoLC)44816074</subfield>
+    <subfield code="9">ExL</subfield>
+  </datafield>
+  <datafield tag="035" ind1=" " ind2=" ">
+    <subfield code="9">NYMX88-B4273</subfield>
   </datafield>
   <datafield tag="040" ind1=" " ind2=" ">
-    <subfield code="a">TOL</subfield>
-    <subfield code="c">TOL</subfield>
-    <subfield code="d">HLS</subfield>
+    <subfield code="a">NNMoMA</subfield>
+    <subfield code="c">NNMoMA</subfield>
   </datafield>
   <datafield tag="043" ind1=" " ind2=" ">
-    <subfield code="a">nwcu---</subfield>
-  </datafield>
-  <datafield tag="050" ind1=" " ind2="4">
-    <subfield code="a">PQ7389.G84</subfield>
-    <subfield code="b">G7 1969</subfield>
+    <subfield code="a">s-uy---</subfield>
   </datafield>
   <datafield tag="090" ind1=" " ind2=" ">
-    <subfield code="a">PQ7389.G84</subfield>
-    <subfield code="b">G7 1969</subfield>
+    <subfield code="a">G6639 A12g</subfield>
+    <subfield code="i">08/23/88 C</subfield>
   </datafield>
   <datafield tag="100" ind1="1" ind2=" ">
-    <subfield code="a">Guillén, Nicolás,</subfield>
-    <subfield code="d">1902-1989</subfield>
+    <subfield code="a">Gonzalez, Haroldo.</subfield>
   </datafield>
   <datafield tag="245" ind1="1" ind2="3">
     <subfield code="a">El gran zoo /</subfield>
-    <subfield code="c">Ilustraciones de Francesc Todó.</subfield>
-  </datafield>
-  <datafield tag="250" ind1=" " ind2=" ">
-    <subfield code="a">1. ed. española.</subfield>
+    <subfield code="c">Haroldo Gonzalez.</subfield>
   </datafield>
   <datafield tag="260" ind1=" " ind2=" ">
-    <subfield code="a">Madrid :</subfield>
-    <subfield code="b">Editorial Ciencia Nueva,</subfield>
-    <subfield code="c">1969.</subfield>
+    <subfield code="a">Montevideo, Uruguay :</subfield>
+    <subfield code="b">H. Gonzalez,</subfield>
+    <subfield code="c">[1973?]</subfield>
   </datafield>
   <datafield tag="300" ind1=" " ind2=" ">
-    <subfield code="a">71 p.</subfield>
-    <subfield code="b">illus.</subfield>
-    <subfield code="c">21 cm.</subfield>
+    <subfield code="a">[6] leaves :</subfield>
+    <subfield code="b">ill. ;</subfield>
+    <subfield code="c">11 x 15 cm.</subfield>
   </datafield>
-  <datafield tag="490" ind1="0" ind2=" ">
-    <subfield code="a">Bardo, serie especial, 5</subfield>
+  <datafield tag="336" ind1=" " ind2=" ">
+    <subfield code="a">text</subfield>
+    <subfield code="b">txt</subfield>
+    <subfield code="2">rdacontent</subfield>
   </datafield>
-  <datafield tag="500" ind1=" " ind2=" ">
-    <subfield code="a">Poems.</subfield>
+  <datafield tag="337" ind1=" " ind2=" ">
+    <subfield code="a">unmediated</subfield>
+    <subfield code="b">n</subfield>
+    <subfield code="2">rdamedia</subfield>
   </datafield>
-  <datafield tag="600" ind1="1" ind2="0">
-    <subfield code="a">Guillén, Nicolás,</subfield>
-    <subfield code="d">1902-1989</subfield>
-    <subfield code="v">Translations into English.</subfield>
+  <datafield tag="338" ind1=" " ind2=" ">
+    <subfield code="a">volume</subfield>
+    <subfield code="b">nc</subfield>
+    <subfield code="2">rdacarrier</subfield>
   </datafield>
-  <datafield tag="600" ind1="1" ind2="7">
-    <subfield code="a">Guillén, Nicolás,</subfield>
-    <subfield code="d">1902-1989</subfield>
-    <subfield code="2">fast</subfield>
-    <subfield code="0">(OCoLC)fst01433434</subfield>
-  </datafield>
-  <datafield tag="650" ind1=" " ind2="0">
-    <subfield code="a">Cuban poetry</subfield>
-  </datafield>
-  <datafield tag="650" ind1=" " ind2="0">
-    <subfield code="a">Oral interpretation of poetry</subfield>
-  </datafield>
-  <datafield tag="650" ind1=" " ind2="0">
-    <subfield code="a">Revolutionary poetry, Cuban</subfield>
-  </datafield>
-  <datafield tag="650" ind1=" " ind2="0">
-    <subfield code="a">Spanish poetry</subfield>
-    <subfield code="z">Cuba.</subfield>
+  <datafield tag="583" ind1=" " ind2=" ">
+    <subfield code="3">MoMA:</subfield>
+    <subfield code="a">Housed</subfield>
+    <subfield code="c">20210415</subfield>
+    <subfield code="i">Placed in four-flap enclosure</subfield>
+    <subfield code="2">local</subfield>
+    <subfield code="5">NNMoMA</subfield>
   </datafield>
   <datafield tag="655" ind1=" " ind2="7">
-    <subfield code="a">Translations</subfield>
-    <subfield code="2">fast</subfield>
-    <subfield code="0">(OCoLC)fst01423791</subfield>
+    <subfield code="a">Artists' books</subfield>
+    <subfield code="y">1973.</subfield>
+    <subfield code="2">aat</subfield>
   </datafield>
-  <datafield tag="655" ind1=" " ind2="7">
-    <subfield code="a">Poetry</subfield>
-    <subfield code="2">fast</subfield>
-    <subfield code="0">(OCoLC)fst01423828</subfield>
+  <datafield tag="752" ind1=" " ind2=" ">
+    <subfield code="a">South America.</subfield>
   </datafield>
-  <datafield tag="655" ind1=" " ind2="7">
-    <subfield code="a">Poetry</subfield>
-    <subfield code="2">lcgft</subfield>
+  <datafield tag="752" ind1=" " ind2=" ">
+    <subfield code="a">Uruguay</subfield>
+    <subfield code="d">Montevideo.</subfield>
   </datafield>
-  <datafield tag="900" ind1=" " ind2=" ">
-    <subfield code="a">005113292</subfield>
+  <datafield tag="852" ind1=" " ind2=" ">
+    <subfield code="a">NNMoMA</subfield>
+    <subfield code="x">ABGEO2012</subfield>
   </datafield>
-  <datafield tag="901" ind1="0" ind2=" ">
-    <subfield code="a">AZK5262</subfield>
+  <datafield tag="852" ind1=" " ind2=" ">
+    <subfield code="a">NNMoMA</subfield>
+    <subfield code="x">MO20120320 kl</subfield>
   </datafield>
-  <datafield tag="903" ind1=" " ind2=" ">
-    <subfield code="a">MHAZK52620HU</subfield>
+  <datafield tag="852" ind1=" " ind2=" ">
+    <subfield code="a">NNMoMA</subfield>
+    <subfield code="x">PRES2021ame</subfield>
   </datafield>
-  <datafield tag="905" ind1=" " ind2=" ">
-    <subfield code="a">PQ^7389</subfield>
+  <datafield tag="902" ind1=" " ind2=" ">
+    <subfield code="a">210415</subfield>
+    <subfield code="d">081121</subfield>
+  </datafield>
+  <datafield tag="902" ind1=" " ind2=" ">
+    <subfield code="d">081205</subfield>
+  </datafield>
+  <datafield tag="910" ind1=" " ind2=" ">
+    <subfield code="a">.b5855822</subfield>
+  </datafield>
+  <datafield tag="935" ind1=" " ind2=" ">
+    <subfield code="a">32178 (NNMoMA)</subfield>
+  </datafield>
+  <datafield tag="945" ind1=" " ind2=" ">
+    <subfield code="a">G6639 A12g</subfield>
+    <subfield code="g">0</subfield>
+    <subfield code="i">300335712</subfield>
+    <subfield code="j">0</subfield>
+    <subfield code="l">mma</subfield>
+    <subfield code="o">4</subfield>
+    <subfield code="p">$0.00</subfield>
+    <subfield code="q">-</subfield>
+    <subfield code="r">-</subfield>
+    <subfield code="s">-</subfield>
+    <subfield code="t">2</subfield>
+    <subfield code="u">0</subfield>
+    <subfield code="v">0</subfield>
+    <subfield code="w">0</subfield>
+    <subfield code="x">0</subfield>
+    <subfield code="y">.i14300801</subfield>
+    <subfield code="z">081205</subfield>
   </datafield>
   <datafield tag="948" ind1=" " ind2=" ">
-    <subfield code="a">ORC2809ASWID2Box01914</subfield>
-    <subfield code="b">19941229</subfield>
-    <subfield code="c">19941230</subfield>
+    <subfield code="a">RDA ENRICHED</subfield>
   </datafield>
-  <datafield tag="991" ind1=" " ind2=" ">
-    <subfield code="b">2022-01-17</subfield>
-    <subfield code="c">WorldCat record variable field(s) change: 655</subfield>
+  <datafield tag="948" ind1=" " ind2=" ">
+    <subfield code="a">LTI 11/14/2008</subfield>
   </datafield>
-  <datafield tag="991" ind1=" " ind2=" ">
-    <subfield code="b">2022-06-21</subfield>
-    <subfield code="c">WorldCat record encoding level change</subfield>
+  <datafield tag="948" ind1=" " ind2=" ">
+    <subfield code="a">MARS</subfield>
   </datafield>
-  <datafield tag="991" ind1=" " ind2=" ">
-    <subfield code="b">2025-07-09</subfield>
-    <subfield code="c">WorldCat record variable field(s) change: 019</subfield>
+  <datafield tag="950" ind1=" " ind2=" ">
+    <subfield code="3">MoMA:</subfield>
+    <subfield code="l">AB</subfield>
+    <subfield code="u">AB per CP</subfield>
+    <subfield code="i">08/23/88 C</subfield>
+  </datafield>
+  <datafield tag="952" ind1=" " ind2=" ">
+    <subfield code="a">NNMoMA</subfield>
+    <subfield code="x">ABGEO2012</subfield>
+  </datafield>
+  <datafield tag="952" ind1=" " ind2=" ">
+    <subfield code="a">NNMoMA</subfield>
+    <subfield code="x">MO20120320 kl</subfield>
+  </datafield>
+  <datafield tag="952" ind1=" " ind2=" ">
+    <subfield code="a">NNMoMA</subfield>
+    <subfield code="x">PRES2021ame</subfield>
+  </datafield>
+  <datafield tag="983" ind1=" " ind2=" ">
+    <subfield code="3">MoMA:</subfield>
+    <subfield code="a">Housed</subfield>
+    <subfield code="c">20210415</subfield>
+    <subfield code="i">Placed in four-flap enclosure</subfield>
+    <subfield code="2">local</subfield>
+    <subfield code="5">NNMoMA</subfield>
+  </datafield>
+  <datafield tag="996" ind1=" " ind2=" ">
+    <subfield code="b">1</subfield>
+    <subfield code="c">081119</subfield>
+    <subfield code="d">m</subfield>
+    <subfield code="e">1</subfield>
+    <subfield code="f">-</subfield>
+    <subfield code="g">3</subfield>
+    <subfield code="l">mm</subfield>
   </datafield>
   <datafield tag="998" ind1=" " ind2=" ">
-    <subfield code="a">NO-OVERLAY</subfield>
+    <subfield code="3">MoMA:</subfield>
+    <subfield code="a">08/23/88</subfield>
+    <subfield code="t">c</subfield>
+    <subfield code="s">9114</subfield>
+    <subfield code="n">NNMoMA</subfield>
+    <subfield code="w">NYMX88B4273</subfield>
+    <subfield code="d">08/23/88</subfield>
+    <subfield code="c">DAS</subfield>
+    <subfield code="b">DJW</subfield>
+    <subfield code="l">NYMX</subfield>
   </datafield>
-<datafield tag="999" ind1=" " ind2=" "><subfield code="a">7NVIZK57</subfield><subfield code="b">gonzalez / el gran zoo</subfield><subfield code="c">title-author</subfield><subfield code="d">harvard</subfield></datafield></record>
+  <datafield tag="AVA" ind1=" " ind2=" ">
+    <subfield code="0">991005819449707141</subfield>
+    <subfield code="8">2286521610007141</subfield>
+    <subfield code="a">01NYA_INST</subfield>
+    <subfield code="b">MoMA</subfield>
+    <subfield code="c">MoMA Manhattan Artists' Books</subfield>
+    <subfield code="d">G6639 A12g</subfield>
+    <subfield code="e">available</subfield>
+    <subfield code="f">1</subfield>
+    <subfield code="g">0</subfield>
+    <subfield code="i">moma</subfield>
+    <subfield code="j">mma</subfield>
+    <subfield code="k">1</subfield>
+    <subfield code="p">1</subfield>
+    <subfield code="q">Museum of Modern Art Library</subfield>
+  </datafield>
+<datafield tag="999" ind1=" " ind2=" "><subfield code="a">7NVIZK57</subfield><subfield code="b">gonzalez / el gran zoo</subfield><subfield code="c">title-author</subfield><subfield code="d">nyarc</subfield></datafield></record>
 </collection>

@@ -1,65 +1,52 @@
 <?xml version='1.0' encoding='utf-8'?>
 <collection xmlns="http://www.loc.gov/MARC21/slim"><record>
-  <leader>02546cam a2200517Ii 4500</leader>
-  <controlfield tag="001">9933794306701551</controlfield>
-  <controlfield tag="005">20231211181205.0</controlfield>
-  <controlfield tag="008">170925t20172017fr a          000 0 eng d</controlfield>
+  <leader>01993nam a2200481 a 4500</leader>
+  <controlfield tag="001">991003117869707141</controlfield>
+  <controlfield tag="005">20230215113803.0</controlfield>
+  <controlfield tag="008">911217s1990    nyua          000 0 eng d</controlfield>
   <datafield tag="035" ind1=" " ind2=" ">
-    <subfield code="a">(OCoLC)1004670460</subfield>
+    <subfield code="a">(nynyarc)b5314896-01nya_inst</subfield>
   </datafield>
   <datafield tag="035" ind1=" " ind2=" ">
-    <subfield code="a">(OCoLC)on1004670460</subfield>
+    <subfield code="a">(OCoLC)45074628</subfield>
+    <subfield code="9">ExL</subfield>
   </datafield>
   <datafield tag="035" ind1=" " ind2=" ">
-    <subfield code="9">2019-B184</subfield>
+    <subfield code="9">NYMX91-B14063</subfield>
   </datafield>
   <datafield tag="040" ind1=" " ind2=" ">
-    <subfield code="a">AQ#</subfield>
-    <subfield code="b">eng</subfield>
-    <subfield code="e">rda</subfield>
-    <subfield code="c">AQ#</subfield>
-    <subfield code="d">OCLCO</subfield>
-    <subfield code="d">MMX</subfield>
-    <subfield code="d">OCLCF</subfield>
-    <subfield code="d">OCL</subfield>
-    <subfield code="d">JPG</subfield>
+    <subfield code="a">NNMoMA</subfield>
+    <subfield code="c">NNMoMA</subfield>
   </datafield>
-  <datafield tag="049" ind1=" " ind2=" ">
-    <subfield code="a">JPGA</subfield>
+  <datafield tag="043" ind1=" " ind2=" ">
+    <subfield code="a">n-us---</subfield>
   </datafield>
-  <datafield tag="050" ind1=" " ind2="4">
-    <subfield code="a">Z232.O58</subfield>
-    <subfield code="b">A1 2017a</subfield>
+  <datafield tag="090" ind1=" " ind2=" ">
+    <subfield code="a">C67284 A12i</subfield>
+    <subfield code="i">12/17/91 C</subfield>
   </datafield>
   <datafield tag="100" ind1="1" ind2=" ">
-    <subfield code="a">Jaeger, Elizabeth,</subfield>
-    <subfield code="d">1988-</subfield>
+    <subfield code="a">Corder, Amy.</subfield>
+    <subfield code="0">http://id.loc.gov/authorities/names/no00078128</subfield>
+    <subfield code="1">http://viaf.org/viaf/56161833</subfield>
   </datafield>
   <datafield tag="245" ind1="1" ind2="0">
-    <subfield code="a">IN CASE OF FIRE /</subfield>
-    <subfield code="c">Elizabeth Jaeger.</subfield>
+    <subfield code="a">In case of fire /</subfield>
+    <subfield code="c">[Amy Corder ; text edited by Susan Cohen].</subfield>
   </datafield>
-  <datafield tag="264" ind1=" " ind2="1">
-    <subfield code="a">Paris, France :</subfield>
-    <subfield code="b">Onestar Press,</subfield>
-    <subfield code="c">[2017]</subfield>
-  </datafield>
-  <datafield tag="264" ind1=" " ind2="4">
-    <subfield code="c">©2017</subfield>
+  <datafield tag="260" ind1=" " ind2=" ">
+    <subfield code="a">[Rochester, N.Y. :</subfield>
+    <subfield code="b">Visual Studies Workshop],</subfield>
+    <subfield code="c">1990.</subfield>
   </datafield>
   <datafield tag="300" ind1=" " ind2=" ">
-    <subfield code="a">150 pages :</subfield>
-    <subfield code="b">illustrations ;</subfield>
-    <subfield code="c">23 cm</subfield>
+    <subfield code="a">1 v. (unpaged) :</subfield>
+    <subfield code="b">ill. ;</subfield>
+    <subfield code="c">13 cm.</subfield>
   </datafield>
   <datafield tag="336" ind1=" " ind2=" ">
     <subfield code="a">text</subfield>
     <subfield code="b">txt</subfield>
-    <subfield code="2">rdacontent</subfield>
-  </datafield>
-  <datafield tag="336" ind1=" " ind2=" ">
-    <subfield code="a">still image</subfield>
-    <subfield code="b">sti</subfield>
     <subfield code="2">rdacontent</subfield>
   </datafield>
   <datafield tag="337" ind1=" " ind2=" ">
@@ -72,108 +59,132 @@
     <subfield code="b">nc</subfield>
     <subfield code="2">rdacarrier</subfield>
   </datafield>
-  <datafield tag="500" ind1=" " ind2=" ">
-    <subfield code="a">"For her first onestar press project Elizabeth Jaeger has compiled a list of objects, mostly mundane and small in size, that she keeps as her personal source of inspiration; from a 'Childhood soap dish' to 'Petals from dead bouquet', compiling a very personal self portrait of the artist. The immediacy of the artist's book title 'IN CASE OF FIRE' perfectly highlights the selected objects of her collection as both 'souvenir' and 'tool' for the development of her artistic vocabulary. Elizabeth Jaeger herself can truly be found in this humble and emotional book for which the artist photographed and designed the layout as well," --Publisher's website (viewed on September 25, 2017).</subfield>
-  </datafield>
-  <datafield tag="500" ind1=" " ind2=" ">
-    <subfield code="a">Cover title.</subfield>
-  </datafield>
-  <datafield tag="500" ind1=" " ind2=" ">
-    <subfield code="a">All illustrations.</subfield>
-  </datafield>
-  <datafield tag="590" ind1=" " ind2=" ">
-    <subfield code="3">copy 1</subfield>
-    <subfield code="a">Library's copy numbered 08 of 250.</subfield>
-  </datafield>
-  <datafield tag="650" ind1=" " ind2="0">
-    <subfield code="a">Artists' books.</subfield>
-  </datafield>
-  <datafield tag="650" ind1=" " ind2="0">
-    <subfield code="a">Photography, Artistic.</subfield>
-  </datafield>
-  <datafield tag="650" ind1=" " ind2="0">
-    <subfield code="a">Artists as collectors</subfield>
-    <subfield code="v">Pictorial works.</subfield>
-  </datafield>
-  <datafield tag="650" ind1=" " ind2="7">
-    <subfield code="a">Artists as collectors.</subfield>
-    <subfield code="2">fast</subfield>
-    <subfield code="0">(OCoLC)fst01930687</subfield>
-  </datafield>
-  <datafield tag="650" ind1=" " ind2="7">
-    <subfield code="a">Artists' books.</subfield>
-    <subfield code="2">fast</subfield>
-    <subfield code="0">(OCoLC)fst00817660</subfield>
-  </datafield>
-  <datafield tag="650" ind1=" " ind2="7">
-    <subfield code="a">Photography, Artistic.</subfield>
-    <subfield code="2">fast</subfield>
-    <subfield code="0">(OCoLC)fst01061964</subfield>
-  </datafield>
-  <datafield tag="655" ind1=" " ind2="7">
-    <subfield code="a">Pictorial works.</subfield>
-    <subfield code="2">fast</subfield>
-    <subfield code="0">(OCoLC)fst01423874</subfield>
+  <datafield tag="510" ind1="4" ind2=" ">
+    <subfield code="a">Umbrella,</subfield>
+    <subfield code="c">vol. 14, no. 2, Dec. 1991, p. 56.</subfield>
   </datafield>
   <datafield tag="655" ind1=" " ind2="7">
     <subfield code="a">Artists' books</subfield>
-    <subfield code="y">2017.</subfield>
+    <subfield code="y">1990.</subfield>
     <subfield code="2">aat</subfield>
   </datafield>
-  <datafield tag="655" ind1=" " ind2="7">
-    <subfield code="a">Artists' books (books)</subfield>
-    <subfield code="z">France</subfield>
-    <subfield code="y">21st century.</subfield>
-    <subfield code="2">aat</subfield>
-  </datafield>
-  <datafield tag="655" ind1=" " ind2="7">
-    <subfield code="a">Photobooks</subfield>
-    <subfield code="z">France</subfield>
-    <subfield code="y">21st century.</subfield>
-    <subfield code="2">aat</subfield>
+  <datafield tag="700" ind1="1" ind2=" ">
+    <subfield code="a">Cohen, Susan.</subfield>
+    <subfield code="0">http://id.loc.gov/authorities/names/n00084325</subfield>
+    <subfield code="1">http://viaf.org/viaf/304974495</subfield>
   </datafield>
   <datafield tag="710" ind1="2" ind2=" ">
-    <subfield code="a">Onestar Press,</subfield>
-    <subfield code="e">issuing body.</subfield>
+    <subfield code="a">Visual Studies Workshop.</subfield>
+    <subfield code="0">http://id.loc.gov/authorities/names/n83192881</subfield>
+    <subfield code="1">http://viaf.org/viaf/147691095</subfield>
   </datafield>
   <datafield tag="752" ind1=" " ind2=" ">
-    <subfield code="a">Europe.</subfield>
+    <subfield code="a">North America.</subfield>
   </datafield>
   <datafield tag="752" ind1=" " ind2=" ">
-    <subfield code="a">France</subfield>
-    <subfield code="d">Paris.</subfield>
+    <subfield code="a">United States</subfield>
+    <subfield code="b">New York (State)</subfield>
+    <subfield code="c">Monroe County</subfield>
+    <subfield code="d">Rochester.</subfield>
   </datafield>
-  <datafield tag="921" ind1=" " ind2=" ">
-    <subfield code="d">sc</subfield>
-    <subfield code="e">20190307</subfield>
+  <datafield tag="852" ind1=" " ind2=" ">
+    <subfield code="a">NNMoMA</subfield>
+    <subfield code="x">ABGEO2011</subfield>
+  </datafield>
+  <datafield tag="852" ind1=" " ind2=" ">
+    <subfield code="a">NNMoMA</subfield>
+    <subfield code="x">MO20111116 rs</subfield>
+  </datafield>
+  <datafield tag="902" ind1=" " ind2=" ">
+    <subfield code="a">200722</subfield>
+    <subfield code="d">081119</subfield>
+  </datafield>
+  <datafield tag="902" ind1=" " ind2=" ">
+    <subfield code="d">081206</subfield>
+  </datafield>
+  <datafield tag="910" ind1=" " ind2=" ">
+    <subfield code="a">.b5314896</subfield>
   </datafield>
   <datafield tag="935" ind1=" " ind2=" ">
-    <subfield code="a">c</subfield>
+    <subfield code="a">77817 (NNMoMA)</subfield>
   </datafield>
-  <datafield tag="936" ind1=" " ind2=" ">
-    <subfield code="c">!cmn</subfield>
+  <datafield tag="945" ind1=" " ind2=" ">
+    <subfield code="a">C67284 A12i</subfield>
+    <subfield code="g">0</subfield>
+    <subfield code="j">0</subfield>
+    <subfield code="l">mma</subfield>
+    <subfield code="o">-</subfield>
+    <subfield code="p">$0.00</subfield>
+    <subfield code="q">-</subfield>
+    <subfield code="r">-</subfield>
+    <subfield code="s">-</subfield>
+    <subfield code="t">2</subfield>
+    <subfield code="u">0</subfield>
+    <subfield code="v">0</subfield>
+    <subfield code="w">0</subfield>
+    <subfield code="x">0</subfield>
+    <subfield code="y">.i14774471</subfield>
+    <subfield code="z">081206</subfield>
   </datafield>
-  <datafield tag="994" ind1=" " ind2=" ">
-    <subfield code="a">C0</subfield>
-    <subfield code="b">JPG</subfield>
+  <datafield tag="948" ind1=" " ind2=" ">
+    <subfield code="a">RDA ENRICHED</subfield>
+  </datafield>
+  <datafield tag="948" ind1=" " ind2=" ">
+    <subfield code="a">LTI 11/14/2008</subfield>
+  </datafield>
+  <datafield tag="948" ind1=" " ind2=" ">
+    <subfield code="a">MARS</subfield>
+  </datafield>
+  <datafield tag="950" ind1=" " ind2=" ">
+    <subfield code="3">MoMA:</subfield>
+    <subfield code="l">AB</subfield>
+    <subfield code="u">AB per CP</subfield>
+    <subfield code="i">12/17/91 C</subfield>
+  </datafield>
+  <datafield tag="952" ind1=" " ind2=" ">
+    <subfield code="a">NNMoMA</subfield>
+    <subfield code="x">ABGEO2011</subfield>
+  </datafield>
+  <datafield tag="952" ind1=" " ind2=" ">
+    <subfield code="a">NNMoMA</subfield>
+    <subfield code="x">MO20111116 rs</subfield>
   </datafield>
   <datafield tag="996" ind1=" " ind2=" ">
-    <subfield code="a">Little press collection (Getty Research Institute)</subfield>
+    <subfield code="b">1</subfield>
+    <subfield code="c">081119</subfield>
+    <subfield code="d">m</subfield>
+    <subfield code="e">1</subfield>
+    <subfield code="f">-</subfield>
+    <subfield code="g">0</subfield>
+    <subfield code="l">mm</subfield>
+  </datafield>
+  <datafield tag="998" ind1=" " ind2=" ">
+    <subfield code="3">MoMA:</subfield>
+    <subfield code="a">12/17/91</subfield>
+    <subfield code="t">c</subfield>
+    <subfield code="s">9114</subfield>
+    <subfield code="n">NNMoMA</subfield>
+    <subfield code="w">NYMX91B14063</subfield>
+    <subfield code="d">12/17/91</subfield>
+    <subfield code="c">DAS</subfield>
+    <subfield code="b">CV</subfield>
+    <subfield code="l">NYMX</subfield>
   </datafield>
   <datafield tag="AVA" ind1=" " ind2=" ">
-    <subfield code="0">9933794306701551</subfield>
-    <subfield code="8">22179514280001551</subfield>
-    <subfield code="a">01GRI_INST</subfield>
-    <subfield code="b">SC</subfield>
-    <subfield code="c">SPECIAL COLLECTIONS - CONTACT REFERENCE</subfield>
-    <subfield code="d">Z232.O58 A1 2017a</subfield>
+    <subfield code="0">991003117869707141</subfield>
+    <subfield code="8">2297504600007141</subfield>
+    <subfield code="a">01NYA_INST</subfield>
+    <subfield code="b">MoMA</subfield>
+    <subfield code="c">MoMA Manhattan Artists' Books</subfield>
+    <subfield code="d">C67284 A12i</subfield>
     <subfield code="e">available</subfield>
     <subfield code="f">1</subfield>
     <subfield code="g">0</subfield>
-    <subfield code="j">2LP</subfield>
-    <subfield code="k">0</subfield>
+    <subfield code="i">moma</subfield>
+    <subfield code="j">mma</subfield>
+    <subfield code="k">1</subfield>
     <subfield code="p">1</subfield>
-    <subfield code="q">GRI Special Collections</subfield>
+    <subfield code="q">Museum of Modern Art Library</subfield>
   </datafield>
-<datafield tag="999" ind1=" " ind2=" "><subfield code="a">IKJRRBV3</subfield><subfield code="b">corder / in case of fire</subfield><subfield code="c">title-author</subfield><subfield code="d">getty</subfield></datafield></record>
+<datafield tag="999" ind1=" " ind2=" "><subfield code="a">IKJRRBV3</subfield><subfield code="b">corder / in case of fire</subfield><subfield code="c">title-author</subfield><subfield code="d">nyarc</subfield></datafield></record>
 </collection>

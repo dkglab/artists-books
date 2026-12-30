@@ -1,91 +1,258 @@
 <?xml version='1.0' encoding='utf-8'?>
 <collection xmlns="http://www.loc.gov/MARC21/slim"><record>
-  <leader>01123nam a2200313I  4500</leader>
-  <controlfield tag="001">990063478890203941</controlfield>
-  <controlfield tag="005">20020606163548.3</controlfield>
-  <controlfield tag="008">750522s1924    xx            000 0 eng u</controlfield>
-  <datafield tag="010" ind1=" " ind2=" ">
-    <subfield code="a">^^^24023299^</subfield>
+  <leader>02501cam a2200577ua 4500</leader>
+  <controlfield tag="001">991002123169707141</controlfield>
+  <controlfield tag="005">20200618062127.0</controlfield>
+  <controlfield tag="008">821001s1980    ne a          000 0 eng d</controlfield>
+  <datafield tag="035" ind1=" " ind2=" ">
+    <subfield code="a">(nynyarc)b8165221-01nya_inst</subfield>
   </datafield>
   <datafield tag="035" ind1=" " ind2=" ">
-    <subfield code="a">(OCoLC)1352426</subfield>
-    <subfield code="z">(OCoLC)318935967</subfield>
-    <subfield code="z">(OCoLC)650534485</subfield>
-    <subfield code="z">(OCoLC)1544897447</subfield>
+    <subfield code="a">(OCoLC)81932940</subfield>
+    <subfield code="9">ExL</subfield>
+  </datafield>
+  <datafield tag="035" ind1=" " ind2=" ">
+    <subfield code="9">NYMX82-B1897</subfield>
+  </datafield>
+  <datafield tag="035" ind1=" " ind2=" ">
+    <subfield code="a">(CStRLIN)NYBA02-B570</subfield>
   </datafield>
   <datafield tag="040" ind1=" " ind2=" ">
-    <subfield code="c">DZM</subfield>
-    <subfield code="d">HLS</subfield>
+    <subfield code="a">NNMoMA</subfield>
+    <subfield code="c">NNMoMA</subfield>
   </datafield>
   <datafield tag="043" ind1=" " ind2=" ">
+    <subfield code="a">e-ne---</subfield>
     <subfield code="a">f-ua---</subfield>
   </datafield>
-  <datafield tag="050" ind1="0" ind2=" ">
-    <subfield code="a">DT55</subfield>
-    <subfield code="b">.P6</subfield>
+  <datafield tag="090" ind1=" " ind2=" ">
+    <subfield code="i">10/06/82 C</subfield>
   </datafield>
-  <datafield tag="082" ind1=" " ind2=" ">
-    <subfield code="a">916.2</subfield>
+  <datafield tag="090" ind1=" " ind2=" ">
+    <subfield code="a">N200</subfield>
+    <subfield code="b">C789 Eg9</subfield>
+    <subfield code="i">04/18/02 C</subfield>
   </datafield>
   <datafield tag="100" ind1="1" ind2=" ">
-    <subfield code="a">Powers, H. H.</subfield>
-    <subfield code="q">(Harry Huntington),</subfield>
-    <subfield code="d">1859-1936.</subfield>
+    <subfield code="a">Cornelissen, Johan.</subfield>
+    <subfield code="0">http://id.loc.gov/authorities/names/n87112847</subfield>
+    <subfield code="1">http://viaf.org/viaf/58124540</subfield>
   </datafield>
-  <datafield tag="245" ind1="0" ind2="0">
-    <subfield code="a">... Egypt,</subfield>
-    <subfield code="c">by H. H. Powers ...</subfield>
+  <datafield tag="245" ind1="1" ind2="0">
+    <subfield code="a">Egypt /</subfield>
+    <subfield code="c">Johan Cornelissen.</subfield>
   </datafield>
   <datafield tag="260" ind1=" " ind2=" ">
-    <subfield code="a">New York,</subfield>
-    <subfield code="b">The Macmillan company,</subfield>
-    <subfield code="c">1924.</subfield>
+    <subfield code="a">Amsterdam :</subfield>
+    <subfield code="b">Cres,</subfield>
+    <subfield code="c">c1980.</subfield>
   </datafield>
   <datafield tag="300" ind1=" " ind2=" ">
-    <subfield code="a">x p., 2 l., 327 p.</subfield>
-    <subfield code="b">incl. illus., plates. front.</subfield>
-    <subfield code="c">18 cm.</subfield>
+    <subfield code="a">[16] p. :</subfield>
+    <subfield code="b">chiefly ill. ;</subfield>
+    <subfield code="c">29 cm.</subfield>
   </datafield>
-  <datafield tag="490" ind1="0" ind2=" ">
-    <subfield code="a">University travel series</subfield>
+  <datafield tag="336" ind1=" " ind2=" ">
+    <subfield code="a">text</subfield>
+    <subfield code="b">txt</subfield>
+    <subfield code="2">rdacontent</subfield>
+  </datafield>
+  <datafield tag="337" ind1=" " ind2=" ">
+    <subfield code="a">unmediated</subfield>
+    <subfield code="b">n</subfield>
+    <subfield code="2">rdamedia</subfield>
+  </datafield>
+  <datafield tag="338" ind1=" " ind2=" ">
+    <subfield code="a">volume</subfield>
+    <subfield code="b">nc</subfield>
+    <subfield code="2">rdacarrier</subfield>
   </datafield>
   <datafield tag="500" ind1=" " ind2=" ">
-    <subfield code="a">Map on front lining paper.</subfield>
+    <subfield code="a">Cover title.</subfield>
+  </datafield>
+  <datafield tag="500" ind1=" " ind2=" ">
+    <subfield code="a">"First edition 300 copies."</subfield>
+  </datafield>
+  <datafield tag="500" ind1=" " ind2=" ">
+    <subfield code="a">Hand sewn binding.</subfield>
+  </datafield>
+  <datafield tag="510" ind1="3" ind2=" ">
+    <subfield code="a">Moeglin-Delcroix, Anne.  Esthétique du livre d'artiste, 1960-1980</subfield>
+    <subfield code="c">1997.</subfield>
+  </datafield>
+  <datafield tag="650" ind1=" " ind2="0">
+    <subfield code="a">Artists' books</subfield>
+    <subfield code="z">Netherlands.</subfield>
+    <subfield code="0">http://id.loc.gov/authorities/subjects/sh85008302</subfield>
   </datafield>
   <datafield tag="651" ind1=" " ind2="0">
     <subfield code="a">Egypt</subfield>
-    <subfield code="x">Description and travel.</subfield>
+    <subfield code="v">Pictorial works.</subfield>
   </datafield>
-  <datafield tag="776" ind1="0" ind2="8">
-    <subfield code="i">Online version:</subfield>
-    <subfield code="a">Powers, H.H. (Harry Huntington), 1859-1936.</subfield>
-    <subfield code="t">... Egypt.</subfield>
-    <subfield code="d">New York, Macmillan Co., 1924</subfield>
-    <subfield code="w">(OCoLC)601979228</subfield>
+  <datafield tag="655" ind1=" " ind2="7">
+    <subfield code="a">Artists' books</subfield>
+    <subfield code="y">1980.</subfield>
+    <subfield code="2">aat</subfield>
   </datafield>
-  <datafield tag="900" ind1=" " ind2=" ">
-    <subfield code="a">006347889</subfield>
+  <datafield tag="752" ind1=" " ind2=" ">
+    <subfield code="a">Netherlands</subfield>
+    <subfield code="d">Amsterdam.</subfield>
   </datafield>
-  <datafield tag="901" ind1="1" ind2=" ">
-    <subfield code="a">BEZ7184</subfield>
+  <datafield tag="902" ind1=" " ind2=" ">
+    <subfield code="a">200723</subfield>
+    <subfield code="d">081129</subfield>
   </datafield>
-  <datafield tag="903" ind1=" " ind2=" ">
-    <subfield code="a">MHBEZ71841HU</subfield>
+  <datafield tag="902" ind1=" " ind2=" ">
+    <subfield code="d">081209</subfield>
   </datafield>
-  <datafield tag="905" ind1=" " ind2=" ">
-    <subfield code="a">DT^0055</subfield>
+  <datafield tag="902" ind1=" " ind2=" ">
+    <subfield code="d">081205</subfield>
+  </datafield>
+  <datafield tag="906" ind1=" " ind2=" ">
+    <subfield code="3">Brooklyn:</subfield>
+    <subfield code="a">2005 Updates</subfield>
+  </datafield>
+  <datafield tag="910" ind1=" " ind2=" ">
+    <subfield code="a">.b8165221</subfield>
+  </datafield>
+  <datafield tag="935" ind1=" " ind2=" ">
+    <subfield code="a">2198 (NNMoMA)</subfield>
+  </datafield>
+  <datafield tag="935" ind1=" " ind2=" ">
+    <subfield code="a">114993 (NBB)</subfield>
+  </datafield>
+  <datafield tag="945" ind1=" " ind2=" ">
+    <subfield code="a">N200</subfield>
+    <subfield code="a">C789 Eg9</subfield>
+    <subfield code="g">0</subfield>
+    <subfield code="j">0</subfield>
+    <subfield code="l">basa</subfield>
+    <subfield code="o">-</subfield>
+    <subfield code="p">$0.00</subfield>
+    <subfield code="q">-</subfield>
+    <subfield code="r">-</subfield>
+    <subfield code="s">-</subfield>
+    <subfield code="t">2</subfield>
+    <subfield code="u">0</subfield>
+    <subfield code="v">0</subfield>
+    <subfield code="w">0</subfield>
+    <subfield code="x">0</subfield>
+    <subfield code="y">.i17260012</subfield>
+    <subfield code="z">081209</subfield>
+  </datafield>
+  <datafield tag="945" ind1=" " ind2=" ">
+    <subfield code="a">C6741</subfield>
+    <subfield code="a">A12e</subfield>
+    <subfield code="g">0</subfield>
+    <subfield code="j">0</subfield>
+    <subfield code="l">mma</subfield>
+    <subfield code="o">-</subfield>
+    <subfield code="p">$0.00</subfield>
+    <subfield code="q">-</subfield>
+    <subfield code="r">-</subfield>
+    <subfield code="s">-</subfield>
+    <subfield code="t">2</subfield>
+    <subfield code="u">1</subfield>
+    <subfield code="v">0</subfield>
+    <subfield code="w">0</subfield>
+    <subfield code="x">0</subfield>
+    <subfield code="y">.i13959013</subfield>
+    <subfield code="z">081205</subfield>
   </datafield>
   <datafield tag="948" ind1=" " ind2=" ">
-    <subfield code="a">ORC2268ASWID2Box02902</subfield>
-    <subfield code="b">19960109</subfield>
-    <subfield code="c">19960110</subfield>
+    <subfield code="a">RDA ENRICHED</subfield>
   </datafield>
-  <datafield tag="991" ind1=" " ind2=" ">
-    <subfield code="b">2025-10-13</subfield>
-    <subfield code="c">WorldCat record variable field(s) change: 019</subfield>
+  <datafield tag="948" ind1=" " ind2=" ">
+    <subfield code="a">LTI 11/21/2008</subfield>
+  </datafield>
+  <datafield tag="948" ind1=" " ind2=" ">
+    <subfield code="a">MARS</subfield>
+  </datafield>
+  <datafield tag="950" ind1=" " ind2=" ">
+    <subfield code="3">MoMA:</subfield>
+    <subfield code="l">AB</subfield>
+    <subfield code="a">C6741</subfield>
+    <subfield code="b">A12e</subfield>
+    <subfield code="u">AB per CP</subfield>
+    <subfield code="i">10/06/82 C</subfield>
+  </datafield>
+  <datafield tag="950" ind1=" " ind2=" ">
+    <subfield code="3">Brooklyn:</subfield>
+    <subfield code="l">MAIN</subfield>
+    <subfield code="d">\SCR/AB\</subfield>
+  </datafield>
+  <datafield tag="955" ind1=" " ind2=" ">
+    <subfield code="3">Brooklyn:</subfield>
+    <subfield code="l">MAIN</subfield>
+    <subfield code="s">03/2002 Gift: Joan Flasch Artists' Book Collection</subfield>
+    <subfield code="q">POLECATB020415</subfield>
+    <subfield code="i">04/18/02 C</subfield>
+  </datafield>
+  <datafield tag="996" ind1=" " ind2=" ">
+    <subfield code="b">4</subfield>
+    <subfield code="c">081119</subfield>
+    <subfield code="d">m</subfield>
+    <subfield code="e">1</subfield>
+    <subfield code="f">-</subfield>
+    <subfield code="g">0</subfield>
+    <subfield code="l">(2)bas</subfield>
+    <subfield code="l">(2)mm</subfield>
   </datafield>
   <datafield tag="998" ind1=" " ind2=" ">
-    <subfield code="a">NO-OVERLAY</subfield>
+    <subfield code="3">MoMA:</subfield>
+    <subfield code="a">10/06/82</subfield>
+    <subfield code="t">c</subfield>
+    <subfield code="s">9114</subfield>
+    <subfield code="n">NNMoMA</subfield>
+    <subfield code="w">NYMX82B1897</subfield>
+    <subfield code="d">10/01/82</subfield>
+    <subfield code="c">DAS</subfield>
+    <subfield code="b">LF</subfield>
+    <subfield code="l">NYMX</subfield>
   </datafield>
-<datafield tag="999" ind1=" " ind2=" "><subfield code="a">7BNUCA5H</subfield><subfield code="b">cornelissen / egypt</subfield><subfield code="c">title-author</subfield><subfield code="d">harvard</subfield></datafield></record>
+  <datafield tag="998" ind1=" " ind2=" ">
+    <subfield code="3">Brooklyn:</subfield>
+    <subfield code="a">04/18/02</subfield>
+    <subfield code="t">c</subfield>
+    <subfield code="s">9665</subfield>
+    <subfield code="l">NYBA</subfield>
+    <subfield code="n">NBB</subfield>
+    <subfield code="w">NYMX82B1897</subfield>
+    <subfield code="d">04/18/02</subfield>
+    <subfield code="c">BJK</subfield>
+    <subfield code="b">BJK</subfield>
+  </datafield>
+  <datafield tag="AVA" ind1=" " ind2=" ">
+    <subfield code="0">991002123169707141</subfield>
+    <subfield code="8">2293686720007141</subfield>
+    <subfield code="a">01NYA_INST</subfield>
+    <subfield code="b">Brooklyn</subfield>
+    <subfield code="c">Brooklyn Artists' Books</subfield>
+    <subfield code="d">SCR/AB N200 C789 Eg9</subfield>
+    <subfield code="e">available</subfield>
+    <subfield code="f">1</subfield>
+    <subfield code="g">0</subfield>
+    <subfield code="i">brooklyn</subfield>
+    <subfield code="j">basa</subfield>
+    <subfield code="k">0</subfield>
+    <subfield code="p">1</subfield>
+    <subfield code="q">Brooklyn Museum Libraries &amp; Archives</subfield>
+  </datafield>
+  <datafield tag="AVA" ind1=" " ind2=" ">
+    <subfield code="0">991002123169707141</subfield>
+    <subfield code="8">2293686700007141</subfield>
+    <subfield code="a">01NYA_INST</subfield>
+    <subfield code="b">MoMA</subfield>
+    <subfield code="c">MoMA Manhattan Artists' Books</subfield>
+    <subfield code="d">C6741 A12e</subfield>
+    <subfield code="e">available</subfield>
+    <subfield code="f">1</subfield>
+    <subfield code="g">0</subfield>
+    <subfield code="i">moma</subfield>
+    <subfield code="j">mma</subfield>
+    <subfield code="k">1</subfield>
+    <subfield code="p">2</subfield>
+    <subfield code="q">Museum of Modern Art Library</subfield>
+  </datafield>
+<datafield tag="999" ind1=" " ind2=" "><subfield code="a">7BNUCA5H</subfield><subfield code="b">cornelissen / egypt</subfield><subfield code="c">title-author</subfield><subfield code="d">nyarc</subfield></datafield></record>
 </collection>
