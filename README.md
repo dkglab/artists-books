@@ -2,7 +2,7 @@
 
 A linked data publication pipeline that transforms a curated
 [Zotero](https://www.zotero.org/) library into a knowledge graph and
-static website. It documents about 7,900 artists' books, among them the
+static website. It documents about 7,800 artists' books, among them the
 collection of the Joseph C. Sloane Art Library (UNC Chapel Hill), along
 with citation data tracking how those books appear in reference
 literature.
@@ -22,7 +22,7 @@ the 155).
 1. **Zotero → lists and citations.** `dedup.py` collapses three Zotero
    libraries into one list of artists' books and one of reference works.
    `freeze_citations.py` matches the "Cited:" notes in Zotero to the
-   reference works, and freezes the 5,028 citations that it finds into
+   reference works, and freezes the 5,012 citations that it finds into
    `sources/citations.ttl`. → [`sources/README.md`](sources/README.md) (the lists and the
    citations), [`sources/zotero/README.md`](sources/zotero/README.md) (the
    database and its notes).

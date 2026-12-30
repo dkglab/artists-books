@@ -60,7 +60,7 @@ included, in the `sourceKeys` column of `artists-books.csv` or
 
 **Held flag, not a separate graph.** UNC's physical holdings stay special only
 because we have *images* of them. Membership in lib 1's `Artists' Books
-Collection` (1,341 records, 1,296 works) is recorded as a **property on the
+Collection` (1,341 records, 1,295 works) is recorded as a **property on the
 canonical node** (`ab:heldBySloane`), *not* as a distinct held-books graph.
 
 ### URI consequences
@@ -69,9 +69,9 @@ Minted URIs use the canonical key: `…/work/<canonicalKey>` for artists' books 
 reference works alike, since a work can be both (#113; see CLAUDE.md, "What is in the graphs, and its IRIs").
 
 - **Reference works** all have lib-3 keys, because the `Reference resources`
-  collection (157 records, 155 works) is in **lib 3**.
-- **Artists' books** have a lib-3 key (7,581 rows of `artists-books.csv`), or else
-  a lib-2 (4) or lib-1 key (337). Before #82 the site was built from lib 1, so the IRIs of most
+  collection (157 records, 154 works) is in **lib 3**.
+- **Artists' books** have a lib-3 key (7,506 rows of `artists-books.csv`), or else
+  a lib-2 (4) or lib-1 key (336). Before #82 the site was built from lib 1, so the IRIs of most
   held books changed then, once.
 
 A new canonical key would leave the citations in the frozen `citations.ttl`
@@ -111,7 +111,7 @@ because lib 1 carries almost no `sameAs` (just 7 of its 1,341 books).
   lib 3's *Artists' books*/*ABCI*, **plus any lib-3 record carrying a `Cited:`
   note** (≈63 cited books sit in no collection, but every cited book must be a
   first-class node or its citation has nothing to attach to).
-- `reference-works.csv` — the authoritative reference-work list (155 works),
+- `reference-works.csv` — the authoritative reference-work list (154 works),
   scoped to lib 3's *Reference resources* (157 records; 2 duplicate pairs
   collapse).
 - `artists-books-dedup-review.csv` — the **generated** review surface: one row per
@@ -205,11 +205,15 @@ because lib 1 carries almost no `sameAs` (just 7 of its 1,341 books).
   `graph/identifiers.ttl`, so rebuild with
   `make -C sources -B artists-books-oclc-review.csv` after the graph changes.
 - `artists-books-oclc-decisions.csv` — its **hand-owned** overlay (`oclc,
-  canonicalKey, zoteroTitle, decision, notes`), joined into the sheet read-only.
+  canonicalKey, zoteroTitle, decision, notes, keep`), joined into the sheet read-only.
   `decision` ∈ `same` (duplicate: merge) / `no` (a distinct work that
   legitimately shares the record) / `wrong-marc` (a distinct work with a bad
   harvest match: fix or drop the record) / `unsure`; blank = not yet reviewed.
-  Nothing reads it back into the dedup yet. The `wrong-marc` records are on the
+  `dedup.py` merges the books of a group marked `same` into the one with `yes` in
+  `keep`, whose key and Zotero details stay. The review page doesn't ask which one
+  that is, so fill it in by hand: Sloane's copy, or else the one whose date and
+  publisher are those of the MARC record. A group with no `yes` isn't merged. Then
+  see "A merge" above. The `wrong-marc` records are on the
   reject list (#214), which leaves some rows here whose group is gone from the
   sheet: keep them, since they still say which books to merge.
 - `cross-track-review.csv` — the **generated** review surface for works that may
@@ -269,7 +273,7 @@ passing mentions (`ab:onPageNumber`). Each citation is
 Only confident, fully-resolved paragraphs are emitted; the uncertain (generic
 short titles like *Artists books*), unmatched, and orphaned ones go to
 `citations-review.csv` for a human to bless in the hand-owned
-`citations-decisions.csv`. Current: **5,028 citation edges** linking **3,900
+`citations-decisions.csv`. Current: **5,012 citation edges** linking **3,879
 artists' books** to **55 reference works**; none waiting for review, 113
 paragraphs blocked by a `no`, and 3 orphans (a cited record that isn't in
 `artists-books.csv`, so there is no book to link to). `citations.ttl` is committed and loaded

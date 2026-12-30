@@ -561,7 +561,7 @@ per-library `zotero/` exports). Each record is stamped with a synthetic
 its work by, and harvest state (resumable) lives under `harvest/<csv-stem>/`
 (gitignored; only the `<stem>-marc/` product is committed). Harvesting the
 deduped canonical list (rather than the pre-dedup 157-row "Reference resources"
-collection) keeps the directory to exactly the 155 canonical works — an earlier
+collection) keeps the directory to exactly the 154 canonical works — an earlier
 pre-dedup harvest also fetched a couple of losing-key records that then failed to
 join any canonical row.
 

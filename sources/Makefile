@@ -61,6 +61,8 @@ FUZZY := ../tools/fuzzy-match
 # (keyA, keyB) source keys, says 'same' (merge after all) or 'no'/'unsure'
 # (distinct). A 'no' also holds against sameAs and every other signal, so it is
 # how to split any wrong merge, not only an identifier one.
+# artists-books-oclc-decisions.csv (hand-owned, #214) merges the books of a group
+# marked 'same' into the one marked 'yes' in `keep`.
 # cross-track-decisions.csv (hand-owned, #113) joins the two lists: a work that is
 # both an artists' book and a reference work gets one key in both, and a reference
 # work filed among the artists' books leaves that list.
@@ -70,7 +72,8 @@ FUZZY := ../tools/fuzzy-match
 artists-books.csv reference-works.csv artists-books-dedup-review.csv \
 		artists-books-split-review.csv &: \
 		$(FUZZY)/dedup.py $(FUZZY)/match.py artists-books-dedup-decisions.csv \
-		artists-books-split-decisions.csv cross-track-decisions.csv \
+		artists-books-split-decisions.csv artists-books-oclc-decisions.csv \
+		cross-track-decisions.csv \
 		zotero/corrections.csv | $(FUZZY)/venv/bin/python
 	$(FUZZY)/venv/bin/python $(FUZZY)/dedup.py \
 		--db zotero/zotero.sqlite \
@@ -80,6 +83,7 @@ artists-books.csv reference-works.csv artists-books-dedup-review.csv \
 		--decisions artists-books-dedup-decisions.csv \
 		--split-review artists-books-split-review.csv \
 		--split-decisions artists-books-split-decisions.csv \
+		--same-decisions artists-books-oclc-decisions.csv \
 		--cross-decisions cross-track-decisions.csv \
 		--corrections zotero/corrections.csv
 
