@@ -8,6 +8,7 @@ PREFIX foaf:    <http://xmlns.com/foaf/0.1/>
 PREFIX skos:    <http://www.w3.org/2004/02/skos/core#>
 PREFIX xsd:     <http://www.w3.org/2001/XMLSchema#>
 PREFIX madsrdf: <http://www.loc.gov/mads/rdf/v1#>
+PREFIX schema: <https://schema.org/>
 
 SELECT
   ?book
@@ -72,9 +73,10 @@ SELECT
   ?thumbWidth
   ?thumbHeight
   ?thumbView
-  # Every full-size image, each as a "url<TAB>width<TAB>height<TAB>view" token,
-  # tokens newline-separated. Multi-valued: four books carry several images
-  # (multi-volume sets, cover variants), so the book page shows them all.
+  # Every full-size image, each as a "url<TAB>width<TAB>height<TAB>view<TAB>
+  # JSTOR record URL" token (#254), tokens newline-separated. Multi-valued: four
+  # books carry several images (multi-volume sets, cover variants), so the book
+  # page shows them all.
   ?images
   # Related works (#32), each as a "designator<TAB>title<TAB>creator<TAB>
   # authority URL<TAB>copies" token, tokens newline-separated; empty fields
@@ -530,13 +532,15 @@ WHERE {
             ?book ab:sourceImage ?image .
             ?image ab:iiifPath    ?imagePath ;
                    ab:pixelWidth  ?imageMasterWidth ;
-                   ab:pixelHeight ?imageMasterHeight .
+                   ab:pixelHeight ?imageMasterHeight ;
+                   schema:url     ?imageRecord .
             OPTIONAL { ?image ab:imageViewType/skos:prefLabel ?imageView . }
             BIND(xsd:integer(ROUND(?imageMasterWidth * 600 / ?imageMasterHeight)) AS ?imageWidth)
             BIND(CONCAT(
                    "https://www.jstor.org", ?imagePath, "/full/,600/0/default.jpg", "\t",
                    STR(?imageWidth), "\t600\t",
-                   COALESCE(?imageView, "")
+                   COALESCE(?imageView, ""), "\t",
+                   STR(?imageRecord)
                  ) AS ?imageToken)
           }
           ORDER BY ?image

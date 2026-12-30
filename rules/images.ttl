@@ -22,9 +22,9 @@ rule:images a sh:RuleSet ;
 
 rule:source-image a sh:SPARQLRule ;
   rdfs:label "Image of a book from JSTOR" ;
-  dct:description """Gives a book the image of each JSTOR record that is of it. A few books have several, for the volumes of a set or for covers that vary, so an image is named by its SSID as well as its book. The link asks for a height of 1,200 pixels, but the width and height given are the master's, because only those are exact (see ab:IIIFImageNode in docs/vocab.ttl). A row of either table whose status isn't "ok" found no image.""" ;
+  dct:description """Gives a book the image of each JSTOR record that is of it. A few books have several, for the volumes of a set or for covers that vary, so an image is named by its SSID as well as its book. The link asks for a height of 1,200 pixels, but the width and height given are the master's, because only those are exact (see ab:IIIFImageNode in docs/vocab.ttl). Its schema:url is the page of its JSTOR record, where a reader can zoom in and see the other views (#254). A row of either table whose status isn't "ok" found no image.""" ;
   dct:source table:artstor-ssid, table:ssid-media ;
-  dct:references issue:9 ;
+  dct:references issue:9, issue:254 ;
   sh:runOnce true ;
   sh:prefixes rule:prefixes ;
   sh:construct """
@@ -34,6 +34,7 @@ rule:source-image a sh:SPARQLRule ;
         schema:about ?work ;
         ab:iiifPath ?path ;
         schema:contentUrl ?url ;
+        schema:url ?record ;
         schema:encodingFormat "image/jpeg" ;
         ab:pixelWidth ?width ;
         ab:pixelHeight ?height .
@@ -45,6 +46,7 @@ rule:source-image a sh:SPARQLRule ;
       BIND(IRI(CONCAT(STR(ab:), "work/", ?key)) AS ?work)
       BIND(IRI(CONCAT(STR(?work), "/image/", ?ssid)) AS ?image)
       BIND(STRDT(CONCAT("https://www.jstor.org", ?path, "/full/,1200/0/default.jpg"), xsd:anyURI) AS ?url)
+      BIND(IRI(CONCAT("https://www.jstor.org/stable/community.", ?ssid)) AS ?record)
       BIND(xsd:integer(?columns) AS ?width)
       BIND(xsd:integer(?rows) AS ?height)
       BIND(IRI(CONCAT(STR(ab:), "annotation/", SHA256(CONCAT("source-image ", STR(?link), " ", ?ssid)))) AS ?note)

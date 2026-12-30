@@ -10,12 +10,14 @@
 <div>
 <h1>{{ .title }}</h1>
 
-{{/* Images (#9). Each token is url<TAB>width<TAB>height<TAB>view. Most books
-     have exactly one; a few multi-volume sets and cover variants have several,
-     which sit side by side in a scroll-snapped strip (the wireframe's prev/next
-     arrows would need JavaScript). The view is captioned only when it is not a
+{{/* Images (#9). Each token is url<TAB>width<TAB>height<TAB>view<TAB>record.
+     Most books have exactly one; a few multi-volume sets and cover variants have
+     several, which sit side by side in a scroll-snapped strip (the wireframe's
+     prev/next arrows would need JavaScript). The view is captioned only when it is not a
      cover, since ~106 of the 1,145 books with an image show an interior or the
-     enclosure instead and the page should not imply otherwise. */}}
+     enclosure instead and the page should not imply otherwise. The image and
+     the text under it both link to its JSTOR record, where readers can zoom and
+     see the other views (#254). */}}
 {{ with .images }}
 {{- $tokens := split . "\n" }}
 {{- if gt (len $tokens) 1 }}
@@ -25,12 +27,11 @@
 {{- range $tokens }}
 {{- $p := split . "\t" }}
 {{- $view := index $p 3 }}
+{{- $record := index $p 4 }}
 <figure>
-  <img src="{{ index $p 0 }}" width="{{ index $p 1 }}" height="{{ index $p 2 }}"
-       alt="{{ with $view }}{{ . }}{{ else }}Image{{ end }} of {{ $.title }}">
-  {{- if and $view (ne $view "Cover") }}
-  <figcaption>{{ $view }}</figcaption>
-  {{- end }}
+  <a href="{{ $record }}"><img src="{{ index $p 0 }}" width="{{ index $p 1 }}" height="{{ index $p 2 }}"
+       alt="{{ with $view }}{{ . }}{{ else }}Image{{ end }} of {{ $.title }}"></a>
+  <figcaption>{{ if and $view (ne $view "Cover") }}{{ $view }} · {{ end }}<a href="{{ $record }}">View on JSTOR</a></figcaption>
 </figure>
 {{- end }}
 </div>
