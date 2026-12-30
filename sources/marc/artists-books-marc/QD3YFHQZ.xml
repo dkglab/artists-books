@@ -1,101 +1,238 @@
 <?xml version='1.0' encoding='utf-8'?>
 <collection xmlns="http://www.loc.gov/MARC21/slim"><record>
-  <leader>01068cam a22003132c 4500</leader>
-  <controlfield tag="001">1620672901</controlfield>
-  <controlfield tag="003">DE-627</controlfield>
-  <controlfield tag="005">20210724112116.0</controlfield>
-  <controlfield tag="007">tu</controlfield>
-  <controlfield tag="008">940415s1990    xx |||||      00| ||fre c</controlfield>
-  <datafield tag="020" ind1=" " ind2=" ">
-    <subfield code="a">285850556X</subfield>
-    <subfield code="9">2-85850-556-X</subfield>
+  <leader>02376cam a2200505ua 4500</leader>
+  <controlfield tag="001">991002123589707141</controlfield>
+  <controlfield tag="005">20200618062128.0</controlfield>
+  <controlfield tag="008">821006s1962    fr af         000 0 fre d</controlfield>
+  <datafield tag="035" ind1=" " ind2=" ">
+    <subfield code="a">(nynyarc)b8165300-01nya_inst</subfield>
   </datafield>
   <datafield tag="035" ind1=" " ind2=" ">
-    <subfield code="a">(DE-627)1620672901</subfield>
+    <subfield code="a">(OCoLC)5895510</subfield>
+    <subfield code="9">ExL</subfield>
   </datafield>
   <datafield tag="035" ind1=" " ind2=" ">
-    <subfield code="a">(DE-576)038441373</subfield>
-  </datafield>
-  <datafield tag="035" ind1=" " ind2=" ">
-    <subfield code="a">(DE-599)BSZ038441373</subfield>
-  </datafield>
-  <datafield tag="035" ind1=" " ind2=" ">
-    <subfield code="a">(OCoLC)27352644</subfield>
+    <subfield code="9">NYMX82-B1921</subfield>
   </datafield>
   <datafield tag="040" ind1=" " ind2=" ">
-    <subfield code="a">DE-627</subfield>
-    <subfield code="b">ger</subfield>
-    <subfield code="c">DE-627</subfield>
-    <subfield code="e">rakwb</subfield>
+    <subfield code="a">NNMoMA</subfield>
+    <subfield code="c">NNMoMA</subfield>
   </datafield>
-  <datafield tag="041" ind1=" " ind2=" ">
-    <subfield code="a">fre</subfield>
+  <datafield tag="043" ind1=" " ind2=" ">
+    <subfield code="a">e-fr---</subfield>
+  </datafield>
+  <datafield tag="090" ind1=" " ind2=" ">
+    <subfield code="i">11/09/82 R</subfield>
+    <subfield code="h">10/06/82 X</subfield>
+    <subfield code="h">10/06/82 C</subfield>
   </datafield>
   <datafield tag="100" ind1="1" ind2=" ">
-    <subfield code="a">Spoerri, Daniel</subfield>
+    <subfield code="a">Spoerri, Daniel,</subfield>
     <subfield code="d">1930-2024</subfield>
-    <subfield code="0">(DE-588)118752197</subfield>
-    <subfield code="0">(DE-627)07953256X</subfield>
-    <subfield code="0">(DE-576)163146993</subfield>
-    <subfield code="4">aut</subfield>
+    <subfield code="0">http://id.loc.gov/authorities/names/n82000968</subfield>
+    <subfield code="1">http://viaf.org/viaf/95873909</subfield>
   </datafield>
   <datafield tag="245" ind1="1" ind2="0">
-    <subfield code="a">Topographie anécdotée du hasard</subfield>
-    <subfield code="c">Daniel Spoerri</subfield>
+    <subfield code="a">Topographie anécdotée* du hasard /</subfield>
+    <subfield code="c">Daniel Spoerri.</subfield>
   </datafield>
-  <datafield tag="264" ind1=" " ind2="1">
-    <subfield code="a">Paris</subfield>
-    <subfield code="b">Centre Pompidou</subfield>
-    <subfield code="c">1990</subfield>
+  <datafield tag="260" ind1=" " ind2=" ">
+    <subfield code="a">Paris :</subfield>
+    <subfield code="b">Editions Galerie Lawrence,</subfield>
+    <subfield code="c">[1962?]</subfield>
   </datafield>
   <datafield tag="300" ind1=" " ind2=" ">
-    <subfield code="a">53 S.</subfield>
-    <subfield code="b">Ill.</subfield>
+    <subfield code="a">53 p., [1] folded leaf of plates :</subfield>
+    <subfield code="b">ill. ;</subfield>
+    <subfield code="c">19 cm.</subfield>
   </datafield>
   <datafield tag="336" ind1=" " ind2=" ">
-    <subfield code="a">Text</subfield>
+    <subfield code="a">text</subfield>
     <subfield code="b">txt</subfield>
     <subfield code="2">rdacontent</subfield>
   </datafield>
   <datafield tag="337" ind1=" " ind2=" ">
-    <subfield code="a">ohne Hilfsmittel zu benutzen</subfield>
+    <subfield code="a">unmediated</subfield>
     <subfield code="b">n</subfield>
     <subfield code="2">rdamedia</subfield>
   </datafield>
   <datafield tag="338" ind1=" " ind2=" ">
-    <subfield code="a">Band</subfield>
+    <subfield code="a">volume</subfield>
     <subfield code="b">nc</subfield>
     <subfield code="2">rdacarrier</subfield>
   </datafield>
-  <datafield tag="583" ind1="1" ind2=" ">
-    <subfield code="a">Archivierung prüfen</subfield>
-    <subfield code="c">20200919</subfield>
-    <subfield code="f">DE-640</subfield>
-    <subfield code="z">1</subfield>
-    <subfield code="2">pdager</subfield>
+  <datafield tag="541" ind1=" " ind2=" ">
+    <subfield code="3">MoMA c.2:</subfield>
+    <subfield code="a">Silverman Fluxus Collection Reference Library.</subfield>
+    <subfield code="5">NNMoMA</subfield>
   </datafield>
-  <datafield tag="689" ind1="0" ind2="0">
-    <subfield code="D">p</subfield>
-    <subfield code="0">(DE-588)118752197</subfield>
-    <subfield code="0">(DE-627)07953256X</subfield>
-    <subfield code="0">(DE-576)163146993</subfield>
-    <subfield code="a">Spoerri, Daniel</subfield>
-    <subfield code="d">1930-2024</subfield>
-    <subfield code="2">gnd</subfield>
+  <datafield tag="510" ind1="3" ind2=" ">
+    <subfield code="a">Moeglin-Delcroix, Anne.  Esthétique du livre d'artiste, 1960-1980</subfield>
+    <subfield code="c">1997.</subfield>
   </datafield>
-  <datafield tag="689" ind1="0" ind2=" ">
-    <subfield code="5">(DE-627)</subfield>
+  <datafield tag="583" ind1=" " ind2=" ">
+    <subfield code="3">MoMA:</subfield>
+    <subfield code="a">Housed</subfield>
+    <subfield code="c">20180511</subfield>
+    <subfield code="i">Placed in four-flap enclosure</subfield>
+    <subfield code="2">local</subfield>
+    <subfield code="5">NNMoMA</subfield>
   </datafield>
-  <datafield tag="924" ind1="0" ind2=" ">
-    <subfield code="a">3234958491</subfield>
-    <subfield code="b">DE-Ka88</subfield>
-    <subfield code="9">Ka 88</subfield>
-    <subfield code="c">BSZ</subfield>
-    <subfield code="d">b</subfield>
-    <subfield code="g">B Spo20 0002</subfield>
+  <datafield tag="655" ind1=" " ind2="7">
+    <subfield code="a">Artists' books</subfield>
+    <subfield code="y">1962.</subfield>
+    <subfield code="2">aat</subfield>
   </datafield>
-  <datafield tag="951" ind1=" " ind2=" ">
-    <subfield code="a">BO</subfield>
+  <datafield tag="710" ind1="2" ind2=" ">
+    <subfield code="a">Galerie Lawrence.</subfield>
+    <subfield code="0">http://id.loc.gov/authorities/names/no93014512</subfield>
+    <subfield code="1">http://viaf.org/viaf/149992942</subfield>
   </datafield>
-<datafield tag="999" ind1=" " ind2=" "><subfield code="a">QD3YFHQZ</subfield><subfield code="b">spoerri / topographie anécdotée du hasard</subfield><subfield code="c">title-author</subfield><subfield code="d">k10plus</subfield></datafield></record>
+  <datafield tag="752" ind1=" " ind2=" ">
+    <subfield code="a">France</subfield>
+    <subfield code="d">Paris.</subfield>
+  </datafield>
+  <datafield tag="852" ind1=" " ind2=" ">
+    <subfield code="a">NNMoMA</subfield>
+    <subfield code="x">PRES2018ame</subfield>
+  </datafield>
+  <datafield tag="902" ind1=" " ind2=" ">
+    <subfield code="a">200723</subfield>
+    <subfield code="d">081129</subfield>
+  </datafield>
+  <datafield tag="902" ind1=" " ind2=" ">
+    <subfield code="d">081205</subfield>
+  </datafield>
+  <datafield tag="902" ind1=" " ind2=" ">
+    <subfield code="d">091110</subfield>
+  </datafield>
+  <datafield tag="910" ind1=" " ind2=" ">
+    <subfield code="a">.b8165300</subfield>
+  </datafield>
+  <datafield tag="935" ind1=" " ind2=" ">
+    <subfield code="a">2222 (NNMoMA)</subfield>
+  </datafield>
+  <datafield tag="945" ind1=" " ind2=" ">
+    <subfield code="a">S747</subfield>
+    <subfield code="a">A12t</subfield>
+    <subfield code="g">0</subfield>
+    <subfield code="i">300296815</subfield>
+    <subfield code="j">0</subfield>
+    <subfield code="l">mma</subfield>
+    <subfield code="o">-</subfield>
+    <subfield code="p">$0.00</subfield>
+    <subfield code="q">-</subfield>
+    <subfield code="r">-</subfield>
+    <subfield code="s">-</subfield>
+    <subfield code="t">2</subfield>
+    <subfield code="u">8</subfield>
+    <subfield code="v">0</subfield>
+    <subfield code="w">4</subfield>
+    <subfield code="x">0</subfield>
+    <subfield code="y">.i13959281</subfield>
+    <subfield code="z">081205</subfield>
+  </datafield>
+  <datafield tag="945" ind1=" " ind2=" ">
+    <subfield code="a">S747 A12t</subfield>
+    <subfield code="g">2</subfield>
+    <subfield code="i">300317185</subfield>
+    <subfield code="j">0</subfield>
+    <subfield code="l">mqsx</subfield>
+    <subfield code="o">4</subfield>
+    <subfield code="p">$0.00</subfield>
+    <subfield code="q">-</subfield>
+    <subfield code="r">-</subfield>
+    <subfield code="s">-</subfield>
+    <subfield code="t">0</subfield>
+    <subfield code="u">3</subfield>
+    <subfield code="v">0</subfield>
+    <subfield code="w">3</subfield>
+    <subfield code="x">0</subfield>
+    <subfield code="y">.i18850972</subfield>
+    <subfield code="z">091110</subfield>
+  </datafield>
+  <datafield tag="948" ind1=" " ind2=" ">
+    <subfield code="a">RDA ENRICHED</subfield>
+  </datafield>
+  <datafield tag="948" ind1=" " ind2=" ">
+    <subfield code="a">LTI 11/21/2008</subfield>
+  </datafield>
+  <datafield tag="948" ind1=" " ind2=" ">
+    <subfield code="a">MARS</subfield>
+  </datafield>
+  <datafield tag="950" ind1=" " ind2=" ">
+    <subfield code="3">MoMA:</subfield>
+    <subfield code="l">AB</subfield>
+    <subfield code="a">S747</subfield>
+    <subfield code="b">A12t</subfield>
+    <subfield code="u">AB per CP</subfield>
+    <subfield code="h">10/06/82 C</subfield>
+  </datafield>
+  <datafield tag="952" ind1=" " ind2=" ">
+    <subfield code="a">NNMoMA</subfield>
+    <subfield code="x">PRES2018ame</subfield>
+  </datafield>
+  <datafield tag="983" ind1=" " ind2=" ">
+    <subfield code="3">MoMA:</subfield>
+    <subfield code="a">Housed</subfield>
+    <subfield code="c">20180511</subfield>
+    <subfield code="i">Placed in four-flap enclosure</subfield>
+    <subfield code="2">local</subfield>
+    <subfield code="5">NNMoMA</subfield>
+  </datafield>
+  <datafield tag="996" ind1=" " ind2=" ">
+    <subfield code="b">1</subfield>
+    <subfield code="c">081119</subfield>
+    <subfield code="d">m</subfield>
+    <subfield code="e">1</subfield>
+    <subfield code="f">-</subfield>
+    <subfield code="g">0</subfield>
+    <subfield code="l">mm</subfield>
+    <subfield code="l">(2)mq</subfield>
+  </datafield>
+  <datafield tag="998" ind1=" " ind2=" ">
+    <subfield code="3">MoMA:</subfield>
+    <subfield code="a">11/09/82</subfield>
+    <subfield code="t">c</subfield>
+    <subfield code="s">9114</subfield>
+    <subfield code="n">NNMoMA</subfield>
+    <subfield code="w">NYMX82B1921</subfield>
+    <subfield code="d">10/06/82</subfield>
+    <subfield code="c">DAS</subfield>
+    <subfield code="b">LF</subfield>
+    <subfield code="l">NYMX</subfield>
+  </datafield>
+  <datafield tag="AVA" ind1=" " ind2=" ">
+    <subfield code="0">991002123589707141</subfield>
+    <subfield code="8">2287792590007141</subfield>
+    <subfield code="a">01NYA_INST</subfield>
+    <subfield code="b">MoMAQNS</subfield>
+    <subfield code="c">MoMA Offsite Fluxus Collection</subfield>
+    <subfield code="d">S747 A12t</subfield>
+    <subfield code="e">available</subfield>
+    <subfield code="f">1</subfield>
+    <subfield code="g">0</subfield>
+    <subfield code="i">moma</subfield>
+    <subfield code="j">mqsx</subfield>
+    <subfield code="k">0</subfield>
+    <subfield code="p">1</subfield>
+    <subfield code="q">MoMA QNS Library Offsite Storage</subfield>
+  </datafield>
+  <datafield tag="AVA" ind1=" " ind2=" ">
+    <subfield code="0">991002123589707141</subfield>
+    <subfield code="8">2287792610007141</subfield>
+    <subfield code="a">01NYA_INST</subfield>
+    <subfield code="b">MoMA</subfield>
+    <subfield code="c">MoMA Manhattan Artists' Books</subfield>
+    <subfield code="d">S747 A12t</subfield>
+    <subfield code="e">available</subfield>
+    <subfield code="f">1</subfield>
+    <subfield code="g">0</subfield>
+    <subfield code="i">moma</subfield>
+    <subfield code="j">mma</subfield>
+    <subfield code="k">1</subfield>
+    <subfield code="p">2</subfield>
+    <subfield code="q">Museum of Modern Art Library</subfield>
+  </datafield>
+<datafield tag="999" ind1=" " ind2=" "><subfield code="a">QD3YFHQZ</subfield><subfield code="b">spoerri / topographie anécdotée du hasard</subfield><subfield code="c">title-author</subfield><subfield code="d">nyarc</subfield></datafield></record>
 </collection>

@@ -4482,6 +4482,15 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
         skos:prefLabel   "Honesty"@en;
         ab:matchKey      "honesty" .
 
+<https://dkglab.github.io/ns/artists-books/subject/rainbows>
+        rdf:type        skos:Concept;
+        rdfs:label      "Rainbows"@en;
+        skos:altLabel   "Rainbow in art"@en;
+        skos:broader    <https://dkglab.github.io/ns/artists-books/subject/category/topical>;
+        skos:inScheme   ab:subject-terms;
+        skos:prefLabel  "Rainbows"@en;
+        ab:matchKey     "rainbow-in-art" .
+
 <https://dkglab.github.io/ns/artists-books/subject/commercial-art>
         rdf:type        skos:Concept;
         rdfs:label      "Commercial art"@en;
@@ -13124,15 +13133,6 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
         skos:prefLabel  "Art, Scottish"@en;
         ab:matchKey     "art-scottish" .
 
-<https://dkglab.github.io/ns/artists-books/subject/rainbows>
-        rdf:type        skos:Concept;
-        rdfs:label      "Rainbows"@en;
-        skos:altLabel   "Rainbow in art"@en , "Rainbows in art"@en;
-        skos:broader    <https://dkglab.github.io/ns/artists-books/subject/category/topical>;
-        skos:inScheme   ab:subject-terms;
-        skos:prefLabel  "Rainbows"@en;
-        ab:matchKey     "rainbow-in-art" , "rainbows-in-art" .
-
 <https://dkglab.github.io/ns/artists-books/subject/christmas>
         rdf:type        skos:Concept;
         rdfs:label      "Christmas"@en;
@@ -13159,15 +13159,6 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
         skos:inScheme   ab:subject-terms;
         skos:prefLabel  "Butterflies"@en;
         ab:matchKey     "butterflies-on-postage-stamps" , "butterflies-in-art" .
-
-<https://dkglab.github.io/ns/artists-books/subject/beaches>
-        rdf:type        skos:Concept;
-        rdfs:label      "Beaches"@en;
-        skos:altLabel   "Beaches in art"@en;
-        skos:broader    <https://dkglab.github.io/ns/artists-books/subject/category/topical>;
-        skos:inScheme   ab:subject-terms;
-        skos:prefLabel  "Beaches"@en;
-        ab:matchKey     "beaches-in-art" .
 
 <https://dkglab.github.io/ns/artists-books/subject/american-wit-and-humor>
         rdf:type         skos:Concept;

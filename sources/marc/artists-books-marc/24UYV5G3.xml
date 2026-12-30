@@ -1,118 +1,69 @@
 <?xml version='1.0' encoding='utf-8'?>
 <collection xmlns="http://www.loc.gov/MARC21/slim"><record>
-  <leader>01615cam a2200361 i 4500</leader>
-  <controlfield tag="001">16425906</controlfield>
-  <controlfield tag="005">20250607040411.2</controlfield>
-  <controlfield tag="008">100820t20062006enka          000 0 eng  </controlfield>
+  <leader>01444cam a2200265Ma 4500</leader>
+  <controlfield tag="001">ocn827242860</controlfield>
+  <controlfield tag="003">OCoLC</controlfield>
+  <controlfield tag="005">20140730030228.0</controlfield>
+  <controlfield tag="008">070117s2006    enka          001 p eng d</controlfield>
+  <datafield tag="015" ind1=" " ind2=" ">
+    <subfield code="a">GBA705279</subfield>
+    <subfield code="2">bnb</subfield>
+  </datafield>
+  <datafield tag="016" ind1="7" ind2=" ">
+    <subfield code="a">013646245</subfield>
+    <subfield code="2">Uk</subfield>
+  </datafield>
   <datafield tag="035" ind1=" " ind2=" ">
-    <subfield code="a">16425906</subfield>
-  </datafield>
-  <datafield tag="906" ind1=" " ind2=" ">
-    <subfield code="a">7</subfield>
-    <subfield code="b">cbc</subfield>
-    <subfield code="c">orignew</subfield>
-    <subfield code="d">1</subfield>
-    <subfield code="e">ncip</subfield>
-    <subfield code="f">20</subfield>
-    <subfield code="g">y-genrareb</subfield>
-  </datafield>
-  <datafield tag="955" ind1=" " ind2=" ">
-    <subfield code="b">hh12 2010-08-20 (telework) on order for RBSCD</subfield>
-    <subfield code="i">he06 2015-10-13</subfield>
-  </datafield>
-  <datafield tag="010" ind1=" " ind2=" ">
-    <subfield code="a">  2015656177</subfield>
+    <subfield code="a">(OCoLC)827242860</subfield>
   </datafield>
   <datafield tag="040" ind1=" " ind2=" ">
-    <subfield code="a">DLC</subfield>
+    <subfield code="a">UKMGB</subfield>
     <subfield code="b">eng</subfield>
-    <subfield code="e">rda</subfield>
-    <subfield code="c">DLC</subfield>
+    <subfield code="c">UKMGB</subfield>
+    <subfield code="d">GSE</subfield>
   </datafield>
-  <datafield tag="042" ind1=" " ind2=" ">
-    <subfield code="a">pcc</subfield>
+  <datafield tag="049" ind1=" " ind2=" ">
+    <subfield code="a">GSEM</subfield>
   </datafield>
-  <datafield tag="043" ind1=" " ind2=" ">
-    <subfield code="a">e-uk-en</subfield>
-  </datafield>
-  <datafield tag="050" ind1="0" ind2="0">
-    <subfield code="a">N7433.4.W56</subfield>
-    <subfield code="b">D53 2006</subfield>
+  <datafield tag="090" ind1=" " ind2=" ">
+    <subfield code="a">N7433.4.W566 D5 2014</subfield>
   </datafield>
   <datafield tag="100" ind1="1" ind2=" ">
-    <subfield code="a">Winston, Sam,</subfield>
-    <subfield code="e">book artist.</subfield>
+    <subfield code="a">Winston, Sam.</subfield>
   </datafield>
   <datafield tag="245" ind1="1" ind2="2">
     <subfield code="a">A dictionary story /</subfield>
     <subfield code="c">Sam Winston.</subfield>
   </datafield>
-  <datafield tag="264" ind1=" " ind2="1">
-    <subfield code="a">London, England :</subfield>
-    <subfield code="b">Circle Press,</subfield>
-    <subfield code="c">[2006]</subfield>
+  <datafield tag="260" ind1=" " ind2=" ">
+    <subfield code="a">London :</subfield>
+    <subfield code="b">Arc Artist Editions,</subfield>
+    <subfield code="c">c2014.</subfield>
   </datafield>
   <datafield tag="300" ind1=" " ind2=" ">
-    <subfield code="a">1 folded sheet (26 unnumbered leaves) :</subfield>
-    <subfield code="b">illustrations ;</subfield>
-    <subfield code="c">36 x 14 cm</subfield>
-  </datafield>
-  <datafield tag="336" ind1=" " ind2=" ">
-    <subfield code="a">text</subfield>
-    <subfield code="b">txt</subfield>
-    <subfield code="2">rdacontent</subfield>
-  </datafield>
-  <datafield tag="337" ind1=" " ind2=" ">
-    <subfield code="a">unmediated</subfield>
-    <subfield code="b">n</subfield>
-    <subfield code="2">rdamedia</subfield>
-  </datafield>
-  <datafield tag="338" ind1=" " ind2=" ">
-    <subfield code="a">volume</subfield>
-    <subfield code="b">nc</subfield>
-    <subfield code="2">rdacarrier</subfield>
+    <subfield code="a">3 v. ;</subfield>
+    <subfield code="c">8.2 x 5.9 x 0.6 inches </subfield>
   </datafield>
   <datafield tag="500" ind1=" " ind2=" ">
-    <subfield code="a">An edition of 100. Issued in slipcase.</subfield>
+    <subfield code="a">"Initially a Dictionary Story started as a short narrative in which certain words from the dictionary became living characters that met each other –  'Spring's next victim was Lawless who was rejoicing in being knocked away from such a boring neighbour as Lawful. Lawless landed straight on top of Lawn which suddenly became very unruly. After some time Lawn was no longer and in its place sat Jungle, happily spreading its creepers across the page.'  From exploring the meaning in writing it was then applied it to its design. As I came to set the type I realised, by creating two columns, you could have the story running in one whilst the definitions of the words made images in the other." Sam Winston.</subfield>
   </datafield>
   <datafield tag="500" ind1=" " ind2=" ">
-    <subfield code="a">A strip of paper folded accordion-style to form 26 leaves, the last of which is fastened to the lower board. Printed on one side only. The story is told in words printed vertically, one word per line, on the left side of the fore-edge fold; on the right side of the fold is a definition of each word. The illustrations are made of letters.</subfield>
-  </datafield>
-  <datafield tag="500" ind1=" " ind2=" ">
-    <subfield code="a">LC has copy 34, signed by the author.</subfield>
-    <subfield code="5">DLC</subfield>
+    <subfield code="a">In plastic sleeve.</subfield>
   </datafield>
   <datafield tag="650" ind1=" " ind2="0">
-    <subfield code="a">Artists' books</subfield>
-    <subfield code="z">England</subfield>
-    <subfield code="z">London.</subfield>
+    <subfield code="a">Accordion fold format (Binding)</subfield>
   </datafield>
   <datafield tag="655" ind1=" " ind2="7">
     <subfield code="a">Artists' books</subfield>
-    <subfield code="z">England</subfield>
-    <subfield code="z">London.</subfield>
-    <subfield code="2">rbgenr</subfield>
+    <subfield code="2">aat.</subfield>
   </datafield>
-  <datafield tag="655" ind1=" " ind2="7">
-    <subfield code="a">Artists' books</subfield>
-    <subfield code="y">2006.</subfield>
-    <subfield code="2">rbgenr</subfield>
+  <datafield tag="600" ind1="1" ind2="0">
+    <subfield code="a">Winston, Sam.</subfield>
+    <subfield code="t">Dictionary story.</subfield>
   </datafield>
-  <datafield tag="710" ind1="2" ind2=" ">
-    <subfield code="a">Circle Press,</subfield>
-    <subfield code="e">publisher.</subfield>
+  <datafield tag="994" ind1=" " ind2=" ">
+    <subfield code="a">C0</subfield>
+    <subfield code="b">GSE</subfield>
   </datafield>
-  <datafield tag="710" ind1="2" ind2=" ">
-    <subfield code="a">Artists' Books Collection (Library of Congress)</subfield>
-    <subfield code="5">DLC</subfield>
-  </datafield>
-  <datafield tag="923" ind1=" " ind2=" ">
-    <subfield code="d">20100820</subfield>
-    <subfield code="n">282932</subfield>
-    <subfield code="s">Booklyn Artists Alliance</subfield>
-  </datafield>
-  <datafield tag="952" ind1=" " ind2=" ">
-    <subfield code="a">#ACQ 10-69 no. 5</subfield>
-  </datafield>
-<datafield tag="999" ind1=" " ind2=" "><subfield code="a">24UYV5G3</subfield><subfield code="b">winston / a dictionary story</subfield><subfield code="c">title-author</subfield><subfield code="d">lc</subfield></datafield></record>
+<datafield tag="999" ind1=" " ind2=" "><subfield code="a">24UYV5G3</subfield><subfield code="b">winston / a dictionary story</subfield><subfield code="c">title-author</subfield><subfield code="d">scad</subfield></datafield></record>
 </collection>
