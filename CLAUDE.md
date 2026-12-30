@@ -98,7 +98,7 @@ The build log is captured at `web/.snowman/build_log.txt`.
 
 **Hand-made corrections.** `sources/titles/display-titles.csv` (#263) and `740-variant-titles.csv`, `sources/dates/decisions.csv` (#22) and `sources/zotero/corrections.csv` (#264). The rules read the first three, and the dedup the last.
 
-**The frozen graphs.** No rule makes these, and Fuseki loads them as they are. `sources/citations.ttl` (#82) has 5,012 `ab:Citation`s, which link 3,879 books to 55 reference works, with the pages (`ab:onPageNumber`, `ab:imagesOnPageNumber`). `tools/fuzzy-match/freeze_citations.py` made it once. To make it again after a source changes, run `make -C sources -B citations.ttl`. The others are the SKOS schemes `sources/construction-methods.ttl`, `sources/subject-terms.ttl` and the hand-written `sources/image-view-types.ttl`.
+**The frozen graphs.** No rule makes these, and Fuseki loads them as they are. `sources/citations.ttl` (#82) has 5,016 `ab:Citation`s, which link 3,879 books to 55 reference works, with the pages (`ab:onPageNumber`, `ab:imagesOnPageNumber`). `tools/fuzzy-match/freeze_citations.py` made it once. To make it again after a source changes, run `make -C sources -B citations.ttl`. The others are the SKOS schemes `sources/construction-methods.ttl`, `sources/subject-terms.ttl` and the hand-written `sources/image-view-types.ttl`.
 
 ## Architecture notes beyond the README
 
