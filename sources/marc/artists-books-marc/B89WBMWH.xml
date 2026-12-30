@@ -1,53 +1,156 @@
 <?xml version='1.0' encoding='utf-8'?>
 <collection xmlns="http://www.loc.gov/MARC21/slim"><record>
-  <leader>00637nam a22002177u 4500</leader>
-  <controlfield tag="001">990016825900203941</controlfield>
-  <controlfield tag="005">20020606090541.3</controlfield>
-  <controlfield tag="008">890511|1990    pl           |||||||pol|d</controlfield>
+  <leader>02508cam a2200433 i 4500</leader>
+  <controlfield tag="001">991002554362008431</controlfield>
+  <controlfield tag="005">20260406130324.0</controlfield>
+  <controlfield tag="008">100402s2008    azua          000 0 pol d</controlfield>
   <datafield tag="035" ind1=" " ind2=" ">
-    <subfield code="a">(OCoLC)28826394</subfield>
+    <subfield code="a">(OCoLC)593359957</subfield>
+  </datafield>
+  <datafield tag="035" ind1=" " ind2=" ">
+    <subfield code="a">(OCoLC)ocn593359957</subfield>
+  </datafield>
+  <datafield tag="040" ind1=" " ind2=" ">
+    <subfield code="a">KTP</subfield>
+    <subfield code="b">eng</subfield>
+    <subfield code="e">rda</subfield>
+    <subfield code="c">KTP</subfield>
+    <subfield code="d">OCLCQ</subfield>
+    <subfield code="d">OCLCF</subfield>
+    <subfield code="d">OCLCQ</subfield>
+    <subfield code="d">OCLCO</subfield>
+    <subfield code="d">RRR</subfield>
+    <subfield code="d">OCL</subfield>
+    <subfield code="d">OCLCO</subfield>
+    <subfield code="d">OCLCQ</subfield>
+    <subfield code="d">UCW</subfield>
+    <subfield code="d">OCLCO</subfield>
+    <subfield code="d">OCLCL</subfield>
+    <subfield code="d">PSC</subfield>
+  </datafield>
+  <datafield tag="041" ind1="0" ind2=" ">
+    <subfield code="a">pol</subfield>
+    <subfield code="a">eng</subfield>
+  </datafield>
+  <datafield tag="050" ind1=" " ind2="4">
+    <subfield code="a">N7433.4.W435</subfield>
+    <subfield code="b">P37 2008</subfield>
+  </datafield>
+  <datafield tag="082" ind1="0" ind2="4">
+    <subfield code="a">702.81</subfield>
+    <subfield code="b">WEH</subfield>
+    <subfield code="1">https://id.oclc.org/worldcat/ddc/E39xrg3wh6cF3KpDpmV6hbpxbx</subfield>
+  </datafield>
+  <datafield tag="090" ind1=" " ind2=" ">
+    <subfield code="a">NF955 .P63 .W34.8p</subfield>
   </datafield>
   <datafield tag="100" ind1="1" ind2=" ">
-    <subfield code="a">Lewandowski, Jan.</subfield>
+    <subfield code="a">Wehr, Beata,</subfield>
+    <subfield code="e">artist.</subfield>
+    <subfield code="0">http://id.loc.gov/authorities/names/no99021485</subfield>
   </datafield>
   <datafield tag="245" ind1="1" ind2="0">
     <subfield code="a">Paszport /</subfield>
-    <subfield code="c">Jan Lewandowski.</subfield>
-  </datafield>
-  <datafield tag="250" ind1=" " ind2=" ">
-    <subfield code="a">Wyd. 1.</subfield>
+    <subfield code="c">[Beata Wehr].</subfield>
   </datafield>
   <datafield tag="260" ind1=" " ind2=" ">
-    <subfield code="a">Warszawa :</subfield>
-    <subfield code="b">Instytut Wydawniczy Pax,</subfield>
-    <subfield code="c">1990.</subfield>
+    <subfield code="a">[Tucson, Arizona] :</subfield>
+    <subfield code="b">Beata Wehr,</subfield>
+    <subfield code="c">2008.</subfield>
   </datafield>
   <datafield tag="300" ind1=" " ind2=" ">
-    <subfield code="a">220 p. ;</subfield>
-    <subfield code="c">20 cm.</subfield>
+    <subfield code="a">1 volume (unpaged) :</subfield>
+    <subfield code="b">illustrations (some color) ;</subfield>
+    <subfield code="c">14 cm</subfield>
   </datafield>
-  <datafield tag="900" ind1=" " ind2=" ">
-    <subfield code="a">001682590</subfield>
+  <datafield tag="336" ind1=" " ind2=" ">
+    <subfield code="a">text</subfield>
+    <subfield code="b">txt</subfield>
+    <subfield code="2">rdacontent</subfield>
   </datafield>
-  <datafield tag="901" ind1="3" ind2=" ">
-    <subfield code="a">AHX2570</subfield>
+  <datafield tag="336" ind1=" " ind2=" ">
+    <subfield code="a">still image</subfield>
+    <subfield code="b">sti</subfield>
+    <subfield code="2">rdacontent</subfield>
   </datafield>
-  <datafield tag="903" ind1=" " ind2=" ">
-    <subfield code="a">MHAHX25703HU</subfield>
+  <datafield tag="337" ind1=" " ind2=" ">
+    <subfield code="a">unmediated</subfield>
+    <subfield code="b">n</subfield>
+    <subfield code="2">rdamedia</subfield>
   </datafield>
-  <datafield tag="905" ind1=" " ind2=" ">
-    <subfield code="a">PG^0000</subfield>
+  <datafield tag="338" ind1=" " ind2=" ">
+    <subfield code="a">volume</subfield>
+    <subfield code="b">nc</subfield>
+    <subfield code="2">rdacarrier</subfield>
   </datafield>
-  <datafield tag="991" ind1=" " ind2=" ">
-    <subfield code="b">2023-03-02</subfield>
-    <subfield code="c">WorldCat record encoding level change</subfield>
+  <datafield tag="500" ind1=" " ind2=" ">
+    <subfield code="a">Title from cover.</subfield>
   </datafield>
-  <datafield tag="991" ind1=" " ind2=" ">
-    <subfield code="b">2024-08-08</subfield>
-    <subfield code="c">WorldCat record variable field(s) change: 758</subfield>
+  <datafield tag="500" ind1=" " ind2=" ">
+    <subfield code="a">Issued in a limited edition of 50 copies.</subfield>
   </datafield>
-  <datafield tag="998" ind1=" " ind2=" ">
-    <subfield code="a">NO-OVERLAY</subfield>
+  <datafield tag="500" ind1=" " ind2=" ">
+    <subfield code="a">Clark Art Institute Library copy numbered 32/50.</subfield>
+    <subfield code="5">CLART</subfield>
   </datafield>
-<datafield tag="999" ind1=" " ind2=" "><subfield code="a">B89WBMWH</subfield><subfield code="b">wehr / paszport</subfield><subfield code="c">title-author</subfield><subfield code="d">harvard</subfield></datafield></record>
+  <datafield tag="520" ind1=" " ind2=" ">
+    <subfield code="a">"Paszport presents and re-presents Beata Wehr's nomadic life, encapsulating and juxtaposing her travels in time and distance. A presumably unchanging fingerprint is background and foreground to a stamp that shouts "Alien" and a series of photographs that document external and personal change. The center spread show a surreal landscape of columns topped by Polish heroes amid saguaro cacti, which is frame for this artist's life, in both time and distance - from Poland to Tucson."--Vamp &amp; Tramp.</subfield>
+  </datafield>
+  <datafield tag="546" ind1=" " ind2=" ">
+    <subfield code="a">Text in Polish and English.</subfield>
+  </datafield>
+  <datafield tag="563" ind1=" " ind2=" ">
+    <subfield code="a">Small paper bound book with a sewn twine binding. Includes a matching white paper envelope for storage. Pages are hole punched.</subfield>
+  </datafield>
+  <datafield tag="600" ind1="1" ind2="0">
+    <subfield code="a">Wehr, Beata</subfield>
+    <subfield code="x">Travel.</subfield>
+  </datafield>
+  <datafield tag="650" ind1=" " ind2="0">
+    <subfield code="a">Artists' books</subfield>
+    <subfield code="v">Specimens.</subfield>
+    <subfield code="0">http://id.loc.gov/authorities/subjects/sh2023000629</subfield>
+  </datafield>
+  <datafield tag="650" ind1=" " ind2="0">
+    <subfield code="a">Passports.</subfield>
+    <subfield code="0">http://id.loc.gov/authorities/subjects/sh85098541</subfield>
+  </datafield>
+  <datafield tag="650" ind1=" " ind2="0">
+    <subfield code="a">Emigration and immigration in art.</subfield>
+    <subfield code="0">http://id.loc.gov/authorities/subjects/sh99001150</subfield>
+  </datafield>
+  <datafield tag="655" ind1=" " ind2="7">
+    <subfield code="a">Artists' books (books)</subfield>
+    <subfield code="2">aat</subfield>
+  </datafield>
+  <datafield tag="655" ind1=" " ind2="7">
+    <subfield code="a">Artists' books.</subfield>
+    <subfield code="2">lcgft</subfield>
+    <subfield code="0">http://id.loc.gov/authorities/genreForms/gf2017027220</subfield>
+  </datafield>
+  <datafield tag="901" ind1=" " ind2=" ">
+    <subfield code="a">bb cat date: 2026-03-27</subfield>
+  </datafield>
+  <datafield tag="902" ind1=" " ind2=" ">
+    <subfield code="a">Processed by Backstage 2026-04</subfield>
+  </datafield>
+  <datafield tag="990" ind1=" " ind2=" ">
+    <subfield code="a">Artists' books</subfield>
+  </datafield>
+  <datafield tag="AVA" ind1=" " ind2=" ">
+    <subfield code="0">991002554362008431</subfield>
+    <subfield code="8">2242252810008431</subfield>
+    <subfield code="a">01CLARKART_INST</subfield>
+    <subfield code="b">MAIN</subfield>
+    <subfield code="c">Artists Books</subfield>
+    <subfield code="d">NF955 .P63 .W34.8p</subfield>
+    <subfield code="e">available</subfield>
+    <subfield code="f">1</subfield>
+    <subfield code="g">0</subfield>
+    <subfield code="j">ABX</subfield>
+    <subfield code="k">0</subfield>
+    <subfield code="p">1</subfield>
+    <subfield code="q">Clark</subfield>
+  </datafield>
+<datafield tag="999" ind1=" " ind2=" "><subfield code="a">B89WBMWH</subfield><subfield code="b">wehr / paszport</subfield><subfield code="c">title-author</subfield><subfield code="d">clark</subfield></datafield></record>
 </collection>

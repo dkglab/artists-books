@@ -1,106 +1,286 @@
 <?xml version='1.0' encoding='utf-8'?>
 <collection xmlns="http://www.loc.gov/MARC21/slim"><record>
-  <leader>01303cam a2200361 a 4500</leader>
-  <controlfield tag="001">9921868730001551</controlfield>
-  <controlfield tag="005">20231211140138.0</controlfield>
-  <controlfield tag="008">060209s2006    fr a          000 0 eng d</controlfield>
-  <controlfield tag="009">811357</controlfield>
+  <leader>03070cam a2200649 a 4500</leader>
+  <controlfield tag="001">991003647919707141</controlfield>
+  <controlfield tag="005">20230215114638.0</controlfield>
+  <controlfield tag="008">920819s1968    cauac         000 0 eng d</controlfield>
   <datafield tag="035" ind1=" " ind2=" ">
-    <subfield code="9">2811-357</subfield>
+    <subfield code="a">(nynyarc)b8468771-01nya_inst</subfield>
   </datafield>
   <datafield tag="035" ind1=" " ind2=" ">
-    <subfield code="a">811357</subfield>
+    <subfield code="a">(OCoLC)3485659</subfield>
+    <subfield code="9">ExL</subfield>
   </datafield>
   <datafield tag="035" ind1=" " ind2=" ">
-    <subfield code="a">(CMalG)811357-gettydb-Voyager</subfield>
+    <subfield code="a">(CStRLIN)NYBA92-B5431</subfield>
   </datafield>
   <datafield tag="035" ind1=" " ind2=" ">
-    <subfield code="a">(OCoLC)313839541</subfield>
+    <subfield code="9">NYMX89-B155</subfield>
   </datafield>
   <datafield tag="040" ind1=" " ind2=" ">
-    <subfield code="a">JPG</subfield>
-    <subfield code="c">JPG</subfield>
+    <subfield code="a">CU-SB</subfield>
+    <subfield code="c">CU-SB</subfield>
+    <subfield code="d">NNMoMA</subfield>
+  </datafield>
+  <datafield tag="043" ind1=" " ind2=" ">
+    <subfield code="a">n-us---</subfield>
   </datafield>
   <datafield tag="090" ind1=" " ind2=" ">
-    <subfield code="a">Z232.O58</subfield>
-    <subfield code="b">A1 2006k</subfield>
+    <subfield code="a">N200</subfield>
+    <subfield code="b">R876 A1bu</subfield>
+    <subfield code="p">1</subfield>
+    <subfield code="i">08/19/92 C</subfield>
+  </datafield>
+  <datafield tag="090" ind1=" " ind2=" ">
+    <subfield code="a">B48295 A12b</subfield>
+    <subfield code="i">01/11/89 C</subfield>
   </datafield>
   <datafield tag="100" ind1="1" ind2=" ">
-    <subfield code="a">Tremblay, John,</subfield>
-    <subfield code="d">1966-</subfield>
+    <subfield code="a">Ruscha, Edward</subfield>
+    <subfield code="0">http://id.loc.gov/authorities/names/n50022260</subfield>
+    <subfield code="1">http://viaf.org/viaf/54182318</subfield>
   </datafield>
   <datafield tag="245" ind1="1" ind2="0">
-    <subfield code="a">149 business cards /</subfield>
-    <subfield code="c">John Tremblay.</subfield>
-  </datafield>
-  <datafield tag="246" ind1="3" ind2=" ">
-    <subfield code="a">One hundred forty-nine business cards</subfield>
-  </datafield>
-  <datafield tag="250" ind1=" " ind2=" ">
-    <subfield code="a">1st ed.</subfield>
+    <subfield code="a">Business cards /</subfield>
+    <subfield code="c">by Billy Al Bengston and Edward Ruscha.</subfield>
   </datafield>
   <datafield tag="260" ind1=" " ind2=" ">
-    <subfield code="a">Paris :</subfield>
-    <subfield code="b">Onestar Press,</subfield>
-    <subfield code="c">c2006.</subfield>
+    <subfield code="a">[Hollywood, Calif.] :</subfield>
+    <subfield code="b">Billy Al Bengston &amp; Edward Ruscha, Inc.,</subfield>
+    <subfield code="c">c1968.</subfield>
   </datafield>
   <datafield tag="300" ind1=" " ind2=" ">
-    <subfield code="a">150 p. :</subfield>
-    <subfield code="b">all ill. ;</subfield>
+    <subfield code="a">[29] p. :</subfield>
+    <subfield code="b">ill., ports. ;</subfield>
     <subfield code="c">23 cm.</subfield>
   </datafield>
-  <datafield tag="590" ind1=" " ind2=" ">
-    <subfield code="a">Getty copy stamped 08.</subfield>
+  <datafield tag="336" ind1=" " ind2=" ">
+    <subfield code="a">text</subfield>
+    <subfield code="b">txt</subfield>
+    <subfield code="2">rdacontent</subfield>
+  </datafield>
+  <datafield tag="337" ind1=" " ind2=" ">
+    <subfield code="a">unmediated</subfield>
+    <subfield code="b">n</subfield>
+    <subfield code="2">rdamedia</subfield>
+  </datafield>
+  <datafield tag="338" ind1=" " ind2=" ">
+    <subfield code="a">volume</subfield>
+    <subfield code="b">nc</subfield>
+    <subfield code="2">rdacarrier</subfield>
   </datafield>
   <datafield tag="500" ind1=" " ind2=" ">
-    <subfield code="a">Photographs of business cards.</subfield>
+    <subfield code="a">Photograph mounted on cover, signed by Ed Ruscha.</subfield>
   </datafield>
   <datafield tag="500" ind1=" " ind2=" ">
-    <subfield code="a">From an ed. of 250 copies. Also limited ed. of 10 copies (+ 2 AP) with multiple by the artist.</subfield>
+    <subfield code="a">Samples of business cards stapled on last page.</subfield>
+  </datafield>
+  <datafield tag="500" ind1=" " ind2=" ">
+    <subfield code="3">MoMA:</subfield>
+    <subfield code="a">MoMA's copy inscribed by B.A.B., "For Kynaston--you owe us ten bucks a we don't forget," on cover.</subfield>
+    <subfield code="5">NNMoMA</subfield>
+  </datafield>
+  <datafield tag="510" ind1="4" ind2=" ">
+    <subfield code="a">Franklin Furnace Archive artists book bibliography,</subfield>
+    <subfield code="c">1977-1979</subfield>
+  </datafield>
+  <datafield tag="650" ind1=" " ind2="0">
+    <subfield code="a">Artists' books</subfield>
+    <subfield code="z">United States.</subfield>
+    <subfield code="0">http://id.loc.gov/authorities/subjects/sh2007101486</subfield>
+  </datafield>
+  <datafield tag="600" ind1="1" ind2="0">
+    <subfield code="a">Ruscha, Edward</subfield>
+    <subfield code="0">http://id.loc.gov/authorities/names/n50022260</subfield>
+    <subfield code="1">http://viaf.org/viaf/54182318</subfield>
   </datafield>
   <datafield tag="655" ind1=" " ind2="7">
     <subfield code="a">Artists' books</subfield>
-    <subfield code="z">France</subfield>
-    <subfield code="y">21st century.</subfield>
+    <subfield code="y">1968.</subfield>
     <subfield code="2">aat</subfield>
   </datafield>
-  <datafield tag="650" ind1=" " ind2="0">
-    <subfield code="a">Business cards</subfield>
-    <subfield code="v">Pictorial works.</subfield>
+  <datafield tag="700" ind1="1" ind2=" ">
+    <subfield code="a">Bengston, Billy Al.</subfield>
+    <subfield code="0">http://id.loc.gov/authorities/names/n81066767</subfield>
+    <subfield code="1">http://viaf.org/viaf/79402865</subfield>
   </datafield>
-  <datafield tag="710" ind1="2" ind2=" ">
-    <subfield code="a">Onestar Press.</subfield>
+  <datafield tag="752" ind1=" " ind2=" ">
+    <subfield code="a">North America.</subfield>
   </datafield>
-  <datafield tag="921" ind1=" " ind2=" ">
-    <subfield code="d">sc</subfield>
-    <subfield code="e">20090310</subfield>
+  <datafield tag="752" ind1=" " ind2=" ">
+    <subfield code="a">United States</subfield>
+    <subfield code="b">California</subfield>
+    <subfield code="d">Hollywood.</subfield>
+  </datafield>
+  <datafield tag="852" ind1=" " ind2=" ">
+    <subfield code="a">NNMoMA</subfield>
+    <subfield code="x">ABGEO2012</subfield>
+  </datafield>
+  <datafield tag="852" ind1=" " ind2=" ">
+    <subfield code="a">NNMoMA</subfield>
+    <subfield code="x">MO20120424 kl</subfield>
+  </datafield>
+  <datafield tag="902" ind1=" " ind2=" ">
+    <subfield code="a">211005</subfield>
+    <subfield code="d">081203</subfield>
+  </datafield>
+  <datafield tag="902" ind1=" " ind2=" ">
+    <subfield code="d">081209</subfield>
+  </datafield>
+  <datafield tag="902" ind1=" " ind2=" ">
+    <subfield code="d">081205</subfield>
+  </datafield>
+  <datafield tag="906" ind1=" " ind2=" ">
+    <subfield code="3">Brooklyn:</subfield>
+    <subfield code="a">2005 Updates</subfield>
+  </datafield>
+  <datafield tag="910" ind1=" " ind2=" ">
+    <subfield code="a">.b8468771</subfield>
   </datafield>
   <datafield tag="935" ind1=" " ind2=" ">
-    <subfield code="a">c</subfield>
+    <subfield code="a">4528 (NBB)</subfield>
   </datafield>
-  <datafield tag="936" ind1=" " ind2=" ">
-    <subfield code="c">!dw</subfield>
+  <datafield tag="935" ind1=" " ind2=" ">
+    <subfield code="a">33801 (NNMoMA)</subfield>
+  </datafield>
+  <datafield tag="945" ind1=" " ind2=" ">
+    <subfield code="a">N200</subfield>
+    <subfield code="a">R876 A1bu</subfield>
+    <subfield code="g">0</subfield>
+    <subfield code="j">0</subfield>
+    <subfield code="l">basa</subfield>
+    <subfield code="o">-</subfield>
+    <subfield code="p">$0.00</subfield>
+    <subfield code="q">-</subfield>
+    <subfield code="r">-</subfield>
+    <subfield code="s">-</subfield>
+    <subfield code="t">2</subfield>
+    <subfield code="u">6</subfield>
+    <subfield code="v">0</subfield>
+    <subfield code="w">4</subfield>
+    <subfield code="x">0</subfield>
+    <subfield code="y">.i17605635</subfield>
+    <subfield code="z">081209</subfield>
+  </datafield>
+  <datafield tag="945" ind1=" " ind2=" ">
+    <subfield code="a">B48295 A12b</subfield>
+    <subfield code="g">0</subfield>
+    <subfield code="i">300177052</subfield>
+    <subfield code="j">0</subfield>
+    <subfield code="l">mma</subfield>
+    <subfield code="o">-</subfield>
+    <subfield code="p">$0.00</subfield>
+    <subfield code="q">-</subfield>
+    <subfield code="r">-</subfield>
+    <subfield code="s">-</subfield>
+    <subfield code="t">2</subfield>
+    <subfield code="u">15</subfield>
+    <subfield code="v">1</subfield>
+    <subfield code="w">11</subfield>
+    <subfield code="x">0</subfield>
+    <subfield code="y">.i14318490</subfield>
+    <subfield code="z">081205</subfield>
   </datafield>
   <datafield tag="948" ind1=" " ind2=" ">
-    <subfield code="a">OCLC D160707.R807886 20160727</subfield>
+    <subfield code="a">RDA ENRICHED</subfield>
+  </datafield>
+  <datafield tag="948" ind1=" " ind2=" ">
+    <subfield code="a">LTI 11/14/2008</subfield>
+  </datafield>
+  <datafield tag="948" ind1=" " ind2=" ">
+    <subfield code="a">MARS</subfield>
+  </datafield>
+  <datafield tag="950" ind1=" " ind2=" ">
+    <subfield code="3">Brooklyn:</subfield>
+    <subfield code="i">08/19/92 C</subfield>
+    <subfield code="5">0:</subfield>
+    <subfield code="l">1MAIN</subfield>
+  </datafield>
+  <datafield tag="950" ind1=" " ind2=" ">
+    <subfield code="3">MoMA:</subfield>
+    <subfield code="l">AB</subfield>
+    <subfield code="u">AB per CP</subfield>
+    <subfield code="i">01/11/89 C</subfield>
+  </datafield>
+  <datafield tag="952" ind1=" " ind2=" ">
+    <subfield code="a">NNMoMA</subfield>
+    <subfield code="x">ABGEO2012</subfield>
+  </datafield>
+  <datafield tag="952" ind1=" " ind2=" ">
+    <subfield code="a">NNMoMA</subfield>
+    <subfield code="x">MO20120424 kl</subfield>
+  </datafield>
+  <datafield tag="955" ind1=" " ind2=" ">
+    <subfield code="3">Brooklyn:</subfield>
+    <subfield code="s">03/73 Lt. Impress. $10.50</subfield>
+    <subfield code="i">08/19/92 C</subfield>
+    <subfield code="l">1MAIN</subfield>
   </datafield>
   <datafield tag="996" ind1=" " ind2=" ">
-    <subfield code="a">Little press collection (Getty Research Institute)</subfield>
+    <subfield code="b">1</subfield>
+    <subfield code="c">081119</subfield>
+    <subfield code="d">m</subfield>
+    <subfield code="e">1</subfield>
+    <subfield code="f">-</subfield>
+    <subfield code="g">0</subfield>
+    <subfield code="l">(2)bas</subfield>
+    <subfield code="l">(2)mm</subfield>
+  </datafield>
+  <datafield tag="998" ind1=" " ind2=" ">
+    <subfield code="3">MoMA:</subfield>
+    <subfield code="a">01/11/89</subfield>
+    <subfield code="t">c</subfield>
+    <subfield code="s">9114</subfield>
+    <subfield code="n">NNMoMA</subfield>
+    <subfield code="w">NYMX89B155</subfield>
+    <subfield code="d">01/11/89</subfield>
+    <subfield code="c">DAS</subfield>
+    <subfield code="b">DAS</subfield>
+    <subfield code="l">NYMX</subfield>
+  </datafield>
+  <datafield tag="998" ind1=" " ind2=" ">
+    <subfield code="3">Brooklyn:</subfield>
+    <subfield code="a">08/19/92</subfield>
+    <subfield code="t">c</subfield>
+    <subfield code="s">9114</subfield>
+    <subfield code="n">NBB</subfield>
+    <subfield code="w">NYBA92B5431</subfield>
+    <subfield code="d">08/06/01</subfield>
+    <subfield code="c">LHW</subfield>
+    <subfield code="b">RET</subfield>
+    <subfield code="l">NYBA</subfield>
   </datafield>
   <datafield tag="AVA" ind1=" " ind2=" ">
-    <subfield code="0">9921868730001551</subfield>
-    <subfield code="8">22113847720001551</subfield>
-    <subfield code="a">01GRI_INST</subfield>
-    <subfield code="b">SC</subfield>
-    <subfield code="c">SPECIAL COLLECTIONS - CONTACT REFERENCE</subfield>
-    <subfield code="d">Z232.O58 A1 2006k</subfield>
+    <subfield code="0">991003647919707141</subfield>
+    <subfield code="8">2294819460007141</subfield>
+    <subfield code="a">01NYA_INST</subfield>
+    <subfield code="b">Brooklyn</subfield>
+    <subfield code="c">Brooklyn Artists' Books</subfield>
+    <subfield code="d">SCR/AB N200 R876 A1bu</subfield>
     <subfield code="e">available</subfield>
     <subfield code="f">1</subfield>
     <subfield code="g">0</subfield>
-    <subfield code="j">2LP</subfield>
+    <subfield code="i">brooklyn</subfield>
+    <subfield code="j">basa</subfield>
     <subfield code="k">0</subfield>
     <subfield code="p">1</subfield>
-    <subfield code="q">GRI Special Collections</subfield>
+    <subfield code="q">Brooklyn Museum Libraries &amp; Archives</subfield>
   </datafield>
-<datafield tag="999" ind1=" " ind2=" "><subfield code="a">IIHEMH44</subfield><subfield code="b">bengston / business cards</subfield><subfield code="c">title-author</subfield><subfield code="d">getty</subfield></datafield></record>
+  <datafield tag="AVA" ind1=" " ind2=" ">
+    <subfield code="0">991003647919707141</subfield>
+    <subfield code="8">2294819440007141</subfield>
+    <subfield code="a">01NYA_INST</subfield>
+    <subfield code="b">MoMA</subfield>
+    <subfield code="c">MoMA Manhattan Artists' Books</subfield>
+    <subfield code="d">B48295 A12b</subfield>
+    <subfield code="e">available</subfield>
+    <subfield code="f">1</subfield>
+    <subfield code="g">0</subfield>
+    <subfield code="i">moma</subfield>
+    <subfield code="j">mma</subfield>
+    <subfield code="k">1</subfield>
+    <subfield code="p">2</subfield>
+    <subfield code="q">Museum of Modern Art Library</subfield>
+  </datafield>
+<datafield tag="999" ind1=" " ind2=" "><subfield code="a">IIHEMH44</subfield><subfield code="b">bengston / business cards</subfield><subfield code="c">title-author</subfield><subfield code="d">nyarc</subfield></datafield></record>
 </collection>

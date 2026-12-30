@@ -1,60 +1,84 @@
 <?xml version='1.0' encoding='utf-8'?>
 <collection xmlns="http://www.loc.gov/MARC21/slim"><record>
-  <leader>01056nkm a2200229 a 4500</leader>
-  <controlfield tag="001">990074836310203941</controlfield>
-  <controlfield tag="005">20020606104010.5</controlfield>
-  <controlfield tag="008">940822s1861    xxu|||  ||||||   |k|eng|d</controlfield>
+  <leader>01772cam a2200313Ia 4500</leader>
+  <controlfield tag="001">ocm55201849</controlfield>
+  <controlfield tag="003">OCoLC</controlfield>
+  <controlfield tag="005">20070418101933.0</controlfield>
+  <controlfield tag="008">040518s2002    nyua          000 0 eng d</controlfield>
   <datafield tag="035" ind1=" " ind2=" ">
-    <subfield code="a">(OCoLC)82111411</subfield>
+    <subfield code="a">(OCoLC)55201849</subfield>
+  </datafield>
+  <datafield tag="040" ind1=" " ind2=" ">
+    <subfield code="a">IQU</subfield>
+    <subfield code="c">IQU</subfield>
+    <subfield code="d">OCLCQ</subfield>
+    <subfield code="d">WAU</subfield>
+    <subfield code="d">GSE</subfield>
+  </datafield>
+  <datafield tag="043" ind1=" " ind2=" ">
+    <subfield code="a">n-us-ny</subfield>
+  </datafield>
+  <datafield tag="049" ind1=" " ind2=" ">
+    <subfield code="a">GSEM</subfield>
+  </datafield>
+  <datafield tag="090" ind1=" " ind2=" ">
+    <subfield code="a">N7433.4.S3347</subfield>
+    <subfield code="b">H8 2002</subfield>
   </datafield>
   <datafield tag="100" ind1="1" ind2=" ">
-    <subfield code="a">Darley, Felix Octavius Carr,</subfield>
-    <subfield code="d">1822-1888.</subfield>
+    <subfield code="a">Schaer, Miriam.</subfield>
   </datafield>
   <datafield tag="245" ind1="1" ind2="0">
-    <subfield code="a">[Hush]</subfield>
+    <subfield code="a">Hush /</subfield>
+    <subfield code="c">[text: The towers by Stan Pinkwas ; book design: Miriam Schaer for the sculpture Hush].</subfield>
   </datafield>
   <datafield tag="260" ind1=" " ind2=" ">
-    <subfield code="c">ca. 1861.</subfield>
+    <subfield code="a">Brooklyn, NY :</subfield>
+    <subfield code="b">M. Schaer,</subfield>
+    <subfield code="c">c2002.</subfield>
   </datafield>
   <datafield tag="300" ind1=" " ind2=" ">
-    <subfield code="a">1 drawing on off-white paper :</subfield>
-    <subfield code="b">black wash over graphite;</subfield>
-    <subfield code="c">47 x 38 cm.</subfield>
+    <subfield code="a">40 unnumbered pages : </subfield>
+    <subfield code="b"> illustrations ; </subfield>
+    <subfield code="c"> 13 cm.</subfield>
   </datafield>
   <datafield tag="500" ind1=" " ind2=" ">
-    <subfield code="a">Signed in ink, lower left, "F.O.C. Darley fecit."</subfield>
+    <subfield code="a">Coptic stich binding on outer edges of heart pages, with unique binding in the middle. </subfield>
   </datafield>
   <datafield tag="500" ind1=" " ind2=" ">
-    <subfield code="a">Depicts a seated male figure and a kneeling boy. Inscription: "his shoulder. 'Be a man; you are nearly one by years, God help you.' [...] p. 73[crossed out]". An engraving after this drawing was published as "Hush" as the frontispiece to the Household edition of Charles Dickens' Nicholas Nickleby, v.1 (W.A. Townsend, New York, 1861)</subfield>
+    <subfield code="a">Limited ed. of 15 copies, signed by the artist.</subfield>
   </datafield>
-  <datafield tag="655" ind1=" " ind2="7">
-    <subfield code="a">Frontispieces</subfield>
-    <subfield code="z">United States</subfield>
-    <subfield code="y">19th century.</subfield>
-    <subfield code="2">gmgpc</subfield>
+  <datafield tag="500" ind1=" " ind2=" ">
+    <subfield code="a">"Produced on a Macintosh G4 using orator in Quark. Printed on the Epson Photo EX on Whatman HP 90 lb."--colophon.</subfield>
   </datafield>
-  <datafield tag="655" ind1=" " ind2="7">
-    <subfield code="a">Drawings</subfield>
-    <subfield code="z">American</subfield>
-    <subfield code="y">19th century.</subfield>
-    <subfield code="2">gmgpc</subfield>
+  <datafield tag="500" ind1=" " ind2=" ">
+    <subfield code="a">Cover and pages hand cut into heart shapes, each page with background of toned graphic photograph of a partial face, with eyes and nose fit into the heart shape. Pages are cut mirror-style, each sewn with bound link stitch along fold. First produced as the inset book for the unique sculpture "Hush", a personal response by the artist to the attack on the World Trade Center. Wrapped in single folded sheet with photograph of sculpture "Hush" copied onto front and with a photograph glued onto inside; poem on back page.</subfield>
   </datafield>
-  <datafield tag="700" ind1="1" ind2=" ">
-    <subfield code="a">Dickens, Charles,</subfield>
-    <subfield code="d">1812-1870</subfield>
+  <datafield tag="500" ind1=" " ind2=" ">
+    <subfield code="a">Savannah College of Art and Design owns edition 2/15. Signed by Pinkwas and Schaer, and dated.</subfield>
   </datafield>
-  <datafield tag="900" ind1=" " ind2=" ">
-    <subfield code="a">007483631</subfield>
+  <datafield tag="600" ind1="1" ind2="0">
+    <subfield code="a">Schaer, Miriam.</subfield>
+    <subfield code="x">Artists' books.</subfield>
   </datafield>
-  <datafield tag="901" ind1="3" ind2=" ">
-    <subfield code="a">BKB9103</subfield>
+  <datafield tag="650" ind1=" " ind2="0">
+    <subfield code="a">September 11 Terrorist Attacks, 2001</subfield>
+    <subfield code="v">Poetry.</subfield>
   </datafield>
-  <datafield tag="903" ind1=" " ind2=" ">
-    <subfield code="a">MHBKB91033HU</subfield>
+  <datafield tag="650" ind1=" " ind2="0">
+    <subfield code="a">Artists' books.</subfield>
   </datafield>
-  <datafield tag="998" ind1=" " ind2=" ">
-    <subfield code="a">NO-OVERLAY</subfield>
+  <datafield tag="650" ind1=" " ind2="0">
+    <subfield code="a">Artists' books </subfield>
+    <subfield code="z"> United States.</subfield>
   </datafield>
-<datafield tag="999" ind1=" " ind2=" "><subfield code="a">SZZMHMAG</subfield><subfield code="b">pinkwas / hush</subfield><subfield code="c">title-author</subfield><subfield code="d">harvard</subfield></datafield></record>
+  <datafield tag="700" ind1="1" ind2="2">
+    <subfield code="a">Pinkwas, Stan.</subfield>
+    <subfield code="t">Towers.</subfield>
+  </datafield>
+  <datafield tag="994" ind1=" " ind2=" ">
+    <subfield code="a">C0</subfield>
+    <subfield code="b">GSE</subfield>
+  </datafield>
+<datafield tag="999" ind1=" " ind2=" "><subfield code="a">SZZMHMAG</subfield><subfield code="b">pinkwas / hush</subfield><subfield code="c">title-author</subfield><subfield code="d">scad</subfield></datafield></record>
 </collection>

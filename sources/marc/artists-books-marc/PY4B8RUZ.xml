@@ -1,75 +1,121 @@
 <?xml version='1.0' encoding='utf-8'?>
 <collection xmlns="http://www.loc.gov/MARC21/slim"><record>
-  <leader>00856nam a2200277K  4500</leader>
-  <controlfield tag="001">990069389370203941</controlfield>
-  <controlfield tag="005">20020606163548.3</controlfield>
-  <controlfield tag="008">960708s1935    nyu           000 0 eng d</controlfield>
+  <leader>02572cam a2200373 a 4500</leader>
+  <controlfield tag="001">990033420150302486</controlfield>
+  <controlfield tag="005">20160112001911.0</controlfield>
+  <controlfield tag="008">130911s2012    vaua          000 p eng d</controlfield>
   <datafield tag="035" ind1=" " ind2=" ">
-    <subfield code="a">(OCoLC)235956868</subfield>
+    <subfield code="a">(Aleph)003342015EMU01</subfield>
+  </datafield>
+  <datafield tag="035" ind1=" " ind2=" ">
+    <subfield code="a">(OCoLC)857854071</subfield>
   </datafield>
   <datafield tag="040" ind1=" " ind2=" ">
-    <subfield code="a">HLS</subfield>
-    <subfield code="c">HLS</subfield>
+    <subfield code="a">CLU</subfield>
+    <subfield code="b">eng</subfield>
+    <subfield code="c">CLU</subfield>
+    <subfield code="d">OCLCQ</subfield>
+    <subfield code="d">UtOrBLW</subfield>
   </datafield>
-  <datafield tag="050" ind1=" " ind2="4">
-    <subfield code="a">TT160</subfield>
-    <subfield code="b">.S4</subfield>
+  <datafield tag="049" ind1=" " ind2=" ">
+    <subfield code="a">EMUU</subfield>
   </datafield>
-  <datafield tag="100" ind1="1" ind2=" ">
-    <subfield code="a">Showalter, Hazel F.</subfield>
+  <datafield tag="090" ind1=" " ind2=" ">
+    <subfield code="a">N7433.35.U6</subfield>
+    <subfield code="b">B69 2012</subfield>
   </datafield>
-  <datafield tag="245" ind1="1" ind2="4">
-    <subfield code="a">The box book.</subfield>
+  <datafield tag="245" ind1="0" ind2="5">
+    <subfield code="a">[The box book /</subfield>
+    <subfield code="c">VCUarts program].</subfield>
   </datafield>
-  <datafield tag="260" ind1=" " ind2=" ">
-    <subfield code="a">New York,</subfield>
-    <subfield code="b">The Macmillan company,</subfield>
-    <subfield code="c">1935.</subfield>
+  <datafield tag="264" ind1=" " ind2="1">
+    <subfield code="a">[Richmond, Va.] :</subfield>
+    <subfield code="b">[VCUarts Bowe House Press],</subfield>
+    <subfield code="c">[2012]</subfield>
   </datafield>
   <datafield tag="300" ind1=" " ind2=" ">
-    <subfield code="a">xi, 185 p.</subfield>
-    <subfield code="b">illus.</subfield>
-    <subfield code="c">18 cm.</subfield>
+    <subfield code="a">3 broadsides :</subfield>
+    <subfield code="b">illustrations ;</subfield>
+    <subfield code="c">23 x 46 cm</subfield>
+  </datafield>
+  <datafield tag="336" ind1=" " ind2=" ">
+    <subfield code="a">text</subfield>
+    <subfield code="b">txt</subfield>
+    <subfield code="2">rdacontent</subfield>
+  </datafield>
+  <datafield tag="337" ind1=" " ind2=" ">
+    <subfield code="a">unmediated</subfield>
+    <subfield code="b">n</subfield>
+    <subfield code="2">rdamedia</subfield>
+  </datafield>
+  <datafield tag="338" ind1=" " ind2=" ">
+    <subfield code="a">sheet</subfield>
+    <subfield code="b">nb</subfield>
+    <subfield code="2">rdacarrier</subfield>
   </datafield>
   <datafield tag="500" ind1=" " ind2=" ">
-    <subfield code="a">"The work and play series."</subfield>
+    <subfield code="a">Title, statement of responsibility, and publishing info from Vamp &amp; Tramp website, viewed Sept. 11, 2013.</subfield>
+  </datafield>
+  <datafield tag="500" ind1=" " ind2=" ">
+    <subfield code="a">A collaboration between seventeen design students and six poets.</subfield>
+  </datafield>
+  <datafield tag="500" ind1=" " ind2=" ">
+    <subfield code="a">Broadsides are unassembled boxes, letterpress printed. Housed in a chipboard wrapper, matchbook cover bound, letterpress printed, and secured by a rubber band. Staple binding.</subfield>
+  </datafield>
+  <datafield tag="500" ind1=" " ind2=" ">
+    <subfield code="a">Boxes are 4 x 4 x 4", 3.5 x 3.5 x 3.5", and 3 x 3 x 3."</subfield>
+  </datafield>
+  <datafield tag="500" ind1=" " ind2=" ">
+    <subfield code="a">Limited edition of 40 copies, numbered in pencil.</subfield>
+  </datafield>
+  <datafield tag="505" ind1="0" ind2=" ">
+    <subfield code="a">Box 1. Jail box / by Liz Canfield and Alex Fulton -- A nerve / by Danielle Shutt and Lynn Nguyen -- Puss in box / by Melissa Johnson and Tim West -- Confident A.M. / by Danielle Shutt and Kathryn Stern -- The diner shrieking evil / by Nicholas Reading and Mara Hyman -- Box 2. Do not / by Melissa Johnson and Jane Cornell -- Light years in the observatory / by Celina Williams and Eliza VanZoeren -- A terrible terrible villanelle / by Celina Williams and Michael Hoang -- Jail box / by Liz Canfield and Liz Belte -- Reintegration / by Nicholas Reading and Ying jun Cheng -- Tintype / by Joshua Poteat and Marshall Roach -- Box 3. Jail box / by Liz Canfield and Tobias Wilbur -- Tintype / by Joshua Poteat and Lauren Hayes -- Over easy / by Nicholas Reading and Garron Martin -- Burial plots / by Celina Williams and Sarah Klamans -- Deviating / by Danielle Shutt and Sara Wickersham.</subfield>
+  </datafield>
+  <datafield tag="590" ind1=" " ind2=" ">
+    <subfield code="a">Manuscript, Archives, and Rare Book Library copy is number 7.</subfield>
   </datafield>
   <datafield tag="650" ind1=" " ind2="0">
-    <subfield code="a">Boxes</subfield>
+    <subfield code="a">Artists' books</subfield>
+    <subfield code="v">Specimens.</subfield>
   </datafield>
-  <datafield tag="650" ind1=" " ind2="0">
-    <subfield code="a">Paper work</subfield>
+  <datafield tag="655" ind1=" " ind2="7">
+    <subfield code="a">Artists' books</subfield>
+    <subfield code="y">2012.</subfield>
+    <subfield code="2">rbgenr</subfield>
   </datafield>
-  <datafield tag="650" ind1=" " ind2="0">
-    <subfield code="a">Toys</subfield>
+  <datafield tag="710" ind1="2" ind2=" ">
+    <subfield code="a">VCUarts Bowe House Press,</subfield>
+    <subfield code="e">publisher.</subfield>
   </datafield>
-  <datafield tag="776" ind1="0" ind2="8">
-    <subfield code="i">Online version:</subfield>
-    <subfield code="a">Showalter, Hazel F.</subfield>
-    <subfield code="t">Box book.</subfield>
-    <subfield code="d">New York, The Macmillan Company, 1935</subfield>
-    <subfield code="w">(OCoLC)1103215981</subfield>
+  <datafield tag="910" ind1=" " ind2=" ">
+    <subfield code="a">RDA ENRICHED</subfield>
   </datafield>
-  <datafield tag="900" ind1=" " ind2=" ">
-    <subfield code="a">006938937</subfield>
+  <datafield tag="910" ind1=" " ind2=" ">
+    <subfield code="a">MARS</subfield>
   </datafield>
-  <datafield tag="901" ind1="7" ind2=" ">
-    <subfield code="a">BHN5876</subfield>
+  <datafield tag="945" ind1=" " ind2=" ">
+    <subfield code="a">EMU</subfield>
+    <subfield code="b">dmf</subfield>
+    <subfield code="2">20131113</subfield>
   </datafield>
-  <datafield tag="903" ind1=" " ind2=" ">
-    <subfield code="a">MHBHN58767HU</subfield>
+  <datafield tag="994" ind1=" " ind2=" ">
+    <subfield code="a">C0</subfield>
+    <subfield code="b">EMU</subfield>
   </datafield>
-  <datafield tag="948" ind1=" " ind2=" ">
-    <subfield code="a">ORK2697ASWID2Box03194</subfield>
-    <subfield code="b">19960708</subfield>
-    <subfield code="c">19960709</subfield>
+  <datafield tag="AVA" ind1=" " ind2=" ">
+    <subfield code="0">990033420150302486</subfield>
+    <subfield code="8">22453765320002486</subfield>
+    <subfield code="a">01GALI_EMORY</subfield>
+    <subfield code="b">MARBL</subfield>
+    <subfield code="c">Locked Stacks</subfield>
+    <subfield code="d">FOLIO 2013 208</subfield>
+    <subfield code="e">available</subfield>
+    <subfield code="f">1</subfield>
+    <subfield code="g">0</subfield>
+    <subfield code="j">SPOZ</subfield>
+    <subfield code="k">4</subfield>
+    <subfield code="p">1</subfield>
+    <subfield code="q">Stuart A. Rose Manuscript, Archives, and Rare Book Library</subfield>
   </datafield>
-  <datafield tag="991" ind1=" " ind2=" ">
-    <subfield code="b">2025-09-06</subfield>
-    <subfield code="c">WorldCat record encoding level change</subfield>
-  </datafield>
-  <datafield tag="998" ind1=" " ind2=" ">
-    <subfield code="a">NO-OVERLAY</subfield>
-  </datafield>
-<datafield tag="999" ind1=" " ind2=" "><subfield code="a">PY4B8RUZ</subfield><subfield code="b">bowe / the box book</subfield><subfield code="c">title-author</subfield><subfield code="d">harvard</subfield></datafield></record>
+<datafield tag="999" ind1=" " ind2=" "><subfield code="a">PY4B8RUZ</subfield><subfield code="b">bowe / the box book</subfield><subfield code="c">title-author</subfield><subfield code="d">emory</subfield></datafield></record>
 </collection>

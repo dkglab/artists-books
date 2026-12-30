@@ -1,149 +1,101 @@
 <?xml version='1.0' encoding='utf-8'?>
 <collection xmlns="http://www.loc.gov/MARC21/slim"><record>
-  <leader>01458cam a2200373 a 4500</leader>
-  <controlfield tag="001">991004633799707141</controlfield>
-  <controlfield tag="005">20200618045320.0</controlfield>
-  <controlfield tag="008">020816s1981    gw a          000 0 ger d</controlfield>
+  <leader>01811cam a2200361Ia 4500</leader>
+  <controlfield tag="001">ocn880626185</controlfield>
+  <controlfield tag="003">OCoLC</controlfield>
+  <controlfield tag="005">20150924013337.0</controlfield>
+  <controlfield tag="008">140528s2014    nyuaf         000 0 eng d</controlfield>
   <datafield tag="035" ind1=" " ind2=" ">
-    <subfield code="a">(nynyarc)b5616475-01nya_inst</subfield>
-  </datafield>
-  <datafield tag="035" ind1=" " ind2=" ">
-    <subfield code="a">(OCoLC)20733067</subfield>
-    <subfield code="9">ExL</subfield>
-  </datafield>
-  <datafield tag="035" ind1=" " ind2=" ">
-    <subfield code="a">(CStRLIN)NYMX02-B790</subfield>
+    <subfield code="a">(OCoLC)880626185</subfield>
   </datafield>
   <datafield tag="040" ind1=" " ind2=" ">
-    <subfield code="a">SLB</subfield>
-    <subfield code="b">ger</subfield>
-    <subfield code="c">SAZ</subfield>
-    <subfield code="d">CStRLIN</subfield>
-    <subfield code="d">NNMoMA</subfield>
+    <subfield code="a">BAT</subfield>
+    <subfield code="e">dcrmb</subfield>
+    <subfield code="c">BAT</subfield>
+    <subfield code="d">BAT</subfield>
+    <subfield code="d">OCLCO</subfield>
+    <subfield code="d">OCLCF</subfield>
+    <subfield code="d">GSE</subfield>
+  </datafield>
+  <datafield tag="049" ind1=" " ind2=" ">
+    <subfield code="a">GSEM</subfield>
   </datafield>
   <datafield tag="090" ind1=" " ind2=" ">
-    <subfield code="i">08/23/02 N</subfield>
+    <subfield code="a">N7433.4.P495</subfield>
+    <subfield code="b">S55 2014</subfield>
   </datafield>
   <datafield tag="100" ind1="1" ind2=" ">
-    <subfield code="a">Eberle, Urs.</subfield>
+    <subfield code="a">Pfeiffer, Werner,</subfield>
+    <subfield code="d">1937-</subfield>
+    <subfield code="e">artist.</subfield>
   </datafield>
   <datafield tag="245" ind1="1" ind2="0">
-    <subfield code="a">Simsalabim /</subfield>
-    <subfield code="c">Urs Eberle.</subfield>
+    <subfield code="a">Simsalabim.</subfield>
+  </datafield>
+  <datafield tag="246" ind1="3" ind2=" ">
+    <subfield code="a">Sim sala bim.</subfield>
   </datafield>
   <datafield tag="260" ind1=" " ind2=" ">
-    <subfield code="a">Kassel :</subfield>
-    <subfield code="b">Fotoforum,</subfield>
-    <subfield code="c">c1981.</subfield>
+    <subfield code="a">[Red Hook, N.Y] :</subfield>
+    <subfield code="b">Pear Whistle Press,</subfield>
+    <subfield code="c">2014.</subfield>
   </datafield>
   <datafield tag="300" ind1=" " ind2=" ">
-    <subfield code="a">[20] p. :</subfield>
-    <subfield code="b">ill. ;</subfield>
-    <subfield code="c">24cm.</subfield>
-  </datafield>
-  <datafield tag="336" ind1=" " ind2=" ">
-    <subfield code="a">text</subfield>
-    <subfield code="b">txt</subfield>
-    <subfield code="2">rdacontent</subfield>
-  </datafield>
-  <datafield tag="337" ind1=" " ind2=" ">
-    <subfield code="a">unmediated</subfield>
-    <subfield code="b">n</subfield>
-    <subfield code="2">rdamedia</subfield>
-  </datafield>
-  <datafield tag="338" ind1=" " ind2=" ">
-    <subfield code="a">volume</subfield>
-    <subfield code="b">nc</subfield>
-    <subfield code="2">rdacarrier</subfield>
+    <subfield code="a">[4] pages, 9, [1] leaves in a box :</subfield>
+    <subfield code="b">color illustrations ;</subfield>
+    <subfield code="c">21 x 35 cm. +</subfield>
+    <subfield code="e">4 blocks + 1 photo CD.</subfield>
   </datafield>
   <datafield tag="500" ind1=" " ind2=" ">
-    <subfield code="a">Catalog of an exhibition held at Fotoforum Kassel, Nov. 1981.</subfield>
+    <subfield code="a">Title from page [1], is hidden under a mounted illustration by Eric Carle.</subfield>
+  </datafield>
+  <datafield tag="520" ind1="0" ind2=" ">
+    <subfield code="a">"Simsalabim is an exploration of the magic of color and the mystery of numbers by Eric Carle and Werner Pfeiffer."--Page [3].</subfield>
+  </datafield>
+  <datafield tag="500" ind1=" " ind2=" ">
+    <subfield code="a">"Published in 2014 by Pear Whistle Press in collaboration with Eric Carle ... There are 40 numbered and signed copies plus 3 artist proofs."--Colophon (mounted to bottom of box).</subfield>
+  </datafield>
+  <datafield tag="500" ind1=" " ind2=" ">
+    <subfield code="a">Leaves, numbered 0-9, are designed to be folded, which reveals a unique color field, hand painted by Eric Carle.</subfield>
+  </datafield>
+  <datafield tag="500" ind1=" " ind2=" ">
+    <subfield code="a">Blocks are covered with printed paper, containing quotes of artists relative to color.</subfield>
+  </datafield>
+  <datafield tag="500" ind1=" " ind2=" ">
+    <subfield code="a">Photo CD contains images of the blocks and leaves in various formations.</subfield>
+  </datafield>
+  <datafield tag="500" ind1=" " ind2=" ">
+    <subfield code="a">Housed in a linen covered, drop spine box as issued. The top of the box has a square hole cut into it, exposing the illustration, which masks the title-page.</subfield>
   </datafield>
   <datafield tag="600" ind1="1" ind2="0">
-    <subfield code="a">Eberle, Urs</subfield>
-    <subfield code="v">Exhibitions.</subfield>
+    <subfield code="a">Pfeiffer, Werner,</subfield>
+    <subfield code="d">1937-</subfield>
+    <subfield code="e">artist.</subfield>
+  </datafield>
+  <datafield tag="650" ind1=" " ind2="0">
+    <subfield code="a">Color in art.</subfield>
+  </datafield>
+  <datafield tag="650" ind1=" " ind2="0">
+    <subfield code="a">Numbers in art.</subfield>
+  </datafield>
+  <datafield tag="650" ind1=" " ind2="0">
+    <subfield code="a">Toy and movable books</subfield>
+    <subfield code="v">Specimens.</subfield>
+  </datafield>
+  <datafield tag="650" ind1=" " ind2="0">
+    <subfield code="a">Artists' books.</subfield>
+  </datafield>
+  <datafield tag="700" ind1="1" ind2=" ">
+    <subfield code="a">Carle, Eric,</subfield>
+    <subfield code="e">artist.</subfield>
   </datafield>
   <datafield tag="710" ind1="2" ind2=" ">
-    <subfield code="a">Fotoforum (Kassel, Germany)</subfield>
-    <subfield code="0">http://id.loc.gov/authorities/names/n87831007</subfield>
-    <subfield code="1">http://viaf.org/viaf/143704834</subfield>
+    <subfield code="a">Pear Whistle Press,</subfield>
+    <subfield code="e">publisher.</subfield>
   </datafield>
-  <datafield tag="902" ind1=" " ind2=" ">
-    <subfield code="a">200722</subfield>
-    <subfield code="d">081119</subfield>
+  <datafield tag="994" ind1=" " ind2=" ">
+    <subfield code="a">C0</subfield>
+    <subfield code="b">GSE</subfield>
   </datafield>
-  <datafield tag="902" ind1=" " ind2=" ">
-    <subfield code="d">081207</subfield>
-  </datafield>
-  <datafield tag="910" ind1=" " ind2=" ">
-    <subfield code="a">.b5616475</subfield>
-  </datafield>
-  <datafield tag="935" ind1=" " ind2=" ">
-    <subfield code="a">265127 (NNMoMA)</subfield>
-  </datafield>
-  <datafield tag="945" ind1=" " ind2=" ">
-    <subfield code="a">AEC EBERLE 1981 826</subfield>
-    <subfield code="g">0</subfield>
-    <subfield code="i">300133381</subfield>
-    <subfield code="j">0</subfield>
-    <subfield code="l">mqe</subfield>
-    <subfield code="o">-</subfield>
-    <subfield code="p">$0.00</subfield>
-    <subfield code="q">-</subfield>
-    <subfield code="r">-</subfield>
-    <subfield code="s">-</subfield>
-    <subfield code="t">0</subfield>
-    <subfield code="u">1</subfield>
-    <subfield code="v">0</subfield>
-    <subfield code="w">0</subfield>
-    <subfield code="x">0</subfield>
-    <subfield code="y">.i16099795</subfield>
-    <subfield code="z">081207</subfield>
-  </datafield>
-  <datafield tag="948" ind1=" " ind2=" ">
-    <subfield code="a">RDA ENRICHED</subfield>
-  </datafield>
-  <datafield tag="948" ind1=" " ind2=" ">
-    <subfield code="a">LTI 11/14/2008</subfield>
-  </datafield>
-  <datafield tag="948" ind1=" " ind2=" ">
-    <subfield code="a">MARS</subfield>
-  </datafield>
-  <datafield tag="996" ind1=" " ind2=" ">
-    <subfield code="b">1</subfield>
-    <subfield code="c">081119</subfield>
-    <subfield code="d">m</subfield>
-    <subfield code="e">a</subfield>
-    <subfield code="f">-</subfield>
-    <subfield code="g">0</subfield>
-    <subfield code="l">mq</subfield>
-  </datafield>
-  <datafield tag="998" ind1=" " ind2=" ">
-    <subfield code="3">MoMA:</subfield>
-    <subfield code="a">08/23/02</subfield>
-    <subfield code="t">c</subfield>
-    <subfield code="s">9115</subfield>
-    <subfield code="l">NYMX</subfield>
-    <subfield code="n">NNMoMA</subfield>
-    <subfield code="w">NYMX02B790</subfield>
-    <subfield code="d">08/16/02</subfield>
-    <subfield code="b">IG</subfield>
-  </datafield>
-  <datafield tag="AVA" ind1=" " ind2=" ">
-    <subfield code="0">991004633799707141</subfield>
-    <subfield code="8">2266792870007141</subfield>
-    <subfield code="a">01NYA_INST</subfield>
-    <subfield code="b">MoMAQNS</subfield>
-    <subfield code="c">MoMA Offsite AEC</subfield>
-    <subfield code="d">AEC EBERLE 1981 826</subfield>
-    <subfield code="e">available</subfield>
-    <subfield code="f">1</subfield>
-    <subfield code="g">0</subfield>
-    <subfield code="i">moma</subfield>
-    <subfield code="j">mqe</subfield>
-    <subfield code="k">8</subfield>
-    <subfield code="p">1</subfield>
-    <subfield code="q">MoMA QNS Library Offsite Storage</subfield>
-  </datafield>
-<datafield tag="999" ind1=" " ind2=" "><subfield code="a">9NN7NAL8</subfield><subfield code="b">pfeiffer / simsalabim</subfield><subfield code="c">title-author</subfield><subfield code="d">nyarc</subfield></datafield></record>
+<datafield tag="999" ind1=" " ind2=" "><subfield code="a">9NN7NAL8</subfield><subfield code="b">pfeiffer / simsalabim</subfield><subfield code="c">title-author</subfield><subfield code="d">scad</subfield></datafield></record>
 </collection>

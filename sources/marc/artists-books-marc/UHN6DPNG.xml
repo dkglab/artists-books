@@ -1,153 +1,177 @@
 <?xml version='1.0' encoding='utf-8'?>
 <collection xmlns="http://www.loc.gov/MARC21/slim"><record>
-  <leader>01845nam a22004817i 4500</leader>
-  <controlfield tag="001">991013769116107141</controlfield>
-  <controlfield tag="005">20241221164724.0</controlfield>
-  <controlfield tag="007">cr c||||||||||</controlfield>
-  <controlfield tag="008">240806s2021    fr a    obc   000 0 fre d</controlfield>
-  <datafield tag="024" ind1="8" ind2=" ">
-    <subfield code="a">463</subfield>
-  </datafield>
-  <datafield tag="033" ind1="0" ind2=" ">
-    <subfield code="a">20211130</subfield>
+  <leader>01627cam a2200457 a 4500</leader>
+  <controlfield tag="001">991003349999707141</controlfield>
+  <controlfield tag="005">20230215114650.0</controlfield>
+  <controlfield tag="008">940323s1977    be a          000 0 eng d</controlfield>
+  <datafield tag="035" ind1=" " ind2=" ">
+    <subfield code="a">(nynyarc)b5362799-01nya_inst</subfield>
   </datafield>
   <datafield tag="035" ind1=" " ind2=" ">
-    <subfield code="a">(OCoLC)1451123136</subfield>
+    <subfield code="a">(OCoLC)77887590</subfield>
+    <subfield code="9">ExL</subfield>
   </datafield>
   <datafield tag="035" ind1=" " ind2=" ">
-    <subfield code="a">(OCoLC)on1451123136</subfield>
-  </datafield>
-  <datafield tag="035" ind1=" " ind2=" ">
-    <subfield code="a">ark:/37624/fe485gvjxkb4</subfield>
+    <subfield code="9">NYMX94-B875</subfield>
   </datafield>
   <datafield tag="040" ind1=" " ind2=" ">
-    <subfield code="a">FXM</subfield>
-    <subfield code="b">eng</subfield>
-    <subfield code="e">rda</subfield>
-    <subfield code="c">FXM</subfield>
-    <subfield code="d">FXM</subfield>
+    <subfield code="a">NNMoMA</subfield>
+    <subfield code="c">NNMoMA</subfield>
   </datafield>
-  <datafield tag="042" ind1=" " ind2=" ">
-    <subfield code="a">scipio</subfield>
+  <datafield tag="043" ind1=" " ind2=" ">
+    <subfield code="a">e-be---</subfield>
   </datafield>
-  <datafield tag="049" ind1=" " ind2=" ">
-    <subfield code="a">FXMA</subfield>
+  <datafield tag="090" ind1=" " ind2=" ">
+    <subfield code="a">V47 A12m</subfield>
+    <subfield code="i">03/24/94 C</subfield>
   </datafield>
-  <datafield tag="110" ind1="2" ind2=" ">
-    <subfield code="a">Millon Belgique (Firm),</subfield>
-    <subfield code="e">author.</subfield>
+  <datafield tag="100" ind1="1" ind2=" ">
+    <subfield code="a">Villers, Bernard,</subfield>
+    <subfield code="d">1939-</subfield>
+    <subfield code="0">http://id.loc.gov/authorities/names/no2007007306</subfield>
+    <subfield code="1">http://viaf.org/viaf/71668145</subfield>
   </datafield>
   <datafield tag="245" ind1="1" ind2="0">
-    <subfield code="a">Art made in Belgium.</subfield>
+    <subfield code="a">Made in Belgium /</subfield>
+    <subfield code="c">B. Villers.</subfield>
   </datafield>
-  <datafield tag="264" ind1=" " ind2="1">
-    <subfield code="a">Bruxelles :</subfield>
-    <subfield code="b">Millon Belgique,</subfield>
-    <subfield code="c">[2021]</subfield>
+  <datafield tag="260" ind1=" " ind2=" ">
+    <subfield code="a">[Belgium? :</subfield>
+    <subfield code="b">s.n.,</subfield>
+    <subfield code="c">1977?]</subfield>
   </datafield>
   <datafield tag="300" ind1=" " ind2=" ">
-    <subfield code="a">1 online resource :</subfield>
-    <subfield code="b">color illustrations</subfield>
+    <subfield code="a">1 v. (unpaged) :</subfield>
+    <subfield code="b">all ill. ;</subfield>
+    <subfield code="c">11 cm.</subfield>
   </datafield>
   <datafield tag="336" ind1=" " ind2=" ">
     <subfield code="a">text</subfield>
     <subfield code="b">txt</subfield>
     <subfield code="2">rdacontent</subfield>
   </datafield>
-  <datafield tag="336" ind1=" " ind2=" ">
-    <subfield code="a">still image</subfield>
-    <subfield code="b">sti</subfield>
-    <subfield code="2">rdacontent</subfield>
-  </datafield>
   <datafield tag="337" ind1=" " ind2=" ">
-    <subfield code="a">computer</subfield>
-    <subfield code="b">c</subfield>
+    <subfield code="a">unmediated</subfield>
+    <subfield code="b">n</subfield>
     <subfield code="2">rdamedia</subfield>
   </datafield>
   <datafield tag="338" ind1=" " ind2=" ">
-    <subfield code="a">online resource</subfield>
-    <subfield code="b">cr</subfield>
+    <subfield code="a">volume</subfield>
+    <subfield code="b">nc</subfield>
     <subfield code="2">rdacarrier</subfield>
   </datafield>
-  <datafield tag="347" ind1=" " ind2=" ">
-    <subfield code="b">PDF</subfield>
-  </datafield>
-  <datafield tag="347" ind1=" " ind2=" ">
-    <subfield code="a">text file</subfield>
-    <subfield code="2">rdaft</subfield>
-  </datafield>
   <datafield tag="500" ind1=" " ind2=" ">
-    <subfield code="a">Sale code: 463</subfield>
-  </datafield>
-  <datafield tag="518" ind1=" " ind2=" ">
-    <subfield code="a">Place of sale: Brussels (Belgium)</subfield>
-  </datafield>
-  <datafield tag="518" ind1=" " ind2=" ">
-    <subfield code="a">Date of sale: November 30, 2021.</subfield>
-  </datafield>
-  <datafield tag="588" ind1="0" ind2=" ">
-    <subfield code="a">Online resource; title from PDF title page (viewed August 1, 2024)</subfield>
-  </datafield>
-  <datafield tag="504" ind1=" " ind2=" ">
-    <subfield code="a">Includes bibliographical references.</subfield>
-  </datafield>
-  <datafield tag="505" ind1="0" ind2=" ">
-    <subfield code="a">A divers provenances -- Collection Charles Bernard -- Liber amicorum offert à Charles Bernard en 1950 -- Album amicorum offert à Charles Bernard en 1955.</subfield>
+    <subfield code="a">Cover title.</subfield>
   </datafield>
   <datafield tag="655" ind1=" " ind2="7">
-    <subfield code="a">auction catalogs.</subfield>
+    <subfield code="a">Artists' books</subfield>
+    <subfield code="z">Belgium.</subfield>
     <subfield code="2">aat</subfield>
   </datafield>
-  <datafield tag="655" ind1=" " ind2="7">
-    <subfield code="a">PDF.</subfield>
-    <subfield code="2">aat</subfield>
+  <datafield tag="752" ind1=" " ind2=" ">
+    <subfield code="a">Europe.</subfield>
   </datafield>
-  <datafield tag="655" ind1=" " ind2="7">
-    <subfield code="a">e-books.</subfield>
-    <subfield code="2">aat</subfield>
-  </datafield>
-  <datafield tag="856" ind1="4" ind2="0">
-    <subfield code="u">http://web.archive.org/web/20211119193029/https://fr.millon-belgique.com/pdfventes/463</subfield>
-    <subfield code="z">Archived auction catalog</subfield>
+  <datafield tag="752" ind1=" " ind2=" ">
+    <subfield code="a">Belgium.</subfield>
   </datafield>
   <datafield tag="852" ind1=" " ind2=" ">
-    <subfield code="a">NNFr</subfield>
-    <subfield code="x">cin=mfb</subfield>
-    <subfield code="x">20240807</subfield>
-    <subfield code="x">FY2025</subfield>
-    <subfield code="x">CY2024</subfield>
+    <subfield code="a">NNMoMA</subfield>
+    <subfield code="x">ABGEO2011</subfield>
   </datafield>
-  <datafield tag="951" ind1=" " ind2=" ">
-    <subfield code="l">brz</subfield>
-    <subfield code="l">fxm</subfield>
-    <subfield code="l">mmx</subfield>
+  <datafield tag="852" ind1=" " ind2=" ">
+    <subfield code="a">NNMoMA</subfield>
+    <subfield code="x">MO20111130 rs</subfield>
+  </datafield>
+  <datafield tag="902" ind1=" " ind2=" ">
+    <subfield code="a">200722</subfield>
+    <subfield code="d">081119</subfield>
+  </datafield>
+  <datafield tag="902" ind1=" " ind2=" ">
+    <subfield code="d">081206</subfield>
+  </datafield>
+  <datafield tag="910" ind1=" " ind2=" ">
+    <subfield code="a">.b5362799</subfield>
+  </datafield>
+  <datafield tag="935" ind1=" " ind2=" ">
+    <subfield code="a">99350 (NNMoMA)</subfield>
+  </datafield>
+  <datafield tag="945" ind1=" " ind2=" ">
+    <subfield code="a">V47 A12m</subfield>
+    <subfield code="g">0</subfield>
+    <subfield code="j">0</subfield>
+    <subfield code="l">mma</subfield>
+    <subfield code="o">-</subfield>
+    <subfield code="p">$0.00</subfield>
+    <subfield code="q">-</subfield>
+    <subfield code="r">-</subfield>
+    <subfield code="s">-</subfield>
+    <subfield code="t">2</subfield>
+    <subfield code="u">0</subfield>
+    <subfield code="v">0</subfield>
+    <subfield code="w">0</subfield>
+    <subfield code="x">0</subfield>
+    <subfield code="y">.i14991366</subfield>
+    <subfield code="z">081206</subfield>
+  </datafield>
+  <datafield tag="948" ind1=" " ind2=" ">
+    <subfield code="a">RDA ENRICHED</subfield>
+  </datafield>
+  <datafield tag="948" ind1=" " ind2=" ">
+    <subfield code="a">LTI 07/22/2011</subfield>
+  </datafield>
+  <datafield tag="948" ind1=" " ind2=" ">
+    <subfield code="a">MARS</subfield>
+  </datafield>
+  <datafield tag="950" ind1=" " ind2=" ">
+    <subfield code="3">MoMA:</subfield>
+    <subfield code="l">AB</subfield>
+    <subfield code="u">AB per CP</subfield>
+    <subfield code="i">03/24/94 C</subfield>
   </datafield>
   <datafield tag="952" ind1=" " ind2=" ">
-    <subfield code="a">NNFr</subfield>
-    <subfield code="x">cin=mfb</subfield>
-    <subfield code="x">20240807</subfield>
-    <subfield code="x">FY2025</subfield>
-    <subfield code="x">CY2024</subfield>
+    <subfield code="a">NNMoMA</subfield>
+    <subfield code="x">ABGEO2011</subfield>
   </datafield>
   <datafield tag="952" ind1=" " ind2=" ">
-    <subfield code="a">NNFr</subfield>
-    <subfield code="x">cin=mfb</subfield>
-    <subfield code="x">20240807</subfield>
-    <subfield code="x">FY2025</subfield>
-    <subfield code="x">CY2024</subfield>
+    <subfield code="a">NNMoMA</subfield>
+    <subfield code="x">MO20111130 rs</subfield>
   </datafield>
-  <datafield tag="994" ind1=" " ind2=" ">
-    <subfield code="a">C0</subfield>
-    <subfield code="b">FXM</subfield>
+  <datafield tag="996" ind1=" " ind2=" ">
+    <subfield code="b">1</subfield>
+    <subfield code="c">081119</subfield>
+    <subfield code="d">m</subfield>
+    <subfield code="e">1</subfield>
+    <subfield code="f">-</subfield>
+    <subfield code="g">0</subfield>
+    <subfield code="l">mm</subfield>
   </datafield>
-  <datafield tag="AVE" ind1=" " ind2=" ">
-    <subfield code="8">53140965290007141</subfield>
-    <subfield code="c">61109148120007141</subfield>
-    <subfield code="e">Available</subfield>
-    <subfield code="m">Archived PDFs</subfield>
-    <subfield code="n">Archived auction catalog</subfield>
+  <datafield tag="998" ind1=" " ind2=" ">
+    <subfield code="3">MoMA:</subfield>
+    <subfield code="a">03/24/94</subfield>
+    <subfield code="t">c</subfield>
+    <subfield code="s">9114</subfield>
+    <subfield code="n">NNMoMA</subfield>
+    <subfield code="w">NYMX94B875</subfield>
+    <subfield code="d">03/23/94</subfield>
+    <subfield code="c">DAS</subfield>
+    <subfield code="b">DAS</subfield>
+    <subfield code="l">NYMX</subfield>
+  </datafield>
+  <datafield tag="AVA" ind1=" " ind2=" ">
+    <subfield code="0">991003349999707141</subfield>
+    <subfield code="8">2271932600007141</subfield>
     <subfield code="a">01NYA_INST</subfield>
-    <subfield code="0">991013769116107141</subfield>
+    <subfield code="b">MoMA</subfield>
+    <subfield code="c">MoMA Manhattan Artists' Books</subfield>
+    <subfield code="d">V47 A12m</subfield>
+    <subfield code="e">available</subfield>
+    <subfield code="f">1</subfield>
+    <subfield code="g">0</subfield>
+    <subfield code="i">moma</subfield>
+    <subfield code="j">mma</subfield>
+    <subfield code="k">1</subfield>
+    <subfield code="p">1</subfield>
+    <subfield code="q">Museum of Modern Art Library</subfield>
   </datafield>
 <datafield tag="999" ind1=" " ind2=" "><subfield code="a">UHN6DPNG</subfield><subfield code="b">villers / made in belgium</subfield><subfield code="c">title-author</subfield><subfield code="d">nyarc</subfield></datafield></record>
 </collection>

@@ -20,8 +20,10 @@ Strategy (see sources/marc/README.md):
                     - bib          UNC only,  @attr 1=12 b<digits>   (unique)
                     - oclc         uwmad only, identifiers=<oclc number>
                     - isbn         UNC + LC,   @attr 1=7 <isbn>
-                    - title-author LC only,    @and 1=4 "<title>" 1=1003 "<author>"
-                    - title        LC only,    @attr 1=4 "<title>"
+                    - title-author @and 1=4 "<title>" 1=1003 "<author>"; on SRU,
+                                   alma.title="<title>" and alma.creator="<author>"
+                    - title        @attr 1=4 "<title>"; on SRU, also the fallback
+                                   for an item with an author, checked by author_ok
                   (OCLC is usable only at uwmad, whose per-record JSON lets a
                   relevance-ranked hit be confirmed against the record's own
                   oclc_ids; no Z39.50/SRU target in the chain indexes it -- #99.)
@@ -485,9 +487,13 @@ def item_keys(row):
     value is what gets stamped into 999 $b; querymap maps a server protocol
     ("z3950" Bib-1 prefix, "sru" CQL, "uwmad" query params) to the query
     expression for that key. A keytype with no entry for a server's protocol is
-    simply skipped there (e.g. bib is UNC-only, oclc is uwmad-only). For SRU the
-    title query is title-only and leans on verify_title; CQL phrase-on-author is
-    unreliable across Alma tenants.
+    simply skipped there (e.g. bib is UNC-only, oclc is uwmad-only).
+
+    "title-author" means that the server itself was asked for the author (#229),
+    so a server that can't be has no entry under it. SRU gets both probes, the
+    title alone being the fallback for a record that doesn't index the CSV's
+    creator, and eHive, whose search is not fielded, only the title. A hit on
+    "title" is checked for the author here instead (author_ok).
 
     The uwmad entries are param dicts rather than query strings because that
     catalogue's advanced search is fielded on distinct HTTP parameters
@@ -507,9 +513,9 @@ def item_keys(row):
         keys.setdefault("isbn", []).append(
             (i, {"z3950": f"@attr 1=7 {i}", "sru": f"alma.isbn={i}",
                  "uwmad": {"identifiers": i}}))
-    # One title probe per item: prefer title+author (far more precise on Z39.50 --
-    # in testing it returns a single exact hit where title alone returns dozens),
-    # falling back to title alone only when the item has no author.
+    # Prefer title+author (far more precise -- in testing it returns a single
+    # exact hit on Z39.50 where title alone returns dozens). Z39.50 and uwmad ask
+    # for the title alone only when the item has no author.
     title = main_title(row.get("title") or "")
     if title:
         surname = norm(author_surname(row.get("creators") or ""))
@@ -517,9 +523,11 @@ def item_keys(row):
             keys["title-author"] = [(
                 f"{surname} / {title}",
                 {"z3950": f'@and @attr 1=4 @attr 4=1 "{title}" @attr 1=1003 "{surname}"',
-                 "sru": f'alma.title="{title}"',
-                 "ehive": title,
+                 "sru": f'alma.title="{title}" and alma.creator="{surname}"',
                  "uwmad": {"title": title, "names": surname}})]
+            keys["title"] = [(title,
+                {"sru": f'alma.title="{title}"',
+                 "ehive": title})]
         else:
             keys["title"] = [(title,
                 {"z3950": f'@attr 1=4 @attr 4=1 "{title}"',
@@ -814,6 +822,9 @@ def select_record(cfg, key, probelist, rowmap, window=None, server=None):
             return "ok", keytype, value, confirmed[0][1], count, review
         # title key: accept the first candidate that verifies, in rank order
         for rank, rec, el in cands:
+            # The server wasn't asked for the author, so check it here (#229).
+            if keytype == "title" and not author_ok(cfg, el, rowmap[key]):
+                continue
             deep = window is not None and rank > window
             if deep:
                 if verify_deep(cfg, el, rowmap[key]):
@@ -1746,6 +1757,70 @@ def generic_title_refused(cfg, rec, row, keytype):
     return (keytype in TITLE_KEYS and row is not None
             and (generic_main_title(row) or generic_record_title(cfg, rec))
             and not verify_title(cfg, rec, row))
+
+
+# How alike two surnames must be to be one name spelled two ways
+# ("Raetz"/"Rätz", "Nuzzoleze"/"Nuzzolese").
+SURNAME_ALIKE = 0.8
+# Last words of a corporate creator, which creator_names() reads as a surname.
+# "Press" is in half the publishers there are, so it names nobody.
+CORPORATE_WORDS = {"press", "group", "firm", "gallery", "workshop", "studio",
+                   "museum", "center", "centre", "collection", "books", "editions"}
+
+
+def names_creator_loosely(rec, creators):
+    """True if a record names any of the CSV's creators: the surname as words in
+    a 1xx/7xx $a, the 245 $c or the publisher (260/264 $b), or a personal
+    heading whose surname is nearly the same (SURNAME_ALIKE) with the same
+    forename initial, where both sides give one, or whose surname and first
+    forename are both words of the CSV's creators, in any order ("Natalia
+    Zapella artist", "photographer, Hilary, author Powell")."""
+    names = [(s, i) for s, i in creator_names(creators) if s not in CORPORATE_WORDS]
+    words = set(fold(creators).split())
+    text = [fold(v) for tag, codes in (
+                ("100", "a"), ("110", "ab"), ("111", "a"), ("700", "a"),
+                ("710", "ab"), ("711", "a"), ("245", "c"), ("260", "b"),
+                ("264", "b"))
+            for v in _subfields(rec, tag, tuple(codes))]
+    if any(re.search(rf"(^| ){re.escape(sur)}( |$)", t)
+           for sur, _i in names for t in text):
+        return True
+    for heading in _subfields(rec, "100", ("a",)) + _subfields(rec, "700", ("a",)):
+        sur, _, fore = heading.partition(",")
+        sur, fore = fold(sur), fold(fore)
+        if sur and fore and {*sur.split(), fore.split()[0]} <= words:
+            return True
+        for surname, initial in names:
+            if initial and fore and fore[0] != initial:
+                continue
+            if difflib.SequenceMatcher(None, sur, surname).ratio() >= SURNAME_ALIKE:
+                return True
+    return False
+
+
+def author_ok(cfg, record, row):
+    """The author check for a hit on the title alone (#229), which the server
+    did not make. True if the CSV has no creator, or the record names one
+    (names_creator_loosely). A record that names only other people is another
+    work with the same title: Roger Ballen's *Outland* is not Dupuis-Bourret's.
+    One that names no person must agree on the year within DEEP_YEAR_SLACK, and
+    a side with no year cannot. "Various" is no person (eHive).
+
+    It is asked only when a record is selected, never by prune() or combine():
+    it also refuses a few right records, such as one that credits only the
+    author of a book the CSV credits to its designer, and those a person has
+    kept must stay."""
+    rec = parse_record(cfg, record) if isinstance(record, bytes) else record
+    if rec is None:
+        return False
+    creators = row.get("creators") or ""
+    if not creator_names(creators) or names_creator_loosely(rec, creators):
+        return True
+    people = _subfields(rec, "100", ("a",)) + _subfields(rec, "700", ("a",))
+    if any(not fold(p).startswith("various") for p in people):
+        return False
+    rspan, cspan = record_year_span(rec), year_span(row.get("date") or "")
+    return bool(rspan and cspan and spans_agree(rspan, cspan, DEEP_YEAR_SLACK))
 
 
 def verify_title(cfg, record, row):

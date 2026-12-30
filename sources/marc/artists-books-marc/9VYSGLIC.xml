@@ -1,265 +1,210 @@
 <?xml version='1.0' encoding='utf-8'?>
 <collection xmlns="http://www.loc.gov/MARC21/slim"><record>
-  <leader>04668ngm a2200829Ii 4500</leader>
-  <controlfield tag="001">990150183140203941</controlfield>
-  <controlfield tag="005">20170523124306.0</controlfield>
-  <controlfield tag="008">140504s1998    xxu007| |||||  |||mleng d</controlfield>
+  <leader>03005cam a2200553Mu 4500</leader>
+  <controlfield tag="001">991007397109707141</controlfield>
+  <controlfield tag="005">20210305225044.0</controlfield>
+  <controlfield tag="008">030808s1996    coua          000 0 eng d</controlfield>
   <datafield tag="035" ind1=" " ind2=" ">
-    <subfield code="a">(OCoLC)988163094</subfield>
+    <subfield code="a">(nynyarc)b9189452-01nya_inst</subfield>
+  </datafield>
+  <datafield tag="035" ind1=" " ind2=" ">
+    <subfield code="a">(OCoLC)81719541</subfield>
+    <subfield code="9">ExL</subfield>
   </datafield>
   <datafield tag="040" ind1=" " ind2=" ">
-    <subfield code="a">MaCbHFA</subfield>
-    <subfield code="b">eng</subfield>
-    <subfield code="e">rda</subfield>
-    <subfield code="c">MaCbHFA</subfield>
+    <subfield code="a">ItRAAR</subfield>
+    <subfield code="c">RPY</subfield>
+    <subfield code="d">BRZ</subfield>
+  </datafield>
+  <datafield tag="043" ind1=" " ind2=" ">
+    <subfield code="a">n-us---</subfield>
+  </datafield>
+  <datafield tag="049" ind1=" " ind2=" ">
+    <subfield code="a">BRZA</subfield>
+  </datafield>
+  <datafield tag="100" ind1="1" ind2=" ">
+    <subfield code="a">Oleszko, Pat.</subfield>
+    <subfield code="0">http://id.loc.gov/authorities/names/n97842524</subfield>
+    <subfield code="1">http://viaf.org/viaf/96207586</subfield>
   </datafield>
   <datafield tag="245" ind1="1" ind2="0">
     <subfield code="a">Glove story /</subfield>
-    <subfield code="c">Carpenter Center; director, Caroline Leaf.</subfield>
+    <subfield code="c">Pat Oleszko.</subfield>
   </datafield>
-  <datafield tag="257" ind1=" " ind2=" ">
-    <subfield code="a">U.S.</subfield>
-  </datafield>
-  <datafield tag="264" ind1=" " ind2="1">
-    <subfield code="a">United States:</subfield>
-    <subfield code="b">Carpenter Center,</subfield>
-    <subfield code="c">1998.</subfield>
-  </datafield>
-  <datafield tag="300" ind1=" " ind2=" ">
-    <subfield code="a">1 third generation positive reel of a of a motion picture film (7 mins.) 253 feet:</subfield>
-    <subfield code="b">sound, color, polyester;</subfield>
-    <subfield code="c">16mm</subfield>
-    <subfield code="f">HFA Item no: 3884.</subfield>
+  <datafield tag="260" ind1=" " ind2=" ">
+    <subfield code="a">[Snowmass Village, Colo. :</subfield>
+    <subfield code="b">Anderson Ranch Arts Center,</subfield>
+    <subfield code="c">c1996]</subfield>
+    <subfield code="e">(Chicago :</subfield>
+    <subfield code="f">Landfall Press).</subfield>
   </datafield>
   <datafield tag="300" ind1=" " ind2=" ">
-    <subfield code="a">1 third generation negative track reel of a of a motion picture film (7 mins.) 250 feet:</subfield>
-    <subfield code="b">sound, color, triacetate;</subfield>
-    <subfield code="c">16mm</subfield>
-    <subfield code="f">HFA Item no: 29705.</subfield>
-  </datafield>
-  <datafield tag="300" ind1=" " ind2=" ">
-    <subfield code="a">1 third generation negative reel of a of a motion picture film (7 mins.) 250 feet:</subfield>
-    <subfield code="b">silent, color, polyester;</subfield>
-    <subfield code="c">16mm</subfield>
-    <subfield code="f">HFA Item no: 29707.</subfield>
-  </datafield>
-  <datafield tag="300" ind1=" " ind2=" ">
-    <subfield code="a">1 third generation positive reel of a of a motion picture film, approximately (7 mins.) 253 feet:</subfield>
-    <subfield code="b">sound, color, polyester;</subfield>
-    <subfield code="c">16mm</subfield>
-    <subfield code="f">HFA Item no: 4847.</subfield>
-  </datafield>
-  <datafield tag="306" ind1=" " ind2=" ">
-    <subfield code="a">7 min:</subfield>
-  </datafield>
-  <datafield tag="306" ind1=" " ind2=" ">
-    <subfield code="a">7 min:</subfield>
-  </datafield>
-  <datafield tag="306" ind1=" " ind2=" ">
-    <subfield code="a">7 min:</subfield>
-  </datafield>
-  <datafield tag="306" ind1=" " ind2=" ">
-    <subfield code="a">7 min:</subfield>
-  </datafield>
-  <datafield tag="306" ind1=" " ind2=" ">
-    <subfield code="a">7 min:</subfield>
-  </datafield>
-  <datafield tag="306" ind1=" " ind2=" ">
-    <subfield code="a">7 min:</subfield>
+    <subfield code="a">[18] p. :</subfield>
+    <subfield code="b">col. ill. ;</subfield>
+    <subfield code="c">39 x 39 cm. +</subfield>
+    <subfield code="e">2 cotton gloves.</subfield>
   </datafield>
   <datafield tag="336" ind1=" " ind2=" ">
-    <subfield code="a">two-dimensional moving image</subfield>
-    <subfield code="2">rdacontent</subfield>
-  </datafield>
-  <datafield tag="336" ind1=" " ind2=" ">
-    <subfield code="a">two-dimensional moving image</subfield>
-    <subfield code="2">rdacontent</subfield>
-  </datafield>
-  <datafield tag="336" ind1=" " ind2=" ">
-    <subfield code="a">two-dimensional moving image</subfield>
-    <subfield code="2">rdacontent</subfield>
-  </datafield>
-  <datafield tag="336" ind1=" " ind2=" ">
-    <subfield code="a">two-dimensional moving image</subfield>
-    <subfield code="2">rdacontent</subfield>
-  </datafield>
-  <datafield tag="336" ind1=" " ind2=" ">
-    <subfield code="a">two-dimensional moving image</subfield>
-    <subfield code="2">rdacontent</subfield>
-  </datafield>
-  <datafield tag="336" ind1=" " ind2=" ">
-    <subfield code="a">two-dimensional moving image</subfield>
+    <subfield code="a">text</subfield>
+    <subfield code="b">txt</subfield>
     <subfield code="2">rdacontent</subfield>
   </datafield>
   <datafield tag="337" ind1=" " ind2=" ">
-    <subfield code="a">projected</subfield>
+    <subfield code="a">unmediated</subfield>
+    <subfield code="b">n</subfield>
     <subfield code="2">rdamedia</subfield>
   </datafield>
-  <datafield tag="337" ind1=" " ind2=" ">
-    <subfield code="a">projected</subfield>
-    <subfield code="2">rdamedia</subfield>
+  <datafield tag="338" ind1=" " ind2=" ">
+    <subfield code="a">volume</subfield>
+    <subfield code="b">nc</subfield>
+    <subfield code="2">rdacarrier</subfield>
   </datafield>
-  <datafield tag="337" ind1=" " ind2=" ">
-    <subfield code="a">projected</subfield>
-    <subfield code="2">rdamedia</subfield>
-  </datafield>
-  <datafield tag="337" ind1=" " ind2=" ">
-    <subfield code="a">projected</subfield>
-    <subfield code="2">rdamedia</subfield>
-  </datafield>
-  <datafield tag="337" ind1=" " ind2=" ">
-    <subfield code="a">projected</subfield>
-    <subfield code="2">rdamedia</subfield>
-  </datafield>
-  <datafield tag="337" ind1=" " ind2=" ">
-    <subfield code="a">projected</subfield>
-    <subfield code="2">rdamedia</subfield>
-  </datafield>
-  <datafield tag="344" ind1=" " ind2=" ">
-    <subfield code="a">analog</subfield>
-    <subfield code="b">optical</subfield>
-    <subfield code="g">mono</subfield>
-    <subfield code="e">edge track</subfield>
-    <subfield code="2">rda</subfield>
-  </datafield>
-  <datafield tag="344" ind1=" " ind2=" ">
-    <subfield code="a">analog</subfield>
-    <subfield code="b">magnetic</subfield>
-    <subfield code="g">mono</subfield>
-    <subfield code="e">center track</subfield>
-    <subfield code="2">rda</subfield>
-  </datafield>
-  <datafield tag="344" ind1=" " ind2=" ">
-    <subfield code="a">analog</subfield>
-    <subfield code="b">optical</subfield>
-    <subfield code="g">mono</subfield>
-    <subfield code="e">edge track</subfield>
-    <subfield code="2">rda</subfield>
-  </datafield>
-  <datafield tag="344" ind1=" " ind2=" ">
-    <subfield code="a">analog</subfield>
-    <subfield code="b">optical</subfield>
-    <subfield code="e">edge track</subfield>
-    <subfield code="2">rda</subfield>
-  </datafield>
-  <datafield tag="344" ind1=" " ind2=" ">
-    <subfield code="a">analog</subfield>
-    <subfield code="b">optical</subfield>
-    <subfield code="g">mono</subfield>
-    <subfield code="e">edge track</subfield>
-    <subfield code="2">rda</subfield>
-  </datafield>
-  <datafield tag="344" ind1=" " ind2=" ">
-    <subfield code="a">analog</subfield>
-    <subfield code="b">optical</subfield>
-    <subfield code="g">mono</subfield>
-    <subfield code="e">edge track</subfield>
-    <subfield code="2">rda</subfield>
-  </datafield>
-  <datafield tag="380" ind1=" " ind2=" ">
-    <subfield code="a">Motion picture</subfield>
-  </datafield>
-  <datafield tag="380" ind1=" " ind2=" ">
-    <subfield code="a">Motion picture</subfield>
-  </datafield>
-  <datafield tag="380" ind1=" " ind2=" ">
-    <subfield code="a">Motion picture</subfield>
-  </datafield>
-  <datafield tag="380" ind1=" " ind2=" ">
-    <subfield code="a">Motion picture</subfield>
-  </datafield>
-  <datafield tag="380" ind1=" " ind2=" ">
-    <subfield code="a">Motion picture</subfield>
-  </datafield>
-  <datafield tag="380" ind1=" " ind2=" ">
-    <subfield code="a">Motion picture</subfield>
-  </datafield>
-  <datafield tag="538" ind1=" " ind2=" ">
-    <subfield code="a">Full screen (1.37:1), HFA Item no. 3884.</subfield>
-  </datafield>
-  <datafield tag="538" ind1=" " ind2=" ">
-    <subfield code="a">Full screen (1.37:1), HFA Item no. 29705.</subfield>
-  </datafield>
-  <datafield tag="538" ind1=" " ind2=" ">
-    <subfield code="a">Full screen (1.37:1), HFA Item no. 29707.</subfield>
-  </datafield>
-  <datafield tag="538" ind1=" " ind2=" ">
-    <subfield code="a">Full screen (1.37:1), HFA Item no. 4847.</subfield>
+  <datafield tag="340" ind1=" " ind2=" ">
+    <subfield code="b">39 x 39 cm</subfield>
   </datafield>
   <datafield tag="500" ind1=" " ind2=" ">
-    <subfield code="a">Harvard Film Archive prints, HFA Item nos. 3884; 29705; 29707; 4847; from the VES Collection.</subfield>
+    <subfield code="a">Limited ed. of 50 copies.</subfield>
   </datafield>
   <datafield tag="500" ind1=" " ind2=" ">
-    <subfield code="a">Originally made as a class exercise in Caroline Leaf's animation course taught at the Carpenter Center, Harvard University.</subfield>
+    <subfield code="a">Issued in a clear plastic envelope.</subfield>
   </datafield>
   <datafield tag="500" ind1=" " ind2=" ">
-    <subfield code="a">Caroline Leaf's animated work springs from her expert storytelling and pioneering animation techniques. One significant contribution to animation filmmaking is her technique of manipulating sand on a light-box, a process which she began experimenting with during the creation of Sand, Or Peter And The Wolf, while she was a student at Harvard. The technique involves creating animated movement with images of fine beach sand spread onto a piece of underlit glass, while the sand is manipulated directly under the camera. Sand, Or Peter And The Wolf, was produced at Harvard in Derek Lamb's film animation class. Caroline Leaf later worked as an animator and director at the National Film Board of Canada. Her film The Street garnered an Academy Award nomination in 1976. She taught animation at Harvard from 1972 to 1977, and by 1988, she was a partner in Media Ink, Inc., with a weekly animated political spot on NBC's Sunday Today show.</subfield>
+    <subfield code="a">"David Umholtz, collaborating printer ; Cathy Hunt, book artist ; Malinda Beeman, project organizer &amp; graphic camera work ; Kurosh ValaNejad, computer design" --Colophon.</subfield>
   </datafield>
-  <datafield tag="508" ind1=" " ind2=" ">
-    <subfield code="a">Director, Caroline Leaf; camera, Caroline Leaf.</subfield>
+  <datafield tag="500" ind1=" " ind2=" ">
+    <subfield code="a">Accordion-fold book with an inlaid lithographic print on the blue cloth cover.  A combination of photographic images, computer enhanced photography, hand-drawn litho plates, and type. The photo-lithographic plates were made from gloves, with each page the product of a multi-colored run. Accompanied by two white gloves that have the main character 'Glove Lee' hand drawn on one finger.</subfield>
   </datafield>
-  <datafield tag="520" ind1=" " ind2=" ">
-    <subfield code="a">A live-action, stop-motion story of a one glove coming up against a gang full of mobster gloves. Special thanks to Caroline Leaf, Nneka Bennett, Pete Grana, and J.K.</subfield>
+  <datafield tag="500" ind1=" " ind2=" ">
+    <subfield code="3">Brooklyn:</subfield>
+    <subfield code="a">Library has copy 30/50, signed and numbered by Pat Oleszko.</subfield>
+    <subfield code="5">NBB</subfield>
   </datafield>
-  <datafield tag="610" ind1="2" ind2="0">
-    <subfield code="a">Harvard University.</subfield>
-    <subfield code="b">Department of Visual and Environmental Studies</subfield>
+  <datafield tag="541" ind1=" " ind2=" ">
+    <subfield code="3">Brooklyn:</subfield>
+    <subfield code="a">From the Library of Arnold Smoller.</subfield>
   </datafield>
-  <datafield tag="610" ind1="2" ind2="0">
-    <subfield code="a">Carpenter Center for the Visual Arts</subfield>
+  <datafield tag="600" ind1="1" ind2="0">
+    <subfield code="a">Oleszko, Pat.</subfield>
+    <subfield code="0">http://id.loc.gov/authorities/names/n97842524</subfield>
+    <subfield code="1">http://viaf.org/viaf/96207586</subfield>
   </datafield>
   <datafield tag="650" ind1=" " ind2="0">
-    <subfield code="a">Self-preservation</subfield>
-    <subfield code="v">Drama.</subfield>
-  </datafield>
-  <datafield tag="650" ind1=" " ind2="0">
-    <subfield code="a">Pixies</subfield>
-    <subfield code="v">Drama.</subfield>
+    <subfield code="a">Gloves in art.</subfield>
+    <subfield code="0">http://id.loc.gov/authorities/subjects/sh97001066</subfield>
   </datafield>
   <datafield tag="655" ind1=" " ind2="7">
-    <subfield code="a">Cutout animation films</subfield>
-    <subfield code="2">lcgft</subfield>
+    <subfield code="a">Artists' books</subfield>
+    <subfield code="y">1996.</subfield>
+    <subfield code="2">aat</subfield>
   </datafield>
   <datafield tag="655" ind1=" " ind2="7">
-    <subfield code="a">Animated films</subfield>
-    <subfield code="2">lcgft</subfield>
-  </datafield>
-  <datafield tag="655" ind1=" " ind2="7">
-    <subfield code="a">Short films</subfield>
-    <subfield code="2">lcgft</subfield>
-  </datafield>
-  <datafield tag="655" ind1=" " ind2="7">
-    <subfield code="a">Film adaptations</subfield>
-    <subfield code="2">lcgft</subfield>
-  </datafield>
-  <datafield tag="655" ind1=" " ind2="7">
-    <subfield code="a">Independent films</subfield>
-    <subfield code="2">lcgft</subfield>
+    <subfield code="a">Artists' books</subfield>
+    <subfield code="z">United States.</subfield>
+    <subfield code="2">aat</subfield>
   </datafield>
   <datafield tag="700" ind1="1" ind2=" ">
-    <subfield code="a">Leaf, Caroline</subfield>
+    <subfield code="a">Beeman, Malinda.</subfield>
   </datafield>
-  <datafield tag="900" ind1=" " ind2=" ">
-    <subfield code="a">015018314</subfield>
+  <datafield tag="700" ind1="1" ind2=" ">
+    <subfield code="a">Hunt, Cathy.</subfield>
+    <subfield code="0">http://id.loc.gov/authorities/names/no97049702</subfield>
+    <subfield code="1">http://viaf.org/viaf/305033377</subfield>
   </datafield>
-  <datafield tag="991" ind1=" " ind2=" ">
-    <subfield code="b">2022-06-18</subfield>
-    <subfield code="c">WorldCat record variable field(s) change: 655</subfield>
+  <datafield tag="700" ind1="1" ind2=" ">
+    <subfield code="a">Umholtz, David,</subfield>
+    <subfield code="d">1943-</subfield>
+    <subfield code="e">printer.</subfield>
   </datafield>
-  <datafield tag="991" ind1=" " ind2=" ">
-    <subfield code="b">2022-08-05</subfield>
-    <subfield code="c">WorldCat record variable field(s) change: 655</subfield>
+  <datafield tag="700" ind1="1" ind2=" ">
+    <subfield code="a">Valanejad, Kurosh.</subfield>
   </datafield>
-  <datafield tag="991" ind1=" " ind2=" ">
-    <subfield code="b">2023-11-10</subfield>
-    <subfield code="c">WorldCat record variable field(s) change: 655</subfield>
+  <datafield tag="700" ind1="1" ind2=" ">
+    <subfield code="a">Smoller, Arnold,</subfield>
+    <subfield code="e">former owner.</subfield>
+    <subfield code="5">NBB</subfield>
   </datafield>
-  <datafield tag="991" ind1=" " ind2=" ">
-    <subfield code="b">2025-01-13</subfield>
-    <subfield code="c">WorldCat record encoding level change</subfield>
+  <datafield tag="710" ind1="2" ind2=" ">
+    <subfield code="a">Anderson Ranch Arts Center.</subfield>
+    <subfield code="0">http://id.loc.gov/authorities/names/no2011171475</subfield>
+    <subfield code="1">http://viaf.org/viaf/205807881</subfield>
   </datafield>
-  <datafield tag="998" ind1=" " ind2=" ">
-    <subfield code="a">NO-OVERLAY</subfield>
+  <datafield tag="710" ind1="2" ind2=" ">
+    <subfield code="a">Landfall Press.</subfield>
+    <subfield code="0">http://id.loc.gov/authorities/names/n86828374</subfield>
+    <subfield code="1">http://viaf.org/viaf/138456356</subfield>
   </datafield>
-<datafield tag="999" ind1=" " ind2=" "><subfield code="a">9VYSGLIC</subfield><subfield code="b">oleszko / glove story</subfield><subfield code="c">title-author</subfield><subfield code="d">harvard</subfield></datafield></record>
+  <datafield tag="852" ind1="0" ind2=" ">
+    <subfield code="a">NBB</subfield>
+    <subfield code="h">N200</subfield>
+    <subfield code="i">OL25 G51</subfield>
+    <subfield code="x">BK</subfield>
+  </datafield>
+  <datafield tag="902" ind1=" " ind2=" ">
+    <subfield code="a">210312</subfield>
+    <subfield code="d">100310</subfield>
+  </datafield>
+  <datafield tag="902" ind1=" " ind2=" ">
+    <subfield code="d">101012</subfield>
+  </datafield>
+  <datafield tag="910" ind1=" " ind2=" ">
+    <subfield code="a">.b9189452</subfield>
+  </datafield>
+  <datafield tag="945" ind1=" " ind2=" ">
+    <subfield code="a">N200</subfield>
+    <subfield code="a">OL25 G51</subfield>
+    <subfield code="g">1</subfield>
+    <subfield code="j">0</subfield>
+    <subfield code="l">basal</subfield>
+    <subfield code="o">-</subfield>
+    <subfield code="p">$0.00</subfield>
+    <subfield code="s">-</subfield>
+    <subfield code="t">2</subfield>
+    <subfield code="u">0</subfield>
+    <subfield code="v">0</subfield>
+    <subfield code="w">0</subfield>
+    <subfield code="x">0</subfield>
+    <subfield code="y">.i19103037</subfield>
+    <subfield code="z">101012</subfield>
+  </datafield>
+  <datafield tag="948" ind1=" " ind2=" ">
+    <subfield code="a">RDA ENRICHED</subfield>
+  </datafield>
+  <datafield tag="948" ind1=" " ind2=" ">
+    <subfield code="a">LTI 11/02/2010</subfield>
+  </datafield>
+  <datafield tag="948" ind1=" " ind2=" ">
+    <subfield code="a">MARS</subfield>
+  </datafield>
+  <datafield tag="952" ind1="0" ind2=" ">
+    <subfield code="a">NBB</subfield>
+    <subfield code="h">N200</subfield>
+    <subfield code="i">OL25 G51</subfield>
+    <subfield code="x">BK</subfield>
+  </datafield>
+  <datafield tag="996" ind1=" " ind2=" ">
+    <subfield code="b">1</subfield>
+    <subfield code="c">101008</subfield>
+    <subfield code="d">m</subfield>
+    <subfield code="e">1</subfield>
+    <subfield code="f">-</subfield>
+    <subfield code="g">0</subfield>
+    <subfield code="l">bas</subfield>
+  </datafield>
+  <datafield tag="AVA" ind1=" " ind2=" ">
+    <subfield code="0">991007397109707141</subfield>
+    <subfield code="8">2281588890007141</subfield>
+    <subfield code="a">01NYA_INST</subfield>
+    <subfield code="b">Brooklyn</subfield>
+    <subfield code="c">Brooklyn Artists' Books Folio</subfield>
+    <subfield code="d">SCR/AB FOLIO N200 OL25 G51</subfield>
+    <subfield code="e">available</subfield>
+    <subfield code="f">1</subfield>
+    <subfield code="g">0</subfield>
+    <subfield code="i">brooklyn</subfield>
+    <subfield code="j">basal</subfield>
+    <subfield code="k">0</subfield>
+    <subfield code="p">1</subfield>
+    <subfield code="q">Brooklyn Museum Libraries &amp; Archives</subfield>
+  </datafield>
+<datafield tag="999" ind1=" " ind2=" "><subfield code="a">9VYSGLIC</subfield><subfield code="b">oleszko / glove story</subfield><subfield code="c">title-author</subfield><subfield code="d">nyarc</subfield></datafield></record>
 </collection>

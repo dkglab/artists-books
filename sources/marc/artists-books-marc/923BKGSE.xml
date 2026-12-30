@@ -1,127 +1,115 @@
 <?xml version='1.0' encoding='utf-8'?>
 <collection xmlns="http://www.loc.gov/MARC21/slim"><record>
-  <leader>01479cam a2200349 i 4500</leader>
-  <controlfield tag="001">991001114689708431</controlfield>
-  <controlfield tag="005">20260225163710.0</controlfield>
-  <controlfield tag="008">020507s2002    enkac         000 0 eng^^</controlfield>
-  <datafield tag="020" ind1=" " ind2=" ">
-    <subfield code="a">0954207955 :</subfield>
-    <subfield code="c">£24.95</subfield>
-  </datafield>
+  <leader>01658nam a2200421Ia 4500</leader>
+  <controlfield tag="001">990025099700203941</controlfield>
+  <controlfield tag="005">20100125165720.0</controlfield>
+  <controlfield tag="008">900726s1989    ne a          000 0 eng d</controlfield>
   <datafield tag="035" ind1=" " ind2=" ">
-    <subfield code="a">(OCoLC)48979251</subfield>
+    <subfield code="a">(OCoLC)22146008</subfield>
+    <subfield code="z">(OCoLC)1008039530</subfield>
   </datafield>
   <datafield tag="040" ind1=" " ind2=" ">
-    <subfield code="a">BDS</subfield>
-    <subfield code="c">BDS</subfield>
-    <subfield code="d">Uk</subfield>
-    <subfield code="d">ICA</subfield>
-    <subfield code="d">CStRLIN</subfield>
-    <subfield code="d">MWiCA</subfield>
+    <subfield code="a">AVA</subfield>
+    <subfield code="c">AVA</subfield>
+    <subfield code="d">HHG</subfield>
   </datafield>
   <datafield tag="043" ind1=" " ind2=" ">
-    <subfield code="a">a-ch---</subfield>
-  </datafield>
-  <datafield tag="082" ind1="0" ind2="4">
-    <subfield code="a">779.092</subfield>
-    <subfield code="2">21</subfield>
-  </datafield>
-  <datafield tag="090" ind1=" " ind2=" ">
-    <subfield code="a">NE2698 .C456c</subfield>
+    <subfield code="a">e-ne---</subfield>
   </datafield>
   <datafield tag="100" ind1="1" ind2=" ">
-    <subfield code="a">Chang, Chien-Chi,</subfield>
-    <subfield code="d">1961-</subfield>
-    <subfield code="0">http://id.loc.gov/authorities/names/nb2002018874</subfield>
+    <subfield code="a">Baake, Frans.</subfield>
   </datafield>
   <datafield tag="245" ind1="1" ind2="4">
-    <subfield code="a">The chain /</subfield>
-    <subfield code="c">[Chien-Chi Chang ; text, Cheryl Lai]</subfield>
+    <subfield code="a">The Chain /</subfield>
+    <subfield code="c">Frans Baake.</subfield>
+  </datafield>
+  <datafield tag="246" ind1="3" ind2=" ">
+    <subfield code="a">Illusions.</subfield>
+  </datafield>
+  <datafield tag="246" ind1="3" ind2=" ">
+    <subfield code="a">Aleutians.</subfield>
+  </datafield>
+  <datafield tag="246" ind1="3" ind2=" ">
+    <subfield code="a">Illusions, Aleutians.</subfield>
+  </datafield>
+  <datafield tag="246" ind1="3" ind2=" ">
+    <subfield code="a">Illusions</subfield>
+  </datafield>
+  <datafield tag="246" ind1="3" ind2=" ">
+    <subfield code="a">Aleutians</subfield>
   </datafield>
   <datafield tag="260" ind1=" " ind2=" ">
-    <subfield code="a">London :</subfield>
-    <subfield code="b">Trolley,</subfield>
-    <subfield code="c">2002</subfield>
+    <subfield code="a">Amsterdam :</subfield>
+    <subfield code="b">The Author,</subfield>
+    <subfield code="c">1989.</subfield>
   </datafield>
   <datafield tag="300" ind1=" " ind2=" ">
-    <subfield code="a">1 volume (1 folded sheet.) :</subfield>
-    <subfield code="b">illustrations, portraits ;</subfield>
-    <subfield code="c">20 cm</subfield>
-  </datafield>
-  <datafield tag="336" ind1=" " ind2=" ">
-    <subfield code="a">text</subfield>
-    <subfield code="b">txt</subfield>
-    <subfield code="2">rdacontent</subfield>
-  </datafield>
-  <datafield tag="337" ind1=" " ind2=" ">
-    <subfield code="a">unmediated</subfield>
-    <subfield code="b">n</subfield>
-    <subfield code="2">rdamedia</subfield>
-  </datafield>
-  <datafield tag="338" ind1=" " ind2=" ">
-    <subfield code="a">volume</subfield>
-    <subfield code="b">nc</subfield>
-    <subfield code="2">rdacarrier</subfield>
+    <subfield code="a">[30] p. (1 folded) :</subfield>
+    <subfield code="b">all ill.(some col.) ;</subfield>
+    <subfield code="c">41 cm.</subfield>
   </datafield>
   <datafield tag="500" ind1=" " ind2=" ">
-    <subfield code="a">Cover title</subfield>
+    <subfield code="a">Artist's book inspired by a visit to the Aleutian Islands (in the Bering Sea between the USA and USSR), made by Marina and Frans Baake July/Aug 1989.</subfield>
   </datafield>
   <datafield tag="500" ind1=" " ind2=" ">
-    <subfield code="a">Book pages are folded in accordion fashion</subfield>
+    <subfield code="a">"The offset part of this book was printed by Drukkerij Macula, Boskoop ... The woodcuts and cover were printed by Frans Baake, Amsterdam" -- Colophon.</subfield>
+  </datafield>
+  <datafield tag="500" ind1=" " ind2=" ">
+    <subfield code="a">"Illusions, Aleutians"--T.p.</subfield>
+  </datafield>
+  <datafield tag="500" ind1=" " ind2=" ">
+    <subfield code="a">Title taken from cover.</subfield>
+  </datafield>
+  <datafield tag="500" ind1=" " ind2=" ">
+    <subfield code="a">Maps on end-papers.</subfield>
+  </datafield>
+  <datafield tag="500" ind1=" " ind2=" ">
+    <subfield code="a">Limited ed. of 100 numbered, signed copies.</subfield>
+  </datafield>
+  <datafield tag="600" ind1="1" ind2="0">
+    <subfield code="a">Baake, Frans.</subfield>
   </datafield>
   <datafield tag="650" ind1=" " ind2="0">
-    <subfield code="a">People with mental disabilities</subfield>
-    <subfield code="x">Institutional care</subfield>
-    <subfield code="z">Taiwan</subfield>
-    <subfield code="v">Pictorial works</subfield>
+    <subfield code="a">Artists' books</subfield>
+    <subfield code="z">Netherlands.</subfield>
   </datafield>
   <datafield tag="655" ind1=" " ind2="7">
-    <subfield code="a">Documentary photographs.</subfield>
-    <subfield code="2">lcgft</subfield>
-    <subfield code="0">http://id.loc.gov/authorities/genreForms/gf2017027230</subfield>
+    <subfield code="a">Artists' books</subfield>
+    <subfield code="z">Netherlands</subfield>
+    <subfield code="y">1989.</subfield>
+    <subfield code="2">rbgenr</subfield>
   </datafield>
-  <datafield tag="700" ind1="1" ind2=" ">
-    <subfield code="a">Lai, Cheryl.</subfield>
-    <subfield code="0">http://id.loc.gov/authorities/names/nb2002018875</subfield>
+  <datafield tag="752" ind1=" " ind2=" ">
+    <subfield code="a">Netherlands</subfield>
+    <subfield code="d">Amsterdam.</subfield>
   </datafield>
-  <datafield tag="902" ind1=" " ind2=" ">
-    <subfield code="a">Processed by Backstage 2020-04</subfield>
+  <datafield tag="900" ind1=" " ind2=" ">
+    <subfield code="a">002509970</subfield>
+  </datafield>
+  <datafield tag="901" ind1="3" ind2=" ">
+    <subfield code="a">AMI5450</subfield>
   </datafield>
   <datafield tag="903" ind1=" " ind2=" ">
-    <subfield code="a">(CStRLIN)MACA(CStRLIN)ILAAB4966594-B</subfield>
+    <subfield code="a">MHAMI54503HU</subfield>
   </datafield>
-  <datafield tag="903" ind1=" " ind2=" ">
-    <subfield code="a">(CStRLIN)MACA(ICA)b4966594</subfield>
+  <datafield tag="991" ind1=" " ind2=" ">
+    <subfield code="b">2022-05-09</subfield>
+    <subfield code="c">WorldCat record variable field(s) change: 655</subfield>
   </datafield>
-  <datafield tag="907" ind1=" " ind2=" ">
-    <subfield code="a">.b11147684</subfield>
-    <subfield code="b">12-23-23</subfield>
-    <subfield code="c">07-08-02</subfield>
+  <datafield tag="991" ind1=" " ind2=" ">
+    <subfield code="b">2022-06-13</subfield>
+    <subfield code="c">WorldCat record encoding level change</subfield>
+  </datafield>
+  <datafield tag="991" ind1=" " ind2=" ">
+    <subfield code="b">2022-07-15</subfield>
+    <subfield code="c">WorldCat record variable field(s) change: 655</subfield>
+  </datafield>
+  <datafield tag="991" ind1=" " ind2=" ">
+    <subfield code="b">2023-11-10</subfield>
+    <subfield code="c">WorldCat record variable field(s) change: 655</subfield>
   </datafield>
   <datafield tag="998" ind1=" " ind2=" ">
-    <subfield code="a">stbib</subfield>
-    <subfield code="b">01-09-03</subfield>
-    <subfield code="c">m</subfield>
-    <subfield code="d">-</subfield>
-    <subfield code="e">-</subfield>
-    <subfield code="f">eng</subfield>
-    <subfield code="g">enk</subfield>
-    <subfield code="h">4</subfield>
+    <subfield code="a">NO-OVERLAY</subfield>
   </datafield>
-  <datafield tag="AVA" ind1=" " ind2=" ">
-    <subfield code="0">991001114689708431</subfield>
-    <subfield code="8">2218370110008431</subfield>
-    <subfield code="a">01CLARKART_INST</subfield>
-    <subfield code="b">MAIN</subfield>
-    <subfield code="c">Stacks</subfield>
-    <subfield code="d">NE2698 .C456c</subfield>
-    <subfield code="e">available</subfield>
-    <subfield code="f">1</subfield>
-    <subfield code="g">0</subfield>
-    <subfield code="j">STACKS</subfield>
-    <subfield code="k">0</subfield>
-    <subfield code="p">1</subfield>
-    <subfield code="q">Clark</subfield>
-  </datafield>
-<datafield tag="999" ind1=" " ind2=" "><subfield code="a">923BKGSE</subfield><subfield code="b">baake / the chain</subfield><subfield code="c">title-author</subfield><subfield code="d">clark</subfield></datafield></record>
+<datafield tag="999" ind1=" " ind2=" "><subfield code="a">923BKGSE</subfield><subfield code="b">baake / the chain</subfield><subfield code="c">title-author</subfield><subfield code="d">harvard</subfield></datafield></record>
 </collection>

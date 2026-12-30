@@ -1,149 +1,59 @@
 <?xml version='1.0' encoding='utf-8'?>
 <collection xmlns="http://www.loc.gov/MARC21/slim"><record>
-  <leader>01591cam a2200409 a 4500</leader>
-  <controlfield tag="001">99153867597503941</controlfield>
-  <controlfield tag="005">20240127213016.0</controlfield>
-  <controlfield tag="008">840417s1964    enk           000 f eng^^</controlfield>
-  <datafield tag="010" ind1=" " ind2=" ">
-    <subfield code="a">65003551</subfield>
-  </datafield>
-  <datafield tag="015" ind1=" " ind2=" ">
-    <subfield code="a">GB6420176</subfield>
-    <subfield code="2">bnb</subfield>
-  </datafield>
-  <datafield tag="016" ind1="7" ind2=" ">
-    <subfield code="a">003084067</subfield>
-    <subfield code="2">Uk</subfield>
-  </datafield>
-  <datafield tag="016" ind1="7" ind2=" ">
-    <subfield code="a">007675908</subfield>
-    <subfield code="2">Uk</subfield>
-  </datafield>
+  <leader>00723nam a2200241Ia 4500</leader>
+  <controlfield tag="001">ocn761080954</controlfield>
+  <controlfield tag="003">OCoLC</controlfield>
+  <controlfield tag="005">20111115015423.0</controlfield>
+  <controlfield tag="008">111115s1997    gaua          000 0 eng d</controlfield>
   <datafield tag="035" ind1=" " ind2=" ">
-    <subfield code="a">(OCoLC)10634525</subfield>
+    <subfield code="a">(OCoLC)761080954</subfield>
   </datafield>
   <datafield tag="040" ind1=" " ind2=" ">
-    <subfield code="a">DLC</subfield>
-    <subfield code="b">eng</subfield>
-    <subfield code="c">VTU</subfield>
-    <subfield code="d">VTU</subfield>
-    <subfield code="d">UKM</subfield>
-    <subfield code="d">UKMGB</subfield>
-    <subfield code="d">OCLCQ</subfield>
-    <subfield code="d">HHG</subfield>
-    <subfield code="d">OCLCF</subfield>
-    <subfield code="d">OCLCA</subfield>
-    <subfield code="d">OCL</subfield>
-    <subfield code="d">OCLCO</subfield>
-    <subfield code="d">OCL</subfield>
-    <subfield code="d">OCLCQ</subfield>
-    <subfield code="d">OCLCL</subfield>
+    <subfield code="a">GSE</subfield>
+    <subfield code="c">GSE</subfield>
+    <subfield code="d">GSE</subfield>
   </datafield>
-  <datafield tag="050" ind1=" " ind2="4">
-    <subfield code="a">PS3568.E97</subfield>
-    <subfield code="b">B4</subfield>
+  <datafield tag="049" ind1=" " ind2=" ">
+    <subfield code="a">GSEM</subfield>
   </datafield>
-  <datafield tag="082" ind1="0" ind2="4">
-    <subfield code="a">823</subfield>
-    <subfield code="b">R338b</subfield>
+  <datafield tag="090" ind1=" " ind2=" ">
+    <subfield code="a">N7433.4.T466</subfield>
+    <subfield code="b">B4 1997</subfield>
   </datafield>
   <datafield tag="100" ind1="1" ind2=" ">
-    <subfield code="a">Reynolds, Stanley</subfield>
-    <subfield code="e">author.</subfield>
+    <subfield code="a">Thomas, Larry B.</subfield>
   </datafield>
   <datafield tag="245" ind1="1" ind2="0">
-    <subfield code="a">Better dead than red /</subfield>
-    <subfield code="c">Stanley Reynolds.</subfield>
+    <subfield code="a">Better dead than red.</subfield>
   </datafield>
   <datafield tag="260" ind1=" " ind2=" ">
-    <subfield code="a">London :</subfield>
-    <subfield code="b">Elek Books,</subfield>
-    <subfield code="c">©1964.</subfield>
+    <subfield code="a">[Athens, Ga.] :</subfield>
+    <subfield code="b"> Larry B. Thomas, ,</subfield>
+    <subfield code="c">1997.</subfield>
   </datafield>
   <datafield tag="300" ind1=" " ind2=" ">
-    <subfield code="a">241 pages ;</subfield>
-    <subfield code="c">21 cm</subfield>
+    <subfield code="a">1 artists' books :</subfield>
+    <subfield code="b">illustrations;</subfield>
+    <subfield code="c">35 cm.</subfield>
   </datafield>
-  <datafield tag="336" ind1=" " ind2=" ">
-    <subfield code="a">text</subfield>
-    <subfield code="b">txt</subfield>
-    <subfield code="2">rdacontent</subfield>
+  <datafield tag="500" ind1=" " ind2=" ">
+    <subfield code="a">Fan shaped wood panels with cut out figurative photographs, painted wicker handle.</subfield>
   </datafield>
-  <datafield tag="337" ind1=" " ind2=" ">
-    <subfield code="a">unmediated</subfield>
-    <subfield code="b">n</subfield>
-    <subfield code="2">rdamedia</subfield>
+  <datafield tag="500" ind1=" " ind2=" ">
+    <subfield code="a">Unique and original work.</subfield>
   </datafield>
-  <datafield tag="338" ind1=" " ind2=" ">
-    <subfield code="a">volume</subfield>
-    <subfield code="b">nc</subfield>
-    <subfield code="2">rdacarrier</subfield>
-  </datafield>
-  <datafield tag="340" ind1=" " ind2=" ">
-    <subfield code="m">8vo.</subfield>
-    <subfield code="2">rdabf</subfield>
-  </datafield>
-  <datafield tag="655" ind1=" " ind2="7">
-    <subfield code="a">Page proofs (Printing)</subfield>
-    <subfield code="2">rbpri</subfield>
-    <subfield code="5">hou</subfield>
-  </datafield>
-  <datafield tag="655" ind1=" " ind2="7">
-    <subfield code="a">Association copies (Provenance)</subfield>
-    <subfield code="2">rbprov</subfield>
-    <subfield code="5">hou</subfield>
+  <datafield tag="600" ind1="1" ind2="0">
+    <subfield code="a">Thomas, Larry B.</subfield>
   </datafield>
   <datafield tag="650" ind1=" " ind2="0">
-    <subfield code="a">Communism</subfield>
-    <subfield code="v">Fiction.</subfield>
+    <subfield code="a">Artists' books.</subfield>
   </datafield>
-  <datafield tag="650" ind1=" " ind2="7">
-    <subfield code="a">Communism</subfield>
-    <subfield code="2">fast</subfield>
-    <subfield code="0">(OCoLC)fst00870421</subfield>
+  <datafield tag="653" ind1=" " ind2=" ">
+    <subfield code="a">Book objects.</subfield>
   </datafield>
-  <datafield tag="655" ind1=" " ind2="7">
-    <subfield code="a">Satirical literature</subfield>
-    <subfield code="2">fast</subfield>
-    <subfield code="0">(OCoLC)fst01922539</subfield>
+  <datafield tag="994" ind1=" " ind2=" ">
+    <subfield code="a">C0</subfield>
+    <subfield code="b">GSE</subfield>
   </datafield>
-  <datafield tag="655" ind1=" " ind2="7">
-    <subfield code="a">Humorous fiction</subfield>
-    <subfield code="2">fast</subfield>
-    <subfield code="0">(OCoLC)fst01726649</subfield>
-  </datafield>
-  <datafield tag="655" ind1=" " ind2="7">
-    <subfield code="a">Fiction</subfield>
-    <subfield code="2">fast</subfield>
-    <subfield code="0">(OCoLC)fst01423787</subfield>
-  </datafield>
-  <datafield tag="655" ind1=" " ind2="7">
-    <subfield code="a">Satirical literature</subfield>
-    <subfield code="2">lcgft</subfield>
-  </datafield>
-  <datafield tag="700" ind1="1" ind2=" ">
-    <subfield code="a">Vidal, Gore,</subfield>
-    <subfield code="d">1925-2012</subfield>
-    <subfield code="e">former owner.</subfield>
-    <subfield code="5">hou</subfield>
-  </datafield>
-  <datafield tag="752" ind1=" " ind2=" ">
-    <subfield code="a">England</subfield>
-    <subfield code="d">London.</subfield>
-  </datafield>
-  <datafield tag="758" ind1=" " ind2=" ">
-    <subfield code="i">has work:</subfield>
-    <subfield code="a">Better dead than red (Text)</subfield>
-    <subfield code="1">https://id.oclc.org/worldcat/entity/E39PCFRpmdYC3jKPGRkc6qKhf3</subfield>
-    <subfield code="4">https://id.oclc.org/worldcat/ontology/hasWork</subfield>
-  </datafield>
-  <datafield tag="991" ind1=" " ind2=" ">
-    <subfield code="b">2022-02-25</subfield>
-    <subfield code="c">WorldCat record encoding level change</subfield>
-  </datafield>
-  <datafield tag="991" ind1=" " ind2=" ">
-    <subfield code="b">2024-01-27</subfield>
-    <subfield code="c">WorldCat record variable field(s) change: 758</subfield>
-  </datafield>
-<datafield tag="999" ind1=" " ind2=" "><subfield code="a">7L2ZCPD5</subfield><subfield code="b">thomas / better dead than red</subfield><subfield code="c">title-author</subfield><subfield code="d">harvard</subfield></datafield></record>
+<datafield tag="999" ind1=" " ind2=" "><subfield code="a">7L2ZCPD5</subfield><subfield code="b">thomas / better dead than red</subfield><subfield code="c">title-author</subfield><subfield code="d">scad</subfield></datafield></record>
 </collection>

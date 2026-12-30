@@ -1,79 +1,138 @@
 <?xml version='1.0' encoding='utf-8'?>
 <collection xmlns="http://www.loc.gov/MARC21/slim"><record>
-  <leader>00898cam a2200277Ia 4500</leader>
-  <controlfield tag="001">990010451510203941</controlfield>
-  <controlfield tag="005">20020606090541.3</controlfield>
-  <controlfield tag="008">810819s1980    enka     b    00110 eng d</controlfield>
-  <datafield tag="020" ind1=" " ind2=" ">
-    <subfield code="a">0704504138</subfield>
+  <leader>02280cam a2200457 a 4500</leader>
+  <controlfield tag="001">9921736840001551</controlfield>
+  <controlfield tag="005">20170410081004.0</controlfield>
+  <controlfield tag="008">941006s1992    xx a          000 0 ger d</controlfield>
+  <controlfield tag="009">342651</controlfield>
+  <datafield tag="035" ind1=" " ind2=" ">
+    <subfield code="9">94-B18918</subfield>
   </datafield>
   <datafield tag="035" ind1=" " ind2=" ">
-    <subfield code="a">(OCoLC)16563638</subfield>
-    <subfield code="z">(OCoLC)7681461</subfield>
-    <subfield code="z">(OCoLC)504316989</subfield>
-    <subfield code="z">(OCoLC)877259661</subfield>
-    <subfield code="z">(OCoLC)963624146</subfield>
-    <subfield code="z">(OCoLC)1166995789</subfield>
+    <subfield code="a">342651</subfield>
+  </datafield>
+  <datafield tag="035" ind1=" " ind2=" ">
+    <subfield code="a">(CMalG)342651-gettydb-Voyager</subfield>
+  </datafield>
+  <datafield tag="035" ind1=" " ind2=" ">
+    <subfield code="a">(OCoLC)79137614</subfield>
   </datafield>
   <datafield tag="040" ind1=" " ind2=" ">
-    <subfield code="a">OSU</subfield>
-    <subfield code="c">OSU</subfield>
-    <subfield code="d">OCL</subfield>
+    <subfield code="a">CMalG</subfield>
+    <subfield code="c">CMalG</subfield>
   </datafield>
-  <datafield tag="050" ind1="1" ind2="4">
-    <subfield code="a">QD26</subfield>
+  <datafield tag="041" ind1=" " ind2=" ">
+    <subfield code="a">gerenglat</subfield>
+  </datafield>
+  <datafield tag="090" ind1=" " ind2=" ">
+    <subfield code="a">N7433.4.F158</subfield>
+    <subfield code="b">P48 1992</subfield>
   </datafield>
   <datafield tag="100" ind1="1" ind2=" ">
-    <subfield code="a">Coudert, Allison,</subfield>
-    <subfield code="d">1941-</subfield>
+    <subfield code="a">Fahrner, Barbara.</subfield>
   </datafield>
-  <datafield tag="245" ind1="1" ind2="0">
-    <subfield code="a">Alchemy :</subfield>
-    <subfield code="b">the philosopher's stone /</subfield>
-    <subfield code="c">Allison Coudert.</subfield>
+  <datafield tag="245" ind1="1" ind2="4">
+    <subfield code="a">[The philosopher's stone].</subfield>
   </datafield>
   <datafield tag="260" ind1=" " ind2=" ">
-    <subfield code="a">London :</subfield>
-    <subfield code="b">Wildwood House;</subfield>
-    <subfield code="a">Sydney :</subfield>
-    <subfield code="b">Bookwise Australia,</subfield>
-    <subfield code="c">1980.</subfield>
+    <subfield code="c">[1992]</subfield>
   </datafield>
   <datafield tag="300" ind1=" " ind2=" ">
-    <subfield code="a">239 p. :</subfield>
+    <subfield code="a">1 piece :</subfield>
     <subfield code="b">ill. ;</subfield>
-    <subfield code="c">26 cm.</subfield>
+    <subfield code="c">15 x 22 x 17 cm.</subfield>
   </datafield>
   <datafield tag="500" ind1=" " ind2=" ">
-    <subfield code="a">Includes index.</subfield>
+    <subfield code="a">A unique bookwork in the form of an irregularly faceted 3-dimensional object made of cardboard polygons hinged together with steel pins. Certain of the pins can be removed to reveal an interior divided into 4 compartments by 4 additional polygons at 90 ̊to one another. On both sides of each polygon have been mounted drawings in colored inks, pencil and watercolors. The drawings consist of human figures, some mythological animals, brief texts in German, English and Latin, and writing-like marks. They make reference to the 4 elements, astrological and alchemical signs, colors, sexuality, and traditional emblems. The work was made during the artist's residence at the Herzog August Bibliothek Wolfenbüttel. The binding structure was made by Daniel Kelm of the Wide-Awake Garage.</subfield>
   </datafield>
-  <datafield tag="504" ind1=" " ind2=" ">
-    <subfield code="a">Bibliography: p. 222-230.</subfield>
+  <datafield tag="500" ind1=" " ind2=" ">
+    <subfield code="a">Title from dealer's description.</subfield>
+  </datafield>
+  <datafield tag="655" ind1=" " ind2="7">
+    <subfield code="a">Artists' books.</subfield>
+    <subfield code="2">aat</subfield>
+  </datafield>
+  <datafield tag="655" ind1=" " ind2="7">
+    <subfield code="a">Astrological symbols.</subfield>
+    <subfield code="2">aat</subfield>
+  </datafield>
+  <datafield tag="655" ind1=" " ind2="7">
+    <subfield code="a">Alchemists' symbols.</subfield>
+    <subfield code="2">aat</subfield>
+  </datafield>
+  <datafield tag="655" ind1=" " ind2="7">
+    <subfield code="a">Emblems (symbols).</subfield>
+    <subfield code="2">aat</subfield>
   </datafield>
   <datafield tag="650" ind1=" " ind2="0">
-    <subfield code="a">Alchemy.</subfield>
+    <subfield code="a">Four elements (Philosophy) in art.</subfield>
   </datafield>
-  <datafield tag="650" ind1=" " ind2="2">
-    <subfield code="a">Alchemy</subfield>
+  <datafield tag="650" ind1=" " ind2="0">
+    <subfield code="a">Alchemy in art.</subfield>
   </datafield>
-  <datafield tag="900" ind1=" " ind2=" ">
-    <subfield code="a">001045151</subfield>
+  <datafield tag="650" ind1=" " ind2="0">
+    <subfield code="a">Astrology in art.</subfield>
   </datafield>
-  <datafield tag="901" ind1="7" ind2=" ">
-    <subfield code="a">AEV0766</subfield>
+  <datafield tag="650" ind1=" " ind2="0">
+    <subfield code="a">Color in art.</subfield>
   </datafield>
-  <datafield tag="903" ind1=" " ind2=" ">
-    <subfield code="a">MHAEV07667HU</subfield>
+  <datafield tag="650" ind1=" " ind2="0">
+    <subfield code="a">Sex in art.</subfield>
   </datafield>
-  <datafield tag="905" ind1=" " ind2=" ">
-    <subfield code="a">QD^0026</subfield>
+  <datafield tag="700" ind1="1" ind2=" ">
+    <subfield code="a">Kelm, Daniel E.</subfield>
   </datafield>
-  <datafield tag="991" ind1=" " ind2=" ">
-    <subfield code="b">2024-02-03</subfield>
-    <subfield code="c">WorldCat record variable field(s) change: 758</subfield>
+  <datafield tag="906" ind1=" " ind2=" ">
+    <subfield code="b">Granary Books</subfield>
+    <subfield code="c">New York</subfield>
+  </datafield>
+  <datafield tag="921" ind1=" " ind2=" ">
+    <subfield code="a">b13468133</subfield>
+    <subfield code="b">03-20-97</subfield>
+    <subfield code="c">07-10-95</subfield>
+    <subfield code="d">sc</subfield>
+    <subfield code="e">07-04-95</subfield>
+    <subfield code="f">a</subfield>
+  </datafield>
+  <datafield tag="935" ind1=" " ind2=" ">
+    <subfield code="a">c</subfield>
+  </datafield>
+  <datafield tag="948" ind1=" " ind2=" ">
+    <subfield code="a">OCLC D160707.R807886 20160727</subfield>
+  </datafield>
+  <datafield tag="950" ind1=" " ind2=" ">
+    <subfield code="l">MAIN</subfield>
+    <subfield code="d">SPECIAL</subfield>
+  </datafield>
+  <datafield tag="955" ind1=" " ind2=" ">
+    <subfield code="c">1</subfield>
+    <subfield code="u">SUPN Granary Books, 568 Broadway, New York 10012</subfield>
+    <subfield code="h">10/31/94 C</subfield>
+  </datafield>
+  <datafield tag="995" ind1=" " ind2=" ">
+    <subfield code="a">94-B18918</subfield>
   </datafield>
   <datafield tag="998" ind1=" " ind2=" ">
-    <subfield code="a">NO-OVERLAY</subfield>
+    <subfield code="s">9114</subfield>
+    <subfield code="n">CMalG</subfield>
+    <subfield code="c">DW</subfield>
+    <subfield code="b">DW</subfield>
+    <subfield code="l">CJPA</subfield>
   </datafield>
-<datafield tag="999" ind1=" " ind2=" "><subfield code="a">8DH7629L</subfield><subfield code="b">fahrner / the philosopher s stone</subfield><subfield code="c">title-author</subfield><subfield code="d">harvard</subfield></datafield></record>
+  <datafield tag="AVA" ind1=" " ind2=" ">
+    <subfield code="0">9921736840001551</subfield>
+    <subfield code="8">22113408930001551</subfield>
+    <subfield code="a">01GRI_INST</subfield>
+    <subfield code="b">SC</subfield>
+    <subfield code="c">SPECIAL COLLECTIONS - CONTACT REFERENCE</subfield>
+    <subfield code="d">N7433.4.F158 P48 1992</subfield>
+    <subfield code="e">available</subfield>
+    <subfield code="f">1</subfield>
+    <subfield code="g">0</subfield>
+    <subfield code="j">2AB</subfield>
+    <subfield code="k">0</subfield>
+    <subfield code="p">1</subfield>
+    <subfield code="q">GRI Special Collections</subfield>
+  </datafield>
+<datafield tag="999" ind1=" " ind2=" "><subfield code="a">8DH7629L</subfield><subfield code="b">fahrner / the philosopher s stone</subfield><subfield code="c">title-author</subfield><subfield code="d">getty</subfield></datafield></record>
 </collection>

@@ -1,64 +1,50 @@
 <?xml version='1.0' encoding='utf-8'?>
 <collection xmlns="http://www.loc.gov/MARC21/slim"><record>
-  <leader>01949cam a2200421Ii 4500</leader>
-  <controlfield tag="001">9934011307201551</controlfield>
-  <controlfield tag="005">20210617092344.0</controlfield>
-  <controlfield tag="008">210129t20202020no ac         000 0 eng d</controlfield>
-  <datafield tag="020" ind1=" " ind2=" ">
-    <subfield code="a">9788282551038</subfield>
-  </datafield>
-  <datafield tag="020" ind1=" " ind2=" ">
-    <subfield code="a">8282551031</subfield>
+  <leader>01630cam a2200433 a 4500</leader>
+  <controlfield tag="001">991003325989707141</controlfield>
+  <controlfield tag="005">20230215121247.0</controlfield>
+  <controlfield tag="008">931124s1992    xxua          000 0 eng d</controlfield>
+  <datafield tag="035" ind1=" " ind2=" ">
+    <subfield code="a">(nynyarc)b5357792-01nya_inst</subfield>
   </datafield>
   <datafield tag="035" ind1=" " ind2=" ">
-    <subfield code="a">(OCoLC)1235760952</subfield>
+    <subfield code="a">(OCoLC)44743519</subfield>
+    <subfield code="9">ExL</subfield>
   </datafield>
   <datafield tag="035" ind1=" " ind2=" ">
-    <subfield code="a">(OCoLC)on1235760952</subfield>
+    <subfield code="9">NYMX93-B6104</subfield>
   </datafield>
   <datafield tag="040" ind1=" " ind2=" ">
-    <subfield code="a">ERASA</subfield>
-    <subfield code="b">eng</subfield>
-    <subfield code="e">rda</subfield>
-    <subfield code="c">ERASA</subfield>
-    <subfield code="d">JPG</subfield>
+    <subfield code="a">NNMoMA</subfield>
+    <subfield code="c">NNMoMA</subfield>
   </datafield>
-  <datafield tag="041" ind1="0" ind2=" ">
-    <subfield code="a">eng</subfield>
-    <subfield code="a">nor</subfield>
+  <datafield tag="090" ind1=" " ind2=" ">
+    <subfield code="a">R26395 A12n</subfield>
+    <subfield code="i">11/30/93 C</subfield>
   </datafield>
-  <datafield tag="050" ind1=" " ind2="4">
-    <subfield code="a">ND773.B35</subfield>
-    <subfield code="b">A4 2020</subfield>
+  <datafield tag="100" ind1="1" ind2=" ">
+    <subfield code="a">Ratcliffe, Laura,</subfield>
+    <subfield code="d">1836-1923</subfield>
+    <subfield code="0">http://id.loc.gov/authorities/names/n00113430</subfield>
+    <subfield code="1">http://viaf.org/viaf/3712689</subfield>
   </datafield>
-  <datafield tag="082" ind1="0" ind2="4">
-    <subfield code="a">700.411</subfield>
-  </datafield>
-  <datafield tag="245" ind1="0" ind2="0">
+  <datafield tag="245" ind1="1" ind2="0">
     <subfield code="a">There's no place like home /</subfield>
-    <subfield code="c">Vanessa Baird ; notater, Maureen Baird.</subfield>
+    <subfield code="c">by Laura Ratcliffe.</subfield>
   </datafield>
-  <datafield tag="264" ind1=" " ind2="1">
-    <subfield code="a">Oslo :</subfield>
-    <subfield code="b">No Comprendo Press,</subfield>
-    <subfield code="c">[2020]</subfield>
-  </datafield>
-  <datafield tag="264" ind1=" " ind2="4">
-    <subfield code="c">©2020</subfield>
+  <datafield tag="260" ind1=" " ind2=" ">
+    <subfield code="a">[United States] :</subfield>
+    <subfield code="b">L. Ratcliffe,</subfield>
+    <subfield code="c">1992.</subfield>
   </datafield>
   <datafield tag="300" ind1=" " ind2=" ">
-    <subfield code="a">1 volume (unpaged) :</subfield>
-    <subfield code="b">color illustrations, portraits ;</subfield>
-    <subfield code="c">30 cm.</subfield>
+    <subfield code="a">1 v. (unpaged) :</subfield>
+    <subfield code="b">all ill. ;</subfield>
+    <subfield code="c">10 x 14 cm.</subfield>
   </datafield>
   <datafield tag="336" ind1=" " ind2=" ">
     <subfield code="a">text</subfield>
     <subfield code="b">txt</subfield>
-    <subfield code="2">rdacontent</subfield>
-  </datafield>
-  <datafield tag="336" ind1=" " ind2=" ">
-    <subfield code="a">still image</subfield>
-    <subfield code="b">sti</subfield>
     <subfield code="2">rdacontent</subfield>
   </datafield>
   <datafield tag="337" ind1=" " ind2=" ">
@@ -71,65 +57,115 @@
     <subfield code="b">nc</subfield>
     <subfield code="2">rdacarrier</subfield>
   </datafield>
-  <datafield tag="490" ind1="0" ind2=" ">
-    <subfield code="a">Brunt hull</subfield>
+  <datafield tag="655" ind1=" " ind2="7">
+    <subfield code="a">Artists' books</subfield>
+    <subfield code="y">1992.</subfield>
+    <subfield code="2">aat</subfield>
   </datafield>
-  <datafield tag="500" ind1=" " ind2=" ">
-    <subfield code="a">Chiefly illustrated.</subfield>
+  <datafield tag="752" ind1=" " ind2=" ">
+    <subfield code="a">North America.</subfield>
   </datafield>
-  <datafield tag="520" ind1="8" ind2=" ">
-    <subfield code="a">Vanessa Bairds bilder egner seg svært godt i bokform, siden uttrykket hennes er så distinkt og litterært, ofte med inspirasjon fra eldre bildebøker og vignetter, som i Bairds amalgam avdekker tradisjonelle stengsler knyttet til konvensjoner og kjønn. There's no place like home er en bildebok med en suite selvbiografiske akvareller og pasteller fra 2019 til og med vår og sommer 2020 fra livet innenfor hjemmets fire vegger med mor og tre tenåringer. Personlig, vakkert, svarthumoristisk, og etterhvert under pandemien, marerittaktig.</subfield>
+  <datafield tag="752" ind1=" " ind2=" ">
+    <subfield code="a">United States.</subfield>
   </datafield>
-  <datafield tag="546" ind1=" " ind2=" ">
-    <subfield code="a">Text in English or Norwegian.</subfield>
+  <datafield tag="852" ind1=" " ind2=" ">
+    <subfield code="a">NNMoMA</subfield>
+    <subfield code="x">ABGEO2011</subfield>
   </datafield>
-  <datafield tag="600" ind1="1" ind2="0">
-    <subfield code="a">Baird, Vanessa,</subfield>
-    <subfield code="d">1963-</subfield>
+  <datafield tag="852" ind1=" " ind2=" ">
+    <subfield code="a">NNMoMA</subfield>
+    <subfield code="x">MO20111130 rs</subfield>
   </datafield>
-  <datafield tag="700" ind1="1" ind2=" ">
-    <subfield code="a">Baird, Vanessa,</subfield>
-    <subfield code="d">1963-</subfield>
-    <subfield code="e">artist.</subfield>
+  <datafield tag="902" ind1=" " ind2=" ">
+    <subfield code="a">200722</subfield>
+    <subfield code="d">081119</subfield>
   </datafield>
-  <datafield tag="700" ind1="1" ind2=" ">
-    <subfield code="a">Baird, Maureen,</subfield>
-    <subfield code="e">writer of supplementary textual content.</subfield>
+  <datafield tag="902" ind1=" " ind2=" ">
+    <subfield code="d">081206</subfield>
   </datafield>
-  <datafield tag="921" ind1=" " ind2=" ">
-    <subfield code="d">cc</subfield>
-    <subfield code="e">20210621</subfield>
+  <datafield tag="910" ind1=" " ind2=" ">
+    <subfield code="a">.b5357792</subfield>
   </datafield>
   <datafield tag="935" ind1=" " ind2=" ">
-    <subfield code="a">c</subfield>
+    <subfield code="a">98254 (NNMoMA)</subfield>
   </datafield>
-  <datafield tag="936" ind1=" " ind2=" ">
-    <subfield code="c">@jt</subfield>
+  <datafield tag="945" ind1=" " ind2=" ">
+    <subfield code="a">R26395 A12n</subfield>
+    <subfield code="g">0</subfield>
+    <subfield code="j">0</subfield>
+    <subfield code="l">mma</subfield>
+    <subfield code="o">-</subfield>
+    <subfield code="p">$0.00</subfield>
+    <subfield code="q">-</subfield>
+    <subfield code="r">-</subfield>
+    <subfield code="s">-</subfield>
+    <subfield code="t">2</subfield>
+    <subfield code="u">0</subfield>
+    <subfield code="v">0</subfield>
+    <subfield code="w">0</subfield>
+    <subfield code="x">0</subfield>
+    <subfield code="y">.i14979767</subfield>
+    <subfield code="z">081206</subfield>
   </datafield>
   <datafield tag="948" ind1=" " ind2=" ">
-    <subfield code="a">BSLW-ERA 20210606</subfield>
+    <subfield code="a">RDA ENRICHED</subfield>
   </datafield>
-  <datafield tag="955" ind1=" " ind2=" ">
-    <subfield code="a">33125016708501</subfield>
+  <datafield tag="948" ind1=" " ind2=" ">
+    <subfield code="a">LTI 11/14/2008</subfield>
   </datafield>
-  <datafield tag="981" ind1=" " ind2=" ">
-    <subfield code="d">000372242</subfield>
-    <subfield code="p">BOOK.OPEN</subfield>
+  <datafield tag="948" ind1=" " ind2=" ">
+    <subfield code="a">MARS</subfield>
+  </datafield>
+  <datafield tag="950" ind1=" " ind2=" ">
+    <subfield code="3">MoMA:</subfield>
+    <subfield code="l">AB</subfield>
+    <subfield code="u">AB per CP</subfield>
+    <subfield code="i">11/30/93 C</subfield>
+  </datafield>
+  <datafield tag="952" ind1=" " ind2=" ">
+    <subfield code="a">NNMoMA</subfield>
+    <subfield code="x">ABGEO2011</subfield>
+  </datafield>
+  <datafield tag="952" ind1=" " ind2=" ">
+    <subfield code="a">NNMoMA</subfield>
+    <subfield code="x">MO20111130 rs</subfield>
+  </datafield>
+  <datafield tag="996" ind1=" " ind2=" ">
+    <subfield code="b">1</subfield>
+    <subfield code="c">081119</subfield>
+    <subfield code="d">m</subfield>
+    <subfield code="e">1</subfield>
+    <subfield code="f">-</subfield>
+    <subfield code="g">0</subfield>
+    <subfield code="l">mm</subfield>
+  </datafield>
+  <datafield tag="998" ind1=" " ind2=" ">
+    <subfield code="3">MoMA:</subfield>
+    <subfield code="a">11/30/93</subfield>
+    <subfield code="t">c</subfield>
+    <subfield code="s">9114</subfield>
+    <subfield code="n">NNMoMA</subfield>
+    <subfield code="w">NYMX93B6104</subfield>
+    <subfield code="d">11/24/93</subfield>
+    <subfield code="c">DF</subfield>
+    <subfield code="b">DF</subfield>
+    <subfield code="l">NYMX</subfield>
   </datafield>
   <datafield tag="AVA" ind1=" " ind2=" ">
-    <subfield code="0">9934011307201551</subfield>
-    <subfield code="8">22213122580001551</subfield>
-    <subfield code="a">01GRI_INST</subfield>
-    <subfield code="b">GC</subfield>
-    <subfield code="c">LIBRARY ANNEX</subfield>
-    <subfield code="d">ND773.B35 A4 2020</subfield>
+    <subfield code="0">991003325989707141</subfield>
+    <subfield code="8">2271923410007141</subfield>
+    <subfield code="a">01NYA_INST</subfield>
+    <subfield code="b">MoMA</subfield>
+    <subfield code="c">MoMA Manhattan Artists' Books</subfield>
+    <subfield code="d">R26395 A12n</subfield>
     <subfield code="e">available</subfield>
     <subfield code="f">1</subfield>
     <subfield code="g">0</subfield>
-    <subfield code="j">M</subfield>
-    <subfield code="k">0</subfield>
+    <subfield code="i">moma</subfield>
+    <subfield code="j">mma</subfield>
+    <subfield code="k">1</subfield>
     <subfield code="p">1</subfield>
-    <subfield code="q">GRI General Collections</subfield>
+    <subfield code="q">Museum of Modern Art Library</subfield>
   </datafield>
-<datafield tag="999" ind1=" " ind2=" "><subfield code="a">53282W39</subfield><subfield code="b">ratcliffe / there s no place like home</subfield><subfield code="c">title-author</subfield><subfield code="d">getty</subfield></datafield></record>
+<datafield tag="999" ind1=" " ind2=" "><subfield code="a">53282W39</subfield><subfield code="b">ratcliffe / there s no place like home</subfield><subfield code="c">title-author</subfield><subfield code="d">nyarc</subfield></datafield></record>
 </collection>
