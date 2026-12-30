@@ -1,0 +1,78 @@
+# Every pull request, and every push to main: the tests, and the whole build.
+#
+# The build is a test too. Its checks (CLAUDE.md, "Checks that stop the build") fail on a
+# stale or wrong input, and it catches a query or template that no longer works. It does
+# not say whether the graphs changed: for that, run `make graph-diff`.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A new push to a pull request cancels the run for the old one. Runs on main all finish.
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - &checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # A JDK, because the rules runner is compiled.
+      - &java
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "25"
+      # PurRDF needs 3.13 or later.
+      - &python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+      # archive.apache.org is slow. A tool's Makefile holds its version (Jena's is in
+      # version.mk), so a bump changes the key, and the tool is downloaded again.
+      - name: Cache Jena
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: tools/jena
+          key: jena-${{ runner.os }}-${{ hashFiles('tools/jena/Makefile', 'tools/jena/version.mk') }}
+      - name: Validate the vocabulary and the rules
+        run: make validate
+      # Run the later tests even if an earlier one failed, to report everything at once.
+      - name: Test the rule sets on their fixtures
+        if: ${{ !cancelled() }}
+        run: make test-rules
+      - name: Test the rules runner on the W3C suite
+        if: ${{ !cancelled() }}
+        run: make -C tools/shacl-rules test
+
+  build:
+    name: Build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - *checkout
+      - *java
+      - *python
+      - name: Cache the build tools
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            tools/jena
+            tools/fuseki
+            tools/snowman
+            tools/sparql-anything
+          key: build-tools-${{ runner.os }}-${{ hashFiles('tools/jena/Makefile', 'tools/jena/version.mk', 'tools/fuseki/Makefile', 'tools/snowman/Makefile', 'tools/sparql-anything/Makefile') }}
+      - name: Build the graphs and the site
+        run: make all

@@ -75,6 +75,9 @@ make test-rules                # try the rules on a few records each
 make why-credited KEY=225WX3DB # why is this person on this book?
 ```
 
+GitHub Actions runs the tests and the whole build on every pull request
+(`.github/workflows/ci.yml`).
+
 All tools are fetched (and, for YAZ, built from source) on first use —
 no third-party binaries need a system-wide install. The only system
 prerequisites are a JDK (a JRE can't compile the rules runner), Python 3.9
