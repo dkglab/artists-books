@@ -37,12 +37,12 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
 <https://dkglab.github.io/ns/artists-books/construction/music>
         rdf:type         skos:Concept;
         rdfs:label       "Music"@en;
-        skos:altLabel    "Popular music"@en , "Rock music"@en , "Music."@en , "Soundscapes (Music)"@en , "Hip-hop (Music)"@en , "Instrumental music."@en , "Popular music."@en , "Rap (Music)"@en , "Rock music."@en , "Aleatory music"@en , "Songs, Spanish -- Cuba"@en , "Music -- Manuscripts"@en , "Music -- Manuscripts -- Facsimiles"@en , "Songs (High voice) with piano"@en , "Songs, Spanish"@en , "Environmental protection -- Songs and music"@en , "Mills and mill-work -- Songs and music"@en , "Nature -- Songs and music"@en , "Nature -- Songs and music -- Texts"@en , "Song cycles"@en , "Songs (Medium voice) with synthesizer"@en , "Songs with piano"@en , "Songs"@en , "Songs."@en , "Love songs."@en , "Songs and music."@en , "Songs and music"@en , "Song cycles."@en;
+        skos:altLabel    "Instrumental music."@en , "Popular music."@en , "Rock music."@en , "Aleatory music"@en , "Songs, Spanish -- Cuba"@en , "Music -- Manuscripts"@en , "Music -- Manuscripts -- Facsimiles"@en , "Songs (High voice) with piano"@en , "Songs, Spanish"@en , "Environmental protection -- Songs and music"@en , "Mills and mill-work -- Songs and music"@en , "Nature -- Songs and music"@en , "Nature -- Songs and music -- Texts"@en , "Song cycles"@en , "Songs (Medium voice) with synthesizer"@en , "Songs with piano"@en , "Music."@en , "Soundscapes (Music)"@en , "Rock music"@en , "Rap (Music)"@en , "Popular music"@en , "Hip-hop (Music)"@en , "Songs"@en , "Songs."@en , "Love songs."@en , "Songs and music."@en , "Songs and music"@en , "Song cycles."@en;
         skos:broader     <https://dkglab.github.io/ns/artists-books/construction/category/genre-form>;
-        skos:exactMatch  <http://id.loc.gov/authorities/genreForms/gf2014027107> , <http://id.worldcat.org/fast/1423855> , <http://id.worldcat.org/fast/1921743> , <http://id.loc.gov/authorities/subjects/sh85022486> , <http://id.worldcat.org/fast/804693> , <http://id.loc.gov/authorities/subjects/sh2008107384> , <http://id.loc.gov/authorities/subjects/sh2010114197> , <http://id.loc.gov/authorities/subjects/sh85125033> , <http://id.loc.gov/authorities/subjects/sh85125149> , <http://id.worldcat.org/fast/1030385> , <http://id.worldcat.org/fast/1030388> , <http://id.worldcat.org/fast/1126153> , <http://id.worldcat.org/fast/1126526> , <http://id.worldcat.org/fast/1726744> , <http://id.worldcat.org/fast/1726743> , <http://id.loc.gov/authorities/genreForms/gf2014027103> , <http://id.loc.gov/authorities/genreForms/gf2014026912> , <http://id.worldcat.org/fast/1726662> , <http://id.worldcat.org/fast/1985328> , <http://id.loc.gov/authorities/genreForms/gf2014027101>;
+        skos:exactMatch  <http://id.worldcat.org/fast/1921743> , <http://id.loc.gov/authorities/subjects/sh85022486> , <http://id.worldcat.org/fast/804693> , <http://id.loc.gov/authorities/subjects/sh2008107384> , <http://id.loc.gov/authorities/subjects/sh2010114197> , <http://id.loc.gov/authorities/subjects/sh85125033> , <http://id.loc.gov/authorities/subjects/sh85125149> , <http://id.worldcat.org/fast/1030385> , <http://id.worldcat.org/fast/1030388> , <http://id.worldcat.org/fast/1126153> , <http://id.worldcat.org/fast/1126526> , <http://id.worldcat.org/fast/1423855> , <http://id.loc.gov/authorities/genreForms/gf2014027107> , <http://id.worldcat.org/fast/1726744> , <http://id.worldcat.org/fast/1726743> , <http://id.loc.gov/authorities/genreForms/gf2014027103> , <http://id.loc.gov/authorities/genreForms/gf2014026912> , <http://id.worldcat.org/fast/1726662> , <http://id.worldcat.org/fast/1985328> , <http://id.loc.gov/authorities/genreForms/gf2014027101>;
         skos:inScheme    ab:construction-methods;
         skos:prefLabel   "Music"@en;
-        ab:matchKey      "music" , "soundscapes-music" , "hip-hop-music" , "instrumental-music" , "popular-music" , "rap-music" , "rock-music" , "aleatory-music" , "songs-spanish-cuba" , "music-manuscripts" , "music-manuscripts-facsimiles" , "songs-high-voice-with-piano" , "songs-spanish" , "environmental-protection-songs-and-music" , "mills-and-mill-work-songs-and-music" , "nature-songs-and-music" , "nature-songs-and-music-texts" , "songs-medium-voice-with-synthesizer" , "songs-with-piano" , "songs" , "love-songs" , "songs-and-music" , "song-cycles" .
+        ab:matchKey      "instrumental-music" , "aleatory-music" , "songs-spanish-cuba" , "music-manuscripts" , "music-manuscripts-facsimiles" , "songs-high-voice-with-piano" , "songs-spanish" , "environmental-protection-songs-and-music" , "mills-and-mill-work-songs-and-music" , "nature-songs-and-music" , "nature-songs-and-music-texts" , "songs-medium-voice-with-synthesizer" , "songs-with-piano" , "music" , "soundscapes-music" , "rock-music" , "rap-music" , "popular-music" , "hip-hop-music" , "songs" , "love-songs" , "songs-and-music" , "song-cycles" .
 
 <https://dkglab.github.io/ns/artists-books/construction/short-stories>
         rdf:type         skos:Concept;
@@ -500,12 +500,12 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
 <https://dkglab.github.io/ns/artists-books/construction/box>
         rdf:type         skos:Concept;
         rdfs:label       "Box"@en;
-        skos:altLabel    "Clamshell boxes."@en , "Clamshell boxes (Binding)"@en , "Boxes."@en , "Boxes (containers)."@en , "Boxes (containers)"@en;
+        skos:altLabel    "Boxes (containers)"@en , "Boxes (containers)."@en , "Boxes."@en , "Clamshell boxes (Binding)"@en , "Clamshell boxes."@en , "Cigar boxes."@en;
         skos:broader     <https://dkglab.github.io/ns/artists-books/construction/category/enclosure>;
         skos:exactMatch  <http://vocab.getty.edu/aat/300045643>;
         skos:inScheme    ab:construction-methods;
         skos:prefLabel   "Box"@en;
-        ab:matchKey      "clamshell-boxes" , "clamshell-boxes-binding" , "boxes" , "boxes-containers" .
+        ab:matchKey      "cigar-boxes" , "boxes-containers" , "boxes" , "clamshell-boxes-binding" , "clamshell-boxes" .
 
 <https://dkglab.github.io/ns/artists-books/construction/bag>
         rdf:type         skos:Concept;
@@ -563,13 +563,14 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
         ab:matchKey     "unbound-sheets" .
 
 <https://dkglab.github.io/ns/artists-books/construction/tunnel-book>
-        rdf:type        skos:Concept;
-        rdfs:label      "Tunnel book"@en;
-        skos:altLabel   "Tunnel books."@en;
-        skos:broader    <https://dkglab.github.io/ns/artists-books/construction/category/structure-physical-format>;
-        skos:inScheme   ab:construction-methods;
-        skos:prefLabel  "Tunnel book"@en;
-        ab:matchKey     "tunnel-books" .
+        rdf:type         skos:Concept;
+        rdfs:label       "Tunnel book"@en;
+        skos:altLabel    "Tunnel books"@en , "Tunnel books."@en;
+        skos:broader     <https://dkglab.github.io/ns/artists-books/construction/category/structure-physical-format>;
+        skos:exactMatch  <http://id.loc.gov/authorities/genreForms/gf2014026204>;
+        skos:inScheme    ab:construction-methods;
+        skos:prefLabel   "Tunnel book"@en;
+        ab:matchKey      "tunnel-books" .
 
 <https://dkglab.github.io/ns/artists-books/construction/triptych>
         rdf:type        skos:Concept;
@@ -832,7 +833,7 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
         rdfs:label       "Miniature book"@en;
         skos:altLabel    "Miniature books (Printing)"@en , "Minature books (Printing)"@en , "Miniature books."@en , "Miniature books"@en;
         skos:broader     <https://dkglab.github.io/ns/artists-books/construction/category/structure-physical-format>;
-        skos:exactMatch  <http://id.loc.gov/vocabulary/rbmscv/cv00867>;
+        skos:exactMatch  <http://id.loc.gov/authorities/genreForms/gf2026026032> , <http://id.loc.gov/vocabulary/rbmscv/cv00867>;
         skos:inScheme    ab:construction-methods;
         skos:prefLabel   "Miniature book"@en;
         ab:matchKey      "miniature-books-printing" , "minature-books-printing" , "miniature-books" .
@@ -840,12 +841,12 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
 <https://dkglab.github.io/ns/artists-books/construction/map>
         rdf:type         skos:Concept;
         rdfs:label       "Map"@en;
-        skos:altLabel    "Pictorial maps."@en , "Maps."@en;
+        skos:altLabel    "Miniature maps."@en , "World atlases."@en , "Pictorial maps."@en , "Maps."@en;
         skos:broader     <https://dkglab.github.io/ns/artists-books/construction/category/structure-physical-format>;
         skos:exactMatch  <http://id.worldcat.org/fast/1423807> , <http://id.loc.gov/authorities/genreForms/gf2011026441> , <http://id.worldcat.org/fast/1423704>;
         skos:inScheme    ab:construction-methods;
         skos:prefLabel   "Map"@en;
-        ab:matchKey      "pictorial-maps" , "maps" .
+        ab:matchKey      "miniature-maps" , "world-atlases" , "pictorial-maps" , "maps" .
 
 <https://dkglab.github.io/ns/artists-books/construction/limp-binding>
         rdf:type        skos:Concept;
@@ -887,12 +888,12 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
 <https://dkglab.github.io/ns/artists-books/construction/game>
         rdf:type         skos:Concept;
         rdfs:label       "Game"@en;
-        skos:altLabel    "games"@en , "games."@en , "Games."@en;
+        skos:altLabel    "Jigsaw puzzles"@en , "games"@en , "games."@en , "Games."@en;
         skos:broader     <https://dkglab.github.io/ns/artists-books/construction/category/structure-physical-format>;
         skos:exactMatch  <http://id.worldcat.org/fast/1726787>;
         skos:inScheme    ab:construction-methods;
         skos:prefLabel   "Game"@en;
-        ab:matchKey      "games" .
+        ab:matchKey      "jigsaw-puzzles" , "games" .
 
 <https://dkglab.github.io/ns/artists-books/construction/frontispiece>
         rdf:type        skos:Concept;
