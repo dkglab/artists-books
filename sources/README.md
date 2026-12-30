@@ -270,7 +270,8 @@ paragraph, resolves **both ends to their canonical URI**:
 
 Page numbers come straight from the note markup (#43/#44): a page inside
 `<strong>` is an image of the book (`ab:imagesOnPageNumber`), the rest are
-passing mentions (`ab:onPageNumber`). Each citation is
+passing mentions (`ab:onPageNumber`). Where a note doesn't have the bold, the
+`imagePages` column of `citations-decisions.csv` names the image pages (#232). Each citation is
 `work/<refKey>/citation/<bookKey>` with `ab:citedBy`, `ab:cites`, an
 `rdfs:label` (the verbatim reference string), and its page triples.
 

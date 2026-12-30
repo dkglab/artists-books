@@ -22,7 +22,8 @@ old crosswalks:
 
 Pages come straight from the note markup: a page number inside `<strong>` is an
 image of the book (`ab:imagesOnPageNumber`, #44); the rest are passing mentions
-(`ab:onPageNumber`, #43). Only confident, resolved paragraphs are emitted; the
+(`ab:onPageNumber`, #43). Where a note lacks the bold, the `imagePages` column of the
+decisions overlay names the image pages (#232). Only confident, resolved paragraphs are emitted; the
 uncertain / unmatched / orphaned ones go to the review CSV for a human to bless.
 """
 import argparse
@@ -207,6 +208,43 @@ def load_decisions(path):
     return decisions
 
 
+def load_image_pages(path):
+    """Load the overlay's `imagePages`: {(refKey, bookKey): [page, ...]} (#232).
+
+    These are pages of a citation that show the book, though the note doesn't mark
+    them <strong>. They are separated by ";", each written as the note has it
+    ("126", "74-79"). They don't depend on the row's decision, which may be blank.
+    """
+    image_pages = {}
+    if not path:
+        return image_pages
+    try:
+        fh = open(path, newline="")
+    except FileNotFoundError:
+        return image_pages
+    with fh:
+        for r in csv.DictReader(fh):
+            pages = [norm_page(t) for t in (r.get("imagePages") or "").split(";") if t.strip()]
+            if pages:
+                image_pages[(r["refKey"], r["bookKey"])] = pages
+    return image_pages
+
+
+def apply_image_pages(citations, image_pages):
+    """Move each overlay page from its citation's mentions to its images.
+
+    Exits if the citation isn't emitted or doesn't have the page, so that a row
+    can't silently do nothing."""
+    for key, pages in image_pages.items():
+        cit = citations.get(key)
+        if cit is None:
+            sys.exit(f"imagePages: no citation of {key[1]} by {key[0]} is emitted")
+        for page in pages:
+            if page not in cit["passing"] and page not in cit["image"]:
+                sys.exit(f"imagePages: the citation of {key[1]} by {key[0]} has no page {page!r}")
+        cit["image"] = dedupe(cit["image"] + pages)
+
+
 # --------------------------------------------------------------------------- #
 def main():
     ap = argparse.ArgumentParser(description="Freeze citations to Turtle (#82).")
@@ -262,6 +300,8 @@ def main():
                 "onPages": ", ".join(para["passing"]), "imagePages": ", ".join(para["image"]),
                 "verbatim": para["text"],
             })
+
+    apply_image_pages(citations, load_image_pages(args.decisions))
 
     # Image pages are a kind of on-page (imagesOnPageNumber rdfs:subPropertyOf
     # onPageNumber); the data lists each page once, so drop any that appear in both.
