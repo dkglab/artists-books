@@ -187,7 +187,7 @@ change, checked against the W3C tests. The rule bodies are ordinary SPARQL
 
 ## Where things stand
 
-Steps 1 to 8 are done. They are eleven stacked PRs awaiting review:
+Steps 1 to 9 are done. They are twelve stacked PRs awaiting review:
 [#284](https://github.com/dkglab/artists-books/pull/284) has the runner,
 [#285](https://github.com/dkglab/artists-books/pull/285) the foundation,
 [#286](https://github.com/dkglab/artists-books/pull/286) the first two rule sets,
@@ -199,19 +199,20 @@ checks that every record is for a listed work,
 [#291](https://github.com/dkglab/artists-books/pull/291) has `rules/identifiers.ttl`,
 [#294](https://github.com/dkglab/artists-books/pull/294) has `rules/titles.ttl`,
 [#295](https://github.com/dkglab/artists-books/pull/295) has `rules/languages.ttl`,
-[#296](https://github.com/dkglab/artists-books/pull/296) has `rules/descriptions.ttl`, and
-[#298](https://github.com/dkglab/artists-books/pull/298) has `rules/construction.ttl`, `rules/subjects.ttl` and `rules/images.ttl`.
+[#296](https://github.com/dkglab/artists-books/pull/296) has `rules/descriptions.ttl`,
+[#298](https://github.com/dkglab/artists-books/pull/298) has `rules/construction.ttl`, `rules/subjects.ttl` and `rules/images.ttl`,
+and [#299](https://github.com/dkglab/artists-books/pull/299) has `rules/works.ttl`.
 [`rules/README.md`](rules/README.md) says how to add another rule set.
 
 The rules give the same triples as the queries they replace: 62,275 for contributions,
 roles and agents, 3,405 for related works, 29,090 for identifiers, 48,305 for titles,
-7,997 for languages, 28,511 for descriptions, 3,290 for construction, 3,485 for subjects
-and 21,996 for images, except that one book's title now has its
+7,997 for languages, 28,511 for descriptions, 3,290 for construction, 3,485 for subjects,
+21,996 for images and 17,607 for works, except that one book's title now has its
 parts in the right order (step 5), two books have a second language note (step 6), 67
 books have more of their physical description or summary, and 169 books' dimensions no
-longer end in "+" (both step 7). `artists-books.rq` is
-1,368 lines shorter than on `main`, with 67 left, and `reference-works.rq` 285.
-Neither reads what is in a MARC record any more: only `publications.rq` does.
+longer end in "+" (both step 7). `artists-books.rq`, 1,435 lines on `main`, and
+`reference-works.rq`, 329, are gone. Of the construct queries, only `publications.rq` and
+`publishers.rq` are left.
 
 ## How each step is checked
 
@@ -341,7 +342,7 @@ self-contained query until the pattern is settled.
       emitted. `artists-books.rq` still makes the test, for the seven such books.
       `publications.rq` and `rule:isbn-zotero` each have a copy, but don't count a title
       set by hand, so a book with no other title would get no imprint or ISBN. No book is
-      like that yet. Step 9 can replace all three.
+      like that yet. Steps 9 and 10 replace all three.
 - [x] Take the parts of a title in the record's order. The old query couldn't, and put a
       `$n` before a `$p`. This changes one title: `8FRBLQQU` is "To place.
       Haraldsdóttir. Part two", not "To place. Part two, Haraldsdóttir".
@@ -403,11 +404,20 @@ self-contained query until the pattern is settled.
 
 ### 9. Works, and retiring the old queries
 
-- [ ] Move what is left (type, `ab:itemKey`, `ab:heldBySloane`, the reference
-      works' label) into a `works` rule set.
-- [ ] Ask the title rules' output whether a book has a title, instead of repeating the
-      test (step 5), here, in `rule:isbn-zotero` and in `rule:language-zotero`.
-- [ ] Delete `artists-books.rq` and `reference-works.rq`, and update the file
+- [x] Move what is left (type, `ab:itemKey`, `ab:heldBySloane`, the reference
+      works' label) into a `works` rule set, `rules/works.ttl`. Nothing in the output
+      changes.
+- [x] Ask the title rules' output whether a book has a title, instead of repeating the
+      test (step 5). Only `rule:book` asks. `rule:isbn-zotero`, `rule:language-zotero` and
+      `rule:language-reference` ask whether the work has its type. So a book whose only title
+      is set by hand would now get its ISBN too. No book is like that yet.
+- [x] Put those rules in the layers after the titles, which end in layer 2: `rule:book` is in
+      layer 3, and the rules that ask for its type in layer 4. `rule:language-041` moved to
+      layer 4 too, because `rule:language-zotero` must not see what it gives.
+- [x] Let a rule name another rule set's graph in its `dct:source` (`graph:works`), and let
+      `make fixture` copy what that graph says of the fixture's works. Steps 9 and 10 are the
+      first whose rules need another set's output.
+- [x] Delete `artists-books.rq` and `reference-works.rq`, and update the file
       lists in the Makefile and `tools/fuseki/Makefile`, and the reader of
       `graph/artists-books.ttl` in `sources/Makefile` (`oclc-groups.rq`).
 
@@ -417,6 +427,8 @@ self-contained query until the pattern is settled.
       places and publishers (#196) can use `m:position` directly.
 - [ ] Split it if that helps: MARC statement, Zotero cleanup, then the choice
       between them, including the year guard (#193).
+- [ ] Ask `rules/works.ttl` whether a work is in the graph. `publications.rq` has the last
+      copy of the title test, which doesn't count a title set by hand (step 5).
 - [ ] Confirm that `sources/publishers/mine.py --check` still passes unchanged.
 - [ ] Turn `publishers.rq` and `sort-keys.rq` into rules.
 
@@ -476,9 +488,9 @@ on, so treat them as approximate.
 
 | Now | Time | Staged | Time |
 |---|---|---|---|
-| `artists-books.rq` (2 s after step 8) | 84 s | `marc.rq` | 41–50 s |
+| `artists-books.rq` (until step 9) | 84 s | `marc.rq` | 41–50 s |
 | `publications.rq` | 59 s | Check of the MARC copy | 10 s |
-| `reference-works.rq` | 4 s | `tables.rq` (thirteen tables) | 8 s |
+| `reference-works.rq` (until step 9) | 4 s | `tables.rq` (thirteen tables) | 8 s |
 | | | Runner: load the source graph | 8–9 s |
 | | | Runner: contributions and agents | 1.5 s |
 | | | Runner: related works | 1.3 s |
@@ -487,12 +499,13 @@ on, so treat them as approximate.
 | | | Runner: languages | 1.1 s |
 | | | Runner: descriptions | 2.4 s |
 | | | Runner: construction, subjects and images | 0.3 s |
+| | | Runner: works | 0.2 s |
 | | | Runner: write the graph and the provenance | 3 s |
 
-- **The end state should be faster**, but only the rules of steps 2 to 8 have been
+- **The end state should be faster**, but only the rules of steps 2 to 9 have been
   timed.
-- **Builds are slower partway through.** Until steps 9 and 10, a full build runs
-  the old queries and the new stages.
+- **Builds are slower partway through.** Until step 10, a full build runs
+  `publications.rq` as well as the new stages.
 - **Editing one record rebuilds the whole MARC copy**, about a minute with its
   check, before any rule runs. If that hurts, copy records in batches.
 - **Provenance is bigger than the data.** Rule-level provenance adds two triples

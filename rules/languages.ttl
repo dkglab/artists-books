@@ -4,6 +4,7 @@
 @prefix rule: <https://dkglab.github.io/ns/artists-books/rule/> .
 @prefix marctag: <https://dkglab.github.io/ns/artists-books/marc/tag/> .
 @prefix table: <https://dkglab.github.io/ns/artists-books/table/> .
+@prefix graph: <https://dkglab.github.io/ns/artists-books/graph/> .
 @prefix issue: <https://github.com/dkglab/artists-books/issues/> .
 
 # The languages of a work, the languages it was translated from, and what the catalogue
@@ -14,11 +15,12 @@
 # alone, as text.
 #
 #   layer 0   the 008
-#   layer 1   everything else that gives a language, or a note about one
-#   layer 2   the labels of all those languages
+#   layer 4   everything else that gives a language, or a note about one
+#   layer 5   the labels of all those languages
 #
-# rule:language-zotero looks for a language from the layer before it, so only
-# rule:language-008 can be in layer 0. One from a 041 doesn't stop Zotero's.
+# rule:language-zotero looks for a language from the layers before it, so only
+# rule:language-008 can be in one of them. One from a 041 doesn't stop Zotero's. Layer 4
+# is the first after rule:book, in rules/works.ttl, which says what the books are.
 
 rule:languages a sh:RuleSet ;
   rdfs:label "Languages: a work's languages, original languages and language notes" ;
@@ -59,7 +61,7 @@ rule:language-041 a sh:SPARQLRule ;
   dct:description """Gives a book each language in its 041 $a. Older records run the codes together in one subfield ("engfreger"), up to the six that MARC allows before it asks for "mul". A value that isn't made of whole codes ("enger") is not used. The code "jap" is an old one for Japanese. The other subfields are not languages of the whole text: a summary's, a libretto's, subtitles.""" ;
   dct:source marctag:041 ;
   dct:references issue:26 ;
-  sh:layer 1 ;
+  sh:layer 4 ;
   sh:runOnce true ;
   sh:prefixes rule:prefixes ;
   sh:construct """
@@ -89,7 +91,7 @@ rule:original-language a sh:SPARQLRule ;
   dct:description """Gives a book a note with each language in its 041 $h, the original language of a translation. The codes are read as in a $a. They are not the book's own languages, so they go on the note.""" ;
   dct:source marctag:041 ;
   dct:references issue:26 ;
-  sh:layer 1 ;
+  sh:layer 4 ;
   sh:runOnce true ;
   sh:prefixes rule:prefixes ;
   sh:construct """
@@ -121,7 +123,7 @@ rule:language-note a sh:SPARQLRule ;
   dct:description """Gives a book a note for each 546, in the cataloguer's words ("Text in English and French."). The first is /language-note, and the others are /language-note/2 and so on, in the record's order.""" ;
   dct:source marctag:546 ;
   dct:references issue:26 ;
-  sh:layer 1 ;
+  sh:layer 4 ;
   sh:runOnce true ;
   sh:prefixes rule:prefixes ;
   sh:construct """
@@ -152,10 +154,10 @@ rule:language-note a sh:SPARQLRule ;
 
 rule:language-zotero a sh:SPARQLRule ;
   rdfs:label "Language of a book from Zotero" ;
-  dct:description """Gives a book the language in its row of artists-books.csv, if its 008 gave none. Most such books have no MARC record. If the text is a label in languages.csv, whatever its case, the language is that LC one, so that a book has the same English whichever source says so. Otherwise it stays text ("Text in English and Japanese."). A book needs a title: in its row, by hand, or in a MARC record's 245. No other graph describes a book with none.""" ;
-  dct:source table:artists-books, table:languages, table:display-titles ;
+  dct:description """Gives a book the language in its row of artists-books.csv, if its 008 gave none. Most such books have no MARC record. If the text is a label in languages.csv, whatever its case, the language is that LC one, so that a book has the same English whichever source says so. Otherwise it stays text ("Text in English and Japanese."). A row that is not a book in rules/works.ttl, because it has no title, is left out.""" ;
+  dct:source table:artists-books, table:languages, graph:works ;
   dct:references issue:144 ;
-  sh:layer 1 ;
+  sh:layer 4 ;
   sh:runOnce true ;
   sh:prefixes rule:prefixes ;
   sh:construct """
@@ -166,12 +168,9 @@ rule:language-zotero a sh:SPARQLRule ;
     WHERE {
       ?row a t:ArtistsBook ; xyz:canonicalKey ?key ; xyz:language ?text .
       BIND(IRI(CONCAT(STR(ab:), "work/", ?key)) AS ?work)
+      FILTER EXISTS { ?work a ab:ArtistsBook }
       # Only an 008's language is in an earlier layer.
       FILTER NOT EXISTS { ?work bf:language ?given }
-      # The same test as in artists-books.rq.
-      FILTER(EXISTS { ?row xyz:title ?title }
-        || EXISTS { ?record m:key ?key ; m:track "book" }
-        || EXISTS { ?byHand a t:DisplayTitle ; xyz:canonicalKey ?key })
       OPTIONAL {
         ?named a t:Language ; xyz:code ?code ; xyz:label ?label .
         FILTER(LCASE(?label) = LCASE(?text))
@@ -185,16 +184,16 @@ rule:language-zotero a sh:SPARQLRule ;
 rule:language-reference a sh:SPARQLRule ;
   rdfs:label "Language of a reference work from Zotero" ;
   dct:description """Gives a reference work the language in its row of reference-works.csv, as text. Its MARC record is not used.""" ;
-  dct:source table:reference-works ;
-  sh:layer 1 ;
+  dct:source table:reference-works, graph:works ;
+  sh:layer 4 ;
   sh:runOnce true ;
   sh:prefixes rule:prefixes ;
   sh:construct """
     CONSTRUCT { ?work bf:language ?language ~ ?note {| prov:wasDerivedFrom ?row |} }
     WHERE {
-      # The title because reference-works.rq leaves out a work without one.
-      ?row a t:ReferenceWork ; xyz:canonicalKey ?key ; xyz:title ?title ; xyz:language ?language .
+      ?row a t:ReferenceWork ; xyz:canonicalKey ?key ; xyz:language ?language .
       BIND(IRI(CONCAT(STR(ab:), "work/", ?key)) AS ?work)
+      FILTER EXISTS { ?work a ab:ReferenceWork }
       BIND(IRI(CONCAT(STR(ab:), "annotation/", SHA256(CONCAT("language ", STR(?row))))) AS ?note)
     }
   """ .
@@ -204,7 +203,7 @@ rule:language-label a sh:SPARQLRule ;
   dct:description """Labels each LC language that a book is in, or was translated from, with its name in languages.csv. The site shows the code of one that is not in the table.""" ;
   dct:source table:languages ;
   dct:references issue:144 ;
-  sh:layer 2 ;
+  sh:layer 5 ;
   sh:runOnce true ;
   sh:prefixes rule:prefixes ;
   sh:construct """

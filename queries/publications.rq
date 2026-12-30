@@ -12,10 +12,8 @@ PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 # the bf:provisionActivity edge and its bf:Publication node, for both tracks.
 # One query serves both so the MARC reading, the cleanup and the Zotero
 # fallback are written once. The two tracks differ only in their inputs and
-# URI namespace (the VALUES table below). artists-books.rq and
-# reference-works.rq no longer touch publication at all. Fuseki loads this
-# graph alongside theirs and merges everything into one default graph, so the
-# web queries reach ?pub bflc:simpleAgent exactly as before.
+# URI namespace (the VALUES table below). Fuseki loads this graph alongside
+# those that rules/ builds and merges everything into one default graph.
 #
 # A work has one bf:Publication per place/publisher group of its MARC
 # statement (#196, see below): /publication for the first, /publication/2 ...
@@ -136,8 +134,8 @@ WHERE {
 
   # The MARC publication fields, one row per (track, record). Read in its own
   # pass over the per-record directories (#81), with the same nested
-  # Folder -> XML triplifiers and fx:anySlot traversal as the other two
-  # queries (docs/QUERY-PERFORMANCE.md), joined on the record's own 999 $a.
+  # Folder -> XML triplifiers and fx:anySlot traversal as marc.rq
+  # (docs/QUERY-PERFORMANCE.md), joined on the record's own 999 $a.
   OPTIONAL {
     {
       SELECT ?track ?canonical_key ?grp_x
@@ -384,10 +382,11 @@ WHERE {
   }
   BIND(COALESCE(?grp_x, 1) AS ?group)
 
-  # Emit only for works the track's own query emits. A reference work needs a
+  # Emit only for works that rules/works.ttl has. A reference work needs a
   # Zotero title. A book needs a Zotero title or a MARC record (whose 245
-  # supplies one): artists-books.rq drops the few rows with neither, and a
-  # publication here would hang off a URI typed nowhere.
+  # supplies one). A publication for one of the few rows with neither would
+  # hang off a URI typed nowhere. A title set by hand would do too, but isn't
+  # tested here, and no book has only that.
   FILTER(BOUND(?zotero_title) || (?track = "item" && BOUND(?marc_record)))
 
   BIND(fx:entity(ab:, "work/", ?canonical_key) AS ?work)

@@ -7,7 +7,7 @@
 @prefix issue: <https://github.com/dkglab/artists-books/issues/> .
 
 # The titles of a book: the one that the site shows, and its variants. Books only. A
-# reference work's title is its label, which queries/reference-works.rq gives it.
+# reference work's title is its label, which rules/works.ttl gives it.
 #
 # A book has one bf:Title, from the first of these that has one. Each looks for what
 # the layers before it gave.

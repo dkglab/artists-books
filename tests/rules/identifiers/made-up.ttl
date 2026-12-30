@@ -1,4 +1,5 @@
 @base <https://dkglab.github.io/ns/artists-books/> .
+@prefix ab: <https://dkglab.github.io/ns/artists-books/> .
 @prefix m: <https://dkglab.github.io/ns/artists-books/marc#> .
 @prefix t: <https://dkglab.github.io/ns/artists-books/table#> .
 @prefix xyz: <http://sparql.xyz/facade-x/data/> .
@@ -95,11 +96,25 @@
   m:field <marc/reference/MADEUP10/2> .
 <marc/reference/MADEUP10/2> m:tag "001" ; m:position 2 ; m:value "ocm00001002" .
 
-# Rows with an ISBN but no title. The book with a MARC record (above) gets its ISBN. The
-# one without, and the reference work, which needs a title of its own, get nothing.
+# Rows with an ISBN but no title. The first is a book in rules/works.ttl, because its MARC
+# record (above) has a title, and gets its ISBN. The other two are not works, and get nothing.
+<work/MADEUP02> a ab:ArtistsBook .
 <table/artists-books/900001> a t:ArtistsBook ; t:position 900001 ;
   xyz:canonicalKey "MADEUP02" ; xyz:ISBN "0-00-000002-0" .
 <table/artists-books/900002> a t:ArtistsBook ; t:position 900002 ;
   xyz:canonicalKey "MADEUP11" ; xyz:ISBN "0-00-000011-0" .
 <table/reference-works/900001> a t:ReferenceWork ; t:position 900001 ;
   xyz:canonicalKey "MADEUP06" ; xyz:ISBN "0-00-000006-0" .
+
+# Two works in both lists, each with a title in only one of them. It gets the ISBN from
+# that list.
+<work/MADEUP12> a ab:ArtistsBook .
+<table/artists-books/900003> a t:ArtistsBook ; t:position 900003 ;
+  xyz:canonicalKey "MADEUP12" ; xyz:title "A title" ; xyz:ISBN "0-00-000012-1" .
+<table/reference-works/900002> a t:ReferenceWork ; t:position 900002 ;
+  xyz:canonicalKey "MADEUP12" ; xyz:ISBN "0-00-000012-2" .
+<work/MADEUP13> a ab:ReferenceWork .
+<table/artists-books/900004> a t:ArtistsBook ; t:position 900004 ;
+  xyz:canonicalKey "MADEUP13" ; xyz:ISBN "0-00-000013-1" .
+<table/reference-works/900003> a t:ReferenceWork ; t:position 900003 ;
+  xyz:canonicalKey "MADEUP13" ; xyz:title "A title" ; xyz:ISBN "0-00-000013-2" .

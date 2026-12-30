@@ -20,7 +20,8 @@ of which brings its MARC records and the table rows with its key in a cell, sing
 fields by key and position (225WX3DB/9), whole tables by name, and single rows as
 they are in their IRIs (agents/5). Of what a work brings, it keeps only the fields
 and the tables that the rules name in a dct:source. A rule that reads another, and
-doesn't say so, finds nothing here.
+doesn't say so, finds nothing here. If the rules name another rule set's graph, such as
+graph:works, it takes what that says of the works from graph/works.ttl.
 """
 import argparse
 import difflib
@@ -196,7 +197,8 @@ def extract(name, wanted):
     # a field that is not here.
     with open(rules_file(name), encoding="utf-8") as file:
         rules = file.read()
-    tags, named_tables = (set(re.findall(rf"\b{prefix}:([\w-]+)", rules)) for prefix in ("marctag", "table"))
+    tags, named_tables, graphs = (
+        set(re.findall(rf"\b{prefix}:([\w-]+)", rules)) for prefix in ("marctag", "table", "graph"))
     unread = {s for s, cells in rows.items() for p, o in cells
               if p == f"<{AB}marc#tag>" and o.strip('"') not in tags}
     rows = {s: cells for s, cells in rows.items()
@@ -219,6 +221,17 @@ def extract(name, wanted):
                 key in values and position in positions for key, position in (f.split("/") for f in fields)):
             rows[s] = cells
             found |= named | values & works
+    # What other rule sets say of the works in those rows. The rules make their own
+    # graph themselves.
+    listed = {o.strip('"') for cells in rows.values() for p, o in cells
+              if p == f"<{PREFIXES['xyz']}canonicalKey>"}
+    for graph in sorted(graphs - {name}):
+        path = f"graph/{graph}.ttl"
+        if not os.path.exists(path):
+            raise SystemExit(f"the rules read {path}, which isn't built: run make {path}")
+        for s, p, o in raw(path):
+            if s.startswith(f"<{AB}work/") and s.removeprefix(f"<{AB}work/").rstrip(">") in listed:
+                rows.setdefault(s, []).append((p, o))
     if missing := set(wanted) - found:
         raise SystemExit(f"not in graph/source/: {', '.join(sorted(missing))}")
     os.makedirs(f"{HOME}/{name}", exist_ok=True)

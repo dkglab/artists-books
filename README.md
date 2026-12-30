@@ -49,13 +49,11 @@ The stages, and where each is documented in depth:
    analysis).
 3. **CSV + MARCXML → RDF graph.**
    [SPARQL-Anything](https://sparql-anything.cc/) CONSTRUCT queries
-   (`queries/`) emit [BIBFRAME](https://www.loc.gov/bibframe/) plus a
-   custom `ab:` namespace into `graph/*.ttl`. They are being replaced one
-   concern at a time by small SHACL rules (`rules/`), which run over a
-   plain RDF copy of the sources and record where each statement came
-   from: so far, a book's titles, who is credited on a work, what works it
-   is related to, its OCLC number and ISBN, its languages, its physical
-   description, how it is made, what it is about, and its images. → [`PLAN.md`](PLAN.md), [`rules/README.md`](rules/README.md).
+   (`queries/`) copy the sources to plain RDF, and small SHACL rules
+   (`rules/`) turn that into [BIBFRAME](https://www.loc.gov/bibframe/) plus a
+   custom `ab:` namespace in `graph/*.ttl`, recording where each statement
+   came from. The rules replace larger CONSTRUCT queries, of which two are
+   left, for who published a work, where and when. → [`PLAN.md`](PLAN.md), [`rules/README.md`](rules/README.md).
    The citation edges are not
    constructed here — they are the frozen `sources/citations.ttl` (issue #82): 5,022
    citations link 3,896 books to 54 reference works. Two parallel local

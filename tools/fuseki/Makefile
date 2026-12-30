@@ -35,8 +35,6 @@ start: fuseki-server
 	if [ ! -e run/fuseki.pid ]; then \
 	mkdir -p run; \
 	./fuseki-server --quiet \
-	--file=../../graph/artists-books.ttl \
-	--file=../../graph/reference-works.ttl \
 	--file=../../graph/publications.ttl \
 	--file=../../graph/publishers.ttl \
 	--file=../../graph/sort-keys.ttl \

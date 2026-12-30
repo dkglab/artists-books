@@ -1,0 +1,35 @@
+@base <https://dkglab.github.io/ns/artists-books/> .
+@prefix bf: <http://id.loc.gov/ontologies/bibframe/> .
+@prefix t: <https://dkglab.github.io/ns/artists-books/table#> .
+@prefix xyz: <http://sparql.xyz/facade-x/data/> .
+
+# Rows that we don't have yet. The works are made up, and this file is written by hand:
+# `make fixture` doesn't touch it. A bf:title is what rules/titles.ttl gave the book.
+
+# A reference work with no title is left out.
+<table/reference-works/900001> a t:ReferenceWork ; t:position 900001 ;
+  xyz:canonicalKey "MADEUP01" .
+
+# Works in both lists (#113). The first has a title in each, and is both. Sloane holds a
+# book only if the list of books says so. The others have a title in only one list, and are
+# only that.
+<table/artists-books/900002> a t:ArtistsBook ; t:position 900002 ;
+  xyz:canonicalKey "MADEUP02" ; xyz:title "A book of books" .
+<work/MADEUP02> bf:title <work/MADEUP02/title> .
+<table/reference-works/900002> a t:ReferenceWork ; t:position 900002 ;
+  xyz:canonicalKey "MADEUP02" ; xyz:title "A book of books" ; xyz:held "true" .
+<table/artists-books/900003> a t:ArtistsBook ; t:position 900003 ;
+  xyz:canonicalKey "MADEUP03" ; xyz:title "A book" ; xyz:held "true" .
+<work/MADEUP03> bf:title <work/MADEUP03/title> .
+<table/reference-works/900003> a t:ReferenceWork ; t:position 900003 ;
+  xyz:canonicalKey "MADEUP03" .
+<table/artists-books/900004> a t:ArtistsBook ; t:position 900004 ;
+  xyz:canonicalKey "MADEUP04" ; xyz:held "true" .
+<table/reference-works/900004> a t:ReferenceWork ; t:position 900004 ;
+  xyz:canonicalKey "MADEUP04" ; xyz:title "About books" .
+
+# dedup.py writes "true" or nothing. Any other value is not taken to mean that Sloane has
+# the book.
+<table/artists-books/900005> a t:ArtistsBook ; t:position 900005 ;
+  xyz:canonicalKey "MADEUP05" ; xyz:title "Elsewhere" ; xyz:held "false" .
+<work/MADEUP05> bf:title <work/MADEUP05/title> .

@@ -5,6 +5,7 @@ one `sh:RuleSet`, `rule:<name>`, and builds `graph/<name>.ttl`.
 [`tests/rules/example/rules.ttl`](../tests/rules/example/rules.ttl) is a complete
 small example.
 
+- `works.ttl` says which books and reference works there are.
 - `titles.ttl` gives a book its title, its variant titles and its label.
 - `contributions.ttl` says who is credited on a work, and in what role.
 - `agents.ttl` describes the people and bodies credited.
@@ -44,7 +45,8 @@ make graph-diff        # compare all the constructed graphs with them
    This writes `tests/rules/<name>/input.ttl`, with the MARC records of those two
    works, the table rows that mention their keys, and the whole of `relators`. Of what
    the works bring, it keeps only the MARC fields and the tables that the rules name in
-   their `dct:source`, so write the rules first. From a long record, take single fields
+   their `dct:source`, so write the rules first. If they name another rule set's graph, as
+   in `graph:works`, it adds what `graph/works.ttl` says of those works. From a long record, take single fields
    by position, such as `225WX3DB/9`. For rules that read only tables, list the rows: `agents/1 agents/5`.
    Do the same for a table without the works' keys, such as `construction-decisions`.
    For a case that no record has yet, write the fields by hand in `made-up.ttl` beside
@@ -75,12 +77,17 @@ make graph-diff        # compare all the constructed graphs with them
   gave each credit, rather than choosing the fields again. So do the layer 1 rules of
   `related-works.ttl`. In `titles.ttl`, each source of the title is one layer later than
   the source that it gives way to. In `languages.ttl`, only the 008 is in layer 0, so that
-  Zotero's language, in layer 1, gives way to it and not to a 041.
+  Zotero's language, in layer 4, gives way to it and not to a 041.
 - **All the rule sets run together**, so a rule also sees what the other files' rules
   gave in earlier layers. `rule:role-marc` reads every annotated `bf:contribution`,
   so `rule:related-work-creator`, whose credits are on another work, is in the same
   layer, where neither sees the other. A fixture runs one rule set by itself, so only
   `make graph-diff` can catch this kind of mistake.
+- **To use what another rule set gives, run in a later layer** and name its graph in the
+  `dct:source`. `rule:book` is in layer 3 because the last titles are in layer 2.
+- **A row of `artists-books.csv` or `reference-works.csv` is a work only if it has a title.**
+  A rule that starts from one asks `works.ttl`, from layer 4 on:
+  `FILTER EXISTS { ?work a ab:ArtistsBook }`.
 - **Check an IRI made from a source's text**, with `FILTER(ISIRI(IRI(?id)))`. If the
   text can't be an IRI, the main triple is dropped, but its annotation is not.
 - **Every record is for a work in its track's list.** So is every row of `agents.csv`,
@@ -113,7 +120,7 @@ Everything is under `https://dkglab.github.io/ns/artists-books/`.
 | `file/sources/relators.csv` | A file of this repository | both, and the build record |
 | `marc#`, `table#` | The terms that describe records and rows ([`vocab.ttl`](../docs/vocab.ttl)) | |
 | `rule/<name>` | A rule or a rule set | this directory |
-| `marc/tag/245`, `table/agents` | What a rule reads, in its `dct:source` | this directory |
+| `marc/tag/245`, `table/agents`, `graph/works` | What a rule reads, in its `dct:source`: a MARC field, a table, or another rule set's graph | this directory |
 | `annotation/<sha256>` | A rule's own statement about a triple | the rules |
 | `derivation/<sha256>` | The runner's statement of which rule gave a triple | the runner |
 | `graph/provenance`, `graph/build` | The named graphs of the provenance and the build record | the Makefile |

@@ -1,4 +1,5 @@
 @base <https://dkglab.github.io/ns/artists-books/> .
+@prefix ab: <https://dkglab.github.io/ns/artists-books/> .
 @prefix m: <https://dkglab.github.io/ns/artists-books/marc#> .
 @prefix t: <https://dkglab.github.io/ns/artists-books/table#> .
 @prefix xyz: <http://sparql.xyz/facade-x/data/> .
@@ -6,6 +7,14 @@
 # Fields and rows that we don't have yet, but that MARC allows, a cataloguer could
 # mistype or someone could add. The works are made up, and this file is written by
 # hand: `make fixture` doesn't touch it.
+
+# Which of these works there are, as rules/works.ttl says from their titles.
+<work/MADEUP00> a ab:ArtistsBook .
+<work/MADEUP02> a ab:ArtistsBook .
+<work/MADEUP04> a ab:ArtistsBook .
+<work/MADEUP05> a ab:ArtistsBook, ab:ReferenceWork .
+<work/MADEUP09> a ab:ArtistsBook .
+<work/MADEUP10> a ab:ReferenceWork .
 
 # An 008 with no language, but a 041 with one. The book gets the 041's and Zotero's.
 <marc/book/MADEUP00> m:track "book" ; m:key "MADEUP00" ;
@@ -30,22 +39,19 @@
 <marc/book/MADEUP01/2/2> m:code "h" ; m:position 2 ; m:value "GERjap" .
 <marc/book/MADEUP01/2/3> m:code "h" ; m:position 3 ; m:value "itaru" .
 
-# An 008 that stops before the language. The book has no title in Zotero, but a record
-# always has one, so it gets Zotero's language.
+# An 008 that stops before the language, so the book gets Zotero's.
 <marc/book/MADEUP02> m:track "book" ; m:key "MADEUP02" ; m:field <marc/book/MADEUP02/1> .
 <marc/book/MADEUP02/1> m:tag "008" ; m:position 1 ; m:value "850101s1985    nyu" .
 <table/artists-books/900001> a t:ArtistsBook ; t:position 900001 ;
   xyz:canonicalKey "MADEUP02" ; xyz:language "English" .
 
-# A book with no title from any source is in no graph, so it gets no language.
+# A row that is not a work gets no language.
 <table/artists-books/900002> a t:ArtistsBook ; t:position 900002 ;
   xyz:canonicalKey "MADEUP03" ; xyz:language "English" .
 
-# One whose only title was set by hand does. The case of Zotero's label doesn't matter.
+# The case of Zotero's label doesn't matter.
 <table/artists-books/900003> a t:ArtistsBook ; t:position 900003 ;
   xyz:canonicalKey "MADEUP04" ; xyz:language "french" .
-<table/display-titles/900000> a t:DisplayTitle ; t:position 900000 ;
-  xyz:canonicalKey "MADEUP04" ; xyz:mainTitle "Set by hand" .
 
 # A work in both lists gets a language from each.
 <table/artists-books/900004> a t:ArtistsBook ; t:position 900004 ;
@@ -53,9 +59,8 @@
 <table/reference-works/900000> a t:ReferenceWork ; t:position 900000 ;
   xyz:canonicalKey "MADEUP05" ; xyz:title "A title" ; xyz:language "English" .
 
-# A reference work with no title is in no graph. Nothing in its record is used. The
-# same work is in the list of books, without a title there either, and the record doesn't
-# stand in for one, because it is not a book's.
+# Two rows, one in each list, that are not works. Nothing in a reference work's record is
+# used.
 <table/reference-works/900001> a t:ReferenceWork ; t:position 900001 ;
   xyz:canonicalKey "MADEUP06" ; xyz:language "English" .
 <table/artists-books/900005> a t:ArtistsBook ; t:position 900005 ;
@@ -102,3 +107,14 @@
 <marc/book/MADEUP08/3> m:tag "546" ; m:ind1 " " ; m:ind2 " " ; m:position 3 ;
   m:subfield <marc/book/MADEUP08/3/1> .
 <marc/book/MADEUP08/3/1> m:code "a" ; m:position 1 ; m:value "Colophon in German." .
+
+# Two works in both lists, each with a title in only one of them. It gets the language from
+# that list.
+<table/artists-books/900006> a t:ArtistsBook ; t:position 900006 ;
+  xyz:canonicalKey "MADEUP09" ; xyz:title "A title" ; xyz:language "German" .
+<table/reference-works/900002> a t:ReferenceWork ; t:position 900002 ;
+  xyz:canonicalKey "MADEUP09" ; xyz:language "Danish" .
+<table/artists-books/900007> a t:ArtistsBook ; t:position 900007 ;
+  xyz:canonicalKey "MADEUP10" ; xyz:language "German" .
+<table/reference-works/900003> a t:ReferenceWork ; t:position 900003 ;
+  xyz:canonicalKey "MADEUP10" ; xyz:title "A title" ; xyz:language "Danish" .

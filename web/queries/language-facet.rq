@@ -6,7 +6,7 @@ PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
 # item keys of those books. Feeds the homepage's Language facet
 # (language-facet.json, #144). A book's languages are every bf:language it has:
 # the MARC 008 language, the 041 $a languages, and the Zotero fallback, which
-# artists-books.rq has already turned into the LC IRI where it names one.
+# rules/languages.ttl has already turned into the LC IRI where it names one.
 #
 # Left out: the Zotero strings that name no single language ("Text in English
 # and Japanese."), which are free-text notes rather than values to filter by,

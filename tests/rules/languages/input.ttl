@@ -1158,3 +1158,84 @@
   a t:ReferenceWork ;
   prov:wasDerivedFrom <file/sources/reference-works.csv> ;
   t:position 68 .
+
+<work/2D3SM5AZ>
+  a ab:ArtistsBook ;
+  ab:itemKey "2D3SM5AZ" .
+
+<work/2I5PRIGX>
+  a ab:ArtistsBook ;
+  ab:itemKey "2I5PRIGX" .
+
+<work/4MMJW8HE>
+  a ab:ArtistsBook ;
+  ab:itemKey "4MMJW8HE" .
+
+<work/8ABPWW6Z>
+  a ab:ArtistsBook ;
+  ab:heldBySloane "true"^^xsd:boolean ;
+  ab:itemKey "8ABPWW6Z" .
+
+<work/9QHDV2FU>
+  a ab:ArtistsBook ;
+  ab:itemKey "9QHDV2FU" .
+
+<work/9VKZKKJU>
+  a ab:ArtistsBook ;
+  ab:itemKey "9VKZKKJU" .
+
+<work/37UX3HTQ>
+  a ab:ArtistsBook ;
+  ab:itemKey "37UX3HTQ" .
+
+<work/55RKWFGD>
+  a ab:ArtistsBook ;
+  ab:itemKey "55RKWFGD" .
+
+<work/98NFNKRF>
+  a ab:ArtistsBook ;
+  ab:itemKey "98NFNKRF" .
+
+<work/AA4X6M4H>
+  a ab:ArtistsBook ;
+  ab:heldBySloane "true"^^xsd:boolean ;
+  ab:itemKey "AA4X6M4H" .
+
+<work/CQBCU8G9>
+  a ab:ArtistsBook ;
+  ab:itemKey "CQBCU8G9" .
+
+<work/CYNVQWIV>
+  a ab:ArtistsBook ;
+  ab:itemKey "CYNVQWIV" .
+
+<work/F8ESBPVN>
+  a ab:ReferenceWork ;
+  rdfs:label "\"Artists' bookworks\" = \"Kunstwerke in Buchform\": [a traveling exhibition ... arranged for the Fine Arts Department of the British Council, London" ;
+  ab:itemKey "F8ESBPVN" .
+
+<work/G7JSCVKQ>
+  a ab:ArtistsBook ;
+  ab:itemKey "G7JSCVKQ" .
+
+<work/HZHHDM4K>
+  a ab:ArtistsBook ;
+  ab:itemKey "HZHHDM4K" .
+
+<work/KK7KVWQT>
+  a ab:ReferenceWork ;
+  rdfs:label "Design Indaba" ;
+  ab:itemKey "KK7KVWQT" .
+
+<work/SZZF6TQN>
+  a ab:ArtistsBook ;
+  ab:itemKey "SZZF6TQN" .
+
+<work/XB3YVX25>
+  a ab:ArtistsBook ;
+  ab:itemKey "XB3YVX25" .
+
+<work/ZLY2F2LB>
+  a ab:ArtistsBook ;
+  ab:heldBySloane "true"^^xsd:boolean ;
+  ab:itemKey "ZLY2F2LB" .

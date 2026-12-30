@@ -5,9 +5,8 @@
 
 rules/titles.ttl expects one 245 in a book's record, and in each 245 and 246 one $a, with
 some text in it, before any $b, $n or $p. From any other record it would make a garbled
-title or two titles, with no error. queries/artists-books.rq expects that too: it takes
-a book with a record, or with a row in display-titles.csv, to have a title, so a book
-without one would be in the graph but have no label and no page. Run from the repo root.
+title, two titles or none, with no error. From a book with no title, rules/works.ttl makes
+no work, so it would have no page. Run from the repo root.
 """
 import csv
 import glob
