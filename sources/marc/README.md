@@ -395,7 +395,37 @@ pasture*, and Lisle and Moore's *Aeroplane*. The other 9 were the same
 failure in a new form: a short title accepted on title alone for another
 author's work (Perry's *The swimmer* screenplay; one 1830s German toy, "[Jacob's
 ladder]", for all three *Jacob's Ladder* books) or another edition (Langland's
-*A dream of love*). The title-author probe doesn't check the author.
+*A dream of love*). The title-author probe didn't check the author then (#229,
+below).
+
+### A title hit must name the creator (#229)
+
+The Alma SRU servers (Harvard, NYARC, Getty, Clark, Emory) and eHive used to be
+asked for the title alone, but their hits were stamped `999 $c title-author`. So
+a strong title match was enough to take another author's book: Roger Ballen's
+*Outland* for Dupuis-Bourret's, a zoology paper of 1903 for Maddy
+Rosenberg's *Reptiles*.
+
+Now `999 $c title-author` means that the server was asked for the author too.
+SRU sends `alma.title="…" and alma.creator="<surname>"` first, which all five
+tenants answer correctly, and then the title alone, for a record that doesn't
+index the CSV's creator. eHive's search has no fields, so it gets only the title.
+A hit on the title alone is stamped `title`, and `author_ok()` checks it: the
+record must name one of the CSV's creators, give or take a spelling
+("Raetz"/"Rätz"). One that names only other people is refused, and one that names
+nobody must agree on the year within one.
+
+Of 253 records whose creators, responsibility and publisher never mention the
+CSV's first creator, a reading of each found 202 that were another work or
+edition, and those are on the reject list. `author_ok()` refuses 199 of the 202. The
+other three credit the older author whose text the artist used, such as Marie Curie on
+Susan Kae Grant's *Radio-active substances*. It also refuses 7 of the 36 that are
+right, such as *Sista tongue*, whose record credits the writer and Zotero
+the designer. So it is asked only when a record is selected. `--prune` and
+`--combine` don't apply it, and what a person has kept stays.
+
+The stamps of the records already committed were corrected from `title-author`
+to `title`. The local manifest under `harvest/` still has the old ones.
 
 ### Rejecting a wrong record (#261)
 
