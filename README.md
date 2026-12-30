@@ -22,7 +22,7 @@ the 155).
 1. **Zotero → lists and citations.** `dedup.py` collapses three Zotero
    libraries into one list of artists' books and one of reference works.
    `freeze_citations.py` matches the "Cited:" notes in Zotero to the
-   reference works, and freezes the 5,030 citations that it finds into
+   reference works, and freezes the 5,028 citations that it finds into
    `sources/citations.ttl`. → [`sources/README.md`](sources/README.md) (the lists and the
    citations), [`sources/zotero/README.md`](sources/zotero/README.md) (the
    database and its notes).

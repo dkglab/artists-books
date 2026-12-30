@@ -58,9 +58,6 @@
   a ab:ReferenceWork
     {| prov:wasDerivedFrom <table/reference-works/900002> |}
     {| sh:sourceRule rule:reference-work |} ;
-  rdfs:label "A book of books"
-    {| prov:wasDerivedFrom <table/reference-works/900002> |}
-    {| sh:sourceRule rule:reference-label |} ;
   ab:itemKey "MADEUP02"
     {| sh:sourceRule rule:book |}
     {| sh:sourceRule rule:reference-work |} .
@@ -91,6 +88,17 @@
     {| sh:sourceRule rule:book |} ;
   ab:itemKey "MADEUP05"
     {| sh:sourceRule rule:book |} .
+
+<work/MADEUP06>
+  a ab:ArtistsBook
+    {| prov:wasDerivedFrom <table/artists-books/900006> |}
+    {| sh:sourceRule rule:book |} ;
+  a ab:ReferenceWork
+    {| prov:wasDerivedFrom <table/reference-works/900006> |}
+    {| sh:sourceRule rule:reference-work |} ;
+  ab:itemKey "MADEUP06"
+    {| sh:sourceRule rule:book |}
+    {| sh:sourceRule rule:reference-work |} .
 
 <work/T5BY6GL3>
   a ab:ArtistsBook

@@ -118,3 +118,16 @@
   xyz:canonicalKey "MADEUP13" ; xyz:ISBN "0-00-000013-1" .
 <table/reference-works/900003> a t:ReferenceWork ; t:position 900003 ;
   xyz:canonicalKey "MADEUP13" ; xyz:title "A title" ; xyz:ISBN "0-00-000013-2" .
+
+# Works in both lists (#113), with a title in each. The book's ISBN is the one, but if its
+# row has none, it is the reference work's.
+<work/MADEUP14> a ab:ArtistsBook, ab:ReferenceWork .
+<table/artists-books/900005> a t:ArtistsBook ; t:position 900005 ;
+  xyz:canonicalKey "MADEUP14" ; xyz:title "A title" ; xyz:ISBN "0-00-000014-1" .
+<table/reference-works/900004> a t:ReferenceWork ; t:position 900004 ;
+  xyz:canonicalKey "MADEUP14" ; xyz:title "A title" ; xyz:ISBN "0-00-000014-2" .
+<work/MADEUP15> a ab:ArtistsBook, ab:ReferenceWork .
+<table/artists-books/900006> a t:ArtistsBook ; t:position 900006 ;
+  xyz:canonicalKey "MADEUP15" ; xyz:title "A title" .
+<table/reference-works/900005> a t:ReferenceWork ; t:position 900005 ;
+  xyz:canonicalKey "MADEUP15" ; xyz:title "A title" ; xyz:ISBN "0-00-000015-1" .

@@ -53,7 +53,7 @@
 <table/artists-books/900003> a t:ArtistsBook ; t:position 900003 ;
   xyz:canonicalKey "MADEUP04" ; xyz:language "french" .
 
-# A work in both lists gets a language from each.
+# A work in both lists gets the language of the book only, so that it has one (#113).
 <table/artists-books/900004> a t:ArtistsBook ; t:position 900004 ;
   xyz:canonicalKey "MADEUP05" ; xyz:title "A title" ; xyz:language "German" .
 <table/reference-works/900000> a t:ReferenceWork ; t:position 900000 ;

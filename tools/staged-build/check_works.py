@@ -6,7 +6,7 @@
 Most rules take their works from the records, agents.csv and the tables below, and don't
 look at sources/artists-books.csv or sources/reference-works.csv, which say what the
 works are. When the dedup merges two works, one key leaves its list, but its record and
-its rows stay. The rules would then give credits, titles, subjects and images to a work
+its rows stay. A work in both lists has one record, among the books' (#113). The rules would then give credits, titles, subjects and images to a work
 that no other graph describes, with no error. Run from the repo root.
 """
 import csv
@@ -44,6 +44,11 @@ def main():
     tables = {AGENTS: agents}
     for path in BOOK_TABLES:
         tables[path] = Counter(("book", row["canonicalKey"]) for row in rows(path))
+    twice = sorted(key for track, key in records if track == "book" and ("reference", key) in records)
+    if twice:
+        sys.exit("These works are in both lists (#113) and have a record in each directory, so the "
+                 f"rules would credit their creators from both: {', '.join(twice)}. Delete the file "
+                 f"in {TRACKS['reference']}, then run make -C sources marc-prune.")
     unlisted = sorted(records.union(*tables.values()) - listed)
     if not unlisted:
         print(f"All {len(records):,} records are for listed works, and so are all "

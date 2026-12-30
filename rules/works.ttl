@@ -17,7 +17,8 @@
 #
 #   layer 0   the reference works
 #   layer 3   the books, once the titles are all there
-#   layer 4   the books that Sloane holds
+#   layer 4   the books that Sloane holds, and the labels of the works that are only
+#             reference works
 #
 # Books and reference works share the IRIs under work/, because one work can be both (#113).
 
@@ -89,9 +90,10 @@ rule:reference-work a sh:SPARQLRule ;
 
 rule:reference-label a sh:SPARQLRule ;
   rdfs:label "Label of a reference work" ;
-  dct:description """Labels a reference work with the title in its row of reference-works.csv, which the site shows. The title in its MARC record is not used.""" ;
-  dct:source table:reference-works ;
-  dct:references issue:34 ;
+  dct:description """Labels a reference work with the title in its row of reference-works.csv, which the site shows. The title in its MARC record is not used. A work that is also an artists' book has the label that rules/titles.ttl gives the book.""" ;
+  dct:source table:reference-works, graph:works ;
+  dct:references issue:34, issue:113 ;
+  sh:layer 4 ;
   sh:runOnce true ;
   sh:prefixes rule:prefixes ;
   sh:construct """
@@ -99,6 +101,7 @@ rule:reference-label a sh:SPARQLRule ;
     WHERE {
       ?row a t:ReferenceWork ; xyz:canonicalKey ?key ; xyz:title ?title .
       BIND(IRI(CONCAT(STR(ab:), "work/", ?key)) AS ?work)
+      FILTER NOT EXISTS { ?work a ab:ArtistsBook }
       BIND(IRI(CONCAT(STR(ab:), "annotation/", SHA256(CONCAT("reference-label ", STR(?row))))) AS ?note)
     }
   """ .

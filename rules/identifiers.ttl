@@ -120,7 +120,7 @@ rule:worldcat-page a sh:SPARQLRule ;
 
 rule:isbn-zotero a sh:SPARQLRule ;
   rdfs:label "ISBN from Zotero" ;
-  dct:description """Gives a work the ISBN in its row of artists-books.csv or reference-works.csv, which dedup.py takes from Zotero. It is the whole cell as it stands, so it can have two ISBNs, or a note such as "(pbk.)". The 020 is not used. A row that is not a work in rules/works.ttl, because it has no title, is left out.""" ;
+  dct:description """Gives a work the ISBN in its row of artists-books.csv or reference-works.csv, which dedup.py takes from Zotero. It is the whole cell as it stands, so it can have two ISBNs, or a note such as "(pbk.)". The 020 is not used. A row that is not a work in rules/works.ttl, because it has no title, is left out. A work in both lists takes the ISBN of its row of artists-books.csv, if that has one.""" ;
   dct:source table:artists-books, table:reference-works, graph:works ;
   sh:layer 4 ;
   sh:runOnce true ;
@@ -135,6 +135,10 @@ rule:isbn-zotero a sh:SPARQLRule ;
       ?row a ?list ; xyz:canonicalKey ?key ; xyz:ISBN ?isbn .
       BIND(IRI(CONCAT(STR(ab:), "work/", ?key)) AS ?work)
       FILTER EXISTS { ?work a ?kind }
+      FILTER NOT EXISTS {
+        ?row a t:ReferenceWork . ?work a ab:ArtistsBook .
+        ?book a t:ArtistsBook ; xyz:canonicalKey ?key ; xyz:ISBN ?other
+      }
       BIND(IRI(CONCAT(STR(?work), "/identifier")) AS ?identifier)
       BIND(IRI(CONCAT(STR(ab:), "annotation/", SHA256(CONCAT("isbn ", STR(?row))))) AS ?note)
     }

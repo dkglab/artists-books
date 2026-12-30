@@ -51,7 +51,7 @@ A wrong or stale input usually gives missing or wrong triples with no error, so 
 |---|---|---|
 | `check_copy.py` | a copy differs from its XML or CSV in any triple | look at the query |
 | `.rules-valid` | a rule doesn't meet `rules/shape.ttl`, or a file's rule set isn't `rule:<name>` | correct the rule |
-| `.works-checked` | a record, or a row of `agents.csv`, `display-titles.csv`, either `occurrences.csv` or `artstor-ssid.csv`, is for a work in neither list, as when the dedup merges a work away but its record file stays | see `artists-books-split-decisions.csv` in `sources/README.md` |
+| `.works-checked` | a work in both lists has a record in both directories (#113), or a record, or a row of `agents.csv`, `display-titles.csv`, either `occurrences.csv` or `artstor-ssid.csv`, is for a work in neither list, as when the dedup merges a work away but its record file stays | see `artists-books-split-decisions.csv` in `sources/README.md` |
 | `.held-checked` (`check_held.py`) | a book that Sloane holds doesn't have the UNC record of its copy, as when a dedup decision splits it from its twin or merges two (#212) | "Moving a held record" in `sources/marc/README.md` |
 | `.titles-checked` | a book's record doesn't have exactly one 245, one of its 245s or 246s doesn't have exactly one usable `$a` before any `$b`/`$n`/`$p`, or a row of `display-titles.csv` has no `mainTitle` | correct the record or the row |
 | `.concepts-checked` | an `include=y` row of either `decisions.csv` has a `conceptId` that isn't a slug (`accordion-fold`) | correct the id |
@@ -98,7 +98,7 @@ The build log is captured at `web/.snowman/build_log.txt`.
 
 **Hand-made corrections.** `sources/titles/display-titles.csv` (#263) and `740-variant-titles.csv`, `sources/dates/decisions.csv` (#22) and `sources/zotero/corrections.csv` (#264). The rules read the first three, and the dedup the last.
 
-**The frozen graphs.** No rule makes these, and Fuseki loads them as they are. `sources/citations.ttl` (#82) has 5,030 `ab:Citation`s, which link 3,901 books to 55 reference works, with the pages (`ab:onPageNumber`, `ab:imagesOnPageNumber`). `tools/fuzzy-match/freeze_citations.py` made it once. To make it again after a source changes, run `make -C sources -B citations.ttl`. The others are the SKOS schemes `sources/construction-methods.ttl`, `sources/subject-terms.ttl` and the hand-written `sources/image-view-types.ttl`.
+**The frozen graphs.** No rule makes these, and Fuseki loads them as they are. `sources/citations.ttl` (#82) has 5,028 `ab:Citation`s, which link 3,900 books to 55 reference works, with the pages (`ab:onPageNumber`, `ab:imagesOnPageNumber`). `tools/fuzzy-match/freeze_citations.py` made it once. To make it again after a source changes, run `make -C sources -B citations.ttl`. The others are the SKOS schemes `sources/construction-methods.ttl`, `sources/subject-terms.ttl` and the hand-written `sources/image-view-types.ttl`.
 
 ## Architecture notes beyond the README
 
@@ -140,7 +140,7 @@ BIBFRAME, with an `ab:` namespace of our own (`https://dkglab.github.io/ns/artis
 | Concepts | `construction/<conceptId>`, `subject/<conceptId>`, `image-view/<name>` | the SKOS schemes |
 | Citations | `work/<refKey>/citation/<bookKey>` | frozen |
 
-- **Books and reference works share `work/`** (#113), because one work can be both (Keith Smith's *Two hundred books*). Tell them apart by type, never by IRI. The lists aren't deduplicated against each other yet, so such a work still has two keys and two nodes. The site's paths (`/item/<key>/`, `/reference/<key>/`) are set in `web/views.yaml`.
+- **Books and reference works share `work/`** (#113), because one work can be both (Keith Smith's *Two hundred books*). Tell them apart by type, never by IRI. `dedup.py` gives such a work one key, the book's, in both lists, as `sources/cross-track-decisions.csv` says. Its one MARC record is among the books', and its label, languages and ISBN are the book's. The site's paths (`/item/<key>/`, `/reference/<key>/`) are set in `web/views.yaml`.
 - **The canonical key** is mostly the library 3 Zotero `itemKey` (#82).
 - **A title set by hand wins** (`display-titles.csv`, #263), then the 245, then Zotero's. It is for a book whose record is right but titled otherwise than by the artist, or whose Zotero title is bad. A 245 that differs from it only in punctuation or spaces is dropped, and any other becomes a variant title (#217).
 - **A square bracket left open in a title may be the artist's** (Peter Downsbrough's `Frame[ D`, #217), so the rules close one only if the 245's `$c` does.

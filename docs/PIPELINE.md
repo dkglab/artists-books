@@ -137,7 +137,7 @@ plain topical `650`s and geographic `651`s. `occurrences.csv` has a row for each
 
 **Images** (#9). A record's Artstor link leads to a JSTOR record, and that to an IIIF image
 and its size. This is a slow job against outside sites, so both files are frozen. Only 1,216
-of the 7,924 books have an image. See [`sources/README.md`](../sources/README.md), § *Artstor
+of the 7,922 books have an image. See [`sources/README.md`](../sources/README.md), § *Artstor
 → JSTOR SSID crosswalk* and § *SSID → IIIF images*.
 
 ## ② Building the graphs with rules

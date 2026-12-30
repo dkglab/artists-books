@@ -70,8 +70,8 @@ reference works alike, since a work can be both (#113; see CLAUDE.md, "What is i
 
 - **Reference works** all have lib-3 keys, because the `Reference resources`
   collection (157 records, 155 works) is in **lib 3**.
-- **Artists' books** have a lib-3 key (7,590 rows of `artists-books.csv`), or else
-  a lib-2 (6) or lib-1 key (330). Before #82 the site was built from lib 1, so the IRIs of most
+- **Artists' books** have a lib-3 key (7,581 rows of `artists-books.csv`), or else
+  a lib-2 (4) or lib-1 key (337). Before #82 the site was built from lib 1, so the IRIs of most
   held books changed then, once.
 
 A new canonical key would leave the citations in the frozen `citations.ttl`
@@ -217,13 +217,19 @@ because lib 1 carries almost no `sameAs` (just 7 of its 1,341 books).
   that is both an artist's book and a reference work (Keith Smith's *Two hundred
   books*) keeps two keys. One row per candidate (artists' book, reference work)
   pair, found by a shared Zotero source key, ISBN, MARC `001` or title + creator
-  surname (`signals`), with each side's citation counts. Rebuild with
+  surname (`signals`), with each side's citation counts. A pair already merged is
+  not on it. Rebuild with
   `make -C sources -B cross-track-review.csv`.
 - `cross-track-decisions.csv` — its **hand-owned** overlay (`abKey, rwKey,
   abTitle, rwTitle, decision, notes`). `decision` ∈ `both` (one work, typed as
   both) / `reference` (one work, not an artist's book: drop it from the
   artists'-books list) / `no` (different works) / `unsure`; blank = not yet
-  reviewed. Nothing reads it back into the dedup yet.
+  reviewed. `dedup.py` applies it. For `both`, the reference work takes the book's
+  key, so the book's IRI doesn't change. The MARC doesn't move by itself: delete the
+  reference work's record if the book has one, and the record of a book that left
+  the list, then run `make -C sources marc-prune`. The citations must be frozen again
+  too (`make -C sources -B citations.ttl`). A citation of a book that left the list
+  becomes an `orphan` in `citations-review.csv`.
 
 Both authoritative lists share the schema `canonicalKey, canonicalLib, held,
 sourceKeys, <bibliographic fields…>`. `canonicalLib` is the library the chosen
@@ -263,9 +269,9 @@ passing mentions (`ab:onPageNumber`). Each citation is
 Only confident, fully-resolved paragraphs are emitted; the uncertain (generic
 short titles like *Artists books*), unmatched, and orphaned ones go to
 `citations-review.csv` for a human to bless in the hand-owned
-`citations-decisions.csv`. Current: **5,030 citation edges** linking **3,901
+`citations-decisions.csv`. Current: **5,028 citation edges** linking **3,900
 artists' books** to **55 reference works**; none waiting for review, 113
-paragraphs blocked by a `no`, and 1 orphan (a cited record that isn't in
+paragraphs blocked by a `no`, and 3 orphans (a cited record that isn't in
 `artists-books.csv`, so there is no book to link to). `citations.ttl` is committed and loaded
 into Fuseki alongside the constructed graphs; `graph/` is build output only, so
 the frozen graph lives here under `sources/`.
