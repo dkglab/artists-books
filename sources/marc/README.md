@@ -487,6 +487,13 @@ correct the ISBN in `sources/zotero/corrections.csv` (Zotero itself stays
 frozen) and re-run the dedup. Otherwise the reject list just leaves the book
 with no record.
 
+A shared ISBN is often the publisher's doing, not a mistake (#268). The Carré des
+arts put 2-9504678-0-6 on at least ten catalogues of 1993-96, and Bea Nettles, Nexus Press,
+Visual Studies Workshop and Lapp Princess Press each gave one to two books. An ISBN hit is trusted, so for such
+a book it can be the other one. Harvest it from a CSV with the ISBN blanked, so that
+only its title and creator are searched. *Détour de chant* (`U3F38GW8`) has no record
+yet, and a residual run that searches its ISBN will find another catalogue.
+
 ### The match review page (#264)
 
 Records a person has to judge (a possibly wrong match, a title call, a dedup
