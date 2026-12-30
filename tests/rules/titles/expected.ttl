@@ -419,6 +419,8 @@
     {| sh:sourceRule rule:title-marc |} .
 
 <work/LQYREUN2/variant-title/aff4ac7fc0e02d264de3a3a74e6dff66f20f81c776a353e50cf962d2bf8e390d>
+  bflc:nonSortNum "6"
+    {| sh:sourceRule rule:title-parts |} ;
   bf:mainTitle "The  \"(ethical) space of cabinets 7&8\""
     {| sh:sourceRule rule:title-parts |} ;
   bf:subtitle "Voltaire Room, Taylor Institution, Oxford University"
@@ -570,6 +572,68 @@
     {| sh:sourceRule rule:title-marc |} ;
   rdfs:label "A title"
     {| prov:wasDerivedFrom <marc/book/MADEUP06/1> |}
+    {| sh:sourceRule rule:book-label |} .
+
+<work/MADEUP07/title>
+  bflc:nonSortNum "4"
+    {| sh:sourceRule rule:title-parts |} ;
+  bf:mainTitle "The title"
+    {| sh:sourceRule rule:title-parts |} ;
+  bf:subtitle "a subtitle"
+    {| sh:sourceRule rule:title-parts |} ;
+  a bf:Title
+    {| sh:sourceRule rule:title-marc |} ;
+  rdfs:label "The title: a subtitle"
+    {| sh:sourceRule rule:title-marc |} .
+
+<work/MADEUP07/variant-title/8271522c0aeb8ec83211f607b5fbfc5f0954def7a0f0d384d74394166744877a>
+  bf:mainTitle "Title of the cover"
+    {| sh:sourceRule rule:title-parts |} ;
+  bf:variantType "cover"
+    {| sh:sourceRule rule:title-marc |} ;
+  a bf:VariantTitle
+    {| sh:sourceRule rule:title-marc |} ;
+  rdfs:label "Title of the cover"
+    {| sh:sourceRule rule:title-marc |} .
+
+<work/MADEUP07>
+  bf:title <work/MADEUP07/title>
+    {| prov:wasDerivedFrom <marc/book/MADEUP07/1> |}
+    {| sh:sourceRule rule:title-marc |} ;
+  bf:title <work/MADEUP07/variant-title/8271522c0aeb8ec83211f607b5fbfc5f0954def7a0f0d384d74394166744877a>
+    {| prov:wasDerivedFrom <marc/book/MADEUP07/2> |}
+    {| sh:sourceRule rule:title-marc |} ;
+  rdfs:label "The title: a subtitle"
+    {| prov:wasDerivedFrom <marc/book/MADEUP07/1> |}
+    {| sh:sourceRule rule:book-label |} .
+
+<work/MADEUP08/title>
+  bf:mainTitle "The artist's title"
+    {| sh:sourceRule rule:title-by-hand |} ;
+  a bf:Title
+    {| sh:sourceRule rule:title-by-hand |} ;
+  rdfs:label "The artist's title"
+    {| sh:sourceRule rule:title-by-hand |} .
+
+<work/MADEUP08/variant-title/e49a6300b7cdd355dd2b5d5f1057da59d3d733cb10e4332f822ed7e60f014cae>
+  bflc:nonSortNum "2"
+    {| sh:sourceRule rule:title-parts |} ;
+  bf:mainTitle "L'exposition"
+    {| sh:sourceRule rule:title-parts |} ;
+  a bf:VariantTitle
+    {| sh:sourceRule rule:title-marc |} ;
+  rdfs:label "L'exposition"
+    {| sh:sourceRule rule:title-marc |} .
+
+<work/MADEUP08>
+  bf:title <work/MADEUP08/title>
+    {| prov:wasDerivedFrom <table/display-titles/900003> |}
+    {| sh:sourceRule rule:title-by-hand |} ;
+  bf:title <work/MADEUP08/variant-title/e49a6300b7cdd355dd2b5d5f1057da59d3d733cb10e4332f822ed7e60f014cae>
+    {| prov:wasDerivedFrom <marc/book/MADEUP08/1> |}
+    {| sh:sourceRule rule:title-marc |} ;
+  rdfs:label "The artist's title"
+    {| prov:wasDerivedFrom <table/display-titles/900003> |}
     {| sh:sourceRule rule:book-label |} .
 
 <work/MP5E5D44/title>
@@ -737,6 +801,8 @@
     {| sh:sourceRule rule:title-marc |} .
 
 <work/Y2MQKHFR/title>
+  bflc:nonSortNum "4"
+    {| sh:sourceRule rule:title-parts |} ;
   bf:mainTitle "The murder of crows"
     {| sh:sourceRule rule:title-parts |} ;
   a bf:Title
