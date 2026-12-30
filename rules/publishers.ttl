@@ -5,7 +5,7 @@
 @prefix table: <https://dkglab.github.io/ns/artists-books/table/> .
 @prefix issue: <https://github.com/dkglab/artists-books/issues/> .
 
-# Who the publishers named in graph/publications.ttl are.
+# Who the publishers and distributors named in graph/publications.ttl are.
 #
 # sources/publishers/build.py works that out, and writes it to publishers.csv: a row for
 # each name, or several if it names several agents. It takes the names from
@@ -29,16 +29,19 @@ rule:publishers a sh:RuleSet ;
 
 rule:publisher a sh:SPARQLRule ;
   rdfs:label "Publisher of a publication" ;
-  dct:description """Links a publication to each agent that publishers.csv gives for a name in its bflc:simpleAgent. The name stays as it was catalogued. A name with no agent in the table, such as "the artist" for a book that credits nobody, gives no link.""" ;
+  dct:description """Links a publication or a distribution to each agent that publishers.csv gives for a name in its bflc:simpleAgent. The name stays as it was catalogued. A name with no agent in the table, such as "the artist" for a book that credits nobody, gives no link.""" ;
   dct:source table:publishers ;
-  dct:references issue:196, issue:197 ;
+  dct:references issue:196, issue:197, issue:199 ;
   sh:runOnce true ;
   sh:prefixes rule:prefixes ;
   sh:construct """
     CONSTRUCT { ?publication bf:agent ?agent ~ ?note {| prov:wasDerivedFrom ?row |} }
     WHERE {
       ?row a t:Publisher ; xyz:canonicalKey ?key ; xyz:group ?group ; xyz:agentUri ?agentUri .
-      BIND(IRI(CONCAT(STR(ab:), "work/", ?key, "/publication", IF(?group = "1", "", CONCAT("/", ?group)))) AS ?publication)
+      # "2" is /publication/2, and "d2" is /distribution/2.
+      BIND(REPLACE(?group, "^d", "") AS ?number)
+      BIND(IRI(CONCAT(STR(ab:), "work/", ?key, IF(STRSTARTS(?group, "d"), "/distribution", "/publication"),
+        IF(?number = "1", "", CONCAT("/", ?number)))) AS ?publication)
       BIND(IRI(?agentUri) AS ?agent)
       BIND(IRI(CONCAT(STR(ab:), "annotation/", SHA256(CONCAT("publisher ", STR(?row))))) AS ?note)
     }
@@ -46,7 +49,7 @@ rule:publisher a sh:SPARQLRule ;
 
 rule:publisher-per-name a sh:SPARQLRule ;
   rdfs:label "Publication with one agent for each publisher named" ;
-  dct:description """Marks a publication if each name in its bflc:simpleAgent has one agent of its own. The graph doesn't say which name is which agent, so only then may the site show the agents in place of the names. build.py decides it, in the perName column.""" ;
+  dct:description """Marks a publication or a distribution if each name in its bflc:simpleAgent has one agent of its own. The graph doesn't say which name is which agent, so only then may the site show the agents in place of the names. build.py decides it, in the perName column.""" ;
   dct:source table:publishers ;
   dct:references issue:197 ;
   sh:runOnce true ;
@@ -55,7 +58,10 @@ rule:publisher-per-name a sh:SPARQLRule ;
     CONSTRUCT { ?publication ab:agentPerName true ~ ?note {| prov:wasDerivedFrom ?row |} }
     WHERE {
       ?row a t:Publisher ; xyz:canonicalKey ?key ; xyz:group ?group ; xyz:perName "y" .
-      BIND(IRI(CONCAT(STR(ab:), "work/", ?key, "/publication", IF(?group = "1", "", CONCAT("/", ?group)))) AS ?publication)
+      # "2" is /publication/2, and "d2" is /distribution/2.
+      BIND(REPLACE(?group, "^d", "") AS ?number)
+      BIND(IRI(CONCAT(STR(ab:), "work/", ?key, IF(STRSTARTS(?group, "d"), "/distribution", "/publication"),
+        IF(?number = "1", "", CONCAT("/", ?number)))) AS ?publication)
       BIND(IRI(CONCAT(STR(ab:), "annotation/", SHA256(CONCAT("publisher-per-name ", STR(?row))))) AS ?note)
     }
   """ .

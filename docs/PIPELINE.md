@@ -195,8 +195,8 @@ What each set reads:
 | `construction` | 340, 650–655 | `construction/` and `subjects/occurrences`, `construction/decisions` | how a book is made, and its genre (#86, #25) |
 | `subjects` | 650, 651 | `subjects/occurrences`, `subjects/decisions` | its topics and places (#105) |
 | `images` | | `artstor-ssid`, `ssid-media` | its images from JSTOR, what each shows, and a thumbnail (#9) |
-| `publications` | 008, 260, 264 | `artists-books`, `reference-works`, `dates/decisions` | publisher, place and date (#21), one publication for each place (#196) |
-| `publishers` | | `publishers/publishers` | who those publishers are (#197) |
+| `publications` | 008, 260, 264 | `artists-books`, `reference-works`, `dates/decisions` | publisher, place and date (#21), one publication for each place (#196), and a distribution for each distributor (#199) |
+| `publishers` | | `publishers/publishers` | who those publishers and distributors are (#197) |
 | `sort-keys` | | | what the indexes are ordered by, made from every label (#182) |
 
 The build records which rule gave each statement, and which field or row it came from.

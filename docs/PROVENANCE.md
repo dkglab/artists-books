@@ -228,8 +228,9 @@ beneath it. Every other triple has its rule.
 | `ab:constructedUsing`, `bf:genreForm`, `ab:hasSubject` | the field of the heading, its row of an `occurrences.csv`, and the row of a `decisions.csv` that gave it a concept |
 | `ab:sourceImage`, `ab:representativeImage` | the rows of `artstor-ssid.csv` and `ssid-media.csv` |
 | `bf:provisionActivity` | the record, and the `$a` and `$b` of that publication, or the work's row if the publication is Zotero's |
+| `bf:provisionActivity` to a distribution | the record, and the distributor's `$b` and its `$a`; the field instead of the `$b`, if a publisher shares it; or the work's row, if it is Zotero's |
 | `bflc:simpleAgent`, `bflc:simplePlace`, `bflc:simpleDate`, `bf:place` of a publication | each its own field or row, because one publication can have some from each. A Zotero date set by hand names its row of `dates/decisions.csv` too |
-| `bf:agent` and `ab:agentPerName` of a publication | the row of `publishers.csv` |
+| `bf:agent` and `ab:agentPerName` of a publication or distribution | the row of `publishers.csv` |
 
 "The work's row" is its row of `artists-books.csv` or `reference-works.csv`, which have what
 Zotero says.

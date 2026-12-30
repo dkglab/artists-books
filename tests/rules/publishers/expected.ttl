@@ -91,10 +91,10 @@ wd:Q3783572
 
 <work/4T6JN287/publication>
   bf:agent <http://viaf.org/viaf/147832564>
-    {| prov:wasDerivedFrom <table/publishers/627> |}
+    {| prov:wasDerivedFrom <table/publishers/630> |}
     {| sh:sourceRule rule:publisher |} ;
   bf:agent <publisher/hj-mayer-eaton-house-publishers>
-    {| prov:wasDerivedFrom <table/publishers/626> |}
+    {| prov:wasDerivedFrom <table/publishers/629> |}
     {| sh:sourceRule rule:publisher |} .
 
 <work/22WD8W35/publication>
@@ -105,7 +105,7 @@ wd:Q3783572
     {| prov:wasDerivedFrom <table/publishers/8> |}
     {| sh:sourceRule rule:publisher-per-name |} .
 
-<work/29KG6MMT/publication/2>
+<work/29KG6MMT/distribution>
   bf:agent <publisher/nfs-press>
     {| prov:wasDerivedFrom <table/publishers/56> |}
     {| sh:sourceRule rule:publisher |} ;
@@ -141,8 +141,18 @@ wd:Q3783572
     {| prov:wasDerivedFrom <table/publishers/42> |}
     {| sh:sourceRule rule:publisher-per-name |} .
 
+<work/ALZLVYLR/distribution>
+  bf:agent <http://viaf.org/viaf/147691095>
+    {| prov:wasDerivedFrom <table/publishers/1823> |}
+    {| sh:sourceRule rule:publisher |} ;
+  ab:agentPerName "true"^^xsd:boolean
+    {| prov:wasDerivedFrom <table/publishers/1823> |}
+    {| sh:sourceRule rule:publisher-per-name |} .
+
 <work/ALZLVYLR/publication>
   bf:agent <http://viaf.org/viaf/147691095>
-    {| prov:wasDerivedFrom <table/publishers/1808> |}
-    {| prov:wasDerivedFrom <table/publishers/1809> |}
-    {| sh:sourceRule rule:publisher |} .
+    {| prov:wasDerivedFrom <table/publishers/1822> |}
+    {| sh:sourceRule rule:publisher |} ;
+  ab:agentPerName "true"^^xsd:boolean
+    {| prov:wasDerivedFrom <table/publishers/1822> |}
+    {| sh:sourceRule rule:publisher-per-name |} .

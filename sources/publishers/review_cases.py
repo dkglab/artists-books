@@ -63,7 +63,7 @@ SELECT ?pub ?place ?agent ?date WHERE {
   OPTIONAL { ?pub bflc:simpleDate ?date }
 }
 """
-PUB = re.compile(r"/work/([^/]+)/publication(?:/(\d+))?$")
+PUB = re.compile(r"/work/([^/]+)/(publication|distribution)(?:/(\d+))?$")
 
 
 def read(path):
@@ -110,9 +110,9 @@ def main():
     for r in csv.DictReader(io.StringIO(out)):
         m = PUB.search(r["pub"])
         if m:
-            k = (m.group(1), m.group(2) or "1")
+            k = (m.group(1), ("d" if m.group(2) == "distribution" else "") + (m.group(3) or "1"))
             imprint[k] = ": ".join(x for x in (r["place"], r["agent"]) if x)
-            if r["date"]:
+            if r["date"] and m.group(2) == "publication":
                 pub_date[m.group(1)] = r["date"]
 
     def work(c):

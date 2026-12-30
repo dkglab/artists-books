@@ -135,9 +135,9 @@
   xyz:basis "minted" ;
   xyz:canonicalKey "29KG6MMT" ;
   xyz:cluster "nfs" ;
-  xyz:group "2" ;
+  xyz:group "d1" ;
   xyz:label "NFS Press" ;
-  xyz:name "Distributed by NFS Press" ;
+  xyz:name "NFS Press" ;
   xyz:perName "y" ;
   xyz:position "1" ;
   xyz:source "book" ;
@@ -156,7 +156,7 @@
   prov:wasDerivedFrom <file/sources/publishers/publishers.csv> ;
   t:position 109 .
 
-<table/publishers/626>
+<table/publishers/629>
   xyz:agentKey "hj-mayer-eaton-house-publishers" ;
   xyz:agentUri "https://dkglab.github.io/ns/artists-books/publisher/hj-mayer-eaton-house-publishers" ;
   xyz:basis "minted" ;
@@ -169,9 +169,9 @@
   xyz:source "book" ;
   a t:Publisher ;
   prov:wasDerivedFrom <file/sources/publishers/publishers.csv> ;
-  t:position 626 .
+  t:position 629 .
 
-<table/publishers/627>
+<table/publishers/630>
   xyz:agentKey "no95003755" ;
   xyz:agentUri "http://viaf.org/viaf/147832564" ;
   xyz:basis "creator" ;
@@ -185,36 +185,38 @@
   xyz:wikidata "Q141279136" ;
   a t:Publisher ;
   prov:wasDerivedFrom <file/sources/publishers/publishers.csv> ;
-  t:position 627 .
+  t:position 630 .
 
-<table/publishers/1808>
+<table/publishers/1822>
   xyz:agentKey "n83192881" ;
   xyz:agentUri "http://viaf.org/viaf/147691095" ;
   xyz:basis "creator" ;
   xyz:canonicalKey "ALZLVYLR" ;
-  xyz:cluster "visualstudiesworkshop" ;
+  xyz:cluster "bookbus" ;
   xyz:group "1" ;
   xyz:label "Visual Studies Workshop" ;
   xyz:name "Visual Studies Workshop Press" ;
+  xyz:perName "y" ;
   xyz:position "1" ;
   xyz:source "book" ;
   xyz:wikidata "Q18159081" ;
   a t:Publisher ;
   prov:wasDerivedFrom <file/sources/publishers/publishers.csv> ;
-  t:position 1808 .
+  t:position 1822 .
 
-<table/publishers/1809>
+<table/publishers/1823>
   xyz:agentKey "n83192881" ;
   xyz:agentUri "http://viaf.org/viaf/147691095" ;
   xyz:basis "creator" ;
   xyz:canonicalKey "ALZLVYLR" ;
-  xyz:cluster "visualstudiesworkshop" ;
-  xyz:group "1" ;
+  xyz:cluster "bookbus" ;
+  xyz:group "d1" ;
   xyz:label "Visual Studies Workshop" ;
-  xyz:name "Distributed by the Book Bus, Visual Studies Workshop" ;
-  xyz:position "2" ;
+  xyz:name "the Book Bus, Visual Studies Workshop" ;
+  xyz:perName "y" ;
+  xyz:position "1" ;
   xyz:source "book" ;
   xyz:wikidata "Q18159081" ;
   a t:Publisher ;
   prov:wasDerivedFrom <file/sources/publishers/publishers.csv> ;
-  t:position 1809 .
+  t:position 1823 .

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Mine every publisher credit from graph/publications.ttl (issue #197, step 1).
+"""Mine every publisher and distributor credit from graph/publications.ttl (issue #197, step 1).
 
 The publisher names are read back from the publication graph rather than from
 the MARC, so they are exactly the strings rules/publications.ttl gives, after
@@ -16,7 +16,8 @@ Writes sources/publishers/occurrences.csv, one row per publisher credit:
                 as rules/publications.ttl does), else reference
   canonicalKey  the work's key
   group         the publication group (#196): 1 for .../publication, n for
-                .../publication/n
+                .../publication/n. A distributor's (#199) is d1 for
+                .../distribution, dn for .../distribution/n
   position      the name's place in its simpleAgent literal, from 1
   name          the name, as the graph has it less the space around a ";"
 
@@ -49,7 +50,7 @@ PREFIX bf: <http://id.loc.gov/ontologies/bibframe/>
 PREFIX bflc: <http://id.loc.gov/ontologies/bflc/>
 SELECT ?pub ?agent WHERE { ?work bf:provisionActivity ?pub . ?pub bflc:simpleAgent ?agent }
 """
-PUB = re.compile(r"/work/([^/]+)/publication(?:/(\d+))?$")
+PUB = re.compile(r"/work/([^/]+)/(publication|distribution)(?:/(\d+))?$")
 WD = "http://www.wikidata.org/entity/"
 MINTED = "https://dkglab.github.io/ns/artists-books/publisher/"
 FIELDS = ["source", "canonicalKey", "group", "position", "name"]
@@ -65,13 +66,15 @@ def mine():
         m = PUB.search(r["pub"])
         if not m:
             sys.exit(f"unexpected publication URI {r['pub']}")
-        key, group = m.group(1), m.group(2) or "1"
+        key = m.group(1)
+        group = ("d" if m.group(2) == "distribution" else "") + (m.group(3) or "1")
         names = [n.strip() for n in r["agent"].split(";")]
         for i, name in enumerate((n for n in names if n), 1):
             rows.append({"source": "book" if key in books else "reference",
                          "canonicalKey": key, "group": group,
                          "position": str(i), "name": name})
-    rows.sort(key=lambda r: (r["source"], r["canonicalKey"], int(r["group"]), int(r["position"])))
+    rows.sort(key=lambda r: (r["source"], r["canonicalKey"], r["group"].startswith("d"),
+                             int(r["group"].lstrip("d")), int(r["position"])))
     return rows
 
 

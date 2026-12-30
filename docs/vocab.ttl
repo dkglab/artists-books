@@ -55,8 +55,8 @@ ab:agentKey a rdf:Property ;
 
 ab:agentPerName a rdf:Property ;
     rdfs:label "agent per name" ;
-    rdfs:comment "True of a bf:Publication whose bflc:simpleAgent names (the literal split on \";\") each resolved to one bf:agent of its own, no two to the same agent. The graph does not pair a name with its agent, so only such a publication's agents may be shown in place of its catalogued names. Absent otherwise. Emitted by rules/publishers.ttl from sources/publishers/publishers.csv." ;
-    rdfs:domain bf:Publication ;
+    rdfs:comment "True of a bf:Publication or bf:Distribution whose bflc:simpleAgent names (the literal split on \";\") each resolved to one bf:agent of its own, no two to the same agent. The graph does not pair a name with its agent, so only then may its agents be shown in place of its catalogued names. Absent otherwise. Emitted by rules/publishers.ttl from sources/publishers/publishers.csv." ;
+    rdfs:domain bf:ProvisionActivity ;
     rdfs:range xsd:boolean .
 
 ab:sortKey a rdf:Property ;
@@ -272,7 +272,7 @@ t:DateDecision a rdfs:Class ;
 
 t:Publisher a rdfs:Class ;
     rdfs:label "Publisher row" ;
-    rdfs:comment "A row of sources/publishers/publishers.csv, which says which agent a publisher named in a publication's bflc:simpleAgent is. The row, not the publisher, which is a bf:Agent." .
+    rdfs:comment "A row of sources/publishers/publishers.csv, which says which agent a publisher or distributor named in a bflc:simpleAgent is. The row, not the publisher, which is a bf:Agent." .
 
 t:position a rdf:Property ;
     rdfs:label "position" ;

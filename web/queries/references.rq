@@ -185,6 +185,7 @@ WHERE {
             # being group 1), which Jena's GROUP_CONCAT preserves.
             SELECT ?reference ?d ?pl ?pb ?pub ?part ?partToken WHERE {
               ?reference bf:provisionActivity ?pub .
+              ?pub a bf:Publication .   # not a bf:Distribution (#199)
               OPTIONAL { ?pub bflc:simpleDate  ?d . }
               OPTIONAL { ?pub bflc:simplePlace ?pl . }
               OPTIONAL { ?pub bflc:simpleAgent ?pb . }

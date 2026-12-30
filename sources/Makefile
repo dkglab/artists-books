@@ -395,7 +395,7 @@ creators/agents.csv creators/authority.csv creators/review.csv &: creators/build
 # literals, in the creator authority's mine -> reconcile -> decide -> build
 # shape (see publishers/README.md):
 #
-#   1. publishers/occurrences.csv -- every publisher credit, read back from
+#   1. publishers/occurrences.csv -- every publisher and distributor credit, read back from
 #      ../graph/publications.ttl (so the names are exactly what
 #      rules/publications.ttl gives). Build the graph first, with a top-level `make
 #      graph/publications.ttl`.

@@ -1,8 +1,6 @@
 action,a,b,note
 merge,name:visualstudiesworshop,name:visualstudiesworkshop,typo
 move,field:book:LR83XJ7L:1:1,name:visualstudiesworkshop,"The Loft Press at Visual Studies Workshop: the issue (#197) counts it among VSW's forms"
-move,field:book:ALZLVYLR:1:2,name:visualstudiesworkshop,"Distributed by the Book Bus, Visual Studies Workshop: the Book Bus was VSW's distribution arm"
-move,field:book:W4JPSXBU:1:2,name:visualstudiesworkshop,Printed at the Visual Studies Workshop : Distributed by the Book Bus
 move,field:book:65Z6PHNR:1:1,name:islandcinemaresources name:visualstudiesworkshop,two co-publishers in one $b
 label,name:islandcinemaresources,Island Cinema Resources,
 move,field:book:6LFE7IHP:1:1,name:granary name:visualstudiesworkshop,"Granary Books, in association with Visual Studies Workshop"
@@ -35,3 +33,27 @@ wikidata,name:vleeshal,Q597597,"De Vleeshal, Middelburg"
 merge,name:deappel,name:appel,De Appel
 merge,name:appelfoundation,name:appel,De Appel
 merge,name:foundationdeappel,name:appel,De Appel
+merge,name:bookbusvisualstudiesworkshop,name:visualstudiesworkshop,"the Book Bus, Visual Studies Workshop: the Book Bus was VSW's distribution arm"
+merge,name:bookbus,name:visualstudiesworkshop,the Book Bus was VSW's distribution arm
+merge,name:dadistributedart,name:distributedart,D.A.P. is Distributed Art Publishers
+merge,name:da,name:distributedart,D.A.P. is Distributed Art Publishers
+merge,name:dadistributedarts,name:distributedart,D.A.P. is Distributed Art Publishers
+merge,name:artbookda,name:distributedart,D.A.P. is Distributed Art Publishers
+merge,name:daartbookcom,name:distributedart,D.A.P. is Distributed Art Publishers
+merge,name:spdsmalldistribution,name:smalldistribution,SPD is Small Press Distribution
+merge,name:lightimpressions,name:lightimpressionscorporation,Light Impressions Corp.
+merge,name:harrynabrams,name:hnabrams,Harry N. Abrams
+label,name:hnabrams,Harry N. Abrams,
+label,name:jaaprietmannewyork,Jaap Rietman,
+label,name:cornerhouse,Cornerhouse Publications,
+label,name:99centsymbolplusgallery,99¢ Plus Gallery,
+label,name:bostonbookartboston,Boston Book and Art,
+move,field:book:96Z3DBYG:1:1,name:portlandinstituteforcontemporaryart,a second place run into the name
+label,name:portlandinstituteforcontemporaryart,Portland Institute for Contemporary Art,
+move,field:book:SP4I44QF:d1:1,name:artistspressbern,"Artists Press, Bern: the match key alone is too generic"
+move,field:book:Y25UG725:d1:1,name:artistspressbern,"Artists Press, Bern: the match key alone is too generic"
+label,name:artistspressbern,Artists Press,
+label,name:smalldistribution,Small Press Distribution,
+wikidata,name:postscriptum,,Q12160258 is a theatre in Kharkiv
+wikidata,name:artistspressbern,,Q141278788 says nothing but the name
+wikidata,name:hnabrams,Q4669411,"Harry N. Abrams, now Abrams Books"

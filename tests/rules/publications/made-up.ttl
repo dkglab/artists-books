@@ -25,8 +25,8 @@
 <table/artists-books/900002> a t:ArtistsBook ; xyz:canonicalKey "MADEUP02" ; xyz:date "1990" ; xyz:publisher "Nobody" .
 
 # Places and publishers: a second publication that only says it is unknown, a third, and a
-# place with no publisher after it, which stays with the third. A distributor's 264 is not
-# read. The 008 gives a decade, but the second $c a year.
+# place with no publisher after it, which stays with the third. A distributor's 264 is
+# not a publication, but a distribution, with its own date. The 008 gives a decade, but the second $c a year.
 <work/MADEUP03> ab:itemKey "MADEUP03" .
 <table/artists-books/900003> a t:ArtistsBook ; xyz:canonicalKey "MADEUP03" ; xyz:date "1991" ; xyz:publisher "Zotero Press" .
 <marc/book/MADEUP03> m:track "book" ; m:key "MADEUP03" ;
@@ -152,7 +152,7 @@
 
 # ---- Which $a goes with which $b?
 #
-# A distributor's 264 after the publisher's. The 008 has two letters for France.
+# A distributor's 264 after the publisher's: one publication, and one distribution. The 008 has two letters for France.
 <work/MADEUP20> ab:itemKey "MADEUP20" .
 <marc/book/MADEUP20> m:track "book" ; m:key "MADEUP20" ; m:field <marc/book/MADEUP20/1>, <marc/book/MADEUP20/2>, <marc/book/MADEUP20/3> .
 <marc/book/MADEUP20/1> m:tag "008" ; m:position 1 ; m:value "850101s1990    fr            000 0 eng d" .
@@ -193,3 +193,167 @@
 <table/artists-books/900023> a t:ArtistsBook ; xyz:canonicalKey "MADEUP23" ; xyz:publisher "Place of publication not identified : C Press" ; xyz:place "Place of publication not identified ; Luxembourg [Luxembourg] ; Köln [u.a.]" ; xyz:date "1981-1982" .
 <work/MADEUP24> ab:itemKey "MADEUP24" .
 <table/artists-books/900024> a t:ArtistsBook ; xyz:canonicalKey "MADEUP24" ; xyz:publisher "No publisher." ; xyz:place "S.l.," ; xyz:date "0000-00-00 [n.d.]" .
+
+# ---- Who only distributed it (#199)?
+#
+# A distributor between two publishers: publications 1 and 2, with no gap. The distributor's
+# two places go with it.
+<work/MADEUP25> ab:itemKey "MADEUP25" .
+<marc/book/MADEUP25> m:track "book" ; m:key "MADEUP25" ; m:field <marc/book/MADEUP25/1> .
+<marc/book/MADEUP25/1> m:tag "260" ; m:ind1 " " ; m:ind2 " " ; m:position 1 ; m:subfield <marc/book/MADEUP25/1/1>, <marc/book/MADEUP25/1/2>, <marc/book/MADEUP25/1/3>, <marc/book/MADEUP25/1/4>, <marc/book/MADEUP25/1/5>, <marc/book/MADEUP25/1/6>, <marc/book/MADEUP25/1/7> .
+<marc/book/MADEUP25/1/1> m:code "a" ; m:position 1 ; m:value "London :" .
+<marc/book/MADEUP25/1/2> m:code "b" ; m:position 2 ; m:value "One ;" .
+<marc/book/MADEUP25/1/3> m:code "a" ; m:position 3 ; m:value "Paris ;" .
+<marc/book/MADEUP25/1/4> m:code "a" ; m:position 4 ; m:value "Lyon :" .
+<marc/book/MADEUP25/1/5> m:code "b" ; m:position 5 ; m:value "Exclusively distributed by Two ;" .
+<marc/book/MADEUP25/1/6> m:code "a" ; m:position 6 ; m:value "Rome :" .
+<marc/book/MADEUP25/1/7> m:code "b" ; m:position 7 ; m:value "Three, 1990." .
+
+# The distributor first, and then a publisher in another field.
+<work/MADEUP26> ab:itemKey "MADEUP26" .
+<marc/book/MADEUP26> m:track "book" ; m:key "MADEUP26" ; m:field <marc/book/MADEUP26/1>, <marc/book/MADEUP26/2> .
+<marc/book/MADEUP26/1> m:tag "260" ; m:ind1 " " ; m:ind2 " " ; m:position 1 ; m:subfield <marc/book/MADEUP26/1/1>, <marc/book/MADEUP26/1/2> .
+<marc/book/MADEUP26/1/1> m:code "a" ; m:position 1 ; m:value "London :" .
+<marc/book/MADEUP26/1/2> m:code "b" ; m:position 2 ; m:value "U.S. distributor: One" .
+<marc/book/MADEUP26/2> m:tag "260" ; m:ind1 " " ; m:ind2 " " ; m:position 2 ; m:subfield <marc/book/MADEUP26/2/1>, <marc/book/MADEUP26/2/2>, <marc/book/MADEUP26/2/3> .
+<marc/book/MADEUP26/2/1> m:code "a" ; m:position 1 ; m:value "Paris :" .
+<marc/book/MADEUP26/2/2> m:code "b" ; m:position 2 ; m:value "Two" .
+<marc/book/MADEUP26/2/3> m:code "c" ; m:position 3 ; m:value "1990" .
+
+# A 264 that names nobody, or has no $b, is no distribution, and doesn't count. The first
+# year in the $c is the date. A maker's 264 that says "distributed by" is not read.
+<work/MADEUP27> ab:itemKey "MADEUP27" .
+<marc/book/MADEUP27> m:track "book" ; m:key "MADEUP27" ; m:field <marc/book/MADEUP27/1>, <marc/book/MADEUP27/2>, <marc/book/MADEUP27/3>, <marc/book/MADEUP27/4>, <marc/book/MADEUP27/5> .
+<marc/book/MADEUP27/1> m:tag "264" ; m:ind1 " " ; m:ind2 "2" ; m:position 1 ; m:subfield <marc/book/MADEUP27/1/1>, <marc/book/MADEUP27/1/2>, <marc/book/MADEUP27/1/3> .
+<marc/book/MADEUP27/1/1> m:code "a" ; m:position 1 ; m:value "London :" .
+<marc/book/MADEUP27/1/2> m:code "b" ; m:position 2 ; m:value "[distributor not identified]," .
+<marc/book/MADEUP27/1/3> m:code "c" ; m:position 3 ; m:value "1980." .
+<marc/book/MADEUP27/2> m:tag "264" ; m:ind1 " " ; m:ind2 "2" ; m:position 2 ; m:subfield <marc/book/MADEUP27/2/1> .
+<marc/book/MADEUP27/2/1> m:code "c" ; m:position 1 ; m:value "1981." .
+<marc/book/MADEUP27/3> m:tag "264" ; m:ind1 " " ; m:ind2 "3" ; m:position 3 ; m:subfield <marc/book/MADEUP27/3/1> .
+<marc/book/MADEUP27/3/1> m:code "b" ; m:position 1 ; m:value "Distributed by Nobody" .
+<marc/book/MADEUP27/4> m:tag "264" ; m:ind1 " " ; m:ind2 "2" ; m:position 4 ; m:subfield <marc/book/MADEUP27/4/1>, <marc/book/MADEUP27/4/2>, <marc/book/MADEUP27/4/3>, <marc/book/MADEUP27/4/4>, <marc/book/MADEUP27/4/5> .
+<marc/book/MADEUP27/4/1> m:code "a" ; m:position 1 ; m:value "Paris :" .
+<marc/book/MADEUP27/4/2> m:code "b" ; m:position 2 ; m:value "Two" .
+<marc/book/MADEUP27/4/3> m:code "c" ; m:position 3 ; m:value "[date unknown]," .
+<marc/book/MADEUP27/4/4> m:code "c" ; m:position 4 ; m:value "1982-1983," .
+<marc/book/MADEUP27/4/5> m:code "c" ; m:position 5 ; m:value "1984." .
+<marc/book/MADEUP27/5> m:tag "264" ; m:ind1 " " ; m:ind2 "1" ; m:position 5 ; m:subfield <marc/book/MADEUP27/5/1> .
+<marc/book/MADEUP27/5/1> m:code "b" ; m:position 1 ; m:value "Three" .
+
+# Names that only look like a distributor's.
+<work/MADEUP28> ab:itemKey "MADEUP28" .
+<marc/book/MADEUP28> m:track "book" ; m:key "MADEUP28" ; m:field <marc/book/MADEUP28/1> .
+<marc/book/MADEUP28/1> m:tag "260" ; m:ind1 " " ; m:ind2 " " ; m:position 1 ; m:subfield <marc/book/MADEUP28/1/1>, <marc/book/MADEUP28/1/2>, <marc/book/MADEUP28/1/3>, <marc/book/MADEUP28/1/4> .
+<marc/book/MADEUP28/1/1> m:code "a" ; m:position 1 ; m:value "London :" .
+<marc/book/MADEUP28/1/2> m:code "b" ; m:position 2 ; m:value "VOID Distributors :" .
+<marc/book/MADEUP28/1/3> m:code "b" ; m:position 3 ; m:value "Distributed Art Publishers :" .
+<marc/book/MADEUP28/1/4> m:code "b" ; m:position 4 ; m:value "Art Diffusion" .
+
+# The record's distributor is all that Zotero has: it is not the publisher, and its place is
+# not the publisher's.
+<work/MADEUP29> ab:itemKey "MADEUP29" .
+<table/artists-books/900029> a t:ArtistsBook ; xyz:canonicalKey "MADEUP29" ; xyz:publisher "one press" ; xyz:place "London" ; xyz:date "1990" .
+<marc/book/MADEUP29> m:track "book" ; m:key "MADEUP29" ; m:field <marc/book/MADEUP29/1> .
+<marc/book/MADEUP29/1> m:tag "264" ; m:ind1 " " ; m:ind2 "2" ; m:position 1 ; m:subfield <marc/book/MADEUP29/1/1>, <marc/book/MADEUP29/1/2>, <marc/book/MADEUP29/1/3> .
+<marc/book/MADEUP29/1/1> m:code "a" ; m:position 1 ; m:value "London :" .
+<marc/book/MADEUP29/1/2> m:code "b" ; m:position 2 ; m:value "Distributed by One Press" .
+<marc/book/MADEUP29/1/3> m:code "c" ; m:position 3 ; m:value "1990" .
+
+# But here Zotero has a publisher and a place of its own. Its distributor is not read, because
+# the record has one.
+<work/MADEUP30> ab:itemKey "MADEUP30" .
+<table/artists-books/900030> a t:ArtistsBook ; xyz:canonicalKey "MADEUP30" ; xyz:publisher "Two : distributed by Someone" ; xyz:place "Paris" ; xyz:date "1990" .
+<marc/book/MADEUP30> m:track "book" ; m:key "MADEUP30" ; m:field <marc/book/MADEUP30/1> .
+<marc/book/MADEUP30/1> m:tag "264" ; m:ind1 " " ; m:ind2 "2" ; m:position 1 ; m:subfield <marc/book/MADEUP30/1/1>, <marc/book/MADEUP30/1/2>, <marc/book/MADEUP30/1/3> .
+<marc/book/MADEUP30/1/1> m:code "a" ; m:position 1 ; m:value "London :" .
+<marc/book/MADEUP30/1/2> m:code "b" ; m:position 2 ; m:value "One Press" .
+<marc/book/MADEUP30/1/3> m:code "c" ; m:position 3 ; m:value "1990" .
+
+# The record is for another edition, so its distributor is not this one's.
+<work/MADEUP31> ab:itemKey "MADEUP31" .
+<table/artists-books/900031> a t:ArtistsBook ; xyz:canonicalKey "MADEUP31" ; xyz:publisher "Two" ; xyz:date "1950" .
+<marc/book/MADEUP31> m:track "book" ; m:key "MADEUP31" ; m:field <marc/book/MADEUP31/1>, <marc/book/MADEUP31/2> .
+<marc/book/MADEUP31/1> m:tag "264" ; m:ind1 " " ; m:ind2 "1" ; m:position 1 ; m:subfield <marc/book/MADEUP31/1/1>, <marc/book/MADEUP31/1/2> .
+<marc/book/MADEUP31/1/1> m:code "b" ; m:position 1 ; m:value "One" .
+<marc/book/MADEUP31/1/2> m:code "c" ; m:position 2 ; m:value "1990" .
+<marc/book/MADEUP31/2> m:tag "264" ; m:ind1 " " ; m:ind2 "2" ; m:position 2 ; m:subfield <marc/book/MADEUP31/2/1>, <marc/book/MADEUP31/2/2> .
+<marc/book/MADEUP31/2/1> m:code "b" ; m:position 1 ; m:value "Distributed by Three" .
+<marc/book/MADEUP31/2/2> m:code "c" ; m:position 2 ; m:value "1990" .
+
+# The record has a publisher, so Zotero's distributor is not read.
+<work/MADEUP32> ab:itemKey "MADEUP32" .
+<table/artists-books/900032> a t:ArtistsBook ; xyz:canonicalKey "MADEUP32" ; xyz:publisher "Two ; distributed by Someone" ; xyz:date "1990" .
+<marc/book/MADEUP32> m:track "book" ; m:key "MADEUP32" ; m:field <marc/book/MADEUP32/1> .
+<marc/book/MADEUP32/1> m:tag "264" ; m:ind1 " " ; m:ind2 "1" ; m:position 1 ; m:subfield <marc/book/MADEUP32/1/1>, <marc/book/MADEUP32/1/2> .
+<marc/book/MADEUP32/1/1> m:code "b" ; m:position 1 ; m:value "One" .
+<marc/book/MADEUP32/1/2> m:code "c" ; m:position 2 ; m:value "1990" .
+
+# Zotero's distributor alone, and after a publisher in words that come last.
+<work/MADEUP33> ab:itemKey "MADEUP33" .
+<table/artists-books/900033> a t:ArtistsBook ; xyz:canonicalKey "MADEUP33" ; xyz:publisher "Distributed in Europe by A Shop, 1990" .
+
+<work/MADEUP34> ab:itemKey "MADEUP34" .
+<table/artists-books/900034> a t:ArtistsBook ; xyz:canonicalKey "MADEUP34" ; xyz:publisher "A Press ; B Press ; C Shop [distributor]" .
+
+# The distributor first in the same field: only one publication.
+<work/MADEUP35> ab:itemKey "MADEUP35" .
+<marc/book/MADEUP35> m:track "book" ; m:key "MADEUP35" ; m:field <marc/book/MADEUP35/1> .
+<marc/book/MADEUP35/1> m:tag "260" ; m:ind1 " " ; m:ind2 " " ; m:position 1 ; m:subfield <marc/book/MADEUP35/1/1>, <marc/book/MADEUP35/1/2>, <marc/book/MADEUP35/1/3>, <marc/book/MADEUP35/1/4>, <marc/book/MADEUP35/1/5>, <marc/book/MADEUP35/1/6> .
+<marc/book/MADEUP35/1/1> m:code "a" ; m:position 1 ; m:value "London :" .
+<marc/book/MADEUP35/1/2> m:code "b" ; m:position 2 ; m:value "Commercial distribution, One ;" .
+<marc/book/MADEUP35/1/3> m:code "a" ; m:position 3 ; m:value "Paris :" .
+<marc/book/MADEUP35/1/4> m:code "b" ; m:position 4 ; m:value "Two :" .
+<marc/book/MADEUP35/1/5> m:code "b" ; m:position 5 ; m:value "distribution by Three," .
+<marc/book/MADEUP35/1/6> m:code "c" ; m:position 6 ; m:value "1990" .
+
+# A decade in the 008 is the publication's. A 245 is not read, whatever it says. A $b that
+# only says "distributor" names nobody.
+<work/MADEUP36> ab:itemKey "MADEUP36" .
+<marc/book/MADEUP36> m:track "book" ; m:key "MADEUP36" ; m:field <marc/book/MADEUP36/9>, <marc/book/MADEUP36/1>, <marc/book/MADEUP36/2>, <marc/book/MADEUP36/3> .
+<marc/book/MADEUP36/1> m:tag "245" ; m:ind1 " " ; m:ind2 "1" ; m:position 1 ; m:subfield <marc/book/MADEUP36/1/1>, <marc/book/MADEUP36/1/2> .
+<marc/book/MADEUP36/1/1> m:code "a" ; m:position 1 ; m:value "A title :" .
+<marc/book/MADEUP36/1/2> m:code "b" ; m:position 2 ; m:value "distributed by hand" .
+<marc/book/MADEUP36/2> m:tag "264" ; m:ind1 " " ; m:ind2 "2" ; m:position 2 ; m:subfield <marc/book/MADEUP36/2/1> .
+<marc/book/MADEUP36/2/1> m:code "b" ; m:position 1 ; m:value "One" .
+<marc/book/MADEUP36/3> m:tag "264" ; m:ind1 " " ; m:ind2 "2" ; m:position 3 ; m:subfield <marc/book/MADEUP36/3/1> .
+<marc/book/MADEUP36/3/1> m:code "b" ; m:position 1 ; m:value "[distributor]" .
+<marc/book/MADEUP36/9> m:tag "008" ; m:position 9 ; m:value "850101s199u    xx            000 0 eng d" .
+
+# Zotero's place is not the place of a distributor that has none.
+<work/MADEUP37> ab:itemKey "MADEUP37" .
+<table/artists-books/900037> a t:ArtistsBook ; xyz:canonicalKey "MADEUP37" ; xyz:place "Paris" .
+<marc/book/MADEUP37> m:track "book" ; m:key "MADEUP37" ; m:field <marc/book/MADEUP37/1> .
+<marc/book/MADEUP37/1> m:tag "264" ; m:ind1 " " ; m:ind2 "2" ; m:position 1 ; m:subfield <marc/book/MADEUP37/1/1> .
+<marc/book/MADEUP37/1/1> m:code "b" ; m:position 1 ; m:value "One" .
+
+# A work with two publications gets no distributor from Zotero either.
+<work/MADEUP38> ab:itemKey "MADEUP38" .
+<table/artists-books/900038> a t:ArtistsBook ; xyz:canonicalKey "MADEUP38" ; xyz:publisher "Two ; distributed by Someone" .
+<marc/book/MADEUP38> m:track "book" ; m:key "MADEUP38" ; m:field <marc/book/MADEUP38/1> .
+<marc/book/MADEUP38/1> m:tag "264" ; m:ind1 " " ; m:ind2 "1" ; m:position 1 ; m:subfield <marc/book/MADEUP38/1/1>, <marc/book/MADEUP38/1/2>, <marc/book/MADEUP38/1/3>, <marc/book/MADEUP38/1/4> .
+<marc/book/MADEUP38/1/1> m:code "a" ; m:position 1 ; m:value "London :" .
+<marc/book/MADEUP38/1/2> m:code "b" ; m:position 2 ; m:value "One ;" .
+<marc/book/MADEUP38/1/3> m:code "a" ; m:position 3 ; m:value "Rome :" .
+<marc/book/MADEUP38/1/4> m:code "b" ; m:position 4 ; m:value "[s.n.]" .
+
+# A work in both lists. Only the book's distributors are read.
+<work/MADEUP39> ab:itemKey "MADEUP39" .
+<table/artists-books/900039> a t:ArtistsBook ; xyz:canonicalKey "MADEUP39" ; xyz:publisher "One" .
+<marc/book/MADEUP39> m:track "book" ; m:key "MADEUP39" ; m:field <marc/book/MADEUP39/1> .
+<marc/book/MADEUP39/1> m:tag "264" ; m:ind1 " " ; m:ind2 "1" ; m:position 1 ; m:subfield <marc/book/MADEUP39/1/1> .
+<marc/book/MADEUP39/1/1> m:code "b" ; m:position 1 ; m:value "One" .
+<marc/reference/MADEUP39> m:track "reference" ; m:key "MADEUP39" ; m:field <marc/reference/MADEUP39/1> .
+<marc/reference/MADEUP39/1> m:tag "264" ; m:ind1 " " ; m:ind2 "2" ; m:position 1 ; m:subfield <marc/reference/MADEUP39/1/1> .
+<marc/reference/MADEUP39/1/1> m:code "b" ; m:position 1 ; m:value "Two" .
+<work/MADEUP40> ab:itemKey "MADEUP40" .
+<table/artists-books/900040> a t:ArtistsBook ; xyz:canonicalKey "MADEUP40" ; xyz:publisher "One" .
+<table/reference-works/900040> a t:ReferenceWork ; xyz:canonicalKey "MADEUP40" ; xyz:publisher "Distributed by Two" .
+
+# The distributor first, and a publisher with no place of its own.
+<work/MADEUP41> ab:itemKey "MADEUP41" .
+<marc/book/MADEUP41> m:track "book" ; m:key "MADEUP41" ; m:field <marc/book/MADEUP41/1> .
+<marc/book/MADEUP41/1> m:tag "260" ; m:ind1 " " ; m:ind2 " " ; m:position 1 ; m:subfield <marc/book/MADEUP41/1/1>, <marc/book/MADEUP41/1/2>, <marc/book/MADEUP41/1/3> .
+<marc/book/MADEUP41/1/1> m:code "a" ; m:position 1 ; m:value "London :" .
+<marc/book/MADEUP41/1/2> m:code "b" ; m:position 2 ; m:value "Distributed by One :" .
+<marc/book/MADEUP41/1/3> m:code "b" ; m:position 3 ; m:value "Two" .
