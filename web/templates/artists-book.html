@@ -92,7 +92,9 @@
 
   {{ with .extent }}
   <dt>Extent</dt>
+  {{- range (split . "\n") }}
   <dd>{{ . }}</dd>
+  {{- end }}
   {{ end }}
 
   {{ with .illustrativeContent }}
@@ -110,9 +112,11 @@
   <dd>{{ . }}</dd>
   {{ end }}
 
-  {{ with .summary }}
+  {{ with .summaries }}
   <dt>Summary</dt>
+  {{- range (split . "\t") }}
   <dd>{{ . }}</dd>
+  {{- end }}
   {{ end }}
 
   {{ with .variantTitles }}

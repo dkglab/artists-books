@@ -13,6 +13,8 @@ small example.
 - `identifiers.ttl` gives a work its OCLC number, WorldCat page and ISBN.
 - `languages.ttl` gives a work its languages, and a book its original languages and
   language notes.
+- `descriptions.ttl` gives a book its extent, illustrations, dimensions, edition and
+  summary, and links to images of it on other sites.
 
 - `prefixes.ttl` has the prefixes that every rule can use, and names the version
   of the SHACL draft that the rules follow.

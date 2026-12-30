@@ -57,8 +57,9 @@ graph/%.ttl: queries/%.rq | tools/sparql-anything/sparql-anything.jar
 	# -Dlog4j2.statusLoggerLevel=OFF: SPARQL-Anything's Log4j StatusLogger can
 	# print onto stdout (first seen with the per-record MARC read, #81), which
 	# would corrupt the Turtle. Silence it so only the RDF reaches $@.
-	# -Xmx3g: artists-books.rq runs out of memory in 2 GB, which is the JVM's
-	# default heap (a quarter of RAM) on an 8 GB machine.
+	# -Xmx3g: the JVM's default heap is a quarter of RAM, which is 2 GB on an 8 GB
+	# machine. publications.rq, which reads every MARC record, still runs in that, but
+	# artists-books.rq ran out when it read most of each record.
 	java -Xmx3g -Dlog4j2.statusLoggerLevel=OFF -jar tools/sparql-anything/sparql-anything.jar -q $< > $@
 
 # ---- The staged build (PLAN.md) --------------------------------------------
@@ -187,10 +188,8 @@ why-credited: graph/.rules-run | tools/jena/bin/riot
 # ---- The construct queries -------------------------------------------------
 
 # The construct query reads these source files (its x-sparql-anything SERVICEs);
-# rebuild the graph when any of them changes. The MARC is a per-record directory
-# (#81), one <key>.xml per record, read via nested Folder -> XML triplifiers; it
-# is listed file by file (not as the directory), so editing a single record's
-# contents -- which leaves the directory's own mtime alone -- still rebuilds.
+# rebuild the graph when any of them changes. Of the MARC it needs only the directory,
+# because it reads the names of the files and not what is in them.
 #
 # artists-books.ttl also reads the construction occurrences + decisions CSVs to
 # attach ab:constructedUsing (#86), and the subjects occurrences + decisions CSVs
@@ -202,12 +201,12 @@ why-credited: graph/.rules-run | tools/jena/bin/riot
 # sources/subject-terms.ttl and sources/image-view-types.ttl, which Fuseki loads
 # separately. A book's titles are rules/titles.ttl, who is credited on it is
 # rules/contributions.ttl, the works it is related to are rules/related-works.ttl, its
-# identifiers rules/identifiers.ttl, and its languages rules/languages.ttl.
-# display-titles.csv is read only to see whether a book has a title.
+# identifiers rules/identifiers.ttl, its languages rules/languages.ttl, and the rest of
+# its MARC record rules/descriptions.ttl. display-titles.csv and the names of the MARC
+# files are read only to see whether a book has a title.
 graph/artists-books.ttl: \
 sources/artists-books.csv \
 sources/marc/artists-books-marc \
-$(wildcard sources/marc/artists-books-marc/*.xml) \
 sources/construction/occurrences.csv \
 sources/construction/decisions.csv \
 sources/subjects/occurrences.csv \
@@ -222,7 +221,11 @@ graph/reference-works.ttl: sources/reference-works.csv
 # canonical lists and both MARC directories, so the MARC 264/260 + 008 reading
 # and the Zotero fallback are written once.
 #
-# Each graph also lists its record directories themselves, not just the files
+# The MARC is a per-record directory (#81), one <key>.xml per record, read via nested
+# Folder -> XML triplifiers. It is listed file by file, so that editing one record, which
+# leaves the directory's own mtime alone, still rebuilds.
+#
+# A graph also lists its record directories themselves, not just the files
 # in them: deleting a record (`make -C sources marc-prune`, #261) leaves every
 # remaining file's mtime alone and only drops one from the wildcard, so without
 # the directory, whose mtime a deletion does change, the graph wouldn't rebuild

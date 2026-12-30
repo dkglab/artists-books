@@ -1,10 +1,13 @@
 # Query performance — avoiding blowup in the construct step
 
-Notes on keeping `queries/artists-books.rq` (and any future
-SPARQL-Anything query) fast. The construct step reads the source CSVs and the
-per-record MARC directory `sources/marc/artists-books-marc/` (#81) through
-SPARQL-Anything's Facade-X and emits the RDF graph; it is the one place in the
-pipeline where a careless pattern turns a 6-second build into a 5-minute one.
+Notes on keeping the SPARQL-Anything queries fast. Most were learned on
+`queries/artists-books.rq`, which has since handed its MARC over to the rules
+([`PLAN.md`](../PLAN.md)) and now reads only the names of the record files.
+`queries/publications.rq` and `queries/marc.rq` still read the records.
+
+These queries read the source CSVs and the per-record MARC directories (#81)
+through SPARQL-Anything's Facade-X. That is the one place in the pipeline where
+a careless pattern turns a 6-second build into a 5-minute one.
 
 ## The one rule that matters most: never traverse with a variable predicate
 
@@ -297,8 +300,9 @@ its files (`fxe:archive.matches` + `?folder fx:anySlot ?file` — the option kee
 its archive-era name but filters folder listings too) and an inner
 `SERVICE <x-sparql-anything:>` triplifies one file (`fxe:location ?file` +
 `fxe:media-type "application/xml"`). The join key is read from each record's
-`999 $a`, **not** the filename, so files could be named anything; `fx:anySlot`
-still governs the per-record traversal.
+`999 $a`, **not** the filename; `fx:anySlot` still governs the per-record
+traversal. (`artists-books.rq` only asks whether a book has a record, so it lists
+the folder and goes by the filename.)
 
 The records used to be committed as a zip and read with the Archive triplifier
 (`fx:from-archive`); switching to the folder gave byte-identical graphs and was
@@ -343,6 +347,6 @@ Three gotchas:
 4. Does a `SERVICE` take its `fxe:location` from a variable? It must be bound
    by an enclosing `SERVICE`, not by `VALUES` or `BIND`, or the read silently
    returns nothing.
-5. `time` the rebuild (`make graph/artists-books.ttl`). It should be seconds. If
-   it is not, run with `-e` and look for variable-predicate triples in the BGP,
-   and at the `BGP`-execution counts for an over-fed `OPTIONAL`.
+5. `time` the rebuild (`make graph/publications.ttl`). It should take about a
+   minute. If it takes longer, run with `-e` and look for variable-predicate triples
+   in the BGP, and at the `BGP`-execution counts for an over-fed `OPTIONAL`.

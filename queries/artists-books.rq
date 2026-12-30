@@ -2,12 +2,7 @@ PREFIX xyz: <http://sparql.xyz/facade-x/data/>
 PREFIX fx: <http://sparql.xyz/facade-x/ns/>
 PREFIX fxe: <http://sparql.xyz/facade-x/engine/>
 PREFIX ab: <https://dkglab.github.io/ns/artists-books/>
-PREFIX dcterms: <http://purl.org/dc/terms/>
-PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
-PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-PREFIX owl: <http://www.w3.org/2002/07/owl#>
 PREFIX bf: <http://id.loc.gov/ontologies/bibframe/>
-PREFIX marc: <http://www.loc.gov/MARC21/slim#>
 PREFIX schema: <https://schema.org/>
 PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 
@@ -15,26 +10,12 @@ CONSTRUCT {
   ?book a ab:ArtistsBook ;
     ab:itemKey ?canonical_key ;
     ab:heldBySloane ?held_flag ;
-    bf:extent ?bookExtent ;
-    bf:illustrativeContent ?illustrative_content ;
-    bf:dimensions ?dimensions ;
-    bf:editionStatement ?edition ;
-    bf:summary ?bookSummary ;
     ab:constructedUsing ?constructionConcept ;
     bf:genreForm ?genreFormConcept ;
     ab:hasSubject ?subjectConcept ;
     ab:sourceImage ?sourceImage ;
     ab:representativeImage ?thumbnail ;
-    ab:imagesAt ?imagesAt ;
     .
-
-  ?bookExtent a bf:Extent ;
-    rdfs:label ?extent ; # Extent
-    .
-
-  ?bookSummary
-    a bf:Summary ;
-    rdfs:label ?summary .
 
   ?sourceImage a ab:SourceImage ;
     schema:about ?book ;
@@ -86,194 +67,17 @@ WHERE {
     BIND(IF(BOUND(?held_raw), true, ?sentinel) AS ?held_flag)
   }
 
-  # Most of the rest comes from the full MARC records
-  # (sources/marc/artists-books-marc/). Since the canonical re-harvest (#84) each
-  # record's synthetic 999 $a carries the *canonical* key, so the MARC joins the
-  # book directly on ?canonical_key. A book with no MARC record simply gets no
-  # enrichment.
-  #
-  # Kept OPTIONAL so books without a MARC record still emit.
+  # Whether the book has a MARC record, for the FILTER below. What the records say is in
+  # the graphs that rules/ builds. Each file is named after its book's key, so listing the
+  # directory is enough, and saves reading them all.
   OPTIONAL {
-    # One row per 856 field, for the image links. A book's titles are
-    # rules/titles.ttl, who is credited on it is rules/contributions.ttl, the works
-    # it is related to are rules/related-works.ttl, its OCLC number, WorldCat page and
-    # ISBN are rules/identifiers.ttl, and its languages are rules/languages.ttl, not
-    # here.
-    #
-    # ?illustrative_content_x is a *grouping key*, not a SAMPLE: unlike extent /
-    # dimensions / edition — of which a book has exactly one — a record may
-    # legitimately carry several 300 $b values (multi-part items list one per
-    # volume or format), and all of them belong in the graph. Grouping on it
-    # yields one row per (field, illustrative content) pair; the extra rows
-    # re-assert identical triples, which collapse in RDF.
-    {
-      SELECT ?canonical_key ?df
-             (?illustrative_content_x AS ?illustrative_content)
-             (SAMPLE(?extent_x) AS ?extent)
-             (SAMPLE(?dimensions_x) AS ?dimensions)
-             (SAMPLE(?edition_x) AS ?edition)
-             (SAMPLE(?summary_x) AS ?summary)
-             (SAMPLE(?images_at_x) AS ?images_at)
-             (true AS ?has_record)
-      WHERE {
-        SERVICE <x-sparql-anything:location=sources/marc/artists-books-marc/> {
-          # Per-record MARC directory (#81): one MARCXML document per record. The
-          # outer folder read lists the files (fxe:archive.matches); the inner
-          # SERVICE triplifies just that one record (fxe:location ?file) and
-          # joins to the CSV row on the record's own 999 $a —
-          # the key is read from the record data, not the filename. Each file is
-          # triplified once (per-record traversal still uses fx:anySlot, not a
-          # variable predicate — docs/QUERY-PERFORMANCE.md).
-          fxe:properties fxe:archive.matches ".*\\.xml" .
-          ?folder fx:anySlot ?file .
-
-          SERVICE <x-sparql-anything:> {
-            fxe:properties
-              fxe:location ?file ;
-              fxe:media-type "application/xml" .
-
-          # For each MARC record
-          ?record a marc:record .
-
-          # 999 $a — the canonical key stamped onto each record at harvest (#84),
-          # to join directly with the canonical CSV query above.
-          ?record fx:anySlot ?f999 .
-          ?f999 a marc:datafield ; xyz:tag "999" .
-          ?f999 fx:anySlot ?sf999a .
-          ?sf999a xyz:code "a" ; rdf:_1 ?canonical_key .
-
-          # Extent from MARC 300 $a. This describes the physical scope/form
-          # of the item, e.g. "64 unnumbered pages" or "1 portfolio".
-          OPTIONAL {
-            ?record fx:anySlot ?df300 .
-            ?df300 a marc:datafield ; xyz:tag "300" .
-
-            ?df300 fx:anySlot ?sf300a .
-            ?sf300a xyz:code "a" ; rdf:_1 ?extent_raw .
-
-            # Strip trailing cataloging punctuation such as ":".
-            BIND(REPLACE(?extent_raw, "^\\s+|[\\s:;/]+$", "") AS ?extent_x)
-          }
-
-          # Illustrative content from MARC 300 $b, such as
-          # "illustrations" or "color illustrations".
-          OPTIONAL {
-            # Anchor the traversal independently on the record, as with 300 $c.
-            # Reusing ?df300 could cause an unbound-subject scan when 300 $a
-            # is absent but 300 $b is present.
-            ?record fx:anySlot ?df300b .
-            ?df300b a marc:datafield ; xyz:tag "300" .
-
-            ?df300b fx:anySlot ?sf300b .
-            ?sf300b
-                xyz:code "b" ;
-                rdf:_1 ?illustrative_content_raw .
-
-            # Strip trailing cataloging punctuation such as ";", but not "."
-            # — the AACR2 abbreviations here ("ill.", "col. ill.") end in one.
-            BIND(
-              REPLACE(?illustrative_content_raw, "^\\s+|[\\s:;/]+$", "")
-              AS ?illustrative_content_x
-            )
-
-            # A handful of records carry a $b that is punctuation only (a bare
-            # ";"), which strips to "". Drop it: every value is emitted now, and
-            # a bound "" is truthy under the template's {{ with }}, so it would
-            # render an empty "Illustrative content" row.
-            FILTER(?illustrative_content_x != "")
-          }
-
-          OPTIONAL {
-            # Re-derive the 300 datafield from the record (rather than reuse the
-            # ?df300 bound in the extent OPTIONAL above): if a record has no 300 at
-            # all, reusing an unbound ?df300 turns `fx:anySlot` into an unbound-
-            # subject scan that grabs a stray $c from elsewhere (a bogus dimensions
-            # on a record with no 300). Anchoring on ?record keeps it record-scoped.
-            ?record fx:anySlot ?df300c .
-            ?df300c a marc:datafield ; xyz:tag "300" .
-            ?df300c fx:anySlot ?sf300c .
-            ?sf300c
-                xyz:code "c" ;
-                rdf:_1 ?dimensions_raw .
-
-            BIND(
-              REPLACE(?dimensions_raw, "^\\s+|[\\s.;:/]+$", "")
-              AS ?dimensions_x
-            )
-          }
-
-          OPTIONAL {
-            ?record fx:anySlot ?df250 .
-            ?df250
-                a marc:datafield ;
-                xyz:tag "250" .
-
-            ?df250 fx:anySlot ?sf250a .
-            ?sf250a
-                xyz:code "a" ;
-                rdf:_1 ?edition_raw .
-
-            BIND(
-                REPLACE(?edition_raw, "^\\s+|[\\s.;:/]+$", "")
-                AS ?edition_x
-            )
-          }
-
-          OPTIONAL {
-            ?record fx:anySlot ?df520 .
-            ?df520
-                a marc:datafield ;
-                xyz:tag "520" .
-
-            ?df520 fx:anySlot ?sf520a .
-            ?sf520a
-                xyz:code "a" ;
-                rdf:_1 ?summary_raw .
-
-            BIND(
-                REPLACE(?summary_raw, "^\\s+|[\\s]+$", "")
-                AS ?summary_x
-            )
-          }
-
-          # OPTIONAL: a record with no such link still yields a row, carrying
-          # canonical_key and the fields read above.
-          OPTIONAL {
-            # Where images of the book can be found, from MARC 856 $u (#17): one
-            # row per 856 field, grouped on its ?df. Only links on an allowlist
-            # of hosts are kept -- the ones that, when
-            # audited (2026-11-21), led to images of the book itself: a full PDF
-            # scan (Visual Studies Workshop, the Met's library) or a per-item
-            # image viewer (SCAD's Luna, LIBRARYSTACK, UW-Madison's digital
-            # collections). The other non-Artstor 856s are tables of contents,
-            # blurbs, catalogue records or paywalled proxies, and the
-            # library.artstor.org links duplicate the IIIF images from #9.
-            # Matching on the host rather than on the indicators or $z/$3
-            # wording is deliberate: those links are mostly 4 0, not 4 2, and the
-            # notes are inconsistent.
-            ?record fx:anySlot ?df .
-            ?df a marc:datafield ; xyz:tag "856" .
-
-            ?df fx:anySlot ?sf856u .
-            ?sf856u xyz:code "u" ; rdf:_1 ?images_at_raw .
-            BIND(REPLACE(?images_at_raw, "^\\s+|\\s+$", "") AS ?images_at_x)
-            FILTER(REGEX(?images_at_x, "^https?://((www\\.)?wsworkshop\\.org/artist_books/|scad\\.lunaimaging\\.com/|(www\\.)?librarystack\\.org/|libmma\\.s3-website-us-east-1\\.amazonaws\\.com/|digital\\.library\\.wisc\\.edu/)"))
-          }
-        }  # end inner per-record SERVICE
-      }  # end folder-listing SERVICE
+    SELECT ?canonical_key (true AS ?has_record) WHERE {
+      SERVICE <x-sparql-anything:location=sources/marc/artists-books-marc/> {
+        fxe:properties fxe:archive.matches ".*\\.xml" .
+        ?folder fx:anySlot ?file .
       }
-      GROUP BY ?canonical_key ?df
-               ?illustrative_content_x
+      BIND(REPLACE(STR(?file), "^.*/|\\.xml$", "") AS ?canonical_key)
     }
-
-    # Per-book MARC sub-resource URIs. The MARC now joins on ?canonical_key, so it
-    # is bound inside this OPTIONAL and the sub-resources are minted inline (each
-    # guarded so a book with no MARC match emits no dangling node). For a book
-    # that never matched MARC the whole OPTIONAL contributes nothing, so these
-    # stay unbound and no triple is emitted.
-    BIND(IF(BOUND(?extent), fx:entity(ab:, "work/", ?canonical_key, "/extent"), ?sentinel) AS ?bookExtent)
-    BIND(IF(BOUND(?summary), fx:entity(ab:, "work/", ?canonical_key, "/summary"), ?sentinel) AS ?bookSummary)
-    BIND(IF(BOUND(?images_at), IRI(?images_at), ?sentinel) AS ?imagesAt)
   }
 
   # A book with no title from any source is not emitted. It has one if it has a

@@ -1,0 +1,699 @@
+@base <https://dkglab.github.io/ns/artists-books/> .
+@prefix ab: <https://dkglab.github.io/ns/artists-books/> .
+@prefix bf: <http://id.loc.gov/ontologies/bibframe/> .
+@prefix bflc: <http://id.loc.gov/ontologies/bflc/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix m: <https://dkglab.github.io/ns/artists-books/marc#> .
+@prefix madsrdf: <http://www.loc.gov/mads/rdf/v1#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rule: <https://dkglab.github.io/ns/artists-books/rule/> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix t: <https://dkglab.github.io/ns/artists-books/table#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix xyz: <http://sparql.xyz/facade-x/data/> .
+
+<work/2ISVSZBR/summary>
+  a bf:Summary
+    {| sh:sourceRule rule:summary |} ;
+  rdfs:label "adhesive, paper covers - 100 copies signed and numbered\nanimated sequence, of stretched face, transformation, flip book"
+    {| sh:sourceRule rule:summary |} .
+
+<work/2ISVSZBR>
+  bf:dimensions "4.75x5.75 in"
+    {| prov:wasDerivedFrom <marc/book/2ISVSZBR/5> |}
+    {| sh:sourceRule rule:dimensions |} ;
+  bf:illustrativeContent "offset"
+    {| prov:wasDerivedFrom <marc/book/2ISVSZBR/5> |}
+    {| sh:sourceRule rule:illustrative-content |} ;
+  bf:summary <work/2ISVSZBR/summary>
+    {| prov:wasDerivedFrom <marc/book/2ISVSZBR/6> |}
+    {| sh:sourceRule rule:summary |} .
+
+<work/2SIHX9C8/extent>
+  a bf:Extent
+    {| sh:sourceRule rule:extent |} ;
+  rdfs:label "1 Online-Ressource"
+    {| sh:sourceRule rule:extent |} .
+
+<work/2SIHX9C8/summary>
+  a bf:Summary
+    {| sh:sourceRule rule:summary |} ;
+  rdfs:label "\"Consummation Breakdown is a book with two front covers which THEREFORE offers two-directional reading. If read following one of the covers, this book shows the facsimile of a chronological arrangement: ordinary till receipts collected by the artist AND folded over the bottom of the right page, concealing the last bit of information WHICH IN TURN shows on the the left page overleaf. Flicking the pages backwards and upside down (following the other cover), one can read an index of phrases terminating each transaction, on the corresponding upright ends of each receipt.\"--"
+    {| sh:sourceRule rule:summary |} .
+
+<work/2SIHX9C8>
+  bf:extent <work/2SIHX9C8/extent>
+    {| prov:wasDerivedFrom <marc/book/2SIHX9C8/16> |}
+    {| sh:sourceRule rule:extent |} ;
+  bf:summary <work/2SIHX9C8/summary>
+    {| prov:wasDerivedFrom <marc/book/2SIHX9C8/21> |}
+    {| sh:sourceRule rule:summary |} ;
+  ab:imagesAt <https://www.librarystack.org/consummation-breakdown>
+    {| prov:wasDerivedFrom <marc/book/2SIHX9C8/28> |}
+    {| sh:sourceRule rule:images-elsewhere |} .
+
+<work/3XT3LMG7/extent>
+  a bf:Extent
+    {| sh:sourceRule rule:extent |} ;
+  rdfs:label "1 container"
+    {| sh:sourceRule rule:extent |} .
+
+<work/3XT3LMG7>
+  bf:dimensions "7 cm"
+    {| prov:wasDerivedFrom <marc/book/3XT3LMG7/13> |}
+    {| sh:sourceRule rule:dimensions |} ;
+  bf:extent <work/3XT3LMG7/extent>
+    {| prov:wasDerivedFrom <marc/book/3XT3LMG7/13> |}
+    {| sh:sourceRule rule:extent |} ;
+  ab:imagesAt <https://scad.lunaimaging.com/luna/servlet/s/v59839>
+    {| prov:wasDerivedFrom <marc/book/3XT3LMG7/19> |}
+    {| sh:sourceRule rule:images-elsewhere |} .
+
+<work/6C4F6CD3/extent>
+  a bf:Extent
+    {| sh:sourceRule rule:extent |} ;
+  rdfs:label "Case ([1] leaf, 3 volumes & [4] leaves ; 30 x 20 cm folded to 15 x 20 cm)"
+    {| sh:sourceRule rule:extent |} .
+
+<work/6C4F6CD3>
+  bf:dimensions "20 cm"
+    {| prov:wasDerivedFrom <marc/book/6C4F6CD3/16> |}
+    {| sh:sourceRule rule:dimensions |} ;
+  bf:extent <work/6C4F6CD3/extent>
+    {| prov:wasDerivedFrom <marc/book/6C4F6CD3/16> |}
+    {| sh:sourceRule rule:extent |} ;
+  bf:illustrativeContent "illustrations"
+    {| prov:wasDerivedFrom <marc/book/6C4F6CD3/16> |}
+    {| sh:sourceRule rule:illustrative-content |} .
+
+<work/9XU7NUTB/extent>
+  a bf:Extent
+    {| sh:sourceRule rule:extent |} ;
+  rdfs:label "80 minutes; 2869 feet"
+    {| sh:sourceRule rule:extent |} .
+
+<work/9XU7NUTB>
+  bf:dimensions "16mm"
+    {| prov:wasDerivedFrom <marc/book/9XU7NUTB/9> |}
+    {| sh:sourceRule rule:dimensions |} ;
+  bf:extent <work/9XU7NUTB/extent>
+    {| prov:wasDerivedFrom <marc/book/9XU7NUTB/9> |}
+    {| sh:sourceRule rule:extent |} ;
+  bf:illustrativeContent "aspect ratio 1.37:1"
+    {| prov:wasDerivedFrom <marc/book/9XU7NUTB/9> |}
+    {| sh:sourceRule rule:illustrative-content |} .
+
+<work/25QCQLJD/extent/2>
+  bf:dimensions "21 x 28 x 16 cm"
+    {| sh:sourceRule rule:part-dimensions |} ;
+  a bf:Extent
+    {| sh:sourceRule rule:extent |} ;
+  rdfs:label "1 wooden box"
+    {| sh:sourceRule rule:extent |} .
+
+<work/25QCQLJD/extent>
+  bf:dimensions "16 cm"
+    {| sh:sourceRule rule:part-dimensions |} ;
+  a bf:Extent
+    {| sh:sourceRule rule:extent |} ;
+  rdfs:label "30 volumes"
+    {| sh:sourceRule rule:extent |} .
+
+<work/25QCQLJD>
+  bf:dimensions "16 cm"
+    {| prov:wasDerivedFrom <marc/book/25QCQLJD/20> |}
+    {| sh:sourceRule rule:dimensions |} ;
+  bf:dimensions "21 x 28 x 16 cm"
+    {| prov:wasDerivedFrom <marc/book/25QCQLJD/21> |}
+    {| sh:sourceRule rule:dimensions |} ;
+  bf:extent <work/25QCQLJD/extent/2>
+    {| prov:wasDerivedFrom <marc/book/25QCQLJD/21> |}
+    {| sh:sourceRule rule:extent |} ;
+  bf:extent <work/25QCQLJD/extent>
+    {| prov:wasDerivedFrom <marc/book/25QCQLJD/20> |}
+    {| sh:sourceRule rule:extent |} .
+
+<work/26E9ZVFX/extent>
+  a bf:Extent
+    {| sh:sourceRule rule:extent |} ;
+  rdfs:label "[17] Bl."
+    {| sh:sourceRule rule:extent |} .
+
+<work/26E9ZVFX>
+  bf:dimensions "10 x 10 cm"
+    {| prov:wasDerivedFrom <marc/book/26E9ZVFX/21> |}
+    {| sh:sourceRule rule:dimensions |} ;
+  bf:extent <work/26E9ZVFX/extent>
+    {| prov:wasDerivedFrom <marc/book/26E9ZVFX/21> |}
+    {| sh:sourceRule rule:extent |} ;
+  bf:illustrativeContent "nur Ill."
+    {| prov:wasDerivedFrom <marc/book/26E9ZVFX/21> |}
+    {| sh:sourceRule rule:illustrative-content |} .
+
+<work/26JNJ9KL/extent>
+  a bf:Extent
+    {| sh:sourceRule rule:extent |} ;
+  rdfs:label "14 S."
+    {| sh:sourceRule rule:extent |} .
+
+<work/26JNJ9KL>
+  bf:extent <work/26JNJ9KL/extent>
+    {| prov:wasDerivedFrom <marc/book/26JNJ9KL/15> |}
+    {| sh:sourceRule rule:extent |} .
+
+<work/55BBBJAY/extent>
+  a bf:Extent
+    {| sh:sourceRule rule:extent |} ;
+  rdfs:label "192 pages"
+    {| sh:sourceRule rule:extent |} .
+
+<work/55BBBJAY>
+  bf:dimensions "29 cm"
+    {| prov:wasDerivedFrom <marc/book/55BBBJAY/20> |}
+    {| sh:sourceRule rule:dimensions |} ;
+  bf:extent <work/55BBBJAY/extent>
+    {| prov:wasDerivedFrom <marc/book/55BBBJAY/20> |}
+    {| sh:sourceRule rule:extent |} ;
+  bf:illustrativeContent "color illustrations"
+    {| prov:wasDerivedFrom <marc/book/55BBBJAY/20> |}
+    {| sh:sourceRule rule:illustrative-content |} .
+
+<work/55LWKDUB/extent>
+  a bf:Extent
+    {| sh:sourceRule rule:extent |} ;
+  rdfs:label "1 Online-Ressource (150 ungezählte Seiten)"
+    {| sh:sourceRule rule:extent |} .
+
+<work/55LWKDUB>
+  bf:extent <work/55LWKDUB/extent>
+    {| prov:wasDerivedFrom <marc/book/55LWKDUB/17> |}
+    {| sh:sourceRule rule:extent |} ;
+  ab:imagesAt <http://libmma.s3-website-us-east-1.amazonaws.com/1151767510.pdf>
+    {| prov:wasDerivedFrom <marc/book/55LWKDUB/28> |}
+    {| sh:sourceRule rule:images-elsewhere |} .
+
+<work/225WX3DB/extent>
+  a bf:Extent
+    {| sh:sourceRule rule:extent |} ;
+  rdfs:label "1 volume"
+    {| sh:sourceRule rule:extent |} .
+
+<work/225WX3DB>
+  bf:dimensions "7 cm"
+    {| prov:wasDerivedFrom <marc/book/225WX3DB/12> |}
+    {| sh:sourceRule rule:dimensions |} ;
+  bf:extent <work/225WX3DB/extent>
+    {| prov:wasDerivedFrom <marc/book/225WX3DB/12> |}
+    {| sh:sourceRule rule:extent |} ;
+  bf:illustrativeContent "color illustrations"
+    {| prov:wasDerivedFrom <marc/book/225WX3DB/12> |}
+    {| sh:sourceRule rule:illustrative-content |} .
+
+<work/446X7PAF/extent>
+  a bf:Extent
+    {| sh:sourceRule rule:extent |} ;
+  rdfs:label "1 folder (6 unnumbered pages)"
+    {| sh:sourceRule rule:extent |} .
+
+<work/446X7PAF>
+  bf:dimensions "29 cm"
+    {| prov:wasDerivedFrom <marc/book/446X7PAF/17> |}
+    {| sh:sourceRule rule:dimensions |} ;
+  bf:extent <work/446X7PAF/extent>
+    {| prov:wasDerivedFrom <marc/book/446X7PAF/17> |}
+    {| sh:sourceRule rule:extent |} ;
+  bf:illustrativeContent "color illustrations"
+    {| prov:wasDerivedFrom <marc/book/446X7PAF/17> |}
+    {| sh:sourceRule rule:illustrative-content |} ;
+  ab:imagesAt <http://wsworkshop.org/artist_books/pdf/e7_.pdf>
+    {| prov:wasDerivedFrom <marc/book/446X7PAF/33> |}
+    {| sh:sourceRule rule:images-elsewhere |} .
+
+<work/CY7DAFR8/extent>
+  a bf:Extent
+    {| sh:sourceRule rule:extent |} ;
+  rdfs:label "294 p."
+    {| sh:sourceRule rule:extent |} .
+
+<work/CY7DAFR8>
+  bf:dimensions "23 cm"
+    {| prov:wasDerivedFrom <marc/book/CY7DAFR8/7> |}
+    {| sh:sourceRule rule:dimensions |} ;
+  bf:extent <work/CY7DAFR8/extent>
+    {| prov:wasDerivedFrom <marc/book/CY7DAFR8/7> |}
+    {| sh:sourceRule rule:extent |} .
+
+<work/IW7ZEUI4/extent>
+  a bf:Extent
+    {| sh:sourceRule rule:extent |} ;
+  rdfs:label "1 v. (unpaged) of illus."
+    {| sh:sourceRule rule:extent |} .
+
+<work/IW7ZEUI4>
+  bf:dimensions "25 cm"
+    {| prov:wasDerivedFrom <marc/book/IW7ZEUI4/16> |}
+    {| sh:sourceRule rule:dimensions |} ;
+  bf:editionStatement "[1"
+    {| prov:wasDerivedFrom <marc/book/IW7ZEUI4/14> |}
+    {| sh:sourceRule rule:edition |} ;
+  bf:extent <work/IW7ZEUI4/extent>
+    {| prov:wasDerivedFrom <marc/book/IW7ZEUI4/16> |}
+    {| sh:sourceRule rule:extent |} .
+
+<work/LWLCJL3F/extent/3>
+  a bf:Extent
+    {| sh:sourceRule rule:extent |} ;
+  rdfs:label "unpaged"
+    {| sh:sourceRule rule:extent |} .
+
+<work/LWLCJL3F>
+  bf:dimensions "14 x 11 cm"
+    {| prov:wasDerivedFrom <marc/book/LWLCJL3F/9> |}
+    {| sh:sourceRule rule:dimensions |} ;
+  bf:extent <work/LWLCJL3F/extent/3>
+    {| prov:wasDerivedFrom <marc/book/LWLCJL3F/9> |}
+    {| sh:sourceRule rule:extent |} ;
+  bf:illustrativeContent "ill."
+    {| prov:wasDerivedFrom <marc/book/LWLCJL3F/9> |}
+    {| sh:sourceRule rule:illustrative-content |} .
+
+<work/LYJSML5E/extent>
+  a bf:Extent
+    {| sh:sourceRule rule:extent |} ;
+  rdfs:label "2 cards"
+    {| sh:sourceRule rule:extent |} .
+
+<work/LYJSML5E>
+  bf:dimensions "13 x 96 cm, folded to 13 x 16 cm"
+    {| prov:wasDerivedFrom <marc/book/LYJSML5E/19> |}
+    {| sh:sourceRule rule:dimensions |} ;
+  bf:dimensions "70 x 140 mm, folded to 70 x 70 mm"
+    {| prov:wasDerivedFrom <marc/book/LYJSML5E/19> |}
+    {| sh:sourceRule rule:dimensions |} ;
+  bf:extent <work/LYJSML5E/extent>
+    {| prov:wasDerivedFrom <marc/book/LYJSML5E/19> |}
+    {| sh:sourceRule rule:extent |} .
+
+<work/MADEUP00/extent/3>
+  a bf:Extent
+    {| sh:sourceRule rule:extent |} ;
+  rdfs:label "1 v."
+    {| sh:sourceRule rule:extent |} .
+
+<work/MADEUP00/extent>
+  a bf:Extent
+    {| sh:sourceRule rule:extent |} ;
+  rdfs:label "24 p."
+    {| sh:sourceRule rule:extent |} .
+
+<work/MADEUP00>
+  bf:extent <work/MADEUP00/extent/3>
+    {| prov:wasDerivedFrom <marc/book/MADEUP00/3> |}
+    {| sh:sourceRule rule:extent |} ;
+  bf:extent <work/MADEUP00/extent>
+    {| prov:wasDerivedFrom <marc/book/MADEUP00/1> |}
+    {| sh:sourceRule rule:extent |} .
+
+<work/MADEUP01/extent/2>
+  bf:dimensions "20 cm"
+    {| sh:sourceRule rule:part-dimensions |} ;
+  a bf:Extent
+    {| sh:sourceRule rule:extent |} ;
+  rdfs:label "16 p."
+    {| sh:sourceRule rule:extent |} .
+
+<work/MADEUP01/extent>
+  bf:dimensions "20 cm"
+    {| sh:sourceRule rule:part-dimensions |} ;
+  bf:dimensions "30 cm"
+    {| sh:sourceRule rule:part-dimensions |} ;
+  a bf:Extent
+    {| sh:sourceRule rule:extent |} ;
+  rdfs:label "2 v."
+    {| sh:sourceRule rule:extent |} .
+
+<work/MADEUP01>
+  bf:dimensions "20 cm"
+    {| prov:wasDerivedFrom <marc/book/MADEUP01/1> |}
+    {| prov:wasDerivedFrom <marc/book/MADEUP01/2> |}
+    {| sh:sourceRule rule:dimensions |} ;
+  bf:dimensions "30 cm"
+    {| prov:wasDerivedFrom <marc/book/MADEUP01/1> |}
+    {| sh:sourceRule rule:dimensions |} ;
+  bf:extent <work/MADEUP01/extent/2>
+    {| prov:wasDerivedFrom <marc/book/MADEUP01/2> |}
+    {| sh:sourceRule rule:extent |} ;
+  bf:extent <work/MADEUP01/extent>
+    {| prov:wasDerivedFrom <marc/book/MADEUP01/1> |}
+    {| sh:sourceRule rule:extent |} .
+
+<work/MADEUP02/extent/2>
+  a bf:Extent
+    {| sh:sourceRule rule:extent |} ;
+  rdfs:label "1 envelope"
+    {| sh:sourceRule rule:extent |} .
+
+<work/MADEUP02/extent>
+  a bf:Extent
+    {| sh:sourceRule rule:extent |} ;
+  rdfs:label "1 card"
+    {| sh:sourceRule rule:extent |} .
+
+<work/MADEUP02>
+  bf:extent <work/MADEUP02/extent/2>
+    {| prov:wasDerivedFrom <marc/book/MADEUP02/2> |}
+    {| sh:sourceRule rule:extent |} ;
+  bf:extent <work/MADEUP02/extent>
+    {| prov:wasDerivedFrom <marc/book/MADEUP02/1> |}
+    {| sh:sourceRule rule:extent |} .
+
+<work/MADEUP03>
+  ab:imagesAt <http://digital.library.wisc.edu/two>
+    {| prov:wasDerivedFrom <marc/book/MADEUP03/1> |}
+    {| sh:sourceRule rule:images-elsewhere |} ;
+  ab:imagesAt <https://librarystack.org/one>
+    {| prov:wasDerivedFrom <marc/book/MADEUP03/1> |}
+    {| sh:sourceRule rule:images-elsewhere |} .
+
+<work/MADEUP04/extent/2>
+  a bf:Extent
+    {| sh:sourceRule rule:extent |} ;
+  rdfs:label "1 map"
+    {| sh:sourceRule rule:extent |} .
+
+<work/MADEUP04/extent>
+  bf:dimensions "9 cm"
+    {| sh:sourceRule rule:part-dimensions |} ;
+  a bf:Extent
+    {| sh:sourceRule rule:extent |} ;
+  rdfs:label "1 box"
+    {| sh:sourceRule rule:extent |} .
+
+<work/MADEUP04/summary>
+  a bf:Summary
+    {| sh:sourceRule rule:summary |} ;
+  rdfs:label "About a map."
+    {| sh:sourceRule rule:summary |} .
+
+<work/MADEUP04>
+  bf:dimensions "9 cm"
+    {| prov:wasDerivedFrom <marc/book/MADEUP04/1> |}
+    {| sh:sourceRule rule:dimensions |} ;
+  bf:editionStatement "New edition"
+    {| prov:wasDerivedFrom <marc/book/MADEUP04/3> |}
+    {| sh:sourceRule rule:edition |} ;
+  bf:extent <work/MADEUP04/extent/2>
+    {| prov:wasDerivedFrom <marc/book/MADEUP04/2> |}
+    {| sh:sourceRule rule:extent |} ;
+  bf:extent <work/MADEUP04/extent>
+    {| prov:wasDerivedFrom <marc/book/MADEUP04/1> |}
+    {| sh:sourceRule rule:extent |} ;
+  bf:illustrativeContent "ill."
+    {| prov:wasDerivedFrom <marc/book/MADEUP04/1> |}
+    {| sh:sourceRule rule:illustrative-content |} ;
+  bf:summary <work/MADEUP04/summary>
+    {| prov:wasDerivedFrom <marc/book/MADEUP04/4> |}
+    {| sh:sourceRule rule:summary |} .
+
+<work/MADEUP06/extent/2>
+  a bf:Extent
+    {| sh:sourceRule rule:extent |} ;
+  rdfs:label "1 box"
+    {| sh:sourceRule rule:extent |} .
+
+<work/MADEUP06/extent>
+  bf:dimensions "40 cm"
+    {| sh:sourceRule rule:part-dimensions |} ;
+  a bf:Extent
+    {| sh:sourceRule rule:extent |} ;
+  rdfs:label "2 volumes"
+    {| sh:sourceRule rule:extent |} .
+
+<work/MADEUP06>
+  bf:dimensions "40 cm"
+    {| prov:wasDerivedFrom <marc/book/MADEUP06/1> |}
+    {| sh:sourceRule rule:dimensions |} ;
+  bf:extent <work/MADEUP06/extent/2>
+    {| prov:wasDerivedFrom <marc/book/MADEUP06/2> |}
+    {| sh:sourceRule rule:extent |} ;
+  bf:extent <work/MADEUP06/extent>
+    {| prov:wasDerivedFrom <marc/book/MADEUP06/1> |}
+    {| sh:sourceRule rule:extent |} .
+
+<work/N9DX63MC/extent/2>
+  a bf:Extent
+    {| sh:sourceRule rule:extent |} ;
+  rdfs:label "1 computer disc (4 3/4 in.)"
+    {| sh:sourceRule rule:extent |} .
+
+<work/N9DX63MC/extent/3>
+  bf:dimensions "31 x 29 x 6 cm"
+    {| sh:sourceRule rule:part-dimensions |} ;
+  a bf:Extent
+    {| sh:sourceRule rule:extent |} ;
+  rdfs:label "1 molded plastic case"
+    {| sh:sourceRule rule:extent |} .
+
+<work/N9DX63MC/extent>
+  bf:dimensions "28 cm"
+    {| sh:sourceRule rule:part-dimensions |} ;
+  a bf:Extent
+    {| sh:sourceRule rule:extent |} ;
+  rdfs:label "1 kit (15 pieces)"
+    {| sh:sourceRule rule:extent |} .
+
+<work/N9DX63MC>
+  bf:dimensions "28 cm"
+    {| prov:wasDerivedFrom <marc/book/N9DX63MC/20> |}
+    {| sh:sourceRule rule:dimensions |} ;
+  bf:dimensions "31 x 29 x 6 cm"
+    {| prov:wasDerivedFrom <marc/book/N9DX63MC/22> |}
+    {| sh:sourceRule rule:dimensions |} ;
+  bf:extent <work/N9DX63MC/extent/2>
+    {| prov:wasDerivedFrom <marc/book/N9DX63MC/21> |}
+    {| sh:sourceRule rule:extent |} ;
+  bf:extent <work/N9DX63MC/extent/3>
+    {| prov:wasDerivedFrom <marc/book/N9DX63MC/22> |}
+    {| sh:sourceRule rule:extent |} ;
+  bf:extent <work/N9DX63MC/extent>
+    {| prov:wasDerivedFrom <marc/book/N9DX63MC/20> |}
+    {| sh:sourceRule rule:extent |} ;
+  bf:illustrativeContent "color illustrations, samples"
+    {| prov:wasDerivedFrom <marc/book/N9DX63MC/20> |}
+    {| sh:sourceRule rule:illustrative-content |} .
+
+<work/NYPLITNZ/extent>
+  a bf:Extent
+    {| sh:sourceRule rule:extent |} ;
+  rdfs:label "1 volume (unpaged), 2 unnumbered folded leaves of plates"
+    {| sh:sourceRule rule:extent |} .
+
+<work/NYPLITNZ>
+  bf:dimensions "23 x 29 cm"
+    {| prov:wasDerivedFrom <marc/book/NYPLITNZ/15> |}
+    {| sh:sourceRule rule:dimensions |} ;
+  bf:editionStatement "Limited ed"
+    {| prov:wasDerivedFrom <marc/book/NYPLITNZ/13> |}
+    {| sh:sourceRule rule:edition |} ;
+  bf:editionStatement "Second edition"
+    {| prov:wasDerivedFrom <marc/book/NYPLITNZ/12> |}
+    {| sh:sourceRule rule:edition |} ;
+  bf:extent <work/NYPLITNZ/extent>
+    {| prov:wasDerivedFrom <marc/book/NYPLITNZ/15> |}
+    {| sh:sourceRule rule:extent |} ;
+  bf:illustrativeContent "color illustrations"
+    {| prov:wasDerivedFrom <marc/book/NYPLITNZ/15> |}
+    {| sh:sourceRule rule:illustrative-content |} .
+
+<work/TUKEILEN/extent>
+  a bf:Extent
+    {| sh:sourceRule rule:extent |} ;
+  rdfs:label "1.5 linear feet (3 boxes)"
+    {| sh:sourceRule rule:extent |} .
+
+<work/TUKEILEN/summary>
+  a bf:Summary
+    {| sh:sourceRule rule:summary |} ;
+  rdfs:label "Fallout from the Nuclear Family is a 10-volume artwork composed of the personal and professional papers of Nancy Buchanan's father, Louis N. Ridenour, Jr. (1911-1959), bound by the artist along with her own research on the period. Ridenour, a nuclear physicist who worked on radar in the years following World War II, publicly argued that there was no defense against nuclear weapons. Buchanan, a child at the time of her father's sudden death in 1959, decided to go through his papers in 1978, and the process resulted in the creation of this artwork.The volumes contain Ridenour's original and photocopied documents and photographs, interspersed with red pages with excerpts from Buchanan's research, and blue tissue pages with excerpts from audio interviews the artist conducted with her father's associates. As a whole, Fallout from the Nuclear Family constructs a portrait of how secrecy, overzealous governmental security, growth of the military-industrial complex, and anti-Communist tactics were reflected in the life, thoughts and actions of one individual."
+    {| sh:sourceRule rule:summary |} .
+
+<work/TUKEILEN>
+  bf:extent <work/TUKEILEN/extent>
+    {| prov:wasDerivedFrom <marc/book/TUKEILEN/14> |}
+    {| sh:sourceRule rule:extent |} ;
+  bf:summary <work/TUKEILEN/summary>
+    {| prov:wasDerivedFrom <marc/book/TUKEILEN/20> |}
+    {| sh:sourceRule rule:summary |} .
+
+<work/TX77ZJ5I/extent>
+  a bf:Extent
+    {| sh:sourceRule rule:extent |} ;
+  rdfs:label "36 unnumbered pages"
+    {| sh:sourceRule rule:extent |} .
+
+<work/TX77ZJ5I>
+  bf:dimensions "22 x 27 cm"
+    {| prov:wasDerivedFrom <marc/book/TX77ZJ5I/21> |}
+    {| sh:sourceRule rule:dimensions |} ;
+  bf:extent <work/TX77ZJ5I/extent>
+    {| prov:wasDerivedFrom <marc/book/TX77ZJ5I/21> |}
+    {| sh:sourceRule rule:extent |} ;
+  ab:imagesAt <http://www.wsworkshop.org/artist_books/pdf/u4opit.pdf>
+    {| prov:wasDerivedFrom <marc/book/TX77ZJ5I/45> |}
+    {| sh:sourceRule rule:images-elsewhere |} .
+
+<work/UVHI935H/extent>
+  a bf:Extent
+    {| sh:sourceRule rule:extent |} ;
+  rdfs:label "1 volume (unpaged)"
+    {| sh:sourceRule rule:extent |} .
+
+<work/UVHI935H>
+  bf:dimensions "21 cm"
+    {| prov:wasDerivedFrom <marc/book/UVHI935H/19> |}
+    {| sh:sourceRule rule:dimensions |} ;
+  bf:extent <work/UVHI935H/extent>
+    {| prov:wasDerivedFrom <marc/book/UVHI935H/19> |}
+    {| sh:sourceRule rule:extent |} ;
+  bf:illustrativeContent "illustrations (some color)"
+    {| prov:wasDerivedFrom <marc/book/UVHI935H/19> |}
+    {| sh:sourceRule rule:illustrative-content |} ;
+  ab:imagesAt <https://digital.library.wisc.edu/1711.dl/VJO6PXKQUIJWH87>
+    {| prov:wasDerivedFrom <marc/book/UVHI935H/38> |}
+    {| sh:sourceRule rule:images-elsewhere |} .
+
+<work/V28C8GLQ/extent/2>
+  bf:dimensions "4 3/4 in"
+    {| sh:sourceRule rule:part-dimensions |} ;
+  a bf:Extent
+    {| sh:sourceRule rule:extent |} ;
+  rdfs:label "1 compact disc"
+    {| sh:sourceRule rule:extent |} .
+
+<work/V28C8GLQ/extent/3>
+  a bf:Extent
+    {| sh:sourceRule rule:extent |} ;
+  rdfs:label "1 sound cassette"
+    {| sh:sourceRule rule:extent |} .
+
+<work/V28C8GLQ/extent/4>
+  bf:dimensions "13 x 18 x 28 cm"
+    {| sh:sourceRule rule:part-dimensions |} ;
+  a bf:Extent
+    {| sh:sourceRule rule:extent |} ;
+  rdfs:label "1 metal box"
+    {| sh:sourceRule rule:extent |} .
+
+<work/V28C8GLQ/extent>
+  bf:dimensions "11 to 26 cm"
+    {| sh:sourceRule rule:part-dimensions |} ;
+  a bf:Extent
+    {| sh:sourceRule rule:extent |} ;
+  rdfs:label "21 volumes"
+    {| sh:sourceRule rule:extent |} .
+
+<work/V28C8GLQ>
+  bf:dimensions "4 3/4 in"
+    {| prov:wasDerivedFrom <marc/book/V28C8GLQ/20> |}
+    {| sh:sourceRule rule:dimensions |} ;
+  bf:dimensions "11 to 26 cm"
+    {| prov:wasDerivedFrom <marc/book/V28C8GLQ/19> |}
+    {| sh:sourceRule rule:dimensions |} ;
+  bf:dimensions "13 x 18 x 28 cm"
+    {| prov:wasDerivedFrom <marc/book/V28C8GLQ/22> |}
+    {| sh:sourceRule rule:dimensions |} ;
+  bf:extent <work/V28C8GLQ/extent/2>
+    {| prov:wasDerivedFrom <marc/book/V28C8GLQ/20> |}
+    {| sh:sourceRule rule:extent |} ;
+  bf:extent <work/V28C8GLQ/extent/3>
+    {| prov:wasDerivedFrom <marc/book/V28C8GLQ/21> |}
+    {| sh:sourceRule rule:extent |} ;
+  bf:extent <work/V28C8GLQ/extent/4>
+    {| prov:wasDerivedFrom <marc/book/V28C8GLQ/22> |}
+    {| sh:sourceRule rule:extent |} ;
+  bf:extent <work/V28C8GLQ/extent>
+    {| prov:wasDerivedFrom <marc/book/V28C8GLQ/19> |}
+    {| sh:sourceRule rule:extent |} ;
+  bf:illustrativeContent "analog."
+    {| prov:wasDerivedFrom <marc/book/V28C8GLQ/21> |}
+    {| sh:sourceRule rule:illustrative-content |} ;
+  bf:illustrativeContent "illustrations"
+    {| prov:wasDerivedFrom <marc/book/V28C8GLQ/19> |}
+    {| sh:sourceRule rule:illustrative-content |} .
+
+<work/WD7GKC3E/extent>
+  a bf:Extent
+    {| sh:sourceRule rule:extent |} ;
+  rdfs:label "28 unnumbered leaves"
+    {| sh:sourceRule rule:extent |} .
+
+<work/WD7GKC3E>
+  bf:dimensions "18 x 13 cm"
+    {| prov:wasDerivedFrom <marc/book/WD7GKC3E/13> |}
+    {| sh:sourceRule rule:dimensions |} ;
+  bf:extent <work/WD7GKC3E/extent>
+    {| prov:wasDerivedFrom <marc/book/WD7GKC3E/13> |}
+    {| sh:sourceRule rule:extent |} ;
+  bf:illustrativeContent "chiefly color illustrations"
+    {| prov:wasDerivedFrom <marc/book/WD7GKC3E/13> |}
+    {| sh:sourceRule rule:illustrative-content |} .
+
+<work/Z2EKDXCQ/extent>
+  a bf:Extent
+    {| sh:sourceRule rule:extent |} ;
+  rdfs:label "1 board (accordion folded to 5 double sided panels)"
+    {| sh:sourceRule rule:extent |} .
+
+<work/Z2EKDXCQ>
+  bf:dimensions "28 x 17 cm)"
+    {| prov:wasDerivedFrom <marc/book/Z2EKDXCQ/14> |}
+    {| sh:sourceRule rule:dimensions |} ;
+  bf:dimensions "31 x 20 cm + 5 pamphlets (14 pages, 6 pages, 6, 2 pages, 2, unnumbered leaves : illustrations"
+    {| prov:wasDerivedFrom <marc/book/Z2EKDXCQ/14> |}
+    {| sh:sourceRule rule:dimensions |} ;
+  bf:extent <work/Z2EKDXCQ/extent>
+    {| prov:wasDerivedFrom <marc/book/Z2EKDXCQ/14> |}
+    {| sh:sourceRule rule:extent |} ;
+  bf:illustrativeContent "illustrations"
+    {| prov:wasDerivedFrom <marc/book/Z2EKDXCQ/14> |}
+    {| sh:sourceRule rule:illustrative-content |} .
+
+<work/ZEJN6D5R/extent>
+  a bf:Extent
+    {| sh:sourceRule rule:extent |} ;
+  rdfs:label "[16] p."
+    {| sh:sourceRule rule:extent |} .
+
+<work/ZEJN6D5R/summary/2>
+  a bf:Summary
+    {| sh:sourceRule rule:summary |} ;
+  rdfs:label "\"Photography by Robert E. Mates and Paul Katz.\""
+    {| sh:sourceRule rule:summary |} .
+
+<work/ZEJN6D5R/summary>
+  a bf:Summary
+    {| sh:sourceRule rule:summary |} ;
+  rdfs:label "\"Exhibition: November 10 through December 5, 1973.\""
+    {| sh:sourceRule rule:summary |} .
+
+<work/ZEJN6D5R>
+  bf:dimensions "21 x 26 cm"
+    {| prov:wasDerivedFrom <marc/book/ZEJN6D5R/11> |}
+    {| sh:sourceRule rule:dimensions |} ;
+  bf:extent <work/ZEJN6D5R/extent>
+    {| prov:wasDerivedFrom <marc/book/ZEJN6D5R/11> |}
+    {| sh:sourceRule rule:extent |} ;
+  bf:illustrativeContent "ill."
+    {| prov:wasDerivedFrom <marc/book/ZEJN6D5R/11> |}
+    {| sh:sourceRule rule:illustrative-content |} ;
+  bf:summary <work/ZEJN6D5R/summary/2>
+    {| prov:wasDerivedFrom <marc/book/ZEJN6D5R/14> |}
+    {| sh:sourceRule rule:summary |} ;
+  bf:summary <work/ZEJN6D5R/summary>
+    {| prov:wasDerivedFrom <marc/book/ZEJN6D5R/13> |}
+    {| sh:sourceRule rule:summary |} .

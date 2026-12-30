@@ -187,7 +187,7 @@ change, checked against the W3C tests. The rule bodies are ordinary SPARQL
 
 ## Where things stand
 
-Steps 1 to 6 are done. They are nine stacked PRs awaiting review:
+Steps 1 to 7 are done. They are ten stacked PRs awaiting review:
 [#284](https://github.com/dkglab/artists-books/pull/284) has the runner,
 [#285](https://github.com/dkglab/artists-books/pull/285) the foundation,
 [#286](https://github.com/dkglab/artists-books/pull/286) the first two rule sets,
@@ -197,16 +197,19 @@ each agent was chosen, [#288](https://github.com/dkglab/artists-books/pull/288) 
 `rules/related-works.ttl`, [#290](https://github.com/dkglab/artists-books/pull/290)
 checks that every record is for a listed work,
 [#291](https://github.com/dkglab/artists-books/pull/291) has `rules/identifiers.ttl`,
-[#294](https://github.com/dkglab/artists-books/pull/294) has `rules/titles.ttl`, and
-[#295](https://github.com/dkglab/artists-books/pull/295) has `rules/languages.ttl`.
+[#294](https://github.com/dkglab/artists-books/pull/294) has `rules/titles.ttl`,
+[#295](https://github.com/dkglab/artists-books/pull/295) has `rules/languages.ttl`, and
+[#296](https://github.com/dkglab/artists-books/pull/296) has `rules/descriptions.ttl`.
 [`rules/README.md`](rules/README.md) says how to add another rule set.
 
 The rules give the same triples as the queries they replace: 62,275 for contributions,
-roles and agents, 3,405 for related works, 29,090 for identifiers, 48,305 for titles and
-7,997 for languages, except that one book's title now has its parts in the right order
-(step 5) and two books have a second language note (step 6).
-`artists-books.rq` is 962 lines shorter than on `main`, about two thirds, and
-`reference-works.rq` 285. That query now reads no MARC.
+roles and agents, 3,405 for related works, 29,090 for identifiers, 48,305 for titles,
+7,997 for languages and 28,511 for descriptions, except that one book's title now has its
+parts in the right order (step 5), two books have a second language note (step 6), 67
+books have more of their physical description or summary, and 169 books' dimensions no
+longer end in "+" (both step 7). `artists-books.rq` is
+1,158 lines shorter than on `main`, about four fifths, and `reference-works.rq` 285.
+Neither reads what is in a MARC record any more: only `publications.rq` does.
 
 ## How each step is checked
 
@@ -360,7 +363,23 @@ self-contained query until the pattern is settled.
 
 ### 7. Physical description and the rest of the record
 
-- [ ] Port 300 `$a`/`$b`/`$c`, 250, 520 and the 856 image links.
+- [x] Port 300 `$a`/`$b`/`$c`, 250, 520 and the 856 image links. Books only, as before.
+      They are one rule set, `rules/descriptions.ttl`.
+- [x] Keep every value of a repeated field. The old query took one, not always the first:
+      `25QCQLJD` was "1 wooden box", without the 30 volumes in it. This changes 67 books.
+      The second extent or summary is `/extent/2` or `/summary/2`.
+- [x] If a book has several extents, give each the dimensions of its own 300, so that the
+      book page can show "30 volumes, 16 cm" and "1 wooden box, 21 x 28 x 16 cm". The book
+      has all the dimensions too, as before.
+- [x] Leave out the notes that a few records have in 300s of their own, such as an
+      artist's statement. There are 10, in 6 records, and two of those books had one as
+      their extent. The rule goes by their form: an `$a` alone, ending in a period, in a
+      record where another 300 gives dimensions.
+- [x] Leave out the size of something that comes with a book, a `$c` after an `$e`. Only
+      `WD7GKC3E` has one ("18 cm)", for a booklet). Drop the "+" that leads to an `$e`
+      from the end of the dimensions, which 169 books had.
+- [x] Read only the names of the record files in `artists-books.rq`, to see which books
+      have a record. It takes 5 s now, and took 23 s before this step.
 
 ### 8. Tables with no MARC
 
@@ -402,11 +421,10 @@ self-contained query until the pattern is settled.
 
 ## Known traps
 
-- **Repeated fields.** The current query takes an arbitrary value (`SAMPLE`)
-  when a record has several. That affects 44 book records for 300 `$a`, 39 for
-  300 `$c`, 21 for 520 `$a`, and 2 each for 250 and 546. The new rules should
-  take the first by position, or keep them all. Either way, expect differences
-  at step 7, and list them in the PR. Step 6 kept them all for 546.
+- **Repeated fields.** The old query took an arbitrary value (`SAMPLE`)
+  when a record had several. That affected 44 book records for 300 `$a`, 39 for
+  300 `$c`, 21 for 520 `$a`, and 2 each for 250 and 546. Steps 6 and 7
+  keep them all.
 - **Repeated `$0` and `$1`** are common in 7xx fields, but not in those that name a
   related work: none has two of either.
 - **Annotations are slow to look up from one end.** `<<( ?work ?p ?o )>>` with an unbound
@@ -429,8 +447,8 @@ self-contained query until the pattern is settled.
   `reference-works.rq` ended its per-record `SERVICE` with a `BIND`, and SPARQL
   Anything then failed to find the files. `docs/QUERY-PERFORMANCE.md` says how to
   avoid it.
-- **Heap.** SPARQL Anything needs more than 2 GB for `artists-books.rq`.
-  `marc.rq` runs in 3 GB, the Makefile's setting.
+- **Heap.** SPARQL Anything needed more than 2 GB for `artists-books.rq` when it read the
+  MARC. `marc.rq` runs in 3 GB, the Makefile's setting, and `publications.rq` in 2 GB.
 - **Backslashes double in Turtle.** A regex written `"^\\s+"` in a `.rq` file
   becomes `"^\\\\s+"` inside `sh:construct`. Getting it wrong can fail silently, so
   the fixture tests must cover each cleanup pattern.
@@ -452,9 +470,10 @@ on, so treat them as approximate.
 | | | Runner: identifiers | 0.7 s |
 | | | Runner: titles | 1.6 s |
 | | | Runner: languages | 1.1 s |
+| | | Runner: descriptions | 2.4 s |
 | | | Runner: write the graph and the provenance | 3 s |
 
-- **The end state should be faster**, but only the rules of steps 2 to 6 have been
+- **The end state should be faster**, but only the rules of steps 2 to 7 have been
   timed.
 - **Builds are slower partway through.** Until steps 9 and 10, a full build runs
   the old queries and the new stages.
