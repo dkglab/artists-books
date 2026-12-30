@@ -26497,13 +26497,6 @@
     rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp.390 n10, 434." ;
     ab:onPageNumber "10" , "390" , "434" .
 
-<https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/J985XMP6> a ab:Citation ;
-    ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
-    ab:cites <https://dkglab.github.io/ns/artists-books/work/J985XMP6> ;
-    rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp.166, 433." ;
-    ab:onPageNumber "433" ;
-    ab:imagesOnPageNumber "166" .
-
 <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/J9C2FXVI> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/J9C2FXVI> ;
@@ -28478,6 +28471,13 @@
     rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp.321, 326, 424." ;
     ab:onPageNumber "321" , "424" ;
     ab:imagesOnPageNumber "326" .
+
+<https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/WV3JFTJ3> a ab:Citation ;
+    ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
+    ab:cites <https://dkglab.github.io/ns/artists-books/work/WV3JFTJ3> ;
+    rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp.166, 433." ;
+    ab:onPageNumber "433" ;
+    ab:imagesOnPageNumber "166" .
 
 <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/X3QPXQ6A> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
