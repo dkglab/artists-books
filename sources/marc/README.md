@@ -84,6 +84,30 @@ python3 marc/rekey_held.py --in-marc <pre-#84 lib-1 marc.xml> \
     --csv artists-books.csv --out marc/artists-books-held-marc.xml
 ```
 
+#### Moving a held record
+
+The held file is frozen, so when a dedup decision splits a Sloane book from its twin,
+Sloane's record stays under the twin's key, and when it merges two books, the record stays
+under the key that is gone (#212). `tools/staged-build/check_held.py` compares each
+record's UNC bib (`999 $b`) with the catalogue link of the Zotero item, and fails the
+build. It names each record that is in the wrong place, and each book that has none. To
+put them right:
+
+1. In `artists-books-held-marc.xml`, change the record's `999 $a` to the right key. If the
+   record isn't there, the re-key left it out because another was already under that key.
+   Copy it from the pre-#84 file, which has every record under its lib-1 key, and change
+   its `999 $a`: `git show eed727cf^:sources/marc/artists-books-marc.xml`.
+2. Do the same in `artists-books-marc/`, where each file is named after its key, and
+   delete the file left under the old key.
+3. If the right book had a harvested record, list that one in `artists-books-rejected.csv`.
+   A harvested record wins over a held one, so a rebuild would otherwise bring it back.
+4. Run `python3 marc/resolve_artstor.py --archive marc/artists-books-marc --out
+   artstor-ssid.csv` and `make marc-prune`, from `sources/`, and rebuild the publishers and
+   `citations.ttl`.
+5. The twin has no record now. It was never harvested, because it seemed to have one.
+
+`rekey_held.py`, run on the pre-#84 file, gives the same keys, so it can confirm the result.
+
 ### UW-Madison: a discovery layer as a harvest source (#99)
 
 **UW-Madison's Kohler Art Library keeps a named "Artists' Book Collection"**, and

@@ -1,15 +1,12 @@
 <?xml version='1.0' encoding='utf-8'?>
 <collection xmlns="http://www.loc.gov/MARC21/slim"><record>
-  <leader>03288nam a2200481Ii 4500</leader>
-  <controlfield tag="001">ocn898364931</controlfield>
+  <leader>02992nam a2200457Ii 4500</leader>
+  <controlfield tag="001">ocn878683387</controlfield>
   <controlfield tag="003">OCoLC</controlfield>
-  <controlfield tag="005">20260127115002.0</controlfield>
-  <controlfield tag="008">141219s2014    cu a          000 p spa d</controlfield>
-  <datafield tag="019" ind1=" " ind2=" ">
-    <subfield code="a">1062233281</subfield>
-  </datafield>
+  <controlfield tag="005">20260127114959.0</controlfield>
+  <controlfield tag="008">140430s2013    cu a          000 0 spa d</controlfield>
   <datafield tag="035" ind1=" " ind2=" ">
-    <subfield code="a">(OCoLC)898364931</subfield>
+    <subfield code="a">(OCoLC)878683387</subfield>
   </datafield>
   <datafield tag="040" ind1=" " ind2=" ">
     <subfield code="a">NOC</subfield>
@@ -26,25 +23,26 @@
     <subfield code="a">NOCC</subfield>
   </datafield>
   <datafield tag="100" ind1="1" ind2=" ">
-    <subfield code="a">Oliver Labra, Carilda,</subfield>
+    <subfield code="a">García Makú, José,</subfield>
+    <subfield code="d">1910-1983,</subfield>
     <subfield code="e">author.</subfield>
-    <subfield code="0">http://id.loc.gov/authorities/names/n86826609</subfield>
-    <subfield code="1">http://viaf.org/viaf/8318555</subfield>
-    <subfield code="1">http://isni.org/isni/000000011741091X.</subfield>
+    <subfield code="0">http://id.loc.gov/authorities/names/no2015102694</subfield>
+    <subfield code="1">http://viaf.org/viaf/317109183</subfield>
+    <subfield code="1">http://isni.org/isni/0000000452096155.</subfield>
   </datafield>
   <datafield tag="245" ind1="1" ind2="0">
     <subfield code="a">Canto a Matanzas /</subfield>
-    <subfield code="c">Carilda Oliver Labra ; edición, Augustina Ponce ; diseño y dibujos, Marialva Ríos.</subfield>
+    <subfield code="c">José Garcia Maku ; diseño y dibujos, Adrián Milián.</subfield>
   </datafield>
   <datafield tag="264" ind1=" " ind2="1">
     <subfield code="a">Matanzas, Cuba :</subfield>
-    <subfield code="b">Ediciones Vigía,</subfield>
-    <subfield code="c">[2014]</subfield>
+    <subfield code="b">Centro de Promoción Literaria José Jacinto Milanés y Ediciones Vigía,</subfield>
+    <subfield code="c">[2013]</subfield>
   </datafield>
   <datafield tag="300" ind1=" " ind2=" ">
     <subfield code="a">1 folded leaf :</subfield>
-    <subfield code="b">color illustrations ;</subfield>
-    <subfield code="c">in container 21 x 23 cm.</subfield>
+    <subfield code="b">illustrations ;</subfield>
+    <subfield code="c">in container 25 x 13 cm.</subfield>
   </datafield>
   <datafield tag="336" ind1=" " ind2=" ">
     <subfield code="a">text</subfield>
@@ -75,27 +73,26 @@
     <subfield code="2">rdaill</subfield>
     <subfield code="0">http://rdaregistry.info/termList/IllusContent/1014.</subfield>
   </datafield>
-  <datafield tag="490" ind1="1" ind2=" ">
-    <subfield code="a">Colección Inicios.</subfield>
+  <datafield tag="500" ind1=" " ind2=" ">
+    <subfield code="a">"XII Juegos Florales Matanzas 2013"--Back of container.</subfield>
   </datafield>
   <datafield tag="500" ind1=" " ind2=" ">
-    <subfield code="a">"Con esta plaquette Vigía recuerda los sesenta años de la aparición del poema Canto a Matanzas"--Container.</subfield>
+    <subfield code="a">"Edición homenaje al poeta matancero José Garcia Makú (Matanzas 1910-1983) en el 30 aniversario de su fallecimiento."--Back of container.</subfield>
   </datafield>
   <datafield tag="500" ind1=" " ind2=" ">
-    <subfield code="a">The poem is printed on a single sheet (ca. 100 x 20 cm) folded and affixed to the inside of the container. The container is a single folded sheet of stiff paper with hand-painted color decorations on both sides. The exterior shows a view of the San Carlos de Borromeo Cathedral in Matanzas; the interior is a picture of Carilda Oliver Labra made with paper cutouts and netting. The container sheet is folded twice to form a portfolio. A tab is attached to the exterior to close the container.</subfield>
+    <subfield code="a">The container is a sheet of stiff, coarse brown paper with a hand-painted illustration of the facade of a house affixed on the front to form a pocket. The poem is printed on a single sheet (37 x 9 cm) folded and inserted into the pocket. On the back of the container is an illustration of a street lamp. With twine loop for hanging.</subfield>
   </datafield>
-  <datafield tag="600" ind1="1" ind2="0">
-    <subfield code="a">Oliver Labra, Carilda</subfield>
-    <subfield code="x">Anniversaries, etc.</subfield>
-  </datafield>
-  <datafield tag="600" ind1="1" ind2="7">
-    <subfield code="a">Oliver Labra, Carilda.</subfield>
-    <subfield code="2">fast</subfield>
-    <subfield code="0">http://id.worldcat.org/fast/175915.</subfield>
+  <datafield tag="500" ind1=" " ind2=" ">
+    <subfield code="a">Condition of Sloane Art Library copy: no library markings, in protective enclosure.</subfield>
   </datafield>
   <datafield tag="651" ind1=" " ind2="0">
     <subfield code="a">Matanzas (Cuba)</subfield>
     <subfield code="v">Poetry.</subfield>
+  </datafield>
+  <datafield tag="655" ind1=" " ind2="7">
+    <subfield code="a">Artists' books.</subfield>
+    <subfield code="2">lcgft</subfield>
+    <subfield code="0">http://id.loc.gov/authorities/genreForms/gf2017027220.</subfield>
   </datafield>
   <datafield tag="655" ind1=" " ind2="7">
     <subfield code="a">Artists' books</subfield>
@@ -104,14 +101,9 @@
     <subfield code="2">rbmscv.</subfield>
   </datafield>
   <datafield tag="655" ind1=" " ind2="7">
-    <subfield code="a">Poetry.</subfield>
-    <subfield code="2">lcgft</subfield>
-    <subfield code="0">http://id.loc.gov/authorities/genreForms/gf2014026481.</subfield>
-  </datafield>
-  <datafield tag="650" ind1=" " ind2="7">
-    <subfield code="a">Anniversaries.</subfield>
+    <subfield code="a">Artists' books.</subfield>
     <subfield code="2">fast</subfield>
-    <subfield code="0">http://id.worldcat.org/fast/809757.</subfield>
+    <subfield code="0">http://id.worldcat.org/fast/1750153.</subfield>
   </datafield>
   <datafield tag="651" ind1=" " ind2="7">
     <subfield code="a">Cuba</subfield>
@@ -125,12 +117,11 @@
     <subfield code="0">http://id.worldcat.org/fast/1423828.</subfield>
   </datafield>
   <datafield tag="700" ind1="1" ind2=" ">
-    <subfield code="a">Ríos, Marialva,</subfield>
+    <subfield code="a">Milián, Adrián,</subfield>
     <subfield code="e">book designer,</subfield>
     <subfield code="e">illustrator.</subfield>
-    <subfield code="0">http://id.loc.gov/authorities/names/no2004074934</subfield>
-    <subfield code="1">http://viaf.org/viaf/26778883</subfield>
-    <subfield code="1">http://isni.org/isni/0000000048570038.</subfield>
+    <subfield code="0">http://id.loc.gov/authorities/names/no2015102743</subfield>
+    <subfield code="1">http://viaf.org/viaf/317109227.</subfield>
   </datafield>
   <datafield tag="710" ind1="2" ind2=" ">
     <subfield code="a">Ediciones Vigía.</subfield>
@@ -141,16 +132,6 @@
   <datafield tag="791" ind1="2" ind2=" ">
     <subfield code="a">Howard Holsenbeck Library Fund.</subfield>
   </datafield>
-  <datafield tag="830" ind1=" " ind2="0">
-    <subfield code="a">Colección Inicios.</subfield>
-    <subfield code="0">http://id.loc.gov/authorities/names/n2003071494</subfield>
-    <subfield code="1">http://viaf.org/viaf/179969536.</subfield>
-  </datafield>
-  <datafield tag="856" ind1="4" ind2="2">
-    <subfield code="3">Photos of the artist’s book's cover and interior.</subfield>
-    <subfield code="u">https://library.artstor.org/public/SS33469_33469_42526726</subfield>
-    <subfield code="x">chk artlib</subfield>
-  </datafield>
   <datafield tag="915" ind1=" " ind2=" ">
     <subfield code="9">Under Authority Control.  Baseline July 2025</subfield>
   </datafield>
@@ -160,9 +141,27 @@
   <datafield tag="915" ind1=" " ind2=" ">
     <subfield code="9">MARS 2026/01/27</subfield>
   </datafield>
+  <datafield tag="949" ind1=" " ind2="1">
+    <subfield code="a">N7433.4.M537</subfield>
+    <subfield code="b">C25 2013</subfield>
+    <subfield code="z">050 4</subfield>
+    <subfield code="g">1</subfield>
+    <subfield code="i">00047726503</subfield>
+    <subfield code="l">aart</subfield>
+    <subfield code="n">jc</subfield>
+    <subfield code="h">3</subfield>
+    <subfield code="f">ART</subfield>
+    <subfield code="u">-</subfield>
+    <subfield code="s">o</subfield>
+    <subfield code="t">78</subfield>
+  </datafield>
+  <datafield tag="994" ind1=" " ind2=" ">
+    <subfield code="a">C0</subfield>
+    <subfield code="b">NOC</subfield>
+  </datafield>
   <datafield tag="998" ind1=" " ind2=" ">
     <subfield code="a">aa</subfield>
-    <subfield code="b">12-19-14</subfield>
+    <subfield code="b">04-30-14</subfield>
     <subfield code="c">m</subfield>
     <subfield code="d">a  </subfield>
     <subfield code="e">-</subfield>
@@ -171,5 +170,5 @@
     <subfield code="h">0</subfield>
     <subfield code="i">0</subfield>
   </datafield>
-<datafield tag="999" ind1=" " ind2=" "><subfield code="a">S7KC6XW2</subfield><subfield code="b">b7981223</subfield><subfield code="c">bib</subfield></datafield></record>
+<datafield tag="999" ind1=" " ind2=" "><subfield code="a">S7KC6XW2</subfield><subfield code="b">b7672486</subfield><subfield code="c">bib</subfield></datafield></record>
 </collection>
