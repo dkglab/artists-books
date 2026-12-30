@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Dedup the three Zotero libraries into canonical lists (issue #82).
 
-The three libraries are frozen (see `sources/zotero/README.md`), so the result is
-committed as authoritative data. Run this again (`make -C sources artists-books.csv`)
-after changing one of the hand-owned overlays below:
+Run this again (`make -C sources artists-books.csv`) after changing one of the
+hand-owned overlays described below. The three libraries themselves are frozen (see
+`sources/zotero/README.md`), so the result is committed as authoritative data:
 
     sources/artists-books.csv   -- one row per canonical artists' book
     sources/reference-works.csv -- one row per canonical reference work
