@@ -91,6 +91,19 @@ ab:imagesOnPageNumber a rdf:Property ;
     rdfs:comment "Relates Citation to a page number where an image of the cited Artist_book is." ;
     rdfs:domain ab:Citation .
 
+ab:atCatalogueEntry a rdf:Property ;
+    rdfs:label "at catalogue entry" ;
+    rdfs:comment "Relates a Citation to the heading of the entry where it is found, as the citation gives it (\"Murua Mario\"), in a catalogue that is arranged by entry and has no page numbers." ;
+    rdfs:domain ab:Citation ;
+    rdfs:range xsd:string .
+
+ab:imagesAtCatalogueEntry a rdf:Property ;
+    rdfs:subPropertyOf ab:atCatalogueEntry ;
+    rdfs:label "images at catalogue entry" ;
+    rdfs:comment "Relates a Citation to the heading of a catalogue entry that has an image of the cited artist's book." ;
+    rdfs:domain ab:Citation ;
+    rdfs:range xsd:string .
+
 ab:constructedUsing a rdf:Property ;
     rdfs:label "constructed using" ;
     rdfs:comment "Indicates techniques, materials, and production methods used in the construction of an Artist's Book. Includes the genre/form of the book (e.g. \"photobooks\"): concepts in the scheme's Genre/Form category are also asserted with bf:genreForm." ;

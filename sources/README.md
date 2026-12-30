@@ -276,7 +276,9 @@ passing mentions (`ab:onPageNumber`). Where a note doesn't have the bold, the
 `imagePages` column of `citations-decisions.csv` names the image pages (#232).
 Not every "page" is a number: `XVII`, `Cover` and the plate `5A` are kept as written. A note
 is given as the page it is on (`84 n3` is page 84), and a paragraph with several citations run
-together is split into one for each (#257). Each citation is
+together is split into one for each (#257). The NRA catalogue (`MWX5EQ95`) has no page numbers,
+so its citations have the entry instead: `ab:imagesAtCatalogueEntry "Murua Mario"`, or
+`ab:atCatalogueEntry` if it isn't in bold. Each citation is
 `work/<refKey>/citation/<bookKey>` with `ab:citedBy`, `ab:cites`, an
 `rdfs:label` (the verbatim reference string), and its page triples.
 
