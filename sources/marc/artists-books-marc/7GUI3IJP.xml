@@ -1,129 +1,247 @@
 <?xml version='1.0' encoding='utf-8'?>
 <collection xmlns="http://www.loc.gov/MARC21/slim"><record>
-  <leader>01693nam a2200361Ia 4500</leader>
-  <controlfield tag="001">ocm10507768</controlfield>
-  <controlfield tag="005">20250801104829.0</controlfield>
-  <controlfield tag="008">840224s1984    nyua     b    001 0 eng  </controlfield>
+  <leader>02611cam a2200565 a 4500</leader>
+  <controlfield tag="001">991002533239707141</controlfield>
+  <controlfield tag="005">20230215120835.0</controlfield>
+  <controlfield tag="008">840316s1983    nyug          000 0 eng d</controlfield>
   <datafield tag="010" ind1=" " ind2=" ">
-    <subfield code="a">   84003699</subfield>
+    <subfield code="a">83051141</subfield>
   </datafield>
-  <datafield tag="019" ind1=" " ind2=" ">
-    <subfield code="a">13104540</subfield>
-    <subfield code="a">1008138314</subfield>
-    <subfield code="a">1166929088</subfield>
+  <datafield tag="020" ind1=" " ind2=" ">
+    <subfield code="a">0898220351</subfield>
   </datafield>
   <datafield tag="020" ind1=" " ind2=" ">
     <subfield code="a">089822036X</subfield>
-    <subfield code="q">paperback</subfield>
-    <subfield code="c">$15.00</subfield>
   </datafield>
   <datafield tag="035" ind1=" " ind2=" ">
-    <subfield code="a">(OCoLC)10507768</subfield>
+    <subfield code="a">(nynyarc)b5194568-01nya_inst</subfield>
+  </datafield>
+  <datafield tag="035" ind1=" " ind2=" ">
+    <subfield code="a">(OCoLC)11094706</subfield>
+    <subfield code="9">ExL</subfield>
+  </datafield>
+  <datafield tag="035" ind1=" " ind2=" ">
+    <subfield code="a">NYMX84-B543</subfield>
   </datafield>
   <datafield tag="040" ind1=" " ind2=" ">
-    <subfield code="a">DLC</subfield>
-    <subfield code="b">eng</subfield>
-    <subfield code="c">DLC</subfield>
-    <subfield code="d">NOC</subfield>
-    <subfield code="d">UtOrBLW</subfield>
+    <subfield code="a">NNMoMA</subfield>
+    <subfield code="c">NNMoMA</subfield>
   </datafield>
-  <datafield tag="082" ind1="0" ind2=" ">
-    <subfield code="a">686</subfield>
-    <subfield code="2">19</subfield>
+  <datafield tag="043" ind1=" " ind2=" ">
+    <subfield code="a">n-us---</subfield>
+  </datafield>
+  <datafield tag="090" ind1=" " ind2=" ">
+    <subfield code="a">L343 A12i</subfield>
+    <subfield code="i">05/28/96 C</subfield>
+    <subfield code="3">:rus</subfield>
+    <subfield code="h">08/05/85 C</subfield>
+    <subfield code="h">03/16/84 C</subfield>
   </datafield>
   <datafield tag="100" ind1="1" ind2=" ">
-    <subfield code="a">Smith, Keith A.,</subfield>
-    <subfield code="d">1938-</subfield>
-    <subfield code="0">http://id.loc.gov/authorities/names/n82260518</subfield>
-    <subfield code="1">http://viaf.org/viaf/95328493</subfield>
-    <subfield code="1">http://isni.org/isni/0000000108594614.</subfield>
+    <subfield code="a">Lehrer, Warren.</subfield>
+    <subfield code="0">http://id.loc.gov/authorities/names/n87853976</subfield>
+    <subfield code="1">http://viaf.org/viaf/26127493</subfield>
   </datafield>
   <datafield tag="245" ind1="1" ind2="0">
-    <subfield code="a">Structure of the visual book /</subfield>
-    <subfield code="c">Keith A. Smith.</subfield>
+    <subfield code="a">I mean you know /</subfield>
+    <subfield code="c">written and designed by Warren Lehrer.</subfield>
   </datafield>
-  <datafield tag="250" ind1=" " ind2=" ">
-    <subfield code="a">1st ed.</subfield>
-  </datafield>
-  <datafield tag="264" ind1=" " ind2="1">
-    <subfield code="a">Rochester, NY :</subfield>
-    <subfield code="b">Visual Studies Workshop Press,</subfield>
-    <subfield code="c">1984.</subfield>
+  <datafield tag="260" ind1=" " ind2=" ">
+    <subfield code="a">New York :</subfield>
+    <subfield code="b">Earsay Books ;</subfield>
+    <subfield code="a">Rochester :</subfield>
+    <subfield code="b">Visual Studies Workshop,</subfield>
+    <subfield code="c">c1983.</subfield>
   </datafield>
   <datafield tag="300" ind1=" " ind2=" ">
-    <subfield code="a">113 pages :</subfield>
-    <subfield code="b">illustrations ;</subfield>
-    <subfield code="c">22 cm.</subfield>
+    <subfield code="a">150 p. :</subfield>
+    <subfield code="b">music ;</subfield>
+    <subfield code="c">32 cm.</subfield>
   </datafield>
   <datafield tag="336" ind1=" " ind2=" ">
     <subfield code="a">text</subfield>
     <subfield code="b">txt</subfield>
     <subfield code="2">rdacontent</subfield>
-    <subfield code="0">http://rdaregistry.info/termList/RDAContentType/1020.</subfield>
   </datafield>
   <datafield tag="337" ind1=" " ind2=" ">
     <subfield code="a">unmediated</subfield>
     <subfield code="b">n</subfield>
     <subfield code="2">rdamedia</subfield>
-    <subfield code="0">http://rdaregistry.info/termList/RDAMediaType/1007.</subfield>
   </datafield>
   <datafield tag="338" ind1=" " ind2=" ">
     <subfield code="a">volume</subfield>
     <subfield code="b">nc</subfield>
     <subfield code="2">rdacarrier</subfield>
-    <subfield code="0">http://rdaregistry.info/termList/RDACarrierType/1049.</subfield>
-  </datafield>
-  <datafield tag="340" ind1=" " ind2=" ">
-    <subfield code="p">illustration</subfield>
-    <subfield code="2">rdaill</subfield>
-    <subfield code="0">http://rdaregistry.info/termList/IllusContent/1014.</subfield>
   </datafield>
   <datafield tag="500" ind1=" " ind2=" ">
-    <subfield code="a">"Book 95."</subfield>
+    <subfield code="3">MoMA:</subfield>
+    <subfield code="a">"I mean you know is a play of voices that celebrates the music of thought."--book jacket</subfield>
+    <subfield code="5">NNMoMA</subfield>
   </datafield>
-  <datafield tag="504" ind1=" " ind2=" ">
-    <subfield code="a">Bibliography: pages 106-112.</subfield>
+  <datafield tag="510" ind1="3" ind2=" ">
+    <subfield code="a">Drucker, Johanna.  The century of artists' books,</subfield>
+    <subfield code="b">1995.</subfield>
   </datafield>
-  <datafield tag="650" ind1=" " ind2="0">
-    <subfield code="a">Book design.</subfield>
-    <subfield code="0">http://id.loc.gov/authorities/subjects/sh85015614.</subfield>
+  <datafield tag="510" ind1="4" ind2=" ">
+    <subfield code="a">Journal of artists' books,</subfield>
+    <subfield code="c">no. 5, spring 1996, p. 16.</subfield>
   </datafield>
-  <datafield tag="650" ind1=" " ind2="7">
-    <subfield code="a">Book design.</subfield>
-    <subfield code="2">fast</subfield>
-    <subfield code="0">http://id.worldcat.org/fast/836152.</subfield>
+  <datafield tag="510" ind1="4" ind2=" ">
+    <subfield code="a">Umbrella,</subfield>
+    <subfield code="c">vol. 7, nos. 2-5, autumn 1984, p. 45.</subfield>
   </datafield>
-  <datafield tag="655" ind1=" " ind2="7">
-    <subfield code="a">Illustrated books.</subfield>
-    <subfield code="2">lcgft.</subfield>
-  </datafield>
-  <datafield tag="655" ind1=" " ind2="7">
-    <subfield code="a">Artists' books.</subfield>
-    <subfield code="2">lcgft</subfield>
-    <subfield code="0">http://id.loc.gov/authorities/genreForms/gf2017027220.</subfield>
+  <datafield tag="541" ind1=" " ind2=" ">
+    <subfield code="3">MoMA:</subfield>
+    <subfield code="a">Franklin Furnace Collection.</subfield>
+    <subfield code="5">NNMoMA</subfield>
   </datafield>
   <datafield tag="655" ind1=" " ind2="7">
-    <subfield code="a">Artists' books.</subfield>
-    <subfield code="2">fast</subfield>
-    <subfield code="0">http://id.worldcat.org/fast/1750153.</subfield>
+    <subfield code="a">Artists' books</subfield>
+    <subfield code="y">1983.</subfield>
+    <subfield code="2">aat</subfield>
   </datafield>
-  <datafield tag="915" ind1=" " ind2=" ">
-    <subfield code="9">MARS 2025/08/05</subfield>
+  <datafield tag="710" ind1="2" ind2=" ">
+    <subfield code="a">Visual Studies Workshop.</subfield>
+    <subfield code="0">http://id.loc.gov/authorities/names/n83192881</subfield>
+    <subfield code="1">http://viaf.org/viaf/147691095</subfield>
   </datafield>
-  <datafield tag="915" ind1=" " ind2=" ">
-    <subfield code="9">Under Authority Control.  Baseline July 2025</subfield>
+  <datafield tag="710" ind1="2" ind2=" ">
+    <subfield code="a">EarSay Books.</subfield>
+  </datafield>
+  <datafield tag="752" ind1=" " ind2=" ">
+    <subfield code="a">United States</subfield>
+    <subfield code="b">New York</subfield>
+    <subfield code="d">New York.</subfield>
+  </datafield>
+  <datafield tag="752" ind1=" " ind2=" ">
+    <subfield code="a">United States</subfield>
+    <subfield code="b">New York</subfield>
+    <subfield code="d">Rochester.</subfield>
+  </datafield>
+  <datafield tag="902" ind1=" " ind2=" ">
+    <subfield code="a">200722</subfield>
+    <subfield code="d">081119</subfield>
+  </datafield>
+  <datafield tag="902" ind1=" " ind2=" ">
+    <subfield code="d">081205</subfield>
+  </datafield>
+  <datafield tag="902" ind1=" " ind2=" ">
+    <subfield code="d">081206</subfield>
+  </datafield>
+  <datafield tag="910" ind1=" " ind2=" ">
+    <subfield code="a">.b5194568</subfield>
+  </datafield>
+  <datafield tag="935" ind1=" " ind2=" ">
+    <subfield code="a">5528 (NNMoMA)</subfield>
+  </datafield>
+  <datafield tag="945" ind1=" " ind2=" ">
+    <subfield code="a">L343 A12i</subfield>
+    <subfield code="g">0</subfield>
+    <subfield code="i">300292547</subfield>
+    <subfield code="j">0</subfield>
+    <subfield code="l">mma</subfield>
+    <subfield code="n">(cloth-covered boards; dustjacket)</subfield>
+    <subfield code="o">-</subfield>
+    <subfield code="p">$0.00</subfield>
+    <subfield code="q">-</subfield>
+    <subfield code="r">-</subfield>
+    <subfield code="s">-</subfield>
+    <subfield code="t">2</subfield>
+    <subfield code="u">2</subfield>
+    <subfield code="v">0</subfield>
+    <subfield code="w">0</subfield>
+    <subfield code="x">0</subfield>
+    <subfield code="y">.i13997555</subfield>
+    <subfield code="z">081205</subfield>
+  </datafield>
+  <datafield tag="945" ind1=" " ind2=" ">
+    <subfield code="a">L343 A12i</subfield>
+    <subfield code="g">0</subfield>
+    <subfield code="j">0</subfield>
+    <subfield code="l">mma</subfield>
+    <subfield code="n">(cloth-backed boards; cloth-covered slipcase)</subfield>
+    <subfield code="o">-</subfield>
+    <subfield code="p">$0.00</subfield>
+    <subfield code="q">-</subfield>
+    <subfield code="r">-</subfield>
+    <subfield code="s">-</subfield>
+    <subfield code="t">2</subfield>
+    <subfield code="u">0</subfield>
+    <subfield code="v">0</subfield>
+    <subfield code="w">0</subfield>
+    <subfield code="x">0</subfield>
+    <subfield code="y">.i15464064</subfield>
+    <subfield code="z">081206</subfield>
+  </datafield>
+  <datafield tag="948" ind1=" " ind2=" ">
+    <subfield code="a">RDA ENRICHED</subfield>
+  </datafield>
+  <datafield tag="948" ind1=" " ind2=" ">
+    <subfield code="a">LTI 11/14/2008</subfield>
+  </datafield>
+  <datafield tag="948" ind1=" " ind2=" ">
+    <subfield code="a">MARS</subfield>
+  </datafield>
+  <datafield tag="950" ind1=" " ind2=" ">
+    <subfield code="3">MoMA:</subfield>
+    <subfield code="l">AB</subfield>
+    <subfield code="a">L343</subfield>
+    <subfield code="b">A12i</subfield>
+    <subfield code="u">AB per CP</subfield>
+    <subfield code="h">08/05/85 N</subfield>
+    <subfield code="1">:710</subfield>
+    <subfield code="h">03/16/84 C</subfield>
+  </datafield>
+  <datafield tag="955" ind1=" " ind2=" ">
+    <subfield code="3">MoMA:</subfield>
+    <subfield code="l">AB</subfield>
+    <subfield code="c">1</subfield>
+    <subfield code="s">(cloth-covered boards; dustjacket)</subfield>
+    <subfield code="i">05/28/96 C</subfield>
+  </datafield>
+  <datafield tag="955" ind1=" " ind2=" ">
+    <subfield code="3">MoMA:</subfield>
+    <subfield code="l">AB</subfield>
+    <subfield code="c">2</subfield>
+    <subfield code="s">(cloth-backed boards; cloth-covered slipcase)</subfield>
+    <subfield code="i">05/28/96 C</subfield>
+  </datafield>
+  <datafield tag="996" ind1=" " ind2=" ">
+    <subfield code="b">2</subfield>
+    <subfield code="c">081119</subfield>
+    <subfield code="d">m</subfield>
+    <subfield code="e">1</subfield>
+    <subfield code="f">-</subfield>
+    <subfield code="g">0</subfield>
+    <subfield code="l">mm</subfield>
   </datafield>
   <datafield tag="998" ind1=" " ind2=" ">
-    <subfield code="a">(3)aa</subfield>
-    <subfield code="a">(2)ll</subfield>
-    <subfield code="b">10-01-04</subfield>
-    <subfield code="c">m</subfield>
-    <subfield code="d">a  </subfield>
-    <subfield code="e">-</subfield>
-    <subfield code="f">eng</subfield>
-    <subfield code="g">nyu</subfield>
-    <subfield code="h">0</subfield>
-    <subfield code="i">0</subfield>
+    <subfield code="3">MoMA:</subfield>
+    <subfield code="a">05/28/96</subfield>
+    <subfield code="t">c</subfield>
+    <subfield code="s">9114</subfield>
+    <subfield code="n">NNMoMA</subfield>
+    <subfield code="w">DCLC8351141B</subfield>
+    <subfield code="d">03/16/84</subfield>
+    <subfield code="c">DAS</subfield>
+    <subfield code="b">AB</subfield>
+    <subfield code="l">NYMX</subfield>
   </datafield>
-<datafield tag="999" ind1=" " ind2=" "><subfield code="a">7GUI3IJP</subfield><subfield code="b">089822036X</subfield><subfield code="c">isbn</subfield><subfield code="d">unc</subfield></datafield></record>
+  <datafield tag="AVA" ind1=" " ind2=" ">
+    <subfield code="0">991002533239707141</subfield>
+    <subfield code="8">22102559190007141</subfield>
+    <subfield code="a">01NYA_INST</subfield>
+    <subfield code="b">MoMA</subfield>
+    <subfield code="c">MoMA Manhattan Artists' Books</subfield>
+    <subfield code="d">L343 A12i</subfield>
+    <subfield code="e">available</subfield>
+    <subfield code="f">2</subfield>
+    <subfield code="g">0</subfield>
+    <subfield code="i">moma</subfield>
+    <subfield code="j">mma</subfield>
+    <subfield code="k">1</subfield>
+    <subfield code="p">1</subfield>
+    <subfield code="q">Museum of Modern Art Library</subfield>
+  </datafield>
+<datafield tag="999" ind1=" " ind2=" "><subfield code="a">7GUI3IJP</subfield><subfield code="b">0898220351</subfield><subfield code="c">isbn</subfield><subfield code="d">nyarc</subfield></datafield></record>
 </collection>

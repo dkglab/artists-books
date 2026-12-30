@@ -1,53 +1,64 @@
 <?xml version='1.0' encoding='utf-8'?>
 <collection xmlns="http://www.loc.gov/MARC21/slim"><record>
-  <leader>00728nam a2200241u  4500</leader>
-  <controlfield tag="001">8132185</controlfield>
-  <controlfield tag="005">20250608022549.2</controlfield>
-  <controlfield tag="008">810709s1969    gw            000 0 eng  </controlfield>
-  <datafield tag="035" ind1=" " ind2=" ">
-    <subfield code="a">8132185</subfield>
-  </datafield>
-  <datafield tag="906" ind1=" " ind2=" ">
-    <subfield code="a">0</subfield>
-    <subfield code="b">cbc</subfield>
-    <subfield code="c">premunv</subfield>
-    <subfield code="d">u</subfield>
-    <subfield code="e">ncip</subfield>
-    <subfield code="f">19</subfield>
-    <subfield code="g">y-gencatlg</subfield>
-  </datafield>
-  <datafield tag="955" ind1=" " ind2=" ">
-    <subfield code="a">LCAP batch update 2025-06-02-04:00: LCAPM-644</subfield>
-  </datafield>
+  <leader>02785cam a2200601 a 4500</leader>
+  <controlfield tag="001">991003647889707141</controlfield>
+  <controlfield tag="005">20200618063244.0</controlfield>
+  <controlfield tag="008">920819s1979    gw a          000 0 eng d</controlfield>
   <datafield tag="010" ind1=" " ind2=" ">
-    <subfield code="a">unk81019821 </subfield>
+    <subfield code="a">80474534</subfield>
+  </datafield>
+  <datafield tag="015" ind1=" " ind2=" ">
+    <subfield code="a">GFR80-A</subfield>
   </datafield>
   <datafield tag="035" ind1=" " ind2=" ">
-    <subfield code="9">(DLC)unk81019821</subfield>
+    <subfield code="a">(nynyarc)b846876x-01nya_inst</subfield>
+  </datafield>
+  <datafield tag="035" ind1=" " ind2=" ">
+    <subfield code="a">(OCoLC)6378367</subfield>
+    <subfield code="9">ExL</subfield>
+  </datafield>
+  <datafield tag="035" ind1=" " ind2=" ">
+    <subfield code="a">(CStRLIN)NYBA92-B5430</subfield>
   </datafield>
   <datafield tag="040" ind1=" " ind2=" ">
-    <subfield code="a">DLC</subfield>
-    <subfield code="c">CarP</subfield>
-    <subfield code="d">DLC</subfield>
+    <subfield code="a">NBB</subfield>
+    <subfield code="c">NBB</subfield>
   </datafield>
-  <datafield tag="050" ind1="0" ind2="0">
+  <datafield tag="043" ind1=" " ind2=" ">
+    <subfield code="a">n-us---</subfield>
+  </datafield>
+  <datafield tag="050" ind1="0" ind2=" ">
     <subfield code="a">PS3573.I449</subfield>
-    <subfield code="b">B6</subfield>
+    <subfield code="b">B6 1979</subfield>
+  </datafield>
+  <datafield tag="082" ind1="0" ind2=" ">
+    <subfield code="a">818/.5407</subfield>
+  </datafield>
+  <datafield tag="090" ind1=" " ind2=" ">
+    <subfield code="a">N200</subfield>
+    <subfield code="b">W665 A2 1979</subfield>
+    <subfield code="p">1</subfield>
+    <subfield code="i">08/19/92 C</subfield>
   </datafield>
   <datafield tag="100" ind1="1" ind2=" ">
-    <subfield code="a">Williams, Emmett.</subfield>
+    <subfield code="a">Williams, Emmett</subfield>
+    <subfield code="0">http://id.loc.gov/authorities/names/n50015746</subfield>
+    <subfield code="1">http://viaf.org/viaf/51836797</subfield>
   </datafield>
-  <datafield tag="245" ind1="0" ind2="4">
-    <subfield code="a">The boy and the bird </subfield>
+  <datafield tag="245" ind1="1" ind2="4">
+    <subfield code="a">The boy and the bird /</subfield>
+    <subfield code="c">Emmett Williams.</subfield>
   </datafield>
   <datafield tag="260" ind1=" " ind2=" ">
-    <subfield code="a">[Köln]</subfield>
-    <subfield code="b">Edition H. Mayer</subfield>
-    <subfield code="c">[1969]</subfield>
+    <subfield code="a">Stuttgart ;</subfield>
+    <subfield code="a">London :</subfield>
+    <subfield code="b">Edition Hansjörg Mayer,</subfield>
+    <subfield code="c">1979.</subfield>
   </datafield>
   <datafield tag="300" ind1=" " ind2=" ">
-    <subfield code="a">90 l.</subfield>
-    <subfield code="c">23 x 25 cm.</subfield>
+    <subfield code="a">223 p. :</subfield>
+    <subfield code="b">numerous ill. ;</subfield>
+    <subfield code="c">23 cm.</subfield>
   </datafield>
   <datafield tag="336" ind1=" " ind2=" ">
     <subfield code="a">text</subfield>
@@ -64,12 +75,197 @@
     <subfield code="b">nc</subfield>
     <subfield code="2">rdacarrier</subfield>
   </datafield>
-  <datafield tag="991" ind1=" " ind2=" ">
-    <subfield code="b">c-GenColl</subfield>
-    <subfield code="h">PS3573.I449</subfield>
-    <subfield code="i">B6</subfield>
-    <subfield code="t">Copy 1</subfield>
-    <subfield code="w">PREM</subfield>
+  <datafield tag="500" ind1=" " ind2=" ">
+    <subfield code="3">Brooklyn:</subfield>
+    <subfield code="a">"With an original drawing by Emmett Williams" in pocket.</subfield>
   </datafield>
-<datafield tag="999" ind1=" " ind2=" "><subfield code="a">4G5VQYWM</subfield><subfield code="b">williams / the boy and the bird</subfield><subfield code="c">title-author</subfield><subfield code="d">lc</subfield></datafield></record>
+  <datafield tag="541" ind1=" " ind2=" ">
+    <subfield code="3">MoMA:</subfield>
+    <subfield code="a">Silverman Fluxus Collection Reference Library.</subfield>
+    <subfield code="5">NNMoMA</subfield>
+  </datafield>
+  <datafield tag="583" ind1=" " ind2=" ">
+    <subfield code="3">MoMA:</subfield>
+    <subfield code="a">Housed</subfield>
+    <subfield code="c">20190312</subfield>
+    <subfield code="i">Placed in four-flap enclosure</subfield>
+    <subfield code="2">local</subfield>
+    <subfield code="5">NNMoMA</subfield>
+  </datafield>
+  <datafield tag="583" ind1=" " ind2=" ">
+    <subfield code="3">MoMA:</subfield>
+    <subfield code="x">Housing funded by Library Trustee Committee 20181108</subfield>
+    <subfield code="5">NNMoMA</subfield>
+  </datafield>
+  <datafield tag="600" ind1="1" ind2="0">
+    <subfield code="a">Williams, Emmett</subfield>
+    <subfield code="0">http://id.loc.gov/authorities/names/n50015746</subfield>
+    <subfield code="1">http://viaf.org/viaf/51836797</subfield>
+  </datafield>
+  <datafield tag="655" ind1=" " ind2="7">
+    <subfield code="a">Artists' books</subfield>
+    <subfield code="y">1979.</subfield>
+    <subfield code="2">aat</subfield>
+  </datafield>
+  <datafield tag="655" ind1=" " ind2="7">
+    <subfield code="a">Artists' books</subfield>
+    <subfield code="z">United States.</subfield>
+    <subfield code="2">aat</subfield>
+  </datafield>
+  <datafield tag="852" ind1=" " ind2=" ">
+    <subfield code="a">NNMoMA</subfield>
+    <subfield code="x">PRES2019ame</subfield>
+  </datafield>
+  <datafield tag="902" ind1=" " ind2=" ">
+    <subfield code="a">200723</subfield>
+    <subfield code="d">081203</subfield>
+  </datafield>
+  <datafield tag="902" ind1=" " ind2=" ">
+    <subfield code="d">081209</subfield>
+  </datafield>
+  <datafield tag="902" ind1=" " ind2=" ">
+    <subfield code="d">091014</subfield>
+  </datafield>
+  <datafield tag="906" ind1=" " ind2=" ">
+    <subfield code="3">Brooklyn:</subfield>
+    <subfield code="a">2005 Updates</subfield>
+  </datafield>
+  <datafield tag="910" ind1=" " ind2=" ">
+    <subfield code="a">.b846876x</subfield>
+  </datafield>
+  <datafield tag="935" ind1=" " ind2=" ">
+    <subfield code="a">4527 (NBB)</subfield>
+  </datafield>
+  <datafield tag="945" ind1=" " ind2=" ">
+    <subfield code="a">N200</subfield>
+    <subfield code="a">W665 A2 1979</subfield>
+    <subfield code="g">0</subfield>
+    <subfield code="j">0</subfield>
+    <subfield code="l">basa</subfield>
+    <subfield code="o">-</subfield>
+    <subfield code="p">$0.00</subfield>
+    <subfield code="q">-</subfield>
+    <subfield code="r">-</subfield>
+    <subfield code="s">-</subfield>
+    <subfield code="t">2</subfield>
+    <subfield code="u">0</subfield>
+    <subfield code="v">0</subfield>
+    <subfield code="w">0</subfield>
+    <subfield code="x">0</subfield>
+    <subfield code="y">.i17605623</subfield>
+    <subfield code="z">081209</subfield>
+  </datafield>
+  <datafield tag="945" ind1=" " ind2=" ">
+    <subfield code="a">PS3573.I449</subfield>
+    <subfield code="a">B6 1979</subfield>
+    <subfield code="g">0</subfield>
+    <subfield code="i">300507927</subfield>
+    <subfield code="j">0</subfield>
+    <subfield code="l">mqsx</subfield>
+    <subfield code="o">4</subfield>
+    <subfield code="p">$0.00</subfield>
+    <subfield code="q">-</subfield>
+    <subfield code="r">-</subfield>
+    <subfield code="s">-</subfield>
+    <subfield code="t">0</subfield>
+    <subfield code="u">1</subfield>
+    <subfield code="v">0</subfield>
+    <subfield code="w">1</subfield>
+    <subfield code="x">0</subfield>
+    <subfield code="y">.i18824833</subfield>
+    <subfield code="z">091014</subfield>
+  </datafield>
+  <datafield tag="948" ind1=" " ind2=" ">
+    <subfield code="a">RDA ENRICHED</subfield>
+  </datafield>
+  <datafield tag="948" ind1=" " ind2=" ">
+    <subfield code="a">LTI 11/14/2008</subfield>
+  </datafield>
+  <datafield tag="948" ind1=" " ind2=" ">
+    <subfield code="a">MARS</subfield>
+  </datafield>
+  <datafield tag="950" ind1=" " ind2=" ">
+    <subfield code="3">Brooklyn:</subfield>
+    <subfield code="i">08/19/92 C</subfield>
+    <subfield code="5">0:</subfield>
+    <subfield code="l">1MAIN</subfield>
+  </datafield>
+  <datafield tag="952" ind1=" " ind2=" ">
+    <subfield code="a">NNMoMA</subfield>
+    <subfield code="x">PRES2019ame</subfield>
+  </datafield>
+  <datafield tag="955" ind1=" " ind2=" ">
+    <subfield code="3">Brooklyn:</subfield>
+    <subfield code="s">04/81 Gift of Patrick R. DiPaola</subfield>
+    <subfield code="i">08/19/92 C</subfield>
+    <subfield code="l">1MAIN</subfield>
+  </datafield>
+  <datafield tag="983" ind1=" " ind2=" ">
+    <subfield code="3">MoMA:</subfield>
+    <subfield code="a">Housed</subfield>
+    <subfield code="c">20190312</subfield>
+    <subfield code="i">Placed in four-flap enclosure</subfield>
+    <subfield code="2">local</subfield>
+    <subfield code="5">NNMoMA</subfield>
+  </datafield>
+  <datafield tag="983" ind1=" " ind2=" ">
+    <subfield code="3">MoMA:</subfield>
+    <subfield code="x">Housing funded by Library Trustee Committee 20181108</subfield>
+    <subfield code="5">NNMoMA</subfield>
+  </datafield>
+  <datafield tag="996" ind1=" " ind2=" ">
+    <subfield code="b">1</subfield>
+    <subfield code="c">081119</subfield>
+    <subfield code="d">m</subfield>
+    <subfield code="e">1</subfield>
+    <subfield code="f">-</subfield>
+    <subfield code="g">4</subfield>
+    <subfield code="l">bas</subfield>
+    <subfield code="l">mq</subfield>
+  </datafield>
+  <datafield tag="998" ind1=" " ind2=" ">
+    <subfield code="3">Brooklyn:</subfield>
+    <subfield code="a">08/19/92</subfield>
+    <subfield code="t">c</subfield>
+    <subfield code="s">9110</subfield>
+    <subfield code="n">NBB</subfield>
+    <subfield code="w">NYBA92B5430</subfield>
+    <subfield code="d">08/19/92</subfield>
+    <subfield code="c">LHW</subfield>
+    <subfield code="b">RET</subfield>
+    <subfield code="l">NYBA</subfield>
+  </datafield>
+  <datafield tag="AVA" ind1=" " ind2=" ">
+    <subfield code="0">991003647889707141</subfield>
+    <subfield code="8">2294811360007141</subfield>
+    <subfield code="a">01NYA_INST</subfield>
+    <subfield code="b">Brooklyn</subfield>
+    <subfield code="c">Brooklyn Artists' Books</subfield>
+    <subfield code="d">SCR/AB N200 W665 A2 1979</subfield>
+    <subfield code="e">available</subfield>
+    <subfield code="f">1</subfield>
+    <subfield code="g">0</subfield>
+    <subfield code="i">brooklyn</subfield>
+    <subfield code="j">basa</subfield>
+    <subfield code="k">0</subfield>
+    <subfield code="p">1</subfield>
+    <subfield code="q">Brooklyn Museum Libraries &amp; Archives</subfield>
+  </datafield>
+  <datafield tag="AVA" ind1=" " ind2=" ">
+    <subfield code="0">991003647889707141</subfield>
+    <subfield code="8">2294811310007141</subfield>
+    <subfield code="a">01NYA_INST</subfield>
+    <subfield code="b">MoMAQNS</subfield>
+    <subfield code="c">MoMA Offsite Fluxus Collection</subfield>
+    <subfield code="d">PS3573.I449 B6 1979</subfield>
+    <subfield code="e">available</subfield>
+    <subfield code="f">1</subfield>
+    <subfield code="g">0</subfield>
+    <subfield code="i">moma</subfield>
+    <subfield code="j">mqsx</subfield>
+    <subfield code="k">0</subfield>
+    <subfield code="p">2</subfield>
+    <subfield code="q">MoMA QNS Library Offsite Storage</subfield>
+  </datafield>
+<datafield tag="999" ind1=" " ind2=" "><subfield code="a">4G5VQYWM</subfield><subfield code="b">williams / the boy and the bird</subfield><subfield code="c">title-author</subfield><subfield code="d">nyarc</subfield></datafield></record>
 </collection>

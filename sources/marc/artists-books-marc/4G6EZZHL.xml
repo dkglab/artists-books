@@ -1,54 +1,53 @@
 <?xml version='1.0' encoding='utf-8'?>
 <collection xmlns="http://www.loc.gov/MARC21/slim"><record>
-  <leader>01462cam a2200385ua 4500</leader>
-  <controlfield tag="001">991002281179707141</controlfield>
-  <controlfield tag="005">20200618062234.0</controlfield>
-  <controlfield tag="008">860702s1979    xxua          000 0 eng d</controlfield>
-  <datafield tag="035" ind1=" " ind2=" ">
-    <subfield code="a">(nynyarc)b8197271-01nya_inst</subfield>
+  <leader>01659nam a2200373Ma 4500</leader>
+  <controlfield tag="001">991002369969708431</controlfield>
+  <controlfield tag="005">20250612210346.0</controlfield>
+  <controlfield tag="008">970904s1995    sz a          000 0 eng d</controlfield>
+  <datafield tag="024" ind1="8" ind2=" ">
+    <subfield code="a">x282247938</subfield>
   </datafield>
   <datafield tag="035" ind1=" " ind2=" ">
-    <subfield code="a">(OCoLC)78013709</subfield>
-    <subfield code="9">ExL</subfield>
-  </datafield>
-  <datafield tag="035" ind1=" " ind2=" ">
-    <subfield code="9">NYMX86-B2639</subfield>
+    <subfield code="a">(OCoLC)1169906280</subfield>
   </datafield>
   <datafield tag="040" ind1=" " ind2=" ">
-    <subfield code="a">NNMoMA</subfield>
-    <subfield code="c">NNMoMA</subfield>
+    <subfield code="a">LUN</subfield>
+    <subfield code="b">eng</subfield>
+    <subfield code="c">LUN</subfield>
+    <subfield code="d">CLART</subfield>
   </datafield>
   <datafield tag="043" ind1=" " ind2=" ">
-    <subfield code="a">n-us---</subfield>
+    <subfield code="a">n-mx---</subfield>
   </datafield>
   <datafield tag="090" ind1=" " ind2=" ">
-    <subfield code="a">C27234 A12mi</subfield>
-    <subfield code="i">07/11/86 R</subfield>
-    <subfield code="h">07/02/86 C</subfield>
+    <subfield code="a">NF653 .C318.8m 2nd edition</subfield>
   </datafield>
   <datafield tag="100" ind1="1" ind2=" ">
     <subfield code="a">Carrión, Ulises,</subfield>
-    <subfield code="d">1941-1989</subfield>
+    <subfield code="d">1941-1989,</subfield>
+    <subfield code="e">artist.</subfield>
     <subfield code="0">http://id.loc.gov/authorities/names/n90656802</subfield>
-    <subfield code="1">http://viaf.org/viaf/49385858</subfield>
   </datafield>
   <datafield tag="245" ind1="1" ind2="0">
-    <subfield code="a">Mirror Box /</subfield>
-    <subfield code="c">Ulises Carrión.</subfield>
+    <subfield code="a">Mirror box /</subfield>
+    <subfield code="c">Ulises Carriòn</subfield>
   </datafield>
-  <datafield tag="260" ind1=" " ind2=" ">
-    <subfield code="a">[S.l. :</subfield>
-    <subfield code="b">s.n.,</subfield>
-    <subfield code="c">1979?]</subfield>
+  <datafield tag="250" ind1=" " ind2=" ">
+    <subfield code="a">Second edition</subfield>
+  </datafield>
+  <datafield tag="264" ind1=" " ind2="1">
+    <subfield code="a">Genève :</subfield>
+    <subfield code="b">Héros-Limite,</subfield>
+    <subfield code="c">[1995]</subfield>
   </datafield>
   <datafield tag="300" ind1=" " ind2=" ">
-    <subfield code="a">[10] leaves :</subfield>
-    <subfield code="b">all ill. ;</subfield>
-    <subfield code="c">19 cm.</subfield>
+    <subfield code="a">12 unnumbered leaves :</subfield>
+    <subfield code="b">color illustrations ;</subfield>
+    <subfield code="c">19 cm</subfield>
   </datafield>
   <datafield tag="336" ind1=" " ind2=" ">
-    <subfield code="a">text</subfield>
-    <subfield code="b">txt</subfield>
+    <subfield code="a">still image</subfield>
+    <subfield code="b">sti</subfield>
     <subfield code="2">rdacontent</subfield>
   </datafield>
   <datafield tag="337" ind1=" " ind2=" ">
@@ -62,96 +61,68 @@
     <subfield code="2">rdacarrier</subfield>
   </datafield>
   <datafield tag="500" ind1=" " ind2=" ">
-    <subfield code="a">Cover title.</subfield>
+    <subfield code="a">Second "R" of Mirror, in title, backwards; author's last name spelled with mirror image of "ó"</subfield>
+  </datafield>
+  <datafield tag="500" ind1=" " ind2=" ">
+    <subfield code="a">First edition published in 1979</subfield>
+  </datafield>
+  <datafield tag="500" ind1=" " ind2=" ">
+    <subfield code="a">Clark Library has number 95 of an edition of 200.</subfield>
+    <subfield code="5">CLART</subfield>
+  </datafield>
+  <datafield tag="500" ind1=" " ind2=" ">
+    <subfield code="a">Ten synthetic felt sheets stapled together and illustrated with original rubber stamps used for 1979 first edition. -- Jonathan Hill Books</subfield>
+  </datafield>
+  <datafield tag="650" ind1=" " ind2="0">
+    <subfield code="a">Boxers (Sports)</subfield>
+    <subfield code="0">http://id.loc.gov/authorities/subjects/sh85016180</subfield>
   </datafield>
   <datafield tag="655" ind1=" " ind2="7">
-    <subfield code="a">Artists' books</subfield>
-    <subfield code="y">1979?</subfield>
+    <subfield code="a">Artists' books (books)</subfield>
+    <subfield code="2">aat</subfield>
+  </datafield>
+  <datafield tag="655" ind1=" " ind2="7">
+    <subfield code="a">Rubber stamp art.</subfield>
     <subfield code="2">aat</subfield>
   </datafield>
   <datafield tag="902" ind1=" " ind2=" ">
-    <subfield code="a">201124</subfield>
-    <subfield code="d">081129</subfield>
+    <subfield code="a">Processed by Backstage 2022-02</subfield>
   </datafield>
   <datafield tag="902" ind1=" " ind2=" ">
-    <subfield code="d">081205</subfield>
+    <subfield code="a">Processed by Backstage 2022-08</subfield>
   </datafield>
-  <datafield tag="910" ind1=" " ind2=" ">
-    <subfield code="a">.b8197271</subfield>
+  <datafield tag="907" ind1=" " ind2=" ">
+    <subfield code="a">.b12563535</subfield>
+    <subfield code="b">01-04-24</subfield>
+    <subfield code="c">11-24-20</subfield>
   </datafield>
-  <datafield tag="935" ind1=" " ind2=" ">
-    <subfield code="a">14578 (NNMoMA)</subfield>
-  </datafield>
-  <datafield tag="945" ind1=" " ind2=" ">
-    <subfield code="a">C27234 A12mi</subfield>
-    <subfield code="g">0</subfield>
-    <subfield code="i">300188695</subfield>
-    <subfield code="j">0</subfield>
-    <subfield code="l">mma</subfield>
-    <subfield code="o">-</subfield>
-    <subfield code="p">$0.00</subfield>
-    <subfield code="q">-</subfield>
-    <subfield code="r">-</subfield>
-    <subfield code="s">-</subfield>
-    <subfield code="t">2</subfield>
-    <subfield code="u">7</subfield>
-    <subfield code="v">0</subfield>
-    <subfield code="w">7</subfield>
-    <subfield code="x">0</subfield>
-    <subfield code="y">.i14096900</subfield>
-    <subfield code="z">081205</subfield>
-  </datafield>
-  <datafield tag="948" ind1=" " ind2=" ">
-    <subfield code="a">RDA ENRICHED</subfield>
-  </datafield>
-  <datafield tag="948" ind1=" " ind2=" ">
-    <subfield code="a">LTI 08/06/2012</subfield>
-  </datafield>
-  <datafield tag="948" ind1=" " ind2=" ">
-    <subfield code="a">MARS</subfield>
-  </datafield>
-  <datafield tag="950" ind1=" " ind2=" ">
-    <subfield code="3">MoMA:</subfield>
-    <subfield code="l">AB</subfield>
-    <subfield code="u">AB per CP</subfield>
-    <subfield code="h">07/02/86 C</subfield>
-  </datafield>
-  <datafield tag="996" ind1=" " ind2=" ">
-    <subfield code="b">1</subfield>
-    <subfield code="c">081119</subfield>
-    <subfield code="d">m</subfield>
-    <subfield code="e">1</subfield>
-    <subfield code="f">-</subfield>
-    <subfield code="g">0</subfield>
-    <subfield code="l">mm</subfield>
+  <datafield tag="990" ind1=" " ind2=" ">
+    <subfield code="a">Artists' books</subfield>
   </datafield>
   <datafield tag="998" ind1=" " ind2=" ">
-    <subfield code="3">MoMA:</subfield>
-    <subfield code="a">07/11/86</subfield>
-    <subfield code="t">c</subfield>
-    <subfield code="s">9114</subfield>
-    <subfield code="n">NNMoMA</subfield>
-    <subfield code="w">NYMX86B2639</subfield>
-    <subfield code="d">07/02/86</subfield>
-    <subfield code="c">DAS</subfield>
-    <subfield code="b">DJW</subfield>
-    <subfield code="l">NYMX</subfield>
+    <subfield code="a">abbib</subfield>
+    <subfield code="b">08-11-21</subfield>
+    <subfield code="c">m</subfield>
+    <subfield code="d">-</subfield>
+    <subfield code="e">-</subfield>
+    <subfield code="f">eng</subfield>
+    <subfield code="g">sz</subfield>
+    <subfield code="h">0</subfield>
   </datafield>
   <datafield tag="AVA" ind1=" " ind2=" ">
-    <subfield code="0">991002281179707141</subfield>
-    <subfield code="8">2299710430007141</subfield>
-    <subfield code="a">01NYA_INST</subfield>
-    <subfield code="b">MoMA</subfield>
-    <subfield code="c">MoMA Manhattan Artists' Books</subfield>
-    <subfield code="d">C27234 A12mi</subfield>
+    <subfield code="0">991002369969708431</subfield>
+    <subfield code="8">2217181680008431</subfield>
+    <subfield code="a">01CLARKART_INST</subfield>
+    <subfield code="b">MAIN</subfield>
+    <subfield code="c">Artists Books</subfield>
+    <subfield code="d">NF653 .C318.8m 2nd edition</subfield>
     <subfield code="e">available</subfield>
     <subfield code="f">1</subfield>
     <subfield code="g">0</subfield>
-    <subfield code="i">moma</subfield>
-    <subfield code="j">mma</subfield>
-    <subfield code="k">1</subfield>
+    <subfield code="j">ABX</subfield>
+    <subfield code="k">0</subfield>
     <subfield code="p">1</subfield>
-    <subfield code="q">Museum of Modern Art Library</subfield>
+    <subfield code="q">Clark</subfield>
   </datafield>
-<datafield tag="999" ind1=" " ind2=" "><subfield code="a">4G6EZZHL</subfield><subfield code="b">mirror box</subfield><subfield code="c">title</subfield><subfield code="d">nyarc</subfield></datafield></record>
+<datafield tag="999" ind1=" " ind2=" "><subfield code="a">4G6EZZHL</subfield><subfield code="b">carrion / mirror box</subfield><subfield code="c">title-author</subfield><subfield code="d">clark</subfield></datafield></record>
 </collection>

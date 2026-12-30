@@ -470,15 +470,6 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
         skos:prefLabel   "Case"@en;
         ab:matchKey      "cases-containers" .
 
-<https://dkglab.github.io/ns/artists-books/construction/box-set>
-        rdf:type        skos:Concept;
-        rdfs:label      "Box set"@en;
-        skos:altLabel   "Box sets."@en;
-        skos:broader    <https://dkglab.github.io/ns/artists-books/construction/category/enclosure>;
-        skos:inScheme   ab:construction-methods;
-        skos:prefLabel  "Box set"@en;
-        ab:matchKey     "box-sets" .
-
 <https://dkglab.github.io/ns/artists-books/construction/box>
         rdf:type         skos:Concept;
         rdfs:label       "Box"@en;
@@ -1190,7 +1181,7 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
 <https://dkglab.github.io/ns/artists-books/construction/stamping-by-hand>
         rdf:type        skos:Concept;
         rdfs:label      "Stamping (by hand)"@en;
-        skos:altLabel   "Rubber stamp printing."@en , "Rubber stamp art"@en;
+        skos:altLabel   "Rubber stamp printing."@en , "Rubber stamp art."@en , "Rubber stamp art"@en;
         skos:broader    <https://dkglab.github.io/ns/artists-books/construction/category/process-technique>;
         skos:inScheme   ab:construction-methods;
         skos:prefLabel  "Stamping (by hand)"@en;
@@ -1303,12 +1294,12 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
 <https://dkglab.github.io/ns/artists-books/construction/photography>
         rdf:type         skos:Concept;
         rdfs:label       "Photography"@en;
-        skos:altLabel    "Photoalbum"@en , "Photography, Artistic"@en , "Photographs, Original."@en , "Photographs, Original"@en , "Foto's"@en , "Foto's."@en , "Glass negatives."@en , "Photomontages (visual works)."@en , "Photography."@en , "Photographic prints."@en , "Manipulated photographs"@en , "art photography."@en , "art photography"@en , "Anaglyphs."@en , "Fotografie"@en , "Architectural photography."@en , "Black-and-white photography."@en , "Manipulated photographs."@en , "Fotonovelas."@en , "Documentary photographs."@en , "Photographs"@en , "Photographical works."@en , "Fotografické publikace."@en , "Landscape photography."@en , "Art photography."@en , "Photography, Artistic."@en , "Photographic sequence."@en , "Photographic sequence"@en , "Photographs."@en , "Documentary photography."@en , "Documentary photography"@en;
+        skos:altLabel    "Photoalbum"@en , "Photography, Artistic"@en , "Photographs, Original."@en , "Photographs, Original"@en , "Foto's"@en , "Foto's."@en , "Glass negatives."@en , "Photography."@en , "Photographic prints."@en , "Manipulated photographs"@en , "art photography."@en , "art photography"@en , "Anaglyphs."@en , "Fotografie"@en , "Architectural photography."@en , "Black-and-white photography."@en , "Manipulated photographs."@en , "Fotonovelas."@en , "Documentary photographs."@en , "Photographs"@en , "Photographical works."@en , "Fotografické publikace."@en , "Landscape photography."@en , "Art photography."@en , "Photography, Artistic."@en , "Photographic sequence."@en , "Photographic sequence"@en , "Photographs."@en , "Documentary photography."@en , "Documentary photography"@en;
         skos:broader     <https://dkglab.github.io/ns/artists-books/construction/category/process-technique>;
         skos:exactMatch  <https://id.loc.gov/authorities/genreForms/gf2017027249> , <http://vocab.getty.edu/aat/300162056> , <http://vocab.getty.edu/aat/300127269> , <http://vocab.getty.edu/aat/300046300> , <http://id.worldcat.org/fast/1986270> , <http://id.worldcat.org/fast/1774325> , <http://id.loc.gov/authorities/genreForms/gf2017027230> , <http://vocab.getty.edu/aat/300178594> , <http://id.worldcat.org/fast/1423689>;
         skos:inScheme    ab:construction-methods;
         skos:prefLabel   "Photography"@en;
-        ab:matchKey      "photoalbum" , "photographs-original" , "foto-s" , "glass-negatives" , "photomontages-visual-works" , "photography" , "photographic-prints" , "anaglyphs" , "fotografie" , "architectural-photography" , "black-and-white-photography" , "manipulated-photographs" , "fotonovelas" , "documentary-photographs" , "photographical-works" , "fotografick-publikace" , "landscape-photography" , "art-photography" , "photography-artistic" , "photographic-sequence" , "photographs" , "documentary-photography" .
+        ab:matchKey      "photoalbum" , "photographs-original" , "foto-s" , "glass-negatives" , "photography" , "photographic-prints" , "anaglyphs" , "fotografie" , "architectural-photography" , "black-and-white-photography" , "manipulated-photographs" , "fotonovelas" , "documentary-photographs" , "photographical-works" , "fotografick-publikace" , "landscape-photography" , "art-photography" , "photography-artistic" , "photographic-sequence" , "photographs" , "documentary-photography" .
 
 <https://dkglab.github.io/ns/artists-books/construction/photocopy>
         rdf:type        skos:Concept;
@@ -1711,7 +1702,7 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
 <https://dkglab.github.io/ns/artists-books/construction/wood>
         rdf:type         skos:Concept;
         rdfs:label       "Wood"@en;
-        skos:altLabel    "Wood."@en , "Wood (plant material)."@en , "Wood (plant material)"@en , "Wooden bindings"@en , "wood"@en;
+        skos:altLabel    "Wood."@en , "Wood (plant material)"@en , "Wooden bindings"@en , "wood"@en;
         skos:broader     <https://dkglab.github.io/ns/artists-books/construction/category/material>;
         skos:exactMatch  <http://vocab.getty.edu/aat/300011914> , <http://rdaregistry.info/termList/RDAMaterial/1045>;
         skos:inScheme    ab:construction-methods;
@@ -1900,12 +1891,12 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
 <https://dkglab.github.io/ns/artists-books/construction/natural-material>
         rdf:type         skos:Concept;
         rdfs:label       "Natural materials (sticks, rocks, flora…)"@en;
-        skos:altLabel    "Straw fibers."@en , "Stone (worked rock)."@en , "Organic materials."@en , "Bamboo"@en , "Sand."@en , "Earth (soil)"@en , "Sticks (object genre)"@en , "Plant material."@en;
+        skos:altLabel    "Straw fibers."@en , "Organic materials."@en , "Bamboo"@en , "Sand."@en , "Earth (soil)"@en , "Sticks (object genre)"@en , "Plant material."@en;
         skos:broader     <https://dkglab.github.io/ns/artists-books/construction/category/material>;
         skos:exactMatch  <http://vocab.getty.edu/aat/300014341> , <http://vocab.getty.edu/aat/300011734> , <http://vocab.getty.edu/aat/300014681> , <http://vocab.getty.edu/aat/300124117>;
         skos:inScheme    ab:construction-methods;
         skos:prefLabel   "Natural materials (sticks, rocks, flora…)"@en;
-        ab:matchKey      "straw-fibers" , "stone-worked-rock" , "organic-materials" , "bamboo" , "plant-material" , "sand" , "earth-soil" , "sticks-object-genre" .
+        ab:matchKey      "straw-fibers" , "organic-materials" , "bamboo" , "plant-material" , "sand" , "earth-soil" , "sticks-object-genre" .
 
 <https://dkglab.github.io/ns/artists-books/construction/mixed-media>
         rdf:type         skos:Concept;
@@ -1986,12 +1977,12 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
 <https://dkglab.github.io/ns/artists-books/construction/found-object>
         rdf:type         skos:Concept;
         rdfs:label       "Found object/s"@en;
-        skos:altLabel    "Thumbtacks."@en , "Pins (fasteners)."@en , "Hinges (hardware)."@en , "Newspaper clippings."@en , "Life preservers."@en , "Nails (fasteners)"@en , "Bottles."@en , "Cans (containers)"@en , "Sails."@en;
+        skos:altLabel    "Thumbtacks."@en , "Pins (fasteners)."@en , "Newspaper clippings."@en , "Life preservers."@en , "Nails (fasteners)"@en , "Bottles."@en , "Cans (containers)"@en , "Sails."@en;
         skos:broader     <https://dkglab.github.io/ns/artists-books/construction/category/material>;
         skos:exactMatch  <http://vocab.getty.edu/aat/300036449> , <http://vocab.getty.edu/aat/300429554> , <http://vocab.getty.edu/aat/300247399> , <http://vocab.getty.edu/aat/300033565> , <http://vocab.getty.edu/aat/300045627> , <http://vocab.getty.edu/aat/300045657> , <http://vocab.getty.edu/aat/300185694>;
         skos:inScheme    ab:construction-methods;
         skos:prefLabel   "Found object/s"@en;
-        ab:matchKey      "thumbtacks" , "pins-fasteners" , "hinges-hardware" , "newspaper-clippings" , "life-preservers" , "sails" , "nails-fasteners" , "bottles" , "cans-containers" .
+        ab:matchKey      "thumbtacks" , "pins-fasteners" , "newspaper-clippings" , "life-preservers" , "sails" , "nails-fasteners" , "bottles" , "cans-containers" .
 
 <https://dkglab.github.io/ns/artists-books/construction/felt>
         rdf:type        skos:Concept;

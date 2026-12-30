@@ -209,7 +209,9 @@ because lib 1 carries almost no `sameAs` (just 7 of its 1,341 books).
   `decision` ∈ `same` (duplicate: merge) / `no` (a distinct work that
   legitimately shares the record) / `wrong-marc` (a distinct work with a bad
   harvest match: fix or drop the record) / `unsure`; blank = not yet reviewed.
-  Nothing reads it back into the dedup yet.
+  Nothing reads it back into the dedup yet. The `wrong-marc` records are on the
+  reject list (#214), which leaves some rows here whose group is gone from the
+  sheet: keep them, since they still say which books to merge.
 - `cross-track-review.csv` — the **generated** review surface for works that may
   be in **both** lists (#113). The dedup runs each list on its own, so a work
   that is both an artist's book and a reference work (Keith Smith's *Two hundred

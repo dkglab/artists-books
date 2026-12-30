@@ -1,75 +1,93 @@
 <?xml version='1.0' encoding='utf-8'?>
 <collection xmlns="http://www.loc.gov/MARC21/slim"><record>
-  <leader>01875nam a2200373Ia 4500</leader>
-  <controlfield tag="001">ocm02500995</controlfield>
-  <controlfield tag="005">20250801113819.0</controlfield>
-  <controlfield tag="008">761013t19631963nyu           000 0 eng  </controlfield>
+  <leader>03534cam a22007814a 4500</leader>
+  <controlfield tag="001">9926896560001551</controlfield>
+  <controlfield tag="005">20251112175825.0</controlfield>
+  <controlfield tag="008">890818s1970    nyuag         000 0 eng c</controlfield>
+  <controlfield tag="009">9926896560001551</controlfield>
   <datafield tag="010" ind1=" " ind2=" ">
-    <subfield code="a">   63017544</subfield>
+    <subfield code="a">67017544</subfield>
   </datafield>
   <datafield tag="019" ind1=" " ind2=" ">
-    <subfield code="a">1132921038</subfield>
-    <subfield code="a">1175987108</subfield>
+    <subfield code="a">224795</subfield>
+  </datafield>
+  <datafield tag="035" ind1=" " ind2=" ">
+    <subfield code="9">93-B3590</subfield>
+  </datafield>
+  <datafield tag="035" ind1=" " ind2=" ">
+    <subfield code="z">(CMalG)314533-gettydb-Voyager</subfield>
+  </datafield>
+  <datafield tag="035" ind1=" " ind2=" ">
+    <subfield code="a">(OCoLC)38913431</subfield>
   </datafield>
   <datafield tag="040" ind1=" " ind2=" ">
-    <subfield code="a">DLC</subfield>
+    <subfield code="a">NUI</subfield>
     <subfield code="b">eng</subfield>
-    <subfield code="c">IRU</subfield>
-    <subfield code="d">DLC</subfield>
-    <subfield code="d">NOC</subfield>
-    <subfield code="d">UtOrBLW</subfield>
+    <subfield code="c">NUI</subfield>
+    <subfield code="d">OCLCQ</subfield>
+    <subfield code="d">AZS</subfield>
+    <subfield code="d">LVB</subfield>
+    <subfield code="d">ANC</subfield>
+    <subfield code="d">UAB</subfield>
+    <subfield code="d">CIA</subfield>
+    <subfield code="d">OCLCQ</subfield>
+    <subfield code="d">OCLCO</subfield>
   </datafield>
-  <datafield tag="050" ind1="0" ind2="0">
+  <datafield tag="042" ind1=" " ind2=" ">
+    <subfield code="a">pcc</subfield>
+  </datafield>
+  <datafield tag="043" ind1=" " ind2=" ">
+    <subfield code="a">e-gw---</subfield>
+  </datafield>
+  <datafield tag="045" ind1=" " ind2=" ">
+    <subfield code="a">x0x7</subfield>
+  </datafield>
+  <datafield tag="049" ind1=" " ind2=" ">
+    <subfield code="a">JPGA</subfield>
+  </datafield>
+  <datafield tag="050" ind1=" " ind2="4">
     <subfield code="a">PS536</subfield>
-    <subfield code="b">.Y67</subfield>
-    <subfield code="0">http://id.loc.gov/authorities/classification/PS1-PS3626</subfield>
+    <subfield code="b">.A67 1970</subfield>
   </datafield>
-  <datafield tag="100" ind1="1" ind2=" ">
-    <subfield code="a">Young, La Monte,</subfield>
-    <subfield code="e">editor.</subfield>
-    <subfield code="0">http://id.loc.gov/authorities/names/n82020023</subfield>
-    <subfield code="1">http://viaf.org/viaf/5464112</subfield>
-    <subfield code="1">http://isni.org/isni/0000000109506831.</subfield>
+  <datafield tag="245" ind1="0" ind2="3">
+    <subfield code="a">An anthology of chance operations ... /</subfield>
+    <subfield code="c">by George Brecht [and others] ; La Monte Young, editor ; George Maciunas, designer.</subfield>
   </datafield>
-  <datafield tag="245" ind1="1" ind2="3">
-    <subfield code="a">An anthology of chance operations... /</subfield>
-    <subfield code="c">By George Brecht [and others.</subfield>
+  <datafield tag="250" ind1=" " ind2=" ">
+    <subfield code="a">2nd ed.</subfield>
   </datafield>
-  <datafield tag="264" ind1=" " ind2="1">
-    <subfield code="a">Bronx, N.Y. :</subfield>
-    <subfield code="b">L. Young &amp; J. Mac Low,</subfield>
-    <subfield code="c">[1963]</subfield>
-  </datafield>
-  <datafield tag="264" ind1=" " ind2="4">
-    <subfield code="c">[©1963]</subfield>
+  <datafield tag="260" ind1=" " ind2=" ">
+    <subfield code="a">[New York] :</subfield>
+    <subfield code="b">H. Friedrich,</subfield>
+    <subfield code="c">1970.</subfield>
   </datafield>
   <datafield tag="300" ind1=" " ind2=" ">
     <subfield code="a">1 volume (unpaged) :</subfield>
-    <subfield code="b">illustrations ;</subfield>
-    <subfield code="c">20 x 23 cm.</subfield>
+    <subfield code="b">illustrations, music ;</subfield>
+    <subfield code="c">21 x 23 cm</subfield>
   </datafield>
   <datafield tag="336" ind1=" " ind2=" ">
     <subfield code="a">text</subfield>
     <subfield code="b">txt</subfield>
     <subfield code="2">rdacontent</subfield>
-    <subfield code="0">http://rdaregistry.info/termList/RDAContentType/1020.</subfield>
   </datafield>
   <datafield tag="337" ind1=" " ind2=" ">
     <subfield code="a">unmediated</subfield>
     <subfield code="b">n</subfield>
     <subfield code="2">rdamedia</subfield>
-    <subfield code="0">http://rdaregistry.info/termList/RDAMediaType/1007.</subfield>
   </datafield>
   <datafield tag="338" ind1=" " ind2=" ">
     <subfield code="a">volume</subfield>
     <subfield code="b">nc</subfield>
     <subfield code="2">rdacarrier</subfield>
-    <subfield code="0">http://rdaregistry.info/termList/RDACarrierType/1049.</subfield>
   </datafield>
-  <datafield tag="340" ind1=" " ind2=" ">
-    <subfield code="p">illustration</subfield>
-    <subfield code="2">rdaill</subfield>
-    <subfield code="0">http://rdaregistry.info/termList/IllusContent/1014.</subfield>
+  <datafield tag="590" ind1=" " ind2=" ">
+    <subfield code="3">copy 3</subfield>
+    <subfield code="a">Library's copy 3 has signature on page 2 of cover, dated 1971.</subfield>
+  </datafield>
+  <datafield tag="590" ind1=" " ind2=" ">
+    <subfield code="3">copy 4</subfield>
+    <subfield code="a">Library's copy is inscribed on page 2 of cover: Property of Simone Forti.</subfield>
   </datafield>
   <datafield tag="500" ind1=" " ind2=" ">
     <subfield code="a">With music by John Cage and others.</subfield>
@@ -77,58 +95,157 @@
   <datafield tag="500" ind1=" " ind2=" ">
     <subfield code="a">Part of material laid in.</subfield>
   </datafield>
-  <datafield tag="648" ind1=" " ind2="7">
-    <subfield code="a">20th century</subfield>
-    <subfield code="2">fast.</subfield>
+  <datafield tag="500" ind1=" " ind2=" ">
+    <subfield code="a">Chance compositions, poetry, stories, dance constructions, etc. by George Brecht, Claus Bremer, Earle Brown, Joseph Byrd, John Cage, David Degener, Walter de Maria, Henry Flynt, Yoko Ono, Dick Higgins, Toshi Ichiyanagi, Terry Jennings Dennis, Ding Dong, Ray Johnson, Jackson Mac Low, Richard Maxfield, Malka Safro, Simone Forti, Nam June Paik, Terry Riley, Diter Rot, James Waring, Emmett Williams, Christian Wolff, La Monte Young.</subfield>
+  </datafield>
+  <datafield tag="505" ind1="0" ind2=" ">
+    <subfield code="a">George Brecht -- Claus Bremer -- Earle Brown -- Joseph Byrd -- John Cage -- David Degener -- Walter De Maria -- Henry Flynt -- Yoko Ono -- Dick Higgins -- Toshi Ichiyanagi -- Terry Jennings -- Dennis -- Ding Dong -- Ray Johnson -- Jackson Mac Low -- Richard Maxfield -- Malka Safro -- Simone Forti -- Nam June Paik -- Terry Riley -- Diter Rot [Dieter Roth] -- James Waring -- Emmett Williams -- Christian Wolff -- La Monte Young.</subfield>
+  </datafield>
+  <datafield tag="655" ind1=" " ind2="0">
+    <subfield code="a">Artists' books.</subfield>
+  </datafield>
+  <datafield tag="600" ind1="1" ind2="0">
+    <subfield code="a">Brecht, George.</subfield>
   </datafield>
   <datafield tag="650" ind1=" " ind2="0">
     <subfield code="a">American literature</subfield>
     <subfield code="y">20th century.</subfield>
-    <subfield code="0">http://id.loc.gov/authorities/subjects/sh85004341.</subfield>
+  </datafield>
+  <datafield tag="650" ind1=" " ind2="0">
+    <subfield code="a">Instrumental music.</subfield>
   </datafield>
   <datafield tag="650" ind1=" " ind2="0">
     <subfield code="a">Aleatory music.</subfield>
-    <subfield code="0">http://id.loc.gov/authorities/subjects/sh85022486.</subfield>
   </datafield>
-  <datafield tag="650" ind1=" " ind2="7">
-    <subfield code="a">Aleatory music.</subfield>
-    <subfield code="2">fast</subfield>
-    <subfield code="0">http://id.worldcat.org/fast/804693.</subfield>
+  <datafield tag="650" ind1=" " ind2="0">
+    <subfield code="a">Artists' books.</subfield>
   </datafield>
-  <datafield tag="650" ind1=" " ind2="7">
-    <subfield code="a">American literature.</subfield>
-    <subfield code="2">fast</subfield>
-    <subfield code="0">http://id.worldcat.org/fast/807113.</subfield>
+  <datafield tag="650" ind1=" " ind2="0">
+    <subfield code="a">Fluxus (Group of artists)</subfield>
+  </datafield>
+  <datafield tag="650" ind1=" " ind2="6">
+    <subfield code="a">Littérature américaine</subfield>
+    <subfield code="y">20e siècle</subfield>
+    <subfield code="v">Anthologies.</subfield>
+  </datafield>
+  <datafield tag="650" ind1=" " ind2="6">
+    <subfield code="a">Musique instrumentale.</subfield>
+  </datafield>
+  <datafield tag="650" ind1=" " ind2="6">
+    <subfield code="a">Musique</subfield>
+    <subfield code="z">États-Unis.</subfield>
   </datafield>
   <datafield tag="655" ind1=" " ind2="7">
-    <subfield code="a">Instrumental music.</subfield>
-    <subfield code="2">lcgft.</subfield>
+    <subfield code="a">Autographs.</subfield>
+    <subfield code="2">rbmscv</subfield>
+    <subfield code="5">CMalG</subfield>
   </datafield>
-  <datafield tag="648" ind1=" " ind2="7">
-    <subfield code="a">1900-1999</subfield>
-    <subfield code="2">fast.</subfield>
+  <datafield tag="700" ind1="1" ind2=" ">
+    <subfield code="a">Brecht, George.</subfield>
   </datafield>
-  <datafield tag="651" ind1=" " ind2="7">
-    <subfield code="a">United States.</subfield>
-    <subfield code="2">fast</subfield>
-    <subfield code="0">http://id.worldcat.org/fast/1204155.</subfield>
+  <datafield tag="700" ind1="1" ind2=" ">
+    <subfield code="a">Young, La Monte.</subfield>
   </datafield>
-  <datafield tag="915" ind1=" " ind2=" ">
-    <subfield code="9">MARS 2025/08/05</subfield>
+  <datafield tag="700" ind1="1" ind2=" ">
+    <subfield code="a">Maciunas, George,</subfield>
+    <subfield code="d">1931-1978.</subfield>
   </datafield>
-  <datafield tag="915" ind1=" " ind2=" ">
-    <subfield code="9">Under Authority Control.  Baseline July 2025</subfield>
+  <datafield tag="905" ind1=" " ind2="1">
+    <subfield code="a">1</subfield>
+    <subfield code="b">02/24/93 IZ</subfield>
+    <subfield code="c">MAI</subfield>
+    <subfield code="e">DC</subfield>
   </datafield>
-  <datafield tag="998" ind1=" " ind2=" ">
-    <subfield code="a">wc</subfield>
-    <subfield code="b">10-01-04</subfield>
-    <subfield code="c">m</subfield>
-    <subfield code="d">a  </subfield>
-    <subfield code="e">-</subfield>
-    <subfield code="f">eng</subfield>
-    <subfield code="g">nyu</subfield>
-    <subfield code="h">3</subfield>
-    <subfield code="i">1</subfield>
+  <datafield tag="905" ind1=" " ind2="2">
+    <subfield code="a">2</subfield>
+    <subfield code="b">10/12/94 IZ</subfield>
+    <subfield code="c">MAI</subfield>
+    <subfield code="e">DC</subfield>
   </datafield>
-<datafield tag="999" ind1=" " ind2=" "><subfield code="a">MINWBDTY</subfield><subfield code="b">young / an anthology of chance operations</subfield><subfield code="c">title-author</subfield><subfield code="d">unc</subfield></datafield></record>
+  <datafield tag="906" ind1=" " ind2="1">
+    <subfield code="a">MAENZ</subfield>
+  </datafield>
+  <datafield tag="906" ind1=" " ind2="2">
+    <subfield code="a">Bound &amp; Unbound</subfield>
+    <subfield code="c">New York, NY</subfield>
+  </datafield>
+  <datafield tag="909" ind1=" " ind2="1">
+    <subfield code="a">JME</subfield>
+  </datafield>
+  <datafield tag="909" ind1=" " ind2="2">
+    <subfield code="a">JME</subfield>
+  </datafield>
+  <datafield tag="911" ind1=" " ind2=" ">
+    <subfield code="a">Galerie Paul Maenz</subfield>
+    <subfield code="e">c.1</subfield>
+  </datafield>
+  <datafield tag="911" ind1=" " ind2=" ">
+    <subfield code="a">Harald Szeemann Collection</subfield>
+    <subfield code="e">c.3</subfield>
+  </datafield>
+  <datafield tag="911" ind1=" " ind2=" ">
+    <subfield code="a">Simone Forti Collection</subfield>
+    <subfield code="e">c.4</subfield>
+  </datafield>
+  <datafield tag="921" ind1=" " ind2=" ">
+    <subfield code="a">b13178581</subfield>
+    <subfield code="b">06-11-98</subfield>
+    <subfield code="c">04-25-95</subfield>
+    <subfield code="d">sc</subfield>
+    <subfield code="e">20160106</subfield>
+    <subfield code="f">a</subfield>
+  </datafield>
+  <datafield tag="935" ind1=" " ind2=" ">
+    <subfield code="a">c</subfield>
+  </datafield>
+  <datafield tag="936" ind1=" " ind2=" ">
+    <subfield code="c">!als</subfield>
+  </datafield>
+  <datafield tag="947" ind1=" " ind2=" ">
+    <subfield code="a">oclc mm 5/97</subfield>
+  </datafield>
+  <datafield tag="947" ind1=" " ind2=" ">
+    <subfield code="a">mm restored pre-match record 5/1998</subfield>
+  </datafield>
+  <datafield tag="948" ind1=" " ind2=" ">
+    <subfield code="a">1352760</subfield>
+  </datafield>
+  <datafield tag="948" ind1=" " ind2=" ">
+    <subfield code="a">OCLC D160707.R807891 20160728</subfield>
+  </datafield>
+  <datafield tag="981" ind1=" " ind2="1">
+    <subfield code="b">1</subfield>
+    <subfield code="c">02/24/93 REC</subfield>
+    <subfield code="d">MAIN</subfield>
+    <subfield code="e">MAIN</subfield>
+  </datafield>
+  <datafield tag="981" ind1=" " ind2="2">
+    <subfield code="b">1</subfield>
+    <subfield code="c">10/12/94 REC</subfield>
+    <subfield code="d">MAIN</subfield>
+    <subfield code="e">MAIN</subfield>
+  </datafield>
+  <datafield tag="994" ind1=" " ind2=" ">
+    <subfield code="a">C0</subfield>
+    <subfield code="b">JPG</subfield>
+  </datafield>
+  <datafield tag="995" ind1=" " ind2=" ">
+    <subfield code="a">93-B03590</subfield>
+  </datafield>
+  <datafield tag="AVA" ind1=" " ind2=" ">
+    <subfield code="0">9926896560001551</subfield>
+    <subfield code="8">22132134980001551</subfield>
+    <subfield code="a">01GRI_INST</subfield>
+    <subfield code="b">SC</subfield>
+    <subfield code="c">SPECIAL COLLECTIONS - CONTACT REFERENCE</subfield>
+    <subfield code="d">93-B3590</subfield>
+    <subfield code="e">available</subfield>
+    <subfield code="f">4</subfield>
+    <subfield code="g">0</subfield>
+    <subfield code="j">2B</subfield>
+    <subfield code="k">8</subfield>
+    <subfield code="p">1</subfield>
+    <subfield code="q">GRI Special Collections</subfield>
+  </datafield>
+<datafield tag="999" ind1=" " ind2=" "><subfield code="a">MINWBDTY</subfield><subfield code="b">young / an anthology of chance operations</subfield><subfield code="c">title-author</subfield><subfield code="d">getty</subfield></datafield></record>
 </collection>

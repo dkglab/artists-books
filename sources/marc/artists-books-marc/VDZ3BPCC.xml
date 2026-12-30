@@ -1,128 +1,117 @@
 <?xml version='1.0' encoding='utf-8'?>
 <collection xmlns="http://www.loc.gov/MARC21/slim"><record>
-  <leader>03159nam a2200421Ia 4500</leader>
-  <controlfield tag="001">ocm07113033</controlfield>
-  <controlfield tag="005">20260127114848.0</controlfield>
-  <controlfield tag="008">810209s1980    enka          000 1 eng d</controlfield>
-  <datafield tag="019" ind1=" " ind2=" ">
-    <subfield code="a">7576133</subfield>
-    <subfield code="a">59147731</subfield>
-    <subfield code="a">818411453</subfield>
-    <subfield code="a">1008447634</subfield>
-    <subfield code="a">1167095984</subfield>
-    <subfield code="a">1270707310</subfield>
-    <subfield code="a">1271150811</subfield>
+  <leader>03086cam a2200697 a 4500</leader>
+  <controlfield tag="001">991004948279707141</controlfield>
+  <controlfield tag="005">20230215113421.0</controlfield>
+  <controlfield tag="008">930511s1987    nyua          000 0 eng^^</controlfield>
+  <datafield tag="010" ind1=" " ind2=" ">
+    <subfield code="a">87050102</subfield>
   </datafield>
   <datafield tag="020" ind1=" " ind2=" ">
-    <subfield code="a">0500091463</subfield>
+    <subfield code="a">0500973393 (pbk.) :</subfield>
   </datafield>
   <datafield tag="035" ind1=" " ind2=" ">
-    <subfield code="a">(OCoLC)07113033</subfield>
+    <subfield code="a">(nynyarc)b5675534-01nya_inst</subfield>
+  </datafield>
+  <datafield tag="035" ind1=" " ind2=" ">
+    <subfield code="a">(OCoLC)16187688</subfield>
+    <subfield code="9">ExL</subfield>
+  </datafield>
+  <datafield tag="035" ind1=" " ind2=" ">
+    <subfield code="9">NYMX87-B7863</subfield>
+  </datafield>
+  <datafield tag="035" ind1=" " ind2=" ">
+    <subfield code="a">(CStRLIN)NYBA93-B2986</subfield>
   </datafield>
   <datafield tag="040" ind1=" " ind2=" ">
-    <subfield code="a">NcU</subfield>
-    <subfield code="b">eng</subfield>
-    <subfield code="c">MOV</subfield>
-    <subfield code="d">NOC</subfield>
     <subfield code="d">UtOrBLW</subfield>
   </datafield>
   <datafield tag="043" ind1=" " ind2=" ">
-    <subfield code="a">e-uk---</subfield>
-    <subfield code="0">http://id.loc.gov/vocabulary/geographicAreas/e-uk</subfield>
+    <subfield code="a">e-uk-en</subfield>
+  </datafield>
+  <datafield tag="050" ind1="0" ind2=" ">
+    <subfield code="a">N7433.4.P5</subfield>
+    <subfield code="b">A4 1987</subfield>
+  </datafield>
+  <datafield tag="082" ind1="0" ind2=" ">
+    <subfield code="a">700/.92/4</subfield>
+    <subfield code="2">19</subfield>
+  </datafield>
+  <datafield tag="090" ind1=" " ind2=" ">
+    <subfield code="a">P4458 A12h 1987</subfield>
+    <subfield code="i">03/16/89 C</subfield>
+    <subfield code="h">12/23/87 C</subfield>
+  </datafield>
+  <datafield tag="090" ind1=" " ind2=" ">
+    <subfield code="a">N200</subfield>
+    <subfield code="b">P537 H88</subfield>
+    <subfield code="p">1</subfield>
+    <subfield code="i">06/16/98 N</subfield>
+    <subfield code="h">05/11/93 C</subfield>
   </datafield>
   <datafield tag="100" ind1="1" ind2=" ">
     <subfield code="a">Phillips, Tom,</subfield>
-    <subfield code="d">1937-2022.</subfield>
+    <subfield code="d">1937-2022</subfield>
     <subfield code="0">http://id.loc.gov/authorities/names/n50011114</subfield>
     <subfield code="1">http://viaf.org/viaf/84437695</subfield>
-    <subfield code="1">http://isni.org/isni/0000000109203996.</subfield>
   </datafield>
   <datafield tag="245" ind1="1" ind2="2">
     <subfield code="a">A humument :</subfield>
     <subfield code="b">a treated Victorian novel /</subfield>
     <subfield code="c">Tom Phillips.</subfield>
   </datafield>
-  <datafield tag="264" ind1=" " ind2="1">
-    <subfield code="a">London :</subfield>
+  <datafield tag="250" ind1=" " ind2=" ">
+    <subfield code="a">1st rev. ed.</subfield>
+  </datafield>
+  <datafield tag="260" ind1=" " ind2=" ">
+    <subfield code="a">New York, N.Y. :</subfield>
     <subfield code="b">Thames and Hudson,</subfield>
-    <subfield code="c">1980.</subfield>
+    <subfield code="c">1987.</subfield>
   </datafield>
   <datafield tag="300" ind1=" " ind2=" ">
-    <subfield code="a">367 pages, 5 unnumbered pages :</subfield>
-    <subfield code="b">all color illustrations ;</subfield>
+    <subfield code="a">367 p. :</subfield>
+    <subfield code="b">ill. (some col.) ;</subfield>
     <subfield code="c">18 cm.</subfield>
   </datafield>
   <datafield tag="336" ind1=" " ind2=" ">
     <subfield code="a">text</subfield>
     <subfield code="b">txt</subfield>
     <subfield code="2">rdacontent</subfield>
-    <subfield code="0">http://rdaregistry.info/termList/RDAContentType/1020.</subfield>
   </datafield>
   <datafield tag="337" ind1=" " ind2=" ">
     <subfield code="a">unmediated</subfield>
     <subfield code="b">n</subfield>
     <subfield code="2">rdamedia</subfield>
-    <subfield code="0">http://rdaregistry.info/termList/RDAMediaType/1007.</subfield>
   </datafield>
   <datafield tag="338" ind1=" " ind2=" ">
     <subfield code="a">volume</subfield>
     <subfield code="b">nc</subfield>
     <subfield code="2">rdacarrier</subfield>
-    <subfield code="0">http://rdaregistry.info/termList/RDACarrierType/1049.</subfield>
-  </datafield>
-  <datafield tag="340" ind1=" " ind2=" ">
-    <subfield code="p">illustration</subfield>
-    <subfield code="2">rdaill</subfield>
-    <subfield code="0">http://rdaregistry.info/termList/IllusContent/1014.</subfield>
   </datafield>
   <datafield tag="500" ind1=" " ind2=" ">
-    <subfield code="a">Based on a Victorian novel, A human document by W. H. Mallock, published in 1892 by Chapman Hall, with undertext of original text.</subfield>
+    <subfield code="a">This is a verbal and graphic creation utilizing pages from W.H. Mallock's novel: A human document, published in 1892.</subfield>
   </datafield>
-  <datafield tag="520" ind1=" " ind2=" ">
-    <subfield code="a">One day, Phillips went to a bookseller's with the express intention of buying a cheap book to use as the basis of an art project. He randomly purchased a novel called A Human Document by Victorian author William Hurrell Mallock, and began a long project of creating art from its pages. He paints, collages or draws over the pages, leaving some of the text peeking through in serpentine bubble shapes, creating a "found" text with its own story, different from the original. Characters from Mallock's novel appear in the new story, but the protagonist is a new character named "Bill Toge", whose surname can only appear on pages which originally contained words like "together" or "altogether". Toge's story is a meditation on unrequited love and the struggle to create and appreciate art.</subfield>
+  <datafield tag="600" ind1="1" ind2="0">
+    <subfield code="a">Phillips, Tom,</subfield>
+    <subfield code="d">1937-2022</subfield>
+    <subfield code="0">http://id.loc.gov/authorities/names/n50011114</subfield>
+    <subfield code="1">http://viaf.org/viaf/84437695</subfield>
   </datafield>
-  <datafield tag="650" ind1=" " ind2="0">
-    <subfield code="a">Literature, Experimental</subfield>
-    <subfield code="z">Great Britain.</subfield>
-  </datafield>
-  <datafield tag="650" ind1=" " ind2="0">
-    <subfield code="a">Altered books</subfield>
-    <subfield code="v">Facsimiles.</subfield>
-  </datafield>
-  <datafield tag="650" ind1=" " ind2="7">
-    <subfield code="a">Altered books.</subfield>
-    <subfield code="2">fast</subfield>
-    <subfield code="0">http://id.worldcat.org/fast/806113.</subfield>
-  </datafield>
-  <datafield tag="650" ind1=" " ind2="7">
-    <subfield code="a">Literature, Experimental.</subfield>
-    <subfield code="2">fast</subfield>
-    <subfield code="0">http://id.worldcat.org/fast/1000149.</subfield>
-  </datafield>
-  <datafield tag="651" ind1=" " ind2="7">
-    <subfield code="a">Great Britain.</subfield>
-    <subfield code="2">fast</subfield>
-    <subfield code="0">http://id.worldcat.org/fast/1204623.</subfield>
+  <datafield tag="600" ind1="1" ind2="0">
+    <subfield code="a">Mallock, W. H.</subfield>
+    <subfield code="q">(William Hurrell),</subfield>
+    <subfield code="d">1849-1923</subfield>
+    <subfield code="v">Adaptations.</subfield>
   </datafield>
   <datafield tag="655" ind1=" " ind2="7">
-    <subfield code="a">Artists' books.</subfield>
-    <subfield code="2">lcgft</subfield>
-    <subfield code="0">http://id.loc.gov/authorities/genreForms/gf2017027220.</subfield>
+    <subfield code="a">Artists' books</subfield>
+    <subfield code="y">1987.</subfield>
+    <subfield code="2">aat</subfield>
   </datafield>
   <datafield tag="655" ind1=" " ind2="7">
-    <subfield code="a">Artists' books.</subfield>
-    <subfield code="2">fast</subfield>
-    <subfield code="0">http://id.worldcat.org/fast/1750153.</subfield>
-  </datafield>
-  <datafield tag="655" ind1=" " ind2="7">
-    <subfield code="a">Facsimiles.</subfield>
-    <subfield code="2">fast</subfield>
-    <subfield code="0">http://id.worldcat.org/fast/1411642.</subfield>
-  </datafield>
-  <datafield tag="655" ind1=" " ind2="7">
-    <subfield code="a">Fiction.</subfield>
-    <subfield code="2">lcgft</subfield>
-    <subfield code="0">http://id.loc.gov/authorities/genreForms/gf2014026339.</subfield>
+    <subfield code="a">Artists' books</subfield>
+    <subfield code="z">England.</subfield>
+    <subfield code="2">aat</subfield>
   </datafield>
   <datafield tag="700" ind1="1" ind2=" ">
     <subfield code="a">Mallock, W. H.</subfield>
@@ -130,30 +119,188 @@
     <subfield code="d">1849-1923.</subfield>
     <subfield code="t">Human document.</subfield>
   </datafield>
-  <datafield tag="856" ind1="4" ind2="2">
-    <subfield code="3">Photos of the artist’s book's cover and interior.</subfield>
-    <subfield code="u">https://library.artstor.org/asset/SS33469_33469_42526666</subfield>
-    <subfield code="x">chk artlib</subfield>
+  <datafield tag="752" ind1=" " ind2=" ">
+    <subfield code="a">North America.</subfield>
   </datafield>
-  <datafield tag="915" ind1=" " ind2=" ">
-    <subfield code="9">MARS 2025/08/05</subfield>
+  <datafield tag="752" ind1=" " ind2=" ">
+    <subfield code="a">United States</subfield>
+    <subfield code="b">New York</subfield>
+    <subfield code="d">New York.</subfield>
   </datafield>
-  <datafield tag="915" ind1=" " ind2=" ">
-    <subfield code="9">Under Authority Control.  Baseline July 2025</subfield>
+  <datafield tag="852" ind1=" " ind2=" ">
+    <subfield code="a">NNMoMA</subfield>
+    <subfield code="x">ABGEO2012</subfield>
   </datafield>
-  <datafield tag="915" ind1=" " ind2=" ">
-    <subfield code="9">MARS 2026/01/27</subfield>
+  <datafield tag="852" ind1=" " ind2=" ">
+    <subfield code="a">NNMoMA</subfield>
+    <subfield code="x">MO20120213 kl</subfield>
+  </datafield>
+  <datafield tag="902" ind1=" " ind2=" ">
+    <subfield code="a">200722</subfield>
+    <subfield code="d">081119</subfield>
+  </datafield>
+  <datafield tag="902" ind1=" " ind2=" ">
+    <subfield code="d">081209</subfield>
+  </datafield>
+  <datafield tag="902" ind1=" " ind2=" ">
+    <subfield code="d">081205</subfield>
+  </datafield>
+  <datafield tag="906" ind1=" " ind2=" ">
+    <subfield code="3">Brooklyn:</subfield>
+    <subfield code="a">2005 Updates</subfield>
+  </datafield>
+  <datafield tag="910" ind1=" " ind2=" ">
+    <subfield code="a">.b5675534</subfield>
+  </datafield>
+  <datafield tag="935" ind1=" " ind2=" ">
+    <subfield code="a">27814 (NNMoMA)</subfield>
+  </datafield>
+  <datafield tag="935" ind1=" " ind2=" ">
+    <subfield code="a">1418 (NBB)</subfield>
+  </datafield>
+  <datafield tag="945" ind1=" " ind2=" ">
+    <subfield code="a">N200</subfield>
+    <subfield code="a">P537 H88</subfield>
+    <subfield code="g">0</subfield>
+    <subfield code="j">0</subfield>
+    <subfield code="l">basa</subfield>
+    <subfield code="o">-</subfield>
+    <subfield code="p">$0.00</subfield>
+    <subfield code="q">-</subfield>
+    <subfield code="r">-</subfield>
+    <subfield code="s">-</subfield>
+    <subfield code="t">2</subfield>
+    <subfield code="u">1</subfield>
+    <subfield code="v">0</subfield>
+    <subfield code="w">0</subfield>
+    <subfield code="x">0</subfield>
+    <subfield code="y">.i17573993</subfield>
+    <subfield code="z">081209</subfield>
+  </datafield>
+  <datafield tag="945" ind1=" " ind2=" ">
+    <subfield code="a">P4458 A12h 1987</subfield>
+    <subfield code="g">0</subfield>
+    <subfield code="i">300204418</subfield>
+    <subfield code="j">0</subfield>
+    <subfield code="l">mma</subfield>
+    <subfield code="o">-</subfield>
+    <subfield code="p">$0.00</subfield>
+    <subfield code="q">-</subfield>
+    <subfield code="r">-</subfield>
+    <subfield code="s">-</subfield>
+    <subfield code="t">2</subfield>
+    <subfield code="u">6</subfield>
+    <subfield code="v">0</subfield>
+    <subfield code="w">4</subfield>
+    <subfield code="x">0</subfield>
+    <subfield code="y">.i14254578</subfield>
+    <subfield code="z">081205</subfield>
+  </datafield>
+  <datafield tag="948" ind1=" " ind2=" ">
+    <subfield code="a">RDA ENRICHED</subfield>
+  </datafield>
+  <datafield tag="948" ind1=" " ind2=" ">
+    <subfield code="a">LTI 11/14/2008</subfield>
+  </datafield>
+  <datafield tag="948" ind1=" " ind2=" ">
+    <subfield code="a">MARS</subfield>
+  </datafield>
+  <datafield tag="950" ind1=" " ind2=" ">
+    <subfield code="3">MoMA:</subfield>
+    <subfield code="l">AB</subfield>
+    <subfield code="i">03/16/89 C</subfield>
+  </datafield>
+  <datafield tag="950" ind1=" " ind2=" ">
+    <subfield code="3">Brooklyn:</subfield>
+    <subfield code="d">\SCR/AB\</subfield>
+    <subfield code="l">SCRAB1MAIN</subfield>
+    <subfield code="h">05/11/93 C</subfield>
+    <subfield code="5">0:</subfield>
+  </datafield>
+  <datafield tag="952" ind1=" " ind2=" ">
+    <subfield code="a">NNMoMA</subfield>
+    <subfield code="x">ABGEO2012</subfield>
+  </datafield>
+  <datafield tag="952" ind1=" " ind2=" ">
+    <subfield code="a">NNMoMA</subfield>
+    <subfield code="x">MO20120213 kl</subfield>
+  </datafield>
+  <datafield tag="955" ind1=" " ind2=" ">
+    <subfield code="3">MoMA:</subfield>
+    <subfield code="l">AB</subfield>
+    <subfield code="u">AB per CP</subfield>
+    <subfield code="i">03/16/89 C</subfield>
+  </datafield>
+  <datafield tag="955" ind1=" " ind2=" ">
+    <subfield code="3">Brooklyn:</subfield>
+    <subfield code="s">05/93 Printed Matter/Dorward Fund</subfield>
+    <subfield code="h">05/11/93 C</subfield>
+    <subfield code="l">SCRAB1MAIN</subfield>
+  </datafield>
+  <datafield tag="996" ind1=" " ind2=" ">
+    <subfield code="b">4</subfield>
+    <subfield code="c">081119</subfield>
+    <subfield code="d">m</subfield>
+    <subfield code="e">1</subfield>
+    <subfield code="f">-</subfield>
+    <subfield code="g">2</subfield>
+    <subfield code="l">(2)bas</subfield>
+    <subfield code="l">(2)mm</subfield>
   </datafield>
   <datafield tag="998" ind1=" " ind2=" ">
-    <subfield code="a">aa</subfield>
-    <subfield code="b">10-01-04</subfield>
-    <subfield code="c">m</subfield>
-    <subfield code="d">a  </subfield>
-    <subfield code="e">-</subfield>
-    <subfield code="f">eng</subfield>
-    <subfield code="g">enk</subfield>
-    <subfield code="h">2</subfield>
-    <subfield code="i">0</subfield>
+    <subfield code="3">MoMA:</subfield>
+    <subfield code="a">03/16/89</subfield>
+    <subfield code="t">c</subfield>
+    <subfield code="s">9114</subfield>
+    <subfield code="n">NNMoMA</subfield>
+    <subfield code="w">DCLC8750102B</subfield>
+    <subfield code="d">12/23/87</subfield>
+    <subfield code="c">DJW</subfield>
+    <subfield code="b">DAS</subfield>
+    <subfield code="l">NYMX</subfield>
   </datafield>
-<datafield tag="999" ind1=" " ind2=" "><subfield code="a">VDZ3BPCC</subfield><subfield code="b">phillips / a humument</subfield><subfield code="c">title-author</subfield><subfield code="d">unc</subfield></datafield></record>
+  <datafield tag="998" ind1=" " ind2=" ">
+    <subfield code="3">Brooklyn:</subfield>
+    <subfield code="a">06/16/98</subfield>
+    <subfield code="t">c</subfield>
+    <subfield code="s">9110</subfield>
+    <subfield code="n">NBB</subfield>
+    <subfield code="w">DCLC8750102B</subfield>
+    <subfield code="d">05/11/93</subfield>
+    <subfield code="c">CKR</subfield>
+    <subfield code="l">NYBA</subfield>
+  </datafield>
+  <datafield tag="AVA" ind1=" " ind2=" ">
+    <subfield code="0">991004948279707141</subfield>
+    <subfield code="8">2283097410007141</subfield>
+    <subfield code="a">01NYA_INST</subfield>
+    <subfield code="b">Brooklyn</subfield>
+    <subfield code="c">Brooklyn Artists' Books</subfield>
+    <subfield code="d">SCR/AB N200 P537 H88</subfield>
+    <subfield code="e">available</subfield>
+    <subfield code="f">1</subfield>
+    <subfield code="g">0</subfield>
+    <subfield code="i">brooklyn</subfield>
+    <subfield code="j">basa</subfield>
+    <subfield code="k">0</subfield>
+    <subfield code="p">1</subfield>
+    <subfield code="q">Brooklyn Museum Libraries &amp; Archives</subfield>
+  </datafield>
+  <datafield tag="AVA" ind1=" " ind2=" ">
+    <subfield code="0">991004948279707141</subfield>
+    <subfield code="8">2283097370007141</subfield>
+    <subfield code="a">01NYA_INST</subfield>
+    <subfield code="b">MoMA</subfield>
+    <subfield code="c">MoMA Manhattan Artists' Books</subfield>
+    <subfield code="d">P4458 A12h 1987</subfield>
+    <subfield code="e">available</subfield>
+    <subfield code="f">1</subfield>
+    <subfield code="g">0</subfield>
+    <subfield code="i">moma</subfield>
+    <subfield code="j">mma</subfield>
+    <subfield code="k">1</subfield>
+    <subfield code="p">2</subfield>
+    <subfield code="q">Museum of Modern Art Library</subfield>
+  </datafield>
+<datafield tag="999" ind1=" " ind2=" "><subfield code="a">VDZ3BPCC</subfield><subfield code="b">phillips / a humument</subfield><subfield code="c">title-author</subfield><subfield code="d">nyarc</subfield></datafield></record>
 </collection>
