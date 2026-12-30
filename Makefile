@@ -322,7 +322,8 @@ $(wildcard sources/marc/reference-works-marc/*.xml)
 # installed here. Takes about 3 minutes. Rebuild it whenever main changes.
 # sources/zotero is left out because it is large and no graph reads it. rules/
 # is named only if $(BASELINE) has it, because git archive fails on a path that
-# doesn't exist.
+# doesn't exist. The frozen graphs are copied beside the built ones, because the site is
+# made from both. They are found by wildcard, as $(BASELINE)'s list may not be this one.
 BASELINE ?= main
 graph-baseline: tools/jena/bin/riot tools/sparql-anything/sparql-anything.jar
 	rm -rf graph/baseline
@@ -335,11 +336,11 @@ graph-baseline: tools/jena/bin/riot tools/sparql-anything/sparql-anything.jar
 	  ln -s "$(CURDIR)/tools/$$t" graph/baseline/tree/tools/$$t || exit 1; \
 	done
 	$(MAKE) -C graph/baseline/tree graph/sort-keys.ttl
-	mv graph/baseline/tree/graph/*.ttl graph/baseline/
+	mv graph/baseline/tree/graph/*.ttl graph/baseline/tree/sources/*.ttl graph/baseline/
 	rm -r graph/baseline/tree graph/baseline/tree.tar
 	git rev-parse $(BASELINE) > graph/baseline/commit
 
-graph-diff: $(RULE_GRAPHS) $(ENRICHED_GRAPHS) | tools/jena/bin/riot
+graph-diff: $(RULE_GRAPHS) $(ENRICHED_GRAPHS) $(FROZEN) | tools/jena/bin/riot
 	@test "$$(cat graph/baseline/commit)" = "$$(git rev-parse $(BASELINE))" \
 	  || { echo "graph/baseline is not from $(BASELINE); run make graph-baseline" >&2; exit 1; }
 	python3 tools/staged-build/graph_diff.py graph/baseline $^

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compare all the constructed graphs with a baseline build, as one dataset.
+"""Compare all the graphs, constructed and frozen, with a baseline build, as one dataset.
 
     python3 tools/staged-build/graph_diff.py [--markdown FILE] BASELINE_DIR GRAPH.ttl...
 

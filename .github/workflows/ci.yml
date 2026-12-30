@@ -127,11 +127,12 @@ jobs:
       - name: Build main's graphs
         if: steps.baseline.outputs.cache-hit != 'true'
         run: make graph/sort-keys.ttl
-      # A copy, because the cache step saves graph/ when the job ends.
+      # A copy, because the cache step saves graph/ when the job ends. The graphs in sources/
+      # are the frozen ones, which the site is also made from.
       - name: Switch to the pull request
         run: |
           mkdir "$RUNNER_TEMP/baseline"
-          cp graph/*.ttl "$RUNNER_TEMP/baseline/"
+          cp graph/*.ttl sources/*.ttl "$RUNNER_TEMP/baseline/"
           git switch --detach "$GITHUB_SHA"
           make tools/jena/bin/riot
       - name: Get the pull request's graphs
@@ -146,7 +147,7 @@ jobs:
         run: |
           mkdir -p graph
           python3 tools/staged-build/graph_diff.py --markdown "$RUNNER_TEMP/diff.md" \
-            "$RUNNER_TEMP/baseline" "$RUNNER_TEMP"/new/*.ttl
+            "$RUNNER_TEMP/baseline" "$RUNNER_TEMP"/new/*.ttl sources/*.ttl
           {
             # Finds this comment again, to update it.
             echo '<!-- graph-diff -->'

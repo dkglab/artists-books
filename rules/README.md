@@ -157,10 +157,11 @@ make all               # build the site
    how long it took. Few take more than a second. One that takes ten has a
    [problem](#queries).
 4. **Compare the graphs with main's.** `make graph-baseline` builds main's, in about 3
-   minutes, and then `make graph-diff` compares them all as one dataset. Do it again
-   whenever main changes. It counts the differences for each property, and lists them all in
-   `graph/diff.txt`. Explain every one. A fixture can't show what a change does to the other
-   rule sets, and this can. CI posts the same comparison on every pull request.
+   minutes, and then `make graph-diff` compares them all as one dataset, with the frozen
+   graphs in `sources/`. Do it again whenever main changes. It counts the differences for
+   each property, and lists them all in `graph/diff.txt`. Explain every one. A fixture can't
+   show what a change does to the other rule sets, and this can. CI posts the same comparison
+   on every pull request.
 
 The provenance is not part of `graph-diff`. `expected.ttl` shows it for the fixtures, and the
 build fails if a triple has no rule, or an annotation names a field or row that isn't there.
