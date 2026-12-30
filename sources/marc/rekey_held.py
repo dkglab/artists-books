@@ -19,7 +19,9 @@ This is a Phase-0-style one-shot: it reads the pre-#84 committed lib-1 MARC (a
 single-collection artists-books-marc.xml; #81 later replaced that monolith with a
 per-record artists-books-marc.zip, so recover the old XML from git history) and
 writes the frozen held file, thereafter treated as static (like the *-manual.xml
-records and sources/citations.ttl). Regenerate only if the dedup lists change.
+records and sources/citations.ttl). A dedup decision that splits or merges a held
+book makes it stale (#212), and tools/staged-build/check_held.py then fails the
+build. See "Moving a held record" in README.md.
 
 Run once (from sources/), pointing --in-marc at the pre-#84 lib-1 MARCXML:
     python3 marc/rekey_held.py --in-marc <pre-#84 artists-books-marc.xml> \
@@ -57,6 +59,11 @@ def record_999a(rec):
     return None
 
 
+def record_bib(rec):
+    """The 999 $b (UNC bib number) of a MARC record Element, or None."""
+    return rec.findtext(f"{NS}datafield[@tag='999']/{NS}subfield[@code='b']")
+
+
 def main():
     ap = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -73,7 +80,7 @@ def main():
     records = root.findall(f"{NS}record")
 
     rekeyed, dropped, no999, dup = 0, [], 0, 0
-    seen = set()  # canonical keys already emitted -- dedup lib-1 records that
+    seen = {}  # canonical key -> bib already emitted -- dedup lib-1 records that
     for rec in list(records):        # deduped onto the same canonical work
         sf = record_999a(rec)
         if sf is None:
@@ -87,10 +94,15 @@ def main():
             continue
         if canonical in seen:
             dup += 1
+            # Two of Sloane's items with one bib are two copies. With two bibs,
+            # either they are two editions, or the merge is wrong.
+            if record_bib(rec) != seen[canonical]:
+                print(f"  {canonical}: kept {seen[canonical]}, left out "
+                      f"{record_bib(rec)}, a different record", file=sys.stderr)
             root.remove(rec)
             continue
         sf.text = canonical  # keep $b/$c/$d provenance; only the join key changes
-        seen.add(canonical)
+        seen[canonical] = record_bib(rec)
         rekeyed += 1
 
     tree.write(args.out, encoding="unicode", xml_declaration=True)

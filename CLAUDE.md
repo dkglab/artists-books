@@ -52,6 +52,7 @@ A wrong or stale input usually gives missing or wrong triples with no error, so 
 | `check_copy.py` | a copy differs from its XML or CSV in any triple | look at the query |
 | `.rules-valid` | a rule doesn't meet `rules/shape.ttl`, or a file's rule set isn't `rule:<name>` | correct the rule |
 | `.works-checked` | a record, or a row of `agents.csv`, `display-titles.csv`, either `occurrences.csv` or `artstor-ssid.csv`, is for a work in neither list, as when the dedup merges a work away but its record file stays | see `artists-books-split-decisions.csv` in `sources/README.md` |
+| `.held-checked` (`check_held.py`) | a book that Sloane holds doesn't have the UNC record of its copy, as when a dedup decision splits it from its twin or merges two (#212) | "Moving a held record" in `sources/marc/README.md` |
 | `.titles-checked` | a book's record doesn't have exactly one 245, one of its 245s or 246s doesn't have exactly one usable `$a` before any `$b`/`$n`/`$p`, or a row of `display-titles.csv` has no `mainTitle` | correct the record or the row |
 | `.concepts-checked` | an `include=y` row of either `decisions.csv` has a `conceptId` that isn't a slug (`accordion-fold`) | correct the id |
 | `.agents-checked` (`sources/creators/check_positions.py`) | `agents.csv` doesn't match the creator fields in the records | `make -C sources -B creators/occurrences.csv creators/agents.csv` |

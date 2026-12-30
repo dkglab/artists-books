@@ -271,6 +271,18 @@ tools/staged-build/check_oclc.py tools/staged-build/check_copy.py
 	python3 tools/staged-build/check_oclc.py $<
 	@touch $@
 
+# Sloane's records are in a frozen file, under the keys that their books had. When a dedup
+# decision splits a book from its twin or merges two, the records don't follow, and the twin
+# shows Sloane's record with no error (#212). check_held.py (~1 s) fails the build instead.
+# The rules don't wait for it, because graph-baseline runs them without sources/zotero.
+graph/.held-checked: sources/artists-books.csv sources/zotero/artists-books.csv \
+sources/marc/artists-books-held-marc.xml sources/marc/artists-books-marc \
+$(wildcard sources/marc/artists-books-marc/*.xml) \
+tools/staged-build/check_held.py tools/staged-build/check_copy.py
+	@mkdir -p graph
+	python3 tools/staged-build/check_held.py
+	@touch $@
+
 # Which rule credited each person on a work, and what the field it read says:
 # `make why-credited KEY=225WX3DB`. Only that work's MARC is loaded, because the
 # whole copy takes 20 s.
@@ -352,7 +364,7 @@ $(wildcard web/templates/*.json) \
 $(wildcard web/templates/layouts/*.html) \
 $(wildcard web/templates/includes/*.html) \
 $(wildcard web/static/*) \
-| graph/.oclc-checked tools/fuseki/fuseki-server tools/snowman/snowman
+| graph/.oclc-checked graph/.held-checked tools/fuseki/fuseki-server tools/snowman/snowman
 ifeq ($(START_FUSEKI),true)
 	$(MAKE) -s -C tools/fuseki start
 endif

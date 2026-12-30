@@ -71,7 +71,7 @@ reference works alike, since a work can be both (#113; see CLAUDE.md, "What is i
 - **Reference works** all have lib-3 keys, because the `Reference resources`
   collection (157 records, 155 works) is in **lib 3**.
 - **Artists' books** have a lib-3 key (7,590 rows of `artists-books.csv`), or else
-  a lib-2 (6) or lib-1 key (335). Before #82 the site was built from lib 1, so the IRIs of most
+  a lib-2 (6) or lib-1 key (331). Before #82 the site was built from lib 1, so the IRIs of most
   held books changed then, once.
 
 A new canonical key would leave the citations in the frozen `citations.ttl`
@@ -157,8 +157,9 @@ because lib 1 carries almost no `sameAs` (just 7 of its 1,341 books).
   left in different clusters is kept out of every row's `sourceKeys` (and named
   on stderr) until `no` rows pair it with the records of every work it is not.
   A split
-  doesn't move the MARC: a Sloane record may be filed under the wrong half (fix
-  it in `marc/artists-books-held-marc.xml` by its `999 $b` bib, #212), and a
+  doesn't move the MARC. If a Sloane record is now under the wrong half, the build
+  fails (`tools/staged-build/check_held.py`, #212): see "Moving a held record" in
+  `marc/README.md`. A
   harvested one needs a row in `marc/artists-books-rejected.csv` for its old key.
   If the record belongs to the other half, also copy it into
   `marc/artists-books-manual.xml` under the new key (`999 $b manual $c manual`).
