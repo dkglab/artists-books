@@ -691,4 +691,6 @@ WHERE {
 }
 GROUP BY ?book ?title ?itemKey ?publisher ?publisherToken ?place ?imprints ?imprintTokens ?imprint ?date ?year ?extent ?illustrativeContent ?dimensions ?edition
          ?thumbUrl ?thumbWidth ?thumbHeight ?thumbView ?images
-ORDER BY LCASE(?title)
+# The item key breaks ties between identically titled books, keeping the build
+# deterministic.
+ORDER BY LCASE(?title) ?itemKey
