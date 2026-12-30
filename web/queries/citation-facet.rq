@@ -5,8 +5,10 @@ PREFIX ab:      <https://dkglab.github.io/ns/artists-books/>
 # (citation-facet.json, #161). The kind comes from the page properties of the
 # frozen ab:Citation edges (sources/citations.ttl):
 #
-#   discussed    the citation gives a text page (ab:onPageNumber)
-#   pictured     it gives a page with an image of the book (ab:imagesOnPageNumber)
+#   discussed    the citation gives a text page (ab:onPageNumber), or an entry in a
+#                catalogue with no page numbers (ab:atCatalogueEntry, #257)
+#   pictured     it gives a page or an entry with an image of the book
+#                (ab:imagesOnPageNumber, ab:imagesAtCatalogueEntry)
 #   unpaged      it gives neither
 #
 # A citation can be both discussed and pictured, and a book cited by several
@@ -33,11 +35,11 @@ WHERE {
     ab:itemKey ?bookKey ;
     .
   FILTER(
-    (?conceptKey = "discussed" && EXISTS { ?citation ab:onPageNumber ?page })
-    || (?conceptKey = "pictured" && EXISTS { ?citation ab:imagesOnPageNumber ?page })
+    (?conceptKey = "discussed" && EXISTS { ?citation ab:onPageNumber|ab:atCatalogueEntry ?page })
+    || (?conceptKey = "pictured" && EXISTS { ?citation ab:imagesOnPageNumber|ab:imagesAtCatalogueEntry ?page })
     || (?conceptKey = "unpaged"
-        && NOT EXISTS { ?citation ab:onPageNumber ?page }
-        && NOT EXISTS { ?citation ab:imagesOnPageNumber ?page }))
+        && NOT EXISTS { ?citation ab:onPageNumber|ab:atCatalogueEntry ?page }
+        && NOT EXISTS { ?citation ab:imagesOnPageNumber|ab:imagesAtCatalogueEntry ?page }))
 }
 GROUP BY ?conceptKey ?label ?order
 ORDER BY ?order

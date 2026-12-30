@@ -402,16 +402,34 @@ WHERE {
             }
           }
 
+          # The entry it cites in a catalogue with no page numbers (#257), and the
+          # entry if it has an image of the book.
+          OPTIONAL {
+            {
+              SELECT ?citation (GROUP_CONCAT(DISTINCT ?e; separator="; ") AS ?entries)
+              WHERE { ?citation ab:atCatalogueEntry ?e . }
+              GROUP BY ?citation
+            }
+          }
+          OPTIONAL {
+            {
+              SELECT ?citation (GROUP_CONCAT(DISTINCT ?ie; separator="; ") AS ?imageEntries)
+              WHERE { ?citation ab:imagesAtCatalogueEntry ?ie . }
+              GROUP BY ?citation
+            }
+          }
           BIND(COALESCE(?citedBookLabel, ?citedBookKey) AS ?citedTitle)
           BIND(CONCAT(
             ?citedBookKey, "\t",
             ?citedTitle, "\t",
             COALESCE(?pageNumbers, ""), "\t",
             COALESCE(?imagePageNumbers, ""), "\t",
-            COALESCE(?citedCreators, "")
+            COALESCE(?citedCreators, ""), "\t",
+            COALESCE(?entries, ""), "\t",
+            COALESCE(?imageEntries, "")
           ) AS ?citedBookToken)
         }
-        ORDER BY ?reference (!BOUND(?firstPage)) ?firstPage ?citedSortKey ?citedBookKey
+        ORDER BY ?reference (!BOUND(?firstPage)) ?firstPage LCASE(COALESCE(?imageEntries, ?entries, "")) ?citedSortKey ?citedBookKey
       }
     }
     GROUP BY ?reference

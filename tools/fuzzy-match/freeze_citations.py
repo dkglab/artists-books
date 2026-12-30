@@ -23,7 +23,8 @@ old crosswalks:
 Pages come straight from the note markup: a page number inside `<strong>` is an
 image of the book (`ab:imagesOnPageNumber`, #44); the rest are passing mentions
 (`ab:onPageNumber`, #43). Where a note lacks the bold, the `imagePages` column of the
-decisions overlay names the image pages (#232). Only confident, resolved paragraphs are emitted; the
+decisions overlay names the image pages (#232). A catalogue with no page numbers is cited
+by entry instead (`ab:atCatalogueEntry`, or `ab:imagesAtCatalogueEntry` in bold, #257). Only confident, resolved paragraphs are emitted; the
 uncertain / unmatched / orphaned ones go to the review CSV for a human to bless.
 """
 import argparse
@@ -65,6 +66,12 @@ NEXT_CITATION = re.compile(r"(?<=\d)\.\s+(?=[A-Z][A-Za-z-]+, [A-Z][a-z])")
 # "ff." of "173ff." is left off.
 PAGE = re.compile(r"\d+\s*[-–]\s*\d+|\d+(?:[A-Z](?![A-Za-z]))?"
                   r"|(?<![A-Za-z])(?:" + ROMAN + r"|(?:back )?[Cc]over)(?![A-Za-z])")
+
+# Where a catalogue with no page numbers has the book: [cat. entry for "Murua Mario"], or
+# just [Benning Kurt] (#257). It ends the paragraph. The second form is only looked for in
+# bold, as any other bracketed words could be a remark.
+CATALOGUE_ENTRY = re.compile(r'\[cat\. entry for\s*["“]([^"”\]]+)["”]\s*\.?\]\.?\s*$')
+BARE_ENTRY = re.compile(r"\[([^\W\d][^\d\[\]]*)\]\.?\s*$")
 
 
 def norm_page(tok):
@@ -141,6 +148,22 @@ def parse_pages(p):
     return passing, image
 
 
+def parse_entry(p):
+    """(entry, whether it is in bold) for one <p>: the catalogue entry it cites, or "".
+
+    Bold means the same as it does for a page: the entry pictures the book.
+    """
+    full = "".join(p.itertext())
+    bold = " ".join("".join(s.itertext()) for s in p.iter("strong"))
+    m = CATALOGUE_ENTRY.search(full)
+    if not m:
+        m = BARE_ENTRY.search(full)
+        if not m or m[1].strip() not in bold:
+            return "", False
+    entry = m[1].strip()
+    return entry, entry in bold
+
+
 def split_citations(p):
     """The citations of one <p>, each as a <p> of its own (#257).
 
@@ -181,6 +204,7 @@ def load_paragraphs(notes_path):
         key = note.get("itemKey")
         for p in (c for para in note.findall("p") for c in split_citations(para)):
             passing, image = parse_pages(p)
+            entry, pictured = parse_entry(p) if not passing and not image else ("", False)
             out.append({
                 "citedItemKey": key,
                 "n": p.get("n"),
@@ -188,6 +212,8 @@ def load_paragraphs(notes_path):
                 "em": " ".join("".join(e.itertext()) for e in p.findall("em")).strip(),
                 "passing": passing,
                 "image": image,
+                "entry": [entry] if entry and not pictured else [],
+                "imageEntry": [entry] if entry and pictured else [],
             })
     return out
 
@@ -229,6 +255,11 @@ def emit_ttl(path, citations):
         if image:
             vals = " , ".join(f'"{ttl_str(p)}"' for p in image)
             parts.append(f"    ab:imagesOnPageNumber {vals}")
+        for prop, entries in (("atCatalogueEntry", c["entry"]),
+                              ("imagesAtCatalogueEntry", c["imageEntry"])):
+            if entries:
+                vals = " , ".join(f'"{ttl_str(e)}"' for e in sorted(entries))
+                parts.append(f"    ab:{prop} {vals}")
         lines.append(" ;\n".join(parts) + " .\n")
     with open(path, "w") as fh:
         fh.write("\n".join(lines))
@@ -342,9 +373,12 @@ def main():
 
         if status == "emitted":
             key = (ref, book)
-            cit = citations.setdefault(key, {"label": para["text"], "passing": [], "image": []})
+            cit = citations.setdefault(key, {"label": para["text"], "passing": [], "image": [],
+                                              "entry": [], "imageEntry": []})
             cit["passing"] = dedupe(cit["passing"] + para["passing"])
             cit["image"] = dedupe(cit["image"] + para["image"])
+            cit["entry"] = dedupe(cit["entry"] + para["entry"])
+            cit["imageEntry"] = dedupe(cit["imageEntry"] + para["imageEntry"])
             if len(para["text"]) > len(cit["label"]):  # keep the fullest label
                 cit["label"] = para["text"]
         if status != "annotation":
@@ -362,6 +396,7 @@ def main():
     # onPageNumber); the data lists each page once, so drop any that appear in both.
     for cit in citations.values():
         cit["passing"] = [p for p in cit["passing"] if p not in set(cit["image"])]
+        cit["entry"] = [e for e in cit["entry"] if e not in set(cit["imageEntry"])]
 
     emit_ttl(args.out, citations)
     with open(args.review, "w", newline="") as fh:

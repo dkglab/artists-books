@@ -198,10 +198,13 @@
 <h2>Cited by:</h2>
 <ul class="chevron-list">
 {{- range (split . "\n") }}
-{{- /* refKey <TAB> title <TAB> citation pages <TAB> image pages — see web/queries/artists-books.rq */}}
+{{- /* refKey <TAB> title <TAB> citation pages <TAB> image pages <TAB> entry <TAB> image entry
+       — see web/queries/artists-books.rq */}}
 {{- $fields := split . "\t" }}
 {{- $pageNumbers := index $fields 2 }}
 {{- $imagePageNumbers := index $fields 3 }}
+{{- $entry := index $fields 4 }}
+{{- $imageEntry := index $fields 5 }}
 {{- /* Both page lists may be empty. Whichever comes first is set off with an
        em dash; a following one is joined with a semicolon (as on reference.html). */}}
 <li>
@@ -210,6 +213,9 @@
   {{- with $imagePageNumbers }}
     {{- if $pageNumbers }};{{ else }} —{{ end }} image{{ template "plural-s" . }} on page{{ template "plural-s" . }} {{ . }}
   {{- end }}
+  {{- /* A catalogue with no page numbers is cited by entry instead (#257). */}}
+  {{- with $entry }}{{ if or $pageNumbers $imagePageNumbers }};{{ else }} —{{ end }} cited at catalogue entry “{{ . }}”{{ end }}
+  {{- with $imageEntry }}{{ if or $pageNumbers $imagePageNumbers $entry }};{{ else }} —{{ end }} image at catalogue entry “{{ . }}”{{ end }}
 </li>
 {{- end }}
 </ul>
