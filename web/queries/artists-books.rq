@@ -64,7 +64,8 @@ SELECT
   #   itemKey <TAB> title <TAB> citation pages <TAB> image pages
   # Any citing reference necessarily cites an in-collection book (this one),
   # so it always has a reference page.
-  (GROUP_CONCAT(DISTINCT ?citedByToken; separator="\n") AS ?citedBy)
+  # Sorted by the reference's title (#210), in the subquery below.
+  (SAMPLE(?citedByAgg) AS ?citedBy)
   # The index thumbnail. ab:representativeImage is single per book, so these are
   # grouped on rather than aggregated.
   ?thumbUrl
@@ -544,49 +545,64 @@ WHERE {
     }
   }
 
+  # The order comes from a sub-SELECT below the grouping, which Jena's
+  # GROUP_CONCAT preserves (as for the page lists inside it).
   OPTIONAL {
-    ?citation ab:cites ?book ;
-              ab:citedBy ?citingRef .
-    ?citingRef rdfs:label ?citingRefLabel ;
-               ab:itemKey ?citingRefKey .
-    # The pages this citation appears on (#44) and the pages carrying an image
-    # of the book (#43), each aggregated per citation in its own ordered
-    # subquery to avoid a pages x image-pages cross product and to sort pages
-    # on their leading integer. Same pattern as references.rq, whose comment
-    # explains it in full (including why the two lists are disjoint despite
-    # ab:imagesOnPageNumber being a sub-property of ab:onPageNumber).
-    OPTIONAL {
-      {
-        SELECT ?citation (GROUP_CONCAT(?page; separator=", ") AS ?pageNumbers)
-        WHERE {
-          {
-            SELECT DISTINCT ?citation ?page
-            WHERE { ?citation ab:onPageNumber ?page . }
-            ORDER BY xsd:integer(REPLACE(STR(?page), "[^0-9].*$", ""))
+    {
+      SELECT ?book (GROUP_CONCAT(?citedByToken; separator="\n") AS ?citedByAgg)
+      WHERE {
+        {
+          SELECT ?book ?citedByToken
+          WHERE {
+            ?citation ab:cites ?book ;
+                      ab:citedBy ?citingRef .
+            ?citingRef rdfs:label ?citingRefLabel ;
+                       ab:itemKey ?citingRefKey ;
+                       ab:sortKey ?citingRefSortKey .
+            # The pages this citation appears on (#44) and the pages carrying an image
+            # of the book (#43), each aggregated per citation in its own ordered
+            # subquery to avoid a pages x image-pages cross product and to sort pages
+            # on their leading integer. Same pattern as references.rq, whose comment
+            # explains it in full (including why the two lists are disjoint despite
+            # ab:imagesOnPageNumber being a sub-property of ab:onPageNumber).
+            OPTIONAL {
+              {
+                SELECT ?citation (GROUP_CONCAT(?page; separator=", ") AS ?pageNumbers)
+                WHERE {
+                  {
+                    SELECT DISTINCT ?citation ?page
+                    WHERE { ?citation ab:onPageNumber ?page . }
+                    ORDER BY xsd:integer(REPLACE(STR(?page), "[^0-9].*$", ""))
+                  }
+                }
+                GROUP BY ?citation
+              }
+            }
+            OPTIONAL {
+              {
+                SELECT ?citation (GROUP_CONCAT(?imagePage; separator=", ") AS ?imagePageNumbers)
+                WHERE {
+                  {
+                    SELECT DISTINCT ?citation ?imagePage
+                    WHERE { ?citation ab:imagesOnPageNumber ?imagePage . }
+                    ORDER BY xsd:integer(REPLACE(STR(?imagePage), "[^0-9].*$", ""))
+                  }
+                }
+                GROUP BY ?citation
+              }
+            }
+            BIND(CONCAT(
+              ?citingRefKey, "\t",
+              ?citingRefLabel, "\t",
+              COALESCE(?pageNumbers, ""), "\t",
+              COALESCE(?imagePageNumbers, "")
+            ) AS ?citedByToken)
           }
+          ORDER BY ?book ?citingRefSortKey ?citingRefKey
         }
-        GROUP BY ?citation
       }
+      GROUP BY ?book
     }
-    OPTIONAL {
-      {
-        SELECT ?citation (GROUP_CONCAT(?imagePage; separator=", ") AS ?imagePageNumbers)
-        WHERE {
-          {
-            SELECT DISTINCT ?citation ?imagePage
-            WHERE { ?citation ab:imagesOnPageNumber ?imagePage . }
-            ORDER BY xsd:integer(REPLACE(STR(?imagePage), "[^0-9].*$", ""))
-          }
-        }
-        GROUP BY ?citation
-      }
-    }
-    BIND(CONCAT(
-      ?citingRefKey, "\t",
-      ?citingRefLabel, "\t",
-      COALESCE(?pageNumbers, ""), "\t",
-      COALESCE(?imagePageNumbers, "")
-    ) AS ?citedByToken)
   }
 
   # Related works (#32): 740 titles, and 7xx name/title entries, which also
@@ -675,4 +691,6 @@ WHERE {
 }
 GROUP BY ?book ?title ?itemKey ?publisher ?publisherToken ?place ?imprints ?imprintTokens ?imprint ?date ?year ?extent ?illustrativeContent ?dimensions ?edition
          ?thumbUrl ?thumbWidth ?thumbHeight ?thumbView ?images
-ORDER BY LCASE(?title)
+# The item key breaks ties between identically titled books, keeping the build
+# deterministic.
+ORDER BY LCASE(?title) ?itemKey
