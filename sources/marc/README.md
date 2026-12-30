@@ -10,8 +10,8 @@ The harvest product is a **per-record directory** (#81), not one big
 named by the record's canonical key. It is committed as plain files so that
 anyone can open a book's record on GitHub — `artists-books-marc/<key>.xml`,
 where `<key>` is the last path segment of the book's URI — and a re-harvest that
-changes one record shows up as a diff of that one file. The construct queries read
-it with SPARQL-Anything's nested Folder→XML triplifiers. (Until it was unpacked,
+changes one record shows up as a diff of that one file. `queries/marc.rq` reads
+it with SPARQL-Anything's nested Folder→XML triplifiers, and copies it for the rules. (Until it was unpacked,
 the same files were committed inside `*-marc.zip` archives, which GitHub can't
 show; the scripts still accept a `.zip` wherever they take a record store, which
 is the form the scratch runs under `harvest/` produce. `marc_to_archive.py`
@@ -22,7 +22,7 @@ artists' books this is the **canonical** key (the deduped lib 1∪2∪3 identity
 #82/#84); for the reference works it is the canonical key from the deduped
 `reference-works.csv` (a lib-3 `itemKey`, which for the reference set is already
 canonical).
-The graph queries join MARC to their CSV rows on this key (read from the record's
+The rules join MARC to the CSV rows on this key (read from the record's
 999, not the entry filename). See
 [`../zotero/README.md`](../zotero/README.md) for the database and
 [`../README.md`](../README.md) for the canonical dedup + citation pipeline. For a field-level
@@ -190,8 +190,8 @@ It differs from every other server in the chain in three ways worth knowing:
   `verify_title` does the discriminating, exactly as it does for the
   single-common-word titles at SCAD.
 - **The records are synthesized, not fetched.** eHive answers JSON objects, so
-  `ehive_to_marcxml()` maps its fields onto the tags the construct query reads
-  (100/700, 300, 520) plus the 245 that `verify_title` judges. `combine()` stamps
+  `ehive_to_marcxml()` maps its fields onto the tags the rules read
+  (100/700, 245, 264, 300, 520). `verify_title` judges by the 245 and the year in the 264. `combine()` stamps
   `999 $d ehive`, so a synthesized record stays distinguishable from real
   cataloguing in the committed records.
 

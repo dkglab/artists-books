@@ -92,7 +92,7 @@ CITED_NOTE_INCLUDE = (
 )
 
 # Output field set: canonical record's bibliographic fields, after the provenance
-# columns. Matches the Zotero field names the Phase-1 construct queries read.
+# columns. Matches the Zotero field names that the rules (rules/*.ttl) read.
 FIELD_COLS = [
     "title", "date", "publisher", "place", "ISBN", "ISSN", "language",
     "numPages", "edition", "series", "seriesNumber", "callNumber", "url",

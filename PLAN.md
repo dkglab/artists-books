@@ -1,7 +1,13 @@
 # Plan: a staged build
 
-Today's construct queries go straight from the MARC XML and the CSVs to
-BIBFRAME. This plan splits that into stages: copy the sources to RDF, transform
+**This plan is finished.** It is kept to say why the build is as it is, what was measured
+and what was decided on the way. For how things are now, read
+[`rules/README.md`](rules/README.md) (the rules), [`docs/PROVENANCE.md`](docs/PROVENANCE.md)
+(asking where a statement came from) and [`docs/PIPELINE.md`](docs/PIPELINE.md) (the whole
+build). "Today" and "the current queries" below mean the build before the plan.
+
+The construct queries went straight from the MARC XML and the CSVs to
+BIBFRAME. This plan split that into stages: copy the sources to RDF, transform
 that copy with small rules, then enrich the result. The rules are written in
 [SHACL 1.2 Inference Rules](https://www.w3.org/TR/shacl12-inference-rules/), and
 the build records in RDF which rule and which source each statement came from.
@@ -188,8 +194,7 @@ change, checked against the W3C tests. The rule bodies are ordinary SPARQL
 
 ## Where things stand
 
-Steps 1 to 11 are done, which is everything but the rest of the documentation. They are
-fourteen stacked PRs awaiting review:
+All twelve steps are done. They are stacked PRs awaiting review:
 [#284](https://github.com/dkglab/artists-books/pull/284) has the runner,
 [#285](https://github.com/dkglab/artists-books/pull/285) the foundation,
 [#286](https://github.com/dkglab/artists-books/pull/286) the first two rule sets,
@@ -205,7 +210,9 @@ checks that every record is for a listed work,
 [#298](https://github.com/dkglab/artists-books/pull/298) has `rules/construction.ttl`, `rules/subjects.ttl` and `rules/images.ttl`,
 [#299](https://github.com/dkglab/artists-books/pull/299) has `rules/works.ttl`,
 [#300](https://github.com/dkglab/artists-books/pull/300) has `rules/publications.ttl`, `rules/publishers.ttl` and `rules/sort-keys.ttl`,
-and [#301](https://github.com/dkglab/artists-books/pull/301) mines the construction and subject headings from the copy of the MARC.
+[#301](https://github.com/dkglab/artists-books/pull/301) mines the construction and subject headings from the copy of the MARC,
+[#302](https://github.com/dkglab/artists-books/pull/302) drafts decisions for the headings that had none,
+and [#303](https://github.com/dkglab/artists-books/pull/303) has the documentation.
 [`rules/README.md`](rules/README.md) says how to add another rule set.
 
 The rules give the same triples as the queries they replace: 62,275 for contributions,
@@ -473,10 +480,17 @@ self-contained query until the pattern is settled.
 
 ### 12. Documentation
 
-- [ ] Document how to write a rule and how to query provenance.
-- [ ] Rewrite the affected parts of `CLAUDE.md`, `README.md`,
+- [x] Document how to write a rule and how to query provenance. `rules/README.md` now
+      starts from what a rule looks like and what it can read, and says how to change one
+      and check the change. `docs/PROVENANCE.md` is new. Its queries were all run on the
+      built graphs, and its table of which statements name a source was checked against the
+      provenance itself.
+- [x] Rewrite the affected parts of `CLAUDE.md`, `README.md`,
       `docs/PIPELINE.md` and `docs/QUERY-PERFORMANCE.md`. Update them within
-      each step too, where that step makes them wrong.
+      each step too, where that step makes them wrong. `CLAUDE.md` is 30 KB instead of 50,
+      because the rules' own descriptions say most of what it repeated about them.
+- [x] Copy the traps below that still matter to `rules/README.md` and
+      `docs/QUERY-PERFORMANCE.md`, so that nobody has to look for them here.
 
 ## Known traps
 

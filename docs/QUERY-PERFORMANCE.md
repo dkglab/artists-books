@@ -1,15 +1,18 @@
-# Query performance — avoiding blowup when reading the sources
+# Query performance
 
-Notes on keeping the SPARQL-Anything queries fast. Most were learned on
-`queries/artists-books.rq`, `queries/reference-works.rq` and `queries/publications.rq`,
-which the rules have since replaced ([`PLAN.md`](../PLAN.md)). They still matter to
-`queries/marc.rq`, the one query left that reads the records. The rules, and the miners in
-`sources/construction/` and `sources/subjects/`, read the copy that it makes. The rules have
-traps of their own: see [`rules/README.md`](../rules/README.md).
+Two kinds of query here can go from seconds to minutes with one careless pattern:
 
-These queries read the source CSVs and the per-record MARC directories (#81)
-through SPARQL-Anything's Facade-X. That is the one place in the pipeline where
-a careless pattern turns a 6-second build into a 5-minute one.
+- **SPARQL-Anything queries read the sources.** `queries/marc.rq` is the only one that reads
+  the MARC records (#81). `queries/tables.rq` reads the CSVs, as do the `build-scheme.rq` and
+  `mine-candidates.rq` in `sources/construction/` and `sources/subjects/`. Most of this page
+  is about these.
+- **The rules read the copies** that those two make, in Jena, and so do the
+  `mine-occurrences.rq`. They have [one trap of their own](#in-the-rules-an-annotation-is-slow-to-find-from-one-end).
+
+Many of the measurements below are from `artists-books.rq`, `reference-works.rq` and
+`publications.rq`, large construct queries that read the records themselves until the rules
+replaced them ([`PLAN.md`](../PLAN.md)). The queries are gone, but what they taught still
+holds for anything that reads a record through SPARQL-Anything.
 
 ## The one rule that matters most: never traverse with a variable predicate
 
@@ -147,25 +150,24 @@ Wrap the test in its own group so it prunes where you wrote it:
 Output was identical — 178,515 triples, byte-for-byte after sorting to
 N-Triples. Only the number of rows reaching the `OPTIONAL`s changed.
 
-## Other things that keep the construct fast
+## Other things that keep a query fast
 
 - **Anchor every traversal from something bound.** Reach members from a known
   container (`?record fx:anySlot …`), not from an unbound `?member` upward. Each
   `fx:anySlot` whose subject is already bound is cheap.
 
-- **Fold multi-valued fields with an aggregating sub-SELECT.** A MARC creator may
-  carry several `$1` (VIAF *and* ISNI) and several `$e` roles. Let those multiply
-  inside a `SELECT … GROUP BY` that collapses to one row per creator (or per
-  creator+role) *before* the CONSTRUCT, so you don't emit duplicate agents or
-  fan out the rest of the query. See the creator sub-SELECT in the construct.
+- **Don't let several repeated fields multiply in one query.** A record with 5 creators, 4
+  variant titles and 3 links gives 60 rows if one query joins all three. Fold each with a
+  sub-`SELECT … GROUP BY` first, or better, give each a query of its own. The rules do the
+  second.
 
 - **Join lookup tables on a private key, not the shared variable.** `OPTIONAL {
   VALUES (?key ?v) {…} }` that binds the *same* variable you're matching will,
   when that variable is unbound on a row, match **every** row of the table (an
   unbound variable is compatible with anything) — a silent fan-out. Bind a
   separate key variable and join with `FILTER(?tableKey = ?key)` so an unbound
-  key matches nothing. (This is how the relator-term → LC relator URI map is
-  wired.)
+  key matches nothing. A required pattern on the table inside the `OPTIONAL` is
+  safe too, if the variable is always bound before it, as in `rule:role-marc`.
 
 - **…but join two *required* sources on the shared variable.** The rule above
   guards against an **unbound** variable fanning out, so it applies only where the
@@ -199,9 +201,9 @@ N-Triples. Only the number of rows reaching the `OPTIONAL`s changed.
   subfield and bind one value; large optionals re-multiply intermediate results.
 
 - **Guard minted URIs so empty nodes aren't emitted.** Build a per-row URI only
-  when its inputs are bound (e.g. `?contribution` is minted from the creator key,
-  which is unbound when there is no creator), so CONSTRUCT drops the whole block
-  instead of writing a dangling typed-but-empty node.
+  when its inputs are bound, so CONSTRUCT drops the whole block instead of
+  writing a typed node with nothing in it. In `marc.rq`, a control field has no
+  subfields, so `?sfslot` and everything made from it are unbound.
 
 ## Reading subfield order
 
@@ -254,10 +256,11 @@ one record's few hundred triples, and these all work there:
 - a sub-`SELECT` with `COUNT`/`SAMPLE` and `GROUP BY`, evaluated per record;
 - nested `FILTER NOT EXISTS` / `EXISTS` over the same field's other subfields.
 
-`queries/publications.rq` (#196) used all three to number the place/publisher
-groups of every 260/264, before `rule:publication-marc` did. The test ran twice (once per
-subfield, and once to count the record's groups), and the whole query went from **30 s to
-47 s**. The self-joins never left the record. The rule takes about 1 s, over the copy.
+`publications.rq` (#196) used all three to number the place/publisher groups of every
+260/264. The test ran twice (once per subfield, and once to count the record's groups), and
+the whole query went from **30 s to 47 s**. `rule:publication-marc` does the same over the
+copy, where each position is a plain number (`m:position`), in about 1 s. So prefer a rule
+for this, and keep `marc.rq` to copying.
 
 To concatenate in position order, project the position out of the `SERVICE`,
 wrap the read in `{ SELECT * WHERE { SERVICE … } ORDER BY ?pos }`, and
@@ -309,13 +312,12 @@ The records used to be committed as a zip and read with the Archive triplifier
 marginally faster (`artists-books.rq` 46 s → 40 s, `reference-works.rq` 3 s →
 2 s on 5,716 records).
 
-Each record is triplified **once** and joined afterward, so this is at worst a wash
+Each record is triplified **once** and joined afterward, so this was at worst a wash
 versus the old single-file read — and for `reference-works.rq` it was a large win
-(~35 s → ~2 s). Why: that query's MARC read is *not* wrapped in an aggregating
+(~35 s → ~2 s). Why: that query's MARC read was *not* wrapped in an aggregating
 sub-SELECT, so ARQ pushed the CSV-bound `?canonical_key` into the SERVICE and
-re-triplified the **whole** collection once per key; per-record entries removed
-the monolith re-parse. `artists-books.rq` already parsed once (its creator
-sub-SELECT is self-contained), so there the per-record read is roughly even.
+re-triplified the **whole** collection once per key. A `SERVICE` that shares a variable with
+something bound outside it can be evaluated again for each value.
 
 Three gotchas:
 
@@ -331,6 +333,31 @@ Three gotchas:
   creator vars unbound — the old single-file read dropped it because the match was
   a required pattern in the same SERVICE. Guard any minted URI on `BOUND(...)` of
   the value it depends on, or a nameless/empty node leaks.
+
+## In the rules, an annotation is slow to find from one end
+
+The rules, and any query over the provenance, look up annotations with
+`?note rdf:reifies <<( ?work ?p ?o )>>`. Jena finds one quickly only if it knows all three
+terms. If not, it goes through every annotation, and may do that again for each row:
+
+| Rule | Slow | Fast | What changed |
+|---|---:|---:|---|
+| `rule:worldcat-page` | 19 s | 0.1 s | matched `?work bf:identifiedBy ?identifier` first |
+| `rule:language-zotero` | 14 s | 0.6 s | stopped asking which field gave a language, and left that to the layers |
+
+So match the triple itself first, and then ask for its annotation:
+
+```sparql
+?work bf:identifiedBy ?identifier .
+?from rdf:reifies <<( ?work bf:identifiedBy ?identifier )>> ; prov:wasDerivedFrom ?field .
+```
+
+The time grows with the provenance, and a fixture is too small to show it. The runner prints
+the time that each rule took, so read that after a run on everything.
+
+Loading is the other cost: `arq` takes about 18 s to load the whole MARC copy. If a query
+needs a few fields, pick them out first, as `tools/staged-build/extract_fields.py` does for
+the headings (3 s, and then 5 s for each query).
 
 ## Quick checklist before committing a change to one of these queries
 

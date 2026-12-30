@@ -57,7 +57,7 @@ Strategy (see sources/marc/README.md):
                   we do NOT transcode (that would double-encode).
   * Output      : a per-record directory (#81) -- one <key>.xml MARCXML document
                   per record, committed as plain files so collaborators can read
-                  and diff them, and read by the construct queries via nested
+                  and diff them, and read by queries/marc.rq via nested
                   Folder -> XML triplifiers. A re-harvest that changes one record
                   touches one file. (An --out ending in .zip writes a reproducible
                   zip instead, the form scratch runs under harvest/ use.)
@@ -944,18 +944,17 @@ def ehive_fields(obj):
 def ehive_to_marcxml(obj):
     """One eHive object record -> a MARCXML <record> Element.
 
-    Only fields the construct query actually consumes are emitted (100/700
-    contributions, 300 physical description, 520 summary), plus 245 -- which the
-    graph does not read (the title is a plain rdfs:label off the CSV, #11) but
-    verify_title does, so it is what gates the record being kept at all.
+    Emits what the rules (rules/*.ttl) read: 100/700 contributions, the 245
+    title, 264 publication, 300 physical description and 520 summary. It adds
+    the ISBN (020). verify_title reads the 245 too, so it is what gates the
+    record being kept at all.
 
     Deliberately **no 001**: an eHive objectRecordId is not a control number, and
     there is no OCLC number in eHive to put there instead. The rules would not take
     a bare number for an OCLC one (rules/identifiers.ttl, #222), but they once did,
     and that linked books to unrelated worldcat.org records.
 
-    Publication data (264) is emitted for verify_title's benefit, not the
-    graph's: the query takes publisher/place/date from the CSV, but decode_record
+    verify_title needs the publication data (264) as well: decode_record
     reads the year off 260/264 $c, and that year is what lets a weak-band title
     match be corroborated instead of dropped.
 
@@ -1001,7 +1000,7 @@ def ehive_to_marcxml(obj):
               a=(f.get("publication_place") or [""])[0],
               b=(f.get("publisher") or [""])[0],
               c=pubdate)
-    # 300 $b is illustrative content in the query's reading; eHive's
+    # 300 $b is illustrative content in the rules' reading; eHive's
     # medium_description ("offset lithography, screenless duotones") is a
     # statement of exactly that. $c is dimensions. There is no extent ($a) in
     # eHive -- object_type is only ever a form word like "Book".
@@ -1232,8 +1231,8 @@ def uw_authority_ids(data):
     """{normalized heading: LC name-authority id} from the record's infocard_data.
 
     infocard_data pairs a heading with its authority id ("Drucker, Johanna,
-    1952-" -> "n81067311"), which is what MARC 100/700 $0 carries and what the
-    construct query uses to mint a creator URI when no VIAF/ISNI is present.
+    1952-" -> "n81067311"), which is what MARC 100/700 $0 carries and what
+    creators/build.py uses to mint a creator URI when no VIAF/ISNI is present.
     Matching is by normalized heading because the JSON gives no other link back
     to the name it describes."""
     out = {}
@@ -2010,7 +2009,7 @@ def combine(cfg):
             n_manual += 1
 
     # Emit a per-record store (#81), not one big <collection> file: one <key>.xml
-    # per record, read by the construct queries via nested Folder -> XML
+    # per record, read by queries/marc.rq via nested Folder -> XML
     # triplifiers. Diffable (a re-harvest that changes one record touches one file).
     n_archive, n_nokey = write_records(root.findall(f"{{{MARC_NS}}}record"), cfg["out"])
     n_harvested = (len(records) - n_reproductions - n_harvest_rejected
