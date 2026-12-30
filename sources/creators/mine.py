@@ -198,7 +198,12 @@ def zotero_creators(out):
     """The Zotero creators of every canonical artists' book, structured (last /
     first / single-field mode / creator type) rather than flattened like the
     `creators` column of artists-books.csv. The Zotero-creator fallback (step 6)
-    reads this to credit books that have no MARC creator field."""
+    reads this to credit books that have no MARC creator field. A `creators` row of
+    sources/zotero/corrections.csv replaces them all, as in dedup.py, with authors: its
+    names are `First Last; First Last`, and the last word is taken as the last name."""
+    with open("sources/zotero/corrections.csv", newline="", encoding="utf-8") as fh:
+        corrected = {r["sourceKey"].strip(): r["value"] for r in csv.DictReader(fh)
+                     if r["field"] == "creators"}
     with open("sources/artists-books.csv", newline="", encoding="utf-8") as fh:
         books = [(r["canonicalKey"], int(r["canonicalLib"])) for r in csv.DictReader(fh)]
     db = sqlite3.connect("file:sources/zotero/zotero.sqlite?mode=ro&immutable=1", uri=True)
@@ -214,7 +219,12 @@ def zotero_creators(out):
         w = csv.writer(fh, lineterminator="\n")
         w.writerow(["canonicalKey", "order", "lastName", "firstName", "fieldMode", "creatorType"])
         for key, lib in books:
-            for order, last, first, mode, ctype in db.execute(q, (lib, key)):
+            creators = db.execute(q, (lib, key))
+            if f"{lib}:{key}" in corrected:
+                names = [n.strip() for n in corrected[f"{lib}:{key}"].split(";") if n.strip()]
+                creators = [(i, n.rpartition(" ")[2], n.rpartition(" ")[0], 0, "author")
+                            for i, n in enumerate(names)]
+            for order, last, first, mode, ctype in creators:
                 w.writerow([key, order, (last or "").strip(), (first or "").strip(), mode or 0, ctype])
                 n += 1
     print(f"{n} Zotero book creators -> {out}", file=sys.stderr)

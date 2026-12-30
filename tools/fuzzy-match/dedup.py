@@ -96,9 +96,9 @@ FIELD_COLS = [
     "extra", "shortTitle", "creators",
 ]
 OUT_COLS = ["canonicalKey", "canonicalLib", "held", "sourceKeys"] + FIELD_COLS
-# Fields the corrections overlay may change. Creators are left out: the creator
-# authority (sources/creators/mine.py) reads them from zotero.sqlite on its own.
-CORRECTABLE = [f for f in FIELD_COLS if f != "creators"]
+# Fields the corrections overlay may change. The creator authority reads creators from
+# zotero.sqlite on its own, so sources/creators/mine.py applies those rows too.
+CORRECTABLE = FIELD_COLS
 
 
 # --------------------------------------------------------------------------- #
@@ -308,9 +308,9 @@ def load_decisions(path):
 def load_corrections(path):
     """Load the hand-owned Zotero corrections overlay (sources/zotero/corrections.csv).
 
-    Each row is `sourceKey` (`libN:KEY`), `field` (a FIELD_COLS name other than
-    creators), `was` (Zotero's value, exactly), `value` (the value to use; empty
-    drops it) and `note`. Returns {node: [row dict]}; a missing file is no
+    Each row is `sourceKey` (`libN:KEY`), `field` (a FIELD_COLS name),
+    `was` (Zotero's value, exactly; creators as `First Last; First Last`), `value`
+    (the value to use; empty drops it) and `note`. Returns {node: [row dict]}; a missing file is no
     corrections. Two rows for one record's field are refused."""
     corrections = defaultdict(list)
     if not path:

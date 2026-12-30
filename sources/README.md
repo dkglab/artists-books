@@ -186,8 +186,11 @@ because lib 1 carries almost no `sameAs` (just 7 of its 1,341 books).
   corrected value. An empty `value` drops the field. `was` must be Zotero's
   value exactly: a row whose `was` no longer matches is reported as stale and
   not applied, and a row for a record in neither scope is reported as unused.
-  Creators can't be corrected here, since `creators/mine.py` reads them from
-  the database on its own. Correct every source record of a book that carries
+  A `creators` row gives all the creators, as `First Last; First Last`.
+  `creators/mine.py` applies those rows too, because it reads the creators from
+  the database on its own. It makes each one an author, and takes the last word
+  as the last name. After adding one, run `make -C sources marc-prune`, which
+  rebuilds `creators/agents.csv`. Correct every source record of a book that carries
   the wrong value, or the dedup can still merge on the other one. Dates have
   their own, earlier overlay, `dates/decisions.csv`, applied by
   `rules/publications.ttl`.
