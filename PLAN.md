@@ -187,7 +187,7 @@ change, checked against the W3C tests. The rule bodies are ordinary SPARQL
 
 ## Where things stand
 
-Steps 1 to 4 are done. They are seven stacked PRs awaiting review:
+Steps 1 to 5 are done. They are eight stacked PRs awaiting review:
 [#284](https://github.com/dkglab/artists-books/pull/284) has the runner,
 [#285](https://github.com/dkglab/artists-books/pull/285) the foundation,
 [#286](https://github.com/dkglab/artists-books/pull/286) the first two rule sets,
@@ -195,14 +195,16 @@ Steps 1 to 4 are done. They are seven stacked PRs awaiting review:
 [#287](https://github.com/dkglab/artists-books/pull/287) records in `agents.csv` how
 each agent was chosen, [#288](https://github.com/dkglab/artists-books/pull/288) has
 `rules/related-works.ttl`, [#290](https://github.com/dkglab/artists-books/pull/290)
-checks that every record is for a listed work, and
-[#291](https://github.com/dkglab/artists-books/pull/291) has `rules/identifiers.ttl`. [`rules/README.md`](rules/README.md) says how to add another
-rule set.
+checks that every record is for a listed work,
+[#291](https://github.com/dkglab/artists-books/pull/291) has `rules/identifiers.ttl`, and
+[#294](https://github.com/dkglab/artists-books/pull/294) has `rules/titles.ttl`.
+[`rules/README.md`](rules/README.md) says how to add another rule set.
 
 The rules give the same triples as the queries they replace: 62,275 for contributions,
-roles and agents, 3,405 for related works and 29,090 for identifiers. `artists-books.rq`
-is 582 lines shorter than on `main`, and `reference-works.rq` 283. That query now reads
-no MARC.
+roles and agents, 3,405 for related works, 29,090 for identifiers and 48,305 for titles,
+except that one book's title now has its parts in the right order (step 5).
+`artists-books.rq` is 763 lines shorter than on `main`, about half, and
+`reference-works.rq` 283. That query now reads no MARC.
 
 ## How each step is checked
 
@@ -322,13 +324,26 @@ self-contained query until the pattern is settled.
 
 ### 5. Titles
 
-- [ ] Port 245, 246, `display-titles.csv` and the Zotero fallback, plus the
-      book's `rdfs:label`.
-- [ ] Preserve two rules that cross concerns: a hand-set title turns the 245
-      into a variant title, and a 246 equal to the hand-set title is dropped.
-- [ ] Preserve the rule that a book with no title from any source is not
-      emitted. Later steps need the same test. `publications.rq` and
-      `rule:isbn-zotero` each have a copy already.
+- [x] Port 245, 246, `display-titles.csv` and the Zotero fallback, plus the
+      book's `rdfs:label`. One rule reads the 245 and the 246, because the old query
+      had the code that cleans a title and joins its parts twice.
+- [x] Preserve two rules that cross concerns: a hand-set title turns the 245
+      into a variant title, and a 246 equal to the hand-set title is dropped. A 245
+      equal to it is now dropped too. No book has one.
+- [x] Preserve the rule that a book with no title from any source is not
+      emitted. `artists-books.rq` still makes the test, for the seven such books.
+      `publications.rq` and `rule:isbn-zotero` each have a copy, but don't count a title
+      set by hand, so a book with no other title would get no imprint or ISBN. No book is
+      like that yet. Step 9 can replace all three.
+- [x] Take the parts of a title in the record's order. The old query couldn't, and put a
+      `$n` before a `$p`. This changes one title: `8FRBLQQU` is "To place.
+      Haraldsdóttir. Part two", not "To place. Part two, Haraldsdóttir".
+- [x] Fail the build if a row of `display-titles.csv` is for a book that isn't listed
+      (`check_works.py`). The old query ignored such a row.
+- [x] Fail the build if a book's record doesn't have exactly one 245, or if one of its
+      245s and 246s doesn't have exactly one `$a`, before its other parts
+      (`check_titles.py`, 1 s). All of them do now. The old query took one value of each,
+      and always put the `$a` first. The rule would make two titles, or a garbled one.
 
 ### 6. Languages
 
@@ -349,6 +364,8 @@ self-contained query until the pattern is settled.
 
 - [ ] Move what is left (type, `ab:itemKey`, `ab:heldBySloane`, the reference
       works' label) into a `works` rule set.
+- [ ] Ask the title rules' output whether a book has a title, instead of repeating the
+      test (step 5), here and in `rule:isbn-zotero`.
 - [ ] Delete `artists-books.rq` and `reference-works.rq`, and update the file
       lists in the Makefile and `tools/fuseki/Makefile`, and the reader of
       `graph/artists-books.ttl` in `sources/Makefile` (`oclc-groups.rq`).
@@ -419,14 +436,15 @@ on, so treat them as approximate.
 |---|---|---|---|
 | `artists-books.rq` | 84 s | `marc.rq` | 41–50 s |
 | `publications.rq` | 59 s | Check of the MARC copy | 10 s |
-| `reference-works.rq` | 4 s | `tables.rq` (five tables) | 5 s |
+| `reference-works.rq` | 4 s | `tables.rq` (six tables) | 5 s |
 | | | Runner: load the source graph | 8–9 s |
 | | | Runner: contributions and agents | 1.5 s |
 | | | Runner: related works | 1.3 s |
 | | | Runner: identifiers | 0.7 s |
+| | | Runner: titles | 1.6 s |
 | | | Runner: write the graph and the provenance | 3 s |
 
-- **The end state should be faster**, but only the rules of steps 2 to 4 have been
+- **The end state should be faster**, but only the rules of steps 2 to 5 have been
   timed.
 - **Builds are slower partway through.** Until steps 9 and 10, a full build runs
   the old queries and the new stages.

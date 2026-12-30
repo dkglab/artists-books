@@ -1,0 +1,196 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix rule: <https://dkglab.github.io/ns/artists-books/rule/> .
+@prefix marctag: <https://dkglab.github.io/ns/artists-books/marc/tag/> .
+@prefix table: <https://dkglab.github.io/ns/artists-books/table/> .
+@prefix issue: <https://github.com/dkglab/artists-books/issues/> .
+
+# The titles of a book: the one that the site shows, and its variants. Books only. A
+# reference work's title is its label, which queries/reference-works.rq gives it.
+#
+# A book has one bf:Title, from the first of these that has one. Each looks for what
+# the layers before it gave.
+#
+#   layer 0   the title set by hand
+#   layer 1   the MARC 245
+#   layer 2   Zotero
+#
+# The bf:VariantTitles are the 246s, a 245 that lost to a title set by hand, and a few
+# 740s (rule:related-title-740). The IRI of one has a hash of its text and its kind, so
+# changing how either is cleaned changes the IRIs.
+
+rule:titles a sh:RuleSet ;
+  rdfs:label "Titles: a book's title, its variant titles and its label" ;
+  sh:hasRule
+    rule:title-by-hand ,
+    rule:title-marc ,
+    rule:title-parts ,
+    rule:title-zotero ,
+    rule:book-label .
+
+rule:title-by-hand a sh:SPARQLRule ;
+  rdfs:label "Title set by hand" ;
+  dct:description """Gives a book the title in its row of display-titles.csv. That lists the books whose catalogue record is the right one, but has another title than the artist's: an exhibition, a series, the artist's name, a title that the cataloguer made up, or a translation.""" ;
+  dct:source table:display-titles ;
+  dct:references issue:263 ;
+  sh:runOnce true ;
+  sh:prefixes rule:prefixes ;
+  sh:construct """
+    CONSTRUCT {
+      ?work bf:title ?title ~ ?note {| prov:wasDerivedFrom ?row |} .
+      ?title a bf:Title ; rdfs:label ?label ; bf:mainTitle ?main ; bf:subtitle ?subtitle .
+    }
+    WHERE {
+      ?row a t:DisplayTitle ; xyz:canonicalKey ?key ; xyz:mainTitle ?main .
+      OPTIONAL { ?row xyz:subtitle ?subtitle }
+      BIND(CONCAT(?main, COALESCE(CONCAT(": ", ?subtitle), "")) AS ?label)
+      BIND(IRI(CONCAT(STR(ab:), "work/", ?key)) AS ?work)
+      BIND(IRI(CONCAT(STR(?work), "/title")) AS ?title)
+      BIND(IRI(CONCAT(STR(ab:), "annotation/", SHA256(CONCAT("title ", STR(?row))))) AS ?note)
+    }
+  """ .
+
+rule:title-marc a sh:SPARQLRule ;
+  rdfs:label "Titles from a MARC 245 or 246" ;
+  dct:description """Gives a book the title in its 245, and a variant title for each 246: what the cover or the spine says, a parallel title, and so on. If the book's title was set by hand, the 245 becomes a variant title, so that the catalogue's title is not lost. A field that says the same as the title set by hand is dropped. One rule reads both fields, so that their text is put together in one way. A title is the $a, $b, $n and $p, in the record's order, with new punctuation between them. The $c (who made the book) and $h (its medium) are not part of it.""" ;
+  dct:source marctag:245, marctag:246 ;
+  dct:references issue:11, issue:20, issue:263 ;
+  sh:layer 1 ;
+  sh:runOnce true ;
+  sh:prefixes rule:prefixes ;
+  sh:construct """
+    CONSTRUCT {
+      ?work bf:title ?title ~ ?note {| prov:wasDerivedFrom ?field |} .
+      ?title a ?class ; rdfs:label ?label ; bf:variantType ?type .
+    }
+    WHERE {
+      ?record m:track "book" ; m:key ?key ; m:field ?field .
+      ?field m:tag ?tag .
+      {
+        # GROUP_CONCAT takes the parts in the order of the inner query. SPARQL doesn't
+        # promise that, so the fixture has titles with three and four parts.
+        SELECT ?field (GROUP_CONCAT(?piece; separator="") AS ?label) WHERE {
+          SELECT ?field ?piece WHERE {
+            VALUES ?tag { "245" "246" }
+            VALUES ?code { "a" "b" "n" "p" }
+            ?field m:tag ?tag ; m:subfield ?sa, ?s .
+            ?sa m:code "a" ; m:value ?a .
+            # An $a of nothing but punctuation is no title. check_titles.py has a copy of
+            # this test, and fails the build if a field hasn't exactly one $a, before its
+            # other parts.
+            FILTER(REGEX(?a, "[^\\\\s.,;:/=]|\\\\.\\\\."))
+            ?s m:code ?code ; m:position ?position ; m:value ?value .
+            # Cleaned as in rule:title-parts.
+            BIND(REPLACE(?value, IF(?code = "a", "^\\\\s+|[\\\\s,;:/=]+$", "^[\\\\s,;:/=]+|[\\\\s,;:/=]+$"), "") AS ?trimmed)
+            BIND(REPLACE(?trimmed, "(^|[^.])(\\\\.?)\\\\.$", "$1$2") AS ?part)
+            FILTER(?part != "")
+            # What goes before each part. A $b is a parallel title if there is a "=", at
+            # the end of the $a or the start of the $b, and another title by the same
+            # artist if the $a ends in ";". Otherwise it is a subtitle.
+            BIND(
+              IF(?code = "a", "",
+              IF(?code = "n", ". ",
+              IF(?code = "p", IF(EXISTS { ?field m:subfield ?sn . ?sn m:code "n" ; m:position ?earlier . FILTER(?earlier < ?position) }, ", ", ". "),
+              IF(REGEX(?a, "=\\\\s*$") || REGEX(?value, "^\\\\s*="), " = ",
+              IF(REGEX(?a, ";\\\\s*$"), "; ",
+                 ": "))))) AS ?before)
+            BIND(CONCAT(?before, ?part) AS ?piece)
+          } ORDER BY ?field ?position
+        } GROUP BY ?field
+      }
+      # The kind of variant is in the 246's second indicator, or if that is blank, in its
+      # $i, in the cataloguer's words ("Title on cover:"). A 3 means "other title", which
+      # says nothing. A 245's second indicator is something else.
+      OPTIONAL {
+        VALUES (?ind2 ?named) {
+          ("0" "portion") ("1" "parallel") ("2" "distinctive") ("4" "cover")
+          ("5" "added title page") ("6" "caption") ("7" "running") ("8" "spine")
+        }
+        ?field m:tag "246" ; m:ind2 ?ind2 .
+      }
+      OPTIONAL {
+        ?field m:tag "246" ; m:ind2 " " ; m:subfield ?si .
+        ?si m:code "i" ; m:value ?i .
+        BIND(REPLACE(?i, "^\\\\s+|[\\\\s:]+$", "") AS ?stated)
+        FILTER(?stated != "")
+      }
+      BIND(COALESCE(?named, ?stated) AS ?type)
+      BIND(IRI(CONCAT(STR(ab:), "work/", ?key)) AS ?work)
+      BIND(IRI(CONCAT(STR(?work), "/title")) AS ?main)
+      # The only bf:Titles that this layer can see are those set by hand.
+      OPTIONAL { ?main a bf:Title ; rdfs:label ?byHand }
+      FILTER(COALESCE(?label != ?byHand, true))
+      BIND(IF(?tag = "245" && !BOUND(?byHand), bf:Title, bf:VariantTitle) AS ?class)
+      # The kind is hashed too, so that one title on the cover and the spine is two nodes.
+      BIND(IF(?class = bf:Title, ?main,
+              IRI(CONCAT(STR(?work), "/variant-title/", SHA256(CONCAT(?label, "|", COALESCE(?type, "")))))) AS ?title)
+      BIND(IRI(CONCAT(STR(ab:), "annotation/", SHA256(CONCAT("title ", STR(?field))))) AS ?note)
+    }
+  """ .
+
+rule:title-parts a sh:SPARQLRule ;
+  rdfs:label "Parts of a MARC title" ;
+  dct:description """Gives each title from a 245 or 246 its parts: the main title from the $a, the subtitle from the $b, and the number and name of a part from the $n and $p. A part loses the punctuation that ends it, and one closing period, but not "...". All but the $a also lose what is before them, because some records put the "=" of a parallel title there.""" ;
+  dct:source marctag:245, marctag:246 ;
+  dct:references issue:11, issue:20 ;
+  sh:layer 2 ;
+  sh:runOnce true ;
+  sh:prefixes rule:prefixes ;
+  sh:construct """
+    CONSTRUCT { ?title ?property ?part }
+    WHERE {
+      VALUES ?tag { "245" "246" }
+      VALUES (?code ?property) {
+        ("a" bf:mainTitle) ("b" bf:subtitle) ("n" bf:partNumber) ("p" bf:partName)
+      }
+      ?work bf:title ?title .
+      ?from rdf:reifies <<( ?work bf:title ?title )>> ; prov:wasDerivedFrom ?field .
+      ?field m:tag ?tag ; m:subfield ?s .
+      ?s m:code ?code ; m:value ?value .
+      # Cleaned as in rule:title-marc.
+      BIND(REPLACE(?value, IF(?code = "a", "^\\\\s+|[\\\\s,;:/=]+$", "^[\\\\s,;:/=]+|[\\\\s,;:/=]+$"), "") AS ?trimmed)
+      BIND(REPLACE(?trimmed, "(^|[^.])(\\\\.?)\\\\.$", "$1$2") AS ?part)
+      FILTER(?part != "")
+    }
+  """ .
+
+rule:title-zotero a sh:SPARQLRule ;
+  rdfs:label "Title from Zotero" ;
+  dct:description """Gives a book the title in its row of artists-books.csv, if it has no other. Most such books have no MARC record. It is all in the main title, because Zotero doesn't say which part is a subtitle.""" ;
+  dct:source table:artists-books ;
+  dct:references issue:11, issue:20 ;
+  sh:layer 2 ;
+  sh:runOnce true ;
+  sh:prefixes rule:prefixes ;
+  sh:construct """
+    CONSTRUCT {
+      ?work bf:title ?title ~ ?note {| prov:wasDerivedFrom ?row |} .
+      ?title a bf:Title ; rdfs:label ?label ; bf:mainTitle ?label .
+    }
+    WHERE {
+      ?row a t:ArtistsBook ; xyz:canonicalKey ?key ; xyz:title ?label .
+      BIND(IRI(CONCAT(STR(ab:), "work/", ?key)) AS ?work)
+      BIND(IRI(CONCAT(STR(?work), "/title")) AS ?title)
+      FILTER NOT EXISTS { ?title a bf:Title }
+      BIND(IRI(CONCAT(STR(ab:), "annotation/", SHA256(CONCAT("title ", STR(?row))))) AS ?note)
+    }
+  """ .
+
+rule:book-label a sh:SPARQLRule ;
+  rdfs:label "Label of a book" ;
+  dct:description "Labels a book with its title, whichever source that came from. The site shows the label." ;
+  dct:source marctag:245, table:display-titles, table:artists-books ;
+  dct:references issue:11, issue:20 ;
+  sh:layer 3 ;
+  sh:runOnce true ;
+  sh:prefixes rule:prefixes ;
+  sh:construct """
+    CONSTRUCT { ?work rdfs:label ?label ~ ?note {| prov:wasDerivedFrom ?source |} }
+    WHERE {
+      ?work bf:title ?title .
+      ?title a bf:Title ; rdfs:label ?label .
+      ?from rdf:reifies <<( ?work bf:title ?title )>> ; prov:wasDerivedFrom ?source .
+      BIND(IRI(CONCAT(STR(ab:), "annotation/", SHA256(CONCAT("book-label ", STR(?work))))) AS ?note)
+    }
+  """ .

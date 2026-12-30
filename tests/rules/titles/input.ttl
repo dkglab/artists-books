@@ -1,0 +1,1156 @@
+@base <https://dkglab.github.io/ns/artists-books/> .
+@prefix ab: <https://dkglab.github.io/ns/artists-books/> .
+@prefix bf: <http://id.loc.gov/ontologies/bibframe/> .
+@prefix bflc: <http://id.loc.gov/ontologies/bflc/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix m: <https://dkglab.github.io/ns/artists-books/marc#> .
+@prefix madsrdf: <http://www.loc.gov/mads/rdf/v1#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rule: <https://dkglab.github.io/ns/artists-books/rule/> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix t: <https://dkglab.github.io/ns/artists-books/table#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix xyz: <http://sparql.xyz/facade-x/data/> .
+
+<marc/book/2QJRIZW8/12/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "To Place" .
+
+<marc/book/2QJRIZW8/12/2>
+  m:code "n" ;
+  m:position 2 ;
+  m:value "5" .
+
+<marc/book/2QJRIZW8/12/3>
+  m:code "p" ;
+  m:position 3 ;
+  m:value "Verne's Journey" .
+
+<marc/book/2QJRIZW8/12>
+  m:ind1 "0" ;
+  m:ind2 "0" ;
+  m:position 12 ;
+  m:subfield <marc/book/2QJRIZW8/12/1> ;
+  m:subfield <marc/book/2QJRIZW8/12/2> ;
+  m:subfield <marc/book/2QJRIZW8/12/3> ;
+  m:tag "245" .
+
+<marc/book/2QJRIZW8>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/2QJRIZW8.xml> ;
+  m:field <marc/book/2QJRIZW8/12> ;
+  m:key "2QJRIZW8" ;
+  m:track "book" .
+
+<marc/book/2RANA3EA/11/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Big Bill's tattoos and tattoo laser removals :" .
+
+<marc/book/2RANA3EA/11/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "tattalogue." .
+
+<marc/book/2RANA3EA/11/3>
+  m:code "n" ;
+  m:position 3 ;
+  m:value "Part 1 /" .
+
+<marc/book/2RANA3EA/11/4>
+  m:code "c" ;
+  m:position 4 ;
+  m:value "a book by David Peter Kerr." .
+
+<marc/book/2RANA3EA/11>
+  m:ind1 "1" ;
+  m:ind2 "0" ;
+  m:position 11 ;
+  m:subfield <marc/book/2RANA3EA/11/1> ;
+  m:subfield <marc/book/2RANA3EA/11/2> ;
+  m:subfield <marc/book/2RANA3EA/11/3> ;
+  m:subfield <marc/book/2RANA3EA/11/4> ;
+  m:tag "245" .
+
+<marc/book/2RANA3EA>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/2RANA3EA.xml> ;
+  m:field <marc/book/2RANA3EA/11> ;
+  m:key "2RANA3EA" ;
+  m:track "book" .
+
+<marc/book/4R5SBFED/12/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "ad-mezh-er." .
+
+<marc/book/4R5SBFED/12>
+  m:ind1 "3" ;
+  m:ind2 "6" ;
+  m:position 12 ;
+  m:subfield <marc/book/4R5SBFED/12/1> ;
+  m:tag "246" .
+
+<marc/book/4R5SBFED>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/4R5SBFED.xml> ;
+  m:field <marc/book/4R5SBFED/12> ;
+  m:key "4R5SBFED" ;
+  m:track "book" .
+
+<marc/book/5F2VZ9LU/16/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Intemperie." .
+
+<marc/book/5F2VZ9LU/16>
+  m:ind1 "1" ;
+  m:ind2 "7" ;
+  m:position 16 ;
+  m:subfield <marc/book/5F2VZ9LU/16/1> ;
+  m:tag "246" .
+
+<marc/book/5F2VZ9LU>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/5F2VZ9LU.xml> ;
+  m:field <marc/book/5F2VZ9LU/16> ;
+  m:key "5F2VZ9LU" ;
+  m:track "book" .
+
+<marc/book/5HHXM2KS/19/1>
+  m:code "i" ;
+  m:position 1 ;
+  m:value "Umschlagt." .
+
+<marc/book/5HHXM2KS/19/2>
+  m:code "a" ;
+  m:position 2 ;
+  m:value "n.d." .
+
+<marc/book/5HHXM2KS/19>
+  m:ind1 "1" ;
+  m:ind2 " " ;
+  m:position 19 ;
+  m:subfield <marc/book/5HHXM2KS/19/1> ;
+  m:subfield <marc/book/5HHXM2KS/19/2> ;
+  m:tag "246" .
+
+<marc/book/5HHXM2KS/20/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "n.d." .
+
+<marc/book/5HHXM2KS/20>
+  m:ind1 "3" ;
+  m:ind2 "3" ;
+  m:position 20 ;
+  m:subfield <marc/book/5HHXM2KS/20/1> ;
+  m:tag "246" .
+
+<marc/book/5HHXM2KS>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/5HHXM2KS.xml> ;
+  m:field <marc/book/5HHXM2KS/19> ;
+  m:field <marc/book/5HHXM2KS/20> ;
+  m:key "5HHXM2KS" ;
+  m:track "book" .
+
+<marc/book/5QDKQ64B/16/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Near" .
+
+<marc/book/5QDKQ64B/16>
+  m:ind1 "3" ;
+  m:ind2 "1" ;
+  m:position 16 ;
+  m:subfield <marc/book/5QDKQ64B/16/1> ;
+  m:tag "246" .
+
+<marc/book/5QDKQ64B>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/5QDKQ64B.xml> ;
+  m:field <marc/book/5QDKQ64B/16> ;
+  m:key "5QDKQ64B" ;
+  m:track "book" .
+
+<marc/book/8EZTME3M/12/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "S." .
+
+<marc/book/8EZTME3M/12>
+  m:ind1 "1" ;
+  m:ind2 "4" ;
+  m:position 12 ;
+  m:subfield <marc/book/8EZTME3M/12/1> ;
+  m:tag "246" .
+
+<marc/book/8EZTME3M>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/8EZTME3M.xml> ;
+  m:field <marc/book/8EZTME3M/12> ;
+  m:key "8EZTME3M" ;
+  m:track "book" .
+
+<marc/book/8FRBLQQU/14/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "To place." .
+
+<marc/book/8FRBLQQU/14/2>
+  m:code "p" ;
+  m:position 2 ;
+  m:value "Haraldsdóttir." .
+
+<marc/book/8FRBLQQU/14/3>
+  m:code "n" ;
+  m:position 3 ;
+  m:value "Part two /" .
+
+<marc/book/8FRBLQQU/14/4>
+  m:code "c" ;
+  m:position 4 ;
+  m:value "Roni Horn." .
+
+<marc/book/8FRBLQQU/14>
+  m:ind1 "1" ;
+  m:ind2 "0" ;
+  m:position 14 ;
+  m:subfield <marc/book/8FRBLQQU/14/1> ;
+  m:subfield <marc/book/8FRBLQQU/14/2> ;
+  m:subfield <marc/book/8FRBLQQU/14/3> ;
+  m:subfield <marc/book/8FRBLQQU/14/4> ;
+  m:tag "245" .
+
+<marc/book/8FRBLQQU>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/8FRBLQQU.xml> ;
+  m:field <marc/book/8FRBLQQU/14> ;
+  m:key "8FRBLQQU" ;
+  m:track "book" .
+
+<marc/book/28IHHY6Q/11/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Artball /" .
+
+<marc/book/28IHHY6Q/11/2>
+  m:code "c" ;
+  m:position 2 ;
+  m:value "Don Celender," .
+
+<marc/book/28IHHY6Q/11/3>
+  m:code "p" ;
+  m:position 3 ;
+  m:value "Set A, Set B." .
+
+<marc/book/28IHHY6Q/11>
+  m:ind1 "1" ;
+  m:ind2 "0" ;
+  m:position 11 ;
+  m:subfield <marc/book/28IHHY6Q/11/1> ;
+  m:subfield <marc/book/28IHHY6Q/11/2> ;
+  m:subfield <marc/book/28IHHY6Q/11/3> ;
+  m:tag "245" .
+
+<marc/book/28IHHY6Q>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/28IHHY6Q.xml> ;
+  m:field <marc/book/28IHHY6Q/11> ;
+  m:key "28IHHY6Q" ;
+  m:track "book" .
+
+<marc/book/B5TXUI2E/17/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "9" .
+
+<marc/book/B5TXUI2E/17>
+  m:ind1 "3" ;
+  m:ind2 "0" ;
+  m:position 17 ;
+  m:subfield <marc/book/B5TXUI2E/17/1> ;
+  m:tag "246" .
+
+<marc/book/B5TXUI2E>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/B5TXUI2E.xml> ;
+  m:field <marc/book/B5TXUI2E/17> ;
+  m:key "B5TXUI2E" ;
+  m:track "book" .
+
+<marc/book/B8WYGYKE/15/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Moon" .
+
+<marc/book/B8WYGYKE/15>
+  m:ind1 "1" ;
+  m:ind2 "8" ;
+  m:position 15 ;
+  m:subfield <marc/book/B8WYGYKE/15/1> ;
+  m:tag "246" .
+
+<marc/book/B8WYGYKE>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/B8WYGYKE.xml> ;
+  m:field <marc/book/B8WYGYKE/15> ;
+  m:key "B8WYGYKE" ;
+  m:track "book" .
+
+<marc/book/BLGKLV2Q/23/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Bilder" .
+
+<marc/book/BLGKLV2Q/23/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value " = Pictures" .
+
+<marc/book/BLGKLV2Q/23/3>
+  m:code "c" ;
+  m:position 3 ;
+  m:value "Hans-Peter Feldmann" .
+
+<marc/book/BLGKLV2Q/23>
+  m:ind1 "1" ;
+  m:ind2 "0" ;
+  m:position 23 ;
+  m:subfield <marc/book/BLGKLV2Q/23/1> ;
+  m:subfield <marc/book/BLGKLV2Q/23/2> ;
+  m:subfield <marc/book/BLGKLV2Q/23/3> ;
+  m:tag "245" .
+
+<marc/book/BLGKLV2Q>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/BLGKLV2Q.xml> ;
+  m:field <marc/book/BLGKLV2Q/23> ;
+  m:key "BLGKLV2Q" ;
+  m:track "book" .
+
+<marc/book/CUBE3RYB/9/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Again home =" .
+
+<marc/book/CUBE3RYB/9/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "Dom znowu /" .
+
+<marc/book/CUBE3RYB/9/3>
+  m:code "c" ;
+  m:position 3 ;
+  m:value "Beata Wehr." .
+
+<marc/book/CUBE3RYB/9>
+  m:ind1 "1" ;
+  m:ind2 "0" ;
+  m:position 9 ;
+  m:subfield <marc/book/CUBE3RYB/9/1> ;
+  m:subfield <marc/book/CUBE3RYB/9/2> ;
+  m:subfield <marc/book/CUBE3RYB/9/3> ;
+  m:tag "245" .
+
+<marc/book/CUBE3RYB>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/CUBE3RYB.xml> ;
+  m:field <marc/book/CUBE3RYB/9> ;
+  m:key "CUBE3RYB" ;
+  m:track "book" .
+
+<marc/book/DNIUYM7C/11/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Joe magazine." .
+
+<marc/book/DNIUYM7C/11/2>
+  m:code "n" ;
+  m:position 2 ;
+  m:value "1-3." .
+
+<marc/book/DNIUYM7C/11>
+  m:ind1 "0" ;
+  m:ind2 "0" ;
+  m:position 11 ;
+  m:subfield <marc/book/DNIUYM7C/11/1> ;
+  m:subfield <marc/book/DNIUYM7C/11/2> ;
+  m:tag "245" .
+
+<marc/book/DNIUYM7C>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/DNIUYM7C.xml> ;
+  m:field <marc/book/DNIUYM7C/11> ;
+  m:key "DNIUYM7C" ;
+  m:track "book" .
+
+<marc/book/E2DMJFIT/13/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Kolkhoz" .
+
+<marc/book/E2DMJFIT/13/2>
+  m:code "f" ;
+  m:position 2 ;
+  m:value "no. 1" .
+
+<marc/book/E2DMJFIT/13>
+  m:ind1 "1" ;
+  m:ind2 "2" ;
+  m:position 13 ;
+  m:subfield <marc/book/E2DMJFIT/13/1> ;
+  m:subfield <marc/book/E2DMJFIT/13/2> ;
+  m:tag "246" .
+
+<marc/book/E2DMJFIT>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/E2DMJFIT.xml> ;
+  m:field <marc/book/E2DMJFIT/13> ;
+  m:key "E2DMJFIT" ;
+  m:track "book" .
+
+<marc/book/FD64WRST/12/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Collected works" .
+
+<marc/book/FD64WRST/12/2>
+  m:code "n" ;
+  m:position 2 ;
+  m:value "Vol. 1" .
+
+<marc/book/FD64WRST/12/3>
+  m:code "p" ;
+  m:position 3 ;
+  m:value "2 picture books" .
+
+<marc/book/FD64WRST/12>
+  m:ind1 "1" ;
+  m:ind2 " " ;
+  m:position 12 ;
+  m:subfield <marc/book/FD64WRST/12/1> ;
+  m:subfield <marc/book/FD64WRST/12/2> ;
+  m:subfield <marc/book/FD64WRST/12/3> ;
+  m:tag "246" .
+
+<marc/book/FD64WRST>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/FD64WRST.xml> ;
+  m:field <marc/book/FD64WRST/12> ;
+  m:key "FD64WRST" ;
+  m:track "book" .
+
+<marc/book/I7UXXXA8/10/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Lessonsfrom the South /" .
+
+<marc/book/I7UXXXA8/10/2>
+  m:code "c" ;
+  m:position 2 ;
+  m:value "[text and design by Susan E. King]." .
+
+<marc/book/I7UXXXA8/10>
+  m:ind1 "1" ;
+  m:ind2 "0" ;
+  m:position 10 ;
+  m:subfield <marc/book/I7UXXXA8/10/1> ;
+  m:subfield <marc/book/I7UXXXA8/10/2> ;
+  m:tag "245" .
+
+<marc/book/I7UXXXA8/11/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Lessons from the South." .
+
+<marc/book/I7UXXXA8/11>
+  m:ind1 "3" ;
+  m:ind2 " " ;
+  m:position 11 ;
+  m:subfield <marc/book/I7UXXXA8/11/1> ;
+  m:tag "246" .
+
+<marc/book/I7UXXXA8/12/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Lessonsfrom the South" .
+
+<marc/book/I7UXXXA8/12>
+  m:ind1 "3" ;
+  m:ind2 " " ;
+  m:position 12 ;
+  m:subfield <marc/book/I7UXXXA8/12/1> ;
+  m:tag "246" .
+
+<marc/book/I7UXXXA8>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/I7UXXXA8.xml> ;
+  m:field <marc/book/I7UXXXA8/10> ;
+  m:field <marc/book/I7UXXXA8/11> ;
+  m:field <marc/book/I7UXXXA8/12> ;
+  m:key "I7UXXXA8" ;
+  m:track "book" .
+
+<marc/book/JI4GP99I/12/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value " Book 1980 - 1985" .
+
+<marc/book/JI4GP99I/12/2>
+  m:code "c" ;
+  m:position 2 ;
+  m:value "Stephen Antonakos" .
+
+<marc/book/JI4GP99I/12>
+  m:ind1 "0" ;
+  m:ind2 "0" ;
+  m:position 12 ;
+  m:subfield <marc/book/JI4GP99I/12/1> ;
+  m:subfield <marc/book/JI4GP99I/12/2> ;
+  m:tag "245" .
+
+<marc/book/JI4GP99I>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/JI4GP99I.xml> ;
+  m:field <marc/book/JI4GP99I/12> ;
+  m:key "JI4GP99I" ;
+  m:track "book" .
+
+<marc/book/JT4D7CVG/14/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Künstlerbücher =" .
+
+<marc/book/JT4D7CVG/14/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "Livres d'artistes = Artists' books" .
+
+<marc/book/JT4D7CVG/14>
+  m:ind1 "3" ;
+  m:ind2 "0" ;
+  m:position 14 ;
+  m:subfield <marc/book/JT4D7CVG/14/1> ;
+  m:subfield <marc/book/JT4D7CVG/14/2> ;
+  m:tag "246" .
+
+<marc/book/JT4D7CVG>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/JT4D7CVG.xml> ;
+  m:field <marc/book/JT4D7CVG/14> ;
+  m:key "JT4D7CVG" ;
+  m:track "book" .
+
+<marc/book/KYMHM2MX/9/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Cityscapes ;" .
+
+<marc/book/KYMHM2MX/9/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "O books." .
+
+<marc/book/KYMHM2MX/9>
+  m:ind1 "1" ;
+  m:ind2 "0" ;
+  m:position 9 ;
+  m:subfield <marc/book/KYMHM2MX/9/1> ;
+  m:subfield <marc/book/KYMHM2MX/9/2> ;
+  m:tag "245" .
+
+<marc/book/KYMHM2MX>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/KYMHM2MX.xml> ;
+  m:field <marc/book/KYMHM2MX/9> ;
+  m:key "KYMHM2MX" ;
+  m:track "book" .
+
+<marc/book/LQYREUN2/17/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "The  \"(ethical) space of cabinets 7&8\"" .
+
+<marc/book/LQYREUN2/17/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "Voltaire Room, Taylor Institution, Oxford University" .
+
+<marc/book/LQYREUN2/17/3>
+  m:code "c" ;
+  m:position 3 ;
+  m:value "Joseph Kosuth" .
+
+<marc/book/LQYREUN2/17>
+  m:ind1 "1" ;
+  m:ind2 "6" ;
+  m:position 17 ;
+  m:subfield <marc/book/LQYREUN2/17/1> ;
+  m:subfield <marc/book/LQYREUN2/17/2> ;
+  m:subfield <marc/book/LQYREUN2/17/3> ;
+  m:tag "245" .
+
+<marc/book/LQYREUN2/18/1>
+  m:code "i" ;
+  m:position 1 ;
+  m:value "Abweichender Titel" .
+
+<marc/book/LQYREUN2/18/2>
+  m:code "a" ;
+  m:position 2 ;
+  m:value "Two Oxford reading rooms" .
+
+<marc/book/LQYREUN2/18>
+  m:ind1 "1" ;
+  m:ind2 " " ;
+  m:position 18 ;
+  m:subfield <marc/book/LQYREUN2/18/1> ;
+  m:subfield <marc/book/LQYREUN2/18/2> ;
+  m:tag "246" .
+
+<marc/book/LQYREUN2/19/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Say, I do not know" .
+
+<marc/book/LQYREUN2/19>
+  m:ind1 "3" ;
+  m:ind2 "3" ;
+  m:position 19 ;
+  m:subfield <marc/book/LQYREUN2/19/1> ;
+  m:tag "246" .
+
+<marc/book/LQYREUN2>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/LQYREUN2.xml> ;
+  m:field <marc/book/LQYREUN2/17> ;
+  m:field <marc/book/LQYREUN2/18> ;
+  m:field <marc/book/LQYREUN2/19> ;
+  m:key "LQYREUN2" ;
+  m:track "book" .
+
+<marc/book/MP5E5D44/13/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Gesammelte Werke" .
+
+<marc/book/MP5E5D44/13/2>
+  m:code "n" ;
+  m:position 2 ;
+  m:value "39" .
+
+<marc/book/MP5E5D44/13/3>
+  m:code "p" ;
+  m:position 3 ;
+  m:value "Kleinere Werke (... Teil) = Smaller works (part ...) : Veröffentlichtes und bisher Unveröffentlichtes aus den Jahren .." .
+
+<marc/book/MP5E5D44/13/4>
+  m:code "c" ;
+  m:position 4 ;
+  m:value "Dieter Roth. [Hrsg. von Hj. Mayer ...]" .
+
+<marc/book/MP5E5D44/13>
+  m:ind1 "0" ;
+  m:ind2 "0" ;
+  m:position 13 ;
+  m:subfield <marc/book/MP5E5D44/13/1> ;
+  m:subfield <marc/book/MP5E5D44/13/2> ;
+  m:subfield <marc/book/MP5E5D44/13/3> ;
+  m:subfield <marc/book/MP5E5D44/13/4> ;
+  m:tag "245" .
+
+<marc/book/MP5E5D44>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/MP5E5D44.xml> ;
+  m:field <marc/book/MP5E5D44/13> ;
+  m:key "MP5E5D44" ;
+  m:track "book" .
+
+<marc/book/NGV5DZQH/10/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Family/1980" .
+
+<marc/book/NGV5DZQH/10/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "/" .
+
+<marc/book/NGV5DZQH/10/3>
+  m:code "c" ;
+  m:position 3 ;
+  m:value "produced and printed by Bruce Childs" .
+
+<marc/book/NGV5DZQH/10>
+  m:ind1 "1" ;
+  m:ind2 "0" ;
+  m:position 10 ;
+  m:subfield <marc/book/NGV5DZQH/10/1> ;
+  m:subfield <marc/book/NGV5DZQH/10/2> ;
+  m:subfield <marc/book/NGV5DZQH/10/3> ;
+  m:tag "245" .
+
+<marc/book/NGV5DZQH>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/NGV5DZQH.xml> ;
+  m:field <marc/book/NGV5DZQH/10> ;
+  m:key "NGV5DZQH" ;
+  m:track "book" .
+
+<marc/book/TQ3XXEPB/14/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Richard Long" .
+
+<marc/book/TQ3XXEPB/14/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "4 Skulpturen ; Städtisches Museum Mönchengladbach, 16. Juli - 30. August 1970" .
+
+<marc/book/TQ3XXEPB/14/3>
+  m:code "c" ;
+  m:position 3 ;
+  m:value "[Text Johannes Cladders, Richard Long]" .
+
+<marc/book/TQ3XXEPB/14>
+  m:ind1 "1" ;
+  m:ind2 "0" ;
+  m:position 14 ;
+  m:subfield <marc/book/TQ3XXEPB/14/1> ;
+  m:subfield <marc/book/TQ3XXEPB/14/2> ;
+  m:subfield <marc/book/TQ3XXEPB/14/3> ;
+  m:tag "245" .
+
+<marc/book/TQ3XXEPB/15/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Richard Long, skulptures : England, Germany, Africa, America, 1966 - 1970" .
+
+<marc/book/TQ3XXEPB/15>
+  m:ind1 "3" ;
+  m:ind2 "3" ;
+  m:position 15 ;
+  m:subfield <marc/book/TQ3XXEPB/15/1> ;
+  m:tag "246" .
+
+<marc/book/TQ3XXEPB/16/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Vier Skulpturen" .
+
+<marc/book/TQ3XXEPB/16>
+  m:ind1 "3" ;
+  m:ind2 "3" ;
+  m:position 16 ;
+  m:subfield <marc/book/TQ3XXEPB/16/1> ;
+  m:tag "246" .
+
+<marc/book/TQ3XXEPB>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/TQ3XXEPB.xml> ;
+  m:field <marc/book/TQ3XXEPB/14> ;
+  m:field <marc/book/TQ3XXEPB/15> ;
+  m:field <marc/book/TQ3XXEPB/16> ;
+  m:key "TQ3XXEPB" ;
+  m:track "book" .
+
+<marc/book/X76998PU/15/1>
+  m:code "i" ;
+  m:position 1 ;
+  m:value "Colophon title:" .
+
+<marc/book/X76998PU/15/2>
+  m:code "a" ;
+  m:position 2 ;
+  m:value "Terra" .
+
+<marc/book/X76998PU/15>
+  m:ind1 "1" ;
+  m:ind2 "3" ;
+  m:position 15 ;
+  m:subfield <marc/book/X76998PU/15/1> ;
+  m:subfield <marc/book/X76998PU/15/2> ;
+  m:tag "246" .
+
+<marc/book/X76998PU>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/X76998PU.xml> ;
+  m:field <marc/book/X76998PU/15> ;
+  m:key "X76998PU" ;
+  m:track "book" .
+
+<marc/book/XKJH3T48/10/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Too ..." .
+
+<marc/book/XKJH3T48/10>
+  m:ind1 "1" ;
+  m:ind2 "0" ;
+  m:position 10 ;
+  m:subfield <marc/book/XKJH3T48/10/1> ;
+  m:tag "245" .
+
+<marc/book/XKJH3T48>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/XKJH3T48.xml> ;
+  m:field <marc/book/XKJH3T48/10> ;
+  m:key "XKJH3T48" ;
+  m:track "book" .
+
+<marc/book/XT86CBGL/12/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Christian Boltanski" .
+
+<marc/book/XT86CBGL/12/2>
+  m:code "n" ;
+  m:position 2 ;
+  m:value "17" .
+
+<marc/book/XT86CBGL/12/3>
+  m:code "p" ;
+  m:position 3 ;
+  m:value "Christian Boltanski" .
+
+<marc/book/XT86CBGL/12>
+  m:ind1 "0" ;
+  m:ind2 "0" ;
+  m:position 12 ;
+  m:subfield <marc/book/XT86CBGL/12/1> ;
+  m:subfield <marc/book/XT86CBGL/12/2> ;
+  m:subfield <marc/book/XT86CBGL/12/3> ;
+  m:tag "245" .
+
+<marc/book/XT86CBGL>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/XT86CBGL.xml> ;
+  m:field <marc/book/XT86CBGL/12> ;
+  m:key "XT86CBGL" ;
+  m:track "book" .
+
+<marc/book/XUUTZVAB/13/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Nightfall" .
+
+<marc/book/XUUTZVAB/13>
+  m:ind1 "1" ;
+  m:ind2 "5" ;
+  m:position 13 ;
+  m:subfield <marc/book/XUUTZVAB/13/1> ;
+  m:tag "246" .
+
+<marc/book/XUUTZVAB>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/XUUTZVAB.xml> ;
+  m:field <marc/book/XUUTZVAB/13> ;
+  m:key "XUUTZVAB" ;
+  m:track "book" .
+
+<marc/book/Y2MQKHFR/13/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "The murder of crows /" .
+
+<marc/book/Y2MQKHFR/13/2>
+  m:code "c" ;
+  m:position 2 ;
+  m:value "Janet Cardiff and George Bures Miller ; edited by Catherine Crowston ; with an essay by Carolyn Christov-Bakargiev and an interview by Catherine Crowston." .
+
+<marc/book/Y2MQKHFR/13>
+  m:ind1 "1" ;
+  m:ind2 "4" ;
+  m:position 13 ;
+  m:subfield <marc/book/Y2MQKHFR/13/1> ;
+  m:subfield <marc/book/Y2MQKHFR/13/2> ;
+  m:tag "245" .
+
+<marc/book/Y2MQKHFR/14/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Janet Cardiff and George Bures Miller." .
+
+<marc/book/Y2MQKHFR/14>
+  m:ind1 "3" ;
+  m:ind2 "0" ;
+  m:position 14 ;
+  m:subfield <marc/book/Y2MQKHFR/14/1> ;
+  m:tag "246" .
+
+<marc/book/Y2MQKHFR>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/Y2MQKHFR.xml> ;
+  m:field <marc/book/Y2MQKHFR/13> ;
+  m:field <marc/book/Y2MQKHFR/14> ;
+  m:key "Y2MQKHFR" ;
+  m:track "book" .
+
+<marc/book/YJ43URYR/12/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "El Lissitzky: Kunst und Pangeometrie" .
+
+<marc/book/YJ43URYR/12/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "published to coincide with the exhibition of works of Hanne Darboven which has been organized by the Société des Éxpositions, Palais des Beaux-Arts, Brussels" .
+
+<marc/book/YJ43URYR/12/3>
+  m:code "c" ;
+  m:position 3 ;
+  m:value "[Hanne Darboven]" .
+
+<marc/book/YJ43URYR/12>
+  m:ind1 "0" ;
+  m:ind2 "0" ;
+  m:position 12 ;
+  m:subfield <marc/book/YJ43URYR/12/1> ;
+  m:subfield <marc/book/YJ43URYR/12/2> ;
+  m:subfield <marc/book/YJ43URYR/12/3> ;
+  m:tag "245" .
+
+<marc/book/YJ43URYR/13/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "El Lissitzky: Art and Pangeometry" .
+
+<marc/book/YJ43URYR/13>
+  m:ind1 "3" ;
+  m:ind2 "3" ;
+  m:position 13 ;
+  m:subfield <marc/book/YJ43URYR/13/1> ;
+  m:tag "246" .
+
+<marc/book/YJ43URYR/14/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Hanne Darboven 1973" .
+
+<marc/book/YJ43URYR/14>
+  m:ind1 "3" ;
+  m:ind2 "3" ;
+  m:position 14 ;
+  m:subfield <marc/book/YJ43URYR/14/1> ;
+  m:tag "246" .
+
+<marc/book/YJ43URYR>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/YJ43URYR.xml> ;
+  m:field <marc/book/YJ43URYR/12> ;
+  m:field <marc/book/YJ43URYR/13> ;
+  m:field <marc/book/YJ43URYR/14> ;
+  m:key "YJ43URYR" ;
+  m:track "book" .
+
+<marc/book/YSB4I3ST/14/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Formats" .
+
+<marc/book/YSB4I3ST/14/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "in octavo ..." .
+
+<marc/book/YSB4I3ST/14/3>
+  m:code "c" ;
+  m:position 3 ;
+  m:value "Bernard Villers" .
+
+<marc/book/YSB4I3ST/14>
+  m:ind1 "1" ;
+  m:ind2 "0" ;
+  m:position 14 ;
+  m:subfield <marc/book/YSB4I3ST/14/1> ;
+  m:subfield <marc/book/YSB4I3ST/14/2> ;
+  m:subfield <marc/book/YSB4I3ST/14/3> ;
+  m:tag "245" .
+
+<marc/book/YSB4I3ST>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/YSB4I3ST.xml> ;
+  m:field <marc/book/YSB4I3ST/14> ;
+  m:key "YSB4I3ST" ;
+  m:track "book" .
+
+<marc/book/ZHUPSJFV/17/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value ", !" .
+
+<marc/book/ZHUPSJFV/17>
+  m:ind1 "3" ;
+  m:ind2 " " ;
+  m:position 17 ;
+  m:subfield <marc/book/ZHUPSJFV/17/1> ;
+  m:tag "246" .
+
+<marc/book/ZHUPSJFV>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/ZHUPSJFV.xml> ;
+  m:field <marc/book/ZHUPSJFV/17> ;
+  m:key "ZHUPSJFV" ;
+  m:track "book" .
+
+<marc/book/ZHWPEZ8M/15/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Kunst comix :" .
+
+<marc/book/ZHWPEZ8M/15/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "a phoney art history." .
+
+<marc/book/ZHWPEZ8M/15/3>
+  m:code "n" ;
+  m:position 3 ;
+  m:value "Volume 1." .
+
+<marc/book/ZHWPEZ8M/15/4>
+  m:code "p" ;
+  m:position 4 ;
+  m:value "The Russian icon, the Japanese woodblock print, the Indian Rajput painting." .
+
+<marc/book/ZHWPEZ8M/15>
+  m:ind1 "1" ;
+  m:ind2 "0" ;
+  m:position 15 ;
+  m:subfield <marc/book/ZHWPEZ8M/15/1> ;
+  m:subfield <marc/book/ZHWPEZ8M/15/2> ;
+  m:subfield <marc/book/ZHWPEZ8M/15/3> ;
+  m:subfield <marc/book/ZHWPEZ8M/15/4> ;
+  m:tag "245" .
+
+<marc/book/ZHWPEZ8M>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/ZHWPEZ8M.xml> ;
+  m:field <marc/book/ZHWPEZ8M/15> ;
+  m:key "ZHWPEZ8M" ;
+  m:track "book" .
+
+<table/artists-books/1>
+  xyz:callNumber "N6549.C358 A4 2011" ;
+  xyz:canonicalKey "Y2MQKHFR" ;
+  xyz:canonicalLib "1" ;
+  xyz:creators "Janet, 1957- Cardiff; George Bures, 1960- Miller; Germany) Hamburger Bahnhof (Exhibition hall : Berlin; Art Gallery of Alberta; Centro de Arte Contemporânea Inhotim" ;
+  xyz:date "2011-00-00 2011" ;
+  xyz:held "true" ;
+  xyz:language "English" ;
+  xyz:place "Ostfildern, Germany ;  Edmonton, Alta." ;
+  xyz:publisher "Hatje Cantz Verlag ; Art Gallery of Alberta" ;
+  xyz:sourceKeys "1:Y2MQKHFR" ;
+  xyz:url "https://catalog.lib.unc.edu/catalog/UNCb7053995" ;
+  a t:ArtistsBook ;
+  prov:wasDerivedFrom <file/sources/artists-books.csv> ;
+  t:position 1 .
+
+<table/artists-books/2>
+  xyz:canonicalKey "9MQS4NXM" ;
+  xyz:canonicalLib "1" ;
+  xyz:held "true" ;
+  xyz:sourceKeys "1:9MQS4NXM" ;
+  a t:ArtistsBook ;
+  prov:wasDerivedFrom <file/sources/artists-books.csv> ;
+  t:position 2 .
+
+<table/artists-books/14>
+  xyz:canonicalKey "6H5ZVHFQ" ;
+  xyz:canonicalLib "3" ;
+  xyz:creators "Gene B. Beery" ;
+  xyz:date "1979-00-00 1979" ;
+  xyz:place "Sutter Creek, CA" ;
+  xyz:publisher "Gene B. Beery" ;
+  xyz:sourceKeys "3:6H5ZVHFQ; 2:TINGS7R4" ;
+  xyz:title "\"Diagnosis\"" ;
+  a t:ArtistsBook ;
+  prov:wasDerivedFrom <file/sources/artists-books.csv> ;
+  t:position 14 .
+
+<table/artists-books/2194>
+  xyz:canonicalKey "YJ43URYR" ;
+  xyz:canonicalLib "3" ;
+  xyz:creators "Hanne Darboven; El Lissitzky" ;
+  xyz:date "1973-00-00 1973" ;
+  xyz:extra "Additional WorldCat records available" ;
+  xyz:numPages "[82 pp.]" ;
+  xyz:place "Brussels; Hamburg" ;
+  xyz:publisher "Daled and Yves Gevaert; Hossmann" ;
+  xyz:sourceKeys "3:YJ43URYR; 2:ZM6WRWIN" ;
+  xyz:title "El Lissitzky: Kunst und Pangeometrie = Art and Pangeometry" ;
+  xyz:url "http://www.worldcat.org/oclc/79706943" ;
+  a t:ArtistsBook ;
+  prov:wasDerivedFrom <file/sources/artists-books.csv> ;
+  t:position 2194 .
+
+<table/artists-books/3819>
+  xyz:canonicalKey "I7UXXXA8" ;
+  xyz:canonicalLib "3" ;
+  xyz:creators "Susan E King" ;
+  xyz:date "1986-00-00 1986" ;
+  xyz:extra "OCLC: 981601777" ;
+  xyz:language "English" ;
+  xyz:sourceKeys "3:I7UXXXA8" ;
+  xyz:title "Lessonsfrom the South" ;
+  a t:ArtistsBook ;
+  prov:wasDerivedFrom <file/sources/artists-books.csv> ;
+  t:position 3819 .
+
+<table/artists-books/5480>
+  xyz:canonicalKey "TQ3XXEPB" ;
+  xyz:canonicalLib "3" ;
+  xyz:creators "Richard Long; Johannes Cladders" ;
+  xyz:date "1970-00-00 1970" ;
+  xyz:language "German" ;
+  xyz:place "Mönchengladbach" ;
+  xyz:publisher "Städtisches Museum Mönchengladbach" ;
+  xyz:shortTitle "Richard Long Skulptures" ;
+  xyz:sourceKeys "3:TQ3XXEPB; 2:8B3CTG7N" ;
+  xyz:title "Richard Long Skulptures: England, Germany, Africa, America, 1966-1970." ;
+  xyz:url "http://www.worldcat.org/oclc/1110327216" ;
+  a t:ArtistsBook ;
+  prov:wasDerivedFrom <file/sources/artists-books.csv> ;
+  t:position 5480 .
+
+<table/artists-books/5615>
+  xyz:ISBN "3-928071-04-1 978-3-928071-04-8" ;
+  xyz:canonicalKey "XT86CBGL" ;
+  xyz:canonicalLib "3" ;
+  xyz:creators "Christian Boltanski" ;
+  xyz:date "0000-00-00 c1991" ;
+  xyz:numPages "[16]" ;
+  xyz:place "Köln" ;
+  xyz:publisher "Verlag der Buchhandlung W. Konig" ;
+  xyz:sourceKeys "3:XT86CBGL; 2:4ADS9ANX" ;
+  xyz:title "Sans-Souci = Without concern" ;
+  xyz:url "http://www.worldcat.org/oclc/632889972" ;
+  a t:ArtistsBook ;
+  prov:wasDerivedFrom <file/sources/artists-books.csv> ;
+  t:position 5615 .
+
+<table/artists-books/7280>
+  xyz:ISBN "1-870699-14-9" ;
+  xyz:canonicalKey "LQYREUN2" ;
+  xyz:canonicalLib "3" ;
+  xyz:creators "Joseph Kosuth" ;
+  xyz:date "1994-00-00 1994" ;
+  xyz:extra "Additional WorldCat Records Available\n\nTitle from title page in the middle of the book; there are special title pages for the consitutent works, which begin at either end, one reading vertically, the other horizontally.; \"'The (ethical) space of cabinets 7 & 8' and 'Say: I do not know' are texts which originally formed part of two installations by Joseph Kosuth, commissioned by Book Works as part of The Reading Room (1994). These texts play upon the relationship of Voltaire to the writing of John Locke, utilising and recontextualising material located in the respective libraries.\"; \"The (ethical) space of cabinets 7 & 8\" was mounted in the Voltaire Room, Taylor Institution, Oxford University, \"Say: I do not know\" in the Divinity School, Bodleian Library.; \"Published in an edition of 1,000 copies as part of the Format series, with a special hardback edition of 250 signed and numbered copies.\"–Colophon.; Includes list of Kosuth's artists' books and installations \"to provide a context in which these recent projects can be seen as part of a process of work which goes back nearly thirty years.\"; Hay Star copy: From regular printing of 1000 copies." ;
+  xyz:language "English" ;
+  xyz:place "London" ;
+  xyz:publisher "Book Works" ;
+  xyz:sourceKeys "3:LQYREUN2; 2:TE3GVU3F" ;
+  xyz:title "Two Oxford reading rooms" ;
+  xyz:url "http://www.worldcat.org/oclc/874164800" ;
+  a t:ArtistsBook ;
+  prov:wasDerivedFrom <file/sources/artists-books.csv> ;
+  t:position 7280 .
+
+<table/display-titles/4>
+  xyz:canonicalKey "LQYREUN2" ;
+  xyz:mainTitle "Two Oxford reading rooms" ;
+  xyz:note "the record's own 246 (#263)" ;
+  a t:DisplayTitle ;
+  prov:wasDerivedFrom <file/sources/titles/display-titles.csv> ;
+  t:position 4 .
+
+<table/display-titles/6>
+  xyz:canonicalKey "XT86CBGL" ;
+  xyz:mainTitle "Sans-Souci = Without concern" ;
+  xyz:note "245 is the Christian Boltanski series (#263)" ;
+  a t:DisplayTitle ;
+  prov:wasDerivedFrom <file/sources/titles/display-titles.csv> ;
+  t:position 6 .
+
+<table/display-titles/8>
+  xyz:canonicalKey "YJ43URYR" ;
+  xyz:mainTitle "El Lissitzky" ;
+  xyz:note "245 subtitle is an exhibition note (#263)" ;
+  xyz:subtitle "Kunst und Pangeometrie = Art and pangeometry" ;
+  a t:DisplayTitle ;
+  prov:wasDerivedFrom <file/sources/titles/display-titles.csv> ;
+  t:position 8 .
+
+<table/display-titles/18>
+  xyz:canonicalKey "TQ3XXEPB" ;
+  xyz:mainTitle "Richard Long, skulptures" ;
+  xyz:note "the record's own 246; 245 is the exhibition (#263)" ;
+  xyz:subtitle "England, Germany, Africa, America, 1966-1970" ;
+  a t:DisplayTitle ;
+  prov:wasDerivedFrom <file/sources/titles/display-titles.csv> ;
+  t:position 18 .

@@ -70,7 +70,7 @@ graph/%.ttl: queries/%.rq | tools/sparql-anything/sparql-anything.jar
 
 MARC_DIRS := sources/marc/artists-books-marc sources/marc/reference-works-marc
 TABLES := sources/creators/agents.csv sources/relators.csv sources/titles/740-variant-titles.csv \
-sources/artists-books.csv sources/reference-works.csv
+sources/titles/display-titles.csv sources/artists-books.csv sources/reference-works.csv
 SOURCE_GRAPH := graph/source/marc.nt graph/source/tables.nt
 
 source-graph: $(SOURCE_GRAPH)
@@ -113,14 +113,25 @@ tools/staged-build/check_rule_sets.py | tools/jena/bin/riot
 	@echo "$(RULES) are valid."
 	@touch $@
 
-# Most rules take their works from the records and from agents.csv, not from the
-# lists of works, so a record left behind by a work that the dedup merged into
-# another would give credits and related works to a work that no other graph has.
+# Most rules take their works from the records, agents.csv and display-titles.csv, not
+# from the lists of works, so a record left behind by a work that the dedup merged into
+# another would give credits and titles to a work that no other graph has.
 # check_works.py (~2 s) fails the build instead.
 graph/.works-checked: graph/source/marc.nt sources/creators/agents.csv \
+sources/titles/display-titles.csv \
 sources/artists-books.csv sources/reference-works.csv \
 tools/staged-build/check_works.py tools/staged-build/check_copy.py
 	python3 tools/staged-build/check_works.py $<
+	@touch $@
+
+# From a record with two 245s, or a 245 with two $as or none, rules/titles.ttl would make
+# two titles, a garbled one or none, with no error. check_titles.py (~1 s) fails the
+# build instead. It reads the records themselves, so it lists them, as below.
+graph/.titles-checked: sources/titles/display-titles.csv \
+$(wildcard sources/marc/artists-books-marc/*.xml) \
+tools/staged-build/check_titles.py tools/staged-build/check_copy.py
+	@mkdir -p graph
+	python3 tools/staged-build/check_titles.py
 	@touch $@
 
 # One run of the runner writes every rule set's graph. A stamp stands for the
@@ -132,7 +143,7 @@ graph/.rules-run: $(if $(filter-out $(wildcard $(RULE_OUTPUTS)),$(RULE_OUTPUTS))
 $(SOURCE_GRAPH) graph/.agents-checked rules $(RULES) graph/.rules-valid \
 tools/shacl-rules/Rules.java tools/shacl-rules/Skolemizer.java \
 tools/staged-build/check_provenance.py tools/staged-build/build_record.py \
-| $(RUNNER)/.built graph/.works-checked
+| $(RUNNER)/.built graph/.works-checked graph/.titles-checked
 	@rm -f $@
 	java -Xmx3g -cp '$(RUNNER):tools/jena/lib/*' Rules \
 	  $(RULES:%=--rules %) $(SOURCE_GRAPH:%=--data %) \
@@ -190,8 +201,10 @@ why-credited: graph/.rules-run | tools/jena/bin/riot
 # JSTOR IIIF imagery (#9), joining canonical key -> SSID -> IIIF identifier.
 # The concept URIs it emits resolve against sources/construction-methods.ttl,
 # sources/subject-terms.ttl and sources/image-view-types.ttl, which Fuseki loads
-# separately. Who is credited on a book is rules/contributions.ttl, the works it is
-# related to are rules/related-works.ttl, and its identifiers rules/identifiers.ttl.
+# separately. A book's titles are rules/titles.ttl, who is credited on it is
+# rules/contributions.ttl, the works it is related to are rules/related-works.ttl, and
+# its identifiers rules/identifiers.ttl. display-titles.csv is read only to see whether
+# a book has a title.
 graph/artists-books.ttl: \
 sources/artists-books.csv \
 sources/marc/artists-books-marc \

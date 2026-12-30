@@ -176,7 +176,9 @@ because lib 1 carries almost no `sameAs` (just 7 of its 1,341 books).
   the work it is now part of has no record, rename the file to that work's key, change
   its `999 $a`, and copy it into `marc/artists-books-manual.xml` as above. Then run
   `make -C sources marc-prune`, which rebuilds `creators/agents.csv` and the other
-  tables made from the records.
+  tables made from the records. The build fails in the same way for a row of
+  `titles/display-titles.csv`. Give the row the key of the work that the book is now
+  part of, or delete it.
 - `zotero/corrections.csv` — the **hand-owned** overlay for wrong Zotero values
   (#264). `zotero.sqlite` is frozen as the historical record and is never
   edited, so a value found to be wrong (most often an ISBN that belongs to

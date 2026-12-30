@@ -20,7 +20,7 @@ CONSTRUCT {
 WHERE {
   SERVICE <x-sparql-anything:> {
     fxe:properties
-      fxe:content "name,class,file\nagents,Agent,sources/creators/agents.csv\nrelators,Relator,sources/relators.csv\n740-variant-titles,VariantTitle,sources/titles/740-variant-titles.csv\nartists-books,ArtistsBook,sources/artists-books.csv\nreference-works,ReferenceWork,sources/reference-works.csv" ;
+      fxe:content "name,class,file\nagents,Agent,sources/creators/agents.csv\nrelators,Relator,sources/relators.csv\n740-variant-titles,VariantTitle,sources/titles/740-variant-titles.csv\ndisplay-titles,DisplayTitle,sources/titles/display-titles.csv\nartists-books,ArtistsBook,sources/artists-books.csv\nreference-works,ReferenceWork,sources/reference-works.csv" ;
       fxe:media-type "text/csv" ;
       fxe:csv.headers "true" .
     ?table xyz:name ?name ; xyz:class ?className ; xyz:file ?file .
