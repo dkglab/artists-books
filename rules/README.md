@@ -71,6 +71,9 @@ make graph-diff        # compare all the constructed graphs with them
   `make graph-diff` can catch this kind of mistake.
 - **Check an IRI made from a source's text**, with `FILTER(ISIRI(IRI(?id)))`. If the
   text can't be an IRI, the main triple is dropped, but its annotation is not.
+- **Every record is for a work in its track's list.** The build checks that first
+  ([`check_works.py`](../tools/staged-build/check_works.py)), so a rule can start from
+  the records without reading `artists-books.csv` or `reference-works.csv`.
 - **Don't join on a variable that may be unbound.** It matches everything.
 - **`BIND` sees only its own group**, not the variables bound outside a `UNION`
   branch.

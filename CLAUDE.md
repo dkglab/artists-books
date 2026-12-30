@@ -30,7 +30,7 @@ Those four tools are pinned by a `*_VERSION :=` line, and `renovate.json` watche
 
 In `graph/provenance.trig`, each credit (`bf:contribution`) names the MARC field and the row of `agents.csv` it came from, or the row alone for a Zotero creator. Each `bf:relatedTo` names its field too. `make why-credited` shows the credits, with how `sources/creators/build.py` chose the agent (`matchedBy` and `decisions` in `agents.csv`). `rule:role-marc` runs in a later layer and reads that annotation to find the field whose `$e` it should read, so removing the annotation would lose every MARC role. The layer 1 rules of `rules/related-works.ttl` read the annotations on `bf:relatedTo` in the same way. All the rule sets run together, so a rule sees every other set's earlier layers.
 
-The scripts are in `tools/staged-build/`. The copies are compared with the XML and CSVs triple by triple each time they are made, and the build fails on any difference. PurRDF (`tools/purrdf`, a pinned PyPI wheel that needs Python 3.13) is used only by `make test-rules`; nothing watches its pin.
+The scripts are in `tools/staged-build/`. The copies are compared with the XML and CSVs triple by triple each time they are made, and the build fails on any difference. It also fails (`check_works.py`) if a record or a row of `agents.csv` is for a work that isn't in `artists-books.csv` or `reference-works.csv`, as when the dedup merges a work away but its record file stays: the rules never read those lists, so they would describe a work that no other graph has. PurRDF (`tools/purrdf`, a pinned PyPI wheel that needs Python 3.13) is used only by `make test-rules`; nothing watches its pin.
 
 ### Iterating on queries and templates
 

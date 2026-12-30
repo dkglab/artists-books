@@ -188,14 +188,15 @@ change, checked against the W3C tests. The rule bodies are ordinary SPARQL
 ## Where things stand
 
 Steps 1 to 3 are done, and the [review](#when-to-stop-and-reconsider) is next. They
-are five stacked PRs awaiting review:
+are six stacked PRs awaiting review:
 [#284](https://github.com/dkglab/artists-books/pull/284) has the runner,
 [#285](https://github.com/dkglab/artists-books/pull/285) the foundation,
 [#286](https://github.com/dkglab/artists-books/pull/286) the first two rule sets,
 `rules/contributions.ttl` and `rules/agents.ttl`,
 [#287](https://github.com/dkglab/artists-books/pull/287) records in `agents.csv` how
-each agent was chosen, and [#288](https://github.com/dkglab/artists-books/pull/288) has
-`rules/related-works.ttl`. [`rules/README.md`](rules/README.md) says how to add another
+each agent was chosen, [#288](https://github.com/dkglab/artists-books/pull/288) has
+`rules/related-works.ttl`, and [#290](https://github.com/dkglab/artists-books/pull/290)
+checks that every record is for a listed work. [`rules/README.md`](rules/README.md) says how to add another
 rule set.
 
 The rules give the same 62,275 contribution, role and agent triples, and the same
@@ -299,6 +300,10 @@ self-contained query until the pattern is settled.
       `artists-books.rq`.
 - [x] Let `make fixture` take single fields, and leave out those that no rule in the
       set names in its `dct:source`. Whole records made this fixture 11,000 lines.
+- [x] Fail the build if a record or a row of `agents.csv` is for a work that isn't
+      listed (`check_works.py`). The old queries started from the lists of works. The
+      rules start from the records, so they would describe a work that the dedup had
+      merged into another.
 
 ### 4. Identifiers
 
