@@ -69,7 +69,7 @@ Minted URIs use the canonical key: `…/work/<canonicalKey>` for artists' books 
 reference works alike, since a work can be both (#113; see CLAUDE.md, "What is in the graphs, and its IRIs").
 
 - **Reference works** all have lib-3 keys, because the `Reference resources`
-  collection (157 records, 154 works) is in **lib 3**.
+  collection (157 records, 154 works, and one added by hand) is in **lib 3**.
 - **Artists' books** have a lib-3 key (7,506 rows of `artists-books.csv`), or else
   a lib-2 (4) or lib-1 key (336). Before #82 the site was built from lib 1, so the IRIs of most
   held books changed then, once.
@@ -111,7 +111,7 @@ because lib 1 carries almost no `sameAs` (just 7 of its 1,341 books).
   lib 3's *Artists' books*/*ABCI*, **plus any lib-3 record carrying a `Cited:`
   note** (≈63 cited books sit in no collection, but every cited book must be a
   first-class node or its citation has nothing to attach to).
-- `reference-works.csv` — the authoritative reference-work list (154 works),
+- `reference-works.csv` — the authoritative reference-work list (155 works),
   scoped to lib 3's *Reference resources* (157 records; 2 duplicate pairs
   collapse).
 - `artists-books-dedup-review.csv` — the **generated** review surface: one row per
@@ -228,7 +228,11 @@ because lib 1 carries almost no `sameAs` (just 7 of its 1,341 books).
   abTitle, rwTitle, decision, notes`). `decision` ∈ `both` (one work, typed as
   both) / `reference` (one work, not an artist's book: drop it from the
   artists'-books list) / `no` (different works) / `unsure`; blank = not yet
-  reviewed. `dedup.py` applies it. For `both`, the reference work takes the book's
+  reviewed. `dedup.py` applies it. Two kinds of row are added by hand, not on the
+  review page. `both` with the same key twice is for a book that isn't in the Reference
+  resources collection but is a reference work too. `edition` is for another edition
+  of a reference work that stays an artists' book of its own: Feldmann's *Bilder =
+  pictures* is two books but one reference work (#214). For `both`, the reference work takes the book's
   key, so the book's IRI doesn't change. The MARC doesn't move by itself: delete the
   reference work's record if the book has one, and the record of a book that left
   the list, then run `make -C sources marc-prune`. The citations must be frozen again

@@ -29,12 +29,17 @@ The decision vocabulary:
              one key, typed ab:ArtistsBook and ab:ReferenceWork
   reference  one work, but not an artist's book: merge, and drop it from the
              artists'-books list
+  edition    another edition of the reference work that is an artist's book of its
+             own: keep both, and list its Zotero keys on the reference work too
   no         different works (another edition, a coincidental title or ISBN):
              keep both
   unsure     needs another signal
 
 (A work in the Reference resources collection that cites artists' books is a
 reference work by definition, so there is no "artist's book only" value.)
+
+A book that isn't in that collection, but should also be a reference work, is a
+`both` row added by hand with its own key as abKey and rwKey.
 
 The sheet (--out) is GENERATED and overwritten on every run. The decisions live
 in the hand-owned overlay (--decisions), keyed by (abKey, rwKey), and are joined
@@ -56,7 +61,7 @@ from collections import Counter, defaultdict
 from marc_oclc import oclc_number, record_id
 
 NS = {"m": "http://www.loc.gov/MARC21/slim"}
-DECISIONS = {"", "both", "reference", "no", "unsure"}
+DECISIONS = {"", "both", "edition", "reference", "no", "unsure"}
 DECISION_COLS = ["abKey", "rwKey", "abTitle", "rwTitle", "decision", "notes"]
 COLS = ["abKey", "rwKey", "signals", "abTitle", "rwTitle", "abDate", "rwDate",
         "abCreators", "rwCreators", "abISBN", "rwISBN", "abOCLC", "rwOCLC",

@@ -810,12 +810,12 @@ def union_by_hand(uf, records, splits, review):
 
 
 # The cross-track overlay (#113). A blank decision, 'no' and 'unsure' keep both works.
-CROSS_DECISIONS = {"", "both", "reference", "no", "unsure"}
+CROSS_DECISIONS = {"", "both", "edition", "reference", "no", "unsure"}
 
 
 def load_cross_decisions(path):
     """The hand-owned cross-track overlay (cross-track-decisions.csv), as
-    [(abKey, rwKey, 'both' | 'reference')]; see cross_track_review.py."""
+    [(abKey, rwKey, 'both' | 'edition' | 'reference')]; see cross_track_review.py."""
     out = []
     if path:
         with open(path, newline="") as fh:
@@ -823,7 +823,7 @@ def load_cross_decisions(path):
                 d = (r.get("decision") or "").strip().lower()
                 if d not in CROSS_DECISIONS:
                     sys.exit(f"{path}: unknown decision {d!r} for {r['abKey']}/{r['rwKey']}")
-                if d in ("both", "reference"):
+                if d in ("both", "edition", "reference"):
                     out.append((r["abKey"], r["rwKey"], d))
     return out
 
@@ -845,13 +845,22 @@ def merge_tracks(books, refs, decisions):
     """Apply the cross-track decisions (#113) to the two finished lists; return the books.
 
     both       the reference work takes the book's canonical key, so that no book's IRI
-               or page changes, and each row lists the source keys of the two.
+               or page changes, and each row lists the source keys of the two. If the
+               two keys are the same, the work isn't in the Reference resources
+               collection, and gets a row there, copied from the book's.
+    edition    the book is another edition of the reference work, but stays a book of its
+               own. The reference work's row lists its source keys too.
     reference  the book leaves its list, and the reference work gets its source keys.
                If the book was paired with several reference works (two editions), none
                gets them, because a source key belongs to one work.
     """
     by_book, by_ref = row_index(books), row_index(refs)
-    dual, dropped = {}, defaultdict(list)
+    for ab, rw, decision in decisions:
+        if decision == "both" and ab == rw and ab in by_book and ab not in by_ref:
+            by_ref[ab] = dict(by_book[ab], held="")
+            refs.append(by_ref[ab])
+    refs.sort(key=lambda r: (r["title"] or "").casefold())
+    dual, dropped, editions = {}, defaultdict(list), []
     for ab, rw, decision in decisions:
         book, ref = by_book.get(ab), by_ref.get(rw)
         if not book or not ref:
@@ -861,6 +870,8 @@ def merge_tracks(books, refs, decisions):
             if ref["canonicalKey"] in dual or any(b is book for b, _ in dual.values()):
                 sys.exit(f"cross-track decision {ab}/{rw}: a work can be 'both' with only one other")
             dual[ref["canonicalKey"]] = (book, ref)
+        elif decision == "edition":
+            editions.append((book, ref))
         elif book["held"]:
             sys.exit(f"cross-track decision {ab}/{rw}: Sloane holds this book, so it can't "
                      f"leave the list of artists' books. Use 'both'.")
@@ -876,6 +887,11 @@ def merge_tracks(books, refs, decisions):
     for book, ref in dual.values():
         book["sourceKeys"] = ref["sourceKeys"] = join_tokens(book["canonicalKey"], book, ref)
         ref["canonicalKey"], ref["canonicalLib"] = book["canonicalKey"], book["canonicalLib"]
+    for book, ref in editions:
+        if book["canonicalKey"] in dropped or book["canonicalKey"] == ref["canonicalKey"]:
+            sys.exit(f"cross-track decisions: {book['canonicalKey']} can't be an 'edition' "
+                     f"and also be 'both' or 'reference'")
+        ref["sourceKeys"] = join_tokens(ref["canonicalKey"], ref, book)
     print(f"\ncross-track: {len(dual)} works in both lists, {len(dropped)} left the "
           f"artists' books for the reference works", file=sys.stderr)
     return [b for b in books if b["canonicalKey"] not in dropped]
