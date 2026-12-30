@@ -2,7 +2,7 @@
 
 Runs [SHACL 1.2 Inference Rules](https://www.w3.org/TR/2026/WD-shacl12-inference-rules-20261218/)
 over RDF files, and records which rule produced each triple. It is two Java files,
-`Rules.java` and `Skolemizer.java`, on the Jena that `tools/jena` pins. The build doesn't use it yet.
+`Rules.java` and `Skolemizer.java`, on the Jena that `tools/jena` pins.
 
 ```
 make -C tools/shacl-rules         # compile (needs a JDK, not just a JRE)

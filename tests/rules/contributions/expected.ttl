@@ -1,0 +1,227 @@
+@base <https://dkglab.github.io/ns/artists-books/> .
+@prefix ab: <https://dkglab.github.io/ns/artists-books/> .
+@prefix bf: <http://id.loc.gov/ontologies/bibframe/> .
+@prefix bflc: <http://id.loc.gov/ontologies/bflc/> .
+@prefix m: <https://dkglab.github.io/ns/artists-books/marc#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rule: <https://dkglab.github.io/ns/artists-books/rule/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix t: <https://dkglab.github.io/ns/artists-books/table#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix xyz: <http://sparql.xyz/facade-x/data/> .
+
+<http://id.loc.gov/vocabulary/relators/art>
+  a bf:Role
+    {| sh:sourceRule rule:role-marc |} ;
+  rdfs:label "artist"
+    {| sh:sourceRule rule:role-marc |} .
+
+<http://id.loc.gov/vocabulary/relators/aut>
+  a bf:Role
+    {| sh:sourceRule rule:role-marc |}
+    {| sh:sourceRule rule:role-zotero |} ;
+  rdfs:label "author"
+    {| sh:sourceRule rule:role-marc |}
+    {| sh:sourceRule rule:role-zotero |} .
+
+<http://id.loc.gov/vocabulary/relators/edt>
+  a bf:Role
+    {| sh:sourceRule rule:role-zotero |} ;
+  rdfs:label "editor"
+    {| sh:sourceRule rule:role-zotero |} .
+
+<role/artists>
+  a bf:Role
+    {| sh:sourceRule rule:role-marc |} ;
+  rdfs:label "artists"
+    {| sh:sourceRule rule:role-marc |} .
+
+<role/ill>
+  a bf:Role
+    {| sh:sourceRule rule:role-marc |} ;
+  rdfs:label "ill"
+    {| sh:sourceRule rule:role-marc |} .
+
+<role/typogr>
+  a bf:Role
+    {| sh:sourceRule rule:role-marc |} ;
+  rdfs:label "typogr"
+    {| sh:sourceRule rule:role-marc |} .
+
+<work/6WP84RXG/contribution/king-susan-e-1947>
+  bf:agent <creator/king-susan-e-1947>
+    {| sh:sourceRule rule:contribution-marc |} ;
+  a bflc:PrimaryContribution
+    {| sh:sourceRule rule:contribution-marc |} .
+
+<work/6WP84RXG>
+  bf:contribution <work/6WP84RXG/contribution/king-susan-e-1947>
+    {| prov:wasDerivedFrom <marc/book/6WP84RXG/10> ; prov:wasDerivedFrom <table/agents/1886> |}
+    {| sh:sourceRule rule:contribution-marc |} .
+
+<work/223XB7SC/contribution/n86857992>
+  bf:agent <http://viaf.org/viaf/13812524>
+    {| sh:sourceRule rule:contribution-zotero |} ;
+  bf:role <http://id.loc.gov/vocabulary/relators/aut>
+    {| sh:sourceRule rule:role-zotero |} ;
+  a bflc:PrimaryContribution
+    {| sh:sourceRule rule:contribution-zotero |} .
+
+<work/223XB7SC>
+  bf:contribution <work/223XB7SC/contribution/n86857992>
+    {| prov:wasDerivedFrom <table/agents/1> |}
+    {| sh:sourceRule rule:contribution-zotero |} .
+
+<work/473HHCNJ/contribution/n88034827>
+  bf:agent <http://viaf.org/viaf/39578928>
+    {| sh:sourceRule rule:contribution-zotero |} ;
+  bf:role <http://id.loc.gov/vocabulary/relators/edt>
+    {| sh:sourceRule rule:role-zotero |} ;
+  a bf:Contribution
+    {| sh:sourceRule rule:contribution-zotero |} .
+
+<work/473HHCNJ>
+  bf:contribution <work/473HHCNJ/contribution/n88034827>
+    {| prov:wasDerivedFrom <table/agents/833> |}
+    {| sh:sourceRule rule:contribution-zotero |} .
+
+<work/AG8A7N6R/contribution/nb2005016679>
+  bf:agent <http://viaf.org/viaf/138626146>
+    {| sh:sourceRule rule:contribution-marc |} ;
+  a bf:Contribution
+    {| sh:sourceRule rule:contribution-marc |} .
+
+<work/AG8A7N6R/contribution/no2023039807>
+  bf:agent <creator/no2023039807>
+    {| sh:sourceRule rule:contribution-marc |} ;
+  a bf:Contribution
+    {| sh:sourceRule rule:contribution-marc |} .
+
+<work/AG8A7N6R>
+  bf:contribution <work/AG8A7N6R/contribution/nb2005016679>
+    {| prov:wasDerivedFrom <marc/reference/AG8A7N6R/12> ; prov:wasDerivedFrom <table/agents/11944> |}
+    {| sh:sourceRule rule:contribution-marc |} ;
+  bf:contribution <work/AG8A7N6R/contribution/no2023039807>
+    {| prov:wasDerivedFrom <marc/reference/AG8A7N6R/13> ; prov:wasDerivedFrom <table/agents/11945> |}
+    {| sh:sourceRule rule:contribution-marc |} .
+
+<work/HUWYAGZ2/contribution/molinaro-ursule>
+  bf:agent <creator/molinaro-ursule>
+    {| sh:sourceRule rule:contribution-marc |} ;
+  a bflc:PrimaryContribution
+    {| sh:sourceRule rule:contribution-marc |} .
+
+<work/HUWYAGZ2>
+  bf:contribution <work/HUWYAGZ2/contribution/molinaro-ursule>
+    {| prov:wasDerivedFrom <marc/book/HUWYAGZ2/9> ; prov:wasDerivedFrom <table/agents/5631> |}
+    {| sh:sourceRule rule:contribution-marc |} .
+
+<work/KANEV9E3/contribution/lloyd-alan>
+  bf:agent <creator/lloyd-alan>
+    {| sh:sourceRule rule:contribution-marc |} ;
+  a bflc:PrimaryContribution
+    {| sh:sourceRule rule:contribution-marc |} .
+
+<work/KANEV9E3/contribution/wilson-robert-1941>
+  bf:agent <creator/wilson-robert-1941>
+    {| sh:sourceRule rule:contribution-marc |} ;
+  a bf:Contribution
+    {| sh:sourceRule rule:contribution-marc |} .
+
+<work/KANEV9E3>
+  bf:contribution <work/KANEV9E3/contribution/lloyd-alan>
+    {| prov:wasDerivedFrom <marc/book/KANEV9E3/10> ; prov:wasDerivedFrom <table/agents/6553> |}
+    {| sh:sourceRule rule:contribution-marc |} ;
+  bf:contribution <work/KANEV9E3/contribution/wilson-robert-1941>
+    {| prov:wasDerivedFrom <marc/book/KANEV9E3/16> ; prov:wasDerivedFrom <table/agents/6554> |}
+    {| prov:wasDerivedFrom <marc/book/KANEV9E3/17> ; prov:wasDerivedFrom <table/agents/6555> |}
+    {| sh:sourceRule rule:contribution-marc |} .
+
+<work/KZSBDEB8/contribution/hoop-harmen-de-1959>
+  bf:agent <creator/hoop-harmen-de-1959>
+    {| sh:sourceRule rule:contribution-marc |} ;
+  bf:role <http://id.loc.gov/vocabulary/relators/art>
+    {| sh:sourceRule rule:role-marc |} ;
+  bf:role <http://id.loc.gov/vocabulary/relators/aut>
+    {| sh:sourceRule rule:role-marc |} ;
+  a bflc:PrimaryContribution
+    {| sh:sourceRule rule:contribution-marc |} .
+
+<work/KZSBDEB8>
+  bf:contribution <work/KZSBDEB8/contribution/hoop-harmen-de-1959>
+    {| prov:wasDerivedFrom <marc/book/KZSBDEB8/5> ; prov:wasDerivedFrom <table/agents/6837> |}
+    {| sh:sourceRule rule:contribution-marc |} .
+
+<work/PZ4IWSGW/contribution/cruz-juan-1970>
+  bf:agent <creator/cruz-juan-1970>
+    {| sh:sourceRule rule:contribution-marc |} ;
+  a bflc:PrimaryContribution
+    {| sh:sourceRule rule:contribution-marc |} .
+
+<work/PZ4IWSGW/contribution/defert-alexia>
+  bf:agent <creator/defert-alexia>
+    {| sh:sourceRule rule:contribution-marc |} ;
+  a bf:Contribution
+    {| sh:sourceRule rule:contribution-marc |} .
+
+<work/PZ4IWSGW/contribution/engberg-juliana>
+  bf:agent <creator/engberg-juliana>
+    {| sh:sourceRule rule:contribution-marc |} ;
+  a bf:Contribution
+    {| sh:sourceRule rule:contribution-marc |} .
+
+<work/PZ4IWSGW/contribution/melbourne-festival-2001>
+  bf:agent <creator/melbourne-festival-2001>
+    {| sh:sourceRule rule:contribution-marc |} ;
+  a bf:Contribution
+    {| sh:sourceRule rule:contribution-marc |} .
+
+<work/PZ4IWSGW>
+  bf:contribution <work/PZ4IWSGW/contribution/cruz-juan-1970>
+    {| prov:wasDerivedFrom <marc/book/PZ4IWSGW/11> ; prov:wasDerivedFrom <table/agents/8165> |}
+    {| sh:sourceRule rule:contribution-marc |} ;
+  bf:contribution <work/PZ4IWSGW/contribution/defert-alexia>
+    {| prov:wasDerivedFrom <marc/book/PZ4IWSGW/23> ; prov:wasDerivedFrom <table/agents/8166> |}
+    {| sh:sourceRule rule:contribution-marc |} ;
+  bf:contribution <work/PZ4IWSGW/contribution/engberg-juliana>
+    {| prov:wasDerivedFrom <marc/book/PZ4IWSGW/24> ; prov:wasDerivedFrom <table/agents/8167> |}
+    {| sh:sourceRule rule:contribution-marc |} ;
+  bf:contribution <work/PZ4IWSGW/contribution/melbourne-festival-2001>
+    {| prov:wasDerivedFrom <marc/book/PZ4IWSGW/25> ; prov:wasDerivedFrom <table/agents/8168> |}
+    {| sh:sourceRule rule:contribution-marc |} .
+
+<work/VXNVTIX9/contribution/various>
+  bf:agent <creator/various>
+    {| sh:sourceRule rule:contribution-marc |} ;
+  bf:role <role/artists>
+    {| sh:sourceRule rule:role-marc |} ;
+  a bflc:PrimaryContribution
+    {| sh:sourceRule rule:contribution-marc |} .
+
+<work/VXNVTIX9>
+  bf:contribution <work/VXNVTIX9/contribution/various>
+    {| prov:wasDerivedFrom <marc/book/VXNVTIX9/2> ; prov:wasDerivedFrom <table/agents/10296> |}
+    {| sh:sourceRule rule:contribution-marc |} .
+
+<work/YZCJLKCJ/contribution/n50001903>
+  bf:agent <http://viaf.org/viaf/111076257>
+    {| sh:sourceRule rule:contribution-marc |} ;
+  bf:role <role/ill>
+    {| sh:sourceRule rule:role-marc |} ;
+  bf:role <role/typogr>
+    {| sh:sourceRule rule:role-marc |} ;
+  a bflc:PrimaryContribution
+    {| sh:sourceRule rule:contribution-marc |} ;
+  a bf:Contribution
+    {| sh:sourceRule rule:contribution-marc |} .
+
+<work/YZCJLKCJ>
+  bf:contribution <work/YZCJLKCJ/contribution/n50001903>
+    {| prov:wasDerivedFrom <marc/book/YZCJLKCJ/10> ; prov:wasDerivedFrom <table/agents/11372> |}
+    {| prov:wasDerivedFrom <marc/book/YZCJLKCJ/19> ; prov:wasDerivedFrom <table/agents/11373> |}
+    {| prov:wasDerivedFrom <marc/book/YZCJLKCJ/20> ; prov:wasDerivedFrom <table/agents/11374> |}
+    {| sh:sourceRule rule:contribution-marc |} .

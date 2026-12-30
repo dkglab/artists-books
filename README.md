@@ -47,12 +47,15 @@ The stages, and where each is documented in depth:
    [`sources/marc/README.md`](sources/marc/README.md) (harvest),
    [`docs/MARC-RECORDS.md`](docs/MARC-RECORDS.md) (field-level
    analysis).
-3. **CSV + MARCXML → RDF graph.** Two
+3. **CSV + MARCXML → RDF graph.**
    [SPARQL-Anything](https://sparql-anything.cc/) CONSTRUCT queries
-   (`queries/artists-books.rq`, `queries/reference-works.rq`) emit
-   [BIBFRAME](https://www.loc.gov/bibframe/) plus a custom `ab:`
-   namespace into `graph/*.ttl`. The citation edges are not constructed
-   here — they are the frozen `sources/citations.ttl` (issue #82): 5,022
+   (`queries/`) emit [BIBFRAME](https://www.loc.gov/bibframe/) plus a
+   custom `ab:` namespace into `graph/*.ttl`. They are being replaced one
+   concern at a time by small SHACL rules (`rules/`), which run over a
+   plain RDF copy of the sources and record where each statement came
+   from: so far, who is credited on a work. → [`PLAN.md`](PLAN.md),
+   [`rules/README.md`](rules/README.md). The citation edges are not
+   constructed here — they are the frozen `sources/citations.ttl` (issue #82): 5,022
    citations link 3,896 books to 54 reference works. Two parallel local
    SKOS vocabularies are mined from the book MARC and curated by hand,
    each gated by its own `decisions.csv` overlay (include? / concept /
@@ -71,7 +74,7 @@ The stages, and where each is documented in depth:
    (the mine → curate → build vocabulary pipeline),
    [`docs/QUERY-PERFORMANCE.md`](docs/QUERY-PERFORMANCE.md).
 4. **RDF graph → website.** [Apache
-   Fuseki](https://jena.apache.org/documentation/fuseki2/) loads the two
+   Fuseki](https://jena.apache.org/documentation/fuseki2/) loads the
    constructed graphs, the frozen citations, and the
    `construction-methods.ttl` and `subject-terms.ttl` SKOS schemes, and
    serves a local SPARQL endpoint;

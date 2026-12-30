@@ -2,8 +2,8 @@ START_FUSEKI ?= true
 
 include tools/jena/version.mk
 
-.PHONY: all clean superclean validate serve source-graph graph-baseline graph-diff \
-  test-rules fixture FORCE
+.PHONY: all clean superclean validate serve source-graph why-credited graph-baseline \
+  graph-diff test-rules fixture FORCE
 
 # A failed recipe must not leave its target behind looking up to date: a
 # java error half-way through `> $@` would otherwise leave a truncated
@@ -67,8 +67,6 @@ graph/%.ttl: queries/%.rq | tools/sparql-anything/sparql-anything.jar
 # 2. Run the rule sets in rules/ over the copies. Each rules/<name>.ttl builds
 #    graph/<name>.ttl, which Fuseki then loads like any other graph, and
 #    graph/provenance.trig says which rule and which field gave each triple.
-#
-# There are no rule sets yet, so `make all` does none of this.
 
 MARC_DIRS := sources/marc/artists-books-marc sources/marc/reference-works-marc
 TABLES := sources/creators/agents.csv sources/relators.csv
@@ -120,7 +118,7 @@ tools/staged-build/check_rule_sets.py | tools/jena/bin/riot
 # FORCE, when an output has been deleted since the last run, runs the rules again.
 # The old stamp goes first: if that run failed, it would vouch for what was left.
 graph/.rules-run: $(if $(filter-out $(wildcard $(RULE_OUTPUTS)),$(RULE_OUTPUTS)),FORCE) \
-$(SOURCE_GRAPH) rules $(RULES) graph/.rules-valid \
+$(SOURCE_GRAPH) graph/.agents-checked rules $(RULES) graph/.rules-valid \
 tools/shacl-rules/Rules.java tools/shacl-rules/Skolemizer.java \
 tools/staged-build/check_provenance.py tools/staged-build/build_record.py \
 | $(RUNNER)/.built
@@ -144,6 +142,17 @@ tools/staged-build/check_provenance.py tools/staged-build/build_record.py \
 $(RULE_OUTPUTS): graph/.rules-run
 	@touch $@
 
+# Which rule credited each person on a work, and what the field it read says:
+# `make why-credited KEY=225WX3DB`. Only that work's MARC is loaded, because the
+# whole copy takes 20 s.
+why-credited: graph/.rules-run | tools/jena/bin/riot
+	@test -n '$(KEY)' || { echo "usage: make why-credited KEY=225WX3DB" >&2; exit 1; }
+	@grep -E '^<[^>]*/marc/(book|reference)/$(KEY)[/>]' graph/source/marc.nt > graph/why-credited.nt || true
+	@sed 's/225WX3DB/$(KEY)/' queries/why-credited.rq > graph/why-credited.rq
+	@./tools/jena/bin/arq --query graph/why-credited.rq $(addprefix --data ,graph/contributions.ttl \
+	  graph/agents.ttl graph/provenance.trig rules/contributions.ttl graph/why-credited.nt \
+	  graph/source/tables.nt)
+
 # ---- The construct queries -------------------------------------------------
 
 # The construct query reads these source files (its x-sparql-anything SERVICEs);
@@ -162,16 +171,15 @@ $(RULE_OUTPUTS): graph/.rules-run
 # JSTOR IIIF imagery (#9), joining canonical key -> SSID -> IIIF identifier.
 # The concept URIs it emits resolve against sources/construction-methods.ttl,
 # sources/subject-terms.ttl and sources/image-view-types.ttl, which Fuseki loads
-# separately. Creator identity comes from sources/creators/agents.csv (#170),
-# the corpus-wide authority join table both construct queries read, and their
-# roles from sources/relators.csv (#183), the one MARC $e relator table.
+# separately. The creators of related works come from sources/creators/agents.csv
+# (#170), the corpus-wide authority table. Who is credited on the book itself is
+# rules/contributions.ttl.
 graph/artists-books.ttl: \
 sources/artists-books.csv \
 sources/marc/artists-books-marc \
 $(wildcard sources/marc/artists-books-marc/*.xml) \
 sources/creators/agents.csv \
 graph/.agents-checked \
-sources/relators.csv \
 sources/construction/occurrences.csv \
 sources/construction/decisions.csv \
 sources/subjects/occurrences.csv \
@@ -185,10 +193,7 @@ sources/ssid-media.csv
 graph/reference-works.ttl: \
 sources/reference-works.csv \
 sources/marc/reference-works-marc \
-$(wildcard sources/marc/reference-works-marc/*.xml) \
-sources/creators/agents.csv \
-graph/.agents-checked \
-sources/relators.csv
+$(wildcard sources/marc/reference-works-marc/*.xml)
 
 # The publication statement of both tracks (#21): one query over both
 # canonical lists and both MARC directories, so the MARC 264/260 + 008 reading
@@ -235,10 +240,11 @@ graph/publications.ttl \
 # and a re-harvest shifts positions. A stale agents.csv doesn't fail to join: a
 # shifted position can match another field with the same tag and credit the
 # wrong agent. This top-level build doesn't rebuild agents.csv itself (that
-# needs GNU Make >= 4.3, via sources/Makefile), so before either graph is built,
-# check_positions.py re-mines the records (~2 s) and fails if the table no
-# longer matches them. The stamp's mtime only saves rerunning the check; the
-# check itself looks at the files' contents, not their mtimes.
+# needs GNU Make >= 4.3, via sources/Makefile), so before the rules run or
+# artists-books.ttl is built, check_positions.py re-mines the records (~2 s) and
+# fails if the table no longer matches them. The stamp's mtime only saves
+# rerunning the check; the check itself looks at the files' contents, not their
+# mtimes.
 graph/.agents-checked: \
 sources/creators/agents.csv \
 sources/creators/check_positions.py \

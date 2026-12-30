@@ -1,0 +1,167 @@
+@base <https://dkglab.github.io/ns/artists-books/> .
+@prefix ab: <https://dkglab.github.io/ns/artists-books/> .
+@prefix bf: <http://id.loc.gov/ontologies/bibframe/> .
+@prefix bflc: <http://id.loc.gov/ontologies/bflc/> .
+@prefix m: <https://dkglab.github.io/ns/artists-books/marc#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rule: <https://dkglab.github.io/ns/artists-books/rule/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix t: <https://dkglab.github.io/ns/artists-books/table#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix xyz: <http://sparql.xyz/facade-x/data/> .
+
+<table/agents/1>
+  xyz:agentKey "n86857992" ;
+  xyz:agentUri "http://viaf.org/viaf/13812524" ;
+  xyz:canonicalKey "223XB7SC" ;
+  xyz:label "Ellis, Elsi Vassdal" ;
+  xyz:name "elliselsivassdal" ;
+  xyz:primary "y" ;
+  xyz:roleTerm "author" ;
+  xyz:roleUri "http://id.loc.gov/vocabulary/relators/aut" ;
+  xyz:source "book" ;
+  xyz:tag "zotero" ;
+  xyz:wikidata "Q106308184" ;
+  a t:Agent ;
+  prov:wasDerivedFrom <file/sources/creators/agents.csv> ;
+  t:position 1 .
+
+<table/agents/2>
+  xyz:agentKey "no2002057895" ;
+  xyz:agentUri "http://viaf.org/viaf/14439188" ;
+  xyz:canonicalKey "225WX3DB" ;
+  xyz:label "Timm, Jill" ;
+  xyz:name "Timm, Jill" ;
+  xyz:position "9" ;
+  xyz:source "book" ;
+  xyz:tag "100" ;
+  a t:Agent ;
+  prov:wasDerivedFrom <file/sources/creators/agents.csv> ;
+  t:position 2 .
+
+<table/agents/3>
+  xyz:agentKey "no2002054090" ;
+  xyz:agentUri "http://viaf.org/viaf/129341539" ;
+  xyz:canonicalKey "225WX3DB" ;
+  xyz:label "Mystical Places Press" ;
+  xyz:name "Mystical Places Press" ;
+  xyz:position "22" ;
+  xyz:source "book" ;
+  xyz:tag "710" ;
+  xyz:wikidata "Q130474362" ;
+  a t:Agent ;
+  prov:wasDerivedFrom <file/sources/creators/agents.csv> ;
+  t:position 3 .
+
+<table/agents/152>
+  xyz:agentKey "no99026054" ;
+  xyz:agentUri "http://viaf.org/viaf/153892316" ;
+  xyz:canonicalKey "2FSKEUR8" ;
+  xyz:label "Flying Fish Press" ;
+  xyz:name "Flying Fish Press" ;
+  xyz:position "7" ;
+  xyz:source "book" ;
+  xyz:tag "700" ;
+  xyz:wikidata "Q116199609" ;
+  a t:Agent ;
+  prov:wasDerivedFrom <file/sources/creators/agents.csv> ;
+  t:position 152 .
+
+<table/agents/833>
+  xyz:agentKey "n88034827" ;
+  xyz:agentUri "http://viaf.org/viaf/39578928" ;
+  xyz:canonicalKey "473HHCNJ" ;
+  xyz:label "Glover, Crispin" ;
+  xyz:name "glovercrispin" ;
+  xyz:roleTerm "editor" ;
+  xyz:roleUri "http://id.loc.gov/vocabulary/relators/edt" ;
+  xyz:source "book" ;
+  xyz:tag "zotero" ;
+  xyz:wikidata "Q310060" ;
+  a t:Agent ;
+  prov:wasDerivedFrom <file/sources/creators/agents.csv> ;
+  t:position 833 .
+
+<table/agents/1346>
+  xyz:agentKey "no99026054" ;
+  xyz:agentUri "http://viaf.org/viaf/153892316" ;
+  xyz:canonicalKey "5GHN94A7" ;
+  xyz:label "Flying Fish Press" ;
+  xyz:name "Flying Fish Press" ;
+  xyz:position "45" ;
+  xyz:source "book" ;
+  xyz:tag "710" ;
+  xyz:wikidata "Q116199609" ;
+  a t:Agent ;
+  prov:wasDerivedFrom <file/sources/creators/agents.csv> ;
+  t:position 1346 .
+
+<table/agents/5631>
+  xyz:agentKey "molinaro-ursule" ;
+  xyz:agentUri "https://dkglab.github.io/ns/artists-books/creator/molinaro-ursule" ;
+  xyz:canonicalKey "HUWYAGZ2" ;
+  xyz:label "Molinaro, Ursule" ;
+  xyz:name "Molinaro, Ursule" ;
+  xyz:position "9" ;
+  xyz:source "book" ;
+  xyz:tag "100" ;
+  a t:Agent ;
+  prov:wasDerivedFrom <file/sources/creators/agents.csv> ;
+  t:position 5631 .
+
+<table/agents/5632>
+  xyz:agentKey "molinaro-ursule" ;
+  xyz:agentUri "https://dkglab.github.io/ns/artists-books/creator/molinaro-ursule" ;
+  xyz:canonicalKey "HUWYAGZ2" ;
+  xyz:label "Molinaro, Ursule" ;
+  xyz:name "Molinaro, Ursule" ;
+  xyz:position "21" ;
+  xyz:source "book" ;
+  xyz:tag "700" ;
+  a t:Agent ;
+  prov:wasDerivedFrom <file/sources/creators/agents.csv> ;
+  t:position 5632 .
+
+<table/agents/8168>
+  xyz:agentKey "melbourne-festival-2001" ;
+  xyz:agentUri "https://dkglab.github.io/ns/artists-books/creator/melbourne-festival-2001" ;
+  xyz:canonicalKey "PZ4IWSGW" ;
+  xyz:label "Melbourne Festival, (2001)" ;
+  xyz:name "Melbourne Festival" ;
+  xyz:position "25" ;
+  xyz:source "book" ;
+  xyz:tag "711" ;
+  a t:Agent ;
+  prov:wasDerivedFrom <file/sources/creators/agents.csv> ;
+  t:position 8168 .
+
+<table/agents/11944>
+  xyz:agentKey "nb2005016679" ;
+  xyz:agentUri "http://viaf.org/viaf/138626146" ;
+  xyz:canonicalKey "AG8A7N6R" ;
+  xyz:label "Wexford Arts Centre" ;
+  xyz:name "Wexford Arts Centre" ;
+  xyz:position "12" ;
+  xyz:source "reference" ;
+  xyz:tag "710" ;
+  xyz:wikidata "Q55051753" ;
+  a t:Agent ;
+  prov:wasDerivedFrom <file/sources/creators/agents.csv> ;
+  t:position 11944 .
+
+<table/agents/11945>
+  xyz:agentKey "no2023039807" ;
+  xyz:agentUri "https://dkglab.github.io/ns/artists-books/creator/no2023039807" ;
+  xyz:canonicalKey "AG8A7N6R" ;
+  xyz:label "Sun Moon & Stars Press" ;
+  xyz:name "Sun, Moon & Stars Press" ;
+  xyz:position "13" ;
+  xyz:source "reference" ;
+  xyz:tag "710" ;
+  a t:Agent ;
+  prov:wasDerivedFrom <file/sources/creators/agents.csv> ;
+  t:position 11945 .

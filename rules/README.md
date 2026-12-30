@@ -1,9 +1,12 @@
 # Rules
 
 The rules of the staged build ([`PLAN.md`](../PLAN.md)). Each `<name>.ttl` holds
-one `sh:RuleSet`, `rule:<name>`, and builds `graph/<name>.ttl`. There are none
-yet: the first come with step 2 of the plan. [`tests/rules/example/rules.ttl`](../tests/rules/example/rules.ttl)
-is a complete small example.
+one `sh:RuleSet`, `rule:<name>`, and builds `graph/<name>.ttl`.
+[`tests/rules/example/rules.ttl`](../tests/rules/example/rules.ttl) is a complete
+small example.
+
+- `contributions.ttl` says who is credited on a work, and in what role.
+- `agents.ttl` describes the people and bodies credited.
 
 - `prefixes.ttl` has the prefixes that every rule can use, and names the version
   of the SHACL draft that the rules follow.
@@ -11,7 +14,7 @@ is a complete small example.
 
 ```
 make source-graph      # copy the MARC and the tables to graph/source/
-make graph/titles.ttl  # run the rules (every rule set runs together)
+make graph/agents.ttl  # run the rules (every rule set runs together)
 make validate          # check the rules against shape.ttl
 make test-rules        # run each fixture, in our runner and in PurRDF
 make graph-baseline    # build main's graphs, for comparison
@@ -28,7 +31,8 @@ make graph-diff        # compare all the constructed graphs with them
 3. Pick the awkward records and run
    `make fixture NAME=<name> OF="225WX3DB 23XXDBF4 relators"`.
    This writes `tests/rules/<name>/input.ttl`, with the MARC records of those two
-   works, the table rows that mention their keys, and the whole of `relators`.
+   works, the table rows that mention their keys, and the whole of `relators`. For
+   rules that read only a table, list its rows instead: `OF="agents/1 agents/5"`.
 4. Run `make test-rules UPDATE=1`, and read `expected.ttl` before committing it.
    It gives each triple with its rule and its source.
 
@@ -51,7 +55,8 @@ make graph-diff        # compare all the constructed graphs with them
   BIND(IRI(CONCAT(STR(ab:), "annotation/", SHA256(CONCAT("label ", STR(?field), " ", ?label)))) AS ?note)
   ```
 - **Put a fallback in a later `sh:layer`**, where it can see what the earlier
-  rules gave.
+  rules gave. It can see their annotations too: `rule:role-marc` asks which field
+  gave each credit, rather than choosing the fields again.
 - **Don't join on a variable that may be unbound.** It matches everything.
 - **`BIND` sees only its own group**, not the variables bound outside a `UNION`
   branch.
@@ -94,6 +99,16 @@ SELECT ?p ?o ?rule ?source {
   }
 }
 ```
+
+[`queries/why-credited.rq`](../queries/why-credited.rq) goes on to the source. For
+each person credited on a work, it gives the rule, what the MARC field says, the file
+it is in and the row of `agents.csv` that says who it names:
+
+```
+make why-credited KEY=225WX3DB
+```
+
+It can't yet say how `sources/creators/build.py` chose the agent in that row.
 
 The records and rows themselves are not in Fuseki: they are 2.9 million triples,
 against fewer than 400,000 in all the graphs that it loads. Query them with `arq`

@@ -24,8 +24,6 @@ CONSTRUCT {
     bf:title ?marc245Title ;
     ab:itemKey ?canonical_key ;
     ab:heldBySloane ?held_flag ;
-    bf:contribution ?contribution ;
-    bf:contribution ?zoteroContribution ;
     bf:language ?marc_language ;
     bf:language ?language041 ;
     bf:language ?zoteroLanguage ;
@@ -103,37 +101,6 @@ CONSTRUCT {
 
   ?bookExtent a bf:Extent ;
     rdfs:label ?extent ; # Extent
-    .
-
-  ?contribution a ?contributionType ;
-    bf:agent ?creator ;
-    bf:role ?roleConcept ;
-    .
-
-  ?roleConcept a bf:Role ;
-    rdfs:label ?role_term ;
-    .
-
-  ?creator a bf:Agent, ?agentClass ;
-    rdfs:label ?creator_label ;
-    ab:agentKey ?creator_key ;
-    owl:sameAs ?creator_wikidata ;
-    .
-
-  # Zotero-creator fallback (#170): books with no MARC creator field.
-  ?zoteroContribution a ?zoteroContributionType ;
-    bf:agent ?zoteroCreator ;
-    bf:role ?zoteroRole ;
-    .
-
-  ?zoteroCreator a bf:Agent ;
-    rdfs:label ?zotero_creator_label ;
-    ab:agentKey ?z_key ;
-    owl:sameAs ?zotero_creator_wikidata ;
-    .
-
-  ?zoteroRole a bf:Role ;
-    rdfs:label ?zotero_role_term ;
     .
 
   ?bookSummary
@@ -238,26 +205,26 @@ WHERE {
     BIND(IF(BOUND(?ISBN), ?isbnNode, ?sentinel) AS ?bookISBN)
   }
 
-  # Creators come from the full MARC records (sources/marc/artists-books-marc/),
-  # which carry authoritative names plus real-world-object URIs (VIAF/ISNI in
-  # $1) and LC name-authority URIs ($0). Since the canonical re-harvest (#84) each
+  # Most of the rest comes from the full MARC records
+  # (sources/marc/artists-books-marc/). Since the canonical re-harvest (#84) each
   # record's synthetic 999 $a carries the *canonical* key, so the MARC joins the
   # book directly on ?canonical_key. A book with no MARC record simply gets no
   # enrichment.
   #
   # Kept OPTIONAL so books without a MARC record still emit.
   OPTIONAL {
-    # One row per creator field, carrying just its $a name: who the field names
-    # is decided corpus-wide, not here (#170) -- see the agents.csv join below.
+    # One row per field of the kinds read one by one below: related works,
+    # variant titles and image links. Who is credited on the book is
+    # rules/contributions.ttl, not here.
     #
     # ?illustrative_content_x is a *grouping key*, not a SAMPLE: unlike extent /
     # dimensions / edition — of which a book has exactly one — a record may
     # legitimately carry several 300 $b values (multi-part items list one per
     # volume or format), and all of them belong in the graph. Grouping on it
-    # yields one row per (creator field, illustrative content) pair; the extra
-    # rows re-assert identical contribution triples, which collapse in RDF.
+    # yields one row per (field, illustrative content) pair; the extra rows
+    # re-assert identical triples, which collapse in RDF.
     {
-      SELECT ?canonical_key ?df ?ctag ?role_term ?contributionType
+      SELECT ?canonical_key ?df ?ctag
              (?illustrative_content_x AS ?illustrative_content)
              (?language041_x AS ?language041_code)
              (?original_language_x AS ?original_language_code)
@@ -289,9 +256,9 @@ WHERE {
              (SAMPLE(?variant_part_name_x) AS ?variant_part_name)
              (SAMPLE(?variant_type_x) AS ?variant_type)
              (SAMPLE(?name_x)  AS ?related_creator_name)
-             # "-" for a row that is not a creator field (740, 246, 856 ...).
+             # "-" for a row that is not a name/title field (740, 246, 856 ...).
              # Left unbound, it would match every agents.csv row of the book in
-             # the join below, crediting the book to its related works' creators.
+             # the join below.
              (COALESCE(SAMPLE(?position_x), "-") AS ?field_position)
       WHERE {
         SERVICE <x-sparql-anything:location=sources/marc/artists-books-marc/> {
@@ -328,8 +295,8 @@ WHERE {
           # collection, #99) deliberately carry no 001, because eHive's object id
           # is not a catalogue control number and the OCLC guard below would
           # happily mint a worldcat.org link from a 6-digit one. Matching 001 as a
-          # required pattern would drop the *whole* MARC contribution for such a
-          # record -- creator, extent and summary along with the OCLC.
+          # required pattern would drop everything read from the MARC of such a
+          # record -- title, extent and summary along with the OCLC.
           OPTIONAL {
             ?record fx:anySlot ?cf001 .
             ?cf001 a marc:controlfield ; xyz:tag "001" ; rdf:_1 ?control_number_raw .
@@ -606,75 +573,15 @@ WHERE {
             ) AS ?marc_title_x)
           }
 
-          # Creator fields are OPTIONAL: the records with no 100/110/111/700/
-          # 710/711 field still yield a row carrying canonical_key + the 001 number.
+          # OPTIONAL: a record with none of these fields still yields a row,
+          # carrying canonical_key and the fields read above.
           OPTIONAL {
-
-          # creator/contributor fields: personal (100/700), corporate (110/710),
-          # meeting (111/711). 6xx (subjects) and 791 (acquisition funds) excluded.
-          #
-          # The tag test is wrapped in its own group so it prunes *here*. A bare
-          # FILTER in this group would be a group filter, which SPARQL evaluates
-          # after the whole group — i.e. after the four subfield OPTIONALs below —
-          # so all 143,271 datafields carrying a $a would be pushed through those
-          # nested-loop joins instead of the 10,943 creator ones. Same answers,
-          # twice the runtime (see docs/QUERY-PERFORMANCE.md).
-          #
-          # A field with a $t is a name/title added entry for a related *work*
-          # (#32), read by the related-work branch below. Unless its ind2 is 2
-          # it names a work the book derives from (based on, adapted from,
-          # inspired by), whose creator made only that work, so it is not
-          # credited here. ind2 2 is an analytical entry -- the book *contains*
-          # the work (a monograph's own "Works. Selections", a songbook's
-          # songs) -- so its creator made part of the book and keeps the credit.
-          {
-            {
-              ?record fx:anySlot ?df .
-              ?df a marc:datafield ; xyz:tag ?ctag .
-              FILTER(?ctag IN ("100", "110", "111", "700", "710", "711"))
-              # The field's slot under the record: its position, which finds
-              # it in agents.csv (#184; see ?position_x below).
-              ?record ?cslot ?df .
-              FILTER NOT EXISTS {
-                ?df fx:anySlot ?sft . ?sft xyz:code "t" .
-                FILTER NOT EXISTS { ?df xyz:ind2 "2" }
-              }
-              # A $5 makes the field one institution's note on its own copy (a
-              # signer, former owner, donor or the library's named collection),
-              # not a credit for the work (#145). sources/creators/mine.py skips
-              # these fields too.
-              FILTER NOT EXISTS { ?df fx:anySlot ?sf5 . ?sf5 xyz:code "5" . }
-            }
-
-          #binds the contribution type based on the tag of the datafield. 100, 110, and 111 are considered primary contributions, while 700, 710, and 711 are considered secondary contributions.
-          BIND(
-            IF(?ctag IN ("100", "110", "111"),
-            bflc:PrimaryContribution,
-            bf:Contribution
-            ) AS ?contributionType
-            )
-
-          # A creator field without a $a names nobody; mine.py skips it too.
-          # Who it names comes from agents.csv, found by position (#184).
-          FILTER EXISTS { ?df fx:anySlot ?sfa . ?sfa xyz:code "a" . }
-
-          # $e — relator term (role). A creator field may carry several; each
-          # becomes its own group below so every role survives. Lower-cased to
-          # match the relator lookup table (MARC enters these terms lower-case).
-          OPTIONAL {
-            ?df fx:anySlot ?sfe .
-            ?sfe xyz:code "e" ; rdf:_1 ?role_raw .
-            BIND(LCASE(REPLACE(?role_raw, "^\\s+|[\\s.,;:/]+$", "")) AS ?role_term)
-          }
-
-          }  # end creator branch
-          UNION
           {
             # Related titles from MARC 740 (#32): one row per 740 field, carrying
-            # ?df but none of the creator variables, so the GROUP BY below gives
-            # each field its own group. Trailing cataloguing punctuation is
-            # stripped as for the other MARC fields -- except from $a when a $n
-            # follows, where "Tabe." + "#11." reads correctly as "Tabe. #11".
+            # ?df but no ?ctag, so the GROUP BY below gives each field its own
+            # group. Trailing cataloguing punctuation is stripped as for the
+            # other MARC fields -- except from $a when a $n follows, where
+            # "Tabe." + "#11." reads correctly as "Tabe. #11".
             #
             # A 740 with ind2 2 is an analytical entry: a work the book
             # contains -- one piece of a collection ("[Totems]": "Double caution
@@ -798,17 +705,18 @@ WHERE {
             # with a $t names a work the book is related to (inspired by, an
             # adaptation of, a container of ...) and, in $a, that work's
             # creator. One row per field, grouped on its ?df like the 740s. Its
-            # position, read as in the creator branch, finds the creator's
-            # agent in agents.csv -- but no contribution to the *book* is
-            # minted for it (see ?contribution below); the agent is credited on
-            # the related work instead. The cleaned $a goes only into the
-            # related work's URI. The $t alone is the title: $l/$s/$f/$k
-            # describe the expression.
+            # position, the field's slot under the record, finds the creator's
+            # agent in agents.csv (#184; see ?position_x below), which is
+            # credited here on the related work. If the book contains that work
+            # (ind2 2), rules/contributions.ttl credits it on the book too. The
+            # cleaned $a goes only into the related work's URI. The $t alone is
+            # the title: $l/$s/$f/$k describe the expression.
             ?record fx:anySlot ?df .
             ?df a marc:datafield ; xyz:tag ?ctag .
             FILTER(?ctag IN ("700", "710", "711"))
             ?record ?cslot ?df .
-            # Not a copy-specific field ($5), as in the creator branch above.
+            # A $5 makes the field one institution's note on its own copy, not
+            # about the work (#145). sources/creators/mine.py skips these too.
             FILTER NOT EXISTS { ?df fx:anySlot ?sf5 . ?sf5 xyz:code "5" . }
 
             ?df fx:anySlot ?sfta .
@@ -930,16 +838,16 @@ WHERE {
             )
             FILTER(?variant_main_x != "")
           }  # end variant-title branch
-          }  # end OPTIONAL creator/related-title/images-at/variant-title extraction
+          }  # end OPTIONAL related-title/images-at/variant-title extraction
         }  # end inner per-record SERVICE
       }  # end folder-listing SERVICE
-      # A creator field's position among the record's child elements, from its
+      # A name/title field's position among the record's child elements, from its
       # rdf:_N slot (#184): the leader and control fields count, as they do in
       # mine.py's count, which writes the same number to agents.csv. Bound
       # outside the SERVICEs, where reading the slot IRI is safe.
       BIND(STRAFTER(STR(?cslot), "#_") AS ?position_x)
       }
-      GROUP BY ?canonical_key ?df ?ctag ?role_term ?contributionType
+      GROUP BY ?canonical_key ?df ?ctag
                ?illustrative_content_x
                ?language041_x
                ?original_language_x
@@ -962,10 +870,9 @@ WHERE {
     # table, sources/languages.csv (code,label), which the Zotero fallback
     # below also matches against (#144). Matching any of the row's three codes
     # can yield up to three label rows; CONSTRUCT collapses the duplicate
-    # triples. The lookup binds its own key and joins by FILTER (like the
-    # relator lookup below) so an unbound code matches nothing. A code missing
-    # from the table still gets its bf:language edge; the site then shows the
-    # bare code.
+    # triples. The lookup binds its own key and joins by FILTER, so an unbound
+    # code matches nothing. A code missing from the table still gets its
+    # bf:language edge; the site then shows the bare code.
     OPTIONAL {
       {
         SELECT ?language_lookup ?language_label WHERE {
@@ -1018,70 +925,28 @@ WHERE {
     )
     BIND(IF(BOUND(?oclc_number), IRI(CONCAT("https://www.worldcat.org/oclc/", ?oclc_number)), ?sentinel) AS ?worldcat_url)
 
-    # Creator identity (#170). Who a field names is resolved across the whole
-    # corpus, not from the field's own $0/$1 -- how well a heading is controlled
-    # depends on which catalogue the record came from, so the same person used
-    # to arrive as a VIAF, an LC-id and a name-slug agent. sources/creators/
-    # build.py clusters every 1xx/7xx field of both MARC directories (shared
-    # ids, identical dated headings, unambiguous names, a frozen id.loc.gov
-    # reconciliation and hand decisions) and writes agents.csv: one row per
-    # creator field (record, tag, position) with the agent's URI (VIAF, else
-    # ISNI, else ab:creator/<lcId>, else ab:creator/<slug>), key and single
-    # preferred label. reference-works.rq reads the same file, so a creator
-    # shared with a reference work is one node.
+    # The creator of a related work named in a name/title field (#32): its agent
+    # and key from sources/creators/agents.csv (#170), which has a row for every
+    # creator field of either MARC directory. The agent's own statements (label,
+    # Wikidata ...) are rules/agents.ttl.
     #
     # The join is on shared variables -- ?canonical_key ?ctag ?field_position
     # -- inside a sub-SELECT, so the CSV is triplified once and hash-joined
-    # rather than re-read per creator field. The position is the field's
-    # rdf:_N slot, which mine.py counts from the XML (#184), so the join needs
-    # no copy of any name cleanup, and two same-tag fields sharing an $a (e.g.
-    # "Scripps College" and "Scripps College. Press") each find their own agent.
+    # rather than re-read per field. The position is the field's rdf:_N slot,
+    # which mine.py counts from the XML (#184).
     OPTIONAL {
-      SELECT ?canonical_key ?ctag ?field_position ?creator ?creator_key ?creator_label
-             ?creator_wikidata WHERE {
+      SELECT ?canonical_key ?ctag ?field_position ?creator ?creator_key WHERE {
         SERVICE <x-sparql-anything:location=sources/creators/agents.csv,csv.headers=true> {
           ?agentRow xyz:source       "book" ;
                     xyz:canonicalKey ?canonical_key ;
                     xyz:tag          ?ctag ;
                     xyz:position     ?field_position ;
                     xyz:agentKey     ?creator_key ;
-                    xyz:agentUri     ?agent_uri ;
-                    xyz:label        ?creator_label .
-          OPTIONAL { ?agentRow xyz:wikidata ?wd_id }
+                    xyz:agentUri     ?agent_uri .
         }
         BIND(IRI(?agent_uri) AS ?creator)
-        # The agent's Wikidata item (#187), found by build.py from its LC id,
-        # VIAF, ISNI or GND id in the frozen sources/creators/wikidata.csv. The agent
-        # URI is the person (a VIAF or ISNI real-world-object URI, or our own
-        # ab:creator/), and so is a Wikidata entity, hence owl:sameAs. Empty
-        # cells arrive as "", so test the value.
-        BIND(IF(COALESCE(?wd_id, "") != "", IRI(CONCAT(STR(wd:), ?wd_id)), ?sentinel) AS ?creator_wikidata)
       }
     }
-
-    # Map the relator term to its LC relator URI, from the one relator table
-    # sources/relators.csv (term,code; #183), which reference-works.rq and
-    # sources/creators/build.py read too. The lookup binds its own key
-    # variable (?relator_term) and joins via FILTER rather than sharing
-    # ?role_term directly: a shared variable would match
-    # every row of the table when ?role_term is unbound (creator field with no
-    # $e), exploding into all relators. Terms without a confident code (e.g.
-    # "sponsoring body", "poet") fall back to a minted ab:role/ URI so no role
-    # is lost. ?roleConcept stays unbound when the creator field has no $e.
-    OPTIONAL {
-      {
-        SELECT ?relator_term ?relator WHERE {
-          SERVICE <x-sparql-anything:location=sources/relators.csv,csv.headers=true> {
-            ?relatorRow xyz:term ?relator_term ; xyz:code ?relator_code .
-          }
-          BIND(IRI(CONCAT("http://id.loc.gov/vocabulary/relators/", ?relator_code)) AS ?relator)
-        }
-      }
-      FILTER(?relator_term = ?role_term)
-    }
-
-    BIND(REPLACE(REPLACE(?role_term, "[^a-z0-9]+", "-"), "(^-)|(-$)", "") AS ?role_slug)
-    BIND(COALESCE(?relator, fx:entity(ab:, "role/", ?role_slug)) AS ?roleConcept)
 
     # Per-book MARC sub-resource URIs. The MARC now joins on ?canonical_key, so it
     # is bound inside this OPTIONAL and the sub-resources are minted inline (each
@@ -1094,20 +959,6 @@ WHERE {
     BIND(IF(BOUND(?summary), fx:entity(ab:, "work/", ?canonical_key, "/summary"), ?sentinel) AS ?bookSummary)
     BIND(IF(BOUND(?original_language_code), IRI(CONCAT("http://id.loc.gov/vocabulary/languages/", ?original_language_code)), ?sentinel) AS ?originalLanguage)
     BIND(IF(BOUND(?original_language_code), fx:entity(ab:, "work/", ?canonical_key, "/original-language"), ?sentinel) AS ?originalLanguageNote)
-    # A name/title row (#32) binds a creator too: that agent made the related
-    # work, so it is credited there. (A contained work's creator, ind2 2, also
-    # has a creator-branch row of the same field, which credits the book.)
-    # A 740, 246 or 856 row never has a creator: its ?field_position is "-",
-    # which no agents.csv row has.
-    BIND(IF(BOUND(?creator_key) && !BOUND(?name_title), fx:entity(ab:, "work/", ?canonical_key, "/contribution/", ?creator_key), ?sentinel) AS ?contribution)
-    # An organization (x10) or meeting (x11) field types its agent (#145);
-    # ?ctag is the agents.csv row's tag, so it is bound whenever ?creator is.
-    # There is no bf:Person from x00: catalogues enter a press in a 700 now and
-    # then (Flying Fish Press, Janus Press), so a person's field doesn't make
-    # its agent a person, while an organization's field is reliable. A
-    # Zotero-fallback creator stays a bare bf:Agent.
-    BIND(IF(BOUND(?creator) && STRENDS(?ctag, "10"), bf:Organization,
-         IF(BOUND(?creator) && STRENDS(?ctag, "11"), bf:Meeting, ?sentinel)) AS ?agentClass)
     # Related works (740, 730 and 7xx name/title, #32) are deliberately scoped per
     # book and left unreconciled for now: the same title on two books is two
     # bf:Work nodes, and one matching a book already in the collection is not
@@ -1217,40 +1068,6 @@ WHERE {
     }
   }
   BIND(IF(BOUND(?language_code), ?sentinel, COALESCE(?zoteroLanguageIri, ?zotero_language)) AS ?zoteroLanguage)
-
-  # Zotero-creator fallback (#170). A book with no MARC creator field -- most
-  # often no MARC record at all -- is credited from its Zotero creators, which
-  # sources/creators/build.py has already joined to the corpus-wide agents by
-  # normalized name (unambiguous matches only; tag "zotero" in agents.csv). The
-  # agent URI and label are the very ones the MARC path emits, so e.g. a
-  # Drucker book with no MARC lands on the same agent as the catalogued ones.
-  # Principal Zotero roles (artist/author/creator) become a
-  # bflc:PrimaryContribution, the equivalent of a 1xx, so cards credit them.
-  OPTIONAL {
-    SELECT ?canonical_key ?zoteroContribution ?zoteroContributionType ?zoteroCreator
-           ?z_key ?zotero_creator_label ?zotero_creator_wikidata ?zoteroRole ?zotero_role_term
-    WHERE {
-      SERVICE <x-sparql-anything:location=sources/creators/agents.csv,csv.headers=true> {
-        ?zRow xyz:source       "book" ;
-              xyz:tag          "zotero" ;
-              xyz:canonicalKey ?canonical_key ;
-              xyz:agentKey     ?z_key ;
-              xyz:agentUri     ?z_uri ;
-              xyz:label        ?zotero_creator_label .
-        OPTIONAL { ?zRow xyz:primary  ?z_primary }
-        OPTIONAL { ?zRow xyz:roleUri  ?z_role_uri }
-        OPTIONAL { ?zRow xyz:roleTerm ?z_role_term }
-        OPTIONAL { ?zRow xyz:wikidata ?z_wd_id }
-      }
-      BIND(IF(COALESCE(?z_wd_id, "") != "", IRI(CONCAT(STR(wd:), ?z_wd_id)), ?sentinel) AS ?zotero_creator_wikidata)
-      BIND(IF(COALESCE(?z_role_term, "") != "", ?z_role_term, ?sentinel) AS ?zotero_role_term)
-      BIND(IRI(?z_uri) AS ?zoteroCreator)
-      # Empty cells arrive as "" (no csv.null-string here), so test the value.
-      BIND(IF(COALESCE(?z_primary, "") = "y", bflc:PrimaryContribution, bf:Contribution) AS ?zoteroContributionType)
-      BIND(IF(COALESCE(?z_role_uri, "") != "", IRI(?z_role_uri), ?sentinel) AS ?zoteroRole)
-      BIND(fx:entity(ab:, "work/", ?canonical_key, "/contribution/", ?z_key) AS ?zoteroContribution)
-    }
-  }
 
   # Construction & production methods (#86). Attach ab:constructedUsing by
   # joining each book's genre/technique/material heading occurrences

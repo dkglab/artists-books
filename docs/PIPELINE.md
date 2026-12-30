@@ -27,10 +27,13 @@ flowchart TD
     marc --> refg
     extract --> pubg{{"Build publication statements"}}
     marc --> pubg
+    marc --> credits{{"Credit creators<br/>(rules/)"}}
+    extract --> credits
     extract --> cit{{"③ Build citation links"}}
 
     abg --> abttl["graph/artists-books.ttl<br/>+ SKOS schemes"]
     refg --> refttl["graph/reference-works.ttl"]
+    credits --> crttl["graph/contributions.ttl<br/>graph/agents.ttl"]
     pubg --> pubttl["graph/publications.ttl"]
     pubttl --> pubag{{"Resolve publishers<br/>(publishers/build.py)"}}
     pubag --> publttl["graph/publishers.ttl"]
@@ -38,6 +41,7 @@ flowchart TD
 
     abttl --> web{{"④ Generate website"}}
     refttl --> web
+    crttl --> web
     pubttl --> web
     publttl --> web
     citttl --> web
@@ -105,7 +109,7 @@ flowchart TD
     %% ---- CONSTRUCT ----
     abcsv --> abrq{{"artists-books.rq<br/>(SPARQL-Anything CONSTRUCT)"}}
     marc --> abrq
-    cragents -->|"bf:agent join (+ Zotero fallback)"| abrq
+    cragents -->|"creators of related works"| abrq
     cocc -->|"ab:constructedUsing join"| abrq
     cdec --> abrq
     socc -->|"ab:hasSubject join"| abrq
@@ -113,6 +117,9 @@ flowchart TD
     assid -->|"ab:sourceImage join"| abrq
     smedia --> abrq
     abrq --> abttl["graph/artists-books.ttl"]
+    cragents --> crrules{{"rules/contributions.ttl, rules/agents.ttl<br/>(both tracks; see Credits)"}}
+    marc --> crrules
+    crrules --> crttl["graph/contributions.ttl<br/>graph/agents.ttl"]
 
     classDef input fill:#e8f0fe,stroke:#4285f4,stroke-width:2px;
     classDef output fill:#e6f4ea,stroke:#34a853,stroke-width:2px;
@@ -121,7 +128,7 @@ flowchart TD
     class zotero,catalogs,jstor,lcid input;
     class abddec,cdec,sdec,crdec curation;
     class abdrev,crrev review;
-    class abttl output;
+    class abttl,crttl output;
 ```
 
 The **construction-methods** and **subject-terms** tracks are parallel
@@ -147,10 +154,38 @@ once, across the whole corpus, instead of per field from whatever `$0`/`$1`
 that catalogue happened to supply. `creators/mine.py` lists every 1xx/7xx field
 of both MARC directories, `reconcile.py` freezes an id.loc.gov lookup per LC id,
 and `build.py` clusters them (shared ids, same dated heading, unambiguous name,
-hand `decisions.csv`) into `creators/agents.csv`, which both construct queries
-join to get one agent URI and one label per person — plus a Zotero-creator
-fallback for books with no MARC. See
+hand `decisions.csv`) into `creators/agents.csv`, which gives one agent URI and
+one label per person — plus a Zotero-creator fallback for books with no MARC. See
 [`sources/creators/README.md`](../sources/creators/README.md).
+
+### Credits
+
+Who is credited on a work, and in what role, is the first concern built by
+**rules** rather than a construct query ([`PLAN.md`](../PLAN.md)), once for books
+and reference works alike. `queries/marc.rq` and `queries/tables.rq` copy both MARC
+directories, `agents.csv` and `relators.csv` to RDF as they are.
+`rules/contributions.ttl` turns each creator field that has a row in `agents.csv`
+into a credit, and `rules/agents.ttl` describes the agents.
+`graph/provenance.trig` says which rule gave each statement, and which field and
+row each credit came from: `make why-credited KEY=225WX3DB` shows them for one
+work. See [`rules/README.md`](../rules/README.md).
+
+```mermaid
+flowchart TD
+    marc["artists-books-marc/ + reference-works-marc/"]
+    tables["creators/agents.csv (see above)<br/>relators.csv"]
+
+    marc -->|"marc.rq"| copy["graph/source/<br/>(plain RDF copies)"]
+    tables -->|"tables.rq"| copy
+    copy --> rules{{"rules/contributions.ttl<br/>rules/agents.ttl<br/>(tools/shacl-rules)"}}
+    rules --> crttl["graph/contributions.ttl<br/>graph/agents.ttl"]
+    rules --> prov["graph/provenance.trig"]
+
+    classDef input fill:#e8f0fe,stroke:#4285f4,stroke-width:2px;
+    classDef output fill:#e6f4ea,stroke:#34a853,stroke-width:2px;
+    class marc,tables input;
+    class crttl,prov output;
+```
 
 The **image** track (issue #9) is a third enrichment, but a harvest rather than a
 curation: `resolve_artstor.py` mines each MARC record for its Artstor link to get
@@ -177,8 +212,7 @@ flowchart TD
     catalogs -->|"marc_harvest.py (YAZ)"| refmarc["reference-works-marc/ *"]
 
     refcsv --> refrq{{"reference-works.rq<br/>(SPARQL-Anything CONSTRUCT)"}}
-    refmarc -->|"creators *"| refrq
-    agents["creators/agents.csv<br/>(see ①)"] -->|"bf:agent join"| refrq
+    refmarc -->|"OCLC number *"| refrq
     refrq --> refttl["graph/reference-works.ttl"]
 
     refcsv --> pubrq{{"publications.rq<br/>(SPARQL-Anything CONSTRUCT)"}}
@@ -237,11 +271,10 @@ flowchart TD
     class publttl output;
 ```
 
-`*` `reference-works-marc/` is read only for the creators (every 1xx/7xx
-field with its roles, as for the books — #40 — their identity looked up in the
-shared `creators/agents.csv`, #170) and the OCLC
-number / WorldCat link (`001`, #51), joined by `999 $a`; the rest of the
-reference graph comes from the CSV.
+`*` `reference-works.rq` reads `reference-works-marc/` only for the OCLC number /
+WorldCat link (`001`, #51), joined by `999 $a`; the rest of the reference graph
+comes from the CSV. The creators (every 1xx/7xx field with its roles, #40) come
+from the same rules as the books' (see *Credits* above).
 
 ## ③ Building the citation links
 
@@ -286,21 +319,23 @@ flowchart TD
     refttl["graph/reference-works.ttl"]
     pubttl["graph/publications.ttl"]
     publttl["graph/publishers.ttl"]
+    crttl["graph/contributions.ttl<br/>graph/agents.ttl"]
     citttl["sources/citations.ttl"]
     cmttl["sources/construction-methods.ttl"]
     smttl["sources/subject-terms.ttl"]
     ivttl["sources/image-view-types.ttl"]
-    abttl & refttl & pubttl & publttl & citttl & cmttl & smttl & ivttl -.-> sortrq
+    abttl & refttl & crttl & pubttl & publttl & citttl & cmttl & smttl & ivttl -.-> sortrq
 
     abttl --> fuseki[["Apache Fuseki<br/>(SPARQL endpoint)"]]
     refttl --> fuseki
+    crttl --> fuseki
     pubttl --> fuseki
     publttl --> fuseki
     citttl -->|"loaded as-is (no query)"| fuseki
     cmttl -->|"loaded as-is (no query)"| fuseki
     smttl -->|"loaded as-is (no query)"| fuseki
     ivttl -->|"loaded as-is (no query)"| fuseki
-    sortrq{{"sort-keys.rq<br/>(arq CONSTRUCT over the eight files)"}} --> sortttl["graph/sort-keys.ttl"]
+    sortrq{{"sort-keys.rq<br/>(arq CONSTRUCT over the ten files)"}} --> sortttl["graph/sort-keys.ttl"]
     sortttl --> fuseki
 
     fuseki --> snowman{{"Snowman<br/>(SELECT queries + Go templates)"}}
@@ -312,9 +347,9 @@ flowchart TD
     class site output;
 ```
 
-Fuseki merges the three constructed graphs, the frozen citations, the three
-SKOS schemes and the sort keys into a single dataset, so the web SELECT queries join across all of
-them without any per-graph plumbing — a book page resolves the reference works
+Fuseki merges the constructed graphs, the frozen citations, the three SKOS
+schemes and the sort keys into a single dataset, so the web SELECT queries join
+across all of them without any per-graph plumbing — a book page resolves the reference works
 that cite it, the construction/subject concepts its headings map to, and the
 label for what its image depicts, all from one endpoint.
 

@@ -4,9 +4,7 @@ PREFIX fxe: <http://sparql.xyz/facade-x/engine/>
 PREFIX ab: <https://dkglab.github.io/ns/artists-books/>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-PREFIX owl: <http://www.w3.org/2002/07/owl#>
 PREFIX bf: <http://id.loc.gov/ontologies/bibframe/>
-PREFIX bflc: <http://id.loc.gov/ontologies/bflc/>
 PREFIX wd: <http://www.wikidata.org/entity/>
 PREFIX marc: <http://www.loc.gov/MARC21/slim#>
 PREFIX foaf: <http://xmlns.com/foaf/0.1/>
@@ -27,11 +25,10 @@ PREFIX foaf: <http://xmlns.com/foaf/0.1/>
 # (book + journalArticle + webpage), so ab:ReferenceWork is a subclass of
 # schema:CreativeWork (docs/vocab.ttl). Most fields come from
 # sources/reference-works.csv (the canonical RW list from the Phase-0 dedup);
-# the harvested MARC (sources/marc/reference-works-marc/) supplies the
-# creators — every 1xx/7xx field, with relator roles, read exactly as
-# artists-books.rq reads them (#40, #46), their identity looked up in the shared
-# sources/creators/agents.csv (#170) — and the OCLC number / WorldCat
-# link (001, #51). Extent/dimensions are not read from the reference MARC.
+# the harvested MARC (sources/marc/reference-works-marc/) supplies the OCLC
+# number / WorldCat link (001, #51). Extent/dimensions are not read from it.
+# The creators (#40, #46) are rules/contributions.ttl, shared with the artists'
+# books.
 #
 # The canonical RW keys are lib-3 keys, and the reference MARC was harvested
 # under those same lib-3 keys, so the 999 $a join below still works directly.
@@ -43,22 +40,6 @@ CONSTRUCT {
     bf:identifiedBy ?refISBN ;
     bf:identifiedBy ?refOCLCNum ;
     foaf:isPrimaryTopicOf ?worldcat_url ;
-    bf:contribution ?contribution ;
-    .
-
-  ?contribution a ?contributionType ;
-    bf:agent ?creator ;
-    bf:role ?roleConcept ;
-    .
-
-  ?roleConcept a bf:Role ;
-    rdfs:label ?role_term ;
-    .
-
-  ?creator a bf:Agent, ?agentClass ;
-    rdfs:label ?creator_label ;
-    ab:agentKey ?creator_key ;
-    owl:sameAs ?creator_wikidata ;
     .
 
   ?refISBN a bf:Identifier ;
@@ -98,34 +79,20 @@ WHERE {
     BIND(IF(BOUND(?ISBN), ?isbnNode, ?sentinel) AS ?refISBN)
   }
 
-  # Creators and the OCLC number from the harvested reference MARC. The MARC is
-  # a per-record directory (#81): sources/marc/reference-works-marc/ holds one
+  # The OCLC number from the harvested reference MARC. The MARC is a per-record
+  # directory (#81): sources/marc/reference-works-marc/ holds one
   # <itemKey>.xml document per record, read with SPARQL-Anything's nested
   # Folder -> XML triplifiers. The outer folder read lists the files
   # (fxe:archive.matches) and the inner SERVICE triplifies just that one record
   # (fxe:location ?file), joining to the CSV row on the record's
   # own 999 $a — the key is read from the record data, not the filename.
   # Per-record traversal uses fx:anySlot (docs/QUERY-PERFORMANCE.md).
-  #
-  # The creator extraction is the one artists-books.rq uses, minus the fields
-  # the reference works don't carry: 100/110/111 become bflc:PrimaryContribution
-  # and 700/710/711 bf:Contribution (#40, #46). Many reference works are edited
-  # volumes or exhibition catalogues with no 1xx main entry, whose only creators
-  # are on 700/710 — reading just the 100, as this query used to, left them
-  # creatorless.
-  #
-  # One group per (record, creator field, role): SAMPLE collapses the per-field
-  # subfield matches, so each creator field yields exactly one $a name, while a
-  # field with several $e roles keeps every one of them.
   OPTIONAL {
     {
-      SELECT ?canonical_key ?df ?ctag ?role_term ?contributionType
+      SELECT ?canonical_key
              (SAMPLE(?control_number_raw) AS ?control_number)
              (SAMPLE(?control_source_raw) AS ?control_source)
              (SAMPLE(?oclc035_x) AS ?oclc035)
-             # "-" for a record with no creator field: left unbound, it would
-             # match every agents.csv row of the work (see artists-books.rq).
-             (COALESCE(SAMPLE(?position_x), "-") AS ?field_position)
       WHERE {
         SERVICE <x-sparql-anything:location=sources/marc/reference-works-marc/> {
           fxe:properties fxe:archive.matches ".*\\.xml" .
@@ -146,8 +113,8 @@ WHERE {
             ?sf999a xyz:code "a" ; rdf:_1 ?canonical_key .
 
             # OCLC number from the 001 control field (#51). OPTIONAL so a record
-            # with no 001 still yields its creators. 001 is a marc:controlfield,
-            # so its value is on rdf:_1, not a subfield.
+            # with no 001 can still give its 035. 001 is a marc:controlfield, so
+            # its value is on rdf:_1, not a subfield.
             OPTIONAL {
               ?record fx:anySlot ?cf001 .
               ?cf001 a marc:controlfield ; xyz:tag "001" ; rdf:_1 ?control_number_raw .
@@ -186,58 +153,13 @@ WHERE {
                             REPLACE(?oclc035_raw, "^\\s*\\(OCoLC\\)\\D*(\\d+)[\\s\\S]*$", "$1")) AS ?oclc035_k)
               }
             }
-            BIND(REPLACE(?oclc035_key, "^\\S+ \\S+ ", "") AS ?oclc035_x)
-
-            # Creator fields are OPTIONAL: a record with no 1xx/7xx still yields
-            # a row carrying canonical_key + the 001 number.
-            OPTIONAL {
-              # The tag test is wrapped in its own group so it prunes here,
-              # before the subfield OPTIONALs below, rather than as a group
-              # filter evaluated after them (docs/QUERY-PERFORMANCE.md).
-              {
-                ?record fx:anySlot ?df .
-                ?df a marc:datafield ; xyz:tag ?ctag .
-                FILTER(?ctag IN ("100", "110", "111", "700", "710", "711"))
-                # The field's slot under the record: its position, which
-                # finds it in agents.csv (#184; see ?position_x below).
-                ?record ?cslot ?df .
-                # A $t makes it a name/title entry for a related work, whose
-                # $a is that work's creator, not this one's (#32) -- unless
-                # ind2 is 2, an analytical entry for a work this one contains.
-                FILTER NOT EXISTS {
-                  ?df fx:anySlot ?sft . ?sft xyz:code "t" .
-                  FILTER NOT EXISTS { ?df xyz:ind2 "2" }
-                }
-                # A $5 makes it one institution's note on its own copy, not a
-                # credit for the work (#145), as in artists-books.rq.
-                FILTER NOT EXISTS { ?df fx:anySlot ?sf5 . ?sf5 xyz:code "5" . }
-              }
-
-              BIND(
-                IF(?ctag IN ("100", "110", "111"),
-                   bflc:PrimaryContribution,
-                   bf:Contribution
-                ) AS ?contributionType
-              )
-
-              # A creator field without a $a names nobody; mine.py skips it
-              # too. Who it names comes from agents.csv, found by position.
-              FILTER EXISTS { ?df fx:anySlot ?sfa . ?sfa xyz:code "a" . }
-
-              # $e — relator term (role), lower-cased to match the lookup table.
-              OPTIONAL {
-                ?df fx:anySlot ?sfe .
-                ?sfe xyz:code "e" ; rdf:_1 ?role_raw .
-                BIND(LCASE(REPLACE(?role_raw, "^\\s+|[\\s.,;:/]+$", "")) AS ?role_term)
-              }
-            }
           }  # end inner per-record SERVICE
         }  # end folder-listing SERVICE
-        # The creator field's position from its rdf:_N slot, as in
-        # artists-books.rq (#184). Bound outside the SERVICEs.
-        BIND(STRAFTER(STR(?cslot), "#_") AS ?position_x)
+        # Outside the SERVICEs: a BIND that ends the inner one makes SPARQL
+        # Anything lose ?file (docs/QUERY-PERFORMANCE.md).
+        BIND(REPLACE(?oclc035_key, "^\\S+ \\S+ ", "") AS ?oclc035_x)
       }
-      GROUP BY ?canonical_key ?df ?ctag ?role_term ?contributionType
+      GROUP BY ?canonical_key
     }
 
     # WorldCat link + OCLC identifier (#51, #222). The 001 is an OCLC number
@@ -267,63 +189,5 @@ WHERE {
     )
     BIND(IF(BOUND(?oclc_number), IRI(CONCAT("https://www.worldcat.org/oclc/", ?oclc_number)), ?sentinel) AS ?worldcat_url)
     BIND(IF(BOUND(?oclc_number), fx:entity(ab:, "work/", ?canonical_key, "/oclc"), ?sentinel) AS ?refOCLCNum)
-
-    # Creator identity (#170), looked up in the same corpus-wide table
-    # artists-books.rq reads (sources/creators/agents.csv, rows with source
-    # "reference"), so a person who both made a book in the collection and
-    # wrote about artists' books is one node with one label across the two
-    # graphs. Joined on shared variables -- the record, tag and field position
-    # (#184) -- inside a sub-SELECT so the CSV is read once and hash-joined.
-    # All unbound for a row with no creator field.
-    OPTIONAL {
-      SELECT ?canonical_key ?ctag ?field_position ?creator ?creator_key ?creator_label
-             ?creator_wikidata WHERE {
-        SERVICE <x-sparql-anything:location=sources/creators/agents.csv,csv.headers=true> {
-          ?agentRow xyz:source       "reference" ;
-                    xyz:canonicalKey ?canonical_key ;
-                    xyz:tag          ?ctag ;
-                    xyz:position     ?field_position ;
-                    xyz:agentKey     ?creator_key ;
-                    xyz:agentUri     ?agent_uri ;
-                    xyz:label        ?creator_label .
-          OPTIONAL { ?agentRow xyz:wikidata ?wd_id }
-        }
-        BIND(IRI(?agent_uri) AS ?creator)
-        # The agent's Wikidata item (#187), found by build.py from its LC id,
-        # VIAF, ISNI or GND id in the frozen sources/creators/wikidata.csv. The agent
-        # URI is the person (a VIAF or ISNI real-world-object URI, or our own
-        # ab:creator/), and so is a Wikidata entity, hence owl:sameAs. Empty
-        # cells arrive as "", so test the value.
-        BIND(IF(COALESCE(?wd_id, "") != "", IRI(CONCAT(STR(wd:), ?wd_id)), ?sentinel) AS ?creator_wikidata)
-      }
-    }
-    BIND(IF(BOUND(?creator_key), fx:entity(ab:, "work/", ?canonical_key, "/contribution/", ?creator_key), ?sentinel) AS ?contribution)
-    # An organization (x10) or meeting (x11) field types its agent (#145);
-    # ?ctag is the agents.csv row's tag, so it is bound whenever ?creator is.
-    # There is no bf:Person from x00: catalogues enter a press in a 700 now and
-    # then (Flying Fish Press, Janus Press), so a person's field doesn't make
-    # its agent a person, while an organization's field is reliable. A
-    # Zotero-fallback creator stays a bare bf:Agent.
-    BIND(IF(BOUND(?creator) && STRENDS(?ctag, "10"), bf:Organization,
-         IF(BOUND(?creator) && STRENDS(?ctag, "11"), bf:Meeting, ?sentinel)) AS ?agentClass)
-
-    # Map the relator term to its LC relator URI, falling back to a minted
-    # ab:role/ URI. The table is sources/relators.csv (#183), shared with
-    # artists-books.rq and sources/creators/build.py. Joined via FILTER on a
-    # separate key variable so an unbound ?role_term doesn't match every row.
-    OPTIONAL {
-      {
-        SELECT ?relator_term ?relator WHERE {
-          SERVICE <x-sparql-anything:location=sources/relators.csv,csv.headers=true> {
-            ?relatorRow xyz:term ?relator_term ; xyz:code ?relator_code .
-          }
-          BIND(IRI(CONCAT("http://id.loc.gov/vocabulary/relators/", ?relator_code)) AS ?relator)
-        }
-      }
-      FILTER(?relator_term = ?role_term)
-    }
-
-    BIND(REPLACE(REPLACE(?role_term, "[^a-z0-9]+", "-"), "(^-)|(-$)", "") AS ?role_slug)
-    BIND(COALESCE(?relator, fx:entity(ab:, "role/", ?role_slug)) AS ?roleConcept)
   }
 }

@@ -1,0 +1,112 @@
+@base <https://dkglab.github.io/ns/artists-books/> .
+@prefix ab: <https://dkglab.github.io/ns/artists-books/> .
+@prefix bf: <http://id.loc.gov/ontologies/bibframe/> .
+@prefix bflc: <http://id.loc.gov/ontologies/bflc/> .
+@prefix m: <https://dkglab.github.io/ns/artists-books/marc#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rule: <https://dkglab.github.io/ns/artists-books/rule/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix t: <https://dkglab.github.io/ns/artists-books/table#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix xyz: <http://sparql.xyz/facade-x/data/> .
+
+<http://viaf.org/viaf/13812524>
+  a bf:Agent
+    {| sh:sourceRule rule:agent |} ;
+  rdfs:label "Ellis, Elsi Vassdal"
+    {| sh:sourceRule rule:agent |} ;
+  owl:sameAs wd:Q106308184
+    {| sh:sourceRule rule:agent-wikidata |} ;
+  ab:agentKey "n86857992"
+    {| sh:sourceRule rule:agent |} .
+
+<http://viaf.org/viaf/14439188>
+  a bf:Agent
+    {| sh:sourceRule rule:agent |} ;
+  rdfs:label "Timm, Jill"
+    {| sh:sourceRule rule:agent |} ;
+  ab:agentKey "no2002057895"
+    {| sh:sourceRule rule:agent |} .
+
+<http://viaf.org/viaf/39578928>
+  a bf:Agent
+    {| sh:sourceRule rule:agent |} ;
+  rdfs:label "Glover, Crispin"
+    {| sh:sourceRule rule:agent |} ;
+  owl:sameAs wd:Q310060
+    {| sh:sourceRule rule:agent-wikidata |} ;
+  ab:agentKey "n88034827"
+    {| sh:sourceRule rule:agent |} .
+
+<http://viaf.org/viaf/129341539>
+  a bf:Agent
+    {| sh:sourceRule rule:agent |} ;
+  a bf:Organization
+    {| prov:wasDerivedFrom <table/agents/3> |}
+    {| sh:sourceRule rule:agent-class |} ;
+  rdfs:label "Mystical Places Press"
+    {| sh:sourceRule rule:agent |} ;
+  owl:sameAs wd:Q130474362
+    {| sh:sourceRule rule:agent-wikidata |} ;
+  ab:agentKey "no2002054090"
+    {| sh:sourceRule rule:agent |} .
+
+<http://viaf.org/viaf/138626146>
+  a bf:Agent
+    {| sh:sourceRule rule:agent |} ;
+  a bf:Organization
+    {| prov:wasDerivedFrom <table/agents/11944> |}
+    {| sh:sourceRule rule:agent-class |} ;
+  rdfs:label "Wexford Arts Centre"
+    {| sh:sourceRule rule:agent |} ;
+  owl:sameAs wd:Q55051753
+    {| sh:sourceRule rule:agent-wikidata |} ;
+  ab:agentKey "nb2005016679"
+    {| sh:sourceRule rule:agent |} .
+
+<http://viaf.org/viaf/153892316>
+  a bf:Agent
+    {| sh:sourceRule rule:agent |} ;
+  a bf:Organization
+    {| prov:wasDerivedFrom <table/agents/1346> |}
+    {| sh:sourceRule rule:agent-class |} ;
+  rdfs:label "Flying Fish Press"
+    {| sh:sourceRule rule:agent |} ;
+  owl:sameAs wd:Q116199609
+    {| sh:sourceRule rule:agent-wikidata |} ;
+  ab:agentKey "no99026054"
+    {| sh:sourceRule rule:agent |} .
+
+<creator/melbourne-festival-2001>
+  a bf:Agent
+    {| sh:sourceRule rule:agent |} ;
+  a bf:Meeting
+    {| prov:wasDerivedFrom <table/agents/8168> |}
+    {| sh:sourceRule rule:agent-class |} ;
+  rdfs:label "Melbourne Festival, (2001)"
+    {| sh:sourceRule rule:agent |} ;
+  ab:agentKey "melbourne-festival-2001"
+    {| sh:sourceRule rule:agent |} .
+
+<creator/molinaro-ursule>
+  a bf:Agent
+    {| sh:sourceRule rule:agent |} ;
+  rdfs:label "Molinaro, Ursule"
+    {| sh:sourceRule rule:agent |} ;
+  ab:agentKey "molinaro-ursule"
+    {| sh:sourceRule rule:agent |} .
+
+<creator/no2023039807>
+  a bf:Agent
+    {| sh:sourceRule rule:agent |} ;
+  a bf:Organization
+    {| prov:wasDerivedFrom <table/agents/11945> |}
+    {| sh:sourceRule rule:agent-class |} ;
+  rdfs:label "Sun Moon & Stars Press"
+    {| sh:sourceRule rule:agent |} ;
+  ab:agentKey "no2023039807"
+    {| sh:sourceRule rule:agent |} .

@@ -1,20 +1,20 @@
 #!/usr/bin/env python3
 """Mine every creator field from both MARC directories (issue #170, step 1).
 
-Walks the 1xx/7xx name fields (100/110/111/700/710/711 -- exactly the tags the
-construct queries read, less the copy-specific ones with a $5) of every record
-in sources/marc/artists-books-marc/ and sources/marc/reference-works-marc/, and
-writes one row per field occurrence to
+Walks the 1xx/7xx name fields (100/110/111/700/710/711, less the copy-specific
+ones with a $5) of every record in sources/marc/artists-books-marc/ and
+sources/marc/reference-works-marc/, and writes one row per field occurrence to
 sources/creators/occurrences.csv with the identifiers it carries:
 
-  source        book | reference -- which MARC directory / construct query
+  source        book | reference -- which MARC directory
   canonicalKey  the record's 999 $a
   tag           the MARC tag
   position      the field's position among the record's child elements,
                 counting from 1 with the leader and control fields included
                 (#184). It is exactly the rdf:_N slot SPARQL-Anything gives the
-                field under the record, so the construct queries look the field
-                up in agents.csv on (canonicalKey, tag, position)
+                field under the record, and so the end of the IRI that
+                queries/marc.rq gives it, by which rules/contributions.ttl
+                finds the field of each row of agents.csv
   name          $a with leading whitespace and trailing cataloguing
                 punctuation stripped
   heading       $a $b $c $q $d joined, trailing punctuation tidied: the field's
@@ -33,9 +33,9 @@ sources/creators/occurrences.csv with the identifiers it carries:
                 (an analytical entry -- the record contains the work, so its
                 creator made part of this record too), else "related" (based
                 on, adapted from, inspired by ...: the creator made only the
-                related work). The construct queries credit a "related" field
-                to the related work alone, and build.py's Zotero fallback does
-                not count it as a MARC creator field. Empty for a plain name.
+                related work). A "related" field is credited to the related
+                work alone, and build.py's Zotero fallback does not count it
+                as a MARC creator field. Empty for a plain name.
 
 It also writes sources/creators/zotero-creators.csv: the structured Zotero
 creators of every canonical artists' book, for the no-MARC fallback.
@@ -59,8 +59,8 @@ DIRS = [("book", "sources/marc/artists-books-marc"),
 
 def clean_name(raw):
     """$a with leading whitespace and trailing cataloguing punctuation stripped.
-    Only a label for the field now: the construct queries find a field in
-    agents.csv by its position (#184), not by this string."""
+    Only a label for the field: rules/contributions.ttl finds the field of a row
+    of agents.csv by its position (#184), not by this string."""
     return re.sub(r"^\s+|[\s.,;:/]+$", "", raw)
 
 
@@ -117,8 +117,8 @@ def mine_rows():
                     # signer, inscriber, former owner or donor, or the
                     # library's named collection ("Press Collection (Library
                     # of Congress)"). Those say nothing about who made the
-                    # work, so they are not creator fields (#145). The
-                    # construct queries skip them too.
+                    # work, so they are not creator fields (#145). With no
+                    # row in agents.csv, they give no credit.
                     if any(c == "5" for c, _ in sfs):
                         continue
                     personal = tag.endswith("00")

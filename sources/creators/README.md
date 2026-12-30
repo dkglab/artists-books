@@ -1,6 +1,7 @@
 # Creator authority (issue #170)
 
-One `bf:Agent` per real person or body, shared by both construct queries.
+One `bf:Agent` per real person or body, shared by the books and the reference
+works. `rules/contributions.ttl` and `rules/agents.ttl` turn the result into RDF.
 
 ## Why
 
@@ -27,7 +28,7 @@ Regenerate with `make -C sources <target>` (GNU Make ≥ 4.3).
 | `wikidata.csv` | `wikidata.py` | **Frozen** Wikidata Query Service lookup (#187): every LC id (`wdt:P244`), VIAF (`P214`), ISNI (`P213`) and GND id (`P227`) above, as `property,id,qid`. Keyed by id, not by agent, so it holds when the clustering changes. External; committed. |
 | `decisions.csv` | a person | Hand overrides (below). Not generated. |
 | `authority.csv` | `build.py` | One row per resolved agent: key, URI, label, ids, work/occurrence counts, every heading seen. For reading and review. |
-| `agents.csv` | `build.py` | **The join table both construct queries read**: `(source, canonicalKey, tag, position) → agentKey, agentUri, label` (with `name` for reading), plus `tag = zotero` rows for the fallback. |
+| `agents.csv` | `build.py` | **The join table that the rules read** (and `artists-books.rq`, for the creators of related works): `(source, canonicalKey, tag, position) → agentKey, agentUri, label` (with `name` for reading), plus `tag = zotero` rows for the fallback. |
 | `review.csv` | `build.py` | What the rules declined to decide. |
 | `wikidata-candidates.csv` | `wikidata_crosscheck.py` | QIDs from the #2 reconciliation that the id lookup misses or contradicts, for review (see *Wikidata*). |
 
@@ -105,8 +106,8 @@ between an LC agent and a local name variant: settle it with a `merge`).
 Both name each agent by its `agentKey`, since two agents can share an LC id. GND
 makes this a merge-candidate list, since a GND id anchors no name join (rule 3)
 but Wikidata may hold it on the same item as an LC id: `Lisickij, Lazarʹ
-Markovič` / `Lissitzky, El`, `General Idea` / `General Idea (Firm)`. The
-construct queries emit the QID as `owl:sameAs` on the agent node, since both
+Markovič` / `Lissitzky, El`, `General Idea` / `General Idea (Firm)`.
+`rules/agents.ttl` gives the QID as `owl:sameAs` on the agent node, since both
 name the person. An agent with none of these ids gets a QID only by decision.
 
 `wikidata_crosscheck.py` compares the result with the QIDs reconciled for the
@@ -290,13 +291,15 @@ field. These hand rows carry no
 
 ## Join mechanics
 
-The queries join `agents.csv` on `?canonical_key ?ctag ?field_position` inside
-a sub-SELECT (one CSV read, hash join — see `docs/QUERY-PERFORMANCE.md`).
-`position` is the field's place among its record's child elements, counted
-from 1 with the leader and control fields included and whitespace ignored:
-`mine.py` counts it with `enumerate(record, 1)`, and the queries read it from
-the field's `rdf:_N` slot under the record (`?record ?cslot ?df`, the number
-taken from the slot IRI outside the SERVICE). The two were checked equal on
+`rules/contributions.ttl` finds the MARC field of a row of `agents.csv` by its
+`position`: the field's IRI in the copy of the MARC is
+`marc/<source>/<canonicalKey>/<position>`. (`queries/artists-books.rq`, which
+still builds the related works, joins on `?canonical_key ?ctag ?field_position`
+inside a sub-SELECT.) `position` is the field's place among its record's child
+elements, counted from 1 with the leader and control fields included and
+whitespace ignored: `mine.py` counts it with `enumerate(record, 1)`, and the
+queries that read the MARC, `queries/marc.rq` among them, take it from the
+field's `rdf:_N` slot under the record. The two were checked equal on
 every creator field of both directories (#184). Joining on position rather
 than on the cleaned `$a` means no name cleanup has to be copied between
 Python and SPARQL, and two same-tag fields that share `$a` but differ in
@@ -309,7 +312,7 @@ position can land on another field with the same tag and credit the wrong
 agent, with no error. Two things guard against it. In `sources/Makefile`,
 `occurrences.csv` depends on every record file, so `make -C sources
 creators/agents.csv` reruns the mine after a re-harvest. And the top-level
-build runs `check_positions.py` before either graph is built: it re-mines
+build runs `check_positions.py` before it runs the rules: it re-mines
 the records (~2 s) and fails if the `(source, canonicalKey, tag, position,
 name)` rows in `agents.csv` differ from what the records give now.
 

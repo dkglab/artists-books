@@ -12,10 +12,12 @@ Reads
   sources/creators/decisions.csv       hand overrides (optional)
 and writes
   sources/creators/authority.csv       one row per resolved agent
-  sources/creators/agents.csv          the join table both construct queries
-                                       read: (source, canonicalKey, tag,
-                                       position) -> agent URI, key, preferred
-                                       label (#184) and Wikidata QID (#187)
+  sources/creators/agents.csv          the join table that
+                                       rules/contributions.ttl and
+                                       rules/agents.ttl read: (source,
+                                       canonicalKey, tag, position) -> agent
+                                       URI, key, preferred label (#184) and
+                                       Wikidata QID (#187)
   sources/creators/review.csv          what the rules declined to decide
 
 Clustering (union-find over field occurrences):
@@ -112,7 +114,7 @@ ROLE_TAIL = re.compile(
     rf"(?:(?:,\s*|\s+(?i:and)\s+|\s*[&/]\s*|\s+)(?i:{_ROLE}))*\s*[.,]?\s*$")
 
 # Zotero creator type -> relator term. The term's LC relator code comes from
-# sources/relators.csv (#183), the one table the construct queries also map
+# sources/relators.csv (#183), the one table rules/contributions.ttl also maps
 # MARC $e roles with, so a role reads the same whichever source credited it.
 ZOTERO_ROLES = {
     "artist": "artist", "author": "author", "bookAuthor": "author",

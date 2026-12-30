@@ -1,0 +1,47 @@
+PREFIX ab: <https://dkglab.github.io/ns/artists-books/>
+PREFIX bf: <http://id.loc.gov/ontologies/bibframe/>
+PREFIX m: <https://dkglab.github.io/ns/artists-books/marc#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+PREFIX t: <https://dkglab.github.io/ns/artists-books/table#>
+PREFIX xyz: <http://sparql.xyz/facade-x/data/>
+
+# Why is this person credited on this work? One row for each field or Zotero
+# creator that credits them, with the rule that read it.
+#
+#   make why-credited KEY=225WX3DB
+#
+# runs this with KEY in place of the key below, over the built graphs, the
+# provenance, the rules, and the copies of the work's MARC and of the tables.
+# ?agentsRow is the row of agents.csv, not counting the header, that says who the
+# field names.
+SELECT ?name ?rule ?says ?file ?agentsRow WHERE {
+  VALUES ?key { "225WX3DB" }
+  BIND(IRI(CONCAT(STR(ab:), "work/", ?key)) AS ?work)
+  ?work bf:contribution ?contribution .
+  ?contribution bf:agent/rdfs:label ?name .
+  GRAPH <https://dkglab.github.io/ns/artists-books/graph/provenance> {
+    ?derivation rdf:reifies <<( ?work bf:contribution ?contribution )>> ; sh:sourceRule ?ruleIri .
+    ?note rdf:reifies <<( ?work bf:contribution ?contribution )>> ; prov:wasDerivedFrom ?rowIri .
+  }
+  ?ruleIri rdfs:label ?rule .
+  ?rowIri a t:Agent ; t:position ?agentsRow ; xyz:tag ?tag ; xyz:name ?rowName .
+  OPTIONAL {
+    GRAPH <https://dkglab.github.io/ns/artists-books/graph/provenance> { ?note prov:wasDerivedFrom ?field }
+    ?record m:field ?field ; prov:wasDerivedFrom ?fileIri .
+    ?field m:position ?position .
+    {
+      SELECT ?field (GROUP_CONCAT(?subfield; separator=" ") AS ?text) WHERE {
+        SELECT ?field ?subfield WHERE {
+          ?field m:subfield [ m:code ?code ; m:position ?n ; m:value ?value ] .
+          BIND(CONCAT("$", ?code, " ", ?value) AS ?subfield)
+        } ORDER BY ?field ?n
+      } GROUP BY ?field
+    }
+  }
+  BIND(IF(BOUND(?text), CONCAT(?tag, " ", ?text), CONCAT("Zotero creator ", ?rowName)) AS ?says)
+  BIND(STRAFTER(STR(?fileIri), "/file/") AS ?file)
+}
+ORDER BY ?position ?name

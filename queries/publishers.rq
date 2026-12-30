@@ -21,11 +21,11 @@ PREFIX owl: <http://www.w3.org/2002/07/owl#>
 # An agent is one of three kinds, by its URI:
 #   - a creator agent from sources/creators/agents.csv (a press credited in
 #     a 710 as well, or a book's own artist as its publisher), with the very
-#     label and key that artists-books.rq gives it, so the triples merge;
+#     label and key that rules/agents.ttl gives it, so the triples merge;
 #   - a Wikidata entity, for a publisher reconciled there;
 #   - an ab:publisher/<slug>, minted for the rest.
-# A creator agent with a Wikidata QID carries it as owl:sameAs, as the
-# creator queries emit it; a Wikidata entity needs none.
+# A creator agent with a Wikidata QID carries it as owl:sameAs, as
+# rules/agents.ttl gives it; a Wikidata entity needs none.
 #
 # The graph doesn't say which of a literal's names is which agent, so a
 # publication whose every name resolved to one agent of its own (the table's
