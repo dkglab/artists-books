@@ -51,17 +51,9 @@ SELECT
   # is an empty field rather than a missing one:
   #   itemKey <TAB> title <TAB> citation pages <TAB> image pages <TAB> creators
   # The creators field nests its own list (see ?citedCreators below).
-  (GROUP_CONCAT(
-    DISTINCT CONCAT(
-      ?citedBookKey, "\t",
-      ?citedTitle, "\t",
-      COALESCE(?pageNumbers, ""), "\t",
-      COALESCE(?imagePageNumbers, ""), "\t",
-      COALESCE(?citedCreators, "")
-    );
-    separator="\n"
-  ) AS ?citedBooks)
-  (COUNT(DISTINCT ?citedBook) AS ?citationCount)
+  # In the order of the reference's own pages (#210); built in a subquery below.
+  (SAMPLE(?citedBooksAgg) AS ?citedBooks)
+  (SAMPLE(?citedBookCount) AS ?citationCount)
 WHERE {
   ?reference
     a ab:ReferenceWork ;
@@ -283,99 +275,134 @@ WHERE {
   # Required: the artists' books this reference cites (#42). The cited book must
   # exist in the artists-books graph (carry an ab:itemKey); fall back to that
   # key for display when it has no label.
-  ?citation ab:citedBy ?reference ;
-            ab:cites   ?citedBook .
-  ?citedBook ab:itemKey ?citedBookKey .
-  OPTIONAL { ?citedBook rdfs:label ?citedBookLabel . }
-
-  # The pages this citation appears on (#44) and the pages carrying an image of
-  # the book (#43). Each list is aggregated per-citation in its own subquery,
-  # for two reasons:
   #
-  #  1. It avoids a citation-pages x image-pages cross product. A citation with
-  #     2 page numbers and 1 image page would otherwise yield 2 solutions and
-  #     so 2 near-duplicate tokens in ?citedBooks.
-  #  2. GROUP_CONCAT has no ordering guarantee, so the pages come out in hash
-  #     order ("82, 89, 12, 90, 91"). Only a scope *below* the grouping can be
-  #     ordered — ORDER BY in the aggregating subquery would apply after
-  #     GROUP BY — hence the innermost ordered SELECT. Jena carries that input
-  #     order into GROUP_CONCAT; that is implementation-defined rather than
-  #     promised by SPARQL, but Snowman exposes no template sort function, so
-  #     this is the only place to do it.
-  #
-  # Pages sort on their leading integer, which keeps ranges ("97-99") in place;
-  # every page value in the citation graph starts with a digit.
-  #
-  # NB: ab:imagesOnPageNumber is an rdfs:subPropertyOf ab:onPageNumber, so under
-  # a reasoner every image page would also match ?page and appear in *both*
-  # lists. Fuseki loads these graphs without inference and no page is asserted
-  # under both predicates, so the two lists are disjoint as emitted; enabling
-  # inference would require filtering the plain list against the image one.
-  OPTIONAL {
-    {
-      SELECT ?citation (GROUP_CONCAT(?page; separator=", ") AS ?pageNumbers)
-      WHERE {
-        {
-          SELECT DISTINCT ?citation ?page
-          WHERE { ?citation ab:onPageNumber ?page . }
-          ORDER BY xsd:integer(REPLACE(STR(?page), "[^0-9].*$", ""))
-        }
-      }
-      GROUP BY ?citation
-    }
-  }
+  # The list follows the reference work itself (#210): by the first page each
+  # book appears on, then by title, with the books that have no page last. As
+  # with the page lists, the order comes from a sub-SELECT below the grouping.
+  {
+    SELECT ?reference
+           (GROUP_CONCAT(?citedBookToken; separator="\n") AS ?citedBooksAgg)
+           (COUNT(DISTINCT ?citedBook) AS ?citedBookCount)
+    WHERE {
+      {
+        SELECT ?reference ?citedBook ?citedBookToken
+        WHERE {
+          ?citation ab:citedBy ?reference ;
+                    ab:cites   ?citedBook .
+          ?citedBook ab:itemKey ?citedBookKey ;
+                     ab:sortKey ?citedSortKey .
+          OPTIONAL { ?citedBook rdfs:label ?citedBookLabel . }
 
-  OPTIONAL {
-    {
-      SELECT ?citation (GROUP_CONCAT(?imagePage; separator=", ") AS ?imagePageNumbers)
-      WHERE {
-        {
-          SELECT DISTINCT ?citation ?imagePage
-          WHERE { ?citation ab:imagesOnPageNumber ?imagePage . }
-          ORDER BY xsd:integer(REPLACE(STR(?imagePage), "[^0-9].*$", ""))
-        }
-      }
-      GROUP BY ?citation
-    }
-  }
-
-  # Each cited book's creators (#50), the credit that identifies the book in
-  # the list: its primary contributors (MARC 1xx, or its Zotero creators), else,
-  # for a book with no 1xx, its 7xx contributors — the same fallback the
-  # reference index uses for edited volumes. Each creator is
-  # "agentKey<US>name" (US = U+001F), creators joined by RS (U+001E) and sorted
-  # by name: control characters, because the list sits inside a TAB-separated
-  # field of a newline-separated token and a name may hold any printable
-  # character. Aggregated per book in its own subquery, like the page lists,
-  # so the contributions can't multiply the outer solutions.
-  OPTIONAL {
-    {
-      SELECT ?citedBook (GROUP_CONCAT(?creatorToken; separator="\u001E") AS ?citedCreators)
-      WHERE {
-        {
-          SELECT DISTINCT ?citedBook ?creatorToken ?creatorName
-          WHERE {
-            { SELECT DISTINCT ?citedBook WHERE { ?anyCitation ab:cites ?citedBook . } }
-            ?citedBook bf:contribution ?cc .
+          # The pages this citation appears on (#44) and the pages carrying an image of
+          # the book (#43). Each list is aggregated per-citation in its own subquery,
+          # for two reasons:
+          #
+          #  1. It avoids a citation-pages x image-pages cross product. A citation with
+          #     2 page numbers and 1 image page would otherwise yield 2 solutions and
+          #     so 2 near-duplicate tokens in ?citedBooks.
+          #  2. GROUP_CONCAT has no ordering guarantee, so the pages come out in hash
+          #     order ("82, 89, 12, 90, 91"). Only a scope *below* the grouping can be
+          #     ordered — ORDER BY in the aggregating subquery would apply after
+          #     GROUP BY — hence the innermost ordered SELECT. Jena carries that input
+          #     order into GROUP_CONCAT; that is implementation-defined rather than
+          #     promised by SPARQL, but Snowman exposes no template sort function, so
+          #     this is the only place to do it.
+          #
+          # Pages sort on their leading integer, which keeps ranges ("97-99") in place;
+          # every page value in the citation graph starts with a digit.
+          #
+          # NB: ab:imagesOnPageNumber is an rdfs:subPropertyOf ab:onPageNumber, so under
+          # a reasoner every image page would also match ?page and appear in *both*
+          # lists. Fuseki loads these graphs without inference and no page is asserted
+          # under both predicates, so the two lists are disjoint as emitted; enabling
+          # inference would require filtering the plain list against the image one.
+          OPTIONAL {
             {
-              ?cc a bflc:PrimaryContribution .
-            } UNION {
-              ?cc a bf:Contribution .
-              FILTER NOT EXISTS { ?citedBook bf:contribution/a bflc:PrimaryContribution }
+              SELECT ?citation (GROUP_CONCAT(?page; separator=", ") AS ?pageNumbers)
+              WHERE {
+                {
+                  SELECT DISTINCT ?citation ?page
+                  WHERE { ?citation ab:onPageNumber ?page . }
+                  ORDER BY xsd:integer(REPLACE(STR(?page), "[^0-9].*$", ""))
+                }
+              }
+              GROUP BY ?citation
             }
-            ?cc bf:agent ?ca .
-            ?ca rdfs:label ?creatorName ;
-                ab:agentKey ?creatorKey .
-            BIND(CONCAT(?creatorKey, "\u001F", ?creatorName) AS ?creatorToken)
           }
-          ORDER BY ?citedBook LCASE(?creatorName) ?creatorToken
-        }
-      }
-      GROUP BY ?citedBook
-    }
-  }
 
-  BIND(COALESCE(?citedBookLabel, ?citedBookKey) AS ?citedTitle)
+          OPTIONAL {
+            {
+              SELECT ?citation (GROUP_CONCAT(?imagePage; separator=", ") AS ?imagePageNumbers)
+              WHERE {
+                {
+                  SELECT DISTINCT ?citation ?imagePage
+                  WHERE { ?citation ab:imagesOnPageNumber ?imagePage . }
+                  ORDER BY xsd:integer(REPLACE(STR(?imagePage), "[^0-9].*$", ""))
+                }
+              }
+              GROUP BY ?citation
+            }
+          }
+
+          # The citation's first page, over both lists: where the book sorts (#210).
+          OPTIONAL {
+            {
+              SELECT ?citation (MIN(xsd:integer(REPLACE(STR(?anyPage), "[^0-9].*$", ""))) AS ?firstPage)
+              WHERE { ?citation ab:onPageNumber|ab:imagesOnPageNumber ?anyPage . }
+              GROUP BY ?citation
+            }
+          }
+
+          # Each cited book's creators (#50), the credit that identifies the book in
+          # the list: its primary contributors (MARC 1xx, or its Zotero creators), else,
+          # for a book with no 1xx, its 7xx contributors — the same fallback the
+          # reference index uses for edited volumes. Each creator is
+          # "agentKey<US>name" (US = U+001F), creators joined by RS (U+001E) and sorted
+          # by name: control characters, because the list sits inside a TAB-separated
+          # field of a newline-separated token and a name may hold any printable
+          # character. Aggregated per book in its own subquery, like the page lists,
+          # so the contributions can't multiply the outer solutions.
+          OPTIONAL {
+            {
+              SELECT ?citedBook (GROUP_CONCAT(?creatorToken; separator="\u001E") AS ?citedCreators)
+              WHERE {
+                {
+                  SELECT DISTINCT ?citedBook ?creatorToken ?creatorName
+                  WHERE {
+                    { SELECT DISTINCT ?citedBook WHERE { ?anyCitation ab:cites ?citedBook . } }
+                    ?citedBook bf:contribution ?cc .
+                    {
+                      ?cc a bflc:PrimaryContribution .
+                    } UNION {
+                      ?cc a bf:Contribution .
+                      FILTER NOT EXISTS { ?citedBook bf:contribution/a bflc:PrimaryContribution }
+                    }
+                    ?cc bf:agent ?ca .
+                    ?ca rdfs:label ?creatorName ;
+                        ab:agentKey ?creatorKey .
+                    BIND(CONCAT(?creatorKey, "\u001F", ?creatorName) AS ?creatorToken)
+                  }
+                  ORDER BY ?citedBook LCASE(?creatorName) ?creatorToken
+                }
+              }
+              GROUP BY ?citedBook
+            }
+          }
+
+          BIND(COALESCE(?citedBookLabel, ?citedBookKey) AS ?citedTitle)
+          BIND(CONCAT(
+            ?citedBookKey, "\t",
+            ?citedTitle, "\t",
+            COALESCE(?pageNumbers, ""), "\t",
+            COALESCE(?imagePageNumbers, ""), "\t",
+            COALESCE(?citedCreators, "")
+          ) AS ?citedBookToken)
+        }
+        ORDER BY ?reference (!BOUND(?firstPage)) ?firstPage ?citedSortKey ?citedBookKey
+      }
+    }
+    GROUP BY ?reference
+  }
 }
 GROUP BY ?reference ?title ?itemKey ?sortKey ?publisher ?publisherToken ?place ?imprints ?imprintTokens ?imprint ?date ?language
 # Plain code-point order on the folded key; the item key breaks ties between
