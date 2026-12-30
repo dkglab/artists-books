@@ -7,6 +7,8 @@ small example.
 
 - `contributions.ttl` says who is credited on a work, and in what role.
 - `agents.ttl` describes the people and bodies credited.
+- `related-works.ttl` relates a book to the works that it contains, derives from or
+  belongs to.
 
 - `prefixes.ttl` has the prefixes that every rule can use, and names the version
   of the SHACL draft that the rules follow.
@@ -31,8 +33,12 @@ make graph-diff        # compare all the constructed graphs with them
 3. Pick the awkward records and run
    `make fixture NAME=<name> OF="225WX3DB 23XXDBF4 relators"`.
    This writes `tests/rules/<name>/input.ttl`, with the MARC records of those two
-   works, the table rows that mention their keys, and the whole of `relators`. For
-   rules that read only a table, list its rows instead: `OF="agents/1 agents/5"`.
+   works, the table rows that mention their keys, and the whole of `relators`. It
+   keeps only the MARC fields that the rules name in their `dct:source`, so write the
+   rules first. From a long record, take single fields by position, such as
+   `225WX3DB/9`. For rules that read only a table, list its rows: `agents/1 agents/5`.
+   For a case that no record has yet, write the fields by hand in `made-up.ttl` beside
+   it, as [`related-works`](../tests/rules/related-works/made-up.ttl) does.
 4. Run `make test-rules UPDATE=1`, and read `expected.ttl` before committing it.
    It gives each triple with its rule and its source.
 
@@ -56,7 +62,15 @@ make graph-diff        # compare all the constructed graphs with them
   ```
 - **Put a fallback in a later `sh:layer`**, where it can see what the earlier
   rules gave. It can see their annotations too: `rule:role-marc` asks which field
-  gave each credit, rather than choosing the fields again.
+  gave each credit, rather than choosing the fields again. So do the layer 1 rules of
+  `related-works.ttl`.
+- **All the rule sets run together**, so a rule also sees what the other files' rules
+  gave in earlier layers. `rule:role-marc` reads every annotated `bf:contribution`,
+  so `rule:related-work-creator`, whose credits are on another work, is in the same
+  layer, where neither sees the other. A fixture runs one rule set by itself, so only
+  `make graph-diff` can catch this kind of mistake.
+- **Check an IRI made from a source's text**, with `FILTER(ISIRI(IRI(?id)))`. If the
+  text can't be an IRI, the main triple is dropped, but its annotation is not.
 - **Don't join on a variable that may be unbound.** It matches everything.
 - **`BIND` sees only its own group**, not the variables bound outside a `UNION`
   branch.

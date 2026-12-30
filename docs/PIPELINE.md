@@ -27,13 +27,13 @@ flowchart TD
     marc --> refg
     extract --> pubg{{"Build publication statements"}}
     marc --> pubg
-    marc --> credits{{"Credit creators<br/>(rules/)"}}
+    marc --> credits{{"Credit creators, relate works<br/>(rules/)"}}
     extract --> credits
     extract --> cit{{"③ Build citation links"}}
 
     abg --> abttl["graph/artists-books.ttl<br/>+ SKOS schemes"]
     refg --> refttl["graph/reference-works.ttl"]
-    credits --> crttl["graph/contributions.ttl<br/>graph/agents.ttl"]
+    credits --> crttl["graph/contributions.ttl<br/>graph/agents.ttl<br/>graph/related-works.ttl"]
     pubg --> pubttl["graph/publications.ttl"]
     pubttl --> pubag{{"Resolve publishers<br/>(publishers/build.py)"}}
     pubag --> publttl["graph/publishers.ttl"]
@@ -109,7 +109,6 @@ flowchart TD
     %% ---- CONSTRUCT ----
     abcsv --> abrq{{"artists-books.rq<br/>(SPARQL-Anything CONSTRUCT)"}}
     marc --> abrq
-    cragents -->|"creators of related works"| abrq
     cocc -->|"ab:constructedUsing join"| abrq
     cdec --> abrq
     socc -->|"ab:hasSubject join"| abrq
@@ -117,9 +116,9 @@ flowchart TD
     assid -->|"ab:sourceImage join"| abrq
     smedia --> abrq
     abrq --> abttl["graph/artists-books.ttl"]
-    cragents --> crrules{{"rules/contributions.ttl, rules/agents.ttl<br/>(both tracks; see Credits)"}}
+    cragents --> crrules{{"rules/*.ttl<br/>(see Credits and related works)"}}
     marc --> crrules
-    crrules --> crttl["graph/contributions.ttl<br/>graph/agents.ttl"]
+    crrules --> crttl["graph/contributions.ttl<br/>graph/agents.ttl<br/>graph/related-works.ttl"]
 
     classDef input fill:#e8f0fe,stroke:#4285f4,stroke-width:2px;
     classDef output fill:#e6f4ea,stroke:#34a853,stroke-width:2px;
@@ -158,27 +157,33 @@ hand `decisions.csv`) into `creators/agents.csv`, which gives one agent URI and
 one label per person — plus a Zotero-creator fallback for books with no MARC. See
 [`sources/creators/README.md`](../sources/creators/README.md).
 
-### Credits
+### Credits and related works
 
-Who is credited on a work, and in what role, is the first concern built by
-**rules** rather than a construct query ([`PLAN.md`](../PLAN.md)), once for books
-and reference works alike. `queries/marc.rq` and `queries/tables.rq` copy both MARC
-directories, `agents.csv` and `relators.csv` to RDF as they are.
-`rules/contributions.ttl` turns each creator field that has a row in `agents.csv`
-into a credit, and `rules/agents.ttl` describes the agents.
+These are the first concerns built by **rules** rather than a construct query
+([`PLAN.md`](../PLAN.md)). `queries/marc.rq` and `queries/tables.rq` copy both MARC
+directories and the tables that the rules need to RDF as they are.
+
+- `rules/contributions.ttl` turns each creator field that has a row in `agents.csv`
+  into a credit, with its role, for books and reference works alike.
+  `rules/agents.ttl` describes the agents.
+- `rules/related-works.ttl` relates a book to the works that its 740, 730 and
+  name/title fields name (#32): what it contains, what it is based on, the serial it
+  was issued in. A 740 listed in `titles/740-variant-titles.csv` is another title of
+  the book instead.
+
 `graph/provenance.trig` says which rule gave each statement, and which field and
-row each credit came from: `make why-credited KEY=225WX3DB` shows them for one
-work. See [`rules/README.md`](../rules/README.md).
+row each credit or related work came from. `make why-credited KEY=225WX3DB` shows
+the credits of one work. See [`rules/README.md`](../rules/README.md).
 
 ```mermaid
 flowchart TD
     marc["artists-books-marc/ + reference-works-marc/"]
-    tables["creators/agents.csv (see above)<br/>relators.csv"]
+    tables["creators/agents.csv (see above)<br/>relators.csv<br/>titles/740-variant-titles.csv"]
 
     marc -->|"marc.rq"| copy["graph/source/<br/>(plain RDF copies)"]
     tables -->|"tables.rq"| copy
-    copy --> rules{{"rules/contributions.ttl<br/>rules/agents.ttl<br/>(tools/shacl-rules)"}}
-    rules --> crttl["graph/contributions.ttl<br/>graph/agents.ttl"]
+    copy --> rules{{"rules/contributions.ttl<br/>rules/agents.ttl<br/>rules/related-works.ttl<br/>(tools/shacl-rules)"}}
+    rules --> crttl["graph/contributions.ttl<br/>graph/agents.ttl<br/>graph/related-works.ttl"]
     rules --> prov["graph/provenance.trig"]
 
     classDef input fill:#e8f0fe,stroke:#4285f4,stroke-width:2px;
@@ -319,7 +324,7 @@ flowchart TD
     refttl["graph/reference-works.ttl"]
     pubttl["graph/publications.ttl"]
     publttl["graph/publishers.ttl"]
-    crttl["graph/contributions.ttl<br/>graph/agents.ttl"]
+    crttl["graph/contributions.ttl<br/>graph/agents.ttl<br/>graph/related-works.ttl"]
     citttl["sources/citations.ttl"]
     cmttl["sources/construction-methods.ttl"]
     smttl["sources/subject-terms.ttl"]

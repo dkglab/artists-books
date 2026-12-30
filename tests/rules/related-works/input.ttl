@@ -1,0 +1,2197 @@
+@base <https://dkglab.github.io/ns/artists-books/> .
+@prefix ab: <https://dkglab.github.io/ns/artists-books/> .
+@prefix bf: <http://id.loc.gov/ontologies/bibframe/> .
+@prefix bflc: <http://id.loc.gov/ontologies/bflc/> .
+@prefix m: <https://dkglab.github.io/ns/artists-books/marc#> .
+@prefix madsrdf: <http://www.loc.gov/mads/rdf/v1#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rule: <https://dkglab.github.io/ns/artists-books/rule/> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix t: <https://dkglab.github.io/ns/artists-books/table#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix xyz: <http://sparql.xyz/facade-x/data/> .
+
+<marc/book/9LGSSWF6/26/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Houston, Sam." .
+
+<marc/book/9LGSSWF6/26/2>
+  m:code "t" ;
+  m:position 2 ;
+  m:value "Reflections on a half century of pondering weather maps." .
+
+<marc/book/9LGSSWF6/26>
+  m:ind1 "1" ;
+  m:ind2 "2" ;
+  m:position 26 ;
+  m:subfield <marc/book/9LGSSWF6/26/1> ;
+  m:subfield <marc/book/9LGSSWF6/26/2> ;
+  m:tag "700" .
+
+<marc/book/9LGSSWF6/27/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Lunation Press." .
+
+<marc/book/9LGSSWF6/27>
+  m:ind1 "2" ;
+  m:ind2 " " ;
+  m:position 27 ;
+  m:subfield <marc/book/9LGSSWF6/27/1> ;
+  m:tag "710" .
+
+<marc/book/9LGSSWF6/28/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Bible." .
+
+<marc/book/9LGSSWF6/28/2>
+  m:code "p" ;
+  m:position 2 ;
+  m:value "O.T." .
+
+<marc/book/9LGSSWF6/28/3>
+  m:code "p" ;
+  m:position 3 ;
+  m:value "Job XXXVIII." .
+
+<marc/book/9LGSSWF6/28/4>
+  m:code "l" ;
+  m:position 4 ;
+  m:value "English." .
+
+<marc/book/9LGSSWF6/28/5>
+  m:code "s" ;
+  m:position 5 ;
+  m:value "New English." .
+
+<marc/book/9LGSSWF6/28/6>
+  m:code "k" ;
+  m:position 6 ;
+  m:value "Selections." .
+
+<marc/book/9LGSSWF6/28/7>
+  m:code "f" ;
+  m:position 7 ;
+  m:value "1996." .
+
+<marc/book/9LGSSWF6/28>
+  m:ind1 "0" ;
+  m:ind2 "2" ;
+  m:position 28 ;
+  m:subfield <marc/book/9LGSSWF6/28/1> ;
+  m:subfield <marc/book/9LGSSWF6/28/2> ;
+  m:subfield <marc/book/9LGSSWF6/28/3> ;
+  m:subfield <marc/book/9LGSSWF6/28/4> ;
+  m:subfield <marc/book/9LGSSWF6/28/5> ;
+  m:subfield <marc/book/9LGSSWF6/28/6> ;
+  m:subfield <marc/book/9LGSSWF6/28/7> ;
+  m:tag "730" .
+
+<marc/book/9LGSSWF6>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/9LGSSWF6.xml> ;
+  m:field <marc/book/9LGSSWF6/26> ;
+  m:field <marc/book/9LGSSWF6/27> ;
+  m:field <marc/book/9LGSSWF6/28> ;
+  m:key "9LGSSWF6" ;
+  m:track "book" .
+
+<marc/book/9N4B4C7A/28/1>
+  m:code "i" ;
+  m:position 1 ;
+  m:value "Container of (work):" .
+
+<marc/book/9N4B4C7A/28/2>
+  m:code "a" ;
+  m:position 2 ;
+  m:value "Medina, Javiera." .
+
+<marc/book/9N4B4C7A/28/3>
+  m:code "t" ;
+  m:position 3 ;
+  m:value "Gramática rebelde de los oficios." .
+
+<marc/book/9N4B4C7A/28>
+  m:ind1 "1" ;
+  m:ind2 "2" ;
+  m:position 28 ;
+  m:subfield <marc/book/9N4B4C7A/28/1> ;
+  m:subfield <marc/book/9N4B4C7A/28/2> ;
+  m:subfield <marc/book/9N4B4C7A/28/3> ;
+  m:tag "700" .
+
+<marc/book/9N4B4C7A/29/1>
+  m:code "i" ;
+  m:position 1 ;
+  m:value "Container of (work):" .
+
+<marc/book/9N4B4C7A/29/2>
+  m:code "a" ;
+  m:position 2 ;
+  m:value "Grillo, Andrés." .
+
+<marc/book/9N4B4C7A/29/3>
+  m:code "t" ;
+  m:position 3 ;
+  m:value "Ácratas." .
+
+<marc/book/9N4B4C7A/29>
+  m:ind1 "1" ;
+  m:ind2 "2" ;
+  m:position 29 ;
+  m:subfield <marc/book/9N4B4C7A/29/1> ;
+  m:subfield <marc/book/9N4B4C7A/29/2> ;
+  m:subfield <marc/book/9N4B4C7A/29/3> ;
+  m:tag "700" .
+
+<marc/book/9N4B4C7A>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/9N4B4C7A.xml> ;
+  m:field <marc/book/9N4B4C7A/28> ;
+  m:field <marc/book/9N4B4C7A/29> ;
+  m:key "9N4B4C7A" ;
+  m:track "book" .
+
+<marc/book/AEUXKMM7/34/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Motherwell, Robert," .
+
+<marc/book/AEUXKMM7/34/2>
+  m:code "e" ;
+  m:position 2 ;
+  m:value "illustrator." .
+
+<marc/book/AEUXKMM7/34/3>
+  m:code "0" ;
+  m:position 3 ;
+  m:value "http://id.loc.gov/authorities/names/n50006652" .
+
+<marc/book/AEUXKMM7/34/4>
+  m:code "1" ;
+  m:position 4 ;
+  m:value "http://viaf.org/viaf/100187143" .
+
+<marc/book/AEUXKMM7/34/5>
+  m:code "1" ;
+  m:position 5 ;
+  m:value "http://isni.org/isni/0000000121451212." .
+
+<marc/book/AEUXKMM7/34>
+  m:ind1 "1" ;
+  m:ind2 " " ;
+  m:position 34 ;
+  m:subfield <marc/book/AEUXKMM7/34/1> ;
+  m:subfield <marc/book/AEUXKMM7/34/2> ;
+  m:subfield <marc/book/AEUXKMM7/34/3> ;
+  m:subfield <marc/book/AEUXKMM7/34/4> ;
+  m:subfield <marc/book/AEUXKMM7/34/5> ;
+  m:tag "700" .
+
+<marc/book/AEUXKMM7/35/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Weinberger, Eliot," .
+
+<marc/book/AEUXKMM7/35/2>
+  m:code "e" ;
+  m:position 2 ;
+  m:value "translator." .
+
+<marc/book/AEUXKMM7/35/3>
+  m:code "0" ;
+  m:position 3 ;
+  m:value "http://id.loc.gov/authorities/names/n79058232" .
+
+<marc/book/AEUXKMM7/35/4>
+  m:code "1" ;
+  m:position 4 ;
+  m:value "http://viaf.org/viaf/44321604" .
+
+<marc/book/AEUXKMM7/35/5>
+  m:code "1" ;
+  m:position 5 ;
+  m:value "http://isni.org/isni/0000000122790945." .
+
+<marc/book/AEUXKMM7/35>
+  m:ind1 "1" ;
+  m:ind2 " " ;
+  m:position 35 ;
+  m:subfield <marc/book/AEUXKMM7/35/1> ;
+  m:subfield <marc/book/AEUXKMM7/35/2> ;
+  m:subfield <marc/book/AEUXKMM7/35/3> ;
+  m:subfield <marc/book/AEUXKMM7/35/4> ;
+  m:subfield <marc/book/AEUXKMM7/35/5> ;
+  m:tag "700" .
+
+<marc/book/AEUXKMM7/36/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Shiff, Ben," .
+
+<marc/book/AEUXKMM7/36/2>
+  m:code "e" ;
+  m:position 2 ;
+  m:value "book designer." .
+
+<marc/book/AEUXKMM7/36/3>
+  m:code "0" ;
+  m:position 3 ;
+  m:value "http://id.loc.gov/authorities/names/nr95035242" .
+
+<marc/book/AEUXKMM7/36/4>
+  m:code "1" ;
+  m:position 4 ;
+  m:value "http://viaf.org/viaf/29427237" .
+
+<marc/book/AEUXKMM7/36/5>
+  m:code "1" ;
+  m:position 5 ;
+  m:value "http://isni.org/isni/0000000052821442." .
+
+<marc/book/AEUXKMM7/36>
+  m:ind1 "1" ;
+  m:ind2 " " ;
+  m:position 36 ;
+  m:subfield <marc/book/AEUXKMM7/36/1> ;
+  m:subfield <marc/book/AEUXKMM7/36/2> ;
+  m:subfield <marc/book/AEUXKMM7/36/3> ;
+  m:subfield <marc/book/AEUXKMM7/36/4> ;
+  m:subfield <marc/book/AEUXKMM7/36/5> ;
+  m:tag "700" .
+
+<marc/book/AEUXKMM7/37/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Patton, James Richard," .
+
+<marc/book/AEUXKMM7/37/2>
+  m:code "d" ;
+  m:position 2 ;
+  m:value "1928-2020," .
+
+<marc/book/AEUXKMM7/37/3>
+  m:code "e" ;
+  m:position 3 ;
+  m:value "former owner (RBC)" .
+
+<marc/book/AEUXKMM7/37/4>
+  m:code "0" ;
+  m:position 4 ;
+  m:value "http://id.loc.gov/authorities/names/no2002030897" .
+
+<marc/book/AEUXKMM7/37/5>
+  m:code "1" ;
+  m:position 5 ;
+  m:value "http://viaf.org/viaf/31660836" .
+
+<marc/book/AEUXKMM7/37/6>
+  m:code "1" ;
+  m:position 6 ;
+  m:value "http://isni.org/isni/0000000046159018." .
+
+<marc/book/AEUXKMM7/37>
+  m:ind1 "1" ;
+  m:ind2 " " ;
+  m:position 37 ;
+  m:subfield <marc/book/AEUXKMM7/37/1> ;
+  m:subfield <marc/book/AEUXKMM7/37/2> ;
+  m:subfield <marc/book/AEUXKMM7/37/3> ;
+  m:subfield <marc/book/AEUXKMM7/37/4> ;
+  m:subfield <marc/book/AEUXKMM7/37/5> ;
+  m:subfield <marc/book/AEUXKMM7/37/6> ;
+  m:tag "700" .
+
+<marc/book/AEUXKMM7/38/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Paz, Octavio," .
+
+<marc/book/AEUXKMM7/38/2>
+  m:code "d" ;
+  m:position 2 ;
+  m:value "1914-1998." .
+
+<marc/book/AEUXKMM7/38/3>
+  m:code "t" ;
+  m:position 3 ;
+  m:value "Poems." .
+
+<marc/book/AEUXKMM7/38/4>
+  m:code "k" ;
+  m:position 4 ;
+  m:value "Selections." .
+
+<marc/book/AEUXKMM7/38/5>
+  m:code "0" ;
+  m:position 5 ;
+  m:value "http://id.loc.gov/authorities/names/n2010006499" .
+
+<marc/book/AEUXKMM7/38/6>
+  m:code "1" ;
+  m:position 6 ;
+  m:value "http://viaf.org/viaf/181218909." .
+
+<marc/book/AEUXKMM7/38>
+  m:ind1 "1" ;
+  m:ind2 "2" ;
+  m:position 38 ;
+  m:subfield <marc/book/AEUXKMM7/38/1> ;
+  m:subfield <marc/book/AEUXKMM7/38/2> ;
+  m:subfield <marc/book/AEUXKMM7/38/3> ;
+  m:subfield <marc/book/AEUXKMM7/38/4> ;
+  m:subfield <marc/book/AEUXKMM7/38/5> ;
+  m:subfield <marc/book/AEUXKMM7/38/6> ;
+  m:tag "700" .
+
+<marc/book/AEUXKMM7/39/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Paz, Octavio," .
+
+<marc/book/AEUXKMM7/39/2>
+  m:code "d" ;
+  m:position 2 ;
+  m:value "1914-1998." .
+
+<marc/book/AEUXKMM7/39/3>
+  m:code "t" ;
+  m:position 3 ;
+  m:value "Poems." .
+
+<marc/book/AEUXKMM7/39/4>
+  m:code "k" ;
+  m:position 4 ;
+  m:value "Selections." .
+
+<marc/book/AEUXKMM7/39/5>
+  m:code "l" ;
+  m:position 5 ;
+  m:value "English." .
+
+<marc/book/AEUXKMM7/39/6>
+  m:code "0" ;
+  m:position 6 ;
+  m:value "http://id.loc.gov/authorities/names/n2014046457" .
+
+<marc/book/AEUXKMM7/39/7>
+  m:code "1" ;
+  m:position 7 ;
+  m:value "http://viaf.org/viaf/309827755." .
+
+<marc/book/AEUXKMM7/39>
+  m:ind1 "1" ;
+  m:ind2 "2" ;
+  m:position 39 ;
+  m:subfield <marc/book/AEUXKMM7/39/1> ;
+  m:subfield <marc/book/AEUXKMM7/39/2> ;
+  m:subfield <marc/book/AEUXKMM7/39/3> ;
+  m:subfield <marc/book/AEUXKMM7/39/4> ;
+  m:subfield <marc/book/AEUXKMM7/39/5> ;
+  m:subfield <marc/book/AEUXKMM7/39/6> ;
+  m:subfield <marc/book/AEUXKMM7/39/7> ;
+  m:tag "700" .
+
+<marc/book/AEUXKMM7/40/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Limited Editions Club," .
+
+<marc/book/AEUXKMM7/40/2>
+  m:code "e" ;
+  m:position 2 ;
+  m:value "publisher." .
+
+<marc/book/AEUXKMM7/40/3>
+  m:code "0" ;
+  m:position 3 ;
+  m:value "http://id.loc.gov/authorities/names/n80036752" .
+
+<marc/book/AEUXKMM7/40/4>
+  m:code "1" ;
+  m:position 4 ;
+  m:value "http://viaf.org/viaf/135877306" .
+
+<marc/book/AEUXKMM7/40/5>
+  m:code "1" ;
+  m:position 5 ;
+  m:value "http://isni.org/isni/0000000092617585." .
+
+<marc/book/AEUXKMM7/40>
+  m:ind1 "2" ;
+  m:ind2 " " ;
+  m:position 40 ;
+  m:subfield <marc/book/AEUXKMM7/40/1> ;
+  m:subfield <marc/book/AEUXKMM7/40/2> ;
+  m:subfield <marc/book/AEUXKMM7/40/3> ;
+  m:subfield <marc/book/AEUXKMM7/40/4> ;
+  m:subfield <marc/book/AEUXKMM7/40/5> ;
+  m:tag "710" .
+
+<marc/book/AEUXKMM7/41/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Stamperia Valdonega," .
+
+<marc/book/AEUXKMM7/41/2>
+  m:code "e" ;
+  m:position 2 ;
+  m:value "printer." .
+
+<marc/book/AEUXKMM7/41/3>
+  m:code "0" ;
+  m:position 3 ;
+  m:value "http://id.loc.gov/authorities/names/n88098444" .
+
+<marc/book/AEUXKMM7/41/4>
+  m:code "1" ;
+  m:position 4 ;
+  m:value "http://viaf.org/viaf/152922390" .
+
+<marc/book/AEUXKMM7/41/5>
+  m:code "1" ;
+  m:position 5 ;
+  m:value "http://isni.org/isni/0000000106733983." .
+
+<marc/book/AEUXKMM7/41>
+  m:ind1 "2" ;
+  m:ind2 " " ;
+  m:position 41 ;
+  m:subfield <marc/book/AEUXKMM7/41/1> ;
+  m:subfield <marc/book/AEUXKMM7/41/2> ;
+  m:subfield <marc/book/AEUXKMM7/41/3> ;
+  m:subfield <marc/book/AEUXKMM7/41/4> ;
+  m:subfield <marc/book/AEUXKMM7/41/5> ;
+  m:tag "710" .
+
+<marc/book/AEUXKMM7/42/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Wild Carrot Letterpress," .
+
+<marc/book/AEUXKMM7/42/2>
+  m:code "e" ;
+  m:position 2 ;
+  m:value "printer." .
+
+<marc/book/AEUXKMM7/42/3>
+  m:code "0" ;
+  m:position 3 ;
+  m:value "http://id.loc.gov/authorities/names/n85349171" .
+
+<marc/book/AEUXKMM7/42/4>
+  m:code "1" ;
+  m:position 4 ;
+  m:value "http://viaf.org/viaf/126958881" .
+
+<marc/book/AEUXKMM7/42/5>
+  m:code "1" ;
+  m:position 5 ;
+  m:value "http://isni.org/isni/0000000087474903." .
+
+<marc/book/AEUXKMM7/42>
+  m:ind1 "2" ;
+  m:ind2 " " ;
+  m:position 42 ;
+  m:subfield <marc/book/AEUXKMM7/42/1> ;
+  m:subfield <marc/book/AEUXKMM7/42/2> ;
+  m:subfield <marc/book/AEUXKMM7/42/3> ;
+  m:subfield <marc/book/AEUXKMM7/42/4> ;
+  m:subfield <marc/book/AEUXKMM7/42/5> ;
+  m:tag "710" .
+
+<marc/book/AEUXKMM7/43/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Heritage Printers," .
+
+<marc/book/AEUXKMM7/43/2>
+  m:code "e" ;
+  m:position 2 ;
+  m:value "printer." .
+
+<marc/book/AEUXKMM7/43/3>
+  m:code "0" ;
+  m:position 3 ;
+  m:value "http://id.loc.gov/authorities/names/no97054851" .
+
+<marc/book/AEUXKMM7/43/4>
+  m:code "1" ;
+  m:position 4 ;
+  m:value "http://viaf.org/viaf/124645636" .
+
+<marc/book/AEUXKMM7/43/5>
+  m:code "1" ;
+  m:position 5 ;
+  m:value "http://isni.org/isni/0000000106572294." .
+
+<marc/book/AEUXKMM7/43>
+  m:ind1 "2" ;
+  m:ind2 " " ;
+  m:position 43 ;
+  m:subfield <marc/book/AEUXKMM7/43/1> ;
+  m:subfield <marc/book/AEUXKMM7/43/2> ;
+  m:subfield <marc/book/AEUXKMM7/43/3> ;
+  m:subfield <marc/book/AEUXKMM7/43/4> ;
+  m:subfield <marc/book/AEUXKMM7/43/5> ;
+  m:tag "710" .
+
+<marc/book/AEUXKMM7/44/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Trestle Editions," .
+
+<marc/book/AEUXKMM7/44/2>
+  m:code "e" ;
+  m:position 2 ;
+  m:value "printer." .
+
+<marc/book/AEUXKMM7/44/3>
+  m:code "0" ;
+  m:position 3 ;
+  m:value "http://id.loc.gov/authorities/names/n2010056978" .
+
+<marc/book/AEUXKMM7/44/4>
+  m:code "1" ;
+  m:position 4 ;
+  m:value "http://viaf.org/viaf/126975393" .
+
+<marc/book/AEUXKMM7/44/5>
+  m:code "1" ;
+  m:position 5 ;
+  m:value "http://isni.org/isni/0000000087486760." .
+
+<marc/book/AEUXKMM7/44>
+  m:ind1 "2" ;
+  m:ind2 " " ;
+  m:position 44 ;
+  m:subfield <marc/book/AEUXKMM7/44/1> ;
+  m:subfield <marc/book/AEUXKMM7/44/2> ;
+  m:subfield <marc/book/AEUXKMM7/44/3> ;
+  m:subfield <marc/book/AEUXKMM7/44/4> ;
+  m:subfield <marc/book/AEUXKMM7/44/5> ;
+  m:tag "710" .
+
+<marc/book/AEUXKMM7/45/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "James R. and Mary M. Patton Collection." .
+
+<marc/book/AEUXKMM7/45>
+  m:ind1 "0" ;
+  m:ind2 " " ;
+  m:position 45 ;
+  m:subfield <marc/book/AEUXKMM7/45/1> ;
+  m:tag "740" .
+
+<marc/book/AEUXKMM7>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/AEUXKMM7.xml> ;
+  m:field <marc/book/AEUXKMM7/34> ;
+  m:field <marc/book/AEUXKMM7/35> ;
+  m:field <marc/book/AEUXKMM7/36> ;
+  m:field <marc/book/AEUXKMM7/37> ;
+  m:field <marc/book/AEUXKMM7/38> ;
+  m:field <marc/book/AEUXKMM7/39> ;
+  m:field <marc/book/AEUXKMM7/40> ;
+  m:field <marc/book/AEUXKMM7/41> ;
+  m:field <marc/book/AEUXKMM7/42> ;
+  m:field <marc/book/AEUXKMM7/43> ;
+  m:field <marc/book/AEUXKMM7/44> ;
+  m:field <marc/book/AEUXKMM7/45> ;
+  m:key "AEUXKMM7" ;
+  m:track "book" .
+
+<marc/book/CILFET8W/44/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Archive of Wind Blown Clouds." .
+
+<marc/book/CILFET8W/44>
+  m:ind1 "2" ;
+  m:ind2 " " ;
+  m:position 44 ;
+  m:subfield <marc/book/CILFET8W/44/1> ;
+  m:tag "710" .
+
+<marc/book/CILFET8W/45/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Wind blown cloud." .
+
+<marc/book/CILFET8W/45>
+  m:ind1 "0" ;
+  m:ind2 "2" ;
+  m:position 45 ;
+  m:subfield <marc/book/CILFET8W/45/1> ;
+  m:tag "740" .
+
+<marc/book/CILFET8W>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/CILFET8W.xml> ;
+  m:field <marc/book/CILFET8W/44> ;
+  m:field <marc/book/CILFET8W/45> ;
+  m:key "CILFET8W" ;
+  m:track "book" .
+
+<marc/book/EKZAZ8Q5/27/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Taylor, Rio Aubry." .
+
+<marc/book/EKZAZ8Q5/27/2>
+  m:code "t" ;
+  m:position 2 ;
+  m:value "Tabe." .
+
+<marc/book/EKZAZ8Q5/27/3>
+  m:code "n" ;
+  m:position 3 ;
+  m:value "#11." .
+
+<marc/book/EKZAZ8Q5/27>
+  m:ind1 "1" ;
+  m:ind2 " " ;
+  m:position 27 ;
+  m:subfield <marc/book/EKZAZ8Q5/27/1> ;
+  m:subfield <marc/book/EKZAZ8Q5/27/2> ;
+  m:subfield <marc/book/EKZAZ8Q5/27/3> ;
+  m:tag "700" .
+
+<marc/book/EKZAZ8Q5/28/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Tabe." .
+
+<marc/book/EKZAZ8Q5/28/2>
+  m:code "n" ;
+  m:position 2 ;
+  m:value "#11." .
+
+<marc/book/EKZAZ8Q5/28>
+  m:ind1 "0" ;
+  m:ind2 " " ;
+  m:position 28 ;
+  m:subfield <marc/book/EKZAZ8Q5/28/1> ;
+  m:subfield <marc/book/EKZAZ8Q5/28/2> ;
+  m:tag "740" .
+
+<marc/book/EKZAZ8Q5>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/EKZAZ8Q5.xml> ;
+  m:field <marc/book/EKZAZ8Q5/27> ;
+  m:field <marc/book/EKZAZ8Q5/28> ;
+  m:key "EKZAZ8Q5" ;
+  m:track "book" .
+
+<marc/book/G9QRMM3T/55/1>
+  m:code "i" ;
+  m:position 1 ;
+  m:value "Container of (work):" .
+
+<marc/book/G9QRMM3T/55/2>
+  m:code "a" ;
+  m:position 2 ;
+  m:value "Barnes, Jasmine," .
+
+<marc/book/G9QRMM3T/55/3>
+  m:code "d" ;
+  m:position 3 ;
+  m:value "1991-" .
+
+<marc/book/G9QRMM3T/55/4>
+  m:code "t" ;
+  m:position 4 ;
+  m:value "Peace." .
+
+<marc/book/G9QRMM3T/55/5>
+  m:code "0" ;
+  m:position 5 ;
+  m:value "http://id.loc.gov/authorities/names/no2026001033." .
+
+<marc/book/G9QRMM3T/55>
+  m:ind1 "1" ;
+  m:ind2 "2" ;
+  m:position 55 ;
+  m:subfield <marc/book/G9QRMM3T/55/1> ;
+  m:subfield <marc/book/G9QRMM3T/55/2> ;
+  m:subfield <marc/book/G9QRMM3T/55/3> ;
+  m:subfield <marc/book/G9QRMM3T/55/4> ;
+  m:subfield <marc/book/G9QRMM3T/55/5> ;
+  m:tag "700" .
+
+<marc/book/G9QRMM3T>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/G9QRMM3T.xml> ;
+  m:field <marc/book/G9QRMM3T/55> ;
+  m:key "G9QRMM3T" ;
+  m:track "book" .
+
+<marc/book/IZE38BDN/22/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Lang, Robert J." .
+
+<marc/book/IZE38BDN/22>
+  m:ind1 "1" ;
+  m:ind2 " " ;
+  m:position 22 ;
+  m:subfield <marc/book/IZE38BDN/22/1> ;
+  m:tag "700" .
+
+<marc/book/IZE38BDN/23/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Flying Fish Press." .
+
+<marc/book/IZE38BDN/23>
+  m:ind1 "2" ;
+  m:ind2 " " ;
+  m:position 23 ;
+  m:subfield <marc/book/IZE38BDN/23/1> ;
+  m:tag "710" .
+
+<marc/book/IZE38BDN/24/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Answer book." .
+
+<marc/book/IZE38BDN/24>
+  m:ind1 "0" ;
+  m:ind2 "2" ;
+  m:position 24 ;
+  m:subfield <marc/book/IZE38BDN/24/1> ;
+  m:tag "740" .
+
+<marc/book/IZE38BDN>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/IZE38BDN.xml> ;
+  m:field <marc/book/IZE38BDN/22> ;
+  m:field <marc/book/IZE38BDN/23> ;
+  m:field <marc/book/IZE38BDN/24> ;
+  m:key "IZE38BDN" ;
+  m:track "book" .
+
+<marc/book/KQ6DNBBQ/63/1>
+  m:code "6" ;
+  m:position 1 ;
+  m:value "880-08" .
+
+<marc/book/KQ6DNBBQ/63/2>
+  m:code "i" ;
+  m:position 2 ;
+  m:value "Container of (work):" .
+
+<marc/book/KQ6DNBBQ/63/3>
+  m:code "a" ;
+  m:position 3 ;
+  m:value "Ōe, Kenzaburō," .
+
+<marc/book/KQ6DNBBQ/63/4>
+  m:code "d" ;
+  m:position 4 ;
+  m:value "1935-2023." .
+
+<marc/book/KQ6DNBBQ/63/5>
+  m:code "t" ;
+  m:position 5 ;
+  m:value "Map." .
+
+<marc/book/KQ6DNBBQ/63>
+  m:ind1 "1" ;
+  m:ind2 "2" ;
+  m:position 63 ;
+  m:subfield <marc/book/KQ6DNBBQ/63/1> ;
+  m:subfield <marc/book/KQ6DNBBQ/63/2> ;
+  m:subfield <marc/book/KQ6DNBBQ/63/3> ;
+  m:subfield <marc/book/KQ6DNBBQ/63/4> ;
+  m:subfield <marc/book/KQ6DNBBQ/63/5> ;
+  m:tag "700" .
+
+<marc/book/KQ6DNBBQ/64/1>
+  m:code "6" ;
+  m:position 1 ;
+  m:value "880-09" .
+
+<marc/book/KQ6DNBBQ/64/2>
+  m:code "i" ;
+  m:position 2 ;
+  m:value "Container of (expression):" .
+
+<marc/book/KQ6DNBBQ/64/3>
+  m:code "a" ;
+  m:position 3 ;
+  m:value "Ōe, Kenzaburō," .
+
+<marc/book/KQ6DNBBQ/64/4>
+  m:code "d" ;
+  m:position 4 ;
+  m:value "1935-2023." .
+
+<marc/book/KQ6DNBBQ/64/5>
+  m:code "t" ;
+  m:position 5 ;
+  m:value "Map." .
+
+<marc/book/KQ6DNBBQ/64/6>
+  m:code "l" ;
+  m:position 6 ;
+  m:value "English." .
+
+<marc/book/KQ6DNBBQ/64>
+  m:ind1 "1" ;
+  m:ind2 "2" ;
+  m:position 64 ;
+  m:subfield <marc/book/KQ6DNBBQ/64/1> ;
+  m:subfield <marc/book/KQ6DNBBQ/64/2> ;
+  m:subfield <marc/book/KQ6DNBBQ/64/3> ;
+  m:subfield <marc/book/KQ6DNBBQ/64/4> ;
+  m:subfield <marc/book/KQ6DNBBQ/64/5> ;
+  m:subfield <marc/book/KQ6DNBBQ/64/6> ;
+  m:tag "700" .
+
+<marc/book/KQ6DNBBQ>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/KQ6DNBBQ.xml> ;
+  m:field <marc/book/KQ6DNBBQ/63> ;
+  m:field <marc/book/KQ6DNBBQ/64> ;
+  m:key "KQ6DNBBQ" ;
+  m:track "book" .
+
+<marc/book/QTTVFKWK/22/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Mizumura, Kazue" .
+
+<marc/book/QTTVFKWK/22>
+  m:ind1 "1" ;
+  m:ind2 " " ;
+  m:position 22 ;
+  m:subfield <marc/book/QTTVFKWK/22/1> ;
+  m:tag "700" .
+
+<marc/book/QTTVFKWK/23/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Mizumura, Kazue," .
+
+<marc/book/QTTVFKWK/23/2>
+  m:code "e" ;
+  m:position 2 ;
+  m:value "illustrator." .
+
+<marc/book/QTTVFKWK/23>
+  m:ind1 "1" ;
+  m:ind2 " " ;
+  m:position 23 ;
+  m:subfield <marc/book/QTTVFKWK/23/1> ;
+  m:subfield <marc/book/QTTVFKWK/23/2> ;
+  m:tag "700" .
+
+<marc/book/QTTVFKWK/24/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Woodberry Poetry Room (Harvard College Library)." .
+
+<marc/book/QTTVFKWK/24/2>
+  m:code "t" ;
+  m:position 2 ;
+  m:value "Collections," .
+
+<marc/book/QTTVFKWK/24/3>
+  m:code "e" ;
+  m:position 3 ;
+  m:value "repository." .
+
+<marc/book/QTTVFKWK/24/4>
+  m:code "5" ;
+  m:position 4 ;
+  m:value "poe" .
+
+<marc/book/QTTVFKWK/24>
+  m:ind1 "2" ;
+  m:ind2 " " ;
+  m:position 24 ;
+  m:subfield <marc/book/QTTVFKWK/24/1> ;
+  m:subfield <marc/book/QTTVFKWK/24/2> ;
+  m:subfield <marc/book/QTTVFKWK/24/3> ;
+  m:subfield <marc/book/QTTVFKWK/24/4> ;
+  m:tag "710" .
+
+<marc/book/QTTVFKWK>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/QTTVFKWK.xml> ;
+  m:field <marc/book/QTTVFKWK/22> ;
+  m:field <marc/book/QTTVFKWK/23> ;
+  m:field <marc/book/QTTVFKWK/24> ;
+  m:key "QTTVFKWK" ;
+  m:track "book" .
+
+<marc/book/SBHTIS7I/21/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Williams, Emmett." .
+
+<marc/book/SBHTIS7I/21/2>
+  m:code "t" ;
+  m:position 2 ;
+  m:value "Book of thorn & eth, being footnotes to \"sweethearts\" and other things. (1968)" .
+
+<marc/book/SBHTIS7I/21>
+  m:ind1 "1" ;
+  m:ind2 "2" ;
+  m:position 21 ;
+  m:subfield <marc/book/SBHTIS7I/21/1> ;
+  m:subfield <marc/book/SBHTIS7I/21/2> ;
+  m:tag "700" .
+
+<marc/book/SBHTIS7I/22/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Book of thorn & eth, being footnotes to sweethearts and other things." .
+
+<marc/book/SBHTIS7I/22>
+  m:ind1 "0" ;
+  m:ind2 "2" ;
+  m:position 22 ;
+  m:subfield <marc/book/SBHTIS7I/22/1> ;
+  m:tag "740" .
+
+<marc/book/SBHTIS7I>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/SBHTIS7I.xml> ;
+  m:field <marc/book/SBHTIS7I/21> ;
+  m:field <marc/book/SBHTIS7I/22> ;
+  m:key "SBHTIS7I" ;
+  m:track "book" .
+
+<marc/book/TMNF43C5/25/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Spencer, Lori." .
+
+<marc/book/TMNF43C5/25>
+  m:ind1 "1" ;
+  m:ind2 " " ;
+  m:position 25 ;
+  m:subfield <marc/book/TMNF43C5/25/1> ;
+  m:tag "700" .
+
+<marc/book/TMNF43C5/26/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Andres, Angela." .
+
+<marc/book/TMNF43C5/26/2>
+  m:code "t" ;
+  m:position 2 ;
+  m:value "Anatomy of a Shakespeare woman." .
+
+<marc/book/TMNF43C5/26>
+  m:ind1 "1" ;
+  m:ind2 "2" ;
+  m:position 26 ;
+  m:subfield <marc/book/TMNF43C5/26/1> ;
+  m:subfield <marc/book/TMNF43C5/26/2> ;
+  m:tag "700" .
+
+<marc/book/TMNF43C5/27/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Borowsky Center for Publication Arts." .
+
+<marc/book/TMNF43C5/27>
+  m:ind1 "2" ;
+  m:ind2 " " ;
+  m:position 27 ;
+  m:subfield <marc/book/TMNF43C5/27/1> ;
+  m:tag "710" .
+
+<marc/book/TMNF43C5/28/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Anatomy of a Shakespeare woman." .
+
+<marc/book/TMNF43C5/28>
+  m:ind1 "0" ;
+  m:ind2 "2" ;
+  m:position 28 ;
+  m:subfield <marc/book/TMNF43C5/28/1> ;
+  m:tag "740" .
+
+<marc/book/TMNF43C5>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/TMNF43C5.xml> ;
+  m:field <marc/book/TMNF43C5/25> ;
+  m:field <marc/book/TMNF43C5/26> ;
+  m:field <marc/book/TMNF43C5/27> ;
+  m:field <marc/book/TMNF43C5/28> ;
+  m:key "TMNF43C5" ;
+  m:track "book" .
+
+<marc/book/YV3XHZFQ/28/1>
+  m:code "i" ;
+  m:position 1 ;
+  m:value "Inspired by :" .
+
+<marc/book/YV3XHZFQ/28/2>
+  m:code "a" ;
+  m:position 2 ;
+  m:value "Ovid," .
+
+<marc/book/YV3XHZFQ/28/3>
+  m:code "d" ;
+  m:position 3 ;
+  m:value "43 B.C.-17 A.D. or 18 A.D." .
+
+<marc/book/YV3XHZFQ/28/4>
+  m:code "t" ;
+  m:position 4 ;
+  m:value "Metamorphoses." .
+
+<marc/book/YV3XHZFQ/28/5>
+  m:code "0" ;
+  m:position 5 ;
+  m:value "http://id.loc.gov/authorities/names/n80033500" .
+
+<marc/book/YV3XHZFQ/28/6>
+  m:code "1" ;
+  m:position 6 ;
+  m:value "http://viaf.org/viaf/3433152140031011100007." .
+
+<marc/book/YV3XHZFQ/28>
+  m:ind1 "0" ;
+  m:ind2 " " ;
+  m:position 28 ;
+  m:subfield <marc/book/YV3XHZFQ/28/1> ;
+  m:subfield <marc/book/YV3XHZFQ/28/2> ;
+  m:subfield <marc/book/YV3XHZFQ/28/3> ;
+  m:subfield <marc/book/YV3XHZFQ/28/4> ;
+  m:subfield <marc/book/YV3XHZFQ/28/5> ;
+  m:subfield <marc/book/YV3XHZFQ/28/6> ;
+  m:tag "700" .
+
+<marc/book/YV3XHZFQ>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/YV3XHZFQ.xml> ;
+  m:field <marc/book/YV3XHZFQ/28> ;
+  m:key "YV3XHZFQ" ;
+  m:track "book" .
+
+<marc/book/ZMV6ZMWC/26/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Journal of artists' books." .
+
+<marc/book/ZMV6ZMWC/26/2>
+  m:code "0" ;
+  m:position 2 ;
+  m:value "http://id.loc.gov/authorities/names/n2023036769" .
+
+<marc/book/ZMV6ZMWC/26/3>
+  m:code "1" ;
+  m:position 3 ;
+  m:value "http://viaf.org/viaf/203168839482045400765." .
+
+<marc/book/ZMV6ZMWC/26>
+  m:ind1 "0" ;
+  m:ind2 " " ;
+  m:position 26 ;
+  m:subfield <marc/book/ZMV6ZMWC/26/1> ;
+  m:subfield <marc/book/ZMV6ZMWC/26/2> ;
+  m:subfield <marc/book/ZMV6ZMWC/26/3> ;
+  m:tag "730" .
+
+<marc/book/ZMV6ZMWC/27/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Journal of artists' books." .
+
+<marc/book/ZMV6ZMWC/27/2>
+  m:code "n" ;
+  m:position 2 ;
+  m:value "No. 30 (Supplement)" .
+
+<marc/book/ZMV6ZMWC/27>
+  m:ind1 "0" ;
+  m:ind2 " " ;
+  m:position 27 ;
+  m:subfield <marc/book/ZMV6ZMWC/27/1> ;
+  m:subfield <marc/book/ZMV6ZMWC/27/2> ;
+  m:tag "730" .
+
+<marc/book/ZMV6ZMWC>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/ZMV6ZMWC.xml> ;
+  m:field <marc/book/ZMV6ZMWC/26> ;
+  m:field <marc/book/ZMV6ZMWC/27> ;
+  m:key "ZMV6ZMWC" ;
+  m:track "book" .
+
+<marc/reference/9KWSCPAU/22/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "University of California, Los Angeles." .
+
+<marc/reference/9KWSCPAU/22/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "Library." .
+
+<marc/reference/9KWSCPAU/22/3>
+  m:code "0" ;
+  m:position 3 ;
+  m:value "http://id.loc.gov/authorities/names/n79055331" .
+
+<marc/reference/9KWSCPAU/22/4>
+  m:code "1" ;
+  m:position 4 ;
+  m:value "http://viaf.org/viaf/132228110" .
+
+<marc/reference/9KWSCPAU/22>
+  m:ind1 "2" ;
+  m:ind2 " " ;
+  m:position 22 ;
+  m:subfield <marc/reference/9KWSCPAU/22/1> ;
+  m:subfield <marc/reference/9KWSCPAU/22/2> ;
+  m:subfield <marc/reference/9KWSCPAU/22/3> ;
+  m:subfield <marc/reference/9KWSCPAU/22/4> ;
+  m:tag "710" .
+
+<marc/reference/9KWSCPAU/23/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Alliance for Contemporary Book Arts." .
+
+<marc/reference/9KWSCPAU/23/2>
+  m:code "0" ;
+  m:position 2 ;
+  m:value "http://id.loc.gov/authorities/names/no89006285" .
+
+<marc/reference/9KWSCPAU/23/3>
+  m:code "1" ;
+  m:position 3 ;
+  m:value "http://viaf.org/viaf/130463361" .
+
+<marc/reference/9KWSCPAU/23>
+  m:ind1 "2" ;
+  m:ind2 " " ;
+  m:position 23 ;
+  m:subfield <marc/reference/9KWSCPAU/23/1> ;
+  m:subfield <marc/reference/9KWSCPAU/23/2> ;
+  m:subfield <marc/reference/9KWSCPAU/23/3> ;
+  m:tag "710" .
+
+<marc/reference/9KWSCPAU/24/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Colecção Abracadabra." .
+
+<marc/reference/9KWSCPAU/24/2>
+  m:code "n" ;
+  m:position 2 ;
+  m:value "#3." .
+
+<marc/reference/9KWSCPAU/24>
+  m:ind1 "0" ;
+  m:ind2 " " ;
+  m:position 24 ;
+  m:subfield <marc/reference/9KWSCPAU/24/1> ;
+  m:subfield <marc/reference/9KWSCPAU/24/2> ;
+  m:tag "730" .
+
+<marc/reference/9KWSCPAU>
+  prov:wasDerivedFrom <file/sources/marc/reference-works-marc/9KWSCPAU.xml> ;
+  m:field <marc/reference/9KWSCPAU/22> ;
+  m:field <marc/reference/9KWSCPAU/23> ;
+  m:field <marc/reference/9KWSCPAU/24> ;
+  m:key "9KWSCPAU" ;
+  m:track "reference" .
+
+<marc/reference/48953MRT/28/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Pichler, Michalis." .
+
+<marc/reference/48953MRT/28/2>
+  m:code "t" ;
+  m:position 2 ;
+  m:value "Works." .
+
+<marc/reference/48953MRT/28/3>
+  m:code "k" ;
+  m:position 3 ;
+  m:value "Selections." .
+
+<marc/reference/48953MRT/28>
+  m:ind1 "1" ;
+  m:ind2 "2" ;
+  m:position 28 ;
+  m:subfield <marc/reference/48953MRT/28/1> ;
+  m:subfield <marc/reference/48953MRT/28/2> ;
+  m:subfield <marc/reference/48953MRT/28/3> ;
+  m:tag "700" .
+
+<marc/reference/48953MRT/29/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Gilbert, Annette," .
+
+<marc/reference/48953MRT/29/2>
+  m:code "d" ;
+  m:position 2 ;
+  m:value "1975-" .
+
+<marc/reference/48953MRT/29/3>
+  m:code "e" ;
+  m:position 3 ;
+  m:value "editor." .
+
+<marc/reference/48953MRT/29/4>
+  m:code "0" ;
+  m:position 4 ;
+  m:value "http://id.loc.gov/authorities/names/nb2009001807" .
+
+<marc/reference/48953MRT/29/5>
+  m:code "1" ;
+  m:position 5 ;
+  m:value "http://viaf.org/viaf/55308274" .
+
+<marc/reference/48953MRT/29/6>
+  m:code "1" ;
+  m:position 6 ;
+  m:value "http://isni.org/isni/0000000038815767." .
+
+<marc/reference/48953MRT/29>
+  m:ind1 "1" ;
+  m:ind2 " " ;
+  m:position 29 ;
+  m:subfield <marc/reference/48953MRT/29/1> ;
+  m:subfield <marc/reference/48953MRT/29/2> ;
+  m:subfield <marc/reference/48953MRT/29/3> ;
+  m:subfield <marc/reference/48953MRT/29/4> ;
+  m:subfield <marc/reference/48953MRT/29/5> ;
+  m:subfield <marc/reference/48953MRT/29/6> ;
+  m:tag "700" .
+
+<marc/reference/48953MRT/30/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Krümmell, Clemens," .
+
+<marc/reference/48953MRT/30/2>
+  m:code "e" ;
+  m:position 2 ;
+  m:value "editor." .
+
+<marc/reference/48953MRT/30>
+  m:ind1 "1" ;
+  m:ind2 " " ;
+  m:position 30 ;
+  m:subfield <marc/reference/48953MRT/30/1> ;
+  m:subfield <marc/reference/48953MRT/30/2> ;
+  m:tag "700" .
+
+<marc/reference/48953MRT>
+  prov:wasDerivedFrom <file/sources/marc/reference-works-marc/48953MRT.xml> ;
+  m:field <marc/reference/48953MRT/28> ;
+  m:field <marc/reference/48953MRT/29> ;
+  m:field <marc/reference/48953MRT/30> ;
+  m:key "48953MRT" ;
+  m:track "reference" .
+
+<marc/reference/GIYZGQW3/20/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Virginia Commonwealth University." .
+
+<marc/reference/GIYZGQW3/20/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "School of the Arts." .
+
+<marc/reference/GIYZGQW3/20/3>
+  m:code "0" ;
+  m:position 3 ;
+  m:value "http://id.loc.gov/authorities/names/n77012538" .
+
+<marc/reference/GIYZGQW3/20/4>
+  m:code "1" ;
+  m:position 4 ;
+  m:value "http://viaf.org/viaf/145391156" .
+
+<marc/reference/GIYZGQW3/20>
+  m:ind1 "2" ;
+  m:ind2 " " ;
+  m:position 20 ;
+  m:subfield <marc/reference/GIYZGQW3/20/1> ;
+  m:subfield <marc/reference/GIYZGQW3/20/2> ;
+  m:subfield <marc/reference/GIYZGQW3/20/3> ;
+  m:subfield <marc/reference/GIYZGQW3/20/4> ;
+  m:tag "710" .
+
+<marc/reference/GIYZGQW3/21/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "James Branch Cabell Library." .
+
+<marc/reference/GIYZGQW3/21/2>
+  m:code "0" ;
+  m:position 2 ;
+  m:value "http://id.loc.gov/authorities/names/no00001688" .
+
+<marc/reference/GIYZGQW3/21/3>
+  m:code "1" ;
+  m:position 3 ;
+  m:value "http://viaf.org/viaf/150366857" .
+
+<marc/reference/GIYZGQW3/21>
+  m:ind1 "2" ;
+  m:ind2 " " ;
+  m:position 21 ;
+  m:subfield <marc/reference/GIYZGQW3/21/1> ;
+  m:subfield <marc/reference/GIYZGQW3/21/2> ;
+  m:subfield <marc/reference/GIYZGQW3/21/3> ;
+  m:tag "710" .
+
+<marc/reference/GIYZGQW3/22/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Anderson Gallery." .
+
+<marc/reference/GIYZGQW3/22/2>
+  m:code "0" ;
+  m:position 2 ;
+  m:value "http://id.loc.gov/authorities/names/n82144406" .
+
+<marc/reference/GIYZGQW3/22/3>
+  m:code "1" ;
+  m:position 3 ;
+  m:value "http://viaf.org/viaf/152073821" .
+
+<marc/reference/GIYZGQW3/22>
+  m:ind1 "2" ;
+  m:ind2 " " ;
+  m:position 22 ;
+  m:subfield <marc/reference/GIYZGQW3/22/1> ;
+  m:subfield <marc/reference/GIYZGQW3/22/2> ;
+  m:subfield <marc/reference/GIYZGQW3/22/3> ;
+  m:tag "710" .
+
+<marc/reference/GIYZGQW3/23/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Virginia Commission on the Arts." .
+
+<marc/reference/GIYZGQW3/23/2>
+  m:code "0" ;
+  m:position 2 ;
+  m:value "http://id.loc.gov/authorities/names/n87148414" .
+
+<marc/reference/GIYZGQW3/23/3>
+  m:code "1" ;
+  m:position 3 ;
+  m:value "http://viaf.org/viaf/158368258" .
+
+<marc/reference/GIYZGQW3/23>
+  m:ind1 "2" ;
+  m:ind2 " " ;
+  m:position 23 ;
+  m:subfield <marc/reference/GIYZGQW3/23/1> ;
+  m:subfield <marc/reference/GIYZGQW3/23/2> ;
+  m:subfield <marc/reference/GIYZGQW3/23/3> ;
+  m:tag "710" .
+
+<marc/reference/GIYZGQW3/24/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Franklin Furnace (Archive)" .
+
+<marc/reference/GIYZGQW3/24/2>
+  m:code "0" ;
+  m:position 2 ;
+  m:value "http://id.loc.gov/authorities/names/n82156010" .
+
+<marc/reference/GIYZGQW3/24/3>
+  m:code "1" ;
+  m:position 3 ;
+  m:value "http://viaf.org/viaf/135584619" .
+
+<marc/reference/GIYZGQW3/24>
+  m:ind1 "2" ;
+  m:ind2 " " ;
+  m:position 24 ;
+  m:subfield <marc/reference/GIYZGQW3/24/1> ;
+  m:subfield <marc/reference/GIYZGQW3/24/2> ;
+  m:subfield <marc/reference/GIYZGQW3/24/3> ;
+  m:tag "710" .
+
+<marc/reference/GIYZGQW3/25/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "For the people : contemporary artists' books from the James Branch Cabell Library Special Collections." .
+
+<marc/reference/GIYZGQW3/25>
+  m:ind1 "0" ;
+  m:ind2 "2" ;
+  m:position 25 ;
+  m:subfield <marc/reference/GIYZGQW3/25/1> ;
+  m:tag "740" .
+
+<marc/reference/GIYZGQW3/26/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Visual and sculptural bookworks." .
+
+<marc/reference/GIYZGQW3/26>
+  m:ind1 "0" ;
+  m:ind2 "2" ;
+  m:position 26 ;
+  m:subfield <marc/reference/GIYZGQW3/26/1> ;
+  m:tag "740" .
+
+<marc/reference/GIYZGQW3>
+  prov:wasDerivedFrom <file/sources/marc/reference-works-marc/GIYZGQW3.xml> ;
+  m:field <marc/reference/GIYZGQW3/20> ;
+  m:field <marc/reference/GIYZGQW3/21> ;
+  m:field <marc/reference/GIYZGQW3/22> ;
+  m:field <marc/reference/GIYZGQW3/23> ;
+  m:field <marc/reference/GIYZGQW3/24> ;
+  m:field <marc/reference/GIYZGQW3/25> ;
+  m:field <marc/reference/GIYZGQW3/26> ;
+  m:key "GIYZGQW3" ;
+  m:track "reference" .
+
+<table/740-variant-titles/3>
+  xyz:canonicalKey "SBHTIS7I" ;
+  xyz:note "the English half of the 245" ;
+  xyz:title "Book of thorn & eth, being footnotes to sweethearts and other things" ;
+  xyz:variantType "portion" ;
+  a t:VariantTitle ;
+  prov:wasDerivedFrom <file/sources/titles/740-variant-titles.csv> ;
+  t:position 3 .
+
+<table/740-variant-titles/4>
+  xyz:canonicalKey "CILFET8W" ;
+  xyz:note "singular form of Wind blown clouds (245)" ;
+  xyz:title "Wind blown cloud" ;
+  a t:VariantTitle ;
+  prov:wasDerivedFrom <file/sources/titles/740-variant-titles.csv> ;
+  t:position 4 .
+
+<table/agents/2744>
+  xyz:agentKey "n79012744" ;
+  xyz:agentUri "http://viaf.org/viaf/77581714" ;
+  xyz:canonicalKey "9LGSSWF6" ;
+  xyz:label "Bytheriver, Marylee" ;
+  xyz:matchedBy "name" ;
+  xyz:name "Bytheriver, Marylee" ;
+  xyz:position "10" ;
+  xyz:source "book" ;
+  xyz:tag "100" ;
+  a t:Agent ;
+  prov:wasDerivedFrom <file/sources/creators/agents.csv> ;
+  t:position 2744 .
+
+<table/agents/2745>
+  xyz:agentKey "houston-sam" ;
+  xyz:agentUri "https://dkglab.github.io/ns/artists-books/creator/houston-sam" ;
+  xyz:canonicalKey "9LGSSWF6" ;
+  xyz:label "Houston, Sam" ;
+  xyz:matchedBy "new" ;
+  xyz:name "Houston, Sam" ;
+  xyz:position "26" ;
+  xyz:source "book" ;
+  xyz:tag "700" ;
+  a t:Agent ;
+  prov:wasDerivedFrom <file/sources/creators/agents.csv> ;
+  t:position 2745 .
+
+<table/agents/2746>
+  xyz:agentKey "no98071519" ;
+  xyz:agentUri "https://dkglab.github.io/ns/artists-books/creator/no98071519" ;
+  xyz:canonicalKey "9LGSSWF6" ;
+  xyz:label "Lunation Press" ;
+  xyz:matchedBy "name" ;
+  xyz:name "Lunation Press" ;
+  xyz:position "27" ;
+  xyz:source "book" ;
+  xyz:tag "710" ;
+  a t:Agent ;
+  prov:wasDerivedFrom <file/sources/creators/agents.csv> ;
+  t:position 2746 .
+
+<table/agents/2782>
+  xyz:agentKey "estrella-camila" ;
+  xyz:agentUri "https://dkglab.github.io/ns/artists-books/creator/estrella-camila" ;
+  xyz:canonicalKey "9N4B4C7A" ;
+  xyz:label "Estrella, Camila" ;
+  xyz:matchedBy "new" ;
+  xyz:name "Estrella, Camila" ;
+  xyz:position "10" ;
+  xyz:source "book" ;
+  xyz:tag "100" ;
+  a t:Agent ;
+  prov:wasDerivedFrom <file/sources/creators/agents.csv> ;
+  t:position 2782 .
+
+<table/agents/2783>
+  xyz:agentKey "medina-javiera" ;
+  xyz:agentUri "https://dkglab.github.io/ns/artists-books/creator/medina-javiera" ;
+  xyz:canonicalKey "9N4B4C7A" ;
+  xyz:label "Medina, Javiera" ;
+  xyz:matchedBy "new" ;
+  xyz:name "Medina, Javiera" ;
+  xyz:position "28" ;
+  xyz:source "book" ;
+  xyz:tag "700" ;
+  a t:Agent ;
+  prov:wasDerivedFrom <file/sources/creators/agents.csv> ;
+  t:position 2783 .
+
+<table/agents/2784>
+  xyz:agentKey "grillo-andres" ;
+  xyz:agentUri "https://dkglab.github.io/ns/artists-books/creator/grillo-andres" ;
+  xyz:canonicalKey "9N4B4C7A" ;
+  xyz:label "Grillo, Andrés" ;
+  xyz:matchedBy "new" ;
+  xyz:name "Grillo, Andrés" ;
+  xyz:position "29" ;
+  xyz:source "book" ;
+  xyz:tag "700" ;
+  a t:Agent ;
+  prov:wasDerivedFrom <file/sources/creators/agents.csv> ;
+  t:position 2784 .
+
+<table/agents/3039>
+  xyz:agentKey "n79076107" ;
+  xyz:agentUri "http://viaf.org/viaf/41844743" ;
+  xyz:canonicalKey "AEUXKMM7" ;
+  xyz:label "Paz, Octavio, 1914-1998" ;
+  xyz:matchedBy "identifier" ;
+  xyz:name "Paz, Octavio" ;
+  xyz:position "15" ;
+  xyz:source "book" ;
+  xyz:tag "100" ;
+  xyz:wikidata "Q46739" ;
+  a t:Agent ;
+  prov:wasDerivedFrom <file/sources/creators/agents.csv> ;
+  t:position 3039 .
+
+<table/agents/3040>
+  xyz:agentKey "n50006652" ;
+  xyz:agentUri "http://viaf.org/viaf/100187143" ;
+  xyz:canonicalKey "AEUXKMM7" ;
+  xyz:label "Motherwell, Robert" ;
+  xyz:matchedBy "identifier" ;
+  xyz:name "Motherwell, Robert" ;
+  xyz:position "34" ;
+  xyz:source "book" ;
+  xyz:tag "700" ;
+  xyz:wikidata "Q165275" ;
+  a t:Agent ;
+  prov:wasDerivedFrom <file/sources/creators/agents.csv> ;
+  t:position 3040 .
+
+<table/agents/3041>
+  xyz:agentKey "n79058232" ;
+  xyz:agentUri "http://viaf.org/viaf/44321604" ;
+  xyz:canonicalKey "AEUXKMM7" ;
+  xyz:label "Weinberger, Eliot" ;
+  xyz:matchedBy "identifier" ;
+  xyz:name "Weinberger, Eliot" ;
+  xyz:position "35" ;
+  xyz:source "book" ;
+  xyz:tag "700" ;
+  xyz:wikidata "Q1329611" ;
+  a t:Agent ;
+  prov:wasDerivedFrom <file/sources/creators/agents.csv> ;
+  t:position 3041 .
+
+<table/agents/3042>
+  xyz:agentKey "nr95035242" ;
+  xyz:agentUri "http://viaf.org/viaf/29427237" ;
+  xyz:canonicalKey "AEUXKMM7" ;
+  xyz:label "Shiff, Ben" ;
+  xyz:matchedBy "identifier" ;
+  xyz:name "Shiff, Ben" ;
+  xyz:position "36" ;
+  xyz:source "book" ;
+  xyz:tag "700" ;
+  xyz:wikidata "Q135747183" ;
+  a t:Agent ;
+  prov:wasDerivedFrom <file/sources/creators/agents.csv> ;
+  t:position 3042 .
+
+<table/agents/3043>
+  xyz:agentKey "no2002030897" ;
+  xyz:agentUri "http://viaf.org/viaf/31660836" ;
+  xyz:canonicalKey "AEUXKMM7" ;
+  xyz:label "Patton, James Richard, 1928-2020" ;
+  xyz:matchedBy "identifier" ;
+  xyz:name "Patton, James Richard" ;
+  xyz:position "37" ;
+  xyz:source "book" ;
+  xyz:tag "700" ;
+  xyz:wikidata "Q110623014" ;
+  a t:Agent ;
+  prov:wasDerivedFrom <file/sources/creators/agents.csv> ;
+  t:position 3043 .
+
+<table/agents/3044>
+  xyz:agentKey "n79076107" ;
+  xyz:agentUri "http://viaf.org/viaf/41844743" ;
+  xyz:canonicalKey "AEUXKMM7" ;
+  xyz:label "Paz, Octavio, 1914-1998" ;
+  xyz:matchedBy "heading" ;
+  xyz:name "Paz, Octavio" ;
+  xyz:position "38" ;
+  xyz:source "book" ;
+  xyz:tag "700" ;
+  xyz:wikidata "Q46739" ;
+  a t:Agent ;
+  prov:wasDerivedFrom <file/sources/creators/agents.csv> ;
+  t:position 3044 .
+
+<table/agents/3045>
+  xyz:agentKey "n79076107" ;
+  xyz:agentUri "http://viaf.org/viaf/41844743" ;
+  xyz:canonicalKey "AEUXKMM7" ;
+  xyz:label "Paz, Octavio, 1914-1998" ;
+  xyz:matchedBy "heading" ;
+  xyz:name "Paz, Octavio" ;
+  xyz:position "39" ;
+  xyz:source "book" ;
+  xyz:tag "700" ;
+  xyz:wikidata "Q46739" ;
+  a t:Agent ;
+  prov:wasDerivedFrom <file/sources/creators/agents.csv> ;
+  t:position 3045 .
+
+<table/agents/3046>
+  xyz:agentKey "n80036752" ;
+  xyz:agentUri "http://viaf.org/viaf/135877306" ;
+  xyz:canonicalKey "AEUXKMM7" ;
+  xyz:label "Limited Editions Club" ;
+  xyz:matchedBy "identifier" ;
+  xyz:name "Limited Editions Club" ;
+  xyz:position "40" ;
+  xyz:source "book" ;
+  xyz:tag "710" ;
+  xyz:wikidata "Q109767544" ;
+  a t:Agent ;
+  prov:wasDerivedFrom <file/sources/creators/agents.csv> ;
+  t:position 3046 .
+
+<table/agents/3047>
+  xyz:agentKey "n88098444" ;
+  xyz:agentUri "http://viaf.org/viaf/152922390" ;
+  xyz:canonicalKey "AEUXKMM7" ;
+  xyz:label "Stamperia Valdonega" ;
+  xyz:matchedBy "identifier" ;
+  xyz:name "Stamperia Valdonega" ;
+  xyz:position "41" ;
+  xyz:source "book" ;
+  xyz:tag "710" ;
+  xyz:wikidata "Q3968092" ;
+  a t:Agent ;
+  prov:wasDerivedFrom <file/sources/creators/agents.csv> ;
+  t:position 3047 .
+
+<table/agents/3048>
+  xyz:agentKey "n85349171" ;
+  xyz:agentUri "http://viaf.org/viaf/126958881" ;
+  xyz:canonicalKey "AEUXKMM7" ;
+  xyz:label "Wild Carrot Letterpress" ;
+  xyz:matchedBy "identifier" ;
+  xyz:name "Wild Carrot Letterpress" ;
+  xyz:position "42" ;
+  xyz:source "book" ;
+  xyz:tag "710" ;
+  xyz:wikidata "Q138380040" ;
+  a t:Agent ;
+  prov:wasDerivedFrom <file/sources/creators/agents.csv> ;
+  t:position 3048 .
+
+<table/agents/3049>
+  xyz:agentKey "no97054851" ;
+  xyz:agentUri "http://viaf.org/viaf/124645636" ;
+  xyz:canonicalKey "AEUXKMM7" ;
+  xyz:label "Heritage Printers" ;
+  xyz:matchedBy "identifier" ;
+  xyz:name "Heritage Printers" ;
+  xyz:position "43" ;
+  xyz:source "book" ;
+  xyz:tag "710" ;
+  xyz:wikidata "Q138379662" ;
+  a t:Agent ;
+  prov:wasDerivedFrom <file/sources/creators/agents.csv> ;
+  t:position 3049 .
+
+<table/agents/3050>
+  xyz:agentKey "n2010056978" ;
+  xyz:agentUri "http://viaf.org/viaf/126975393" ;
+  xyz:canonicalKey "AEUXKMM7" ;
+  xyz:label "Trestle Editions" ;
+  xyz:matchedBy "identifier" ;
+  xyz:name "Trestle Editions" ;
+  xyz:position "44" ;
+  xyz:source "book" ;
+  xyz:tag "710" ;
+  a t:Agent ;
+  prov:wasDerivedFrom <file/sources/creators/agents.csv> ;
+  t:position 3050 .
+
+<table/agents/3703>
+  xyz:agentKey "finlay-alec-1966" ;
+  xyz:agentUri "https://dkglab.github.io/ns/artists-books/creator/finlay-alec-1966" ;
+  xyz:canonicalKey "CILFET8W" ;
+  xyz:label "Finlay, Alec, 1966-" ;
+  xyz:matchedBy "name" ;
+  xyz:name "Finlay, Alec" ;
+  xyz:position "20" ;
+  xyz:source "book" ;
+  xyz:tag "100" ;
+  xyz:wikidata "Q4714133" ;
+  a t:Agent ;
+  prov:wasDerivedFrom <file/sources/creators/agents.csv> ;
+  t:position 3703 .
+
+<table/agents/3704>
+  xyz:agentKey "archive-of-wind-blown-clouds" ;
+  xyz:agentUri "https://dkglab.github.io/ns/artists-books/creator/archive-of-wind-blown-clouds" ;
+  xyz:canonicalKey "CILFET8W" ;
+  xyz:label "Archive of Wind Blown Clouds" ;
+  xyz:matchedBy "new" ;
+  xyz:name "Archive of Wind Blown Clouds" ;
+  xyz:position "44" ;
+  xyz:source "book" ;
+  xyz:tag "710" ;
+  a t:Agent ;
+  prov:wasDerivedFrom <file/sources/creators/agents.csv> ;
+  t:position 3704 .
+
+<table/agents/4407>
+  xyz:agentKey "no2012126770" ;
+  xyz:agentUri "http://viaf.org/viaf/261719875" ;
+  xyz:canonicalKey "EKZAZ8Q5" ;
+  xyz:label "Taylor, Rio Aubry" ;
+  xyz:matchedBy "identifier" ;
+  xyz:name "Taylor, Rio Aubry" ;
+  xyz:position "10" ;
+  xyz:source "book" ;
+  xyz:tag "100" ;
+  a t:Agent ;
+  prov:wasDerivedFrom <file/sources/creators/agents.csv> ;
+  t:position 4407 .
+
+<table/agents/4408>
+  xyz:agentKey "no2012126770" ;
+  xyz:agentUri "http://viaf.org/viaf/261719875" ;
+  xyz:canonicalKey "EKZAZ8Q5" ;
+  xyz:label "Taylor, Rio Aubry" ;
+  xyz:matchedBy "name" ;
+  xyz:name "Taylor, Rio Aubry" ;
+  xyz:position "27" ;
+  xyz:source "book" ;
+  xyz:tag "700" ;
+  a t:Agent ;
+  prov:wasDerivedFrom <file/sources/creators/agents.csv> ;
+  t:position 4408 .
+
+<table/agents/5059>
+  xyz:agentKey "barnes-jasmine-1991" ;
+  xyz:agentUri "https://dkglab.github.io/ns/artists-books/creator/barnes-jasmine-1991" ;
+  xyz:canonicalKey "G9QRMM3T" ;
+  xyz:label "Barnes, Jasmine, 1991-" ;
+  xyz:matchedBy "heading" ;
+  xyz:name "Barnes, Jasmine" ;
+  xyz:position "55" ;
+  xyz:source "book" ;
+  xyz:tag "700" ;
+  a t:Agent ;
+  prov:wasDerivedFrom <file/sources/creators/agents.csv> ;
+  t:position 5059 .
+
+<table/agents/6074>
+  xyz:agentKey "no94029031" ;
+  xyz:agentUri "http://viaf.org/viaf/173963793" ;
+  xyz:canonicalKey "IZE38BDN" ;
+  xyz:label "Chen, Julie" ;
+  xyz:matchedBy "name" ;
+  xyz:name "Chen, Julie" ;
+  xyz:position "11" ;
+  xyz:source "book" ;
+  xyz:tag "100" ;
+  xyz:wikidata "Q17514680" ;
+  a t:Agent ;
+  prov:wasDerivedFrom <file/sources/creators/agents.csv> ;
+  t:position 6074 .
+
+<table/agents/6075>
+  xyz:agentKey "lang-robert-j" ;
+  xyz:agentUri "https://dkglab.github.io/ns/artists-books/creator/lang-robert-j" ;
+  xyz:canonicalKey "IZE38BDN" ;
+  xyz:label "Lang, Robert J." ;
+  xyz:matchedBy "new" ;
+  xyz:name "Lang, Robert J" ;
+  xyz:position "22" ;
+  xyz:source "book" ;
+  xyz:tag "700" ;
+  a t:Agent ;
+  prov:wasDerivedFrom <file/sources/creators/agents.csv> ;
+  t:position 6075 .
+
+<table/agents/6076>
+  xyz:agentKey "no99026054" ;
+  xyz:agentUri "http://viaf.org/viaf/153892316" ;
+  xyz:canonicalKey "IZE38BDN" ;
+  xyz:label "Flying Fish Press" ;
+  xyz:matchedBy "heading" ;
+  xyz:name "Flying Fish Press" ;
+  xyz:position "23" ;
+  xyz:source "book" ;
+  xyz:tag "710" ;
+  xyz:wikidata "Q116199609" ;
+  a t:Agent ;
+  prov:wasDerivedFrom <file/sources/creators/agents.csv> ;
+  t:position 6076 .
+
+<table/agents/6747>
+  xyz:agentKey "oe-kenzaburo-1935-2023" ;
+  xyz:agentUri "https://dkglab.github.io/ns/artists-books/creator/oe-kenzaburo-1935-2023" ;
+  xyz:canonicalKey "KQ6DNBBQ" ;
+  xyz:label "Ōe, Kenzaburō, 1935-2023" ;
+  xyz:matchedBy "heading" ;
+  xyz:name "Ōe, Kenzaburō" ;
+  xyz:position "63" ;
+  xyz:source "book" ;
+  xyz:tag "700" ;
+  a t:Agent ;
+  prov:wasDerivedFrom <file/sources/creators/agents.csv> ;
+  t:position 6747 .
+
+<table/agents/6748>
+  xyz:agentKey "oe-kenzaburo-1935-2023" ;
+  xyz:agentUri "https://dkglab.github.io/ns/artists-books/creator/oe-kenzaburo-1935-2023" ;
+  xyz:canonicalKey "KQ6DNBBQ" ;
+  xyz:label "Ōe, Kenzaburō, 1935-2023" ;
+  xyz:matchedBy "heading" ;
+  xyz:name "Ōe, Kenzaburō" ;
+  xyz:position "64" ;
+  xyz:source "book" ;
+  xyz:tag "700" ;
+  a t:Agent ;
+  prov:wasDerivedFrom <file/sources/creators/agents.csv> ;
+  t:position 6748 .
+
+<table/agents/8494>
+  xyz:agentKey "sarton-may-1912-1995" ;
+  xyz:agentUri "https://dkglab.github.io/ns/artists-books/creator/sarton-may-1912-1995" ;
+  xyz:canonicalKey "QTTVFKWK" ;
+  xyz:label "Sarton, May, 1912-1995" ;
+  xyz:matchedBy "new" ;
+  xyz:name "Sarton, May" ;
+  xyz:position "10" ;
+  xyz:source "book" ;
+  xyz:tag "100" ;
+  a t:Agent ;
+  prov:wasDerivedFrom <file/sources/creators/agents.csv> ;
+  t:position 8494 .
+
+<table/agents/8495>
+  xyz:agentKey "mizumura-kazue" ;
+  xyz:agentUri "https://dkglab.github.io/ns/artists-books/creator/mizumura-kazue" ;
+  xyz:canonicalKey "QTTVFKWK" ;
+  xyz:label "Mizumura, Kazue" ;
+  xyz:matchedBy "name" ;
+  xyz:name "Mizumura, Kazue" ;
+  xyz:position "22" ;
+  xyz:source "book" ;
+  xyz:tag "700" ;
+  a t:Agent ;
+  prov:wasDerivedFrom <file/sources/creators/agents.csv> ;
+  t:position 8495 .
+
+<table/agents/8496>
+  xyz:agentKey "mizumura-kazue" ;
+  xyz:agentUri "https://dkglab.github.io/ns/artists-books/creator/mizumura-kazue" ;
+  xyz:canonicalKey "QTTVFKWK" ;
+  xyz:label "Mizumura, Kazue" ;
+  xyz:matchedBy "name" ;
+  xyz:name "Mizumura, Kazue" ;
+  xyz:position "23" ;
+  xyz:source "book" ;
+  xyz:tag "700" ;
+  a t:Agent ;
+  prov:wasDerivedFrom <file/sources/creators/agents.csv> ;
+  t:position 8496 .
+
+<table/agents/9008>
+  xyz:agentKey "n50049746" ;
+  xyz:agentUri "http://viaf.org/viaf/118476147" ;
+  xyz:canonicalKey "SBHTIS7I" ;
+  xyz:label "Roth, Dieter, 1930-1998" ;
+  xyz:matchedBy "heading" ;
+  xyz:name "Roth, Dieter" ;
+  xyz:position "12" ;
+  xyz:source "book" ;
+  xyz:tag "100" ;
+  xyz:wikidata "Q25591768" ;
+  a t:Agent ;
+  prov:wasDerivedFrom <file/sources/creators/agents.csv> ;
+  t:position 9008 .
+
+<table/agents/9009>
+  xyz:agentKey "n50015746" ;
+  xyz:agentUri "http://viaf.org/viaf/51836797" ;
+  xyz:canonicalKey "SBHTIS7I" ;
+  xyz:label "Williams, Emmett" ;
+  xyz:matchedBy "name" ;
+  xyz:name "Williams, Emmett" ;
+  xyz:position "21" ;
+  xyz:source "book" ;
+  xyz:tag "700" ;
+  xyz:wikidata "Q719185" ;
+  a t:Agent ;
+  prov:wasDerivedFrom <file/sources/creators/agents.csv> ;
+  t:position 9009 .
+
+<table/agents/9525>
+  xyz:agentKey "andres-angela" ;
+  xyz:agentUri "https://dkglab.github.io/ns/artists-books/creator/andres-angela" ;
+  xyz:canonicalKey "TMNF43C5" ;
+  xyz:label "Andres, Angela" ;
+  xyz:matchedBy "name" ;
+  xyz:name "Andres, Angela" ;
+  xyz:position "9" ;
+  xyz:source "book" ;
+  xyz:tag "100" ;
+  a t:Agent ;
+  prov:wasDerivedFrom <file/sources/creators/agents.csv> ;
+  t:position 9525 .
+
+<table/agents/9526>
+  xyz:agentKey "spencer-lori" ;
+  xyz:agentUri "https://dkglab.github.io/ns/artists-books/creator/spencer-lori" ;
+  xyz:canonicalKey "TMNF43C5" ;
+  xyz:label "Spencer, Lori" ;
+  xyz:matchedBy "name" ;
+  xyz:name "Spencer, Lori" ;
+  xyz:position "25" ;
+  xyz:source "book" ;
+  xyz:tag "700" ;
+  a t:Agent ;
+  prov:wasDerivedFrom <file/sources/creators/agents.csv> ;
+  t:position 9526 .
+
+<table/agents/9527>
+  xyz:agentKey "andres-angela" ;
+  xyz:agentUri "https://dkglab.github.io/ns/artists-books/creator/andres-angela" ;
+  xyz:canonicalKey "TMNF43C5" ;
+  xyz:label "Andres, Angela" ;
+  xyz:matchedBy "name" ;
+  xyz:name "Andres, Angela" ;
+  xyz:position "26" ;
+  xyz:source "book" ;
+  xyz:tag "700" ;
+  a t:Agent ;
+  prov:wasDerivedFrom <file/sources/creators/agents.csv> ;
+  t:position 9527 .
+
+<table/agents/9528>
+  xyz:agentKey "n88159171" ;
+  xyz:agentUri "http://viaf.org/viaf/152552511" ;
+  xyz:canonicalKey "TMNF43C5" ;
+  xyz:label "Borowsky Center for Publication Arts" ;
+  xyz:matchedBy "heading" ;
+  xyz:name "Borowsky Center for Publication Arts" ;
+  xyz:position "27" ;
+  xyz:source "book" ;
+  xyz:tag "710" ;
+  a t:Agent ;
+  prov:wasDerivedFrom <file/sources/creators/agents.csv> ;
+  t:position 9528 .
+
+<table/agents/11324>
+  xyz:agentKey "no2024005161" ;
+  xyz:agentUri "http://viaf.org/viaf/27170663349306761367" ;
+  xyz:canonicalKey "YV3XHZFQ" ;
+  xyz:label "Álvarez Pablos, Pilar, 1967-" ;
+  xyz:matchedBy "identifier" ;
+  xyz:name "Álvarez Pablos, Pilar" ;
+  xyz:position "11" ;
+  xyz:source "book" ;
+  xyz:tag "100" ;
+  a t:Agent ;
+  prov:wasDerivedFrom <file/sources/creators/agents.csv> ;
+  t:position 11324 .
+
+<table/agents/11325>
+  xyz:agentKey "ovid-43-b-c-17-a-d-or-18-a-d" ;
+  xyz:agentUri "https://dkglab.github.io/ns/artists-books/creator/ovid-43-b-c-17-a-d-or-18-a-d" ;
+  xyz:canonicalKey "YV3XHZFQ" ;
+  xyz:label "Ovid, 43 B.C.-17 A.D. or 18 A.D." ;
+  xyz:matchedBy "name" ;
+  xyz:name "Ovid" ;
+  xyz:position "28" ;
+  xyz:source "book" ;
+  xyz:tag "700" ;
+  a t:Agent ;
+  prov:wasDerivedFrom <file/sources/creators/agents.csv> ;
+  t:position 11325 .
+
+<table/agents/11621>
+  xyz:agentKey "no2012055866" ;
+  xyz:agentUri "http://viaf.org/viaf/234830783" ;
+  xyz:canonicalKey "ZMV6ZMWC" ;
+  xyz:label "Carlson, Eric Timothy" ;
+  xyz:matchedBy "identifier" ;
+  xyz:name "Carlson, Eric Timothy" ;
+  xyz:position "9" ;
+  xyz:source "book" ;
+  xyz:tag "100" ;
+  a t:Agent ;
+  prov:wasDerivedFrom <file/sources/creators/agents.csv> ;
+  t:position 11621 .
+
+<table/agents/11872>
+  xyz:agentKey "no2006020697" ;
+  xyz:agentUri "http://viaf.org/viaf/256802835" ;
+  xyz:canonicalKey "48953MRT" ;
+  xyz:label "Pichler, Michalis" ;
+  xyz:matchedBy "name" ;
+  xyz:name "Pichler, Michalis" ;
+  xyz:position "28" ;
+  xyz:source "reference" ;
+  xyz:tag "700" ;
+  xyz:wikidata "Q132702150" ;
+  a t:Agent ;
+  prov:wasDerivedFrom <file/sources/creators/agents.csv> ;
+  t:position 11872 .
+
+<table/agents/11873>
+  xyz:agentKey "nb2009001807" ;
+  xyz:agentUri "http://viaf.org/viaf/55308274" ;
+  xyz:canonicalKey "48953MRT" ;
+  xyz:label "Gilbert, Annette, 1975-" ;
+  xyz:matchedBy "identifier" ;
+  xyz:name "Gilbert, Annette" ;
+  xyz:position "29" ;
+  xyz:source "reference" ;
+  xyz:tag "700" ;
+  xyz:wikidata "Q125884785" ;
+  a t:Agent ;
+  prov:wasDerivedFrom <file/sources/creators/agents.csv> ;
+  t:position 11873 .
+
+<table/agents/11874>
+  xyz:agentKey "krummell-clemens" ;
+  xyz:agentUri "https://dkglab.github.io/ns/artists-books/creator/krummell-clemens" ;
+  xyz:canonicalKey "48953MRT" ;
+  xyz:label "Krümmell, Clemens" ;
+  xyz:matchedBy "new" ;
+  xyz:name "Krümmell, Clemens" ;
+  xyz:position "30" ;
+  xyz:source "reference" ;
+  xyz:tag "700" ;
+  a t:Agent ;
+  prov:wasDerivedFrom <file/sources/creators/agents.csv> ;
+  t:position 11874 .
+
+<table/agents/11937>
+  xyz:agentKey "n79055331" ;
+  xyz:agentUri "http://viaf.org/viaf/132228110" ;
+  xyz:canonicalKey "9KWSCPAU" ;
+  xyz:label "University of California, Los Angeles. Library" ;
+  xyz:matchedBy "identifier" ;
+  xyz:name "University of California, Los Angeles" ;
+  xyz:position "22" ;
+  xyz:source "reference" ;
+  xyz:tag "710" ;
+  xyz:wikidata "Q7895173" ;
+  a t:Agent ;
+  prov:wasDerivedFrom <file/sources/creators/agents.csv> ;
+  t:position 11937 .
+
+<table/agents/11938>
+  xyz:agentKey "no89006285" ;
+  xyz:agentUri "http://viaf.org/viaf/130463361" ;
+  xyz:canonicalKey "9KWSCPAU" ;
+  xyz:label "Alliance for Contemporary Book Arts" ;
+  xyz:matchedBy "identifier" ;
+  xyz:name "Alliance for Contemporary Book Arts" ;
+  xyz:position "23" ;
+  xyz:source "reference" ;
+  xyz:tag "710" ;
+  a t:Agent ;
+  prov:wasDerivedFrom <file/sources/creators/agents.csv> ;
+  t:position 11938 .
+
+<table/agents/12014>
+  xyz:agentKey "n77012538" ;
+  xyz:agentUri "http://viaf.org/viaf/145391156" ;
+  xyz:canonicalKey "GIYZGQW3" ;
+  xyz:label "Virginia Commonwealth University. School of the Arts" ;
+  xyz:matchedBy "identifier" ;
+  xyz:name "Virginia Commonwealth University" ;
+  xyz:position "20" ;
+  xyz:source "reference" ;
+  xyz:tag "710" ;
+  xyz:wikidata "Q7906673" ;
+  a t:Agent ;
+  prov:wasDerivedFrom <file/sources/creators/agents.csv> ;
+  t:position 12014 .
+
+<table/agents/12015>
+  xyz:agentKey "no00001688" ;
+  xyz:agentUri "http://viaf.org/viaf/150366857" ;
+  xyz:canonicalKey "GIYZGQW3" ;
+  xyz:label "James Branch Cabell Library" ;
+  xyz:matchedBy "identifier" ;
+  xyz:name "James Branch Cabell Library" ;
+  xyz:position "21" ;
+  xyz:source "reference" ;
+  xyz:tag "710" ;
+  xyz:wikidata "Q67179857" ;
+  a t:Agent ;
+  prov:wasDerivedFrom <file/sources/creators/agents.csv> ;
+  t:position 12015 .
+
+<table/agents/12016>
+  xyz:agentKey "n82144406" ;
+  xyz:agentUri "http://viaf.org/viaf/132550645" ;
+  xyz:canonicalKey "GIYZGQW3" ;
+  xyz:label "Anderson Gallery" ;
+  xyz:matchedBy "identifier" ;
+  xyz:name "Anderson Gallery" ;
+  xyz:position "22" ;
+  xyz:source "reference" ;
+  xyz:tag "710" ;
+  a t:Agent ;
+  prov:wasDerivedFrom <file/sources/creators/agents.csv> ;
+  t:position 12016 .
+
+<table/agents/12017>
+  xyz:agentKey "n87148414" ;
+  xyz:agentUri "http://viaf.org/viaf/158368258" ;
+  xyz:canonicalKey "GIYZGQW3" ;
+  xyz:label "Virginia Commission on the Arts" ;
+  xyz:matchedBy "identifier" ;
+  xyz:name "Virginia Commission on the Arts" ;
+  xyz:position "23" ;
+  xyz:source "reference" ;
+  xyz:tag "710" ;
+  xyz:wikidata "Q7772816" ;
+  a t:Agent ;
+  prov:wasDerivedFrom <file/sources/creators/agents.csv> ;
+  t:position 12017 .
+
+<table/agents/12018>
+  xyz:agentKey "n82156010" ;
+  xyz:agentUri "http://viaf.org/viaf/135584619" ;
+  xyz:canonicalKey "GIYZGQW3" ;
+  xyz:label "Franklin Furnace (Archive)" ;
+  xyz:matchedBy "identifier" ;
+  xyz:name "Franklin Furnace (Archive)" ;
+  xyz:position "24" ;
+  xyz:source "reference" ;
+  xyz:tag "710" ;
+  xyz:wikidata "Q5491517" ;
+  a t:Agent ;
+  prov:wasDerivedFrom <file/sources/creators/agents.csv> ;
+  t:position 12018 .

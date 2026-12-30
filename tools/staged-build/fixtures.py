@@ -8,14 +8,19 @@
 A fixture is a directory, tests/rules/<name>/:
 
   input.ttl     what the rules read: records and rows from graph/source/
+  made-up.ttl   more of it, written by hand, for a case that no record has yet;
+                only if there is one, and `make fixture` leaves it alone
   expected.ttl  every triple they should give, each annotated with the rule and
                 the field or row it came from
   rules.ttl     the rules, only if they are not rules/<name>.ttl
 
 The rules run in our runner and again in PurRDF, an independent engine, which
 must infer the same. `make fixture` writes input.ttl: OF lists works by key, each
-of which brings its MARC records and the table rows with its key in a cell, whole
-tables by name, and single rows as they are in their IRIs (agents/5).
+of which brings its MARC records and the table rows with its key in a cell, single
+fields by key and position (225WX3DB/9), whole tables by name, and single rows as
+they are in their IRIs (agents/5). Of a record, it keeps only the fields that the
+rules name in a dct:source. A rule that reads another field, and doesn't say so,
+finds nothing here.
 """
 import argparse
 import difflib
@@ -34,11 +39,13 @@ PREFIXES = {
     "bf": "http://id.loc.gov/ontologies/bibframe/",
     "bflc": "http://id.loc.gov/ontologies/bflc/",
     "m": AB + "marc#",
+    "madsrdf": "http://www.loc.gov/mads/rdf/v1#",
     "owl": "http://www.w3.org/2002/07/owl#",
     "prov": "http://www.w3.org/ns/prov#",
     "rdf": RDF,
     "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
     "rule": AB + "rule/",
+    "schema": "https://schema.org/",
     "sh": SH,
     "t": AB + "table#",
     "wd": "http://www.wikidata.org/entity/",
@@ -116,11 +123,17 @@ def annotated(graph, provenance):
 
 # ---- The commands ----------------------------------------------------------
 
+def rules_file(name):
+    own = f"{HOME}/{name}/rules.ttl"
+    return own if os.path.exists(own) else f"rules/{name}.ttl"
+
+
 def run_ours(name, rules, data, classpath, tmp):
     graph, provenance = f"{tmp}/graph.nt", f"{tmp}/provenance.nt"
     done = subprocess.run(
         ["java", "-cp", classpath, "Rules", "--rules", "rules/prefixes.ttl", "--rules", rules,
-         "--rule-set", f"{AB}rule/{name}", "--data", data, "--out", graph, "--provenance", provenance],
+         "--rule-set", f"{AB}rule/{name}", *(arg for path in data for arg in ("--data", path)),
+         "--out", graph, "--provenance", provenance],
         capture_output=True, text=True)
     if done.returncode:
         raise SystemExit(done.stderr)
@@ -133,19 +146,18 @@ def run_purrdf(rules, data):
     except ImportError:
         raise SystemExit("PurRDF is not installed; run this through `make test-rules`")
     text = "".join(open(path, encoding="utf-8").read() for path in ("rules/prefixes.ttl", rules))
-    nt = subprocess.run(["tools/jena/bin/riot", "-q", "--output=nt", data], check=True,
+    nt = subprocess.run(["tools/jena/bin/riot", "-q", "--output=nt", *data], check=True,
                         capture_output=True, encoding="utf-8").stdout
     return purrdf.shacl.apply_rules(nt, text, shapes_base=AB)["inferred"]
 
 
 def test(name, classpath, update):
     """Whether the fixture passes."""
-    folder = f"{HOME}/{name}"
-    own = f"{folder}/rules.ttl"
-    rules = own if os.path.exists(own) else f"rules/{name}.ttl"
+    folder, rules = f"{HOME}/{name}", rules_file(name)
     expected_file, problems = f"{folder}/expected.ttl", []
+    data = [path for path in (f"{folder}/input.ttl", f"{folder}/made-up.ttl") if os.path.exists(path)]
     with tempfile.TemporaryDirectory() as tmp:
-        graph, provenance = run_ours(name, rules, f"{folder}/input.ttl", classpath, tmp)
+        graph, provenance = run_ours(name, rules, data, classpath, tmp)
         actual = annotated(graph, provenance)
         if update:
             with open(expected_file, "w", encoding="utf-8") as out:
@@ -158,7 +170,7 @@ def test(name, classpath, update):
         # and no sh:sourceRule, which it can't record from Python.
         ours = set(triples(graph)) | {t for t in triples(provenance) if not t[0].startswith(f"<{AB}derivation/")}
         with open(f"{tmp}/purrdf.nt", "w", encoding="utf-8") as out:
-            out.write(run_purrdf(rules, f"{folder}/input.ttl"))
+            out.write(run_purrdf(rules, data))
         theirs = set(triples(f"{tmp}/purrdf.nt"))
         problems += [f"only our runner infers: {' '.join(t)}" for t in sorted(ours - theirs)[:10]]
         problems += [f"only PurRDF infers: {' '.join(t)}" for t in sorted(theirs - ours)[:10]]
@@ -169,25 +181,37 @@ def test(name, classpath, update):
 
 
 def extract(name, wanted):
-    keys = {w for w in wanted if re.fullmatch("[A-Z0-9]{8}", w)}
-    tables = set(wanted) - keys  # and single rows
+    works = {w for w in wanted if re.fullmatch("[A-Z0-9]{8}", w)}
+    fields = {w for w in wanted if re.fullmatch("[A-Z0-9]{8}/[0-9]+", w)}
+    tables = set(wanted) - works - fields  # and single rows
+    records = works | {w.split("/")[0] for w in fields}
     rows, found = defaultdict(list), set()
     for s, p, o in raw("graph/source/marc.nt"):
-        key = re.split("[/>]", s.removeprefix(f"<{AB}marc/"))[1]
-        if key in keys:
+        track, key, *field = s.removeprefix(f"<{AB}marc/").rstrip(">").split("/")
+        if key in works or key in records and (not field or f"{key}/{field[0]}" in fields):
             rows[s].append((p, o))
-            found.add(key)
+            found |= {key, "/".join([key, *field[:1]])}
+    # Leave out the fields with a tag that the rules don't name, then every link to
+    # a field that is not here.
+    with open(rules_file(name), encoding="utf-8") as rules:
+        tags = set(re.findall(r"\bmarctag:(\w+)", rules.read()))
+    unread = {s for s, cells in rows.items() for p, o in cells
+              if p == f"<{AB}marc#tag>" and o.strip('"') not in tags}
+    rows = {s: cells for s, cells in rows.items()
+            if s not in unread and s.rpartition("/")[0] + ">" not in unread}
+    rows = {s: [(p, o) for p, o in cells if p != f"<{AB}marc#field>" or o in rows]
+            for s, cells in rows.items()}
     table_rows = defaultdict(list)
     for s, p, o in raw("graph/source/tables.nt"):
         table_rows[s].append((p, o))
     for s, cells in table_rows.items():
         row = s.removeprefix(f"<{AB}table/").rstrip(">")
         named = {row, row.split("/")[0]} & tables
-        mentioned = {o.strip('"') for _, o in cells} & keys
-        if named or mentioned:
+        values = {o.strip('"') for _, o in cells}
+        if named or values & works or any(set(f.split("/")) <= values for f in fields):
             rows[s] = cells
-            found |= named | mentioned
-    if missing := (keys | tables) - found:
+            found |= named | values & works
+    if missing := set(wanted) - found:
         raise SystemExit(f"not in graph/source/: {', '.join(sorted(missing))}")
     os.makedirs(f"{HOME}/{name}", exist_ok=True)
     with open(f"{HOME}/{name}/input.ttl", "w", encoding="utf-8") as out:

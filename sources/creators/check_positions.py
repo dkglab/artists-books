@@ -2,7 +2,7 @@
 """Fail if agents.csv no longer matches the MARC records (#184).
 
 rules/contributions.ttl finds the field of each row of agents.csv by its
-position, as does queries/artists-books.rq for the creators of related works, and a
+position, as does rules/related-works.ttl for the creators of related works, and a
 field's position shifts whenever its record is re-harvested. A stale agents.csv
 does not fail to join: a shifted position can land on another field of the same
 tag and credit the wrong agent, with no error. So before the graphs are built,

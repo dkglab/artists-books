@@ -187,17 +187,20 @@ change, checked against the W3C tests. The rule bodies are ordinary SPARQL
 
 ## Where things stand
 
-Steps 1 and 2 are done. They are four stacked PRs awaiting review:
+Steps 1 to 3 are done, and the [review](#when-to-stop-and-reconsider) is next. They
+are five stacked PRs awaiting review:
 [#284](https://github.com/dkglab/artists-books/pull/284) has the runner,
 [#285](https://github.com/dkglab/artists-books/pull/285) the foundation,
 [#286](https://github.com/dkglab/artists-books/pull/286) the first two rule sets,
-`rules/contributions.ttl` and `rules/agents.ttl`, and the last one records in
-`agents.csv` how each agent was chosen. [`rules/README.md`](rules/README.md) says
-how to add another rule set.
+`rules/contributions.ttl` and `rules/agents.ttl`,
+[#287](https://github.com/dkglab/artists-books/pull/287) records in `agents.csv` how
+each agent was chosen, and [#288](https://github.com/dkglab/artists-books/pull/288) has
+`rules/related-works.ttl`. [`rules/README.md`](rules/README.md) says how to add another
+rule set.
 
-The rules give the same 62,275 contribution, role and agent triples as the queries
-they replace. `artists-books.rq` is about 180 lines shorter, and
-`reference-works.rq` 135.
+The rules give the same 62,275 contribution, role and agent triples, and the same
+3,405 about related works, as the queries they replace. `artists-books.rq` is 484
+lines shorter than on `main`, and `reference-works.rq` 135.
 
 ## How each step is checked
 
@@ -284,13 +287,18 @@ self-contained query until the pattern is settled.
 
 ### 3. Related works
 
-- [ ] Port 740, 730 and 7xx name/title entries: `bf:relatedTo`, `bf:Relation`,
-      work identifiers, and the related work's own contribution.
-- [ ] Include 740s that are really variant titles
+- [x] Port 740, 730 and 7xx name/title entries: `bf:relatedTo`, `bf:Relation`,
+      work identifiers, and the related work's own contribution. Books only, as
+      before: 41 such fields of reference works are still not used.
+- [x] Include 740s that are really variant titles
       (`740-variant-titles.csv`). The same field becomes one or the other, so
-      the decision belongs in one query.
-- [ ] Keep the hash inputs for the related-work URIs byte for byte, or every
+      the decision is in one rule, `rule:related-title-740`.
+- [x] Keep the hash inputs for the related-work URIs byte for byte, or every
       URI changes.
+- [x] Remove the name/title branch and the `agents.csv` join from
+      `artists-books.rq`.
+- [x] Let `make fixture` take single fields, and leave out those that no rule in the
+      set names in its `dct:source`. Whole records made this fixture 11,000 lines.
 
 ### 4. Identifiers
 
@@ -361,8 +369,11 @@ self-contained query until the pattern is settled.
   300 `$c`, 21 for 520 `$a`, and 2 each for 250 and 546. The new rules should
   take the first by position, or keep them all. Either way, expect differences
   at step 7 (and for 546 at step 6), and list them in the PR.
-- **Repeated `$0` and `$1`** are common in 7xx fields. Check how step 3 picks a
-  related work's identifiers.
+- **Repeated `$0` and `$1`** are common in 7xx fields, but not in those that name a
+  related work: none has two of either.
+- **Rule sets see each other.** They all run in one graph, so a rule can pick up what
+  another file's rules gave in an earlier layer. A fixture runs one set by itself and
+  can't show this. The whole-dataset diff can.
 - **Unbound join variables match everything.** This caused #283. Don't join on a
   variable that may be unbound.
 - **`BIND` sees only its own group.** Variables bound outside a `UNION` branch
@@ -390,13 +401,14 @@ on, so treat them as approximate.
 |---|---|---|---|
 | `artists-books.rq` | 84 s | `marc.rq` | 41–50 s |
 | `publications.rq` | 59 s | Check of the MARC copy | 10 s |
-| `reference-works.rq` | 4 s | `tables.rq` (two tables) | 4 s |
+| `reference-works.rq` | 4 s | `tables.rq` (three tables) | 4 s |
 | | | Runner: load the source graph | 8–9 s |
 | | | Runner: contributions and agents | 1.5 s |
+| | | Runner: related works | 1.3 s |
 | | | Runner: write the graph and the provenance | 3 s |
 
-- **The end state should be faster**, but only the contributions and agents rules
-  have been timed.
+- **The end state should be faster**, but only the rules of steps 2 and 3 have been
+  timed.
 - **Builds are slower partway through.** Until steps 9 and 10, a full build runs
   the old queries and the new stages.
 - **Editing one record rebuilds the whole MARC copy**, about a minute with its
@@ -425,3 +437,21 @@ Steps 1–3 are the real test, since they replace the most tangled part of
 - the extra build time during the migration gets in the way of other work; or
 - the differences keep turning out to be quirks that need copying, not bugs
   worth fixing.
+
+What step 3 showed:
+
+- **The runner needed no change.** Temporary triples weren't needed either, because the
+  rules in layer 1 find their field through layer 0's annotations.
+- **There is no less code.** Without comments, `artists-books.rq` lost 186 lines, and
+  `rules/related-works.ttl` has 245, of which 79 are labels, descriptions and sources.
+  What improves is that each of the eight rules can be read, tested and traced alone.
+- **The rules themselves add 1.3 s.** The extra build time is still in making the copies
+  and loading them.
+- **Three quirks were copied**, all minor, so that the output stayed the same:
+  - Two 740s with a `$5` are about one library's copy, but still give related works
+    ("Juvenile Historical Collection").
+  - Four 730s with ind2 2 don't say that the book contains the work.
+  - Four name/title fields lose their `$n` ("Sonnets from the Portuguese", not "Sonnet
+    43"). For `EKZAZ8Q5`, a 740 then gives the same work again with its number.
+- **PurRDF** had no newer version than 5.1.5 on 29 December 2026, so there is nothing
+  new to try.

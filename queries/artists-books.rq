@@ -7,20 +7,17 @@ PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
 PREFIX bf: <http://id.loc.gov/ontologies/bibframe/>
-PREFIX bflc: <http://id.loc.gov/ontologies/bflc/>
 PREFIX wd: <http://www.wikidata.org/entity/>
 PREFIX marc: <http://www.loc.gov/MARC21/slim#>
 PREFIX foaf: <http://xmlns.com/foaf/0.1/>
 PREFIX schema: <https://schema.org/>
 PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
-PREFIX madsrdf: <http://www.loc.gov/mads/rdf/v1#>
 
 CONSTRUCT {
   ?book a ab:ArtistsBook ;
     rdfs:label ?title ;
     bf:title ?bookTitle ;
     bf:title ?variantTitle ;
-    bf:title ?variant740Title ;
     bf:title ?marc245Title ;
     ab:itemKey ?canonical_key ;
     ab:heldBySloane ?held_flag ;
@@ -34,8 +31,6 @@ CONSTRUCT {
     bf:dimensions ?dimensions ;
     bf:editionStatement ?edition ;
     bf:summary ?bookSummary ;
-    bf:relatedTo ?relatedWork ;
-    bf:relation ?relation ;
     bf:identifiedBy ?bookISBN ;
     bf:identifiedBy ?bookOCLCNum ;
     foaf:isPrimaryTopicOf ?worldcat_url ;
@@ -68,15 +63,6 @@ CONSTRUCT {
     bf:subtitle ?subtitle ;
     bf:partNumber ?part_number ;
     bf:partName ?part_name ;
-    .
-
-  # A 740 that is really another title of the book itself (#32), listed by
-  # hand in sources/titles/740-variant-titles.csv: emitted as a variant title
-  # instead of a related work.
-  ?variant740Title a bf:VariantTitle ;
-    rdfs:label ?related_title ;
-    bf:mainTitle ?related_title ;
-    bf:variantType ?v740_type ;
     .
 
   # Variant titles from MARC 246 (#20): cover, spine, parallel, portion ...
@@ -145,30 +131,6 @@ CONSTRUCT {
     ab:imageViewType ?thumbViewConcept ;
     .
 
-  ?relatedWorkContribution a bflc:PrimaryContribution ;
-    bf:agent ?creator ;
-    .
-
-  # The kind of relationship, where the field states it in $i (#32): a
-  # bf:Relation from the book to the related work, its bf:relationship the
-  # RDA designator ("Container of (work)", "Inspired by").
-  ?relation a bf:Relation ;
-    bf:relationship ?relationshipConcept ;
-    bf:associatedResource ?relatedWork ;
-    .
-
-  ?relationshipConcept a bf:Relationship ;
-    rdfs:label ?relationship_label ;
-    .
-
-  ?relatedWork
-    a bf:Work ;
-    rdfs:label ?related_title ;
-    bf:contribution ?relatedWorkContribution ;
-    madsrdf:isIdentifiedByAuthority ?relatedWorkAuthority ;
-    schema:sameAs ?relatedWorkRwo ;
-    .
-
 }
 WHERE {
   SERVICE <x-sparql-anything:location=sources/artists-books.csv> {
@@ -213,9 +175,9 @@ WHERE {
   #
   # Kept OPTIONAL so books without a MARC record still emit.
   OPTIONAL {
-    # One row per field of the kinds read one by one below: related works,
-    # variant titles and image links. Who is credited on the book is
-    # rules/contributions.ttl, not here.
+    # One row per field of the kinds read one by one below: variant titles and
+    # image links. Who is credited on the book is rules/contributions.ttl, and
+    # the works it is related to are rules/related-works.ttl, not here.
     #
     # ?illustrative_content_x is a *grouping key*, not a SAMPLE: unlike extent /
     # dimensions / edition — of which a book has exactly one — a record may
@@ -224,7 +186,7 @@ WHERE {
     # yields one row per (field, illustrative content) pair; the extra rows
     # re-assert identical triples, which collapse in RDF.
     {
-      SELECT ?canonical_key ?df ?ctag
+      SELECT ?canonical_key ?df
              (?illustrative_content_x AS ?illustrative_content)
              (?language041_x AS ?language041_code)
              (?original_language_x AS ?original_language_code)
@@ -237,12 +199,6 @@ WHERE {
              (SAMPLE(?dimensions_x) AS ?dimensions)
              (SAMPLE(?edition_x) AS ?edition)
              (SAMPLE(?summary_x) AS ?summary)
-             (SAMPLE(?related_title_x) AS ?related_title)
-             (SAMPLE(?name_title_x) AS ?name_title)
-             (SAMPLE(?from740_x) AS ?from740)
-             (SAMPLE(?relationship_x) AS ?relationship_label)
-             (SAMPLE(?work_authority_x) AS ?work_authority)
-             (SAMPLE(?work_rwo_x) AS ?work_rwo)
              (SAMPLE(?images_at_x) AS ?images_at)
              (SAMPLE(?marc_title_x) AS ?marc_title)
              (SAMPLE(?main_title_x) AS ?marc_main_title)
@@ -255,11 +211,6 @@ WHERE {
              (SAMPLE(?variant_part_number_x) AS ?variant_part_number)
              (SAMPLE(?variant_part_name_x) AS ?variant_part_name)
              (SAMPLE(?variant_type_x) AS ?variant_type)
-             (SAMPLE(?name_x)  AS ?related_creator_name)
-             # "-" for a row that is not a name/title field (740, 246, 856 ...).
-             # Left unbound, it would match every agents.csv row of the book in
-             # the join below.
-             (COALESCE(SAMPLE(?position_x), "-") AS ?field_position)
       WHERE {
         SERVICE <x-sparql-anything:location=sources/marc/artists-books-marc/> {
           # Per-record MARC directory (#81): one MARCXML document per record. The
@@ -577,193 +528,9 @@ WHERE {
           # carrying canonical_key and the fields read above.
           OPTIONAL {
           {
-            # Related titles from MARC 740 (#32): one row per 740 field, carrying
-            # ?df but no ?ctag, so the GROUP BY below gives each field its own
-            # group. Trailing cataloguing punctuation is stripped as for the
-            # other MARC fields -- except from $a when a $n follows, where
-            # "Tabe." + "#11." reads correctly as "Tabe. #11".
-            #
-            # A 740 with ind2 2 is an analytical entry: a work the book
-            # contains -- one piece of a collection ("[Totems]": "Double caution
-            # totem"), a later work in a 245 without a collective title ("Por la
-            # mañana ; Por la noche"), or a contained work's title in another
-            # language. So it gets the "Container of (work)" relationship a 7xx
-            # $i would state. The few that are really another title of the book
-            # itself are moved to variant titles by hand (see ?v740_hit below).
-            ?record fx:anySlot ?df .
-            ?df a marc:datafield ; xyz:tag "740" .
-            BIND(true AS ?from740_x)
-            OPTIONAL { ?df xyz:ind2 "2" . BIND("Container of (work)" AS ?relationship_x) }
-
-            ?df fx:anySlot ?sf740a .
-            ?sf740a xyz:code "a" ; rdf:_1 ?related_title_a .
-
-            OPTIONAL {
-              ?df fx:anySlot ?sf740n .
-              ?sf740n xyz:code "n" ; rdf:_1 ?related_title_n .
-            }
-
-            BIND(
-              IF(
-                BOUND(?related_title_n),
-                CONCAT(
-                  REPLACE(?related_title_a, "^\\s+|\\s+$", ""),
-                  " ",
-                  REPLACE(?related_title_n, "^\\s+|[\\s.,;:/]+$", "")
-                ),
-                REPLACE(?related_title_a, "^\\s+|[\\s.,;:/]+$", "")
-              )
-              AS ?related_title_x
-            )
-            # A 740 repeating a 7xx name/title entry of the same record (an
-            # uncontrolled title access point for a work also entered under its
-            # creator: "Por la tarde" beside "Lenardón, Gloria. Por la tarde") is
-            # dropped; the 7xx is the richer entry -- creator, and often ids.
-            FILTER NOT EXISTS {
-              ?record fx:anySlot ?df740x .
-              ?df740x a marc:datafield ; xyz:tag ?tag740x .
-              FILTER(?tag740x IN ("700", "710", "711"))
-              ?df740x fx:anySlot ?sf740x .
-              ?sf740x xyz:code "t" ; rdf:_1 ?t740x_raw .
-              FILTER(LCASE(REPLACE(?t740x_raw, "^\\s+|[\\s.,;:/]+$", "")) = LCASE(?related_title_x))
-            }
-          }  # end related-title branch
-          UNION
-          {
-            # Related works from MARC 730 uniform titles (#32): one row per
-            # field, grouped on its ?df like the 740s. In this collection they
-            # are mostly the serial a book was issued in ("Journal of artists'
-            # books. No. 35 (Supplement)"), source texts (Bible, Aesop) and
-            # newspapers used as material. The title is $a, $n and $p, each
-            # after ". " as in a uniform title; $l/$s/$f/$k describe the
-            # expression, not the work, and are left out. $p can repeat
-            # ("Bible. O.T. Job XXXVIII"), so its first and second occurrence
-            # are read by subfield position (as in publications.rq: STRAFTER on
-            # the slot IRI, since fx:cardinal fails inside this SERVICE); no
-            # field here has three. Trailing punctuation is stripped from each
-            # part, except the period of a closing initialism ("O.T.").
-            ?record fx:anySlot ?df .
-            ?df a marc:datafield ; xyz:tag "730" .
-
-            ?df fx:anySlot ?sf730a .
-            ?sf730a xyz:code "a" ; rdf:_1 ?ut730a_raw .
-            OPTIONAL { ?df fx:anySlot ?sf730n . ?sf730n xyz:code "n" ; rdf:_1 ?ut730n_raw . }
-            # $i relationship designator ("Translation of:"), minus its colon.
-            OPTIONAL {
-              ?df fx:anySlot ?sf730i . ?sf730i xyz:code "i" ; rdf:_1 ?ut730i_raw .
-              BIND(REPLACE(?ut730i_raw, "^\\s+|[\\s:]+$", "") AS ?relationship_x)
-            }
-
-            # The work's identifiers (#32): $0 its LC name-title / uniform-title
-            # authority, $1 its real-world-object URI (VIAF, or an LC Hub). Read
-            # only from a field with no $l or $s: those make it an entry for an
-            # *expression* (a translation, a version), which LC authorizes
-            # separately -- "Cendrars. Prose du Transsibérien. English" -- while
-            # this node stands for the work, its title being read without them.
-            OPTIONAL {
-              ?df fx:anySlot ?sfut0 . ?sfut0 xyz:code "0" ; rdf:_1 ?ut_id0_raw .
-              BIND(REPLACE(?ut_id0_raw, "^\\s+|[\\s.]+$", "") AS ?work_authority_x)
-              FILTER(STRSTARTS(?work_authority_x, "http://id.loc.gov/authorities/"))
-              FILTER NOT EXISTS { ?df fx:anySlot ?sfutx0 . ?sfutx0 xyz:code ?utx0 . FILTER(?utx0 IN ("l", "s")) }
-            }
-            OPTIONAL {
-              ?df fx:anySlot ?sfut1 . ?sfut1 xyz:code "1" ; rdf:_1 ?ut_id1_raw .
-              BIND(REPLACE(?ut_id1_raw, "^\\s+|[\\s.]+$", "") AS ?work_rwo_x)
-              FILTER(REGEX(?work_rwo_x, "^https?://"))
-              FILTER NOT EXISTS { ?df fx:anySlot ?sfutx1 . ?sfutx1 xyz:code ?utx1 . FILTER(?utx1 IN ("l", "s")) }
-            }
-            OPTIONAL {
-              ?df fx:anySlot ?sf730p . ?sf730p xyz:code "p" ; rdf:_1 ?ut730p_raw .
-              ?df ?slot730p ?sf730p .
-              BIND(xsd:integer(STRAFTER(STR(?slot730p), "#_")) AS ?pos730p)
-              FILTER NOT EXISTS {
-                ?df fx:anySlot ?sf730e . ?sf730e xyz:code "p" . ?df ?slot730e ?sf730e .
-                FILTER(xsd:integer(STRAFTER(STR(?slot730e), "#_")) < ?pos730p)
-              }
-            }
-            OPTIONAL {
-              ?df fx:anySlot ?sf730q . ?sf730q xyz:code "p" ; rdf:_1 ?ut730q_raw .
-              ?df ?slot730q ?sf730q .
-              FILTER(xsd:integer(STRAFTER(STR(?slot730q), "#_")) > ?pos730p)
-            }
-
-            BIND(REPLACE(?ut730a_raw, "^\\s+|[\\s,;:/]+$", "") AS ?ut730a_s)
-            BIND(REPLACE(?ut730n_raw, "^\\s+|[\\s,;:/]+$", "") AS ?ut730n_s)
-            BIND(REPLACE(?ut730p_raw, "^\\s+|[\\s,;:/]+$", "") AS ?ut730p_s)
-            BIND(REPLACE(?ut730q_raw, "^\\s+|[\\s,;:/]+$", "") AS ?ut730q_s)
-            BIND(CONCAT(
-              IF(REGEX(?ut730a_s, "(^|[\\s.])[A-Z]\\.$"), ?ut730a_s, REPLACE(?ut730a_s, "\\.$", "")),
-              COALESCE(CONCAT(". ", IF(REGEX(?ut730n_s, "(^|[\\s.])[A-Z]\\.$"), ?ut730n_s, REPLACE(?ut730n_s, "\\.$", ""))), ""),
-              COALESCE(CONCAT(". ", IF(REGEX(?ut730p_s, "(^|[\\s.])[A-Z]\\.$"), ?ut730p_s, REPLACE(?ut730p_s, "\\.$", ""))), ""),
-              COALESCE(CONCAT(IF(REGEX(?ut730p_s, "\\.$"), " ", ". "), IF(REGEX(?ut730q_s, "(^|[\\s.])[A-Z]\\.$"), ?ut730q_s, REPLACE(?ut730q_s, "\\.$", ""))), "")
-            ) AS ?related_title_x)
-            FILTER(?related_title_x != "")
-          }  # end uniform-title branch
-          UNION
-          {
-            # Related works from name/title added entries (#32): a 700/710/711
-            # with a $t names a work the book is related to (inspired by, an
-            # adaptation of, a container of ...) and, in $a, that work's
-            # creator. One row per field, grouped on its ?df like the 740s. Its
-            # position, the field's slot under the record, finds the creator's
-            # agent in agents.csv (#184; see ?position_x below), which is
-            # credited here on the related work. If the book contains that work
-            # (ind2 2), rules/contributions.ttl credits it on the book too. The
-            # cleaned $a goes only into the related work's URI. The $t alone is
-            # the title: $l/$s/$f/$k describe the expression.
-            ?record fx:anySlot ?df .
-            ?df a marc:datafield ; xyz:tag ?ctag .
-            FILTER(?ctag IN ("700", "710", "711"))
-            ?record ?cslot ?df .
-            # A $5 makes the field one institution's note on its own copy, not
-            # about the work (#145). sources/creators/mine.py skips these too.
-            FILTER NOT EXISTS { ?df fx:anySlot ?sf5 . ?sf5 xyz:code "5" . }
-
-            ?df fx:anySlot ?sfta .
-            ?sfta xyz:code "a" ; rdf:_1 ?name_raw .
-            BIND(REPLACE(?name_raw, "^\\s+|[\\s.,;:/]+$", "") AS ?name_x)
-
-            ?df fx:anySlot ?sftt .
-            ?sftt xyz:code "t" ; rdf:_1 ?name_title_raw .
-
-            # $i relationship designator ("Container of (work):", "Inspired
-            # by :"), minus its colon and the space some records put before it.
-            # Without an $i, ind2 2 still says the book contains the work, as
-            # for a 740.
-            OPTIONAL { ?df fx:anySlot ?sfti . ?sfti xyz:code "i" ; rdf:_1 ?name_title_i_raw . }
-            OPTIONAL { ?df xyz:ind2 ?name_title_ind2 }
-            BIND(COALESCE(
-              REPLACE(?name_title_i_raw, "^\\s+|[\\s:]+$", ""),
-              IF(COALESCE(?name_title_ind2, "") = "2", "Container of (work)", ?sentinel)
-            ) AS ?relationship_x)
-
-            # The work's identifiers (#32): $0 its LC name-title / uniform-title
-            # authority, $1 its real-world-object URI (VIAF, or an LC Hub). Read
-            # only from a field with no $l or $s: those make it an entry for an
-            # *expression* (a translation, a version), which LC authorizes
-            # separately -- "Cendrars. Prose du Transsibérien. English" -- while
-            # this node stands for the work, its title being read without them.
-            OPTIONAL {
-              ?df fx:anySlot ?sfnt0 . ?sfnt0 xyz:code "0" ; rdf:_1 ?nt_id0_raw .
-              BIND(REPLACE(?nt_id0_raw, "^\\s+|[\\s.]+$", "") AS ?work_authority_x)
-              FILTER(STRSTARTS(?work_authority_x, "http://id.loc.gov/authorities/"))
-              FILTER NOT EXISTS { ?df fx:anySlot ?sfntx0 . ?sfntx0 xyz:code ?ntx0 . FILTER(?ntx0 IN ("l", "s")) }
-            }
-            OPTIONAL {
-              ?df fx:anySlot ?sfnt1 . ?sfnt1 xyz:code "1" ; rdf:_1 ?nt_id1_raw .
-              BIND(REPLACE(?nt_id1_raw, "^\\s+|[\\s.]+$", "") AS ?work_rwo_x)
-              FILTER(REGEX(?work_rwo_x, "^https?://"))
-              FILTER NOT EXISTS { ?df fx:anySlot ?sfntx1 . ?sfntx1 xyz:code ?ntx1 . FILTER(?ntx1 IN ("l", "s")) }
-            }
-            BIND(REPLACE(?name_title_raw, "^\\s+|[\\s.,;:/]+$", "") AS ?related_title_x)
-            FILTER(?related_title_x != "")
-            BIND(true AS ?name_title_x)
-          }  # end name/title related-work branch
-          UNION
-          {
             # Where images of the book can be found, from MARC 856 $u (#17): one
-            # row per 856 field, grouped on its ?df like the 740s above. Only
-            # links on an allowlist of hosts are kept -- the ones that, when
+            # row per 856 field, grouped on its ?df. Only links on an allowlist
+            # of hosts are kept -- the ones that, when
             # audited (2026-11-21), led to images of the book itself: a full PDF
             # scan (Visual Studies Workshop, the Met's library) or a per-item
             # image viewer (SCAD's Luna, LIBRARYSTACK, UW-Madison's digital
@@ -784,8 +551,8 @@ WHERE {
           UNION
           {
             # Variant titles from MARC 246 (#20): one row per field, grouped on
-            # its ?df like the 740s. The parts are cleaned and composed as for
-            # the 245 above. The kind of variant comes from the second
+            # its ?df. The parts are cleaned and composed as for the 245
+            # above. The kind of variant comes from the second
             # indicator; when that is blank the cataloguer spells it out in $i
             # ("Title on cover:", "Umschlagt."), which is used as-is minus its
             # closing colon. ind2 3 ("other title") and a blank with no $i say
@@ -838,16 +605,11 @@ WHERE {
             )
             FILTER(?variant_main_x != "")
           }  # end variant-title branch
-          }  # end OPTIONAL related-title/images-at/variant-title extraction
+          }  # end OPTIONAL images-at/variant-title extraction
         }  # end inner per-record SERVICE
       }  # end folder-listing SERVICE
-      # A name/title field's position among the record's child elements, from its
-      # rdf:_N slot (#184): the leader and control fields count, as they do in
-      # mine.py's count, which writes the same number to agents.csv. Bound
-      # outside the SERVICEs, where reading the slot IRI is safe.
-      BIND(STRAFTER(STR(?cslot), "#_") AS ?position_x)
       }
-      GROUP BY ?canonical_key ?df ?ctag
+      GROUP BY ?canonical_key ?df
                ?illustrative_content_x
                ?language041_x
                ?original_language_x
@@ -925,29 +687,6 @@ WHERE {
     )
     BIND(IF(BOUND(?oclc_number), IRI(CONCAT("https://www.worldcat.org/oclc/", ?oclc_number)), ?sentinel) AS ?worldcat_url)
 
-    # The creator of a related work named in a name/title field (#32): its agent
-    # and key from sources/creators/agents.csv (#170), which has a row for every
-    # creator field of either MARC directory. The agent's own statements (label,
-    # Wikidata ...) are rules/agents.ttl.
-    #
-    # The join is on shared variables -- ?canonical_key ?ctag ?field_position
-    # -- inside a sub-SELECT, so the CSV is triplified once and hash-joined
-    # rather than re-read per field. The position is the field's rdf:_N slot,
-    # which mine.py counts from the XML (#184).
-    OPTIONAL {
-      SELECT ?canonical_key ?ctag ?field_position ?creator ?creator_key WHERE {
-        SERVICE <x-sparql-anything:location=sources/creators/agents.csv,csv.headers=true> {
-          ?agentRow xyz:source       "book" ;
-                    xyz:canonicalKey ?canonical_key ;
-                    xyz:tag          ?ctag ;
-                    xyz:position     ?field_position ;
-                    xyz:agentKey     ?creator_key ;
-                    xyz:agentUri     ?agent_uri .
-        }
-        BIND(IRI(?agent_uri) AS ?creator)
-      }
-    }
-
     # Per-book MARC sub-resource URIs. The MARC now joins on ?canonical_key, so it
     # is bound inside this OPTIONAL and the sub-resources are minted inline (each
     # guarded so a book with no MARC match emits no dangling node). For a book
@@ -959,51 +698,11 @@ WHERE {
     BIND(IF(BOUND(?summary), fx:entity(ab:, "work/", ?canonical_key, "/summary"), ?sentinel) AS ?bookSummary)
     BIND(IF(BOUND(?original_language_code), IRI(CONCAT("http://id.loc.gov/vocabulary/languages/", ?original_language_code)), ?sentinel) AS ?originalLanguage)
     BIND(IF(BOUND(?original_language_code), fx:entity(ab:, "work/", ?canonical_key, "/original-language"), ?sentinel) AS ?originalLanguageNote)
-    # Related works (740, 730 and 7xx name/title, #32) are deliberately scoped per
-    # book and left unreconciled for now: the same title on two books is two
-    # bf:Work nodes, and one matching a book already in the collection is not
-    # yet linked to its work/ URI. The title is hashed rather than slugged
-    # because these titles are long, punctuation-heavy and often non-Latin,
-    # which a slug would mangle or collide. A name/title work hashes its
-    # creator's $a in too ("name|title"), so two authors' works of one title
-    # stay apart; a 740 or 730 keeps its title-only hash, so a 730 and a 740
-    # of one title on one book are one work.
-    # 740s that are really variant titles of the book (#32): a hand list of
-    # (book, title) pairs, joined on one shared key so it is read once and
-    # hash-joined. Rows that are not 740s get a key no CSV row has: left
-    # unbound, the shared variable would match every row of the list.
-    BIND(IF(BOUND(?from740), CONCAT(?canonical_key, "|", ?related_title), "-") AS ?v740_join)
-    OPTIONAL {
-      SELECT ?v740_join ?v740_type ?v740_hit WHERE {
-        SERVICE <x-sparql-anything:location=sources/titles/740-variant-titles.csv,csv.headers=true> {
-          ?v740Row xyz:canonicalKey ?v740_key ;
-                   xyz:title        ?v740_title .
-          OPTIONAL { ?v740Row xyz:variantType ?v740_type_raw }
-        }
-        BIND(CONCAT(?v740_key, "|", ?v740_title) AS ?v740_join)
-        BIND(IF(COALESCE(?v740_type_raw, "") != "", ?v740_type_raw, ?sentinel) AS ?v740_type)
-        BIND(true AS ?v740_hit)
-      }
-    }
-    BIND(IF(BOUND(?v740_hit), fx:entity(ab:, "work/", ?canonical_key, "/variant-title/", SHA256(CONCAT(?related_title, "|", COALESCE(?v740_type, "")))), ?sentinel) AS ?variant740Title)
-    BIND(IF(BOUND(?related_title) && !BOUND(?v740_hit), fx:entity(ab:, "work/", ?canonical_key, "/related-work/", SHA256(IF(BOUND(?name_title), CONCAT(?related_creator_name, "|", ?related_title), STR(?related_title)))), ?sentinel) AS ?relatedWork)
-    # The relation (#32) hangs off the related work's own URI, which is already
-    # per book, and is keyed by its relationship too: one work can be the
-    # target of two designators (Oe's "Map" is entered both as a contained
-    # work and as a contained expression), and each bf:Relation carries one.
-    # The relationship concept is minted from a slug of the RDA designator,
-    # qualifier included, so "Container of (work)" and "Container of
-    # (expression)" stay distinct, as RDA has them.
-    BIND(IF(BOUND(?relatedWork) && BOUND(?work_authority), IRI(?work_authority), ?sentinel) AS ?relatedWorkAuthority)
-    BIND(IF(BOUND(?relatedWork) && BOUND(?work_rwo), IRI(?work_rwo), ?sentinel) AS ?relatedWorkRwo)
-    BIND(REPLACE(REPLACE(LCASE(?relationship_label), "[^a-z0-9]+", "-"), "(^-)|(-$)", "") AS ?relationship_slug)
-    BIND(IF(BOUND(?relatedWork) && BOUND(?relationship_label), IRI(CONCAT(STR(?relatedWork), "/relation/", ?relationship_slug)), ?sentinel) AS ?relation)
-    BIND(IF(BOUND(?relation), fx:entity(ab:, "relationship/", ?relationship_slug), ?sentinel) AS ?relationshipConcept)
-    BIND(IF(BOUND(?name_title) && BOUND(?creator_key), IRI(CONCAT(STR(?relatedWork), "/contribution/", ?creator_key)), ?sentinel) AS ?relatedWorkContribution)
     BIND(IF(BOUND(?images_at), IRI(?images_at), ?sentinel) AS ?imagesAt)
-    # Variant titles (#20), scoped per book like the related works. Hashed on the
-    # label *and* the kind, so a title that appears both on the cover and on the
-    # spine is two nodes, each with one bf:variantType.
+    # Variant titles (#20), scoped per book. Hashed on the label *and* the kind,
+    # so a title that appears both on the cover and on the spine is two nodes, each
+    # with one bf:variantType. rules/related-works.ttl mints the same way for a 740
+    # that is a variant title.
     BIND(IF(BOUND(?variant_label), fx:entity(ab:, "work/", ?canonical_key, "/variant-title/", SHA256(CONCAT(?variant_label, "|", COALESCE(?variant_type, "")))), ?sentinel) AS ?variant246Title)
   }
 
