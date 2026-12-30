@@ -64,7 +64,9 @@ Union-find over field occurrences:
 Name keys drop accents, case, punctuation and spacing, so `Di Palma`/`DiPalma`
 and `Van Abbe-Museum`/`Van Abbemuseum` meet; the letters must still agree.
 A personal heading first loses any relator terms a cataloguer left at its end
-instead of in `$e` (#180): `Chen, Julie, artist`, `Bytheriver, Marylee author`,
+instead of in `$e` (#180). The 33 such headings all came from the UW-Madison
+records that we synthesize, and `marc_harvest.py` now puts their roles in `$e`
+itself, with the same `split_roles` (#245), so this is for later harvests: `Chen, Julie, artist`, `Bytheriver, Marylee author`,
 `Xu, Bing, 1955- author` cluster as `Chen, Julie`, `Bytheriver, Marylee` and
 `Xu, Bing, 1955-`. The dates are read only after that, and the label too comes
 from the stripped heading. The terms are a closed list, built in `build.py`

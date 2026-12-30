@@ -158,7 +158,8 @@ What the synthesis maps, and what it does not: `001` (the OCLC control number in
 its prefixed `ocm`/`ocn`/`on` form, so the WorldCat link `identifiers.ttl` makes
 from `001` is correct — unlike eHive, this source has a real one; where it does
 not, no `001` is emitted rather than a fabricated one, per #130), `020`,
-`100`/`700` with `$0` from `infocard_data`'s LC name-authority ids, `245` split
+`100`/`700` with `$0` from `infocard_data`'s LC name-authority ids (role words at
+the end of the author's name, as in `Chen, Julie, artist`, go in `$e`, #245), `245` split
 on ISBD punctuation, `250`/`260`/`264` replayed verbatim from
 `display_publication_data` (which is not a rendering but the actual MARC field,
 indicators and subfields), `300` reconstructed into `$a`/`$b`/`$c` from the
