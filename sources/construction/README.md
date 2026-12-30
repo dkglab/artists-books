@@ -39,6 +39,7 @@ a single concept. That reconciliation is exactly the point.
 | `occurrences.csv` | every candidate heading mined from the MARC, one row for each field that has it, with the field's tag and position — the machine-side extract everything else joins against | generated (`make`) |
 | `candidates.csv` | the same headings summed up, one row per concept cluster — the raw list to review | generated (`make`) |
 | `decisions.csv` | the curation: which headings are construction/production methods, their label, and how variants group | **edited by hand** |
+| `additions.csv` | construction terms for books with no MARC record, with the source of each (#234) | **edited by hand** |
 | `../construction-methods.ttl` | the finished SKOS scheme | generated (`make`) |
 
 `mine-occurrences.rq`, `mine-candidates.rq` and `build-scheme.rq` are the SPARQL
@@ -131,6 +132,22 @@ variant (a lower-cased, punctuation-stripped form used for matching), and a
 `skos:exactMatch` to every authority URI that heading was seen with. The
 category concepts sit above them as `skos:topConceptOf` the scheme (only
 categories actually used by a curated row get one).
+
+## Books with no MARC record
+
+A book that is known only from Zotero has no headings to mine. If its materials and
+techniques are known from somewhere else (an interview with the artist, a dealer's
+description, a museum's catalogue), add them to `additions.csv` (#234), one term to a row:
+
+- **canonicalKey**: the book.
+- **cluster**: `added|` and the `normLabel`.
+- **rawLabel**: the term, as the source has it. It becomes a variant label of the concept.
+- **normLabel**: the term in lower case, with a hyphen for each run of anything else.
+- **source**: where it is from.
+
+Then give each new cluster a row in `decisions.csv`, as for a mined heading, and re-run ③.
+A term that has no concept yet gets `include=n` and a note, and is not used. The build
+fails if a cluster has no row there. A term used here can start a new concept.
 
 ## After a MARC re-harvest
 

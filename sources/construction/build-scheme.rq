@@ -118,6 +118,13 @@ WHERE {
             xyz:normLabel  ?normLabel .
       OPTIONAL { ?orow xyz:authority ?authRaw . FILTER(STRSTARTS(STR(?authRaw), "http")) BIND(?authRaw AS ?authority) }
     }
+  } UNION {
+    # Terms added by hand for books with no MARC record (#234). They have no $0.
+    SERVICE <x-sparql-anything:location=sources/construction/additions.csv,csv.headers=true> {
+      ?orow xyz:cluster    ?cluster ;
+            xyz:rawLabel   ?rawLabel ;
+            xyz:normLabel  ?normLabel .
+    }
   }
 
   # normalized match key (plain literal) + variant label + exact-match IRI
@@ -154,6 +161,10 @@ WHERE {
     }
   } UNION {
     SERVICE <x-sparql-anything:location=sources/subjects/occurrences.csv,csv.headers=true> {
+      ?orow xyz:cluster ?cluster .
+    }
+  } UNION {
+    SERVICE <x-sparql-anything:location=sources/construction/additions.csv,csv.headers=true> {
       ?orow xyz:cluster ?cluster .
     }
   }

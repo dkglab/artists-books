@@ -131,7 +131,8 @@ the books that have no creator field from their Zotero creators. See
 (`655`), material (`340`) and topical headings that aren't plain (`650`), and subjects mines
 plain topical `650`s and geographic `651`s. `occurrences.csv` has a row for each field,
 `decisions.csv` says which concept each cluster of headings stands for, if any, and
-`build-scheme.rq` makes the SKOS scheme from the two. See
+`build-scheme.rq` makes the SKOS scheme from the two. The construction terms of a few books
+with no MARC record are added by hand, in `construction/additions.csv` (#234). See
 [`sources/construction/README.md`](../sources/construction/README.md) and
 [`sources/subjects/README.md`](../sources/subjects/README.md).
 
@@ -192,7 +193,7 @@ What each set reads:
 | `identifiers` | 001, 003, 035 | `artists-books`, `reference-works` | OCLC number and WorldCat page (#222), and the ISBN that Zotero has |
 | `languages` | 008, 041, 546 | `languages`, `artists-books`, `reference-works` | languages, original languages and language notes (#26, #144) |
 | `descriptions` | 250, 300, 520, 856 | | edition, extent, dimensions, summary, and images on other sites (#17) |
-| `construction` | 340, 650–655 | `construction/` and `subjects/occurrences`, `construction/decisions` | how a book is made, and its genre (#86, #25) |
+| `construction` | 340, 650–655 | `construction/` and `subjects/occurrences`, `construction/decisions`, `construction/additions` | how a book is made, and its genre (#86, #25) |
 | `subjects` | 650, 651 | `subjects/occurrences`, `subjects/decisions` | its topics and places (#105) |
 | `images` | | `artstor-ssid`, `ssid-media` | its images from JSTOR, what each shows, and a thumbnail (#9) |
 | `publications` | 008, 260, 264 | `artists-books`, `reference-works`, `dates/decisions` | publisher, place and date (#21), one publication for each place (#196), and a distribution for each distributor (#199) |

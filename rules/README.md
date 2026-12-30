@@ -257,7 +257,7 @@ check again.
 
 | Always so | Checked by |
 |---|---|
-| Every MARC record is for a work in its track's list. So is every row of `agents.csv`, `display-titles.csv`, `artstor-ssid.csv` and both `occurrences.csv`. A rule can start from them without reading `artists-books.csv` or `reference-works.csv`. | [`check_works.py`](../tools/staged-build/check_works.py) |
+| Every MARC record is for a work in its track's list. So is every row of `agents.csv`, `display-titles.csv`, `artstor-ssid.csv`, `construction/additions.csv` and both `occurrences.csv`. A rule can start from them without reading `artists-books.csv` or `reference-works.csv`. | [`check_works.py`](../tools/staged-build/check_works.py) |
 | Every book's record has one 245. Each of its 245s and 246s has one `$a`, with text in it, before any `$b`, `$n` or `$p`. Every row of `display-titles.csv` has a `mainTitle`. | [`check_titles.py`](../tools/staged-build/check_titles.py) |
 | Every row of both `occurrences.csv`, and every row of `agents.csv` with a position, is for a field that is there. A rule can find the field by `xyz:position`. | `graph/.headings-checked` in the Makefile, and [`check_positions.py`](../sources/creators/check_positions.py) |
 | Every `conceptId` in use in either `decisions.csv` is a slug, such as `accordion-fold`. | [`check_concepts.py`](../tools/staged-build/check_concepts.py) |

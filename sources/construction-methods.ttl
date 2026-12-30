@@ -37,12 +37,12 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
 <https://dkglab.github.io/ns/artists-books/construction/music>
         rdf:type         skos:Concept;
         rdfs:label       "Music"@en;
-        skos:altLabel    "Instrumental music."@en , "Aleatory music"@en , "Songs, Spanish -- Cuba"@en , "Music -- Manuscripts"@en , "Music -- Manuscripts -- Facsimiles"@en , "Songs (High voice) with piano"@en , "Songs, Spanish"@en , "Environmental protection -- Songs and music"@en , "Mills and mill-work -- Songs and music"@en , "Nature -- Songs and music"@en , "Nature -- Songs and music -- Texts"@en , "Song cycles"@en , "Songs (Medium voice) with synthesizer"@en , "Songs with piano"@en , "Music."@en , "Soundscapes (Music)"@en , "Songs"@en , "Songs."@en , "Love songs."@en , "Songs and music."@en , "Songs and music"@en , "Song cycles."@en;
+        skos:altLabel    "Environmental protection -- Songs and music"@en , "Mills and mill-work -- Songs and music"@en , "Nature -- Songs and music"@en , "Nature -- Songs and music -- Texts"@en , "Songs (Medium voice) with synthesizer"@en , "Songs with piano"@en , "Songs, Spanish"@en , "Music -- Manuscripts"@en , "Songs (High voice) with piano"@en , "Song cycles"@en , "Songs, Spanish -- Cuba"@en , "Music -- Manuscripts -- Facsimiles"@en , "Aleatory music"@en , "Instrumental music."@en , "Music."@en , "Soundscapes (Music)"@en , "Songs"@en , "Songs."@en , "Love songs."@en , "Songs and music."@en , "Songs and music"@en , "Song cycles."@en;
         skos:broader     <https://dkglab.github.io/ns/artists-books/construction/category/genre-form>;
-        skos:exactMatch  <http://id.worldcat.org/fast/1921743> , <http://id.loc.gov/authorities/subjects/sh85022486> , <http://id.worldcat.org/fast/804693> , <http://id.loc.gov/authorities/subjects/sh2008107384> , <http://id.loc.gov/authorities/subjects/sh2010114197> , <http://id.loc.gov/authorities/subjects/sh85125033> , <http://id.loc.gov/authorities/subjects/sh85125149> , <http://id.worldcat.org/fast/1030385> , <http://id.worldcat.org/fast/1030388> , <http://id.worldcat.org/fast/1126153> , <http://id.worldcat.org/fast/1126526> , <http://id.worldcat.org/fast/1423855> , <http://id.loc.gov/authorities/genreForms/gf2014027107> , <http://id.worldcat.org/fast/1726744> , <http://id.worldcat.org/fast/1726743> , <http://id.loc.gov/authorities/genreForms/gf2014027103> , <http://id.loc.gov/authorities/genreForms/gf2014026912> , <http://id.worldcat.org/fast/1726662> , <http://id.worldcat.org/fast/1985328> , <http://id.loc.gov/authorities/genreForms/gf2014027101>;
+        skos:exactMatch  <http://id.worldcat.org/fast/1126526> , <http://id.worldcat.org/fast/1126153> , <http://id.worldcat.org/fast/1030388> , <http://id.worldcat.org/fast/1030385> , <http://id.loc.gov/authorities/subjects/sh85125149> , <http://id.loc.gov/authorities/subjects/sh85125033> , <http://id.loc.gov/authorities/subjects/sh2010114197> , <http://id.loc.gov/authorities/subjects/sh2008107384> , <http://id.worldcat.org/fast/804693> , <http://id.loc.gov/authorities/subjects/sh85022486> , <http://id.worldcat.org/fast/1921743> , <http://id.worldcat.org/fast/1423855> , <http://id.loc.gov/authorities/genreForms/gf2014027107> , <http://id.worldcat.org/fast/1726744> , <http://id.worldcat.org/fast/1726743> , <http://id.loc.gov/authorities/genreForms/gf2014027103> , <http://id.loc.gov/authorities/genreForms/gf2014026912> , <http://id.worldcat.org/fast/1726662> , <http://id.worldcat.org/fast/1985328> , <http://id.loc.gov/authorities/genreForms/gf2014027101>;
         skos:inScheme    ab:construction-methods;
         skos:prefLabel   "Music"@en;
-        ab:matchKey      "instrumental-music" , "aleatory-music" , "songs-spanish-cuba" , "music-manuscripts" , "music-manuscripts-facsimiles" , "songs-high-voice-with-piano" , "songs-spanish" , "environmental-protection-songs-and-music" , "mills-and-mill-work-songs-and-music" , "nature-songs-and-music" , "nature-songs-and-music-texts" , "songs-medium-voice-with-synthesizer" , "songs-with-piano" , "music" , "soundscapes-music" , "songs" , "love-songs" , "songs-and-music" , "song-cycles" .
+        ab:matchKey      "environmental-protection-songs-and-music" , "mills-and-mill-work-songs-and-music" , "nature-songs-and-music" , "nature-songs-and-music-texts" , "songs-medium-voice-with-synthesizer" , "songs-with-piano" , "songs-spanish" , "music-manuscripts" , "songs-high-voice-with-piano" , "songs-spanish-cuba" , "music-manuscripts-facsimiles" , "aleatory-music" , "instrumental-music" , "music" , "soundscapes-music" , "songs" , "love-songs" , "songs-and-music" , "song-cycles" .
 
 <https://dkglab.github.io/ns/artists-books/construction/short-stories>
         rdf:type         skos:Concept;
@@ -473,12 +473,12 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
 <https://dkglab.github.io/ns/artists-books/construction/box>
         rdf:type         skos:Concept;
         rdfs:label       "Box"@en;
-        skos:altLabel    "Boxes (containers)"@en , "Boxes (containers)."@en , "Boxes."@en , "Clamshell boxes (Binding)"@en , "Clamshell boxes."@en , "Cigar boxes."@en;
+        skos:altLabel    "Cigar boxes."@en , "Boxes (containers)"@en , "Boxes (containers)."@en , "Boxes."@en , "Clamshell boxes (Binding)"@en , "Clamshell boxes."@en , "box"@en;
         skos:broader     <https://dkglab.github.io/ns/artists-books/construction/category/enclosure>;
         skos:exactMatch  <http://vocab.getty.edu/aat/300045643>;
         skos:inScheme    ab:construction-methods;
         skos:prefLabel   "Box"@en;
-        ab:matchKey      "cigar-boxes" , "boxes-containers" , "boxes" , "clamshell-boxes-binding" , "clamshell-boxes" .
+        ab:matchKey      "cigar-boxes" , "box" , "boxes-containers" , "boxes" , "clamshell-boxes-binding" , "clamshell-boxes" .
 
 <https://dkglab.github.io/ns/artists-books/construction/bag>
         rdf:type         skos:Concept;
@@ -767,11 +767,11 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
 <https://dkglab.github.io/ns/artists-books/construction/one-of-a-kind>
         rdf:type        skos:Concept;
         rdfs:label      "One-of-a-kind"@en;
-        skos:altLabel   "Unique books."@en , "Unique books"@en;
+        skos:altLabel   "one-of-a-kind"@en , "Unique books."@en , "Unique books"@en;
         skos:broader    <https://dkglab.github.io/ns/artists-books/construction/category/structure-physical-format>;
         skos:inScheme   ab:construction-methods;
         skos:prefLabel  "One-of-a-kind"@en;
-        ab:matchKey     "unique-books" .
+        ab:matchKey     "one-of-a-kind" , "unique-books" .
 
 <https://dkglab.github.io/ns/artists-books/construction/non-adhesive-binding>
         rdf:type        skos:Concept;
@@ -862,12 +862,12 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
 <https://dkglab.github.io/ns/artists-books/construction/folded-form>
         rdf:type         skos:Concept;
         rdfs:label       "Folded form"@en;
-        skos:altLabel    "Folded books"@en , "Folding (process)"@en , "Folded books."@en;
+        skos:altLabel    "folded"@en , "Folded books"@en , "Folding (process)"@en , "Folded books."@en;
         skos:broader     <https://dkglab.github.io/ns/artists-books/construction/category/structure-physical-format>;
         skos:exactMatch  <http://vocab.getty.edu/aat/300247923> , <http://vocab.getty.edu/aat/300200572>;
         skos:inScheme    ab:construction-methods;
         skos:prefLabel   "Folded form"@en;
-        ab:matchKey      "folding-process" , "folded-books" .
+        ab:matchKey      "folded" , "folding-process" , "folded-books" .
 
 <https://dkglab.github.io/ns/artists-books/construction/fold-out-book>
         rdf:type        skos:Concept;
@@ -994,12 +994,12 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
 <https://dkglab.github.io/ns/artists-books/construction/coptic-binding>
         rdf:type         skos:Concept;
         rdfs:label       "Coptic binding"@en;
-        skos:altLabel    "Coptic bindings."@en;
+        skos:altLabel    "Coptic stitch"@en , "Coptic bindings."@en;
         skos:broader     <https://dkglab.github.io/ns/artists-books/construction/category/structure-physical-format>;
         skos:exactMatch  <http://vocab.getty.edu/aat/300263587> , <http://id.loc.gov/vocabulary/rbmscv/cv00483>;
         skos:inScheme    ab:construction-methods;
         skos:prefLabel   "Coptic binding"@en;
-        ab:matchKey      "coptic-bindings" .
+        ab:matchKey      "coptic-stitch" , "coptic-bindings" .
 
 <https://dkglab.github.io/ns/artists-books/construction/concertina-binding>
         rdf:type        skos:Concept;
@@ -1139,6 +1139,24 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
         skos:prefLabel     "Hand Papermaking Traditions"@en;
         skos:topConceptOf  ab:construction-methods;
         ab:categoryRank    3 .
+
+<https://dkglab.github.io/ns/artists-books/construction/monoprint>
+        rdf:type        skos:Concept;
+        rdfs:label      "Monoprint"@en;
+        skos:altLabel   "monoprinting"@en;
+        skos:broader    <https://dkglab.github.io/ns/artists-books/construction/category/process-technique>;
+        skos:inScheme   ab:construction-methods;
+        skos:prefLabel  "Monoprint"@en;
+        ab:matchKey     "monoprinting" .
+
+<https://dkglab.github.io/ns/artists-books/construction/botanical-print>
+        rdf:type        skos:Concept;
+        rdfs:label      "Botanical print"@en;
+        skos:altLabel   "botanical printing"@en;
+        skos:broader    <https://dkglab.github.io/ns/artists-books/construction/category/process-technique>;
+        skos:inScheme   ab:construction-methods;
+        skos:prefLabel  "Botanical print"@en;
+        ab:matchKey     "botanical-printing" .
 
 <https://dkglab.github.io/ns/artists-books/construction/woodcut>
         rdf:type         skos:Concept;
@@ -1304,11 +1322,11 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
 <https://dkglab.github.io/ns/artists-books/construction/photocopy>
         rdf:type        skos:Concept;
         rdfs:label      "Photocopy art"@en;
-        skos:altLabel   "photocopies."@en , "Photocopies."@en , "Color photocopies."@en;
+        skos:altLabel   "photocopy"@en , "photocopies."@en , "Photocopies."@en , "Color photocopies."@en;
         skos:broader    <https://dkglab.github.io/ns/artists-books/construction/category/process-technique>;
         skos:inScheme   ab:construction-methods;
         skos:prefLabel  "Photocopy art"@en;
-        ab:matchKey     "photocopies" , "color-photocopies" .
+        ab:matchKey     "photocopy" , "photocopies" , "color-photocopies" .
 
 <https://dkglab.github.io/ns/artists-books/construction/photocollage>
         rdf:type        skos:Concept;
@@ -1341,11 +1359,11 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
 <https://dkglab.github.io/ns/artists-books/construction/offset-lithography>
         rdf:type        skos:Concept;
         rdfs:label      "Offset lithography"@en;
-        skos:altLabel   "Offset prints."@en , "Offset printing."@en , "Offset lithography."@en , "offset lithographs."@en , "Offset lithographs"@en , "Offset printing"@en;
+        skos:altLabel   "Offset printing"@en , "Offset lithographs"@en , "offset lithographs."@en , "Offset lithography."@en , "Offset printing."@en , "Offset prints."@en , "offset lithography"@en;
         skos:broader    <https://dkglab.github.io/ns/artists-books/construction/category/process-technique>;
         skos:inScheme   ab:construction-methods;
         skos:prefLabel  "Offset lithography"@en;
-        ab:matchKey     "offset-prints" , "offset-lithography" , "offset-lithographs" , "offset-printing" .
+        ab:matchKey     "offset-printing" , "offset-lithographs" , "offset-lithography" , "offset-prints" .
 
 <https://dkglab.github.io/ns/artists-books/construction/monotype-planographic-print>
         rdf:type        skos:Concept;
@@ -1689,6 +1707,24 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
         skos:topConceptOf  ab:construction-methods;
         ab:categoryRank    2 .
 
+<https://dkglab.github.io/ns/artists-books/construction/wax>
+        rdf:type        skos:Concept;
+        rdfs:label      "Wax"@en;
+        skos:altLabel   "wax"@en;
+        skos:broader    <https://dkglab.github.io/ns/artists-books/construction/category/material>;
+        skos:inScheme   ab:construction-methods;
+        skos:prefLabel  "Wax"@en;
+        ab:matchKey     "wax" .
+
+<https://dkglab.github.io/ns/artists-books/construction/food>
+        rdf:type        skos:Concept;
+        rdfs:label      "Food"@en;
+        skos:altLabel   "food material"@en;
+        skos:broader    <https://dkglab.github.io/ns/artists-books/construction/category/material>;
+        skos:inScheme   ab:construction-methods;
+        skos:prefLabel  "Food"@en;
+        ab:matchKey     "food-material" .
+
 <https://dkglab.github.io/ns/artists-books/construction/yarn>
         rdf:type         skos:Concept;
         rdfs:label       "Yarn"@en;
@@ -1739,11 +1775,11 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
 <https://dkglab.github.io/ns/artists-books/construction/transparent-paper>
         rdf:type        skos:Concept;
         rdfs:label      "Transparent paper"@en;
-        skos:altLabel   "transparent paper."@en , "Transparent paper."@en;
+        skos:altLabel   "tracing paper"@en , "transparent paper."@en , "Transparent paper."@en;
         skos:broader    <https://dkglab.github.io/ns/artists-books/construction/category/material>;
         skos:inScheme   ab:construction-methods;
         skos:prefLabel  "Transparent paper"@en;
-        ab:matchKey     "transparent-paper" .
+        ab:matchKey     "tracing-paper" , "transparent-paper" .
 
 <https://dkglab.github.io/ns/artists-books/construction/tissue-paper>
         rdf:type         skos:Concept;
@@ -1806,12 +1842,12 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
 <https://dkglab.github.io/ns/artists-books/construction/plastic>
         rdf:type         skos:Concept;
         rdfs:label       "Plastics (acrylic, acetate, plexiglass)"@en;
-        skos:altLabel    "Plastic laminate"@en , "Nylon."@en , "plastic"@en , "Acetate film."@en , "vinyl."@en , "Acrylic sheet."@en , "Mylar (TM)"@en;
+        skos:altLabel    "perspex"@en , "Plastic laminate"@en , "Nylon."@en , "plastic"@en , "Acetate film."@en , "vinyl."@en , "Acrylic sheet."@en , "Mylar (TM)"@en;
         skos:broader     <https://dkglab.github.io/ns/artists-books/construction/category/material>;
         skos:exactMatch  <http://rdaregistry.info/termList/RDAMaterial/1029> , <http://vocab.getty.edu/aat/300255863>;
         skos:inScheme    ab:construction-methods;
         skos:prefLabel   "Plastics (acrylic, acetate, plexiglass)"@en;
-        ab:matchKey      "plastic-laminate" , "nylon" , "mylar-tm" , "plastic" , "acetate-film" , "vinyl" , "acrylic-sheet" .
+        ab:matchKey      "perspex" , "plastic-laminate" , "nylon" , "mylar-tm" , "plastic" , "acetate-film" , "vinyl" , "acrylic-sheet" .
 
 <https://dkglab.github.io/ns/artists-books/construction/pigment>
         rdf:type        skos:Concept;
@@ -1872,12 +1908,12 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
 <https://dkglab.github.io/ns/artists-books/construction/paper>
         rdf:type         skos:Concept;
         rdfs:label       "Paper"@en;
-        skos:altLabel    "Paper onlays (Binding)"@en , "paper"@en , "Paper evidence (Paper)"@en , "Paperwork."@en , "Paper bindings."@en , "Paper bindings (Binding)"@en;
+        skos:altLabel    "Arches paper"@en , "Paper onlays (Binding)"@en , "paper"@en , "Paper evidence (Paper)"@en , "Paperwork."@en , "Paper bindings."@en , "Paper bindings (Binding)"@en;
         skos:broader     <https://dkglab.github.io/ns/artists-books/construction/category/material>;
         skos:exactMatch  <http://rdaregistry.info/termList/RDAMaterial/1025>;
         skos:inScheme    ab:construction-methods;
         skos:prefLabel   "Paper"@en;
-        ab:matchKey      "paper-onlays-binding" , "paper" , "paper-evidence-paper" , "paperwork" , "paper-bindings" , "paper-bindings-binding" .
+        ab:matchKey      "arches-paper" , "paper-onlays-binding" , "paper" , "paper-evidence-paper" , "paperwork" , "paper-bindings" , "paper-bindings-binding" .
 
 <https://dkglab.github.io/ns/artists-books/construction/paint>
         rdf:type        skos:Concept;
@@ -1891,12 +1927,12 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
 <https://dkglab.github.io/ns/artists-books/construction/natural-material>
         rdf:type         skos:Concept;
         rdfs:label       "Natural materials (sticks, rocks, flora…)"@en;
-        skos:altLabel    "Straw fibers."@en , "Organic materials."@en , "Bamboo"@en , "Sand."@en , "Earth (soil)"@en , "Sticks (object genre)"@en , "Plant material."@en;
+        skos:altLabel    "leaf (natural material)"@en , "plant material"@en , "Straw fibers."@en , "Organic materials."@en , "Bamboo"@en , "Sand."@en , "Earth (soil)"@en , "Sticks (object genre)"@en , "Plant material."@en;
         skos:broader     <https://dkglab.github.io/ns/artists-books/construction/category/material>;
         skos:exactMatch  <http://vocab.getty.edu/aat/300014341> , <http://vocab.getty.edu/aat/300011734> , <http://vocab.getty.edu/aat/300014681> , <http://vocab.getty.edu/aat/300124117>;
         skos:inScheme    ab:construction-methods;
         skos:prefLabel   "Natural materials (sticks, rocks, flora…)"@en;
-        ab:matchKey      "straw-fibers" , "organic-materials" , "bamboo" , "plant-material" , "sand" , "earth-soil" , "sticks-object-genre" .
+        ab:matchKey      "leaf-natural-material" , "straw-fibers" , "organic-materials" , "bamboo" , "plant-material" , "sand" , "earth-soil" , "sticks-object-genre" .
 
 <https://dkglab.github.io/ns/artists-books/construction/mixed-media>
         rdf:type         skos:Concept;
@@ -1940,7 +1976,7 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
 <https://dkglab.github.io/ns/artists-books/construction/ink>
         rdf:type        skos:Concept;
         rdfs:label      "Ink"@en;
-        skos:altLabel   "Ink."@en;
+        skos:altLabel   "ink"@en , "Ink."@en;
         skos:broader    <https://dkglab.github.io/ns/artists-books/construction/category/material>;
         skos:inScheme   ab:construction-methods;
         skos:prefLabel  "Ink"@en;
@@ -1977,12 +2013,12 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
 <https://dkglab.github.io/ns/artists-books/construction/found-object>
         rdf:type         skos:Concept;
         rdfs:label       "Found object/s"@en;
-        skos:altLabel    "Thumbtacks."@en , "Pins (fasteners)."@en , "Newspaper clippings."@en , "Life preservers."@en , "Nails (fasteners)"@en , "Bottles."@en , "Cans (containers)"@en , "Sails."@en;
+        skos:altLabel    "found objects"@en , "Thumbtacks."@en , "Pins (fasteners)."@en , "Newspaper clippings."@en , "Life preservers."@en , "Nails (fasteners)"@en , "Bottles."@en , "Cans (containers)"@en , "Sails."@en;
         skos:broader     <https://dkglab.github.io/ns/artists-books/construction/category/material>;
         skos:exactMatch  <http://vocab.getty.edu/aat/300036449> , <http://vocab.getty.edu/aat/300429554> , <http://vocab.getty.edu/aat/300247399> , <http://vocab.getty.edu/aat/300033565> , <http://vocab.getty.edu/aat/300045627> , <http://vocab.getty.edu/aat/300045657> , <http://vocab.getty.edu/aat/300185694>;
         skos:inScheme    ab:construction-methods;
         skos:prefLabel   "Found object/s"@en;
-        ab:matchKey      "thumbtacks" , "pins-fasteners" , "newspaper-clippings" , "life-preservers" , "sails" , "nails-fasteners" , "bottles" , "cans-containers" .
+        ab:matchKey      "found-objects" , "thumbtacks" , "pins-fasteners" , "newspaper-clippings" , "life-preservers" , "sails" , "nails-fasteners" , "bottles" , "cans-containers" .
 
 <https://dkglab.github.io/ns/artists-books/construction/felt>
         rdf:type        skos:Concept;

@@ -15,12 +15,14 @@
 #
 # The headings are mined from the MARC into two tables, which say what cluster each is in and
 # what field it is from. The build fails if a table no longer matches the records, so a row's
-# field is always the right one.
+# field is always the right one. A book with no record has no headings, so the terms for a few
+# of those are in a table kept by hand, construction/additions.csv.
 
 rule:construction a sh:RuleSet ;
   rdfs:label "Construction: how a book is made, and its genre" ;
   sh:hasRule
     rule:construction-method ,
+    rule:construction-method-added ,
     rule:genre-form .
 
 rule:construction-method a sh:SPARQLRule ;
@@ -48,11 +50,31 @@ rule:construction-method a sh:SPARQLRule ;
     }
   """ .
 
+rule:construction-method-added a sh:SPARQLRule ;
+  rdfs:label "Construction method added by hand" ;
+  dct:description """Gives a book each concept that one of its rows in construction/additions.csv stands for. These are for books with no MARC record, and come from an interview with the artist, a dealer's description or a museum's catalogue, as the row says. As for a heading, construction/decisions.csv says which concept each term stands for, and a term with none yet is not used.""" ;
+  dct:source table:construction-additions, table:construction-decisions ;
+  dct:references issue:234 ;
+  sh:runOnce true ;
+  sh:prefixes rule:prefixes ;
+  sh:construct """
+    CONSTRUCT { ?work ab:constructedUsing ?concept ~ ?note {| prov:wasDerivedFrom ?added, ?decision |} }
+    WHERE {
+      ?added a t:ConstructionAddition ; xyz:cluster ?cluster ; xyz:canonicalKey ?key .
+      ?decision a t:ConstructionDecision ; xyz:include "y" ; xyz:cluster ?cluster ; xyz:conceptId ?id .
+      BIND(IRI(CONCAT(STR(ab:), "construction/", ?id)) AS ?concept)
+      # As in rule:construction-method.
+      FILTER(ISIRI(?concept))
+      BIND(IRI(CONCAT(STR(ab:), "work/", ?key)) AS ?work)
+      BIND(IRI(CONCAT(STR(ab:), "annotation/", SHA256(CONCAT("construction-method-added ", STR(?added), " ", ?id)))) AS ?note)
+    }
+  """ .
+
 rule:genre-form a sh:SPARQLRule ;
   rdfs:label "Genre of a book" ;
   dct:description """Says that a concept is a book's genre or form, if construction/decisions.csv puts it in the genre-form category ("Photobooks"). It is still one of the book's construction methods too, and the site shows it once, with those.""" ;
   dct:source marctag:340, marctag:650, marctag:651, marctag:655,
-    table:construction-decisions, table:construction-occurrences, table:subject-occurrences ;
+    table:construction-additions, table:construction-decisions, table:construction-occurrences, table:subject-occurrences ;
   dct:references issue:25, issue:117 ;
   sh:layer 1 ;
   sh:runOnce true ;
@@ -60,7 +82,7 @@ rule:genre-form a sh:SPARQLRule ;
   sh:construct """
     CONSTRUCT { ?work bf:genreForm ?concept ~ ?note {| prov:wasDerivedFrom ?source |} }
     WHERE {
-      # Each field, heading and decision that gave the book the concept.
+      # Each field, heading, added row and decision that gave the book the concept.
       ?work ab:constructedUsing ?concept .
       ?from rdf:reifies <<( ?work ab:constructedUsing ?concept )>> ; prov:wasDerivedFrom ?decision, ?source .
       ?decision xyz:category "genre-form" .
