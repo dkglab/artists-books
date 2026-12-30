@@ -1,4 +1,5 @@
 @base <https://dkglab.github.io/ns/artists-books/> .
+@prefix m: <https://dkglab.github.io/ns/artists-books/marc#> .
 @prefix t: <https://dkglab.github.io/ns/artists-books/table#> .
 @prefix xyz: <http://sparql.xyz/facade-x/data/> .
 
@@ -7,24 +8,32 @@
 
 # A cluster that is not used, though its row still names a concept and a category.
 <table/construction-occurrences/90001> a t:ConstructionOccurrence ;
-  xyz:canonicalKey "MADEUP00" ; xyz:cluster "local|zines" ; xyz:rawLabel "Zines" .
+  xyz:canonicalKey "MADEUP00" ; xyz:cluster "local|zines" ; xyz:rawLabel "Zines" ;
+  xyz:tag "655" ; xyz:position "20" .
+<marc/book/MADEUP00/20> m:tag "655" .
 <table/construction-decisions/90001> a t:ConstructionDecision ;
   xyz:cluster "local|zines" ; xyz:include "n" ; xyz:conceptId "zines" ; xyz:category "genre-form" .
 
 # A cluster that is used as a subject only. That is for rules/subjects.ttl.
 <table/subject-occurrences/90001> a t:SubjectOccurrence ;
-  xyz:canonicalKey "MADEUP00" ; xyz:cluster "lcsh|trees" ; xyz:rawLabel "Trees" .
+  xyz:canonicalKey "MADEUP00" ; xyz:cluster "lcsh|trees" ; xyz:rawLabel "Trees" ;
+  xyz:tag "650" ; xyz:position "18" .
+<marc/book/MADEUP00/18> m:tag "650" .
 <table/subject-decisions/90001> a t:SubjectDecision ;
   xyz:cluster "lcsh|trees" ; xyz:include "y" ; xyz:conceptId "trees" ; xyz:category "topical" .
 
 # One concept that two decisions put in different categories. It is the genre only of the
 # book whose heading is in the genre-form one.
 <table/construction-occurrences/90002> a t:ConstructionOccurrence ;
-  xyz:canonicalKey "MADEUP01" ; xyz:cluster "local|scrolls" ; xyz:rawLabel "Scrolls" .
+  xyz:canonicalKey "MADEUP01" ; xyz:cluster "local|scrolls" ; xyz:rawLabel "Scrolls" ;
+  xyz:tag "655" ; xyz:position "21" .
+<marc/book/MADEUP01/21> m:tag "655" .
 <table/construction-decisions/90002> a t:ConstructionDecision ;
   xyz:cluster "local|scrolls" ; xyz:include "y" ; xyz:conceptId "scroll" ; xyz:category "genre-form" .
 <table/construction-occurrences/90003> a t:ConstructionOccurrence ;
-  xyz:canonicalKey "MADEUP02" ; xyz:cluster "aat|scrolls" ; xyz:rawLabel "scrolls (documents)" .
+  xyz:canonicalKey "MADEUP02" ; xyz:cluster "aat|scrolls" ; xyz:rawLabel "scrolls (documents)" ;
+  xyz:tag "655" ; xyz:position "22" .
+<marc/book/MADEUP02/22> m:tag "655" .
 <table/construction-decisions/90003> a t:ConstructionDecision ;
   xyz:cluster "aat|scrolls" ; xyz:include "y" ; xyz:conceptId "scroll" ;
   xyz:category "structure-physical-format" .
@@ -32,7 +41,16 @@
 # A concept id that can't be in an IRI. It gives nothing, not even an annotation. The build
 # fails on such a row before the rules run (check_concepts.py).
 <table/construction-occurrences/90004> a t:ConstructionOccurrence ;
-  xyz:canonicalKey "MADEUP03" ; xyz:cluster "local|accordion-folds" ; xyz:rawLabel "Accordion folds" .
+  xyz:canonicalKey "MADEUP03" ; xyz:cluster "local|accordion-folds" ; xyz:rawLabel "Accordion folds" ;
+  xyz:tag "655" ; xyz:position "23" .
+<marc/book/MADEUP03/23> m:tag "655" .
 <table/construction-decisions/90004> a t:ConstructionDecision ;
   xyz:cluster "local|accordion-folds" ; xyz:include "y" ; xyz:conceptId "accordion fold" ;
   xyz:category "genre-form" .
+
+# A row that is out of date: the field at that position is a note now. It gives nothing. The
+# build fails on such a row before the rules run (graph/.headings-checked in the Makefile).
+<table/construction-occurrences/90005> a t:ConstructionOccurrence ;
+  xyz:canonicalKey "MADEUP04" ; xyz:cluster "local|scrolls" ; xyz:rawLabel "Scrolls" ;
+  xyz:tag "655" ; xyz:position "24" .
+<marc/book/MADEUP04/24> m:tag "500" .

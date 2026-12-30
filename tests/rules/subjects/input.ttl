@@ -17,6 +17,363 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix xyz: <http://sparql.xyz/facade-x/data/> .
 
+<marc/book/7DU84Q8C/31/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Chile." .
+
+<marc/book/7DU84Q8C/31/2>
+  m:code "2" ;
+  m:position 2 ;
+  m:value "fast" .
+
+<marc/book/7DU84Q8C/31/3>
+  m:code "0" ;
+  m:position 3 ;
+  m:value "http://id.worldcat.org/fast/1205362." .
+
+<marc/book/7DU84Q8C/31>
+  m:ind1 " " ;
+  m:ind2 "7" ;
+  m:position 31 ;
+  m:subfield <marc/book/7DU84Q8C/31/1> ;
+  m:subfield <marc/book/7DU84Q8C/31/2> ;
+  m:subfield <marc/book/7DU84Q8C/31/3> ;
+  m:tag "651" .
+
+<marc/book/7DU84Q8C/32/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Chile." .
+
+<marc/book/7DU84Q8C/32/2>
+  m:code "1" ;
+  m:position 2 ;
+  m:value "http://id.oclc.org/worldcat/entity/E39QbtfRFbvHH9JJMfwqG33tTB" .
+
+<marc/book/7DU84Q8C/32/3>
+  m:code "2" ;
+  m:position 3 ;
+  m:value "fast" .
+
+<marc/book/7DU84Q8C/32/4>
+  m:code "0" ;
+  m:position 4 ;
+  m:value "http://id.worldcat.org/fast/1205362." .
+
+<marc/book/7DU84Q8C/32>
+  m:ind1 " " ;
+  m:ind2 "7" ;
+  m:position 32 ;
+  m:subfield <marc/book/7DU84Q8C/32/1> ;
+  m:subfield <marc/book/7DU84Q8C/32/2> ;
+  m:subfield <marc/book/7DU84Q8C/32/3> ;
+  m:subfield <marc/book/7DU84Q8C/32/4> ;
+  m:tag "651" .
+
+<marc/book/7DU84Q8C>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/7DU84Q8C.xml> ;
+  m:field <marc/book/7DU84Q8C/31> ;
+  m:field <marc/book/7DU84Q8C/32> ;
+  m:key "7DU84Q8C" ;
+  m:track "book" .
+
+<marc/book/F6BF5MAF/21/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "American literature" .
+
+<marc/book/F6BF5MAF/21/2>
+  m:code "y" ;
+  m:position 2 ;
+  m:value "20th century." .
+
+<marc/book/F6BF5MAF/21/3>
+  m:code "0" ;
+  m:position 3 ;
+  m:value "http://id.loc.gov/authorities/subjects/sh85004341." .
+
+<marc/book/F6BF5MAF/21>
+  m:ind1 " " ;
+  m:ind2 "0" ;
+  m:position 21 ;
+  m:subfield <marc/book/F6BF5MAF/21/1> ;
+  m:subfield <marc/book/F6BF5MAF/21/2> ;
+  m:subfield <marc/book/F6BF5MAF/21/3> ;
+  m:tag "650" .
+
+<marc/book/F6BF5MAF/22/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Aleatory music." .
+
+<marc/book/F6BF5MAF/22/2>
+  m:code "0" ;
+  m:position 2 ;
+  m:value "http://id.loc.gov/authorities/subjects/sh85022486." .
+
+<marc/book/F6BF5MAF/22>
+  m:ind1 " " ;
+  m:ind2 "0" ;
+  m:position 22 ;
+  m:subfield <marc/book/F6BF5MAF/22/1> ;
+  m:subfield <marc/book/F6BF5MAF/22/2> ;
+  m:tag "650" .
+
+<marc/book/F6BF5MAF/23/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Aleatory music." .
+
+<marc/book/F6BF5MAF/23/2>
+  m:code "2" ;
+  m:position 2 ;
+  m:value "fast" .
+
+<marc/book/F6BF5MAF/23/3>
+  m:code "0" ;
+  m:position 3 ;
+  m:value "http://id.worldcat.org/fast/804693." .
+
+<marc/book/F6BF5MAF/23>
+  m:ind1 " " ;
+  m:ind2 "7" ;
+  m:position 23 ;
+  m:subfield <marc/book/F6BF5MAF/23/1> ;
+  m:subfield <marc/book/F6BF5MAF/23/2> ;
+  m:subfield <marc/book/F6BF5MAF/23/3> ;
+  m:tag "650" .
+
+<marc/book/F6BF5MAF/24/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "American literature." .
+
+<marc/book/F6BF5MAF/24/2>
+  m:code "2" ;
+  m:position 2 ;
+  m:value "fast" .
+
+<marc/book/F6BF5MAF/24/3>
+  m:code "0" ;
+  m:position 3 ;
+  m:value "http://id.worldcat.org/fast/807113." .
+
+<marc/book/F6BF5MAF/24>
+  m:ind1 " " ;
+  m:ind2 "7" ;
+  m:position 24 ;
+  m:subfield <marc/book/F6BF5MAF/24/1> ;
+  m:subfield <marc/book/F6BF5MAF/24/2> ;
+  m:subfield <marc/book/F6BF5MAF/24/3> ;
+  m:tag "650" .
+
+<marc/book/F6BF5MAF/27/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "United States." .
+
+<marc/book/F6BF5MAF/27/2>
+  m:code "2" ;
+  m:position 2 ;
+  m:value "fast" .
+
+<marc/book/F6BF5MAF/27/3>
+  m:code "0" ;
+  m:position 3 ;
+  m:value "http://id.worldcat.org/fast/1204155." .
+
+<marc/book/F6BF5MAF/27>
+  m:ind1 " " ;
+  m:ind2 "7" ;
+  m:position 27 ;
+  m:subfield <marc/book/F6BF5MAF/27/1> ;
+  m:subfield <marc/book/F6BF5MAF/27/2> ;
+  m:subfield <marc/book/F6BF5MAF/27/3> ;
+  m:tag "651" .
+
+<marc/book/F6BF5MAF>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/F6BF5MAF.xml> ;
+  m:field <marc/book/F6BF5MAF/21> ;
+  m:field <marc/book/F6BF5MAF/22> ;
+  m:field <marc/book/F6BF5MAF/23> ;
+  m:field <marc/book/F6BF5MAF/24> ;
+  m:field <marc/book/F6BF5MAF/27> ;
+  m:key "F6BF5MAF" ;
+  m:track "book" .
+
+<marc/book/FSJCJQ4W/25/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Songs, Spanish" .
+
+<marc/book/FSJCJQ4W/25/2>
+  m:code "z" ;
+  m:position 2 ;
+  m:value "Cuba." .
+
+<marc/book/FSJCJQ4W/25/3>
+  m:code "0" ;
+  m:position 3 ;
+  m:value "http://id.loc.gov/authorities/subjects/sh2010114197." .
+
+<marc/book/FSJCJQ4W/25>
+  m:ind1 " " ;
+  m:ind2 "0" ;
+  m:position 25 ;
+  m:subfield <marc/book/FSJCJQ4W/25/1> ;
+  m:subfield <marc/book/FSJCJQ4W/25/2> ;
+  m:subfield <marc/book/FSJCJQ4W/25/3> ;
+  m:tag "650" .
+
+<marc/book/FSJCJQ4W/26/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Songs, Spanish." .
+
+<marc/book/FSJCJQ4W/26/2>
+  m:code "2" ;
+  m:position 2 ;
+  m:value "fast" .
+
+<marc/book/FSJCJQ4W/26/3>
+  m:code "0" ;
+  m:position 3 ;
+  m:value "http://id.worldcat.org/fast/1126526." .
+
+<marc/book/FSJCJQ4W/26>
+  m:ind1 " " ;
+  m:ind2 "7" ;
+  m:position 26 ;
+  m:subfield <marc/book/FSJCJQ4W/26/1> ;
+  m:subfield <marc/book/FSJCJQ4W/26/2> ;
+  m:subfield <marc/book/FSJCJQ4W/26/3> ;
+  m:tag "650" .
+
+<marc/book/FSJCJQ4W/27/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Cuba." .
+
+<marc/book/FSJCJQ4W/27/2>
+  m:code "2" ;
+  m:position 2 ;
+  m:value "fast" .
+
+<marc/book/FSJCJQ4W/27/3>
+  m:code "0" ;
+  m:position 3 ;
+  m:value "http://id.worldcat.org/fast/1205805." .
+
+<marc/book/FSJCJQ4W/27>
+  m:ind1 " " ;
+  m:ind2 "7" ;
+  m:position 27 ;
+  m:subfield <marc/book/FSJCJQ4W/27/1> ;
+  m:subfield <marc/book/FSJCJQ4W/27/2> ;
+  m:subfield <marc/book/FSJCJQ4W/27/3> ;
+  m:tag "651" .
+
+<marc/book/FSJCJQ4W>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/FSJCJQ4W.xml> ;
+  m:field <marc/book/FSJCJQ4W/25> ;
+  m:field <marc/book/FSJCJQ4W/26> ;
+  m:field <marc/book/FSJCJQ4W/27> ;
+  m:key "FSJCJQ4W" ;
+  m:track "book" .
+
+<marc/book/IVEFE799/17/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Plants in art." .
+
+<marc/book/IVEFE799/17/2>
+  m:code "0" ;
+  m:position 2 ;
+  m:value "http://id.loc.gov/authorities/subjects/sh85103036." .
+
+<marc/book/IVEFE799/17>
+  m:ind1 " " ;
+  m:ind2 "0" ;
+  m:position 17 ;
+  m:subfield <marc/book/IVEFE799/17/1> ;
+  m:subfield <marc/book/IVEFE799/17/2> ;
+  m:tag "650" .
+
+<marc/book/IVEFE799/18/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Photographic sequence." .
+
+<marc/book/IVEFE799/18/2>
+  m:code "2" ;
+  m:position 2 ;
+  m:value "abo.org." .
+
+<marc/book/IVEFE799/18>
+  m:ind1 " " ;
+  m:ind2 "7" ;
+  m:position 18 ;
+  m:subfield <marc/book/IVEFE799/18/1> ;
+  m:subfield <marc/book/IVEFE799/18/2> ;
+  m:tag "650" .
+
+<marc/book/IVEFE799/19/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Plants in art." .
+
+<marc/book/IVEFE799/19/2>
+  m:code "2" ;
+  m:position 2 ;
+  m:value "fast" .
+
+<marc/book/IVEFE799/19/3>
+  m:code "0" ;
+  m:position 3 ;
+  m:value "http://id.worldcat.org/fast/1066133." .
+
+<marc/book/IVEFE799/19>
+  m:ind1 " " ;
+  m:ind2 "7" ;
+  m:position 19 ;
+  m:subfield <marc/book/IVEFE799/19/1> ;
+  m:subfield <marc/book/IVEFE799/19/2> ;
+  m:subfield <marc/book/IVEFE799/19/3> ;
+  m:tag "650" .
+
+<marc/book/IVEFE799>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/IVEFE799.xml> ;
+  m:field <marc/book/IVEFE799/17> ;
+  m:field <marc/book/IVEFE799/18> ;
+  m:field <marc/book/IVEFE799/19> ;
+  m:key "IVEFE799" ;
+  m:track "book" .
+
+<marc/book/NLXP37LX/28/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "AIDS (Disease)" .
+
+<marc/book/NLXP37LX/28/2>
+  m:code "0" ;
+  m:position 2 ;
+  m:value "http://id.loc.gov/authorities/subjects/sh85002541" .
+
+<marc/book/NLXP37LX/28>
+  m:ind1 " " ;
+  m:ind2 "0" ;
+  m:position 28 ;
+  m:subfield <marc/book/NLXP37LX/28/1> ;
+  m:subfield <marc/book/NLXP37LX/28/2> ;
+  m:tag "650" .
+
+<marc/book/NLXP37LX>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/NLXP37LX.xml> ;
+  m:field <marc/book/NLXP37LX/28> ;
+  m:key "NLXP37LX" ;
+  m:track "book" .
+
 <table/subject-decisions/4>
   xyz:category "geographic" ;
   xyz:cluster "http://id.worldcat.org/fast/1204155." ;
@@ -27,6 +384,17 @@
   a t:SubjectDecision ;
   prov:wasDerivedFrom <file/sources/subjects/decisions.csv> ;
   t:position 4 .
+
+<table/subject-decisions/37>
+  xyz:category "geographic" ;
+  xyz:cluster "http://id.worldcat.org/fast/1205362." ;
+  xyz:conceptId "chile" ;
+  xyz:include "y" ;
+  xyz:labels "Chile" ;
+  xyz:prefLabel "Chile" ;
+  a t:SubjectDecision ;
+  prov:wasDerivedFrom <file/sources/subjects/decisions.csv> ;
+  t:position 37 .
 
 <table/subject-decisions/80>
   xyz:category "geographic" ;
@@ -132,7 +500,10 @@
   xyz:canonicalKey "IVEFE799" ;
   xyz:cluster "abo.org|photographic-sequence" ;
   xyz:normLabel "photographic-sequence" ;
+  xyz:position "18" ;
   xyz:rawLabel "Photographic sequence" ;
+  xyz:scheme "abo.org" ;
+  xyz:tag "650" ;
   a t:SubjectOccurrence ;
   prov:wasDerivedFrom <file/sources/subjects/occurrences.csv> ;
   t:position 309 .
@@ -142,7 +513,10 @@
   xyz:canonicalKey "FSJCJQ4W" ;
   xyz:cluster "http://id.loc.gov/authorities/subjects/sh2010114197." ;
   xyz:normLabel "songs-spanish-cuba" ;
+  xyz:position "25" ;
   xyz:rawLabel "Songs, Spanish -- Cuba" ;
+  xyz:scheme "lcsh" ;
+  xyz:tag "650" ;
   a t:SubjectOccurrence ;
   prov:wasDerivedFrom <file/sources/subjects/occurrences.csv> ;
   t:position 879 .
@@ -152,7 +526,10 @@
   xyz:canonicalKey "NLXP37LX" ;
   xyz:cluster "http://id.loc.gov/authorities/subjects/sh85002541" ;
   xyz:normLabel "aids-disease" ;
+  xyz:position "28" ;
   xyz:rawLabel "AIDS (Disease)" ;
+  xyz:scheme "lcsh" ;
+  xyz:tag "650" ;
   a t:SubjectOccurrence ;
   prov:wasDerivedFrom <file/sources/subjects/occurrences.csv> ;
   t:position 984 .
@@ -162,7 +539,10 @@
   xyz:canonicalKey "F6BF5MAF" ;
   xyz:cluster "http://id.loc.gov/authorities/subjects/sh85004341." ;
   xyz:normLabel "american-literature-20th-century" ;
+  xyz:position "21" ;
   xyz:rawLabel "American literature -- 20th century" ;
+  xyz:scheme "lcsh" ;
+  xyz:tag "650" ;
   a t:SubjectOccurrence ;
   prov:wasDerivedFrom <file/sources/subjects/occurrences.csv> ;
   t:position 994 .
@@ -172,7 +552,10 @@
   xyz:canonicalKey "F6BF5MAF" ;
   xyz:cluster "http://id.loc.gov/authorities/subjects/sh85022486." ;
   xyz:normLabel "aleatory-music" ;
+  xyz:position "22" ;
   xyz:rawLabel "Aleatory music" ;
+  xyz:scheme "lcsh" ;
+  xyz:tag "650" ;
   a t:SubjectOccurrence ;
   prov:wasDerivedFrom <file/sources/subjects/occurrences.csv> ;
   t:position 1169 .
@@ -182,7 +565,10 @@
   xyz:canonicalKey "IVEFE799" ;
   xyz:cluster "http://id.loc.gov/authorities/subjects/sh85103036." ;
   xyz:normLabel "plants-in-art" ;
+  xyz:position "17" ;
   xyz:rawLabel "Plants in art" ;
+  xyz:scheme "lcsh" ;
+  xyz:tag "650" ;
   a t:SubjectOccurrence ;
   prov:wasDerivedFrom <file/sources/subjects/occurrences.csv> ;
   t:position 1811 .
@@ -192,7 +578,10 @@
   xyz:canonicalKey "IVEFE799" ;
   xyz:cluster "http://id.worldcat.org/fast/1066133." ;
   xyz:normLabel "plants-in-art" ;
+  xyz:position "19" ;
   xyz:rawLabel "Plants in art" ;
+  xyz:scheme "fast" ;
+  xyz:tag "650" ;
   a t:SubjectOccurrence ;
   prov:wasDerivedFrom <file/sources/subjects/occurrences.csv> ;
   t:position 3102 .
@@ -202,47 +591,88 @@
   xyz:canonicalKey "FSJCJQ4W" ;
   xyz:cluster "http://id.worldcat.org/fast/1126526." ;
   xyz:normLabel "songs-spanish" ;
+  xyz:position "26" ;
   xyz:rawLabel "Songs, Spanish" ;
+  xyz:scheme "fast" ;
+  xyz:tag "650" ;
   a t:SubjectOccurrence ;
   prov:wasDerivedFrom <file/sources/subjects/occurrences.csv> ;
   t:position 3442 .
 
-<table/subject-occurrences/3914>
+<table/subject-occurrences/3915>
   xyz:authority "http://id.worldcat.org/fast/1204155" ;
   xyz:canonicalKey "F6BF5MAF" ;
   xyz:cluster "http://id.worldcat.org/fast/1204155." ;
   xyz:normLabel "united-states" ;
+  xyz:position "27" ;
   xyz:rawLabel "United States" ;
+  xyz:scheme "fast" ;
+  xyz:tag "651" ;
   a t:SubjectOccurrence ;
   prov:wasDerivedFrom <file/sources/subjects/occurrences.csv> ;
-  t:position 3914 .
+  t:position 3915 .
 
-<table/subject-occurrences/4195>
+<table/subject-occurrences/4138>
+  xyz:authority "http://id.worldcat.org/fast/1205362" ;
+  xyz:canonicalKey "7DU84Q8C" ;
+  xyz:cluster "http://id.worldcat.org/fast/1205362." ;
+  xyz:normLabel "chile" ;
+  xyz:position "31" ;
+  xyz:rawLabel "Chile" ;
+  xyz:scheme "fast" ;
+  xyz:tag "651" ;
+  a t:SubjectOccurrence ;
+  prov:wasDerivedFrom <file/sources/subjects/occurrences.csv> ;
+  t:position 4138 .
+
+<table/subject-occurrences/4139>
+  xyz:authority "http://id.worldcat.org/fast/1205362" ;
+  xyz:canonicalKey "7DU84Q8C" ;
+  xyz:cluster "http://id.worldcat.org/fast/1205362." ;
+  xyz:normLabel "chile" ;
+  xyz:position "32" ;
+  xyz:rawLabel "Chile" ;
+  xyz:scheme "fast" ;
+  xyz:tag "651" ;
+  a t:SubjectOccurrence ;
+  prov:wasDerivedFrom <file/sources/subjects/occurrences.csv> ;
+  t:position 4139 .
+
+<table/subject-occurrences/4199>
   xyz:authority "http://id.worldcat.org/fast/1205805" ;
   xyz:canonicalKey "FSJCJQ4W" ;
   xyz:cluster "http://id.worldcat.org/fast/1205805." ;
   xyz:normLabel "cuba" ;
+  xyz:position "27" ;
   xyz:rawLabel "Cuba" ;
+  xyz:scheme "fast" ;
+  xyz:tag "651" ;
   a t:SubjectOccurrence ;
   prov:wasDerivedFrom <file/sources/subjects/occurrences.csv> ;
-  t:position 4195 .
+  t:position 4199 .
 
-<table/subject-occurrences/4817>
+<table/subject-occurrences/4822>
   xyz:authority "http://id.worldcat.org/fast/804693" ;
   xyz:canonicalKey "F6BF5MAF" ;
   xyz:cluster "http://id.worldcat.org/fast/804693." ;
   xyz:normLabel "aleatory-music" ;
+  xyz:position "23" ;
   xyz:rawLabel "Aleatory music" ;
+  xyz:scheme "fast" ;
+  xyz:tag "650" ;
   a t:SubjectOccurrence ;
   prov:wasDerivedFrom <file/sources/subjects/occurrences.csv> ;
-  t:position 4817 .
+  t:position 4822 .
 
-<table/subject-occurrences/4844>
+<table/subject-occurrences/4849>
   xyz:authority "http://id.worldcat.org/fast/807113" ;
   xyz:canonicalKey "F6BF5MAF" ;
   xyz:cluster "http://id.worldcat.org/fast/807113." ;
   xyz:normLabel "american-literature" ;
+  xyz:position "24" ;
   xyz:rawLabel "American literature" ;
+  xyz:scheme "fast" ;
+  xyz:tag "650" ;
   a t:SubjectOccurrence ;
   prov:wasDerivedFrom <file/sources/subjects/occurrences.csv> ;
-  t:position 4844 .
+  t:position 4849 .

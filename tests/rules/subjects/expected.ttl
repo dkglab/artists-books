@@ -17,22 +17,28 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix xyz: <http://sparql.xyz/facade-x/data/> .
 
+<work/7DU84Q8C>
+  ab:hasSubject <subject/chile>
+    {| prov:wasDerivedFrom <marc/book/7DU84Q8C/31> ; prov:wasDerivedFrom <table/subject-decisions/37> ; prov:wasDerivedFrom <table/subject-occurrences/4138> |}
+    {| prov:wasDerivedFrom <marc/book/7DU84Q8C/32> ; prov:wasDerivedFrom <table/subject-decisions/37> ; prov:wasDerivedFrom <table/subject-occurrences/4139> |}
+    {| sh:sourceRule rule:subject |} .
+
 <work/F6BF5MAF>
   ab:hasSubject <subject/american-literature>
-    {| prov:wasDerivedFrom <table/subject-decisions/281> ; prov:wasDerivedFrom <table/subject-occurrences/4844> |}
-    {| prov:wasDerivedFrom <table/subject-decisions/604> ; prov:wasDerivedFrom <table/subject-occurrences/994> |}
+    {| prov:wasDerivedFrom <marc/book/F6BF5MAF/21> ; prov:wasDerivedFrom <table/subject-decisions/604> ; prov:wasDerivedFrom <table/subject-occurrences/994> |}
+    {| prov:wasDerivedFrom <marc/book/F6BF5MAF/24> ; prov:wasDerivedFrom <table/subject-decisions/281> ; prov:wasDerivedFrom <table/subject-occurrences/4849> |}
     {| sh:sourceRule rule:subject |} ;
   ab:hasSubject <subject/united-states>
-    {| prov:wasDerivedFrom <table/subject-decisions/4> ; prov:wasDerivedFrom <table/subject-occurrences/3914> |}
+    {| prov:wasDerivedFrom <marc/book/F6BF5MAF/27> ; prov:wasDerivedFrom <table/subject-decisions/4> ; prov:wasDerivedFrom <table/subject-occurrences/3915> |}
     {| sh:sourceRule rule:subject |} .
 
 <work/FSJCJQ4W>
   ab:hasSubject <subject/cuba>
-    {| prov:wasDerivedFrom <table/subject-decisions/80> ; prov:wasDerivedFrom <table/subject-occurrences/4195> |}
+    {| prov:wasDerivedFrom <marc/book/FSJCJQ4W/27> ; prov:wasDerivedFrom <table/subject-decisions/80> ; prov:wasDerivedFrom <table/subject-occurrences/4199> |}
     {| sh:sourceRule rule:subject |} .
 
 <work/IVEFE799>
   ab:hasSubject <subject/plants>
-    {| prov:wasDerivedFrom <table/subject-decisions/2065> ; prov:wasDerivedFrom <table/subject-occurrences/1811> |}
-    {| prov:wasDerivedFrom <table/subject-decisions/2599> ; prov:wasDerivedFrom <table/subject-occurrences/3102> |}
+    {| prov:wasDerivedFrom <marc/book/IVEFE799/17> ; prov:wasDerivedFrom <table/subject-decisions/2065> ; prov:wasDerivedFrom <table/subject-occurrences/1811> |}
+    {| prov:wasDerivedFrom <marc/book/IVEFE799/19> ; prov:wasDerivedFrom <table/subject-decisions/2599> ; prov:wasDerivedFrom <table/subject-occurrences/3102> |}
     {| sh:sourceRule rule:subject |} .

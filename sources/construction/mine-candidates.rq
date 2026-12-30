@@ -1,64 +1,28 @@
-# Mine construction/production candidate terms from the artists-books MARC.
-# Pool: 655 (all schemes) + 340 rdamat + 650 (all schemes except pure
-# fast/LCSH subject headings). One row per concept CLUSTER:
-#   cluster = the $0 authority URI when present, else scheme|normalized-label.
-# labels lists every distinct raw $a variant seen (so curation can see twins).
+# The headings of occurrences.csv summed up for review, one row for each cluster, with the
+# most used first. decisions.csv says by hand what each one is.
 #
-# Reads the per-record MARC directory (#81) via the nested Folder->XML
-# triplifier pattern: the outer read lists the files (fxe:archive.matches);
-# the inner per-record SERVICE triplifies one record (fxe:location ?file).
-# ?recs counts distinct files (one .xml per record),
-# which is robust regardless of per-record blank-node identity.
-PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+#   authorityURI  the cluster's $0, if it has one
+#   recs          how many books have it
+#   labels        each form that the heading takes
 PREFIX xyz: <http://sparql.xyz/facade-x/data/>
-PREFIX fx:  <http://sparql.xyz/facade-x/ns/>
-PREFIX fxe: <http://sparql.xyz/facade-x/engine/>
-PREFIX marc:<http://www.loc.gov/MARC21/slim#>
 SELECT
   ?cluster
-  (SAMPLE(?dollar0) AS ?authorityURI)
-  (GROUP_CONCAT(DISTINCT ?scheme; separator=" ") AS ?schemes)
+  ?authorityURI
+  # A heading with no vocabulary leaves a space where its name would be.
+  (REPLACE(REPLACE(GROUP_CONCAT(DISTINCT ?scheme; separator=" "), "  ", " "), "^ | $", "") AS ?schemes)
   (GROUP_CONCAT(DISTINCT ?tag; separator=" ") AS ?tags)
-  (COUNT(DISTINCT ?file) AS ?recs)
+  (COUNT(DISTINCT ?canonicalKey) AS ?recs)
   (GROUP_CONCAT(DISTINCT ?rawLabel; separator=" | ") AS ?labels)
 WHERE {
-  SERVICE <x-sparql-anything:location=sources/marc/artists-books-marc/> {
-    fxe:properties fxe:archive.matches ".*\\.xml" .
-    ?folder fx:anySlot ?file .
-
-    SERVICE <x-sparql-anything:> {
-      fxe:properties
-        fxe:location ?file ;
-        fxe:media-type "application/xml" .
-
-      ?record a marc:record .
-      ?record fx:anySlot ?df .
-      ?df a marc:datafield ; xyz:tag ?tag .
-      # Prune to the candidate tags FIRST, before the $2 subfield scan below:
-      # a record carries ~30 datafields, so scanning $2 on every one of them
-      # (rather than just the 3-4 genre/material fields) is the difference
-      # between seconds and minutes on the full MARC.
-      FILTER(?tag IN ("655", "340", "650"))
-      OPTIONAL { ?df fx:anySlot ?sf2 . ?sf2 xyz:code "2" ; rdf:_1 ?sr . }
-      BIND(LCASE(REPLACE(REPLACE(STR(?sr), "^\\s+|\\s+$", ""), "\\.$", "")) AS ?scheme)
-      # candidate pool
-      FILTER(
-           ?tag = "655"
-        || (?tag = "340" && ?scheme = "rdamat")
-        || (?tag = "650" && BOUND(?scheme) && ?scheme != "fast")
-      )
-      ?df fx:anySlot ?sfa . ?sfa xyz:code "a" ; rdf:_1 ?labelRaw .
-      BIND(REPLACE(STR(?labelRaw), "^\\s+|\\s+$", "") AS ?rawLabel)
-      BIND(REPLACE(REPLACE(REPLACE(LCASE(?rawLabel), "[\\s.]+$",""), "[^a-z0-9]+","-"), "(^-)|(-$)","") AS ?normLabel)
-      OPTIONAL { ?df fx:anySlot ?sf0 . ?sf0 xyz:code "0" ; rdf:_1 ?zeroRaw . BIND(REPLACE(STR(?zeroRaw), "^\\s+|\\s+$", "") AS ?dollar0) }
-      BIND(COALESCE(?dollar0, CONCAT(COALESCE(?scheme,"none"), "|", ?normLabel)) AS ?cluster)
+  # In order, so that the lists come out the same each time.
+  SELECT * WHERE {
+    SERVICE <x-sparql-anything:location=sources/construction/occurrences.csv,csv.headers=true> {
+      ?row xyz:canonicalKey ?canonicalKey ; xyz:tag ?tag ; xyz:scheme ?scheme ;
+        xyz:cluster ?cluster ; xyz:rawLabel ?rawLabel ; xyz:authority ?authority .
     }
+    BIND(IF(?authority != "", ?cluster, ?unbound) AS ?authorityURI)
   }
-  # A record with no candidate heading yields one all-unbound phantom row per
-  # file (a quirk of the nested Folder->XML read;
-  # the main construct query never sees it because its required 999 $a always
-  # matches). Drop those so they don't collapse into a bogus empty cluster.
-  FILTER(BOUND(?cluster))
+  ORDER BY ?cluster ?rawLabel ?tag ?scheme
 }
-GROUP BY ?cluster
+GROUP BY ?cluster ?authorityURI
 ORDER BY DESC(?recs) ?cluster

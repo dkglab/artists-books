@@ -3,9 +3,9 @@
 Notes on keeping the SPARQL-Anything queries fast. Most were learned on
 `queries/artists-books.rq`, `queries/reference-works.rq` and `queries/publications.rq`,
 which the rules have since replaced ([`PLAN.md`](../PLAN.md)). They still matter to
-`queries/marc.rq`, which copies the records for the rules, and to the miners in
-`sources/construction/` and `sources/subjects/`. The rules have traps of their own: see
-[`rules/README.md`](../rules/README.md).
+`queries/marc.rq`, the one query left that reads the records. The rules, and the miners in
+`sources/construction/` and `sources/subjects/`, read the copy that it makes. The rules have
+traps of their own: see [`rules/README.md`](../rules/README.md).
 
 These queries read the source CSVs and the per-record MARC directories (#81)
 through SPARQL-Anything's Facade-X. That is the one place in the pipeline where

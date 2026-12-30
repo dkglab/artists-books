@@ -1,10 +1,10 @@
 cluster,authorityURI,schemes,tags,recs,labels
-lcsh|artists-books,,lcsh,650,493,Artists' books | Artists books
-lcsh|offset-printing-specimens,,lcsh,650,154,Offset printing -- Specimens
-http://id.worldcat.org/fast/1044269.,http://id.worldcat.org/fast/1044269.,fast,650,153,Offset printing
-http://id.worldcat.org/fast/1204155.,http://id.worldcat.org/fast/1204155.,fast,651,134,United States
+lcsh|artists-books,,lcsh,650,493,Artists books | Artists' books
+lcsh|offset-printing-specimens,,lcsh,650,156,Offset printing -- Specimens
+http://id.worldcat.org/fast/1044269.,http://id.worldcat.org/fast/1044269.,fast,650,155,Offset printing
+http://id.worldcat.org/fast/1204155.,http://id.worldcat.org/fast/1204155.,fast,651,135,United States
 lcsh|artists-books-united-states,,lcsh,650,128,Artists' books -- United States
-lcsh|artists-books-new-york-state-rosendale,,lcsh,650,105,Artists' books -- New York (State) -- Rosendale | Artists books -- New York (State) -- Rosendale
+lcsh|artists-books-new-york-state-rosendale,,lcsh,650,105,Artists books -- New York (State) -- Rosendale | Artists' books -- New York (State) -- Rosendale
 http://id.worldcat.org/fast/1061964.,http://id.worldcat.org/fast/1061964.,fast,650,93,"Photography, Artistic"
 http://id.loc.gov/authorities/subjects/sh85101269.,http://id.loc.gov/authorities/subjects/sh85101269.,lcsh,650,78,"Photography, Artistic"
 lcsh|photography-artistic,,lcsh,650,77,"Photography, Artistic | Photography, artistic"
@@ -25,8 +25,8 @@ http://id.worldcat.org/fast/1205614.,http://id.worldcat.org/fast/1205614.,fast,6
 lcsh|conceptual-art,,lcsh,650,22,Conceptual art
 http://id.worldcat.org/fast/933256.,http://id.worldcat.org/fast/933256.,fast,650,21,Found objects (Art)
 http://id.worldcat.org/fast/1072259.,http://id.worldcat.org/fast/1072259.,fast,650,20,Portrait photography
+lcsh|artists-books-personal-narratives,,lcsh,650,20,Artists' books -- Personal narratives
 http://id.worldcat.org/fast/1121467.,http://id.worldcat.org/fast/1121467.,fast,650,19,Small press books
-lcsh|artists-books-personal-narratives,,lcsh,650,19,Artists' books -- Personal narratives
 (OCoLC)fst01750153,(OCoLC)fst01750153,unspecified,650,18,Artists' books
 http://id.loc.gov/authorities/subjects/sh2008112783.,http://id.loc.gov/authorities/subjects/sh2008112783.,lcsh,650,18,Toy and movable books -- Specimens
 http://id.loc.gov/authorities/subjects/sh2014002440.,http://id.loc.gov/authorities/subjects/sh2014002440.,lcsh,650,18,Cartonera books
@@ -40,7 +40,7 @@ http://id.worldcat.org/fast/1896057.,http://id.worldcat.org/fast/1896057.,fast,6
 lcsh|artists-books-new-york-state-new-york,,lcsh,650,17,Artists' books -- New York (State) -- New York
 lcsh|miniature-books-specimens,,lcsh,650,17,Miniature books -- Specimens
 (OCoLC)fst01204155,(OCoLC)fst01204155,fast,651,16,United States
-http://id.loc.gov/authorities/subjects/sh85008302,http://id.loc.gov/authorities/subjects/sh85008302,lcsh aat,650,16,Artists' books -- New York (State) -- New York | Artists' books | Artists' books -- Italy | Artists' books -- California | Artists' books -- California -- Specimens | Artists' books -- Marketing | Artists' books -- Minnesota
+http://id.loc.gov/authorities/subjects/sh85008302,http://id.loc.gov/authorities/subjects/sh85008302,aat lcsh,650,16,Artists' books | Artists' books -- California | Artists' books -- California -- Specimens | Artists' books -- Italy | Artists' books -- Marketing | Artists' books -- Minnesota | Artists' books -- New York (State) -- New York
 http://id.loc.gov/authorities/subjects/sh85057502.,http://id.loc.gov/authorities/subjects/sh85057502.,lcsh,650,16,Group work in art
 http://id.worldcat.org/fast/872980.,http://id.worldcat.org/fast/872980.,fast,650,16,Conceptual art
 lcsh|artists-books-united-states-specimens,,lcsh,650,16,Artists' books -- United States -- Specimens
@@ -61,7 +61,7 @@ lcsh|artists-books-great-britain,,lcsh,650,12,Artists' books -- Great Britain
 lcsh|flip-books-specimens,,lcsh,650,12,Flip books -- Specimens
 lcsh|found-objects-art-photographs,,lcsh,650,12,Found objects (Art) -- Photographs
 fast|artists-books,,fast,650,11,Artists' books
-http://id.loc.gov/authorities/subjects/sh85008302.,http://id.loc.gov/authorities/subjects/sh85008302.,lcsh lcgft,650,11,Artists' books
+http://id.loc.gov/authorities/subjects/sh85008302.,http://id.loc.gov/authorities/subjects/sh85008302.,lcgft lcsh,650,11,Artists' books
 http://id.worldcat.org/fast/1121469.,http://id.worldcat.org/fast/1121469.,fast,650,11,Small presses
 http://id.worldcat.org/fast/1176568.,http://id.worldcat.org/fast/1176568.,fast,650,11,Women
 http://id.worldcat.org/fast/1181673.,http://id.worldcat.org/fast/1181673.,fast,650,11,Writing in art
@@ -70,7 +70,7 @@ http://id.worldcat.org/fast/1919741.,http://id.worldcat.org/fast/1919741.,fast,6
 http://id.worldcat.org/fast/799558.,http://id.worldcat.org/fast/799558.,fast,650,11,African Americans
 lcsh|toy-and-movable-books,,lcsh,650,11,Toy and movable books
 lcsh|tunnel-books-specimens,,lcsh,650,11,Tunnel books -- Specimens
-none|united-states,,,651,11,United States
+none|united-states,,"",651,11,United States
 http://id.loc.gov/authorities/subjects/sh2010107498.,http://id.loc.gov/authorities/subjects/sh2010107498.,lcsh,650,10,Pop-up books -- Specimens
 http://id.loc.gov/authorities/subjects/sh85148656.,http://id.loc.gov/authorities/subjects/sh85148656.,lcsh,650,10,Writing in art
 http://id.loc.gov/authorities/subjects/sh97001663.,http://id.loc.gov/authorities/subjects/sh97001663.,lcsh,650,10,Travel in art
@@ -94,7 +94,7 @@ http://id.worldcat.org/fast/813346.,http://id.worldcat.org/fast/813346.,fast,650
 http://id.worldcat.org/fast/815307.,http://id.worldcat.org/fast/815307.,fast,650,9,Art -- Philosophy
 http://id.worldcat.org/fast/897844.,http://id.worldcat.org/fast/897844.,fast,650,9,"Drawing, Mexican"
 http://id.worldcat.org/fast/927412.,http://id.worldcat.org/fast/927412.,fast,650,9,Flip books
-lcsh|alphabet-books,,lcsh,650,9,Alphabet books | Alphabet Books
+lcsh|alphabet-books,,lcsh,650,9,Alphabet Books | Alphabet books
 lcsh|artists-books-germany,,lcsh,650,9,Artists' books -- Germany
 lcsh|drawing-mexican-21st-century,,lcsh,650,9,"Drawing, Mexican -- 21st century"
 lcsh|small-presses-argentina-specimens,,lcsh,650,9,Small presses -- Argentina -- Specimens
@@ -129,6 +129,7 @@ http://id.loc.gov/authorities/subjects/sh2008108790.,http://id.loc.gov/authoriti
 http://id.loc.gov/authorities/subjects/sh2023000629,http://id.loc.gov/authorities/subjects/sh2023000629,lcsh,650,7,Artists' books -- Specimens
 http://id.loc.gov/authorities/subjects/sh85036106.,http://id.loc.gov/authorities/subjects/sh85036106.,lcsh,650,7,Death in art
 http://id.loc.gov/authorities/subjects/sh85054129.,http://id.loc.gov/authorities/subjects/sh85054129.,lcsh,650,7,Geometrical drawing
+http://id.loc.gov/authorities/subjects/sh96011526.,http://id.loc.gov/authorities/subjects/sh96011526.,lcsh,650,7,Feminism in art
 http://id.worldcat.org/fast/1061968.,http://id.worldcat.org/fast/1061968.,fast,650,7,"Photography, Artistic -- Exhibitions"
 http://id.worldcat.org/fast/1167224.,http://id.worldcat.org/fast/1167224.,fast,650,7,Violence
 http://id.worldcat.org/fast/1204928.,http://id.worldcat.org/fast/1204928.,fast,651,7,California
@@ -136,6 +137,7 @@ http://id.worldcat.org/fast/1354981.,http://id.worldcat.org/fast/1354981.,fast,6
 http://id.worldcat.org/fast/1728849.,http://id.worldcat.org/fast/1728849.,fast,650,7,Families
 http://id.worldcat.org/fast/1763432.,http://id.worldcat.org/fast/1763432.,fast,650,7,"Chapbooks, Mexican"
 http://id.worldcat.org/fast/888694.,http://id.worldcat.org/fast/888694.,fast,650,7,Death in art
+http://id.worldcat.org/fast/922751.,http://id.worldcat.org/fast/922751.,fast,650,7,Feminism in art
 http://id.worldcat.org/fast/940844.,http://id.worldcat.org/fast/940844.,fast,650,7,Geometrical drawing
 lcsh|artists-books-california,,lcsh,650,7,Artists' books -- California
 lcsh|artists-books-canada,,lcsh,650,7,Artists' books -- Canada
@@ -152,7 +154,6 @@ http://id.loc.gov/authorities/subjects/sh2008006774.,http://id.loc.gov/authoriti
 http://id.loc.gov/authorities/subjects/sh85007089.,http://id.loc.gov/authorities/subjects/sh85007089.,lcsh,650,6,Argentine poetry
 http://id.loc.gov/authorities/subjects/sh85028596.,http://id.loc.gov/authorities/subjects/sh85028596.,lcsh,650,6,Color in art
 http://id.loc.gov/authorities/subjects/sh85078533.,http://id.loc.gov/authorities/subjects/sh85078533.,lcsh,650,6,Love in art
-http://id.loc.gov/authorities/subjects/sh96011526.,http://id.loc.gov/authorities/subjects/sh96011526.,lcsh,650,6,Feminism in art
 http://id.loc.gov/authorities/subjects/sh97000669.,http://id.loc.gov/authorities/subjects/sh97000669.,lcsh,650,6,Racism in art
 http://id.loc.gov/authorities/subjects/sh97001002.,http://id.loc.gov/authorities/subjects/sh97001002.,lcsh,650,6,Geometry in art
 http://id.loc.gov/authorities/subjects/sh97001912.,http://id.loc.gov/authorities/subjects/sh97001912.,lcsh,650,6,Letter writing in art
@@ -171,7 +172,6 @@ http://id.worldcat.org/fast/1355139.,http://id.worldcat.org/fast/1355139.,fast,6
 http://id.worldcat.org/fast/1739207.,http://id.worldcat.org/fast/1739207.,fast,650,6,Art and the Internet
 http://id.worldcat.org/fast/1746380.,http://id.worldcat.org/fast/1746380.,fast,650,6,Vernacular photography
 http://id.worldcat.org/fast/868563.,http://id.worldcat.org/fast/868563.,fast,650,6,Color in art
-http://id.worldcat.org/fast/922751.,http://id.worldcat.org/fast/922751.,fast,650,6,Feminism in art
 http://id.worldcat.org/fast/940896.,http://id.worldcat.org/fast/940896.,fast,650,6,Geometry in art
 http://id.worldcat.org/fast/996707.,http://id.worldcat.org/fast/996707.,fast,650,6,Letter writing in art
 lcsh|alphabets,,lcsh,650,6,Alphabets
@@ -184,7 +184,7 @@ lcsh|photography-artistic-exhibitions,,lcsh,650,6,"Photography, Artistic -- Exhi
 lcsh|postage-stamps-in-art,,lcsh,650,6,Postage stamps in art
 lcsh|words-in-art,,lcsh,650,6,Words in art
 unspecified|artists-books-books,,unspecified,650,6,artists' books (books)
-(OCoLC)fst00817559,(OCoLC)fst00817559,unspecified fast,650,5,Artists
+(OCoLC)fst00817559,(OCoLC)fst00817559,fast unspecified,650,5,Artists
 (OCoLC)fst01061964.,(OCoLC)fst01061964.,fast,650,5,"Photography, Artistic"
 http://id.loc.gov/authorities/subjects/sh2003003610.,http://id.loc.gov/authorities/subjects/sh2003003610.,lcsh,650,5,Autobiographical memory in art
 http://id.loc.gov/authorities/subjects/sh2003008599.,http://id.loc.gov/authorities/subjects/sh2003008599.,lcsh,650,5,Art and the Internet
@@ -306,14 +306,14 @@ lcsh|performance-art,,lcsh,650,4,Performance art
 lcsh|performance-art-texts,,lcsh,650,4,Performance art -- Texts
 lcsh|photography-erotic,,lcsh,650,4,"Photography, Erotic"
 lcsh|photography-of-the-nude,,lcsh,650,4,Photography of the nude
-lcsh|relationships-interpersonal,,lcsh,650,4,"Relationships, interpersonal | Relationships, Interpersonal"
+lcsh|relationships-interpersonal,,lcsh,650,4,"Relationships, Interpersonal | Relationships, interpersonal"
 lcsh|small-press-books-argentina-specimens,,lcsh,650,4,Small press books -- Argentina -- Specimens
 lcsh|small-press-books-spain-seville-specimens,,lcsh,650,4,Small press books -- Spain -- Seville -- Specimens
 lcsh|type-and-type-founding-specimens,,lcsh,650,4,Type and type-founding -- Specimens
 lcsh|violence-iraq-baghdad,,lcsh,650,4,Violence -- Iraq -- Baghdad
 lcsh|war-in-art,,lcsh,650,4,War in art
 lcsh|woodcuts,,lcsh,650,4,Woodcuts
-none|los-angeles-calif-in-art,,,651,4,Los Angeles (Calif.) -- In art
+none|los-angeles-calif-in-art,,"",651,4,Los Angeles (Calif.) -- In art
 rvm|photographie-artistique,,rvm,650,4,Photographie artistique
 unspecified|art,,unspecified,650,4,Art
 unspecified|specimens,,unspecified,650,4,Specimens
@@ -338,7 +338,7 @@ http://id.loc.gov/authorities/subjects/sh2005001314.,http://id.loc.gov/authoriti
 http://id.loc.gov/authorities/subjects/sh2005005346.,http://id.loc.gov/authorities/subjects/sh2005005346.,lcsh,650,3,Reading in art
 http://id.loc.gov/authorities/subjects/sh2007100575.,http://id.loc.gov/authorities/subjects/sh2007100575.,lcsh,650,3,Artists -- United States -- Biography
 http://id.loc.gov/authorities/subjects/sh2007101460.,http://id.loc.gov/authorities/subjects/sh2007101460.,lcsh,650,3,Artists' books -- Exhibitions
-http://id.loc.gov/authorities/subjects/sh2008116076.,http://id.loc.gov/authorities/subjects/sh2008116076.,,651,3,Los Angeles (Calif.) -- Pictorial works
+http://id.loc.gov/authorities/subjects/sh2008116076.,http://id.loc.gov/authorities/subjects/sh2008116076.,"",651,3,Los Angeles (Calif.) -- Pictorial works
 http://id.loc.gov/authorities/subjects/sh2009008683.,http://id.loc.gov/authorities/subjects/sh2009008683.,lcsh,650,3,Rape -- Psychological aspects
 http://id.loc.gov/authorities/subjects/sh2009121277.,http://id.loc.gov/authorities/subjects/sh2009121277.,lcsh,650,3,Conceptual art -- United States
 http://id.loc.gov/authorities/subjects/sh85007461.,http://id.loc.gov/authorities/subjects/sh85007461.,lcsh,650,3,Art
@@ -430,6 +430,7 @@ http://id.worldcat.org/fast/1210275.,http://id.worldcat.org/fast/1210275.,fast,6
 http://id.worldcat.org/fast/1210276.,http://id.worldcat.org/fast/1210276.,fast,651,3,India
 http://id.worldcat.org/fast/1244550.,http://id.worldcat.org/fast/1244550.,fast,651,3,Southern States
 http://id.worldcat.org/fast/1245064.,http://id.worldcat.org/fast/1245064.,fast,651,3,Europe
+http://id.worldcat.org/fast/1730057.,http://id.worldcat.org/fast/1730057.,fast,650,3,Human body
 http://id.worldcat.org/fast/1741452.,http://id.worldcat.org/fast/1741452.,fast,650,3,Lift-the-flap books
 http://id.worldcat.org/fast/1742293.,http://id.worldcat.org/fast/1742293.,fast,650,3,Photobooks
 http://id.worldcat.org/fast/1754966.,http://id.worldcat.org/fast/1754966.,fast,650,3,Cooking
@@ -540,18 +541,18 @@ lcsh|visual-poetry-specimens,,lcsh,650,3,Visual poetry -- Specimens
 lcsh|weaving-poetry,,lcsh,650,3,Weaving -- Poetry
 lcsh|white-collar-workers-fiction,,lcsh,650,3,White collar workers -- Fiction
 lcsh|women-artists,,lcsh,650,3,Women artists
-none|egypt-description-and-travel,,,651,3,Egypt -- Description and travel
-none|los-angeles-calif-buildings-structures-etc-pictorial-works,,,651,3,"Los Angeles (Calif.) -- Buildings, structures, etc -- Pictorial works"
-none|sunset-boulevard-los-angeles-calif-pictorial-works,,,651,3,"Sunset Boulevard (Los Angeles, Calif.) -- Pictorial works"
+none|egypt-description-and-travel,,"",651,3,Egypt -- Description and travel
+none|los-angeles-calif-buildings-structures-etc-pictorial-works,,"",651,3,"Los Angeles (Calif.) -- Buildings, structures, etc -- Pictorial works"
+none|sunset-boulevard-los-angeles-calif-pictorial-works,,"",651,3,"Sunset Boulevard (Los Angeles, Calif.) -- Pictorial works"
 rvm|livres-d-artistes,,rvm,650,3,Livres d'artistes
 rvm|livres-d-artistes-e-tats-unis,,rvm,650,3,Livres d'artistes -- États-Unis
 unspecified|artists-books-brooklyn-new-york-n-y,,unspecified,650,3,"Artists' books -- Brooklyn (New York, N.Y.)"
-unspecified|artists-books-great-britain,,unspecified,650,3,Artists' books ; Great Britain | Artists' books -- Great Britain
+unspecified|artists-books-great-britain,,unspecified,650,3,Artists' books -- Great Britain | Artists' books ; Great Britain
 unspecified|exhibition-catalogs,,unspecified,650,3,Exhibition catalogs
 unspecified|k-nstlerbuch,,unspecified,650,3,Künstlerbuch
 (OCoLC)fst00807348,(OCoLC)fst00807348,fast,650,2,American poetry
 (OCoLC)fst00815177,(OCoLC)fst00815177,fast,650,2,Art
-(OCoLC)fst00815400,(OCoLC)fst00815400,unspecified fast,650,2,Arts and Literature | Art and literature
+(OCoLC)fst00815400,(OCoLC)fst00815400,fast unspecified,650,2,Art and literature | Arts and Literature
 (OCoLC)fst00815413,(OCoLC)fst00815413,unspecified,650,2,Art and Music
 (OCoLC)fst00846374,(OCoLC)fst00846374,unspecified,650,2,Capital Flows
 (OCoLC)fst00893716,(OCoLC)fst00893716,unspecified,650,2,Digital Media
@@ -559,7 +560,7 @@ aat|artists-books-books,,aat,650,2,artists' books (books)
 fast|buildings,,fast,650,2,Buildings
 fast|california-los-angeles,,fast,651,2,California -- Los Angeles
 homoit|family-members,,homoit,650,2,Family members
-http://id.loc.gov/authorities/names/n80006292,http://id.loc.gov/authorities/names/n80006292,,651,2,Baghdad (Iraq)
+http://id.loc.gov/authorities/names/n80006292,http://id.loc.gov/authorities/names/n80006292,"",651,2,Baghdad (Iraq)
 http://id.loc.gov/authorities/subjects/sh00001054.,http://id.loc.gov/authorities/subjects/sh00001054.,lcsh,650,2,Type and type-founding -- Specimens
 http://id.loc.gov/authorities/subjects/sh2001001631.,http://id.loc.gov/authorities/subjects/sh2001001631.,lcsh,650,2,Site-specific installations (Art)
 http://id.loc.gov/authorities/subjects/sh2001002975.,http://id.loc.gov/authorities/subjects/sh2001002975.,lcsh,650,2,Pseudoscience
@@ -588,8 +589,8 @@ http://id.loc.gov/authorities/subjects/sh2008109545.,http://id.loc.gov/authoriti
 http://id.loc.gov/authorities/subjects/sh2008110339.,http://id.loc.gov/authorities/subjects/sh2008110339.,lcsh,650,2,Racism -- United States
 http://id.loc.gov/authorities/subjects/sh2008112783,http://id.loc.gov/authorities/subjects/sh2008112783,lcsh,650,2,Toy and movable books -- Specimens
 http://id.loc.gov/authorities/subjects/sh2008112898.,http://id.loc.gov/authorities/subjects/sh2008112898.,lcsh,650,2,Time -- Philosophy
-http://id.loc.gov/authorities/subjects/sh2008114518.,http://id.loc.gov/authorities/subjects/sh2008114518.,,651,2,Buenos Aires (Argentina) -- Pictorial works
-http://id.loc.gov/authorities/subjects/sh2008116322.,http://id.loc.gov/authorities/subjects/sh2008116322.,,651,2,New York (N.Y.) -- Pictorial works
+http://id.loc.gov/authorities/subjects/sh2008114518.,http://id.loc.gov/authorities/subjects/sh2008114518.,"",651,2,Buenos Aires (Argentina) -- Pictorial works
+http://id.loc.gov/authorities/subjects/sh2008116322.,http://id.loc.gov/authorities/subjects/sh2008116322.,"",651,2,New York (N.Y.) -- Pictorial works
 http://id.loc.gov/authorities/subjects/sh2009114048.,http://id.loc.gov/authorities/subjects/sh2009114048.,lcsh,650,2,African Americans -- Pictorial works
 http://id.loc.gov/authorities/subjects/sh2009127280.,http://id.loc.gov/authorities/subjects/sh2009127280.,lcsh,650,2,Installations (Art) -- Catalogs
 http://id.loc.gov/authorities/subjects/sh2010009838.,http://id.loc.gov/authorities/subjects/sh2010009838.,lcsh,650,2,"Found poetry, American"
@@ -597,6 +598,7 @@ http://id.loc.gov/authorities/subjects/sh2010102633.,http://id.loc.gov/authoriti
 http://id.loc.gov/authorities/subjects/sh2010117770.,http://id.loc.gov/authorities/subjects/sh2010117770.,lcsh,650,2,"Vietnam War, 1961-1975 -- Veterans -- United States"
 http://id.loc.gov/authorities/subjects/sh2011006069.,http://id.loc.gov/authorities/subjects/sh2011006069.,lcsh,650,2,Typewriters in art
 http://id.loc.gov/authorities/subjects/sh2022007441.,http://id.loc.gov/authorities/subjects/sh2022007441.,lcsh,650,2,Women -- Violence against
+http://id.loc.gov/authorities/subjects/sh85002201.,http://id.loc.gov/authorities/subjects/sh85002201.,lcsh,650,2,Aging
 http://id.loc.gov/authorities/subjects/sh85003826.,http://id.loc.gov/authorities/subjects/sh85003826.,lcsh,650,2,Alphabets
 http://id.loc.gov/authorities/subjects/sh85004341.,http://id.loc.gov/authorities/subjects/sh85004341.,lcsh,650,2,American literature -- 20th century
 http://id.loc.gov/authorities/subjects/sh85004836.,http://id.loc.gov/authorities/subjects/sh85004836.,lcsh,650,2,"Anatomy, Artistic"
@@ -673,7 +675,7 @@ http://id.loc.gov/authorities/subjects/sh85127469.,http://id.loc.gov/authorities
 http://id.loc.gov/authorities/subjects/sh85128018.,http://id.loc.gov/authorities/subjects/sh85128018.,lcsh,650,2,Stereotypes (Social psychology)
 http://id.loc.gov/authorities/subjects/sh85128407.,http://id.loc.gov/authorities/subjects/sh85128407.,lcsh,650,2,Storytelling
 http://id.loc.gov/authorities/subjects/sh85137260.,http://id.loc.gov/authorities/subjects/sh85137260.,lcsh,650,2,Trees in art
-http://id.loc.gov/authorities/subjects/sh85140007.,http://id.loc.gov/authorities/subjects/sh85140007.,,651,2,United States -- Pictorial works
+http://id.loc.gov/authorities/subjects/sh85140007.,http://id.loc.gov/authorities/subjects/sh85140007.,"",651,2,United States -- Pictorial works
 http://id.loc.gov/authorities/subjects/sh85145181.,http://id.loc.gov/authorities/subjects/sh85145181.,lcsh,650,2,War in art
 http://id.loc.gov/authorities/subjects/sh85147262.,http://id.loc.gov/authorities/subjects/sh85147262.,lcsh,650,2,Wolves in art
 http://id.loc.gov/authorities/subjects/sh85147330.,http://id.loc.gov/authorities/subjects/sh85147330.,lcsh,650,2,Women -- Portraits
@@ -682,9 +684,9 @@ http://id.loc.gov/authorities/subjects/sh85148749.,http://id.loc.gov/authorities
 http://id.loc.gov/authorities/subjects/sh85149940.,http://id.loc.gov/authorities/subjects/sh85149940.,lcsh,650,2,Zodiac in art
 http://id.loc.gov/authorities/subjects/sh86005596.,http://id.loc.gov/authorities/subjects/sh86005596.,lcsh,650,2,Veterans -- United States
 http://id.loc.gov/authorities/subjects/sh86006926.,http://id.loc.gov/authorities/subjects/sh86006926.,lcsh,650,2,"Wood-engraving, Spanish"
-http://id.loc.gov/authorities/subjects/sh93000607.,http://id.loc.gov/authorities/subjects/sh93000607.,,651,2,"Bowery (New York, N.Y. : Street)"
+http://id.loc.gov/authorities/subjects/sh93000607.,http://id.loc.gov/authorities/subjects/sh93000607.,"",651,2,"Bowery (New York, N.Y. : Street)"
 http://id.loc.gov/authorities/subjects/sh94003061.,http://id.loc.gov/authorities/subjects/sh94003061.,lcsh,650,2,Communication and technology
-http://id.loc.gov/authorities/subjects/sh94005637.,http://id.loc.gov/authorities/subjects/sh94005637.,,651,2,"Chiapas (Mexico) -- History -- Peasant Uprising, 1994-"
+http://id.loc.gov/authorities/subjects/sh94005637.,http://id.loc.gov/authorities/subjects/sh94005637.,"",651,2,"Chiapas (Mexico) -- History -- Peasant Uprising, 1994-"
 http://id.loc.gov/authorities/subjects/sh94006224.,http://id.loc.gov/authorities/subjects/sh94006224.,lcsh,650,2,Lost articles
 http://id.loc.gov/authorities/subjects/sh95001685.,http://id.loc.gov/authorities/subjects/sh95001685.,lcsh,650,2,Letterpress printing
 http://id.loc.gov/authorities/subjects/sh95004001.,http://id.loc.gov/authorities/subjects/sh95004001.,lcsh,650,2,Strangers
@@ -836,7 +838,6 @@ http://id.worldcat.org/fast/1335837.,http://id.worldcat.org/fast/1335837.,fast,6
 http://id.worldcat.org/fast/1427006.,http://id.worldcat.org/fast/1427006.,fast,650,2,Women -- Violence against
 http://id.worldcat.org/fast/1430965.,http://id.worldcat.org/fast/1430965.,fast,650,2,Photojournalists
 http://id.worldcat.org/fast/1431521.,http://id.worldcat.org/fast/1431521.,fast,650,2,Stereotypes (Social psychology)
-http://id.worldcat.org/fast/1730057.,http://id.worldcat.org/fast/1730057.,fast,650,2,Human body
 http://id.worldcat.org/fast/1735625.,http://id.worldcat.org/fast/1735625.,fast,650,2,Landscapes
 http://id.worldcat.org/fast/1738332.,http://id.worldcat.org/fast/1738332.,fast,650,2,Pulp painting
 http://id.worldcat.org/fast/1761768.,http://id.worldcat.org/fast/1761768.,fast,650,2,Survival
@@ -856,6 +857,7 @@ http://id.worldcat.org/fast/799256.,http://id.worldcat.org/fast/799256.,fast,650
 http://id.worldcat.org/fast/799438.,http://id.worldcat.org/fast/799438.,fast,650,2,African American women
 http://id.worldcat.org/fast/799570.,http://id.worldcat.org/fast/799570.,fast,650,2,African Americans -- Biography
 http://id.worldcat.org/fast/799666.,http://id.worldcat.org/fast/799666.,fast,650,2,African Americans -- Race identity
+http://id.worldcat.org/fast/800293.,http://id.worldcat.org/fast/800293.,fast,650,2,Aging
 http://id.worldcat.org/fast/804693.,http://id.worldcat.org/fast/804693.,fast,650,2,Aleatory music
 http://id.worldcat.org/fast/805278.,http://id.worldcat.org/fast/805278.,fast,650,2,Noncitizens
 http://id.worldcat.org/fast/805965.,http://id.worldcat.org/fast/805965.,fast,650,2,Alphabet in art
@@ -957,7 +959,7 @@ lcsh|art-and-music,,lcsh,650,2,Art and music
 lcsh|art-and-photography,,lcsh,650,2,Art and photography
 lcsh|art-brut-illinois-chicago,,lcsh,650,2,Art brut -- Illinois -- Chicago
 lcsh|art-modern,,lcsh,650,2,"Art, Modern"
-lcsh|art-modern-21st-century,,lcsh,650,2,"Art, Modern--21st century | Art, Modern -- 21st century"
+lcsh|art-modern-21st-century,,lcsh,650,2,"Art, Modern -- 21st century | Art, Modern--21st century"
 lcsh|art-periodicals,,lcsh,650,2,Art -- Periodicals
 lcsh|art-study-and-teaching-colombia-bogot-21st-century,,lcsh,650,2,Art -- Study and teaching -- Colombia -- Bogotá -- 21st century
 lcsh|artistic-collaboration-exhibitions,,lcsh,650,2,Artistic collaboration -- Exhibitions
@@ -1127,23 +1129,23 @@ lcsh|world-war-1939-1945-wales-epynt-mountain,,lcsh,650,2,"World War, 1939-1945 
 local|asemic-writing,,local,650,2,Asemic writing
 local|sales-catalogs-parodies-imitations-etc,,local,650,2,"Sales catalogs -- Parodies, imitations, etc"
 mesh|poetry-as-topic,,mesh,650,2,Poetry as Topic
-none|atlanta-ga-history,,,651,2,Atlanta (Ga.) -- History
-none|atlanta-ga-pictorial-works,,,651,2,Atlanta (Ga.) -- Pictorial works
-none|bamako-mali-pictorial-works,,,651,2,Bamako (Mali) -- Pictorial works
-none|egypt-in-art,,,651,2,Egypt -- In art
-none|epynt-mountain-wales,,,651,2,Epynt Mountain (Wales)
-none|epynt-mountain-wales-pictorial-works,,,651,2,Epynt Mountain (Wales) -- Pictorial works
-none|garze-zangzu-zizhizhou-china-pictorial-works,,,651,2,Garze Zangzu Zizhizhou (China) -- Pictorial works
-none|georgia-pictorial-works,,,651,2,Georgia -- Pictorial works
-none|london-england-in-art,,,651,2,London (England) -- In art
-none|mali-pictorial-works,,,651,2,Mali -- Pictorial works
-none|mexico-poetry,,,651,2,Mexico -- Poetry
-none|new-york-n-y-fiction,,,651,2,New York (N.Y.) -- Fiction
-none|sonoran-desert-pictorial-works,,,651,2,Sonoran Desert -- Pictorial works
-none|southern-states-social-life-and-customs,,,651,2,Southern States -- Social life and customs
-none|united-states-pictorial-works,,,651,2,United States -- Pictorial works
-none|united-states-pictorial-works-exhibitions,,,651,2,United States -- Pictorial works -- Exhibitions
-none|uzbekistan-pictorial-works,,,651,2,Uzbekistan -- Pictorial works
+none|atlanta-ga-history,,"",651,2,Atlanta (Ga.) -- History
+none|atlanta-ga-pictorial-works,,"",651,2,Atlanta (Ga.) -- Pictorial works
+none|bamako-mali-pictorial-works,,"",651,2,Bamako (Mali) -- Pictorial works
+none|egypt-in-art,,"",651,2,Egypt -- In art
+none|epynt-mountain-wales,,"",651,2,Epynt Mountain (Wales)
+none|epynt-mountain-wales-pictorial-works,,"",651,2,Epynt Mountain (Wales) -- Pictorial works
+none|garze-zangzu-zizhizhou-china-pictorial-works,,"",651,2,Garze Zangzu Zizhizhou (China) -- Pictorial works
+none|georgia-pictorial-works,,"",651,2,Georgia -- Pictorial works
+none|london-england-in-art,,"",651,2,London (England) -- In art
+none|mali-pictorial-works,,"",651,2,Mali -- Pictorial works
+none|mexico-poetry,,"",651,2,Mexico -- Poetry
+none|new-york-n-y-fiction,,"",651,2,New York (N.Y.) -- Fiction
+none|sonoran-desert-pictorial-works,,"",651,2,Sonoran Desert -- Pictorial works
+none|southern-states-social-life-and-customs,,"",651,2,Southern States -- Social life and customs
+none|united-states-pictorial-works,,"",651,2,United States -- Pictorial works
+none|united-states-pictorial-works-exhibitions,,"",651,2,United States -- Pictorial works -- Exhibitions
+none|uzbekistan-pictorial-works,,"",651,2,Uzbekistan -- Pictorial works
 ram|livres-d-artistes-20e-sie-cle,,ram,650,2,Livres d'artistes -- 20e siècle
 rvm|livres-d-artistes-canada,,rvm,650,2,Livres d'artistes -- Canada
 unspecified|art-scottish,,unspecified,650,2,"Art, Scottish"
@@ -1155,7 +1157,7 @@ unspecified|dried-flowers-plants,,unspecified,650,2,Dried flowers (plants)
 unspecified|limited-editions,,unspecified,650,2,Limited editions
 unspecified|photobooks,,unspecified,650,2,Photobooks
 unspecified|photography-artistic,,unspecified,650,2,"Photography, Artistic"
-unspecified|poetry,,unspecified,650,2,poetry | Poetry
+unspecified|poetry,,unspecified,650,2,Poetry | poetry
 unspecified|television-programs,,unspecified,650,2,Television programs
 (CStmoGRI)aat300123016,(CStmoGRI)aat300123016,aat,650,1,artists' books (books)
 (CStmoGRI)aat300178842,(CStmoGRI)aat300178842,aat,650,1,bookworks
@@ -1287,7 +1289,7 @@ unspecified|television-programs,,unspecified,650,2,Television programs
 (OCoLC)fst01204307,(OCoLC)fst01204307,fast,651,1,Massachusetts
 (OCoLC)fst01204493,(OCoLC)fst01204493,fast,651,1,Virginia -- Charlottesville
 (OCoLC)fst01204494,(OCoLC)fst01204494,fast,651,1,Kentucky
-(OCoLC)fst01204540,(OCoLC)fst01204540,,651,1,California - Los Angeles
+(OCoLC)fst01204540,(OCoLC)fst01204540,"",651,1,California - Los Angeles
 (OCoLC)fst01204540.,(OCoLC)fst01204540.,fast,651,1,California -- Los Angeles
 (OCoLC)fst01204560.,(OCoLC)fst01204560.,fast,651,1,Minnesota
 (OCoLC)fst01204597,(OCoLC)fst01204597,fast,651,1,Virginia
@@ -1303,8 +1305,8 @@ unspecified|television-programs,,unspecified,650,2,Television programs
 (OCoLC)fst01210434.,(OCoLC)fst01210434.,fast,651,1,Québec -- Montréal
 (OCoLC)fst01219044,(OCoLC)fst01219044,fast,651,1,California -- Sebastopol
 (OCoLC)fst01219920,(OCoLC)fst01219920,fast,651,1,England
-(OCoLC)fst01239830,(OCoLC)fst01239830,,651,1,Asia - Amu Darya
-(OCoLC)fst01260657,(OCoLC)fst01260657,,651,1,Uzbekistan
+(OCoLC)fst01239830,(OCoLC)fst01239830,"",651,1,Asia - Amu Darya
+(OCoLC)fst01260657,(OCoLC)fst01260657,"",651,1,Uzbekistan
 (OCoLC)fst01323415,(OCoLC)fst01323415,fast,651,1,France -- Marseille -- Belsunce
 (OCoLC)fst01353116,(OCoLC)fst01353116,fast,650,1,Flight of Jesus Christ into Egypt
 (OCoLC)fst01423702,(OCoLC)fst01423702,unspecified,650,1,Art
@@ -1396,11 +1398,11 @@ http://id.loc.gov/authorities/childrensSubjects/sj2021051099.,http://id.loc.gov/
 http://id.loc.gov/authorities/childrensSubjects/sj96005274.,http://id.loc.gov/authorities/childrensSubjects/sj96005274.,lcshac,650,1,Counting
 http://id.loc.gov/authorities/childrensSubjects/sj96005532.,http://id.loc.gov/authorities/childrensSubjects/sj96005532.,lcshac,650,1,Folklore
 http://id.loc.gov/authorities/childrensSubjects/sj96005899.,http://id.loc.gov/authorities/childrensSubjects/sj96005899.,lcshac,650,1,Literary recreations
-http://id.loc.gov/authorities/names/n79041717,http://id.loc.gov/authorities/names/n79041717,,651,1,California
-http://id.loc.gov/authorities/names/n79106326,http://id.loc.gov/authorities/names/n79106326,,651,1,Karachi (Pakistan)
-http://id.loc.gov/authorities/names/n79128015,http://id.loc.gov/authorities/names/n79128015,,651,1,Brazil
-http://id.loc.gov/authorities/names/n96100371,http://id.loc.gov/authorities/names/n96100371,,651,1,San Jerónimo Amanalco (Mexico)
-http://id.loc.gov/authorities/names/no2024012546,http://id.loc.gov/authorities/names/no2024012546,,651,1,Cayuga Nation
+http://id.loc.gov/authorities/names/n79041717,http://id.loc.gov/authorities/names/n79041717,"",651,1,California
+http://id.loc.gov/authorities/names/n79106326,http://id.loc.gov/authorities/names/n79106326,"",651,1,Karachi (Pakistan)
+http://id.loc.gov/authorities/names/n79128015,http://id.loc.gov/authorities/names/n79128015,"",651,1,Brazil
+http://id.loc.gov/authorities/names/n96100371,http://id.loc.gov/authorities/names/n96100371,"",651,1,San Jerónimo Amanalco (Mexico)
+http://id.loc.gov/authorities/names/no2024012546,http://id.loc.gov/authorities/names/no2024012546,"",651,1,Cayuga Nation
 http://id.loc.gov/authorities/subjects/sh00000143.,http://id.loc.gov/authorities/subjects/sh00000143.,lcsh,650,1,Site-specific art
 http://id.loc.gov/authorities/subjects/sh00001055.,http://id.loc.gov/authorities/subjects/sh00001055.,lcsh,650,1,Computer fonts -- Specimens
 http://id.loc.gov/authorities/subjects/sh00003491.,http://id.loc.gov/authorities/subjects/sh00003491.,lcsh,650,1,Ecosystem health
@@ -1447,7 +1449,7 @@ http://id.loc.gov/authorities/subjects/sh2005001287.,http://id.loc.gov/authoriti
 http://id.loc.gov/authorities/subjects/sh2005001363.,http://id.loc.gov/authorities/subjects/sh2005001363.,lcsh,650,1,"Art, German -- 21st century"
 http://id.loc.gov/authorities/subjects/sh2005002478.,http://id.loc.gov/authorities/subjects/sh2005002478.,lcsh,650,1,Nicotine addiction
 http://id.loc.gov/authorities/subjects/sh2005002957.,http://id.loc.gov/authorities/subjects/sh2005002957.,lcsh,650,1,Motorcycles in art
-http://id.loc.gov/authorities/subjects/sh2005004886.,http://id.loc.gov/authorities/subjects/sh2005004886.,,651,1,Grand Canyon National Park (Ariz.)
+http://id.loc.gov/authorities/subjects/sh2005004886.,http://id.loc.gov/authorities/subjects/sh2005004886.,"",651,1,Grand Canyon National Park (Ariz.)
 http://id.loc.gov/authorities/subjects/sh2005007475.,http://id.loc.gov/authorities/subjects/sh2005007475.,lcsh,650,1,Service stations in art
 http://id.loc.gov/authorities/subjects/sh2005008058.,http://id.loc.gov/authorities/subjects/sh2005008058.,lcsh,650,1,Sand dunes in art
 http://id.loc.gov/authorities/subjects/sh2006004255.,http://id.loc.gov/authorities/subjects/sh2006004255.,lcsh,650,1,Sexual freedom
@@ -1469,10 +1471,10 @@ http://id.loc.gov/authorities/subjects/sh2007007371.,http://id.loc.gov/authoriti
 http://id.loc.gov/authorities/subjects/sh2007010651.,http://id.loc.gov/authorities/subjects/sh2007010651.,lcsh,650,1,Extraordinary rendition
 http://id.loc.gov/authorities/subjects/sh2007010851.,http://id.loc.gov/authorities/subjects/sh2007010851.,lcsh,650,1,Intermediality
 http://id.loc.gov/authorities/subjects/sh2007010924.,http://id.loc.gov/authorities/subjects/sh2007010924.,lcsh,650,1,"Hurricane Katrina, 2005, in art"
-http://id.loc.gov/authorities/subjects/sh2007100003.,http://id.loc.gov/authorities/subjects/sh2007100003.,,651,1,United States -- Social life and customs -- Fiction
-http://id.loc.gov/authorities/subjects/sh2007100013.,http://id.loc.gov/authorities/subjects/sh2007100013.,,651,1,United States -- Relations -- Latin America
+http://id.loc.gov/authorities/subjects/sh2007100003.,http://id.loc.gov/authorities/subjects/sh2007100003.,"",651,1,United States -- Social life and customs -- Fiction
+http://id.loc.gov/authorities/subjects/sh2007100013.,http://id.loc.gov/authorities/subjects/sh2007100013.,"",651,1,United States -- Relations -- Latin America
 http://id.loc.gov/authorities/subjects/sh2007100202.,http://id.loc.gov/authorities/subjects/sh2007100202.,lcsh,650,1,African Americans -- Poetry
-http://id.loc.gov/authorities/subjects/sh2007100313.,http://id.loc.gov/authorities/subjects/sh2007100313.,,651,1,Mexico -- Pictorial works
+http://id.loc.gov/authorities/subjects/sh2007100313.,http://id.loc.gov/authorities/subjects/sh2007100313.,"",651,1,Mexico -- Pictorial works
 http://id.loc.gov/authorities/subjects/sh2007100768,http://id.loc.gov/authorities/subjects/sh2007100768,lcsh,650,1,American poetry -- 21st century
 http://id.loc.gov/authorities/subjects/sh2007100928.,http://id.loc.gov/authorities/subjects/sh2007100928.,lcsh,650,1,AIDS (Disease) -- Patients -- United States -- Biography
 http://id.loc.gov/authorities/subjects/sh2007101018.,http://id.loc.gov/authorities/subjects/sh2007101018.,lcsh,650,1,Alphabet books -- Juvenile literature
@@ -1538,7 +1540,7 @@ http://id.loc.gov/authorities/subjects/sh2008107217.,http://id.loc.gov/authoriti
 http://id.loc.gov/authorities/subjects/sh2008107231.,http://id.loc.gov/authorities/subjects/sh2008107231.,lcsh,650,1,Mothers and sons -- Fiction
 http://id.loc.gov/authorities/subjects/sh2008107384.,http://id.loc.gov/authorities/subjects/sh2008107384.,lcsh,650,1,Music -- Manuscripts -- Facsimiles
 http://id.loc.gov/authorities/subjects/sh2008107463.,http://id.loc.gov/authorities/subjects/sh2008107463.,lcsh,650,1,Mothers -- Psychology
-http://id.loc.gov/authorities/subjects/sh2008107465.,http://id.loc.gov/authorities/subjects/sh2008107465.,,651,1,Maryland -- Fiction
+http://id.loc.gov/authorities/subjects/sh2008107465.,http://id.loc.gov/authorities/subjects/sh2008107465.,"",651,1,Maryland -- Fiction
 http://id.loc.gov/authorities/subjects/sh2008107964.,http://id.loc.gov/authorities/subjects/sh2008107964.,lcsh,650,1,Motherhood -- Psychological aspects
 http://id.loc.gov/authorities/subjects/sh2008107990.,http://id.loc.gov/authorities/subjects/sh2008107990.,lcsh,650,1,Motion picture actors and actresses -- Portraits
 http://id.loc.gov/authorities/subjects/sh2008108056,http://id.loc.gov/authorities/subjects/sh2008108056,lcsh,650,1,Mummies -- Egypt
@@ -1546,8 +1548,8 @@ http://id.loc.gov/authorities/subjects/sh2008108172.,http://id.loc.gov/authoriti
 http://id.loc.gov/authorities/subjects/sh2008108176.,http://id.loc.gov/authorities/subjects/sh2008108176.,lcsh,650,1,Nahuatl language -- Texts
 http://id.loc.gov/authorities/subjects/sh2008108346.,http://id.loc.gov/authorities/subjects/sh2008108346.,lcsh,650,1,Nature (Aesthetics) -- Exhibitions
 http://id.loc.gov/authorities/subjects/sh2008108356.,http://id.loc.gov/authorities/subjects/sh2008108356.,lcsh,650,1,Navajo Indians -- Fiction
-http://id.loc.gov/authorities/subjects/sh2008108376.,http://id.loc.gov/authorities/subjects/sh2008108376.,,651,1,North Carolina -- Fiction
-http://id.loc.gov/authorities/subjects/sh2008108377.,http://id.loc.gov/authorities/subjects/sh2008108377.,,651,1,New York (N.Y.) -- Fiction
+http://id.loc.gov/authorities/subjects/sh2008108376.,http://id.loc.gov/authorities/subjects/sh2008108376.,"",651,1,North Carolina -- Fiction
+http://id.loc.gov/authorities/subjects/sh2008108377.,http://id.loc.gov/authorities/subjects/sh2008108377.,"",651,1,New York (N.Y.) -- Fiction
 http://id.loc.gov/authorities/subjects/sh2008108726.,http://id.loc.gov/authorities/subjects/sh2008108726.,lcsh,650,1,Orphans -- Juvenile fiction
 http://id.loc.gov/authorities/subjects/sh2008108790,http://id.loc.gov/authorities/subjects/sh2008108790,lcsh,650,1,"Photography, Artistic -- Exhibitions"
 http://id.loc.gov/authorities/subjects/sh2008109245.,http://id.loc.gov/authorities/subjects/sh2008109245.,lcsh,650,1,Philosophy -- Miscellanea
@@ -1558,7 +1560,7 @@ http://id.loc.gov/authorities/subjects/sh2008109395.,http://id.loc.gov/authoriti
 http://id.loc.gov/authorities/subjects/sh2008110005.,http://id.loc.gov/authorities/subjects/sh2008110005.,lcsh,650,1,Printing -- United States
 http://id.loc.gov/authorities/subjects/sh2008111382.,http://id.loc.gov/authorities/subjects/sh2008111382.,lcsh,650,1,Sick children -- Fiction
 http://id.loc.gov/authorities/subjects/sh2008111392.,http://id.loc.gov/authorities/subjects/sh2008111392.,lcsh,650,1,"Sculpture, Modern -- 20th century -- Exhibitions"
-http://id.loc.gov/authorities/subjects/sh2008111545.,http://id.loc.gov/authorities/subjects/sh2008111545.,,651,1,Sydney (N.S.W.) -- Fiction
+http://id.loc.gov/authorities/subjects/sh2008111545.,http://id.loc.gov/authorities/subjects/sh2008111545.,"",651,1,Sydney (N.S.W.) -- Fiction
 http://id.loc.gov/authorities/subjects/sh2008111589.,http://id.loc.gov/authorities/subjects/sh2008111589.,lcsh,650,1,Sex -- Humor
 http://id.loc.gov/authorities/subjects/sh2008111633.,http://id.loc.gov/authorities/subjects/sh2008111633.,lcsh,650,1,Submarines (Ships) -- Fiction
 http://id.loc.gov/authorities/subjects/sh2008111710.,http://id.loc.gov/authorities/subjects/sh2008111710.,lcsh,650,1,Slave trade -- Africa
@@ -1574,17 +1576,17 @@ http://id.loc.gov/authorities/subjects/sh2008113626,http://id.loc.gov/authoritie
 http://id.loc.gov/authorities/subjects/sh2008113677.,http://id.loc.gov/authorities/subjects/sh2008113677.,lcsh,650,1,Work and family -- United States
 http://id.loc.gov/authorities/subjects/sh2008113876.,http://id.loc.gov/authorities/subjects/sh2008113876.,lcsh,650,1,"World War, 1939-1945 -- Registers of dead -- United States"
 http://id.loc.gov/authorities/subjects/sh2008113910.,http://id.loc.gov/authorities/subjects/sh2008113910.,lcsh,650,1,"World War, 1939-1945 -- Asia"
-http://id.loc.gov/authorities/subjects/sh2008114395.,http://id.loc.gov/authorities/subjects/sh2008114395.,,651,1,Belgium -- Maps
-http://id.loc.gov/authorities/subjects/sh2008114411,http://id.loc.gov/authorities/subjects/sh2008114411,,651,1,"Berlin (Germany) -- Buildings, structures, etc"
-http://id.loc.gov/authorities/subjects/sh2008114414.,http://id.loc.gov/authorities/subjects/sh2008114414.,,651,1,Berlin (Germany) -- Pictorial works
-http://id.loc.gov/authorities/subjects/sh2008115138.,http://id.loc.gov/authorities/subjects/sh2008115138.,,651,1,Georgia (Republic) -- Ethnic relations
-http://id.loc.gov/authorities/subjects/sh2008115428,http://id.loc.gov/authorities/subjects/sh2008115428,,651,1,India -- Pictorial works
-http://id.loc.gov/authorities/subjects/sh2008115597.,http://id.loc.gov/authorities/subjects/sh2008115597.,,651,1,Jammu and Kashmir (India) -- Politics and government
-http://id.loc.gov/authorities/subjects/sh2008115852.,http://id.loc.gov/authorities/subjects/sh2008115852.,,651,1,Mexico City (Mexico) -- Social conditions
-http://id.loc.gov/authorities/subjects/sh2008116017.,http://id.loc.gov/authorities/subjects/sh2008116017.,,651,1,Latin America -- Relations -- United States
-http://id.loc.gov/authorities/subjects/sh2008116077.,http://id.loc.gov/authorities/subjects/sh2008116077.,,651,1,Los Angeles (Calif.) -- Social conditions
-http://id.loc.gov/authorities/subjects/sh2008116322,http://id.loc.gov/authorities/subjects/sh2008116322,,651,1,New York (N.Y.) -- Pictorial works
-http://id.loc.gov/authorities/subjects/sh2008117051.,http://id.loc.gov/authorities/subjects/sh2008117051.,,651,1,"Southwest, New -- Pictorial works"
+http://id.loc.gov/authorities/subjects/sh2008114395.,http://id.loc.gov/authorities/subjects/sh2008114395.,"",651,1,Belgium -- Maps
+http://id.loc.gov/authorities/subjects/sh2008114411,http://id.loc.gov/authorities/subjects/sh2008114411,"",651,1,"Berlin (Germany) -- Buildings, structures, etc"
+http://id.loc.gov/authorities/subjects/sh2008114414.,http://id.loc.gov/authorities/subjects/sh2008114414.,"",651,1,Berlin (Germany) -- Pictorial works
+http://id.loc.gov/authorities/subjects/sh2008115138.,http://id.loc.gov/authorities/subjects/sh2008115138.,"",651,1,Georgia (Republic) -- Ethnic relations
+http://id.loc.gov/authorities/subjects/sh2008115428,http://id.loc.gov/authorities/subjects/sh2008115428,"",651,1,India -- Pictorial works
+http://id.loc.gov/authorities/subjects/sh2008115597.,http://id.loc.gov/authorities/subjects/sh2008115597.,"",651,1,Jammu and Kashmir (India) -- Politics and government
+http://id.loc.gov/authorities/subjects/sh2008115852.,http://id.loc.gov/authorities/subjects/sh2008115852.,"",651,1,Mexico City (Mexico) -- Social conditions
+http://id.loc.gov/authorities/subjects/sh2008116017.,http://id.loc.gov/authorities/subjects/sh2008116017.,"",651,1,Latin America -- Relations -- United States
+http://id.loc.gov/authorities/subjects/sh2008116077.,http://id.loc.gov/authorities/subjects/sh2008116077.,"",651,1,Los Angeles (Calif.) -- Social conditions
+http://id.loc.gov/authorities/subjects/sh2008116322,http://id.loc.gov/authorities/subjects/sh2008116322,"",651,1,New York (N.Y.) -- Pictorial works
+http://id.loc.gov/authorities/subjects/sh2008117051.,http://id.loc.gov/authorities/subjects/sh2008117051.,"",651,1,"Southwest, New -- Pictorial works"
 http://id.loc.gov/authorities/subjects/sh2008117352.,http://id.loc.gov/authorities/subjects/sh2008117352.,lcsh,650,1,Upside-down books -- Specimens
 http://id.loc.gov/authorities/subjects/sh2008117714.,http://id.loc.gov/authorities/subjects/sh2008117714.,lcsh,650,1,Communication -- History
 http://id.loc.gov/authorities/subjects/sh2008118168.,http://id.loc.gov/authorities/subjects/sh2008118168.,lcsh,650,1,Gifts -- United States
@@ -1597,7 +1599,7 @@ http://id.loc.gov/authorities/subjects/sh2008123037.,http://id.loc.gov/authoriti
 http://id.loc.gov/authorities/subjects/sh2008123699,http://id.loc.gov/authorities/subjects/sh2008123699,lcsh,650,1,Information theory -- Periodicals
 http://id.loc.gov/authorities/subjects/sh2009000728,http://id.loc.gov/authorities/subjects/sh2009000728,lcsh,650,1,Identity politics -- United States
 http://id.loc.gov/authorities/subjects/sh2009001537.,http://id.loc.gov/authorities/subjects/sh2009001537.,lcsh,650,1,Demonstrations -- Mexico
-http://id.loc.gov/authorities/subjects/sh2009003409.,http://id.loc.gov/authorities/subjects/sh2009003409.,,651,1,United States -- Politics and government -- 2009-2017
+http://id.loc.gov/authorities/subjects/sh2009003409.,http://id.loc.gov/authorities/subjects/sh2009003409.,"",651,1,United States -- Politics and government -- 2009-2017
 http://id.loc.gov/authorities/subjects/sh2009005103.,http://id.loc.gov/authorities/subjects/sh2009005103.,lcsh,650,1,Malware (Computer software)
 http://id.loc.gov/authorities/subjects/sh2009005892.,http://id.loc.gov/authorities/subjects/sh2009005892.,lcsh,650,1,Quilts in art
 http://id.loc.gov/authorities/subjects/sh2009007104.,http://id.loc.gov/authorities/subjects/sh2009007104.,lcsh,650,1,Separation (Psychology) in art
@@ -1639,7 +1641,7 @@ http://id.loc.gov/authorities/subjects/sh2009126752.,http://id.loc.gov/authoriti
 http://id.loc.gov/authorities/subjects/sh2009128067.,http://id.loc.gov/authorities/subjects/sh2009128067.,lcsh,650,1,Kings and rulers -- Juvenile fiction
 http://id.loc.gov/authorities/subjects/sh2009128788,http://id.loc.gov/authorities/subjects/sh2009128788,lcsh,650,1,Landscape photography -- United States
 http://id.loc.gov/authorities/subjects/sh2009129879.,http://id.loc.gov/authorities/subjects/sh2009129879.,lcsh,650,1,Literary recreations -- Juvenile literature
-http://id.loc.gov/authorities/subjects/sh2009129915,http://id.loc.gov/authorities/subjects/sh2009129915,,651,1,London (England) -- In art
+http://id.loc.gov/authorities/subjects/sh2009129915,http://id.loc.gov/authorities/subjects/sh2009129915,"",651,1,London (England) -- In art
 http://id.loc.gov/authorities/subjects/sh2010008610.,http://id.loc.gov/authorities/subjects/sh2010008610.,lcsh,650,1,Art and graphology
 http://id.loc.gov/authorities/subjects/sh2010012137.,http://id.loc.gov/authorities/subjects/sh2010012137.,lcsh,650,1,Vivisection in literature
 http://id.loc.gov/authorities/subjects/sh2010012620.,http://id.loc.gov/authorities/subjects/sh2010012620.,lcsh,650,1,Karuk art
@@ -1653,7 +1655,7 @@ http://id.loc.gov/authorities/subjects/sh2010101440.,http://id.loc.gov/authoriti
 http://id.loc.gov/authorities/subjects/sh2010101731.,http://id.loc.gov/authorities/subjects/sh2010101731.,lcsh,650,1,Migraine -- Popular works
 http://id.loc.gov/authorities/subjects/sh2010102430.,http://id.loc.gov/authorities/subjects/sh2010102430.,lcsh,650,1,Mothers -- Biography
 http://id.loc.gov/authorities/subjects/sh2010102610.,http://id.loc.gov/authorities/subjects/sh2010102610.,lcsh,650,1,Mountains in art -- Exhibitions
-http://id.loc.gov/authorities/subjects/sh2010103459.,http://id.loc.gov/authorities/subjects/sh2010103459.,,651,1,New York (State) -- Pictorial works
+http://id.loc.gov/authorities/subjects/sh2010103459.,http://id.loc.gov/authorities/subjects/sh2010103459.,"",651,1,New York (State) -- Pictorial works
 http://id.loc.gov/authorities/subjects/sh2010103980.,http://id.loc.gov/authorities/subjects/sh2010103980.,lcsh,650,1,Nuclear power plants -- Health aspects
 http://id.loc.gov/authorities/subjects/sh2010105497,http://id.loc.gov/authorities/subjects/sh2010105497,lcsh,650,1,Performance art -- Exhibitions
 http://id.loc.gov/authorities/subjects/sh2010105807.,http://id.loc.gov/authorities/subjects/sh2010105807.,lcsh,650,1,"Persian Gulf War, 1991 -- Personal narratives"
@@ -1681,7 +1683,7 @@ http://id.loc.gov/authorities/subjects/sh2010118936.,http://id.loc.gov/authoriti
 http://id.loc.gov/authorities/subjects/sh2010119307.,http://id.loc.gov/authorities/subjects/sh2010119307.,lcsh,650,1,Writing in art -- Exhibitions
 http://id.loc.gov/authorities/subjects/sh2011000325.,http://id.loc.gov/authorities/subjects/sh2011000325.,lcsh,650,1,Invisibility
 http://id.loc.gov/authorities/subjects/sh2011003638.,http://id.loc.gov/authorities/subjects/sh2011003638.,lcsh,650,1,Thought and thinking in art
-http://id.loc.gov/authorities/subjects/sh2011004490.,http://id.loc.gov/authorities/subjects/sh2011004490.,,651,1,"Egypt -- History -- Protests, 2011-2013"
+http://id.loc.gov/authorities/subjects/sh2011004490.,http://id.loc.gov/authorities/subjects/sh2011004490.,"",651,1,"Egypt -- History -- Protests, 2011-2013"
 http://id.loc.gov/authorities/subjects/sh2012000115.,http://id.loc.gov/authorities/subjects/sh2012000115.,lcsh,650,1,Law and secrecy
 http://id.loc.gov/authorities/subjects/sh2012000178.,http://id.loc.gov/authorities/subjects/sh2012000178.,lcsh,650,1,Social media in art
 http://id.loc.gov/authorities/subjects/sh2012000484,http://id.loc.gov/authorities/subjects/sh2012000484,lcsh,650,1,"Recycling (Waste, etc.) in art"
@@ -1715,7 +1717,6 @@ http://id.loc.gov/authorities/subjects/sh85001790.,http://id.loc.gov/authorities
 http://id.loc.gov/authorities/subjects/sh85002006.,http://id.loc.gov/authorities/subjects/sh85002006.,lcsh,650,1,African Americans in art
 http://id.loc.gov/authorities/subjects/sh85002193,http://id.loc.gov/authorities/subjects/sh85002193,lcsh,650,1,Aggressiveness
 http://id.loc.gov/authorities/subjects/sh85002193.,http://id.loc.gov/authorities/subjects/sh85002193.,lcsh,650,1,Aggressiveness
-http://id.loc.gov/authorities/subjects/sh85002201.,http://id.loc.gov/authorities/subjects/sh85002201.,lcsh,650,1,Aging
 http://id.loc.gov/authorities/subjects/sh85002541,http://id.loc.gov/authorities/subjects/sh85002541,lcsh,650,1,AIDS (Disease)
 http://id.loc.gov/authorities/subjects/sh85002719.,http://id.loc.gov/authorities/subjects/sh85002719.,lcsh,650,1,Air warfare
 http://id.loc.gov/authorities/subjects/sh85003551.,http://id.loc.gov/authorities/subjects/sh85003551.,lcsh,650,1,Noncitizens -- United States
@@ -1742,7 +1743,7 @@ http://id.loc.gov/authorities/subjects/sh85006685.,http://id.loc.gov/authorities
 http://id.loc.gov/authorities/subjects/sh85006795.,http://id.loc.gov/authorities/subjects/sh85006795.,lcsh,650,1,"Architecture, Greek"
 http://id.loc.gov/authorities/subjects/sh85006803.,http://id.loc.gov/authorities/subjects/sh85006803.,lcsh,650,1,"Architecture, Industrial"
 http://id.loc.gov/authorities/subjects/sh85006834.,http://id.loc.gov/authorities/subjects/sh85006834.,lcsh,650,1,"Architecture, Modern -- 20th century"
-http://id.loc.gov/authorities/subjects/sh85007071.,http://id.loc.gov/authorities/subjects/sh85007071.,,651,1,Argentina -- Social conditions
+http://id.loc.gov/authorities/subjects/sh85007071.,http://id.loc.gov/authorities/subjects/sh85007071.,"",651,1,Argentina -- Social conditions
 http://id.loc.gov/authorities/subjects/sh85007464,http://id.loc.gov/authorities/subjects/sh85007464,lcsh,650,1,Art -- Anecdotes
 http://id.loc.gov/authorities/subjects/sh85007470.,http://id.loc.gov/authorities/subjects/sh85007470.,lcsh,650,1,Art -- Censorship
 http://id.loc.gov/authorities/subjects/sh85007537.,http://id.loc.gov/authorities/subjects/sh85007537.,lcsh,650,1,"Art, American"
@@ -1773,6 +1774,7 @@ http://id.loc.gov/authorities/subjects/sh85014030.,http://id.loc.gov/authorities
 http://id.loc.gov/authorities/subjects/sh85014342,http://id.loc.gov/authorities/subjects/sh85014342,lcsh,650,1,Birds in art
 http://id.loc.gov/authorities/subjects/sh85014578.,http://id.loc.gov/authorities/subjects/sh85014578.,lcsh,650,1,Black in art
 http://id.loc.gov/authorities/subjects/sh85014706.,http://id.loc.gov/authorities/subjects/sh85014706.,lcsh,650,1,Black people in art
+http://id.loc.gov/authorities/subjects/sh85015222.,http://id.loc.gov/authorities/subjects/sh85015222.,lcsh,650,1,Human body
 http://id.loc.gov/authorities/subjects/sh85015477.,http://id.loc.gov/authorities/subjects/sh85015477.,lcsh,650,1,Bombs
 http://id.loc.gov/authorities/subjects/sh85015610.,http://id.loc.gov/authorities/subjects/sh85015610.,lcsh,650,1,Book collecting
 http://id.loc.gov/authorities/subjects/sh85015630.,http://id.loc.gov/authorities/subjects/sh85015630.,lcsh,650,1,Book jackets
@@ -1780,7 +1782,7 @@ http://id.loc.gov/authorities/subjects/sh85015720,http://id.loc.gov/authorities/
 http://id.loc.gov/authorities/subjects/sh85015736.,http://id.loc.gov/authorities/subjects/sh85015736.,lcsh,650,1,Bookmarks
 http://id.loc.gov/authorities/subjects/sh85015739,http://id.loc.gov/authorities/subjects/sh85015739,lcsh,650,1,Books -- Conservation and restoration
 http://id.loc.gov/authorities/subjects/sh85018546.,http://id.loc.gov/authorities/subjects/sh85018546.,lcsh,650,1,Cabala
-http://id.loc.gov/authorities/subjects/sh85019084.,http://id.loc.gov/authorities/subjects/sh85019084.,,651,1,Cambodia -- History
+http://id.loc.gov/authorities/subjects/sh85019084.,http://id.loc.gov/authorities/subjects/sh85019084.,"",651,1,Cambodia -- History
 http://id.loc.gov/authorities/subjects/sh85019096.,http://id.loc.gov/authorities/subjects/sh85019096.,lcsh,650,1,"Cambodian-Vietnamese Conflict, 1977-1991"
 http://id.loc.gov/authorities/subjects/sh85019128.,http://id.loc.gov/authorities/subjects/sh85019128.,lcsh,650,1,Camera obscuras
 http://id.loc.gov/authorities/subjects/sh85019520.,http://id.loc.gov/authorities/subjects/sh85019520.,lcsh,650,1,Cancer -- Patients -- Biography
@@ -1795,7 +1797,7 @@ http://id.loc.gov/authorities/subjects/sh85022897.,http://id.loc.gov/authorities
 http://id.loc.gov/authorities/subjects/sh85023387.,http://id.loc.gov/authorities/subjects/sh85023387.,lcsh,650,1,Child rearing
 http://id.loc.gov/authorities/subjects/sh85023533,http://id.loc.gov/authorities/subjects/sh85023533,lcsh,650,1,Children in art
 http://id.loc.gov/authorities/subjects/sh85023533.,http://id.loc.gov/authorities/subjects/sh85023533.,lcsh,650,1,Children in art
-http://id.loc.gov/authorities/subjects/sh85024186.,http://id.loc.gov/authorities/subjects/sh85024186.,,651,1,China -- Social life and customs
+http://id.loc.gov/authorities/subjects/sh85024186.,http://id.loc.gov/authorities/subjects/sh85024186.,"",651,1,China -- Social life and customs
 http://id.loc.gov/authorities/subjects/sh85024618.,http://id.loc.gov/authorities/subjects/sh85024618.,lcsh,650,1,Choice (Psychology)
 http://id.loc.gov/authorities/subjects/sh85026014.,http://id.loc.gov/authorities/subjects/sh85026014.,lcsh,650,1,Cinematography
 http://id.loc.gov/authorities/subjects/sh85026090.,http://id.loc.gov/authorities/subjects/sh85026090.,lcsh,650,1,Circus performers
@@ -1827,11 +1829,11 @@ http://id.loc.gov/authorities/subjects/sh85033596.,http://id.loc.gov/authorities
 http://id.loc.gov/authorities/subjects/sh85033667,http://id.loc.gov/authorities/subjects/sh85033667,lcsh,650,1,Cows in art
 http://id.loc.gov/authorities/subjects/sh85033823.,http://id.loc.gov/authorities/subjects/sh85033823.,lcsh,650,1,Creation
 http://id.loc.gov/authorities/subjects/sh85034149.,http://id.loc.gov/authorities/subjects/sh85034149.,lcsh,650,1,Criticism
-http://id.loc.gov/authorities/subjects/sh85034549.,http://id.loc.gov/authorities/subjects/sh85034549.,,651,1,Cuba -- Civilization -- African influences
-http://id.loc.gov/authorities/subjects/sh85034561.,http://id.loc.gov/authorities/subjects/sh85034561.,,651,1,Cuba -- History
-http://id.loc.gov/authorities/subjects/sh85034569.,http://id.loc.gov/authorities/subjects/sh85034569.,,651,1,Cuba -- History -- 1878-1895
-http://id.loc.gov/authorities/subjects/sh85034593.,http://id.loc.gov/authorities/subjects/sh85034593.,,651,1,Cuba -- Politics and government
-http://id.loc.gov/authorities/subjects/sh85034594.,http://id.loc.gov/authorities/subjects/sh85034594.,,651,1,Cuba -- Politics and government -- 1810-1899
+http://id.loc.gov/authorities/subjects/sh85034549.,http://id.loc.gov/authorities/subjects/sh85034549.,"",651,1,Cuba -- Civilization -- African influences
+http://id.loc.gov/authorities/subjects/sh85034561.,http://id.loc.gov/authorities/subjects/sh85034561.,"",651,1,Cuba -- History
+http://id.loc.gov/authorities/subjects/sh85034569.,http://id.loc.gov/authorities/subjects/sh85034569.,"",651,1,Cuba -- History -- 1878-1895
+http://id.loc.gov/authorities/subjects/sh85034593.,http://id.loc.gov/authorities/subjects/sh85034593.,"",651,1,Cuba -- Politics and government
+http://id.loc.gov/authorities/subjects/sh85034594.,http://id.loc.gov/authorities/subjects/sh85034594.,"",651,1,Cuba -- Politics and government -- 1810-1899
 http://id.loc.gov/authorities/subjects/sh85034628.,http://id.loc.gov/authorities/subjects/sh85034628.,lcsh,650,1,Cuban poetry
 http://id.loc.gov/authorities/subjects/sh85034646.,http://id.loc.gov/authorities/subjects/sh85034646.,lcsh,650,1,Cube in art
 http://id.loc.gov/authorities/subjects/sh85034755,http://id.loc.gov/authorities/subjects/sh85034755,lcsh,650,1,Culture
@@ -1848,6 +1850,7 @@ http://id.loc.gov/authorities/subjects/sh85037293.,http://id.loc.gov/authorities
 http://id.loc.gov/authorities/subjects/sh85037601.,http://id.loc.gov/authorities/subjects/sh85037601.,lcsh,650,1,Diaries
 http://id.loc.gov/authorities/subjects/sh85038376.,http://id.loc.gov/authorities/subjects/sh85038376.,lcsh,650,1,Discrimination
 http://id.loc.gov/authorities/subjects/sh85038488.,http://id.loc.gov/authorities/subjects/sh85038488.,lcsh,650,1,Dissenters
+http://id.loc.gov/authorities/subjects/sh85038822.,http://id.loc.gov/authorities/subjects/sh85038822.,lcsh,650,1,Dogs in art
 http://id.loc.gov/authorities/subjects/sh85039671.,http://id.loc.gov/authorities/subjects/sh85039671.,lcsh,650,1,Drowning victims
 http://id.loc.gov/authorities/subjects/sh85039719.,http://id.loc.gov/authorities/subjects/sh85039719.,lcsh,650,1,Drugs
 http://id.loc.gov/authorities/subjects/sh85040281.,http://id.loc.gov/authorities/subjects/sh85040281.,lcsh,650,1,Dyes and dyeing
@@ -1900,7 +1903,7 @@ http://id.loc.gov/authorities/subjects/sh85055165.,http://id.loc.gov/authorities
 http://id.loc.gov/authorities/subjects/sh85055517,http://id.loc.gov/authorities/subjects/sh85055517,lcsh,650,1,God
 http://id.loc.gov/authorities/subjects/sh85056409.,http://id.loc.gov/authorities/subjects/sh85056409.,lcsh,650,1,Grandparent and child
 http://id.loc.gov/authorities/subjects/sh85056495.,http://id.loc.gov/authorities/subjects/sh85056495.,lcsh,650,1,Graphology
-http://id.loc.gov/authorities/subjects/sh85056605.,http://id.loc.gov/authorities/subjects/sh85056605.,,651,1,Great Britain
+http://id.loc.gov/authorities/subjects/sh85056605.,http://id.loc.gov/authorities/subjects/sh85056605.,"",651,1,Great Britain
 http://id.loc.gov/authorities/subjects/sh85057330.,http://id.loc.gov/authorities/subjects/sh85057330.,lcsh,650,1,Grief
 http://id.loc.gov/authorities/subjects/sh85057333.,http://id.loc.gov/authorities/subjects/sh85057333.,lcsh,650,1,Grief in literature
 http://id.loc.gov/authorities/subjects/sh85058059.,http://id.loc.gov/authorities/subjects/sh85058059.,lcsh,650,1,Gymnastics
@@ -1916,6 +1919,7 @@ http://id.loc.gov/authorities/subjects/sh85061252.,http://id.loc.gov/authorities
 http://id.loc.gov/authorities/subjects/sh85061568,http://id.loc.gov/authorities/subjects/sh85061568,lcsh,650,1,Holy Crown of Hungary
 http://id.loc.gov/authorities/subjects/sh85061657.,http://id.loc.gov/authorities/subjects/sh85061657.,lcsh,650,1,Home
 http://id.loc.gov/authorities/subjects/sh85061791,http://id.loc.gov/authorities/subjects/sh85061791,lcsh,650,1,Homosexuality in art
+http://id.loc.gov/authorities/subjects/sh85061841.,http://id.loc.gov/authorities/subjects/sh85061841.,lcsh,650,1,Honesty
 http://id.loc.gov/authorities/subjects/sh85062868,http://id.loc.gov/authorities/subjects/sh85062868,lcsh,650,1,Human evolution
 http://id.loc.gov/authorities/subjects/sh85062957.,http://id.loc.gov/authorities/subjects/sh85062957.,lcsh,650,1,"Humorous poetry, American"
 http://id.loc.gov/authorities/subjects/sh85063138.,http://id.loc.gov/authorities/subjects/sh85063138.,lcsh,650,1,Hunting in art
@@ -1932,13 +1936,13 @@ http://id.loc.gov/authorities/subjects/sh85066719.,http://id.loc.gov/authorities
 http://id.loc.gov/authorities/subjects/sh85067179.,http://id.loc.gov/authorities/subjects/sh85067179.,lcsh,650,1,Intelligence service -- United States
 http://id.loc.gov/authorities/subjects/sh85067524.,http://id.loc.gov/authorities/subjects/sh85067524.,lcsh,650,1,Interstellar communication
 http://id.loc.gov/authorities/subjects/sh85067603.,http://id.loc.gov/authorities/subjects/sh85067603.,lcsh,650,1,Intimacy (Psychology)
-http://id.loc.gov/authorities/subjects/sh85067977.,http://id.loc.gov/authorities/subjects/sh85067977.,,651,1,Ireland -- Description and travel
-http://id.loc.gov/authorities/subjects/sh85068048.,http://id.loc.gov/authorities/subjects/sh85068048.,,651,1,Ireland -- Social life and customs
+http://id.loc.gov/authorities/subjects/sh85067977.,http://id.loc.gov/authorities/subjects/sh85067977.,"",651,1,Ireland -- Description and travel
+http://id.loc.gov/authorities/subjects/sh85068048.,http://id.loc.gov/authorities/subjects/sh85068048.,"",651,1,Ireland -- Social life and customs
 http://id.loc.gov/authorities/subjects/sh85068081,http://id.loc.gov/authorities/subjects/sh85068081,lcsh,650,1,Irises (Plants) in art
 http://id.loc.gov/authorities/subjects/sh85068283.,http://id.loc.gov/authorities/subjects/sh85068283.,lcsh,650,1,Irrigation
 http://id.loc.gov/authorities/subjects/sh85068296.,http://id.loc.gov/authorities/subjects/sh85068296.,lcsh,650,1,Irrigation engineering
 http://id.loc.gov/authorities/subjects/sh85068816.,http://id.loc.gov/authorities/subjects/sh85068816.,lcsh,650,1,Italian literature
-http://id.loc.gov/authorities/subjects/sh85069398.,http://id.loc.gov/authorities/subjects/sh85069398.,,651,1,Japan -- Description and travel
+http://id.loc.gov/authorities/subjects/sh85069398.,http://id.loc.gov/authorities/subjects/sh85069398.,"",651,1,Japan -- Description and travel
 http://id.loc.gov/authorities/subjects/sh85070391.,http://id.loc.gov/authorities/subjects/sh85070391.,lcsh,650,1,Jews -- Folklore
 http://id.loc.gov/authorities/subjects/sh85071118.,http://id.loc.gov/authorities/subjects/sh85071118.,lcsh,650,1,Justice
 http://id.loc.gov/authorities/subjects/sh85072120.,http://id.loc.gov/authorities/subjects/sh85072120.,lcsh,650,1,Keyboards (Electronics)
@@ -1949,7 +1953,7 @@ http://id.loc.gov/authorities/subjects/sh85074518.,http://id.loc.gov/authorities
 http://id.loc.gov/authorities/subjects/sh85074574.,http://id.loc.gov/authorities/subjects/sh85074574.,lcsh,650,1,Language and languages -- Philosophy
 http://id.loc.gov/authorities/subjects/sh85074926.,http://id.loc.gov/authorities/subjects/sh85074926.,lcsh,650,1,Latin American literature -- 20th century
 http://id.loc.gov/authorities/subjects/sh85075608.,http://id.loc.gov/authorities/subjects/sh85075608.,lcsh,650,1,Leaves
-http://id.loc.gov/authorities/subjects/sh85075636.,http://id.loc.gov/authorities/subjects/sh85075636.,,651,1,"Lebanon -- History -- Civil War, 1975-1990"
+http://id.loc.gov/authorities/subjects/sh85075636.,http://id.loc.gov/authorities/subjects/sh85075636.,"",651,1,"Lebanon -- History -- Civil War, 1975-1990"
 http://id.loc.gov/authorities/subjects/sh85076217,http://id.loc.gov/authorities/subjects/sh85076217,lcsh,650,1,Letter-pictures
 http://id.loc.gov/authorities/subjects/sh85076240.,http://id.loc.gov/authorities/subjects/sh85076240.,lcsh,650,1,Letters
 http://id.loc.gov/authorities/subjects/sh85076512.,http://id.loc.gov/authorities/subjects/sh85076512.,lcsh,650,1,Libraries -- History
@@ -1986,13 +1990,13 @@ http://id.loc.gov/authorities/subjects/sh85083601.,http://id.loc.gov/authorities
 http://id.loc.gov/authorities/subjects/sh85083602.,http://id.loc.gov/authorities/subjects/sh85083602.,lcsh,650,1,Menstrual cycle -- Psychological aspects
 http://id.loc.gov/authorities/subjects/sh85083604.,http://id.loc.gov/authorities/subjects/sh85083604.,lcsh,650,1,Menstruation
 http://id.loc.gov/authorities/subjects/sh85083907.,http://id.loc.gov/authorities/subjects/sh85083907.,lcsh,650,1,Mescal
-http://id.loc.gov/authorities/subjects/sh85084590.,http://id.loc.gov/authorities/subjects/sh85084590.,,651,1,"Mexico -- History -- Revolution, 1910-1920"
+http://id.loc.gov/authorities/subjects/sh85084590.,http://id.loc.gov/authorities/subjects/sh85084590.,"",651,1,"Mexico -- History -- Revolution, 1910-1920"
 http://id.loc.gov/authorities/subjects/sh85085126.,http://id.loc.gov/authorities/subjects/sh85085126.,lcsh,650,1,Militarism
 http://id.loc.gov/authorities/subjects/sh85085643.,http://id.loc.gov/authorities/subjects/sh85085643.,lcsh,650,1,Miniature books
 http://id.loc.gov/authorities/subjects/sh85085644,http://id.loc.gov/authorities/subjects/sh85085644,lcsh,650,1,Miniature books -- Specimens
 http://id.loc.gov/authorities/subjects/sh85086321.,http://id.loc.gov/authorities/subjects/sh85086321.,lcsh,650,1,Mixed media painting
 http://id.loc.gov/authorities/subjects/sh85086996.,http://id.loc.gov/authorities/subjects/sh85086996.,lcsh,650,1,Monsters in art
-http://id.loc.gov/authorities/subjects/sh85087150,http://id.loc.gov/authorities/subjects/sh85087150,,651,1,Moon -- In art
+http://id.loc.gov/authorities/subjects/sh85087150,http://id.loc.gov/authorities/subjects/sh85087150,"",651,1,Moon -- In art
 http://id.loc.gov/authorities/subjects/sh85087511.,http://id.loc.gov/authorities/subjects/sh85087511.,lcsh,650,1,Motels
 http://id.loc.gov/authorities/subjects/sh85087517.,http://id.loc.gov/authorities/subjects/sh85087517.,lcsh,650,1,Mother and child
 http://id.loc.gov/authorities/subjects/sh85087539.,http://id.loc.gov/authorities/subjects/sh85087539.,lcsh,650,1,Mothers and sons
@@ -2002,15 +2006,15 @@ http://id.loc.gov/authorities/subjects/sh85088753.,http://id.loc.gov/authorities
 http://id.loc.gov/authorities/subjects/sh85088808.,http://id.loc.gov/authorities/subjects/sh85088808.,lcsh,650,1,Music -- Philosophy and aesthetics
 http://id.loc.gov/authorities/subjects/sh85089012.,http://id.loc.gov/authorities/subjects/sh85089012.,lcsh,650,1,Musical notation
 http://id.loc.gov/authorities/subjects/sh85090290.,http://id.loc.gov/authorities/subjects/sh85090290.,lcsh,650,1,Nature photography
-http://id.loc.gov/authorities/subjects/sh85090501.,http://id.loc.gov/authorities/subjects/sh85090501.,,651,1,Middle East
+http://id.loc.gov/authorities/subjects/sh85090501.,http://id.loc.gov/authorities/subjects/sh85090501.,"",651,1,Middle East
 http://id.loc.gov/authorities/subjects/sh85092369.,http://id.loc.gov/authorities/subjects/sh85092369.,lcsh,650,1,Body language
-http://id.loc.gov/authorities/subjects/sh85092460.,http://id.loc.gov/authorities/subjects/sh85092460.,,651,1,North America -- History
+http://id.loc.gov/authorities/subjects/sh85092460.,http://id.loc.gov/authorities/subjects/sh85092460.,"",651,1,North America -- History
 http://id.loc.gov/authorities/subjects/sh85092792.,http://id.loc.gov/authorities/subjects/sh85092792.,lcsh,650,1,Notebooks
 http://id.loc.gov/authorities/subjects/sh85093038.,http://id.loc.gov/authorities/subjects/sh85093038.,lcsh,650,1,Nuclear power plants -- Environmental aspects
 http://id.loc.gov/authorities/subjects/sh85093169.,http://id.loc.gov/authorities/subjects/sh85093169.,lcsh,650,1,Nude in art
 http://id.loc.gov/authorities/subjects/sh85093225,http://id.loc.gov/authorities/subjects/sh85093225,lcsh,650,1,Numbers in art
 http://id.loc.gov/authorities/subjects/sh85093747.,http://id.loc.gov/authorities/subjects/sh85093747.,lcsh,650,1,Observation (Psychology)
-http://id.loc.gov/authorities/subjects/sh85093911.,http://id.loc.gov/authorities/subjects/sh85093911.,,651,1,Oceania -- Description and travel
+http://id.loc.gov/authorities/subjects/sh85093911.,http://id.loc.gov/authorities/subjects/sh85093911.,"",651,1,Oceania -- Description and travel
 http://id.loc.gov/authorities/subjects/sh85094814.,http://id.loc.gov/authorities/subjects/sh85094814.,lcsh,650,1,Onomatopoeia
 http://id.loc.gov/authorities/subjects/sh85094833.,http://id.loc.gov/authorities/subjects/sh85094833.,lcsh,650,1,Ontology
 http://id.loc.gov/authorities/subjects/sh85095118.,http://id.loc.gov/authorities/subjects/sh85095118.,lcsh,650,1,Oppression (Psychology)
@@ -2124,11 +2128,11 @@ http://id.loc.gov/authorities/subjects/sh85124554.,http://id.loc.gov/authorities
 http://id.loc.gov/authorities/subjects/sh85125033.,http://id.loc.gov/authorities/subjects/sh85125033.,lcsh,650,1,Song cycles
 http://id.loc.gov/authorities/subjects/sh85125149.,http://id.loc.gov/authorities/subjects/sh85125149.,lcsh,650,1,Songs (High voice) with piano
 http://id.loc.gov/authorities/subjects/sh85125392.,http://id.loc.gov/authorities/subjects/sh85125392.,lcsh,650,1,Sound recordings -- Album covers
-http://id.loc.gov/authorities/subjects/sh85125492.,http://id.loc.gov/authorities/subjects/sh85125492.,,651,1,South Africa -- Politics and government -- 1961-1978
-http://id.loc.gov/authorities/subjects/sh85125493.,http://id.loc.gov/authorities/subjects/sh85125493.,,651,1,South Africa -- Politics and government -- 1978-1989
-http://id.loc.gov/authorities/subjects/sh85125494.,http://id.loc.gov/authorities/subjects/sh85125494.,,651,1,South Africa -- Race relations
-http://id.loc.gov/authorities/subjects/sh85126049.,http://id.loc.gov/authorities/subjects/sh85126049.,,651,1,Spain -- Economic conditions
-http://id.loc.gov/authorities/subjects/sh85126180.,http://id.loc.gov/authorities/subjects/sh85126180.,,651,1,Spain -- Social conditions
+http://id.loc.gov/authorities/subjects/sh85125492.,http://id.loc.gov/authorities/subjects/sh85125492.,"",651,1,South Africa -- Politics and government -- 1961-1978
+http://id.loc.gov/authorities/subjects/sh85125493.,http://id.loc.gov/authorities/subjects/sh85125493.,"",651,1,South Africa -- Politics and government -- 1978-1989
+http://id.loc.gov/authorities/subjects/sh85125494.,http://id.loc.gov/authorities/subjects/sh85125494.,"",651,1,South Africa -- Race relations
+http://id.loc.gov/authorities/subjects/sh85126049.,http://id.loc.gov/authorities/subjects/sh85126049.,"",651,1,Spain -- Economic conditions
+http://id.loc.gov/authorities/subjects/sh85126180.,http://id.loc.gov/authorities/subjects/sh85126180.,"",651,1,Spain -- Social conditions
 http://id.loc.gov/authorities/subjects/sh85126434.,http://id.loc.gov/authorities/subjects/sh85126434.,lcsh,650,1,Speech
 http://id.loc.gov/authorities/subjects/sh85126625.,http://id.loc.gov/authorities/subjects/sh85126625.,lcsh,650,1,Spiders
 http://id.loc.gov/authorities/subjects/sh85127084.,http://id.loc.gov/authorities/subjects/sh85127084.,lcsh,650,1,Square
@@ -2170,15 +2174,15 @@ http://id.loc.gov/authorities/subjects/sh85137260,http://id.loc.gov/authorities/
 http://id.loc.gov/authorities/subjects/sh85138286.,http://id.loc.gov/authorities/subjects/sh85138286.,lcsh,650,1,Truthfulness and falsehood
 http://id.loc.gov/authorities/subjects/sh85139123,http://id.loc.gov/authorities/subjects/sh85139123,lcsh,650,1,Typesetting
 http://id.loc.gov/authorities/subjects/sh85139672.,http://id.loc.gov/authorities/subjects/sh85139672.,lcsh,650,1,Unicorns in art
-http://id.loc.gov/authorities/subjects/sh85139943,http://id.loc.gov/authorities/subjects/sh85139943,,651,1,United States -- Civilization -- 1918-1945
-http://id.loc.gov/authorities/subjects/sh85139945,http://id.loc.gov/authorities/subjects/sh85139945,,651,1,United States -- Civilization -- 1945-
-http://id.loc.gov/authorities/subjects/sh85139993,http://id.loc.gov/authorities/subjects/sh85139993,,651,1,United States -- Description and travel
-http://id.loc.gov/authorities/subjects/sh85140007,http://id.loc.gov/authorities/subjects/sh85140007,,651,1,United States -- Pictorial works
+http://id.loc.gov/authorities/subjects/sh85139943,http://id.loc.gov/authorities/subjects/sh85139943,"",651,1,United States -- Civilization -- 1918-1945
+http://id.loc.gov/authorities/subjects/sh85139945,http://id.loc.gov/authorities/subjects/sh85139945,"",651,1,United States -- Civilization -- 1945-
+http://id.loc.gov/authorities/subjects/sh85139993,http://id.loc.gov/authorities/subjects/sh85139993,"",651,1,United States -- Description and travel
+http://id.loc.gov/authorities/subjects/sh85140007,http://id.loc.gov/authorities/subjects/sh85140007,"",651,1,United States -- Pictorial works
 http://id.loc.gov/authorities/subjects/sh85140008.,http://id.loc.gov/authorities/subjects/sh85140008.,lcsh,650,1,"Diplomatic and consular service, American"
 http://id.loc.gov/authorities/subjects/sh85140055.,http://id.loc.gov/authorities/subjects/sh85140055.,lcsh,650,1,Immigrants -- United States
-http://id.loc.gov/authorities/subjects/sh85140338.,http://id.loc.gov/authorities/subjects/sh85140338.,,651,1,"United States -- History, Military"
-http://id.loc.gov/authorities/subjects/sh85140494.,http://id.loc.gov/authorities/subjects/sh85140494.,,651,1,United States -- Race relations
-http://id.loc.gov/authorities/subjects/sh85140553.,http://id.loc.gov/authorities/subjects/sh85140553.,,651,1,"United States -- Statistics, Medical"
+http://id.loc.gov/authorities/subjects/sh85140338.,http://id.loc.gov/authorities/subjects/sh85140338.,"",651,1,"United States -- History, Military"
+http://id.loc.gov/authorities/subjects/sh85140494.,http://id.loc.gov/authorities/subjects/sh85140494.,"",651,1,United States -- Race relations
+http://id.loc.gov/authorities/subjects/sh85140553.,http://id.loc.gov/authorities/subjects/sh85140553.,"",651,1,"United States -- Statistics, Medical"
 http://id.loc.gov/authorities/subjects/sh85141637.,http://id.loc.gov/authorities/subjects/sh85141637.,lcsh,650,1,Utopias in literature
 http://id.loc.gov/authorities/subjects/sh85141832.,http://id.loc.gov/authorities/subjects/sh85141832.,lcsh,650,1,Valentines
 http://id.loc.gov/authorities/subjects/sh85142739.,http://id.loc.gov/authorities/subjects/sh85142739.,lcsh,650,1,Venn diagrams
@@ -2196,7 +2200,7 @@ http://id.loc.gov/authorities/subjects/sh85143934.,http://id.loc.gov/authorities
 http://id.loc.gov/authorities/subjects/sh85144400.,http://id.loc.gov/authorities/subjects/sh85144400.,lcsh,650,1,Vodou in art
 http://id.loc.gov/authorities/subjects/sh85145197.,http://id.loc.gov/authorities/subjects/sh85145197.,lcsh,650,1,War photography
 http://id.loc.gov/authorities/subjects/sh85146485.,http://id.loc.gov/authorities/subjects/sh85146485.,lcsh,650,1,White in art
-http://id.loc.gov/authorities/subjects/sh85146512.,http://id.loc.gov/authorities/subjects/sh85146512.,,651,1,White Sea (Russia)
+http://id.loc.gov/authorities/subjects/sh85146512.,http://id.loc.gov/authorities/subjects/sh85146512.,"",651,1,White Sea (Russia)
 http://id.loc.gov/authorities/subjects/sh85146691.,http://id.loc.gov/authorities/subjects/sh85146691.,lcsh,650,1,Wild west shows
 http://id.loc.gov/authorities/subjects/sh85147034.,http://id.loc.gov/authorities/subjects/sh85147034.,lcsh,650,1,Winter in art
 http://id.loc.gov/authorities/subjects/sh85147149,http://id.loc.gov/authorities/subjects/sh85147149,lcsh,650,1,Witchcraft in art
@@ -2232,7 +2236,7 @@ http://id.loc.gov/authorities/subjects/sh88005224.,http://id.loc.gov/authorities
 http://id.loc.gov/authorities/subjects/sh88005530.,http://id.loc.gov/authorities/subjects/sh88005530.,lcsh,650,1,Folklore -- Mexico
 http://id.loc.gov/authorities/subjects/sh88006552.,http://id.loc.gov/authorities/subjects/sh88006552.,lcsh,650,1,Homophobia
 http://id.loc.gov/authorities/subjects/sh88007892.,http://id.loc.gov/authorities/subjects/sh88007892.,lcsh,650,1,"Exiles' writings, Cuban"
-http://id.loc.gov/authorities/subjects/sh89000304,http://id.loc.gov/authorities/subjects/sh89000304,,651,1,Gila National Forest (N.M.)
+http://id.loc.gov/authorities/subjects/sh89000304,http://id.loc.gov/authorities/subjects/sh89000304,"",651,1,Gila National Forest (N.M.)
 http://id.loc.gov/authorities/subjects/sh89000478.,http://id.loc.gov/authorities/subjects/sh89000478.,lcsh,650,1,Postmodernism (Literature)
 http://id.loc.gov/authorities/subjects/sh89000812.,http://id.loc.gov/authorities/subjects/sh89000812.,lcsh,650,1,Global warming
 http://id.loc.gov/authorities/subjects/sh89001224.,http://id.loc.gov/authorities/subjects/sh89001224.,lcsh,650,1,Environment (Art) -- United States
@@ -2244,7 +2248,7 @@ http://id.loc.gov/authorities/subjects/sh89004185.,http://id.loc.gov/authorities
 http://id.loc.gov/authorities/subjects/sh89005492.,http://id.loc.gov/authorities/subjects/sh89005492.,lcsh,650,1,Fossils
 http://id.loc.gov/authorities/subjects/sh89005495.,http://id.loc.gov/authorities/subjects/sh89005495.,lcsh,650,1,Animal rights
 http://id.loc.gov/authorities/subjects/sh89006640.,http://id.loc.gov/authorities/subjects/sh89006640.,lcsh,650,1,"Arts, Argentine"
-http://id.loc.gov/authorities/subjects/sh90001578.,http://id.loc.gov/authorities/subjects/sh90001578.,,651,1,Iran -- Social conditions
+http://id.loc.gov/authorities/subjects/sh90001578.,http://id.loc.gov/authorities/subjects/sh90001578.,"",651,1,Iran -- Social conditions
 http://id.loc.gov/authorities/subjects/sh90001789.,http://id.loc.gov/authorities/subjects/sh90001789.,lcsh,650,1,Photography -- Digital techniques
 http://id.loc.gov/authorities/subjects/sh90002643.,http://id.loc.gov/authorities/subjects/sh90002643.,lcsh,650,1,Regret
 http://id.loc.gov/authorities/subjects/sh90003032.,http://id.loc.gov/authorities/subjects/sh90003032.,lcsh,650,1,Heart -- Folklore
@@ -2252,7 +2256,7 @@ http://id.loc.gov/authorities/subjects/sh90003519.,http://id.loc.gov/authorities
 http://id.loc.gov/authorities/subjects/sh90004751.,http://id.loc.gov/authorities/subjects/sh90004751.,lcsh,650,1,"Serigraphy, Mexican"
 http://id.loc.gov/authorities/subjects/sh91001601.,http://id.loc.gov/authorities/subjects/sh91001601.,lcsh,650,1,Ecofeminism
 http://id.loc.gov/authorities/subjects/sh91002236.,http://id.loc.gov/authorities/subjects/sh91002236.,lcsh,650,1,Historical reenactments
-http://id.loc.gov/authorities/subjects/sh91003538.,http://id.loc.gov/authorities/subjects/sh91003538.,,651,1,North Shore (Mass. : Coast)
+http://id.loc.gov/authorities/subjects/sh91003538.,http://id.loc.gov/authorities/subjects/sh91003538.,"",651,1,North Shore (Mass. : Coast)
 http://id.loc.gov/authorities/subjects/sh91003756.,http://id.loc.gov/authorities/subjects/sh91003756.,lcsh,650,1,Gender identity
 http://id.loc.gov/authorities/subjects/sh91005865,http://id.loc.gov/authorities/subjects/sh91005865,lcsh,650,1,"Art, German -- 20th century"
 http://id.loc.gov/authorities/subjects/sh91006098.,http://id.loc.gov/authorities/subjects/sh91006098.,lcsh,650,1,Personal archives
@@ -2404,10 +2408,10 @@ http://id.nlm.nih.gov/mesh/D001930Q000523.,http://id.nlm.nih.gov/mesh/D001930Q00
 http://id.nlm.nih.gov/mesh/D001930Q000534.,http://id.nlm.nih.gov/mesh/D001930Q000534.,mesh,650,1,Brain Injuries -- rehabilitation
 http://id.nlm.nih.gov/mesh/D009369Q000401.,http://id.nlm.nih.gov/mesh/D009369Q000401.,mesh,650,1,Neoplasms -- mortality
 http://id.nlm.nih.gov/mesh/D009369Q000453.,http://id.nlm.nih.gov/mesh/D009369Q000453.,mesh,650,1,Neoplasms -- epidemiology
-http://id.nlm.nih.gov/mesh/D012606.,http://id.nlm.nih.gov/mesh/D012606.,,651,1,Scotland
+http://id.nlm.nih.gov/mesh/D012606.,http://id.nlm.nih.gov/mesh/D012606.,"",651,1,Scotland
 http://id.nlm.nih.gov/mesh/D013502.,http://id.nlm.nih.gov/mesh/D013502.,mesh,650,1,General Surgery
 http://id.nlm.nih.gov/mesh/D013502Q000266.,http://id.nlm.nih.gov/mesh/D013502Q000266.,mesh,650,1,General Surgery -- history
-http://id.nlm.nih.gov/mesh/D014481.,http://id.nlm.nih.gov/mesh/D014481.,,651,1,United States
+http://id.nlm.nih.gov/mesh/D014481.,http://id.nlm.nih.gov/mesh/D014481.,"",651,1,United States
 http://id.nlm.nih.gov/mesh/D049668.,http://id.nlm.nih.gov/mesh/D049668.,mesh,650,1,"History, 15th Century"
 http://id.worldcat.org/fast/1000104.,http://id.worldcat.org/fast/1000104.,fast,650,1,Literature and technology
 http://id.worldcat.org/fast/1002014.,http://id.worldcat.org/fast/1002014.,fast,650,1,Logic
@@ -3188,7 +3192,6 @@ http://id.worldcat.org/fast/799722.,http://id.worldcat.org/fast/799722.,fast,650
 http://id.worldcat.org/fast/799938.,http://id.worldcat.org/fast/799938.,fast,650,1,Africans
 http://id.worldcat.org/fast/800070.,http://id.worldcat.org/fast/800070.,fast,650,1,After-images
 http://id.worldcat.org/fast/800263.,http://id.worldcat.org/fast/800263.,fast,650,1,Aggressiveness
-http://id.worldcat.org/fast/800293.,http://id.worldcat.org/fast/800293.,fast,650,1,Aging
 http://id.worldcat.org/fast/800358.,http://id.worldcat.org/fast/800358.,fast,650,1,Aging in art
 http://id.worldcat.org/fast/802704.,http://id.worldcat.org/fast/802704.,fast,650,1,Air warfare
 http://id.worldcat.org/fast/802778.,http://id.worldcat.org/fast/802778.,fast,650,1,Aircraft accidents
@@ -3420,6 +3423,7 @@ http://id.worldcat.org/fast/895438.,http://id.worldcat.org/fast/895438.,fast,650
 http://id.worldcat.org/fast/895809.,http://id.worldcat.org/fast/895809.,fast,650,1,Divorce
 http://id.worldcat.org/fast/896265.,http://id.worldcat.org/fast/896265.,fast,650,1,Dogs
 http://id.worldcat.org/fast/896302.,http://id.worldcat.org/fast/896302.,fast,650,1,Dogs -- Fiction
+http://id.worldcat.org/fast/896374.,http://id.worldcat.org/fast/896374.,fast,650,1,Dogs in art
 http://id.worldcat.org/fast/896481.,http://id.worldcat.org/fast/896481.,fast,650,1,Dolls in art
 http://id.worldcat.org/fast/896894.,http://id.worldcat.org/fast/896894.,fast,650,1,Doors
 http://id.worldcat.org/fast/897411.,http://id.worldcat.org/fast/897411.,fast,650,1,Drainage
@@ -3567,6 +3571,7 @@ http://id.worldcat.org/fast/958838.,http://id.worldcat.org/fast/958838.,fast,650
 http://id.worldcat.org/fast/958839.,http://id.worldcat.org/fast/958839.,fast,650,1,Holocaust survivors -- Biography
 http://id.worldcat.org/fast/959545.,http://id.worldcat.org/fast/959545.,fast,650,1,Homelessness
 http://id.worldcat.org/fast/959727.,http://id.worldcat.org/fast/959727.,fast,650,1,Homophobia
+http://id.worldcat.org/fast/959910.,http://id.worldcat.org/fast/959910.,fast,650,1,Honesty
 http://id.worldcat.org/fast/960791.,http://id.worldcat.org/fast/960791.,fast,650,1,Horticulture
 http://id.worldcat.org/fast/961767.,http://id.worldcat.org/fast/961767.,fast,650,1,Hotels
 http://id.worldcat.org/fast/962090.,http://id.worldcat.org/fast/962090.,fast,650,1,"Household appliances, Electric"
@@ -5911,292 +5916,292 @@ mesh|radioactivity,,mesh,650,1,Radioactivity
 nli|photography-artistic-united-states,,nli,650,1,"Photography, Artistic -- United States"
 nli|photography-history,,nli,650,1,Photography -- History
 nli|photography-philosophy,,nli,650,1,Photography -- Philosophy
-none|aalst,,,651,1,Aalst
-none|abkhazia-georgia-ethnic-relations,,,651,1,Abkhazia (Georgia) -- Ethnic relations
-none|alabama-rural-conditions,,,651,1,Alabama -- Rural conditions
-none|albania-foreign-relations-china-pictorial-works,,,651,1,Albania -- Foreign relations -- China -- Pictorial works
-none|algeria-history-revolution-1954-1962-pictorial-works,,,651,1,"Algeria -- History -- Revolution, 1954-1962 -- Pictorial works"
-none|america-history-pictorial-works,,,651,1,America -- History -- Pictorial works
-none|amou-daria,,,651,1,Amou-Daria
-none|amsterdam-netherlands,,,651,1,Amsterdam (Netherlands)
-none|amu-darya,,,651,1,Amu Darya
-none|araucan-a-chile-description-and-travel-pictorial-works,,,651,1,Araucanía (Chile) -- Description and travel -- Pictorial works
-none|arctic-regions-pictorial-works,,,651,1,Arctic regions -- Pictorial works
-none|argentina-moral-conditions,,,651,1,Argentina -- Moral conditions
-none|argentina-quotations-maxims-etc,,,651,1,"Argentina -- Quotations, maxims, etc"
-none|artists-books,,,650,1,Artists' books
-none|assisi-italy-in-art,,,651,1,Assisi (Italy) -- In art
-none|atlanta-ga-fiction,,,651,1,Atlanta (Ga.) -- Fiction
-none|bangkok-thailand-description-and-travel,,,651,1,Bangkok (Thailand) -- Description and travel
-none|bangkok-thailand-social-life-and-customs-comic-books-strips-etc,,,651,1,"Bangkok (Thailand) -- Social life and customs -- Comic books, strips, etc"
-none|beijing-china-pictorial-works-artists-books,,,651,1,Beijing (China) -- Pictorial works -- Artists' books
-none|beirut-lebanon-pictorial-works,,,651,1,Beirut (Lebanon) -- Pictorial works
-none|belgi,,,651,1,België
-none|belsunce-marseille-france-buildings-structures-etc-pictorial-works,,,651,1,"Belsunce (Marseille, France) -- Buildings, structures, etc -- Pictorial works"
-none|bengal-india-in-art,,,651,1,Bengal (India) -- In art
-none|bikini-atoll-marshall-islands,,,651,1,Bikini Atoll (Marshall Islands)
-none|biloxi-miss-in-art,,,651,1,Biloxi (Miss.) -- In art
-none|bogot-colombia-pictorial-works,,,651,1,Bogotá (Colombia) -- Pictorial works
-none|brazil-social-conditions-poetry,,,651,1,Brazil -- Social conditions -- Poetry
-none|bristol-england-history,,,651,1,Bristol (England) -- History
-none|brockman-s-mount-kent-england-pictorial-works,,,651,1,"Brockman's Mount (Kent, England) -- Pictorial works"
-none|brockman-s-mount-kent-england-pictorial-works-exhibitions,,,651,1,"Brockman's Mount (Kent, England) -- Pictorial works -- Exhibitions"
-none|brooklyn-bridge-new-york-n-y-pictorial-works,,,651,1,"Brooklyn Bridge (New York, N.Y.) -- Pictorial works"
-none|brooks-range-alaska-photographs,,,651,1,Brooks Range (Alaska) -- Photographs
-none|buenos-aires-argentina-miscellanea,,,651,1,Buenos Aires (Argentina) -- Miscellanea
-none|byzantine-empire-in-art,,,651,1,Byzantine Empire -- In art
-none|california-emigration-and-immigration-social-aspects-fiction,,,651,1,California -- Emigration and immigration -- Social aspects -- Fiction
-none|california-emigration-and-immigration-social-aspects-juvenile-fiction,,,651,1,California -- Emigration and immigration -- Social aspects -- Juvenile fiction
-none|california-in-art,,,651,1,California -- In art
-none|california-social-life-and-customs-21st-century-pictorial-works,,,651,1,California -- Social life and customs -- 21st century -- Pictorial works
-none|cambodia-pictorial-works,,,651,1,Cambodia -- Pictorial works
-none|campeche-campeche-mexico-pictorial-works,,,651,1,"Campeche (Campeche, Mexico) -- Pictorial works"
-none|canada,,,651,1,Canada
-none|carlisle-mass-pictorial-works,,,651,1,Carlisle (Mass.) -- Pictorial works
-none|caucasus-in-art-exhibitions,,,651,1,Caucasus -- In art -- Exhibitions
-none|cayuga-nation-history-pictorial-works,,,651,1,Cayuga Nation -- History -- Pictorial works
-none|charleroi-belgium-environmental-conditions,,,651,1,Charleroi (Belgium) -- Environmental conditions
-none|charlottesville-va-fiction,,,651,1,Charlottesville (Va.) -- Fiction
-none|chattanooga-tenn-pictorial-works,,,651,1,Chattanooga (Tenn.) -- Pictorial works
-none|chicago-ill-views,,,651,1,Chicago (Ill.) -- Views
-none|chile-history-1973-1988-in-art,,,651,1,Chile -- History -- 1973-1988 -- In art
-none|chile-history-21st-century,,,651,1,Chile -- History -- 21st century
-none|chile-history-coup-d-tat-1973-in-art,,,651,1,"Chile -- History -- Coup d'état, 1973 -- In art"
-none|chile-history-coup-d-tat-1973-miscellanea,,,651,1,"Chile -- History -- Coup d'état, 1973 -- Miscellanea"
-none|chile-politics-and-government-in-art,,,651,1,Chile -- Politics and government -- In art
-none|chile-politics-and-government-miscellanea,,,651,1,Chile -- Politics and government -- Miscellanea
-none|chile-social-conditions-21st-century,,,651,1,Chile -- Social conditions -- 21st century
-none|china-foreign-relations-albania-pictorial-works,,,651,1,China -- Foreign relations -- Albania -- Pictorial works
-none|china-history-tiananmen-square-incident-1989-press-coverage,,,651,1,"China -- History -- Tiananmen Square Incident, 1989 -- Press coverage"
-none|colombia-pictorial-works,,,651,1,Colombia -- Pictorial works
-none|colombia-politics-and-government-caricatures-and-cartoons,,,651,1,Colombia -- Politics and government -- Caricatures and cartoons
-none|corner-brook-n-l,,,651,1,Corner Brook (N.L.)
-none|cotswold-hills-england-description-and-travel,,,651,1,Cotswold Hills (England) -- Description and travel
-none|crux-constellation,,,651,1,Crux (Constellation)
-none|cuba-description-and-travel,,,651,1,Cuba -- Description and travel
-none|cuba-imperialism,,,651,1,Cuba -- Imperialism
-none|cuba-pictorial-works,,,651,1,Cuba -- Pictorial works
-none|cumberland-island-ga,,,651,1,Cumberland Island (Ga.)
-none|death-valley-calif-and-nev-pictorial-works,,,651,1,Death Valley (Calif. and Nev.) -- Pictorial works
-none|earth-planet-orbit-pictorial-works,,,651,1,Earth (Planet) -- Orbit -- Pictorial works
-none|egypt-history-21st-century,,,651,1,Egypt -- History -- 21st century
-none|egypt-history-protests-2011,,,651,1,"Egypt -- History -- Protests, 2011-"
-none|egypt-history-protests-2011-2013-pictorial-works,,,651,1,"Egypt -- History -- Protests, 2011-2013 -- Pictorial works"
-none|egypt-politics-and-government-21st-century-pictorial-works,,,651,1,Egypt -- Politics and government -- 21st century -- Pictorial works
-none|el-paso-tex-in-art,,,651,1,El Paso (Tex.) -- In art
-none|england-drama,,,651,1,England -- Drama
-none|england-poetry,,,651,1,England -- Poetry
-none|eugene-or-statistics,,,651,1,Eugene (Or.) -- Statistics
-none|eurasia-in-art-exhibitions,,,651,1,Eurasia -- In art -- Exhibitions
-none|europe-central-history-pictorial-works,,,651,1,"Europe, Central -- History -- Pictorial works"
-none|europe-eastern-history-pictorial-works,,,651,1,"Europe, Eastern -- History -- Pictorial works"
-none|europe-pictorial-works,,,651,1,Europe -- Pictorial works
-none|europe-southern-economic-conditions-21st-century,,,651,1,"Europe, Southern -- Economic conditions -- 21st century"
-none|europe-southern-pictorial-works,,,651,1,"Europe, Southern -- Pictorial works"
-none|europe-southern-social-conditions,,,651,1,"Europe, Southern -- Social conditions"
-none|everest-mount-china-and-nepal-pictorial-works,,,651,1,"Everest, Mount (China and Nepal) -- Pictorial works"
-none|exhibition-catalogs,,,650,1,Exhibition catalogs
-none|florence-italy-in-art,,,651,1,Florence (Italy) -- In art
-none|florence-italy-pictorial-works,,,651,1,Florence (Italy) -- Pictorial works
-none|florida-fiction,,,651,1,Florida -- Fiction
-none|forbidden-city-beijing-china-pictorial-works,,,651,1,"Forbidden City (Beijing, China) -- Pictorial works"
-none|france-court-and-courtiers,,,651,1,France -- Court and courtiers
-none|france-history-revolution-1789-1799-miscellanea,,,651,1,"France -- History -- Revolution, 1789-1799 -- Miscellanea"
-none|fuji-mount-japan-pictorial-works,,,651,1,"Fuji, Mount (Japan) -- Pictorial works"
-none|furka-pass-switzerland-in-art-exhibitions,,,651,1,Furka Pass (Switzerland) -- In art -- Exhibitions
-none|galapagos-islands-description-and-travel,,,651,1,Galapagos Islands -- Description and travel
-none|garze-zangzu-zizhizhou-china-description-and-travel,,,651,1,Garze Zangzu Zizhizhou (China) -- Description and travel
-none|garze-zangzu-zizhizhou-china-religion,,,651,1,Garze Zangzu Zizhizhou (China) -- Religion
-none|georgia-music,,,651,1,Georgia -- Music
-none|georgia-social-life-and-customs-21st-century-pictorial-works,,,651,1,Georgia -- Social life and customs -- 21st century -- Pictorial works
-none|germany-aachen,,,651,1,Germany ; Aachen
-none|glasgow-scotland-fiction,,,651,1,Glasgow (Scotland) -- Fiction
-none|glasgow-scotland-in-art,,,651,1,Glasgow (Scotland) -- In art
-none|great-britain,,,651,1,Great Britain
-none|guerrero-mexico-state-politics-and-government-21st-century,,,651,1,Guerrero (Mexico : State) -- Politics and government -- 21st century
-none|haiti-in-art,,,651,1,Haiti -- In art
-none|hamptons-n-y-fiction,,,651,1,Hamptons (N.Y.) -- Fiction
-none|hebrides-scotland-in-art,,,651,1,Hebrides (Scotland) -- In art
-none|himalaya-mountains-pictorial-works,,,651,1,Himalaya Mountains -- Pictorial works
-none|hiroshima-shi-japan-history-bombardment-1945-pictorial-works,,,651,1,"Hiroshima-shi (Japan) -- History -- Bombardment, 1945 -- Pictorial works"
-none|hiroshima-shi-japan-in-art,,,651,1,Hiroshima-shi (Japan) -- In art
-none|hollywood-boulevard-los-angeles-calif-pictorial-works,,,651,1,"Hollywood Boulevard (Los Angeles, Calif.) -- Pictorial works"
-none|hong-kong-china-in-art,,,651,1,Hong Kong (China) -- In art
-none|iceland-pictorial-works,,,651,1,Iceland -- Pictorial works
-none|india-history,,,651,1,India -- History
-none|iran-history-revolution-1979-pictorial-works,,,651,1,"Iran -- History -- Revolution, 1979 -- Pictorial works"
-none|ireland-in-literature,,,651,1,Ireland -- In literature
-none|ireland-politics-and-government,,,651,1,Ireland -- Politics and government
-none|ireland-social-life-and-customs-19th-century-fiction,,,651,1,Ireland -- Social life and customs -- 19th century -- Fiction
-none|ireland-social-life-and-customs-fiction,,,651,1,Ireland -- Social life and customs -- Fiction
-none|israel-social-conditions-20th-century-pictorial-works,,,651,1,Israel -- Social conditions -- 20th century -- Pictorial works
-none|israel-social-conditions-21st-century-pictorial-works,,,651,1,Israel -- Social conditions -- 21st century -- Pictorial works
-none|japan,,,651,1,Japan
-none|japan-social-life-and-customs-20th-century,,,651,1,Japan -- Social life and customs -- 20th century
-none|k-ln-kunst-ffentlichkeit-projekt-geschichte-1992,,,651,1,Köln -- Kunst -- Öffentlichkeit -- Projekt -- Geschichte 1992
-none|ka-antalya-i-li-turkey-in-art,,,651,1,"Kaş (Antalya İli, Turkey) -- In art"
-none|kampala-uganda-statistics,,,651,1,Kampala (Uganda) -- Statistics
-none|karachi-pakistan-maps,,,651,1,Karachi (Pakistan) -- Maps
-none|kem-russia-description-and-travel,,,651,1,Kemʹ (Russia) -- Description and travel
-none|kem-russia-pictorial-works,,,651,1,Kemʹ (Russia) -- Pictorial works
-none|kent-england-pictorial-works,,,651,1,Kent (England) -- Pictorial works
-none|khiva-uzbekistan-history,,,651,1,Khiva (Uzbekistan) -- History
-none|kilimanjaro-mount-tanzania,,,651,1,"Kilimanjaro, Mount (Tanzania)"
-none|knoxville-tenn-fiction,,,651,1,Knoxville (Tenn.) -- Fiction
-none|latin-america-colonial-influence,,,651,1,Latin America -- Colonial influence
-none|latin-america-history-pictorial-works,,,651,1,Latin America -- History -- Pictorial works
-none|latin-america-in-art,,,651,1,Latin America -- In art
-none|letterpress,,,650,1,Letterpress
-none|letterpress-printing,,,650,1,Letterpress printing
-none|livorno-italy-commerce-history,,,651,1,Livorno (Italy) -- Commerce -- History
-none|livorno-italy-history-religious-aspects,,,651,1,Livorno (Italy) -- History -- Religious aspects
-none|london-england-pictorial-works,,,651,1,London (England) -- Pictorial works
-none|london-england-social-life-and-customs-20th-century,,,651,1,London (England) -- Social life and customs -- 20th century
-none|los-alamos-n-m-pictorial-works,,,651,1,Los Alamos (N.M.) -- Pictorial works
-none|los-angeles-calif-maps,,,651,1,Los Angeles (Calif.) -- Maps
-none|los-angeles-calif-parking-pictorial-works,,,651,1,Los Angeles (Calif.) -- Parking -- Pictorial works
-none|marseille-france-buildings-structures-etc-pictorial-works,,,651,1,"Marseille (France) -- Buildings, structures, etc -- Pictorial works"
-none|massachusetts-history-colonial-period-ca-1600-1775-poetry,,,651,1,"Massachusetts -- History -- Colonial period, ca. 1600-1775 -- Poetry"
-none|matanzas-cuba-history,,,651,1,Matanzas (Cuba) -- History
-none|matanzas-cuba-pictorial-works,,,651,1,Matanzas (Cuba) -- Pictorial works
-none|matanzas-cuba-poetry,,,651,1,Matanzas (Cuba) -- Poetry
-none|mayd-n-al-ta-r-r-cairo-egypt-in-art,,,651,1,"Maydān al-Taḥrīr (Cairo, Egypt) -- In art"
-none|mediterranean-region-description-and-travel,,,651,1,Mediterranean Region -- Description and travel
-none|mediterranean-region-pictorial-works,,,651,1,Mediterranean Region -- Pictorial works
-none|mexican-american-border-region-in-art,,,651,1,Mexican-American Border Region -- In art
-none|mexican-american-border-region-social-conditions-fiction,,,651,1,Mexican-American Border Region -- Social conditions -- Fiction
-none|mexican-american-border-region-social-conditions-juvenile-fiction,,,651,1,Mexican-American Border Region -- Social conditions -- Juvenile fiction
-none|mexico-emigration-and-immigration-social-aspects-fiction,,,651,1,Mexico -- Emigration and immigration -- Social aspects -- Fiction
-none|mexico-emigration-and-immigration-social-aspects-juvenile-fiction,,,651,1,Mexico -- Emigration and immigration -- Social aspects -- Juvenile fiction
-none|mexico-folklore-pictorial-works,,,651,1,Mexico -- Folklore -- Pictorial works
-none|mexico-social-life-and-customs-pictorial-works,,,651,1,Mexico -- Social life and customs -- Pictorial works
-none|michigan-in-art,,,651,1,Michigan -- In art
-none|michigan-pictorial-works,,,651,1,Michigan -- Pictorial works
-none|minnesota-pictorial-works,,,651,1,Minnesota -- Pictorial works
-none|moon,,,651,1,Moon
-none|moon-in-art,,,651,1,Moon -- In art
-none|moon-phases-in-art,,,651,1,Moon -- Phases -- In art
-none|naples-italy-description-and-travel,,,651,1,Naples (Italy) -- Description and travel
-none|naples-italy-social-conditions-pictorial-works,,,651,1,Naples (Italy) -- Social conditions -- Pictorial works
-none|nassau-bahamas-fiction,,,651,1,Nassau (Bahamas) -- Fiction
-none|nebraska-poetry,,,651,1,Nebraska -- Poetry
-none|netherlands-economic-conditions-17th-century,,,651,1,Netherlands -- Economic conditions -- 17th century
-none|netherlands-history-17th-century,,,651,1,Netherlands -- History -- 17th century
-none|new-orleans-batture-la-history,,,651,1,New Orleans Batture (La.) -- History
-none|new-orleans-batture-la-in-art,,,651,1,New Orleans Batture (La.) -- In art
-none|new-orleans-la-social-life-and-customs,,,651,1,New Orleans (La.) -- Social life and customs
-none|new-york-n-y,,,651,1,New York (N.Y.)
-none|new-york-n-y-description-and-travel,,,651,1,New York (N.Y.) -- Description and travel
-none|new-york-n-y-in-art,,,651,1,New York (N.Y.) -- In art
-none|new-york-n-y-pictorial-works,,,651,1,New York (N.Y.) -- Pictorial works
-none|new-york-state,,,651,1,New York (State)
-none|new-york-state-biography-portraits,,,651,1,New York (State) -- Biography -- Portraits
-none|new-york-state-in-art,,,651,1,New York (State) -- In art
-none|nile-river,,,651,1,Nile River
-none|nord-kivu-congo-social-conditions,,,651,1,Nord-Kivu (Congo) -- Social conditions
-none|north-carolina-pictorial-works,,,651,1,North Carolina -- Pictorial works
-none|oakland-calif-in-art,,,651,1,Oakland (Calif.) -- In art
-none|ohio-biography-portraits,,,651,1,Ohio -- Biography -- Portraits
-none|ohio-in-art,,,651,1,Ohio -- In art
-none|ohio-social-life-and-customs-21st-century-pictorial-works,,,651,1,Ohio -- Social life and customs -- 21st century -- Pictorial works
-none|orissa-india-in-art,,,651,1,Orissa (India) -- In art
-none|ossabaw-island-ga-photographs,,,651,1,Ossabaw Island (Ga.) -- Photographs
-none|outer-space-exploration-united-states,,,651,1,Outer space -- Exploration -- United States
-none|oxfordshire-england-social-life-and-customs,,,651,1,Oxfordshire (England) -- Social life and customs
-none|pakistan-social-conditions-in-art,,,651,1,Pakistan -- Social conditions -- In art
-none|palmetto-fla-biography,,,651,1,Palmetto (Fla.) -- Biography
-none|palmetto-fla-history-20th-century,,,651,1,Palmetto (Fla.) -- History -- 20th century
-none|paris-france,,,651,1,Paris (France)
-none|paris-france-everyday-life-1940-1944,,,651,1,Paris (France) -- Everyday life -- 1940-1944
-none|paris-france-pictorial-works,,,651,1,Paris (France) -- Pictorial works
-none|philadelphia-pa-in-art,,,651,1,Philadelphia (Pa.) -- In art
-none|piccadilly-circus-london-england,,,651,1,"Piccadilly Circus (London, England)"
-none|portland-or-in-art,,,651,1,Portland (Or.) -- In art
-none|providence-r-i-race-relations,,,651,1,Providence (R.I.) -- Race relations
-none|puerto-rico-history-nationalist-insurrection-1950-comic-books-strips-etc,,,651,1,"Puerto Rico -- History -- Nationalist Insurrection, 1950 -- Comic books, strips, etc"
-none|quincy-mass-pictorial-works,,,651,1,Quincy (Mass.) -- Pictorial works
-none|rhone-glacier-switzerland-in-art-exhibitions,,,651,1,Rhone Glacier (Switzerland) -- In art -- Exhibitions
-none|richmond-va-fiction,,,651,1,Richmond (Va.) -- Fiction
-none|ringsjo-n-sweden-pictorial-works,,,651,1,Ringsjön (Sweden) -- Pictorial works
-none|rochester-n-y-pictorial-works,,,651,1,Rochester (N.Y.) -- Pictorial works
-none|s-o-paulo-brazil-pictorial-works,,,651,1,São Paulo (Brazil) -- Pictorial works
-none|saginaw-mich-pictorial-works,,,651,1,Saginaw (Mich.) -- Pictorial works
-none|saint-denis-france-pictorial-works,,,651,1,Saint-Denis (France) -- Pictorial works
-none|saint-simons-island-ga-island-history-19th-century,,,651,1,Saint Simons Island (Ga. : Island) -- History -- 19th century
-none|san-francisco-bay-area-calif-in-art,,,651,1,San Francisco Bay Area (Calif.) -- In art
-none|san-francisco-calif-in-art,,,651,1,San Francisco (Calif.) -- In art
-none|san-joaquin-valley-calif-pictorial-works,,,651,1,San Joaquin Valley (Calif.) -- Pictorial works
-none|santa-clara-valley-santa-clara-county-calif-pictorial-works,,,651,1,"Santa Clara Valley (Santa Clara County, Calif.) -- Pictorial works"
-none|scampia-naples-italy-pictorial-works,,,651,1,"Scampia (Naples, Italy) -- Pictorial works"
-none|scarborough-england-fiction,,,651,1,Scarborough (England) -- Fiction
-none|scotland-drama,,,651,1,Scotland -- Drama
-none|scotland-pictorial-works,,,651,1,Scotland -- Pictorial works
-none|screenprint,,,650,1,Screenprint
-none|seattle-wash-exhibitions,,,651,1,Seattle (Wash.) -- Exhibitions
-none|selinus-extinct-city,,,651,1,Selinus (Extinct city)
-none|seoul-korea-pictorial-works,,,651,1,Seoul (Korea) -- Pictorial works
-none|serigraphy,,,650,1,Serigraphy
-none|sicily-italy-description-and-travel,,,651,1,Sicily (Italy) -- Description and travel
-none|sikkim-india-in-art,,,651,1,Sikkim (India) -- In art
-none|sinemoret-s-bulgaria-pictorial-works,,,651,1,Sinemoret︠s︡ (Bulgaria) -- Pictorial works
-none|skagastr-nd-iceland-pictorial-works,,,651,1,Skagaströnd (Iceland) -- Pictorial works
-none|south-africa-pictorial-works,,,651,1,South Africa -- Pictorial works
-none|southern-states-pictorial-works,,,651,1,Southern States -- Pictorial works
-none|southwest-old-pictorial-works,,,651,1,"Southwest, Old -- Pictorial works"
-none|sri-lanka-history-civil-war-1983-2009-refugees-social-conditions-pictorial-works,,,651,1,"Sri Lanka -- History -- Civil War, 1983-2009 -- Refugees -- Social conditions -- Pictorial works"
-none|strasbourg-france-in-art,,,651,1,Strasbourg (France) -- In art
-none|sun-pictorial-works,,,651,1,Sun -- Pictorial works
-none|sun-rising-and-setting-pictorial-works,,,651,1,Sun -- Rising and setting -- Pictorial works
-none|syme-greece-municipality,,,651,1,Symē (Greece : Municipality)
-none|t-bilisi-georgia-pictorial-works,,,651,1,Tʻbilisi (Georgia) -- Pictorial works
-none|tacoma-wash-pictorial-works,,,651,1,Tacoma (Wash.) -- Pictorial works
-none|tatvan-turkey,,,651,1,Tatvan (Turkey)
-none|tehran-iran-in-art,,,651,1,Tehran (Iran) -- In art
-none|thailand-biography,,,651,1,Thailand -- Biography
-none|thames-river-england-pictorial-works,,,651,1,Thames River (England) -- Pictorial works
-none|tian-an-men-beijing-china-pictorial-works,,,651,1,"Tian'an Men (Beijing, China) -- Pictorial works"
-none|turkey-description-and-travel,,,651,1,Turkey -- Description and travel
-none|turkey-tatvan,,,651,1,Turkey - Tatvan
-none|united-states-emigration-and-immigration-comic-books-strips-etc,,,651,1,"United States -- Emigration and immigration -- Comic books, strips, etc"
-none|united-states-emigration-and-immigration-in-art,,,651,1,United States -- Emigration and immigration -- In art
-none|united-states-emigration-and-immigration-social-aspects-fiction,,,651,1,United States -- Emigration and immigration -- Social aspects -- Fiction
-none|united-states-emigration-and-immigration-social-aspects-juvenile-fiction,,,651,1,United States -- Emigration and immigration -- Social aspects -- Juvenile fiction
-none|united-states-foreign-relations-comic-books-strips-etc,,,651,1,"United States -- Foreign relations -- Comic books, strips, etc"
-none|united-states-foreign-relations-humor,,,651,1,United States -- Foreign relations -- Humor
-none|united-states-history-civil-war-1861-1865-in-art,,,651,1,"United States -- History -- Civil War, 1861-1865 -- In art"
-none|united-states-history-civil-war-1861-1865-personal-narratives,,,651,1,"United States -- History -- Civil War, 1861-1865 -- Personal narratives"
-none|united-states-history-civil-war-1861-1865-prisoners-and-prisons,,,651,1,"United States -- History -- Civil War, 1861-1865 -- Prisoners and prisons"
-none|united-states-history-revolution-1775-1783-fiction,,,651,1,"United States -- History -- Revolution, 1775-1783 -- Fiction"
-none|united-states-history-revolution-1775-1783-personal-narratives,,,651,1,"United States -- History -- Revolution, 1775-1783 -- Personal narratives"
-none|united-states-pictorial-works-civilization-united-states-illustrated-works-pictorial-works,,,651,1,United States -- Pictorial works -- Civilization -- United States -- Illustrated works -- Pictorial works
-none|united-states-politics-and-government-1981-1989,,,651,1,United States -- Politics and government -- 1981-1989
-none|united-states-politics-and-government-1981-1989-fiction,,,651,1,United States -- Politics and government -- 1981-1989 -- Fiction
-none|united-states-politics-and-government-2001-2009-pictorial-works,,,651,1,United States -- Politics and government -- 2001-2009 -- Pictorial works
-none|united-states-politics-and-government-2017-2021-in-art,,,651,1,United States -- Politics and government -- 2017-2021 -- In art
-none|united-states-politics-and-government-comic-books-strips-etc,,,651,1,"United States -- Politics and government -- Comic books, strips, etc"
-none|united-states-race-relations-poetry,,,651,1,United States -- Race relations -- Poetry
-none|united-states-social-life-and-customs-1945-1970-pictorial-works,,,651,1,United States -- Social life and customs -- 1945-1970 -- Pictorial works
-none|united-states-social-life-and-customs-caricatures-and-cartoons,,,651,1,United States -- Social life and customs -- Caricatures and cartoons
-none|united-states-territorial-expansion,,,651,1,United States -- Territorial expansion
-none|universe-pictorial-works,,,651,1,Universe -- Pictorial works
-none|uzbekistan-politics-and-government,,,651,1,Uzbekistan -- Politics and government
-none|vancouver-b-c-exhibitions,,,651,1,Vancouver (B.C.) -- Exhibitions
-none|venice-italy-pictorial-works,,,651,1,Venice (Italy) -- Pictorial works
-none|venice-lagoon-of-italy-pictorial-works,,,651,1,"Venice, Lagoon of (Italy) -- Pictorial works"
-none|vermont-in-art,,,651,1,Vermont -- In art
-none|vickburg-miss-fiction,,,651,1,Vickburg (Miss.) -- Fiction
-none|vietnam-pictorial-works-exhibitions,,,651,1,Vietnam -- Pictorial works -- Exhibitions
-none|virginia-fiction,,,651,1,Virginia -- Fiction
-none|wenham-mass-history-poetry,,,651,1,Wenham (Mass.) -- History -- Poetry
-none|west-u-s-pictorial-works,,,651,1,West (U.S.) -- Pictorial works
-none|west-virginia-pictorial-works,,,651,1,West Virginia -- Pictorial works
-none|west-virginia-social-conditions-pictorial-works,,,651,1,West Virginia -- Social conditions -- Pictorial works
-none|will-county-ill-pictorial-works,,,651,1,Will County (Ill.) -- Pictorial works
-none|xinjiang-uygur-zizhiqu-china-ethnic-relations,,,651,1,Xinjiang Uygur Zizhiqu (China) -- Ethnic relations
-none|xinjiang-uygur-zizhiqu-china-pictorial-works,,,651,1,Xinjiang Uygur Zizhiqu (China) -- Pictorial works
-none|yazd-iran-in-art,,,651,1,Yazd (Iran) -- In art
-none|yosemite-national-park-calif-pictorial-works,,,651,1,Yosemite National Park (Calif.) -- Pictorial works
-none|yunnan-sheng-china-social-life-and-customs-pictorial-works,,,651,1,Yunnan Sheng (China) -- Social life and customs -- Pictorial works
+none|aalst,,"",651,1,Aalst
+none|abkhazia-georgia-ethnic-relations,,"",651,1,Abkhazia (Georgia) -- Ethnic relations
+none|alabama-rural-conditions,,"",651,1,Alabama -- Rural conditions
+none|albania-foreign-relations-china-pictorial-works,,"",651,1,Albania -- Foreign relations -- China -- Pictorial works
+none|algeria-history-revolution-1954-1962-pictorial-works,,"",651,1,"Algeria -- History -- Revolution, 1954-1962 -- Pictorial works"
+none|america-history-pictorial-works,,"",651,1,America -- History -- Pictorial works
+none|amou-daria,,"",651,1,Amou-Daria
+none|amsterdam-netherlands,,"",651,1,Amsterdam (Netherlands)
+none|amu-darya,,"",651,1,Amu Darya
+none|araucan-a-chile-description-and-travel-pictorial-works,,"",651,1,Araucanía (Chile) -- Description and travel -- Pictorial works
+none|arctic-regions-pictorial-works,,"",651,1,Arctic regions -- Pictorial works
+none|argentina-moral-conditions,,"",651,1,Argentina -- Moral conditions
+none|argentina-quotations-maxims-etc,,"",651,1,"Argentina -- Quotations, maxims, etc"
+none|artists-books,,"",650,1,Artists' books
+none|assisi-italy-in-art,,"",651,1,Assisi (Italy) -- In art
+none|atlanta-ga-fiction,,"",651,1,Atlanta (Ga.) -- Fiction
+none|bangkok-thailand-description-and-travel,,"",651,1,Bangkok (Thailand) -- Description and travel
+none|bangkok-thailand-social-life-and-customs-comic-books-strips-etc,,"",651,1,"Bangkok (Thailand) -- Social life and customs -- Comic books, strips, etc"
+none|beijing-china-pictorial-works-artists-books,,"",651,1,Beijing (China) -- Pictorial works -- Artists' books
+none|beirut-lebanon-pictorial-works,,"",651,1,Beirut (Lebanon) -- Pictorial works
+none|belgi,,"",651,1,België
+none|belsunce-marseille-france-buildings-structures-etc-pictorial-works,,"",651,1,"Belsunce (Marseille, France) -- Buildings, structures, etc -- Pictorial works"
+none|bengal-india-in-art,,"",651,1,Bengal (India) -- In art
+none|bikini-atoll-marshall-islands,,"",651,1,Bikini Atoll (Marshall Islands)
+none|biloxi-miss-in-art,,"",651,1,Biloxi (Miss.) -- In art
+none|bogot-colombia-pictorial-works,,"",651,1,Bogotá (Colombia) -- Pictorial works
+none|brazil-social-conditions-poetry,,"",651,1,Brazil -- Social conditions -- Poetry
+none|bristol-england-history,,"",651,1,Bristol (England) -- History
+none|brockman-s-mount-kent-england-pictorial-works,,"",651,1,"Brockman's Mount (Kent, England) -- Pictorial works"
+none|brockman-s-mount-kent-england-pictorial-works-exhibitions,,"",651,1,"Brockman's Mount (Kent, England) -- Pictorial works -- Exhibitions"
+none|brooklyn-bridge-new-york-n-y-pictorial-works,,"",651,1,"Brooklyn Bridge (New York, N.Y.) -- Pictorial works"
+none|brooks-range-alaska-photographs,,"",651,1,Brooks Range (Alaska) -- Photographs
+none|buenos-aires-argentina-miscellanea,,"",651,1,Buenos Aires (Argentina) -- Miscellanea
+none|byzantine-empire-in-art,,"",651,1,Byzantine Empire -- In art
+none|california-emigration-and-immigration-social-aspects-fiction,,"",651,1,California -- Emigration and immigration -- Social aspects -- Fiction
+none|california-emigration-and-immigration-social-aspects-juvenile-fiction,,"",651,1,California -- Emigration and immigration -- Social aspects -- Juvenile fiction
+none|california-in-art,,"",651,1,California -- In art
+none|california-social-life-and-customs-21st-century-pictorial-works,,"",651,1,California -- Social life and customs -- 21st century -- Pictorial works
+none|cambodia-pictorial-works,,"",651,1,Cambodia -- Pictorial works
+none|campeche-campeche-mexico-pictorial-works,,"",651,1,"Campeche (Campeche, Mexico) -- Pictorial works"
+none|canada,,"",651,1,Canada
+none|carlisle-mass-pictorial-works,,"",651,1,Carlisle (Mass.) -- Pictorial works
+none|caucasus-in-art-exhibitions,,"",651,1,Caucasus -- In art -- Exhibitions
+none|cayuga-nation-history-pictorial-works,,"",651,1,Cayuga Nation -- History -- Pictorial works
+none|charleroi-belgium-environmental-conditions,,"",651,1,Charleroi (Belgium) -- Environmental conditions
+none|charlottesville-va-fiction,,"",651,1,Charlottesville (Va.) -- Fiction
+none|chattanooga-tenn-pictorial-works,,"",651,1,Chattanooga (Tenn.) -- Pictorial works
+none|chicago-ill-views,,"",651,1,Chicago (Ill.) -- Views
+none|chile-history-1973-1988-in-art,,"",651,1,Chile -- History -- 1973-1988 -- In art
+none|chile-history-21st-century,,"",651,1,Chile -- History -- 21st century
+none|chile-history-coup-d-tat-1973-in-art,,"",651,1,"Chile -- History -- Coup d'état, 1973 -- In art"
+none|chile-history-coup-d-tat-1973-miscellanea,,"",651,1,"Chile -- History -- Coup d'état, 1973 -- Miscellanea"
+none|chile-politics-and-government-in-art,,"",651,1,Chile -- Politics and government -- In art
+none|chile-politics-and-government-miscellanea,,"",651,1,Chile -- Politics and government -- Miscellanea
+none|chile-social-conditions-21st-century,,"",651,1,Chile -- Social conditions -- 21st century
+none|china-foreign-relations-albania-pictorial-works,,"",651,1,China -- Foreign relations -- Albania -- Pictorial works
+none|china-history-tiananmen-square-incident-1989-press-coverage,,"",651,1,"China -- History -- Tiananmen Square Incident, 1989 -- Press coverage"
+none|colombia-pictorial-works,,"",651,1,Colombia -- Pictorial works
+none|colombia-politics-and-government-caricatures-and-cartoons,,"",651,1,Colombia -- Politics and government -- Caricatures and cartoons
+none|corner-brook-n-l,,"",651,1,Corner Brook (N.L.)
+none|cotswold-hills-england-description-and-travel,,"",651,1,Cotswold Hills (England) -- Description and travel
+none|crux-constellation,,"",651,1,Crux (Constellation)
+none|cuba-description-and-travel,,"",651,1,Cuba -- Description and travel
+none|cuba-imperialism,,"",651,1,Cuba -- Imperialism
+none|cuba-pictorial-works,,"",651,1,Cuba -- Pictorial works
+none|cumberland-island-ga,,"",651,1,Cumberland Island (Ga.)
+none|death-valley-calif-and-nev-pictorial-works,,"",651,1,Death Valley (Calif. and Nev.) -- Pictorial works
+none|earth-planet-orbit-pictorial-works,,"",651,1,Earth (Planet) -- Orbit -- Pictorial works
+none|egypt-history-21st-century,,"",651,1,Egypt -- History -- 21st century
+none|egypt-history-protests-2011,,"",651,1,"Egypt -- History -- Protests, 2011-"
+none|egypt-history-protests-2011-2013-pictorial-works,,"",651,1,"Egypt -- History -- Protests, 2011-2013 -- Pictorial works"
+none|egypt-politics-and-government-21st-century-pictorial-works,,"",651,1,Egypt -- Politics and government -- 21st century -- Pictorial works
+none|el-paso-tex-in-art,,"",651,1,El Paso (Tex.) -- In art
+none|england-drama,,"",651,1,England -- Drama
+none|england-poetry,,"",651,1,England -- Poetry
+none|eugene-or-statistics,,"",651,1,Eugene (Or.) -- Statistics
+none|eurasia-in-art-exhibitions,,"",651,1,Eurasia -- In art -- Exhibitions
+none|europe-central-history-pictorial-works,,"",651,1,"Europe, Central -- History -- Pictorial works"
+none|europe-eastern-history-pictorial-works,,"",651,1,"Europe, Eastern -- History -- Pictorial works"
+none|europe-pictorial-works,,"",651,1,Europe -- Pictorial works
+none|europe-southern-economic-conditions-21st-century,,"",651,1,"Europe, Southern -- Economic conditions -- 21st century"
+none|europe-southern-pictorial-works,,"",651,1,"Europe, Southern -- Pictorial works"
+none|europe-southern-social-conditions,,"",651,1,"Europe, Southern -- Social conditions"
+none|everest-mount-china-and-nepal-pictorial-works,,"",651,1,"Everest, Mount (China and Nepal) -- Pictorial works"
+none|exhibition-catalogs,,"",650,1,Exhibition catalogs
+none|florence-italy-in-art,,"",651,1,Florence (Italy) -- In art
+none|florence-italy-pictorial-works,,"",651,1,Florence (Italy) -- Pictorial works
+none|florida-fiction,,"",651,1,Florida -- Fiction
+none|forbidden-city-beijing-china-pictorial-works,,"",651,1,"Forbidden City (Beijing, China) -- Pictorial works"
+none|france-court-and-courtiers,,"",651,1,France -- Court and courtiers
+none|france-history-revolution-1789-1799-miscellanea,,"",651,1,"France -- History -- Revolution, 1789-1799 -- Miscellanea"
+none|fuji-mount-japan-pictorial-works,,"",651,1,"Fuji, Mount (Japan) -- Pictorial works"
+none|furka-pass-switzerland-in-art-exhibitions,,"",651,1,Furka Pass (Switzerland) -- In art -- Exhibitions
+none|galapagos-islands-description-and-travel,,"",651,1,Galapagos Islands -- Description and travel
+none|garze-zangzu-zizhizhou-china-description-and-travel,,"",651,1,Garze Zangzu Zizhizhou (China) -- Description and travel
+none|garze-zangzu-zizhizhou-china-religion,,"",651,1,Garze Zangzu Zizhizhou (China) -- Religion
+none|georgia-music,,"",651,1,Georgia -- Music
+none|georgia-social-life-and-customs-21st-century-pictorial-works,,"",651,1,Georgia -- Social life and customs -- 21st century -- Pictorial works
+none|germany-aachen,,"",651,1,Germany ; Aachen
+none|glasgow-scotland-fiction,,"",651,1,Glasgow (Scotland) -- Fiction
+none|glasgow-scotland-in-art,,"",651,1,Glasgow (Scotland) -- In art
+none|great-britain,,"",651,1,Great Britain
+none|guerrero-mexico-state-politics-and-government-21st-century,,"",651,1,Guerrero (Mexico : State) -- Politics and government -- 21st century
+none|haiti-in-art,,"",651,1,Haiti -- In art
+none|hamptons-n-y-fiction,,"",651,1,Hamptons (N.Y.) -- Fiction
+none|hebrides-scotland-in-art,,"",651,1,Hebrides (Scotland) -- In art
+none|himalaya-mountains-pictorial-works,,"",651,1,Himalaya Mountains -- Pictorial works
+none|hiroshima-shi-japan-history-bombardment-1945-pictorial-works,,"",651,1,"Hiroshima-shi (Japan) -- History -- Bombardment, 1945 -- Pictorial works"
+none|hiroshima-shi-japan-in-art,,"",651,1,Hiroshima-shi (Japan) -- In art
+none|hollywood-boulevard-los-angeles-calif-pictorial-works,,"",651,1,"Hollywood Boulevard (Los Angeles, Calif.) -- Pictorial works"
+none|hong-kong-china-in-art,,"",651,1,Hong Kong (China) -- In art
+none|iceland-pictorial-works,,"",651,1,Iceland -- Pictorial works
+none|india-history,,"",651,1,India -- History
+none|iran-history-revolution-1979-pictorial-works,,"",651,1,"Iran -- History -- Revolution, 1979 -- Pictorial works"
+none|ireland-in-literature,,"",651,1,Ireland -- In literature
+none|ireland-politics-and-government,,"",651,1,Ireland -- Politics and government
+none|ireland-social-life-and-customs-19th-century-fiction,,"",651,1,Ireland -- Social life and customs -- 19th century -- Fiction
+none|ireland-social-life-and-customs-fiction,,"",651,1,Ireland -- Social life and customs -- Fiction
+none|israel-social-conditions-20th-century-pictorial-works,,"",651,1,Israel -- Social conditions -- 20th century -- Pictorial works
+none|israel-social-conditions-21st-century-pictorial-works,,"",651,1,Israel -- Social conditions -- 21st century -- Pictorial works
+none|japan,,"",651,1,Japan
+none|japan-social-life-and-customs-20th-century,,"",651,1,Japan -- Social life and customs -- 20th century
+none|k-ln-kunst-ffentlichkeit-projekt-geschichte-1992,,"",651,1,Köln -- Kunst -- Öffentlichkeit -- Projekt -- Geschichte 1992
+none|ka-antalya-i-li-turkey-in-art,,"",651,1,"Kaş (Antalya İli, Turkey) -- In art"
+none|kampala-uganda-statistics,,"",651,1,Kampala (Uganda) -- Statistics
+none|karachi-pakistan-maps,,"",651,1,Karachi (Pakistan) -- Maps
+none|kem-russia-description-and-travel,,"",651,1,Kemʹ (Russia) -- Description and travel
+none|kem-russia-pictorial-works,,"",651,1,Kemʹ (Russia) -- Pictorial works
+none|kent-england-pictorial-works,,"",651,1,Kent (England) -- Pictorial works
+none|khiva-uzbekistan-history,,"",651,1,Khiva (Uzbekistan) -- History
+none|kilimanjaro-mount-tanzania,,"",651,1,"Kilimanjaro, Mount (Tanzania)"
+none|knoxville-tenn-fiction,,"",651,1,Knoxville (Tenn.) -- Fiction
+none|latin-america-colonial-influence,,"",651,1,Latin America -- Colonial influence
+none|latin-america-history-pictorial-works,,"",651,1,Latin America -- History -- Pictorial works
+none|latin-america-in-art,,"",651,1,Latin America -- In art
+none|letterpress,,"",650,1,Letterpress
+none|letterpress-printing,,"",650,1,Letterpress printing
+none|livorno-italy-commerce-history,,"",651,1,Livorno (Italy) -- Commerce -- History
+none|livorno-italy-history-religious-aspects,,"",651,1,Livorno (Italy) -- History -- Religious aspects
+none|london-england-pictorial-works,,"",651,1,London (England) -- Pictorial works
+none|london-england-social-life-and-customs-20th-century,,"",651,1,London (England) -- Social life and customs -- 20th century
+none|los-alamos-n-m-pictorial-works,,"",651,1,Los Alamos (N.M.) -- Pictorial works
+none|los-angeles-calif-maps,,"",651,1,Los Angeles (Calif.) -- Maps
+none|los-angeles-calif-parking-pictorial-works,,"",651,1,Los Angeles (Calif.) -- Parking -- Pictorial works
+none|marseille-france-buildings-structures-etc-pictorial-works,,"",651,1,"Marseille (France) -- Buildings, structures, etc -- Pictorial works"
+none|massachusetts-history-colonial-period-ca-1600-1775-poetry,,"",651,1,"Massachusetts -- History -- Colonial period, ca. 1600-1775 -- Poetry"
+none|matanzas-cuba-history,,"",651,1,Matanzas (Cuba) -- History
+none|matanzas-cuba-pictorial-works,,"",651,1,Matanzas (Cuba) -- Pictorial works
+none|matanzas-cuba-poetry,,"",651,1,Matanzas (Cuba) -- Poetry
+none|mayd-n-al-ta-r-r-cairo-egypt-in-art,,"",651,1,"Maydān al-Taḥrīr (Cairo, Egypt) -- In art"
+none|mediterranean-region-description-and-travel,,"",651,1,Mediterranean Region -- Description and travel
+none|mediterranean-region-pictorial-works,,"",651,1,Mediterranean Region -- Pictorial works
+none|mexican-american-border-region-in-art,,"",651,1,Mexican-American Border Region -- In art
+none|mexican-american-border-region-social-conditions-fiction,,"",651,1,Mexican-American Border Region -- Social conditions -- Fiction
+none|mexican-american-border-region-social-conditions-juvenile-fiction,,"",651,1,Mexican-American Border Region -- Social conditions -- Juvenile fiction
+none|mexico-emigration-and-immigration-social-aspects-fiction,,"",651,1,Mexico -- Emigration and immigration -- Social aspects -- Fiction
+none|mexico-emigration-and-immigration-social-aspects-juvenile-fiction,,"",651,1,Mexico -- Emigration and immigration -- Social aspects -- Juvenile fiction
+none|mexico-folklore-pictorial-works,,"",651,1,Mexico -- Folklore -- Pictorial works
+none|mexico-social-life-and-customs-pictorial-works,,"",651,1,Mexico -- Social life and customs -- Pictorial works
+none|michigan-in-art,,"",651,1,Michigan -- In art
+none|michigan-pictorial-works,,"",651,1,Michigan -- Pictorial works
+none|minnesota-pictorial-works,,"",651,1,Minnesota -- Pictorial works
+none|moon,,"",651,1,Moon
+none|moon-in-art,,"",651,1,Moon -- In art
+none|moon-phases-in-art,,"",651,1,Moon -- Phases -- In art
+none|naples-italy-description-and-travel,,"",651,1,Naples (Italy) -- Description and travel
+none|naples-italy-social-conditions-pictorial-works,,"",651,1,Naples (Italy) -- Social conditions -- Pictorial works
+none|nassau-bahamas-fiction,,"",651,1,Nassau (Bahamas) -- Fiction
+none|nebraska-poetry,,"",651,1,Nebraska -- Poetry
+none|netherlands-economic-conditions-17th-century,,"",651,1,Netherlands -- Economic conditions -- 17th century
+none|netherlands-history-17th-century,,"",651,1,Netherlands -- History -- 17th century
+none|new-orleans-batture-la-history,,"",651,1,New Orleans Batture (La.) -- History
+none|new-orleans-batture-la-in-art,,"",651,1,New Orleans Batture (La.) -- In art
+none|new-orleans-la-social-life-and-customs,,"",651,1,New Orleans (La.) -- Social life and customs
+none|new-york-n-y,,"",651,1,New York (N.Y.)
+none|new-york-n-y-description-and-travel,,"",651,1,New York (N.Y.) -- Description and travel
+none|new-york-n-y-in-art,,"",651,1,New York (N.Y.) -- In art
+none|new-york-n-y-pictorial-works,,"",651,1,New York (N.Y.) -- Pictorial works
+none|new-york-state,,"",651,1,New York (State)
+none|new-york-state-biography-portraits,,"",651,1,New York (State) -- Biography -- Portraits
+none|new-york-state-in-art,,"",651,1,New York (State) -- In art
+none|nile-river,,"",651,1,Nile River
+none|nord-kivu-congo-social-conditions,,"",651,1,Nord-Kivu (Congo) -- Social conditions
+none|north-carolina-pictorial-works,,"",651,1,North Carolina -- Pictorial works
+none|oakland-calif-in-art,,"",651,1,Oakland (Calif.) -- In art
+none|ohio-biography-portraits,,"",651,1,Ohio -- Biography -- Portraits
+none|ohio-in-art,,"",651,1,Ohio -- In art
+none|ohio-social-life-and-customs-21st-century-pictorial-works,,"",651,1,Ohio -- Social life and customs -- 21st century -- Pictorial works
+none|orissa-india-in-art,,"",651,1,Orissa (India) -- In art
+none|ossabaw-island-ga-photographs,,"",651,1,Ossabaw Island (Ga.) -- Photographs
+none|outer-space-exploration-united-states,,"",651,1,Outer space -- Exploration -- United States
+none|oxfordshire-england-social-life-and-customs,,"",651,1,Oxfordshire (England) -- Social life and customs
+none|pakistan-social-conditions-in-art,,"",651,1,Pakistan -- Social conditions -- In art
+none|palmetto-fla-biography,,"",651,1,Palmetto (Fla.) -- Biography
+none|palmetto-fla-history-20th-century,,"",651,1,Palmetto (Fla.) -- History -- 20th century
+none|paris-france,,"",651,1,Paris (France)
+none|paris-france-everyday-life-1940-1944,,"",651,1,Paris (France) -- Everyday life -- 1940-1944
+none|paris-france-pictorial-works,,"",651,1,Paris (France) -- Pictorial works
+none|philadelphia-pa-in-art,,"",651,1,Philadelphia (Pa.) -- In art
+none|piccadilly-circus-london-england,,"",651,1,"Piccadilly Circus (London, England)"
+none|portland-or-in-art,,"",651,1,Portland (Or.) -- In art
+none|providence-r-i-race-relations,,"",651,1,Providence (R.I.) -- Race relations
+none|puerto-rico-history-nationalist-insurrection-1950-comic-books-strips-etc,,"",651,1,"Puerto Rico -- History -- Nationalist Insurrection, 1950 -- Comic books, strips, etc"
+none|quincy-mass-pictorial-works,,"",651,1,Quincy (Mass.) -- Pictorial works
+none|rhone-glacier-switzerland-in-art-exhibitions,,"",651,1,Rhone Glacier (Switzerland) -- In art -- Exhibitions
+none|richmond-va-fiction,,"",651,1,Richmond (Va.) -- Fiction
+none|ringsjo-n-sweden-pictorial-works,,"",651,1,Ringsjön (Sweden) -- Pictorial works
+none|rochester-n-y-pictorial-works,,"",651,1,Rochester (N.Y.) -- Pictorial works
+none|s-o-paulo-brazil-pictorial-works,,"",651,1,São Paulo (Brazil) -- Pictorial works
+none|saginaw-mich-pictorial-works,,"",651,1,Saginaw (Mich.) -- Pictorial works
+none|saint-denis-france-pictorial-works,,"",651,1,Saint-Denis (France) -- Pictorial works
+none|saint-simons-island-ga-island-history-19th-century,,"",651,1,Saint Simons Island (Ga. : Island) -- History -- 19th century
+none|san-francisco-bay-area-calif-in-art,,"",651,1,San Francisco Bay Area (Calif.) -- In art
+none|san-francisco-calif-in-art,,"",651,1,San Francisco (Calif.) -- In art
+none|san-joaquin-valley-calif-pictorial-works,,"",651,1,San Joaquin Valley (Calif.) -- Pictorial works
+none|santa-clara-valley-santa-clara-county-calif-pictorial-works,,"",651,1,"Santa Clara Valley (Santa Clara County, Calif.) -- Pictorial works"
+none|scampia-naples-italy-pictorial-works,,"",651,1,"Scampia (Naples, Italy) -- Pictorial works"
+none|scarborough-england-fiction,,"",651,1,Scarborough (England) -- Fiction
+none|scotland-drama,,"",651,1,Scotland -- Drama
+none|scotland-pictorial-works,,"",651,1,Scotland -- Pictorial works
+none|screenprint,,"",650,1,Screenprint
+none|seattle-wash-exhibitions,,"",651,1,Seattle (Wash.) -- Exhibitions
+none|selinus-extinct-city,,"",651,1,Selinus (Extinct city)
+none|seoul-korea-pictorial-works,,"",651,1,Seoul (Korea) -- Pictorial works
+none|serigraphy,,"",650,1,Serigraphy
+none|sicily-italy-description-and-travel,,"",651,1,Sicily (Italy) -- Description and travel
+none|sikkim-india-in-art,,"",651,1,Sikkim (India) -- In art
+none|sinemoret-s-bulgaria-pictorial-works,,"",651,1,Sinemoret︠s︡ (Bulgaria) -- Pictorial works
+none|skagastr-nd-iceland-pictorial-works,,"",651,1,Skagaströnd (Iceland) -- Pictorial works
+none|south-africa-pictorial-works,,"",651,1,South Africa -- Pictorial works
+none|southern-states-pictorial-works,,"",651,1,Southern States -- Pictorial works
+none|southwest-old-pictorial-works,,"",651,1,"Southwest, Old -- Pictorial works"
+none|sri-lanka-history-civil-war-1983-2009-refugees-social-conditions-pictorial-works,,"",651,1,"Sri Lanka -- History -- Civil War, 1983-2009 -- Refugees -- Social conditions -- Pictorial works"
+none|strasbourg-france-in-art,,"",651,1,Strasbourg (France) -- In art
+none|sun-pictorial-works,,"",651,1,Sun -- Pictorial works
+none|sun-rising-and-setting-pictorial-works,,"",651,1,Sun -- Rising and setting -- Pictorial works
+none|syme-greece-municipality,,"",651,1,Symē (Greece : Municipality)
+none|t-bilisi-georgia-pictorial-works,,"",651,1,Tʻbilisi (Georgia) -- Pictorial works
+none|tacoma-wash-pictorial-works,,"",651,1,Tacoma (Wash.) -- Pictorial works
+none|tatvan-turkey,,"",651,1,Tatvan (Turkey)
+none|tehran-iran-in-art,,"",651,1,Tehran (Iran) -- In art
+none|thailand-biography,,"",651,1,Thailand -- Biography
+none|thames-river-england-pictorial-works,,"",651,1,Thames River (England) -- Pictorial works
+none|tian-an-men-beijing-china-pictorial-works,,"",651,1,"Tian'an Men (Beijing, China) -- Pictorial works"
+none|turkey-description-and-travel,,"",651,1,Turkey -- Description and travel
+none|turkey-tatvan,,"",651,1,Turkey - Tatvan
+none|united-states-emigration-and-immigration-comic-books-strips-etc,,"",651,1,"United States -- Emigration and immigration -- Comic books, strips, etc"
+none|united-states-emigration-and-immigration-in-art,,"",651,1,United States -- Emigration and immigration -- In art
+none|united-states-emigration-and-immigration-social-aspects-fiction,,"",651,1,United States -- Emigration and immigration -- Social aspects -- Fiction
+none|united-states-emigration-and-immigration-social-aspects-juvenile-fiction,,"",651,1,United States -- Emigration and immigration -- Social aspects -- Juvenile fiction
+none|united-states-foreign-relations-comic-books-strips-etc,,"",651,1,"United States -- Foreign relations -- Comic books, strips, etc"
+none|united-states-foreign-relations-humor,,"",651,1,United States -- Foreign relations -- Humor
+none|united-states-history-civil-war-1861-1865-in-art,,"",651,1,"United States -- History -- Civil War, 1861-1865 -- In art"
+none|united-states-history-civil-war-1861-1865-personal-narratives,,"",651,1,"United States -- History -- Civil War, 1861-1865 -- Personal narratives"
+none|united-states-history-civil-war-1861-1865-prisoners-and-prisons,,"",651,1,"United States -- History -- Civil War, 1861-1865 -- Prisoners and prisons"
+none|united-states-history-revolution-1775-1783-fiction,,"",651,1,"United States -- History -- Revolution, 1775-1783 -- Fiction"
+none|united-states-history-revolution-1775-1783-personal-narratives,,"",651,1,"United States -- History -- Revolution, 1775-1783 -- Personal narratives"
+none|united-states-pictorial-works-civilization-united-states-illustrated-works-pictorial-works,,"",651,1,United States -- Pictorial works -- Civilization -- United States -- Illustrated works -- Pictorial works
+none|united-states-politics-and-government-1981-1989,,"",651,1,United States -- Politics and government -- 1981-1989
+none|united-states-politics-and-government-1981-1989-fiction,,"",651,1,United States -- Politics and government -- 1981-1989 -- Fiction
+none|united-states-politics-and-government-2001-2009-pictorial-works,,"",651,1,United States -- Politics and government -- 2001-2009 -- Pictorial works
+none|united-states-politics-and-government-2017-2021-in-art,,"",651,1,United States -- Politics and government -- 2017-2021 -- In art
+none|united-states-politics-and-government-comic-books-strips-etc,,"",651,1,"United States -- Politics and government -- Comic books, strips, etc"
+none|united-states-race-relations-poetry,,"",651,1,United States -- Race relations -- Poetry
+none|united-states-social-life-and-customs-1945-1970-pictorial-works,,"",651,1,United States -- Social life and customs -- 1945-1970 -- Pictorial works
+none|united-states-social-life-and-customs-caricatures-and-cartoons,,"",651,1,United States -- Social life and customs -- Caricatures and cartoons
+none|united-states-territorial-expansion,,"",651,1,United States -- Territorial expansion
+none|universe-pictorial-works,,"",651,1,Universe -- Pictorial works
+none|uzbekistan-politics-and-government,,"",651,1,Uzbekistan -- Politics and government
+none|vancouver-b-c-exhibitions,,"",651,1,Vancouver (B.C.) -- Exhibitions
+none|venice-italy-pictorial-works,,"",651,1,Venice (Italy) -- Pictorial works
+none|venice-lagoon-of-italy-pictorial-works,,"",651,1,"Venice, Lagoon of (Italy) -- Pictorial works"
+none|vermont-in-art,,"",651,1,Vermont -- In art
+none|vickburg-miss-fiction,,"",651,1,Vickburg (Miss.) -- Fiction
+none|vietnam-pictorial-works-exhibitions,,"",651,1,Vietnam -- Pictorial works -- Exhibitions
+none|virginia-fiction,,"",651,1,Virginia -- Fiction
+none|wenham-mass-history-poetry,,"",651,1,Wenham (Mass.) -- History -- Poetry
+none|west-u-s-pictorial-works,,"",651,1,West (U.S.) -- Pictorial works
+none|west-virginia-pictorial-works,,"",651,1,West Virginia -- Pictorial works
+none|west-virginia-social-conditions-pictorial-works,,"",651,1,West Virginia -- Social conditions -- Pictorial works
+none|will-county-ill-pictorial-works,,"",651,1,Will County (Ill.) -- Pictorial works
+none|xinjiang-uygur-zizhiqu-china-ethnic-relations,,"",651,1,Xinjiang Uygur Zizhiqu (China) -- Ethnic relations
+none|xinjiang-uygur-zizhiqu-china-pictorial-works,,"",651,1,Xinjiang Uygur Zizhiqu (China) -- Pictorial works
+none|yazd-iran-in-art,,"",651,1,Yazd (Iran) -- In art
+none|yosemite-national-park-calif-pictorial-works,,"",651,1,Yosemite National Park (Calif.) -- Pictorial works
+none|yunnan-sheng-china-social-life-and-customs-pictorial-works,,"",651,1,Yunnan Sheng (China) -- Social life and customs -- Pictorial works
 ram|art-et-photographie,,ram,650,1,Art et photographie
 ram|edinburgh-expositions-1985-1986,,ram,650,1,Edinburgh -- Expositions -- 1985-1986
 ram|edinburgh-fruitmarket-gallery-expositions-1985-1986,,ram,650,1,"Edinburgh, Fruitmarket gallery -- Expositions -- 1985-1986"

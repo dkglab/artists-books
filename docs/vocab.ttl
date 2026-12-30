@@ -248,7 +248,7 @@ t:ConstructionDecision a rdfs:Class ;
 
 t:ConstructionOccurrence a rdfs:Class ;
     rdfs:label "Construction heading row" ;
-    rdfs:comment "A row of sources/construction/occurrences.csv, which lists the genre, material and technique headings in each book's MARC record, with the cluster that each is in." .
+    rdfs:comment "A row of sources/construction/occurrences.csv, which lists the genre, material and technique headings in each book's MARC record, with the field that each is from and the cluster that it is in." .
 
 t:SubjectDecision a rdfs:Class ;
     rdfs:label "Subject decision row" ;
@@ -256,7 +256,7 @@ t:SubjectDecision a rdfs:Class ;
 
 t:SubjectOccurrence a rdfs:Class ;
     rdfs:label "Subject heading row" ;
-    rdfs:comment "A row of sources/subjects/occurrences.csv, which lists the topical and geographic headings in each book's MARC record, with the cluster that each is in." .
+    rdfs:comment "A row of sources/subjects/occurrences.csv, which lists the topical and geographic headings in each book's MARC record, with the field that each is from and the cluster that it is in." .
 
 t:ArtstorLink a rdfs:Class ;
     rdfs:label "Artstor link row" ;

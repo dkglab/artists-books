@@ -19,57 +19,72 @@
 
 <work/F6BF5MAF>
   bf:genreForm <construction/music>
-    {| prov:wasDerivedFrom <table/construction-decisions/1189> ; prov:wasDerivedFrom <table/construction-occurrences/8726> |}
-    {| prov:wasDerivedFrom <table/construction-decisions/1297> ; prov:wasDerivedFrom <table/subject-occurrences/1169> |}
-    {| prov:wasDerivedFrom <table/construction-decisions/1298> ; prov:wasDerivedFrom <table/subject-occurrences/4817> |}
+    {| prov:wasDerivedFrom <marc/book/F6BF5MAF/22> ; prov:wasDerivedFrom <table/construction-decisions/1297> ; prov:wasDerivedFrom <table/subject-occurrences/1169> |}
+    {| prov:wasDerivedFrom <marc/book/F6BF5MAF/23> ; prov:wasDerivedFrom <table/construction-decisions/1298> ; prov:wasDerivedFrom <table/subject-occurrences/4822> |}
+    {| prov:wasDerivedFrom <marc/book/F6BF5MAF/25> ; prov:wasDerivedFrom <table/construction-decisions/1189> ; prov:wasDerivedFrom <table/construction-occurrences/8874> |}
     {| sh:sourceRule rule:genre-form |} ;
   ab:constructedUsing <construction/music>
-    {| prov:wasDerivedFrom <table/construction-decisions/1189> ; prov:wasDerivedFrom <table/construction-occurrences/8726> |}
-    {| prov:wasDerivedFrom <table/construction-decisions/1297> ; prov:wasDerivedFrom <table/subject-occurrences/1169> |}
-    {| prov:wasDerivedFrom <table/construction-decisions/1298> ; prov:wasDerivedFrom <table/subject-occurrences/4817> |}
+    {| prov:wasDerivedFrom <marc/book/F6BF5MAF/22> ; prov:wasDerivedFrom <table/construction-decisions/1297> ; prov:wasDerivedFrom <table/subject-occurrences/1169> |}
+    {| prov:wasDerivedFrom <marc/book/F6BF5MAF/23> ; prov:wasDerivedFrom <table/construction-decisions/1298> ; prov:wasDerivedFrom <table/subject-occurrences/4822> |}
+    {| prov:wasDerivedFrom <marc/book/F6BF5MAF/25> ; prov:wasDerivedFrom <table/construction-decisions/1189> ; prov:wasDerivedFrom <table/construction-occurrences/8874> |}
     {| sh:sourceRule rule:construction-method |} .
 
 <work/FSJCJQ4W>
   bf:genreForm <construction/music>
-    {| prov:wasDerivedFrom <table/construction-decisions/1300> ; prov:wasDerivedFrom <table/subject-occurrences/879> |}
-    {| prov:wasDerivedFrom <table/construction-decisions/1306> ; prov:wasDerivedFrom <table/subject-occurrences/3442> |}
+    {| prov:wasDerivedFrom <marc/book/FSJCJQ4W/25> ; prov:wasDerivedFrom <table/construction-decisions/1300> ; prov:wasDerivedFrom <table/subject-occurrences/879> |}
+    {| prov:wasDerivedFrom <marc/book/FSJCJQ4W/26> ; prov:wasDerivedFrom <table/construction-decisions/1306> ; prov:wasDerivedFrom <table/subject-occurrences/3442> |}
     {| sh:sourceRule rule:genre-form |} ;
   bf:genreForm <construction/poetry>
-    {| prov:wasDerivedFrom <table/construction-decisions/195> ; prov:wasDerivedFrom <table/construction-occurrences/4303> |}
+    {| prov:wasDerivedFrom <marc/book/FSJCJQ4W/29> ; prov:wasDerivedFrom <table/construction-decisions/195> ; prov:wasDerivedFrom <table/construction-occurrences/4449> |}
     {| sh:sourceRule rule:genre-form |} ;
   ab:constructedUsing <construction/music>
-    {| prov:wasDerivedFrom <table/construction-decisions/1300> ; prov:wasDerivedFrom <table/subject-occurrences/879> |}
-    {| prov:wasDerivedFrom <table/construction-decisions/1306> ; prov:wasDerivedFrom <table/subject-occurrences/3442> |}
+    {| prov:wasDerivedFrom <marc/book/FSJCJQ4W/25> ; prov:wasDerivedFrom <table/construction-decisions/1300> ; prov:wasDerivedFrom <table/subject-occurrences/879> |}
+    {| prov:wasDerivedFrom <marc/book/FSJCJQ4W/26> ; prov:wasDerivedFrom <table/construction-decisions/1306> ; prov:wasDerivedFrom <table/subject-occurrences/3442> |}
     {| sh:sourceRule rule:construction-method |} ;
   ab:constructedUsing <construction/poetry>
-    {| prov:wasDerivedFrom <table/construction-decisions/195> ; prov:wasDerivedFrom <table/construction-occurrences/4303> |}
+    {| prov:wasDerivedFrom <marc/book/FSJCJQ4W/29> ; prov:wasDerivedFrom <table/construction-decisions/195> ; prov:wasDerivedFrom <table/construction-occurrences/4449> |}
     {| sh:sourceRule rule:construction-method |} .
 
 <work/IVEFE799>
   ab:constructedUsing <construction/photography>
-    {| prov:wasDerivedFrom <table/construction-decisions/517> ; prov:wasDerivedFrom <table/construction-occurrences/3743> |}
-    {| prov:wasDerivedFrom <table/construction-decisions/517> ; prov:wasDerivedFrom <table/subject-occurrences/309> |}
+    {| prov:wasDerivedFrom <marc/book/IVEFE799/18> ; prov:wasDerivedFrom <table/construction-decisions/517> ; prov:wasDerivedFrom <table/construction-occurrences/3888> |}
+    {| prov:wasDerivedFrom <marc/book/IVEFE799/18> ; prov:wasDerivedFrom <table/construction-decisions/517> ; prov:wasDerivedFrom <table/subject-occurrences/309> |}
+    {| sh:sourceRule rule:construction-method |} .
+
+<work/KSLXDIK2>
+  ab:constructedUsing <construction/textile>
+    {| prov:wasDerivedFrom <marc/book/KSLXDIK2/17> ; prov:wasDerivedFrom <table/construction-decisions/392> ; prov:wasDerivedFrom <table/construction-occurrences/8122> |}
     {| sh:sourceRule rule:construction-method |} .
 
 <work/MADEUP01>
   bf:genreForm <construction/scroll>
-    {| prov:wasDerivedFrom <table/construction-decisions/90002> ; prov:wasDerivedFrom <table/construction-occurrences/90002> |}
+    {| prov:wasDerivedFrom <marc/book/MADEUP01/21> ; prov:wasDerivedFrom <table/construction-decisions/90002> ; prov:wasDerivedFrom <table/construction-occurrences/90002> |}
     {| sh:sourceRule rule:genre-form |} ;
   ab:constructedUsing <construction/scroll>
-    {| prov:wasDerivedFrom <table/construction-decisions/90002> ; prov:wasDerivedFrom <table/construction-occurrences/90002> |}
+    {| prov:wasDerivedFrom <marc/book/MADEUP01/21> ; prov:wasDerivedFrom <table/construction-decisions/90002> ; prov:wasDerivedFrom <table/construction-occurrences/90002> |}
     {| sh:sourceRule rule:construction-method |} .
 
 <work/MADEUP02>
   ab:constructedUsing <construction/scroll>
-    {| prov:wasDerivedFrom <table/construction-decisions/90003> ; prov:wasDerivedFrom <table/construction-occurrences/90003> |}
+    {| prov:wasDerivedFrom <marc/book/MADEUP02/22> ; prov:wasDerivedFrom <table/construction-decisions/90003> ; prov:wasDerivedFrom <table/construction-occurrences/90003> |}
     {| sh:sourceRule rule:construction-method |} .
 
 <work/RXLNNMIL>
   bf:genreForm <construction/music>
-    {| prov:wasDerivedFrom <table/construction-decisions/1314> ; prov:wasDerivedFrom <table/subject-occurrences/10137> |}
-    {| prov:wasDerivedFrom <table/construction-decisions/267> ; prov:wasDerivedFrom <table/construction-occurrences/8930> |}
+    {| prov:wasDerivedFrom <marc/book/RXLNNMIL/21> ; prov:wasDerivedFrom <table/construction-decisions/1314> ; prov:wasDerivedFrom <table/subject-occurrences/10147> |}
+    {| prov:wasDerivedFrom <marc/book/RXLNNMIL/22> ; prov:wasDerivedFrom <table/construction-decisions/267> ; prov:wasDerivedFrom <table/construction-occurrences/9078> |}
     {| sh:sourceRule rule:genre-form |} ;
   ab:constructedUsing <construction/music>
-    {| prov:wasDerivedFrom <table/construction-decisions/1314> ; prov:wasDerivedFrom <table/subject-occurrences/10137> |}
-    {| prov:wasDerivedFrom <table/construction-decisions/267> ; prov:wasDerivedFrom <table/construction-occurrences/8930> |}
+    {| prov:wasDerivedFrom <marc/book/RXLNNMIL/21> ; prov:wasDerivedFrom <table/construction-decisions/1314> ; prov:wasDerivedFrom <table/subject-occurrences/10147> |}
+    {| prov:wasDerivedFrom <marc/book/RXLNNMIL/22> ; prov:wasDerivedFrom <table/construction-decisions/267> ; prov:wasDerivedFrom <table/construction-occurrences/9078> |}
+    {| sh:sourceRule rule:construction-method |} .
+
+<work/TBXB95DV>
+  bf:genreForm <construction/guide-manual-reference>
+    {| prov:wasDerivedFrom <marc/book/TBXB95DV/19> ; prov:wasDerivedFrom <table/construction-decisions/164> ; prov:wasDerivedFrom <table/construction-occurrences/3977> |}
+    {| prov:wasDerivedFrom <marc/book/TBXB95DV/23> ; prov:wasDerivedFrom <table/construction-decisions/164> ; prov:wasDerivedFrom <table/construction-occurrences/3978> |}
+    {| sh:sourceRule rule:genre-form |} ;
+  ab:constructedUsing <construction/guide-manual-reference>
+    {| prov:wasDerivedFrom <marc/book/TBXB95DV/19> ; prov:wasDerivedFrom <table/construction-decisions/164> ; prov:wasDerivedFrom <table/construction-occurrences/3977> |}
+    {| prov:wasDerivedFrom <marc/book/TBXB95DV/23> ; prov:wasDerivedFrom <table/construction-decisions/164> ; prov:wasDerivedFrom <table/construction-occurrences/3978> |}
     {| sh:sourceRule rule:construction-method |} .

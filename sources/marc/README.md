@@ -421,10 +421,9 @@ record takes the removed one's place, as it would in `--combine`.
 It needs no harvest state. Don't rebuild the directory with `--combine` for this,
 because a rebuild from stale local state loses records (see *Adding a server's
 reach* above). It then re-mines everything read from the records: the
-construction and subject `occurrences.csv` (which join to the graph on the
-canonical key alone, so a stale row keeps the deleted record's headings on the
-book), the two SKOS schemes built from them, and the creators'
-`occurrences.csv`/`agents.csv` (or the creator position check fails the build).
+construction and subject `occurrences.csv`, the `candidates.csv` and SKOS schemes
+built from them, and the creators' `occurrences.csv`/`agents.csv`. The build fails
+if any of these tables doesn't match the records.
 
 A pruned book is still "ok" in the local manifest, so a resumed harvest won't
 look for a better record. Retry it as a residual run, as for the Frick
