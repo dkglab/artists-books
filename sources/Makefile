@@ -61,13 +61,17 @@ FUZZY := ../tools/fuzzy-match
 # (keyA, keyB) source keys, says 'same' (merge after all) or 'no'/'unsure'
 # (distinct). A 'no' also holds against sameAs and every other signal, so it is
 # how to split any wrong merge, not only an identifier one.
+# cross-track-decisions.csv (hand-owned, #113) joins the two lists: a work that is
+# both an artists' book and a reference work gets one key in both, and a reference
+# work filed among the artists' books leaves that list.
 # zotero/corrections.csv (hand-owned, #264) replaces wrong Zotero values (an
 # ISBN that is another book's) as each record is read, since zotero.sqlite stays
 # frozen as the historical record: sourceKey,field,was,value,note.
 artists-books.csv reference-works.csv artists-books-dedup-review.csv \
 		artists-books-split-review.csv &: \
 		$(FUZZY)/dedup.py $(FUZZY)/match.py artists-books-dedup-decisions.csv \
-		artists-books-split-decisions.csv zotero/corrections.csv | $(FUZZY)/venv/bin/python
+		artists-books-split-decisions.csv cross-track-decisions.csv \
+		zotero/corrections.csv | $(FUZZY)/venv/bin/python
 	$(FUZZY)/venv/bin/python $(FUZZY)/dedup.py \
 		--db zotero/zotero.sqlite \
 		--out-books artists-books.csv \
@@ -76,6 +80,7 @@ artists-books.csv reference-works.csv artists-books-dedup-review.csv \
 		--decisions artists-books-dedup-decisions.csv \
 		--split-review artists-books-split-review.csv \
 		--split-decisions artists-books-split-decisions.csv \
+		--cross-decisions cross-track-decisions.csv \
 		--corrections zotero/corrections.csv
 
 # Frozen citations (issue #82, Phase 0, task 3). Reads the Zotero "Cited:" notes
@@ -136,8 +141,8 @@ artists-books-oclc-review.csv: $(FUZZY)/oclc-groups.rq $(FUZZY)/oclc_review.py $
 # own. cross-track-review.csv is GENERATED; the decisions live in the
 # hand-owned overlay cross-track-decisions.csv (both / reference / no /
 # unsure, see cross_track_review.py), keyed by (abKey, rwKey). As above, the
-# MARC directories are read but not prerequisites. Nothing reads the
-# decisions back into the dedup yet.
+# MARC directories are read but not prerequisites. dedup.py applies the
+# decisions, so a pair decided both or reference is no longer on the sheet.
 cross-track-review.csv: $(FUZZY)/cross_track_review.py $(FUZZY)/marc_oclc.py artists-books.csv \
 		reference-works.csv citations-review.csv cross-track-decisions.csv
 	python3 $(FUZZY)/cross_track_review.py --books artists-books.csv \

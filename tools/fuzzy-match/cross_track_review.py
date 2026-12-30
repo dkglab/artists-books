@@ -40,8 +40,9 @@ The sheet (--out) is GENERATED and overwritten on every run. The decisions live
 in the hand-owned overlay (--decisions), keyed by (abKey, rwKey), and are joined
 into the sheet read-only, the same split as the dedup and OCLC review sheets.
 Pass --seed-decisions to create the overlay with a blank row per pair; it
-refuses to overwrite an existing file. Nothing reads the decisions back into
-the dedup yet (that is #113's merge step, after the #214 review).
+refuses to overwrite an existing file. dedup.py applies the decisions
+(merge_tracks), so a pair decided both or reference is gone from the lists, and
+from this sheet, after its next run.
 """
 import argparse
 import csv
@@ -170,7 +171,8 @@ def candidates(books, refs, marc_ab, marc_rw):
             same_full = norm_title(b["title"]) == norm_title(r["title"])
             if (same_full or len(mt.split()) >= 3) and surnames(b["creators"]) & surnames(r["creators"]):
                 pairs[(k, rk)].add("title")
-    return pairs, oclc
+    # A work that dedup.py has put in both lists has one key, and is settled.
+    return {p: signals for p, signals in pairs.items() if p[0] != p[1]}, oclc
 
 
 def main():
@@ -212,7 +214,9 @@ def main():
         if d not in DECISIONS:
             sys.exit(f"{args.decisions}: unknown decision {d!r} for {r['abKey']}/{r['rwKey']}")
         decisions[(r["abKey"], r["rwKey"])] = (d, r.get("notes", ""))
-    for p in set(decisions) - set(pairs):
+    for p in sorted(set(decisions) - set(pairs)):
+        if decisions[p][0] in ("both", "reference"):
+            continue  # applied by dedup.py, which reports one that it can't
         print(f"warning: decision for {p[0]}/{p[1]} matches no current candidate pair",
               file=sys.stderr)
 

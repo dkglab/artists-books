@@ -33,3 +33,11 @@
 <table/artists-books/900005> a t:ArtistsBook ; t:position 900005 ;
   xyz:canonicalKey "MADEUP05" ; xyz:title "Elsewhere" ; xyz:held "false" .
 <work/MADEUP05> bf:title <work/MADEUP05/title> .
+
+# The titles of a work in both lists differ. Its label is the book's, which
+# rules/titles.ttl gives, and not the one here.
+<table/artists-books/900006> a t:ArtistsBook ; t:position 900006 ;
+  xyz:canonicalKey "MADEUP06" ; xyz:title "Two hundred books" .
+<work/MADEUP06> bf:title <work/MADEUP06/title> .
+<table/reference-works/900006> a t:ReferenceWork ; t:position 900006 ;
+  xyz:canonicalKey "MADEUP06" ; xyz:title "Two hundred books: a bibliography" .

@@ -318,9 +318,6 @@
     {| sh:sourceRule rule:language-zotero |} .
 
 <work/MADEUP05>
-  bf:language "English"
-    {| prov:wasDerivedFrom <table/reference-works/900000> |}
-    {| sh:sourceRule rule:language-reference |} ;
   bf:language <http://id.loc.gov/vocabulary/languages/ger>
     {| prov:wasDerivedFrom <table/artists-books/900004> ; prov:wasDerivedFrom <table/languages/14> |}
     {| sh:sourceRule rule:language-zotero |} .

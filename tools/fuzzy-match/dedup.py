@@ -738,6 +738,77 @@ def dedup(conn, scope_collections, exclude, do_fuzzy, extra_include=None, decisi
     return rows, review, split_review, stats
 
 
+# The cross-track overlay (#113). A blank decision, 'no' and 'unsure' keep both works.
+CROSS_DECISIONS = {"", "both", "reference", "no", "unsure"}
+
+
+def load_cross_decisions(path):
+    """The hand-owned cross-track overlay (cross-track-decisions.csv), as
+    [(abKey, rwKey, 'both' | 'reference')]; see cross_track_review.py."""
+    out = []
+    if path:
+        with open(path, newline="") as fh:
+            for r in csv.DictReader(fh):
+                d = (r.get("decision") or "").strip().lower()
+                if d not in CROSS_DECISIONS:
+                    sys.exit(f"{path}: unknown decision {d!r} for {r['abKey']}/{r['rwKey']}")
+                if d in ("both", "reference"):
+                    out.append((r["abKey"], r["rwKey"], d))
+    return out
+
+
+def row_index(rows):
+    """Canonical or merged-away item key -> its row. A canonical key comes first."""
+    index = {t.partition(":")[2]: r for r in rows for t in r["sourceKeys"].split("; ")}
+    index.update({r["canonicalKey"]: r for r in rows})
+    return index
+
+
+def join_tokens(canonical, *rows):
+    """The source keys of several rows, once each: the canonical one, then lib 3, 2, 1."""
+    tokens = {t for r in rows for t in r["sourceKeys"].split("; ")}
+    return "; ".join(sorted(tokens, key=lambda t: (t[2:] != canonical, -int(t[0]), t[2:])))
+
+
+def merge_tracks(books, refs, decisions):
+    """Apply the cross-track decisions (#113) to the two finished lists; return the books.
+
+    both       the reference work takes the book's canonical key, so that no book's IRI
+               or page changes, and each row lists the source keys of the two.
+    reference  the book leaves its list, and the reference work gets its source keys.
+               If the book was paired with several reference works (two editions), none
+               gets them, because a source key belongs to one work.
+    """
+    by_book, by_ref = row_index(books), row_index(refs)
+    dual, dropped = {}, defaultdict(list)
+    for ab, rw, decision in decisions:
+        book, ref = by_book.get(ab), by_ref.get(rw)
+        if not book or not ref:
+            print(f"  cross-track decision {ab}/{rw} ({decision}) not applied: "
+                  f"{ab if not book else rw} is in no row of its list", file=sys.stderr)
+        elif decision == "both":
+            if ref["canonicalKey"] in dual or any(b is book for b, _ in dual.values()):
+                sys.exit(f"cross-track decision {ab}/{rw}: a work can be 'both' with only one other")
+            dual[ref["canonicalKey"]] = (book, ref)
+        elif book["held"]:
+            sys.exit(f"cross-track decision {ab}/{rw}: Sloane holds this book, so it can't "
+                     f"leave the list of artists' books. Use 'both'.")
+        else:
+            dropped[book["canonicalKey"]].append(ref)
+    for book, ref in dual.values():
+        if book["canonicalKey"] in dropped:
+            sys.exit(f"cross-track decisions: {book['canonicalKey']} is 'both' and 'reference'")
+    for key, works in dropped.items():
+        if len(works) == 1:
+            works[0]["sourceKeys"] = join_tokens(works[0]["canonicalKey"], works[0], by_book[key])
+    for book, ref in dual.values():
+        book["sourceKeys"] = ref["sourceKeys"] = join_tokens(book["canonicalKey"], book, ref)
+        ref["canonicalKey"], ref["canonicalLib"] = book["canonicalKey"], book["canonicalLib"]
+    print(f"\ncross-track: {len(dual)} works in both lists, {len(dropped)} left the "
+          f"artists' books for the reference works", file=sys.stderr)
+    return [b for b in books if b["canonicalKey"] not in dropped]
+
+
 def write_csv(path, cols, rows):
     with open(path, "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=cols, extrasaction="ignore")
@@ -781,6 +852,8 @@ def main():
                     help="identifier unions refused on their titles (generated)")
     ap.add_argument("--split-decisions", help="hand-owned shared-identifier overlay "
                     "(artists-books-split-decisions.csv); optional")
+    ap.add_argument("--cross-decisions", help="hand-owned overlay of works in both lists "
+                    "(cross-track-decisions.csv); optional")
     ap.add_argument("--corrections", help="hand-owned Zotero corrections overlay "
                     "(zotero/corrections.csv); optional")
     args = ap.parse_args()
@@ -797,6 +870,8 @@ def main():
         corrections=corrections)
     refs, _, ref_split_review, ref_stats = dedup(conn, {3: [REF_COLLECTION[0]]}, exclude=None,
                                       do_fuzzy=False, splits=splits, corrections=corrections)
+
+    books = merge_tracks(books, refs, load_cross_decisions(args.cross_decisions))
 
     write_csv(args.out_books, OUT_COLS, books)
     write_csv(args.out_refs, OUT_COLS, refs)

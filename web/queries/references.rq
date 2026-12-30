@@ -39,7 +39,7 @@ SELECT
   (SAMPLE(?distributorTokensAgg) AS ?distributorTokens)
   ?imprint
   ?date
-  ?language
+  (GROUP_CONCAT(DISTINCT STR(?languageDisplay); separator=", ") AS ?language)
   # One OCLC number per reference work (a single 001), so SAMPLE, not concat.
   (SAMPLE(?oclcNumbers) AS ?oclcNumber)
   (SAMPLE(?worldcatLinks) AS ?worldcatLink)
@@ -253,7 +253,18 @@ WHERE {
   BIND(IF(BOUND(?imprints), ?imprintTokenLines, ?unbound) AS ?imprintTokens)
   BIND(IF(?imprintLinesTidy != "", REPLACE(?imprintLinesTidy, "\n", "; "), ?unbound) AS ?imprint)
 
-  OPTIONAL { ?reference bf:language ?language . }
+  # Text from Zotero, or LC's IRIs for a work that is also an artists' book (#113), which
+  # has the book's languages. The display is the same as in artists-books.rq.
+  OPTIONAL {
+    ?reference bf:language ?languageValue .
+    OPTIONAL {
+      ?languageValue rdfs:label ?languageLabel .
+    }
+    BIND(
+      COALESCE(?languageLabel, REPLACE(STR(?languageValue), "^.*/", ""))
+      AS ?languageDisplay
+    )
+  }
 
   OPTIONAL {
     ?reference bf:identifiedBy ?id .
@@ -404,7 +415,7 @@ WHERE {
     GROUP BY ?reference
   }
 }
-GROUP BY ?reference ?title ?itemKey ?sortKey ?publisher ?publisherToken ?place ?imprints ?imprintTokens ?imprint ?date ?language
+GROUP BY ?reference ?title ?itemKey ?sortKey ?publisher ?publisherToken ?place ?imprints ?imprintTokens ?imprint ?date
 # Plain code-point order on the folded key; the item key breaks ties between
 # identically titled works, keeping the build deterministic.
 ORDER BY ?sortKey ?itemKey

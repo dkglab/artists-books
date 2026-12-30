@@ -371,6 +371,32 @@
     {| prov:wasDerivedFrom <table/reference-works/900003> |}
     {| sh:sourceRule rule:isbn-zotero |} .
 
+<work/MADEUP14/identifier>
+  bf:source wd:Q33057
+    {| sh:sourceRule rule:isbn-zotero |} ;
+  a bf:Identifier
+    {| sh:sourceRule rule:isbn-zotero |} ;
+  rdf:value "0-00-000014-1"
+    {| sh:sourceRule rule:isbn-zotero |} .
+
+<work/MADEUP14>
+  bf:identifiedBy <work/MADEUP14/identifier>
+    {| prov:wasDerivedFrom <table/artists-books/900005> |}
+    {| sh:sourceRule rule:isbn-zotero |} .
+
+<work/MADEUP15/identifier>
+  bf:source wd:Q33057
+    {| sh:sourceRule rule:isbn-zotero |} ;
+  a bf:Identifier
+    {| sh:sourceRule rule:isbn-zotero |} ;
+  rdf:value "0-00-000015-1"
+    {| sh:sourceRule rule:isbn-zotero |} .
+
+<work/MADEUP15>
+  bf:identifiedBy <work/MADEUP15/identifier>
+    {| prov:wasDerivedFrom <table/reference-works/900005> |}
+    {| sh:sourceRule rule:isbn-zotero |} .
+
 <work/UPDTSD36/oclc>
   bf:source wd:Q846596
     {| sh:sourceRule rule:oclc-number-035 |} ;

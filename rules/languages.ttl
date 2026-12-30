@@ -183,7 +183,7 @@ rule:language-zotero a sh:SPARQLRule ;
 
 rule:language-reference a sh:SPARQLRule ;
   rdfs:label "Language of a reference work from Zotero" ;
-  dct:description """Gives a reference work the language in its row of reference-works.csv, as text. Its MARC record is not used.""" ;
+  dct:description """Gives a reference work the language in its row of reference-works.csv, as text. Its MARC record is not used. A work that is also an artists' book has the languages that the other rules give the book.""" ;
   dct:source table:reference-works, graph:works ;
   sh:layer 4 ;
   sh:runOnce true ;
@@ -194,6 +194,7 @@ rule:language-reference a sh:SPARQLRule ;
       ?row a t:ReferenceWork ; xyz:canonicalKey ?key ; xyz:language ?language .
       BIND(IRI(CONCAT(STR(ab:), "work/", ?key)) AS ?work)
       FILTER EXISTS { ?work a ab:ReferenceWork }
+      FILTER NOT EXISTS { ?work a ab:ArtistsBook }
       BIND(IRI(CONCAT(STR(ab:), "annotation/", SHA256(CONCAT("language ", STR(?row))))) AS ?note)
     }
   """ .
