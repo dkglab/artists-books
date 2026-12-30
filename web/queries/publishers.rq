@@ -6,8 +6,8 @@ PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX xsd:     <http://www.w3.org/2001/XMLSchema#>
 
 # One row per publisher or distributor (#197, #199): every agent that is the
-# bf:agent of the publication or the distribution of at least one artists' book, or of a reference work that has a
-# page of its own (one that cites an in-collection book; see references.rq).
+# bf:agent of the publication or the distribution of at least one artists' book
+# or reference work, all of which have pages of their own (see references.rq).
 # Feeds both the publishers index and the per-publisher detail page, so every
 # /publisher/ link on the book and reference pages resolves.
 #
@@ -28,8 +28,7 @@ SELECT
   # The agent's Wikidata entity: its own URI, or its owl:sameAs.
   ?wikidata
   # Set when the agent has a /creator/ page as well: the condition
-  # creators.rq gives one on (a credit on a book, or on a reference work
-  # with a page).
+  # creators.rq gives one on (a credit on a book or a reference work).
   ?creatorKey
   # Each book as a TAB-separated token, tokens newline-separated, in the shape
   # the shared book-cards partial (layouts/book-cards.html) expects:
@@ -74,7 +73,7 @@ WHERE {
         ?work bf:contribution/bf:agent ?publisher .
         ?publisher ab:agentKey ?k .
         FILTER(EXISTS { ?work a ab:ArtistsBook }
-               || EXISTS { ?citation ab:citedBy ?work ; ab:cites/ab:itemKey ?citedKey })
+               || EXISTS { ?work a ab:ReferenceWork })
       } GROUP BY ?publisher }
   }
 
@@ -201,11 +200,6 @@ WHERE {
                     ?its a ?kind ; bf:agent ?publisher .
                   }
                 }
-                # Only reference works with a page (see references.rq).
-                FILTER EXISTS {
-                  ?citation ab:citedBy ?ref ;
-                            ab:cites/ab:itemKey ?citedBookKey .
-                }
                 ?ref ab:itemKey ?refKey ;
                      rdfs:label ?refTitle ;
                      ab:sortKey ?refSortKey .
@@ -233,7 +227,7 @@ WHERE {
         SELECT ?publisher (COUNT(DISTINCT ?work) AS ?nWorks) WHERE {
           ?work bf:provisionActivity/bf:agent ?publisher .
           FILTER(EXISTS { ?work a ab:ArtistsBook }
-                 || EXISTS { ?citation ab:citedBy ?work ; ab:cites/ab:itemKey ?citedKey })
+                 || EXISTS { ?work a ab:ReferenceWork })
         }
         GROUP BY ?publisher
       }

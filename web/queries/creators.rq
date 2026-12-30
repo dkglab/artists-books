@@ -5,9 +5,9 @@ PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX xsd:     <http://www.w3.org/2001/XMLSchema#>
 
 # One row per agent credited (bf:contribution/bf:agent, any role, primary or
-# not) on at least one artists' book or on a reference work that has a page of
-# its own (one that cites an in-collection book; see references.rq). Feeds both
-# the creators index ("Creators" page) and the per-creator detail page (#145).
+# not) on at least one artists' book or reference work, all of which have pages
+# of their own (see references.rq). Feeds both the creators index ("Creators"
+# page) and the per-creator detail page (#145).
 # That is exactly the set of agents the book and reference pages link to, so
 # every /creator/ link on the site resolves.
 #
@@ -197,12 +197,6 @@ WHERE {
               # or ", author"): COALESCE keeps it from voiding the whole
               # GROUP_CONCAT, which an unbound row would. Tidy its separator away.
               BIND(REPLACE(REPLACE(?rolesRaw, "(, ){2,}", ", "), "^, |, $", "") AS ?roles)
-              # Only reference works with a page: the condition references.rq
-              # requires (a citation of a book carrying an ab:itemKey).
-              FILTER EXISTS {
-                ?citation ab:citedBy ?ref ;
-                          ab:cites/ab:itemKey ?citedBookKey .
-              }
               ?ref ab:itemKey ?refKey ;
                    rdfs:label ?refTitle ;
                    ab:sortKey ?refSortKey .
