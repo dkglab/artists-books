@@ -147,6 +147,7 @@ tools/staged-build/check_rule_sets.py | tools/jena/bin/riot
 # check_works.py (~2 s) fails the build instead.
 graph/.works-checked: graph/source/marc.nt sources/creators/agents.csv \
 sources/titles/display-titles.csv sources/construction/occurrences.csv \
+sources/construction/additions.csv \
 sources/subjects/occurrences.csv sources/artstor-ssid.csv \
 sources/artists-books.csv sources/reference-works.csv \
 tools/staged-build/check_works.py tools/staged-build/check_copy.py
@@ -164,8 +165,10 @@ tools/staged-build/check_titles.py tools/staged-build/check_copy.py
 	@touch $@
 
 # A conceptId is typed by hand. From one that can't be in an IRI, the rules would give no
-# book the concept, with no error. check_concepts.py fails the build instead.
+# book the concept, with no error. Nor would an added term whose cluster has no decision.
+# check_concepts.py fails the build instead.
 graph/.concepts-checked: sources/construction/decisions.csv sources/subjects/decisions.csv \
+sources/construction/additions.csv \
 tools/staged-build/check_concepts.py
 	@mkdir -p graph
 	python3 tools/staged-build/check_concepts.py

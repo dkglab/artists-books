@@ -54,3 +54,18 @@
   xyz:canonicalKey "MADEUP04" ; xyz:cluster "local|scrolls" ; xyz:rawLabel "Scrolls" ;
   xyz:tag "655" ; xyz:position "24" .
 <marc/book/MADEUP04/24> m:tag "500" .
+
+# Terms added by hand for a book with no record: a genre, a term with no concept yet, and one
+# whose concept id can't be in an IRI. Only the first gives anything.
+<table/construction-additions/90001> a t:ConstructionAddition ;
+  xyz:canonicalKey "MADEUP05" ; xyz:cluster "added|scroll" ; xyz:rawLabel "scroll" .
+<table/construction-decisions/90006> a t:ConstructionDecision ;
+  xyz:cluster "added|scroll" ; xyz:include "y" ; xyz:conceptId "scroll" ; xyz:category "genre-form" .
+<table/construction-additions/90002> a t:ConstructionAddition ;
+  xyz:canonicalKey "MADEUP05" ; xyz:cluster "added|zine" ; xyz:rawLabel "zine" .
+<table/construction-decisions/90007> a t:ConstructionDecision ;
+  xyz:cluster "added|zine" ; xyz:include "n" ; xyz:conceptId "zines" ; xyz:category "genre-form" .
+<table/construction-additions/90003> a t:ConstructionAddition ;
+  xyz:canonicalKey "MADEUP05" ; xyz:cluster "added|fold" ; xyz:rawLabel "fold" .
+<table/construction-decisions/90008> a t:ConstructionDecision ;
+  xyz:cluster "added|fold" ; xyz:include "y" ; xyz:conceptId "accordion fold" ; xyz:category "genre-form" .

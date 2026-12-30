@@ -246,6 +246,10 @@ t:ConstructionDecision a rdfs:Class ;
     rdfs:label "Construction decision row" ;
     rdfs:comment "A row of sources/construction/decisions.csv, which says by hand whether a cluster of headings names a construction method or genre, and which concept of the ab:construction-methods scheme it stands for." .
 
+t:ConstructionAddition a rdfs:Class ;
+    rdfs:label "Added construction term row" ;
+    rdfs:comment "A row of sources/construction/additions.csv, which lists by hand the construction terms of books that have no MARC record to take them from, with the source of each and the cluster that it is in." .
+
 t:ConstructionOccurrence a rdfs:Class ;
     rdfs:label "Construction heading row" ;
     rdfs:comment "A row of sources/construction/occurrences.csv, which lists the genre, material and technique headings in each book's MARC record, with the field that each is from and the cluster that it is in." .

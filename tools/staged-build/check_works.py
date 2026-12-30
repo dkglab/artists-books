@@ -21,6 +21,7 @@ LISTS = {"book": "sources/artists-books.csv", "reference": "sources/reference-wo
 AGENTS = "sources/creators/agents.csv"
 # The tables with a row, or several, for a book.
 BOOK_TABLES = ("sources/titles/display-titles.csv", "sources/construction/occurrences.csv",
+               "sources/construction/additions.csv",
                "sources/subjects/occurrences.csv", "sources/artstor-ssid.csv")
 RECORD = re.compile(rf"<{re.escape(AB)}marc/(\w+)/([^/>]+)> <{re.escape(AB)}marc#key> ")
 
@@ -66,7 +67,7 @@ def main():
             note = f" (now part of {into}, which has {'a' if (track, into) in records else 'no'} record)"
         print(f"  {track} {key}{note}: {', '.join(has)}", file=sys.stderr)
     print("Delete each record, or move it to the work that it is now part of, if that has none.\n"
-          "Do the same with each row of display-titles.csv and artstor-ssid.csv.\n"
+          "Do the same with each row of display-titles.csv, additions.csv and artstor-ssid.csv.\n"
           "Then rebuild agents.csv and both occurrences.csv, which are made from the records:\n"
           "make -C sources marc-prune. See \"A merge\" in sources/README.md.", file=sys.stderr)
     sys.exit(1)

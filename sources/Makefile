@@ -325,7 +325,7 @@ headings-rebuild:
 construction/candidates.csv: construction/mine-candidates.rq construction/occurrences.csv | $(SA)
 	$(call run_query,CSV)
 
-construction-methods.ttl: construction/build-scheme.rq construction/decisions.csv construction/occurrences.csv subjects/occurrences.csv | $(SA)
+construction-methods.ttl: construction/build-scheme.rq construction/decisions.csv construction/additions.csv construction/occurrences.csv subjects/occurrences.csv | $(SA)
 	$(call run_query,TTL)
 
 # subject-terms.ttl -- the subject-headings SKOS scheme (650/651), built exactly

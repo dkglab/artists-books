@@ -69,6 +69,14 @@
     {| prov:wasDerivedFrom <marc/book/MADEUP02/22> ; prov:wasDerivedFrom <table/construction-decisions/90003> ; prov:wasDerivedFrom <table/construction-occurrences/90003> |}
     {| sh:sourceRule rule:construction-method |} .
 
+<work/MADEUP05>
+  bf:genreForm <construction/scroll>
+    {| prov:wasDerivedFrom <table/construction-additions/90001> ; prov:wasDerivedFrom <table/construction-decisions/90006> |}
+    {| sh:sourceRule rule:genre-form |} ;
+  ab:constructedUsing <construction/scroll>
+    {| prov:wasDerivedFrom <table/construction-additions/90001> ; prov:wasDerivedFrom <table/construction-decisions/90006> |}
+    {| sh:sourceRule rule:construction-method-added |} .
+
 <work/RXLNNMIL>
   bf:genreForm <construction/music>
     {| prov:wasDerivedFrom <marc/book/RXLNNMIL/21> ; prov:wasDerivedFrom <table/construction-decisions/1314> ; prov:wasDerivedFrom <table/subject-occurrences/10147> |}
