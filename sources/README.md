@@ -60,7 +60,7 @@ included, in the `sourceKeys` column of `artists-books.csv` or
 
 **Held flag, not a separate graph.** UNC's physical holdings stay special only
 because we have *images* of them. Membership in lib 1's `Artists' Books
-Collection` (1,341 records, 1,295 works) is recorded as a **property on the
+Collection` (1,341 records, 1,296 works) is recorded as a **property on the
 canonical node** (`ab:heldBySloane`), *not* as a distinct held-books graph.
 
 ### URI consequences
@@ -71,7 +71,7 @@ reference works alike, since a work can be both (#113; see CLAUDE.md, "What is i
 - **Reference works** all have lib-3 keys, because the `Reference resources`
   collection (157 records, 155 works) is in **lib 3**.
 - **Artists' books** have a lib-3 key (7,590 rows of `artists-books.csv`), or else
-  a lib-2 (6) or lib-1 key (331). Before #82 the site was built from lib 1, so the IRIs of most
+  a lib-2 (6) or lib-1 key (330). Before #82 the site was built from lib 1, so the IRIs of most
   held books changed then, once.
 
 A new canonical key would leave the citations in the frozen `citations.ttl`

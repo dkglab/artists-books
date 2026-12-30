@@ -1,16 +1,16 @@
 cluster,authorityURI,schemes,tags,recs,labels
-http://id.loc.gov/authorities/genreForms/gf2017027220.,http://id.loc.gov/authorities/genreForms/gf2017027220.,lcgft,655,1003,Artists' books.
-http://id.worldcat.org/fast/1750153.,http://id.worldcat.org/fast/1750153.,fast,655,992,Artists' books.
+http://id.loc.gov/authorities/genreForms/gf2017027220.,http://id.loc.gov/authorities/genreForms/gf2017027220.,lcgft,655,1004,Artists' books.
+http://id.worldcat.org/fast/1750153.,http://id.worldcat.org/fast/1750153.,fast,655,993,Artists' books.
 aat|artists-books,,aat,655 650,651,Artists' books | Artists' books. | Artists'books.
 aat|artists-books-books,,aat,650 655,643,Artists' books (books) | artists' books (books)
-rbgenr|artists-books,,rbgenr,655 650,405,Artists books | Artists' books | Artists' books.
+rbgenr|artists-books,,rbgenr,655 650,404,Artists books | Artists' books | Artists' books.
 http://id.worldcat.org/fast/1423861.,http://id.worldcat.org/fast/1423861.,fast,655,353,Specimens.
 rbmscv|artists-books,,rbmscv,655,320,Artists' books | Artists' books.
 (DE-576)210335815,(DE-576)210335815,gnd-content,655,270,Künstlerbuch
 (DE-588)4229053-3,(DE-588)4229053-3,gnd-content,655,270,Künstlerbuch
 (DE-627)10495146X,(DE-627)10495146X,gnd-content,655,270,Künstlerbuch
 http://id.worldcat.org/fast/1423873.,http://id.worldcat.org/fast/1423873.,fast,655,168,Illustrated works.
-http://id.loc.gov/authorities/genreForms/gf2014026481.,http://id.loc.gov/authorities/genreForms/gf2014026481.,lcgft,655,146,Poetry.
+http://id.loc.gov/authorities/genreForms/gf2014026481.,http://id.loc.gov/authorities/genreForms/gf2014026481.,lcgft,655,147,Poetry.
 lcgft|photography-artistic,,lcgft,655,128,"Photography, Artistic."
 (DE-576)209741139,(DE-576)209741139,gnd-content,655,116,Bildband
 (DE-588)4145395-5,(DE-588)4145395-5,gnd-content,655,116,Bildband
@@ -21,11 +21,11 @@ lcgft|artists-books,,lcgft,655,101,Artists' books | Artists' books.
 (DE-627)10566491X,(DE-627)10566491X,gnd-content,655,95,Ausstellungskatalog
 http://id.worldcat.org/fast/1424028.,http://id.worldcat.org/fast/1424028.,fast,655,84,Exhibition catalogs.
 aat|photobooks,,aat,655,72,Photobooks | photobooks | photobooks.
-http://id.worldcat.org/fast/1423828.,http://id.worldcat.org/fast/1423828.,fast,655,71,Poetry.
+http://id.worldcat.org/fast/1423828.,http://id.worldcat.org/fast/1423828.,fast,655,72,Poetry.
 http://id.loc.gov/authorities/genreForms/gf2014026339.,http://id.loc.gov/authorities/genreForms/gf2014026339.,lcgft,655,66,Fiction.
 http://id.worldcat.org/fast/1411628.,http://id.worldcat.org/fast/1411628.,fast,655,58,History.
 http://id.loc.gov/vocabulary/rbmscv/cv00024.,http://id.loc.gov/vocabulary/rbmscv/cv00024.,rbmscv,655,55,Accordion fold format.
-none|artists-books,,"",655,54,Artists' books | Artists' books.
+none|artists-books,,"",655,53,Artists' books | Artists' books.
 abo.org|photographic-sequence,,abo.org,650 655,50,Photographic sequence.
 https://id.loc.gov/authorities/genreForms/gf2014026111,https://id.loc.gov/authorities/genreForms/gf2014026111,lcgft,655,48,Illustrated works.
 abo.org|appropriated-text,,abo.org,650 655,45,Appropriated text.
@@ -128,7 +128,6 @@ aat|authors-presentation-copies,,aat,655,6,Authors' presentation copies. | autho
 aat|boxes-containers,,aat,655,6,Boxes (containers) | Boxes (containers).
 aat|perfect-binding-process,,aat,655,6,Perfect binding (process). | Perfect binding (process.
 fast|pictorial-works,,fast,655,6,Pictorial works | Pictorial works.
-fast|poetry,,fast,655,6,Poetry | Poetry.
 http://id.loc.gov/authorities/genreForms/gf2014026110.,http://id.loc.gov/authorities/genreForms/gf2014026110.,lcgft,655,6,Humor.
 http://id.loc.gov/authorities/genreForms/gf2017027251.,http://id.loc.gov/authorities/genreForms/gf2017027251.,lcgft,655,6,Pictures.
 http://id.worldcat.org/fast/1423691.,http://id.worldcat.org/fast/1423691.,fast,655,6,Caricatures and cartoons.
@@ -148,6 +147,7 @@ aat|linocuts,,aat,655,5,Linocuts | Linocuts.
 aat|pop-up-books,,aat,655,5,Pop-up books | Pop-up books.
 aat|slipcases,,aat,655,5,Slipcases.
 fast|history,,fast,655,5,History
+fast|poetry,,fast,655,5,Poetry | Poetry.
 http://id.loc.gov/authorities/genreForms/gf2014026098.,http://id.loc.gov/authorities/genreForms/gf2014026098.,lcgft,655,5,Exhibition catalogs.
 http://id.loc.gov/authorities/genreForms/gf2014026151.,http://id.loc.gov/authorities/genreForms/gf2014026151.,lcgft,655,5,Postcards.
 http://id.loc.gov/authorities/genreForms/gf2015026020.,http://id.loc.gov/authorities/genreForms/gf2015026020.,lcgft,655,5,Novels.
@@ -585,7 +585,6 @@ aat|color-prints,,aat,655,1,Color prints
 aat|comics-documents,,aat,655,1,Comics (documents)
 aat|computer-graphics,,aat,655,1,Computer graphics.
 aat|concrete-poems,,aat,655,1,Concrete poems
-aat|corrugated-board,,aat,655,1,Corrugated board.
 aat|cutouts,,aat,655,1,Cutouts.
 aat|debossing,,aat,655,1,Debossing.
 aat|digital-art-visual-works,,aat,655,1,Digital art (visual works)
