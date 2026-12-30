@@ -11,7 +11,12 @@
 <p>
 {{- with .references }}{{ $.referenceCount }} reference work{{ if ne (printf "%s" $.referenceCount) "1" }}s{{ end }}{{ end }}
 {{- if and .references .books }} &middot; {{ end }}
-{{- with .books }}{{ $.bookCount }} artists' book{{ if ne (printf "%s" $.bookCount) "1" }}s{{ end }}{{ end -}}
+{{- with .books }}{{ $.bookCount }} artists' book{{ if ne (printf "%s" $.bookCount) "1" }}s{{ end }}{{ end }}
+{{- if and (or .references .books) (or .distributedReferences .distributedBooks) }} &middot; {{ end }}
+{{- if or .distributedReferences .distributedBooks }}distributed {{ end }}
+{{- with .distributedReferences }}{{ $.distributedReferenceCount }} reference work{{ if ne (printf "%s" $.distributedReferenceCount) "1" }}s{{ end }}{{ end }}
+{{- if and .distributedReferences .distributedBooks }} and {{ end }}
+{{- with .distributedBooks }}{{ $.distributedBookCount }} artists' book{{ if ne (printf "%s" $.distributedBookCount) "1" }}s{{ end }}{{ end -}}
 </p>
 {{- if or .wikidata .creatorKey }}
 <p>
@@ -25,16 +30,7 @@
 {{ with .references }}
 <div class="section">
 <h2>Reference Works</h2>
-<ul class="chevron-list">
-{{- range (split . "\n") }}
-{{- /* itemKey <TAB> title <TAB> date — see web/queries/publishers.rq */}}
-{{- $f := split . "\t" }}
-<li>
-  <a href="/reference/{{ index $f 0 }}">{{ index $f 1 }}</a>
-  {{- with index $f 2 }} ({{ . }}){{ end }}
-</li>
-{{- end }}
-</ul>
+{{ template "publisher-references" . }}
 </div>
 {{ end }}
 
@@ -44,4 +40,32 @@
 {{ template "book-cards" . }}
 </div>
 {{ end }}
+
+{{- /* What it distributed for other publishers (#199). */}}
+{{ with .distributedReferences }}
+<div class="section">
+<h2>Reference Works Distributed</h2>
+{{ template "publisher-references" . }}
+</div>
+{{ end }}
+
+{{ with .distributedBooks }}
+<div class="section">
+<h2>Artists' Books Distributed</h2>
+{{ template "book-cards" . }}
+</div>
+{{ end }}
+{{ end }}
+
+{{- /* itemKey <TAB> title <TAB> date, a line for each: see web/queries/publishers.rq */}}
+{{ define "publisher-references" }}
+<ul class="chevron-list">
+{{- range (split . "\n") }}
+{{- $f := split . "\t" }}
+<li>
+  <a href="/reference/{{ index $f 0 }}">{{ index $f 1 }}</a>
+  {{- with index $f 2 }} ({{ . }}){{ end }}
+</li>
+{{- end }}
+</ul>
 {{ end }}

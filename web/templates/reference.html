@@ -44,6 +44,15 @@
   <dd>{{ . }}</dd>
   {{ end }}
 
+  {{- /* Who distributed it (#199), a "place: name" line for each. */}}
+  {{- with .distributorTokens }}
+  {{- $distributors := split . "\n" }}
+  <dt>Distributor{{ if gt (len $distributors) 1 }}s{{ end }}</dt>
+  {{- range $distributors }}
+  <dd>{{ template "publisher-links" . }}</dd>
+  {{- end }}
+  {{- end }}
+
   {{ with .language }}
   <dt>Language</dt>
   <dd>{{ . }}</dd>

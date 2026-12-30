@@ -23,6 +23,8 @@ SELECT
   ?place
   ?imprints
   ?imprintTokens
+  # The distributors (#199), one publisher-links token a line; see below.
+  (SAMPLE(?distributorTokensAgg) AS ?distributorTokens)
   ?imprint
   ?date
   # The normalized year (bf:date, #22): never displayed, only carried on the
@@ -243,6 +245,38 @@ WHERE {
             }
             ORDER BY ?book ?n
           }
+      }
+      GROUP BY ?book
+    }
+  }
+  # The distributors (#199): one "place: name" token for each bf:Distribution, in
+  # the shape of the publications' tokens above, and in the order of their numbers.
+  OPTIONAL {
+    {
+      SELECT ?book (GROUP_CONCAT(?distributorToken; separator="\n") AS ?distributorTokensAgg)
+      WHERE {
+        {
+          SELECT ?book ?distributorToken WHERE {
+            ?book bf:provisionActivity ?dist .
+            ?dist a bf:Distribution ; bflc:simpleAgent ?distName .
+            OPTIONAL { ?dist bflc:simplePlace ?distPlace . }
+            OPTIONAL {
+              {
+                SELECT ?dist (GROUP_CONCAT(?dk; separator=" ") AS ?distKeys)
+                       (GROUP_CONCAT(?dl; separator="\u001F") AS ?distLabels)
+                WHERE { ?dist a bf:Distribution ; bf:agent ?da . ?da ab:agentKey ?dk ; rdfs:label ?dl . }
+                GROUP BY ?dist
+              }
+            }
+            BIND(COALESCE(xsd:integer(STRAFTER(STR(?dist), "/distribution/")), 1) AS ?distN)
+            BIND(CONCAT(COALESCE(CONCAT(STR(?distPlace), ": "), ""), "\t",
+                        STR(?distName), "\t",
+                        COALESCE(?distKeys, ""), "\t",
+                        COALESCE(?distLabels, ""), "\t",
+                        IF(EXISTS { ?dist ab:agentPerName true }, "y", "")) AS ?distributorToken)
+          }
+          ORDER BY ?book ?distN
+        }
       }
       GROUP BY ?book
     }

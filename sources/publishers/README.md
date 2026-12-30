@@ -55,8 +55,8 @@ Regenerate with `make -C sources <target>` (GNU Make ≥ 4.3).
 
 A distributor (`bf:Distribution`, #199) is resolved exactly as a publisher is, so a press that
 publishes some books and distributes others is one agent. Its credits have a `group` that
-starts with `d`, in the `field:` keys too (`field:book:ALZLVYLR:d1:1`). The publisher pages
-list only what an agent published.
+starts with `d`, in the `field:` keys too (`field:book:ALZLVYLR:d1:1`). Its publisher
+page lists what it published and what it distributed apart.
 
 ### Mining from the graph
 
