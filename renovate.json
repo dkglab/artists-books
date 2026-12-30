@@ -5,7 +5,8 @@
     "schedule:weekly"
   ],
   "enabledManagers": [
-    "custom.regex"
+    "custom.regex",
+    "github-actions"
   ],
   "automerge": false,
   "labels": [
