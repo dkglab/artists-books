@@ -222,7 +222,9 @@ Keys are typed: `lc:`, `viaf:`, `isni:`, `gnd:`, `name:<name key>`,
 `heading:<heading key>` — copy them from `review.csv` — and
 `field:<source>:<canonicalKey>:<tag>:<name key>`, which names one MARC field of
 one work (`field:book:6IVGTYV7:700:kirbymichael`). A decision whose key no
-longer exists is reported as `stale-decision`.
+longer exists is reported as `stale-decision`. An `lc:` key
+can be a deprecated id that a field still cites: it names the same agent as its
+successor (`replacedBy` in `lc-viaf.csv`).
 
 A key held by several agents is refused and reported as
 `ambiguous-decision-key`. This matters most for a `name:` key, because a name

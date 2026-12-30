@@ -483,15 +483,19 @@ def main():
         year = YEAR.search(dates)
         o["headingKey"] = (f"{o['nameKey']}:{year.group(0)}" if year else "") if o["personal"] \
             else fold(o["heading"])
+        cited = [v for v in o["lcId"].split(";") if v]
         o["lcId"] = ";".join(sorted({lc_rec[v]["lcId"] if v in lc_rec else v
-                                     for v in o["lcId"].split(";") if v}))
+                                     for v in cited}))
         o["ids"] = [f"{f}:{v}" for f in ID_FIELDS for v in o[f].split(";") if v]
         for v in o["lcId"].split(";"):
             rec = lc_rec.get(v, {})
             o["ids"] += [f"{f}:{rec[f]}" for f in ("viaf", "isni") if rec.get(f)]
         o["ids"] = sorted(set(o["ids"]))
-        # Every key the field carried before `reject`, for decisions.
+        # Every key the field carried before `reject`, for decisions. A
+        # deprecated id that the field cites stays a key beside its successor's,
+        # so a decision written before LC replaced it still works.
         o["keys"] = [k.replace("lcId:", "lc:") for k in o["ids"]]
+        o["keys"] += [k for k in (f"lc:{v}" for v in cited) if k not in o["keys"]]
         o["keys"] += [f"heading:{o['headingKey']}"] if o["headingKey"] else []
         o["field"] = f"field:{o['source']}:{o['canonicalKey']}:{o['tag']}:{o['nameKey']}"
         o["clean"] = clean
@@ -734,7 +738,7 @@ def main():
             review.append({"issue": "bad-decision-key", "key": d["a"],
                            "detail": "prefer takes an lc: key"})
         elif decision_root(d["a"], d) is not None:
-            prefer_lc.add(d["a"][3:])
+            prefer_lc.add(lc_rec.get(d["a"][3:], {}).get("lcId", d["a"][3:]))
 
     # A `prefer` of an id that a `reject` row names is a contradiction.
     for d in decisions:
