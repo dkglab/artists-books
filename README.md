@@ -54,8 +54,8 @@ The stages, and where each is documented in depth:
    concern at a time by small SHACL rules (`rules/`), which run over a
    plain RDF copy of the sources and record where each statement came
    from: so far, a book's titles, who is credited on a work, what works it
-   is related to, its OCLC number and ISBN, its languages, and its physical
-   description. → [`PLAN.md`](PLAN.md), [`rules/README.md`](rules/README.md).
+   is related to, its OCLC number and ISBN, its languages, its physical
+   description, how it is made, what it is about, and its images. → [`PLAN.md`](PLAN.md), [`rules/README.md`](rules/README.md).
    The citation edges are not
    constructed here — they are the frozen `sources/citations.ttl` (issue #82): 5,022
    citations link 3,896 books to 54 reference works. Two parallel local
@@ -67,9 +67,9 @@ The stages, and where each is documented in depth:
    `sources/construction/decisions.csv` → `sources/construction-methods.ttl`,
    and topical/geographic subjects (*what* it is about) in
    `sources/subjects/decisions.csv` → `sources/subject-terms.ttl`. Their
-   `build-scheme.rq` queries emit the schemes, and `artists-books.rq`
-   attaches an `ab:constructedUsing` / `ab:hasSubject` link from each
-   book to the concepts its headings map to. → [`CLAUDE.md`](CLAUDE.md)
+   `build-scheme.rq` queries emit the schemes, and `rules/construction.ttl`
+   and `rules/subjects.ttl` attach an `ab:constructedUsing` /
+   `ab:hasSubject` link from each book to the concepts its headings map to. → [`CLAUDE.md`](CLAUDE.md)
    (query architecture, URI minting),
    [`sources/construction/README.md`](sources/construction/README.md) and
    [`sources/subjects/README.md`](sources/subjects/README.md)

@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Fail if a MARC record, a creator or a hand-set title is for a work that isn't listed.
+"""Fail if a MARC record, or a row of a table keyed by work, is for one that isn't listed.
 
     python3 tools/staged-build/check_works.py graph/source/marc.nt
 
-Most rules take their works from the records, agents.csv and display-titles.csv, and
-don't look at sources/artists-books.csv or sources/reference-works.csv, which say what
-the works are. When the dedup merges two works, one key leaves its list, but its record
-and its rows stay. The rules would then give credits, titles and related works to a work
+Most rules take their works from the records, agents.csv and the tables below, and don't
+look at sources/artists-books.csv or sources/reference-works.csv, which say what the
+works are. When the dedup merges two works, one key leaves its list, but its record and
+its rows stay. The rules would then give credits, titles, subjects and images to a work
 that no other graph describes, with no error. Run from the repo root.
 """
 import csv
@@ -19,7 +19,9 @@ from ntriples import AB
 
 LISTS = {"book": "sources/artists-books.csv", "reference": "sources/reference-works.csv"}
 AGENTS = "sources/creators/agents.csv"
-TITLES = "sources/titles/display-titles.csv"
+# The tables with a row, or several, for a book.
+BOOK_TABLES = ("sources/titles/display-titles.csv", "sources/construction/occurrences.csv",
+               "sources/subjects/occurrences.csv", "sources/artstor-ssid.csv")
 RECORD = re.compile(rf"<{re.escape(AB)}marc/(\w+)/([^/>]+)> <{re.escape(AB)}marc#key> ")
 
 
@@ -39,29 +41,28 @@ def main():
     with open(sys.argv[1], encoding="utf-8") as lines:
         records = {match.groups() for match in map(RECORD.match, lines) if match}
     agents = Counter((row["source"], row["canonicalKey"]) for row in rows(AGENTS))
-    titles = {("book", row["canonicalKey"]) for row in rows(TITLES)}
-    unlisted = sorted((records | set(agents) | titles) - listed)
+    tables = {AGENTS: agents}
+    for path in BOOK_TABLES:
+        tables[path] = Counter(("book", row["canonicalKey"]) for row in rows(path))
+    unlisted = sorted(records.union(*tables.values()) - listed)
     if not unlisted:
-        print(f"All {len(records):,} records, {sum(agents.values()):,} rows of agents.csv and "
-              f"{len(titles):,} titles set by hand are for listed works")
+        print(f"All {len(records):,} records are for listed works, and so are all "
+              f"{sum(sum(table.values()) for table in tables.values()):,} rows of {', '.join(tables)}")
         return
-    print("These works have a MARC record, or rows in agents.csv or display-titles.csv, but are not in "
+    print("These works have a MARC record, or rows in a table, but are not in "
           f"{' or '.join(LISTS.values())}:", file=sys.stderr)
     for work in unlisted:
         track, key = work
         has = [f"{TRACKS[track]}/{key}.xml"] if work in records else []
-        if agents[work]:
-            has.append(f"{agents[work]} row(s) of agents.csv")
-        if work in titles:
-            has.append("a row of display-titles.csv")
+        has += [f"{table[work]} row(s) of {path}" for path, table in tables.items() if table[work]]
         into = merged.get(work)
         note = ""
         if into:
             note = f" (now part of {into}, which has {'a' if (track, into) in records else 'no'} record)"
         print(f"  {track} {key}{note}: {', '.join(has)}", file=sys.stderr)
     print("Delete each record, or move it to the work that it is now part of, if that has none.\n"
-          "Do the same with each row of display-titles.csv.\n"
-          "Then rebuild agents.csv and the other tables made from the records:\n"
+          "Do the same with each row of display-titles.csv and artstor-ssid.csv.\n"
+          "Then rebuild agents.csv and both occurrences.csv, which are made from the records:\n"
           "make -C sources marc-prune. See \"A merge\" in sources/README.md.", file=sys.stderr)
     sys.exit(1)
 

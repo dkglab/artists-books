@@ -1,0 +1,30 @@
+@base <https://dkglab.github.io/ns/artists-books/> .
+@prefix t: <https://dkglab.github.io/ns/artists-books/table#> .
+@prefix xyz: <http://sparql.xyz/facade-x/data/> .
+
+# Rows that we don't have yet. The works are made up, and this file is written by hand:
+# `make fixture` doesn't touch it.
+
+# A cluster that is not used, though its row still names a concept.
+<table/subject-occurrences/90001> a t:SubjectOccurrence ;
+  xyz:canonicalKey "MADEUP00" ; xyz:cluster "lcsh|trees" ; xyz:rawLabel "Trees" .
+<table/subject-decisions/90001> a t:SubjectDecision ;
+  xyz:cluster "lcsh|trees" ; xyz:include "n" ; xyz:conceptId "trees" ; xyz:category "topical" .
+
+# A heading, and a decision, of the other track. They are for rules/construction.ttl.
+<table/construction-occurrences/90001> a t:ConstructionOccurrence ;
+  xyz:canonicalKey "MADEUP00" ; xyz:cluster "aat|maps" ; xyz:rawLabel "maps" .
+<table/subject-decisions/90002> a t:SubjectDecision ;
+  xyz:cluster "aat|maps" ; xyz:include "y" ; xyz:conceptId "maps" ; xyz:category "topical" .
+<table/subject-occurrences/90002> a t:SubjectOccurrence ;
+  xyz:canonicalKey "MADEUP00" ; xyz:cluster "lcsh|songs" ; xyz:rawLabel "Songs" .
+<table/construction-decisions/90001> a t:ConstructionDecision ;
+  xyz:cluster "lcsh|songs" ; xyz:include "y" ; xyz:conceptId "music" ; xyz:category "genre-form" .
+
+# A concept id that can't be in an IRI. It gives nothing, not even an annotation. The build
+# fails on such a row before the rules run (check_concepts.py).
+<table/subject-occurrences/90003> a t:SubjectOccurrence ;
+  xyz:canonicalKey "MADEUP03" ; xyz:cluster "lcsh|los-angeles" ; xyz:rawLabel "Los Angeles" .
+<table/subject-decisions/90003> a t:SubjectDecision ;
+  xyz:cluster "lcsh|los-angeles" ; xyz:include "y" ; xyz:conceptId "los angeles" ;
+  xyz:category "geographic" .

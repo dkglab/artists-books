@@ -4,8 +4,7 @@ This folder builds `sources/construction-methods.ttl` — a local
 [SKOS](https://www.w3.org/TR/skos-primer/) concept scheme of the materials,
 processes, structures, enclosures and genre/form types named in the
 artists'-book MARC records, categorized following the [Book Arts Research
-Database glossary](https://researchbookart.uicb.uiowa.edu/glossary). The per-book construct query (`queries/artists-
-books.rq`) attaches an `ab:constructedUsing` link from each book to the concepts
+Database glossary](https://researchbookart.uicb.uiowa.edu/glossary). `rules/construction.ttl` attaches an `ab:constructedUsing` link from each book to the concepts
 its headings map to; the per-book site page renders them (see "Using the scheme
 in the site" at the bottom).
 
@@ -50,7 +49,7 @@ the tiny `decisions.csv` directly to the large MARC makes ARQ re-read the whole
 MARC once per decision row (a ~60x blow-up, confirmed with `--explain`);
 extracting the occurrences to a flat CSV first turns every downstream step —
 `build-scheme.rq` and the `ab:constructedUsing` join in
-`queries/artists-books.rq` — into a cheap CSV-to-CSV join.
+`rules/construction.ttl` — into a cheap join of two tables.
 
 ## The pipeline
 
@@ -110,7 +109,7 @@ ignored by the build (`build-scheme.rq` reads columns by name and only touches
 
 A row may also claim a cluster from the **subjects** track
 (`../subjects/occurrences.csv`, same cluster keys): both `build-scheme.rq` and
-the `ab:constructedUsing` join read the two occurrence files as a `UNION`. Use
+the `ab:constructedUsing` join read both occurrence files. Use
 this for a plain 650 heading that names what a work *is* rather than what it is
 about (e.g. LCSH *Songs*, *Aleatory music* → the `music` genre, #148), and mark
 the same cluster `include=n` with note `→ construction` in
@@ -143,7 +142,7 @@ automatically — you only ever decide *new* headings.
 
 ## Using the scheme in the site
 
-`queries/artists-books.rq` joins each book's heading occurrences
+`rules/construction.ttl` joins each book's heading occurrences
 (`occurrences.csv`, keyed by canonical key) to `decisions.csv` on the cluster
 key and emits `ab:constructedUsing <concept>` for every included cluster —
 minting the same `ab:construction/<conceptId>` URIs this scheme defines. Fuseki

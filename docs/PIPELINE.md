@@ -26,13 +26,13 @@ flowchart TD
     extract --> refg{{"② Build reference-works graph"}}
     extract --> pubg{{"Build publication statements"}}
     marc --> pubg
-    marc --> credits{{"Title books, credit creators,<br/>relate works, identify works,<br/>give their languages,<br/>describe books (rules/)"}}
+    marc --> credits{{"Title books, credit creators,<br/>relate works, identify works,<br/>give their languages,<br/>describe books,<br/>link concepts and images (rules/)"}}
     extract --> credits
     extract --> cit{{"③ Build citation links"}}
 
-    abg --> abttl["graph/artists-books.ttl<br/>+ SKOS schemes"]
+    abg --> abttl["graph/artists-books.ttl"]
     refg --> refttl["graph/reference-works.ttl"]
-    credits --> crttl["graph/contributions.ttl<br/>graph/agents.ttl<br/>graph/related-works.ttl<br/>graph/identifiers.ttl<br/>graph/titles.ttl<br/>graph/languages.ttl<br/>graph/descriptions.ttl"]
+    credits --> crttl["graph/contributions.ttl<br/>graph/agents.ttl<br/>graph/related-works.ttl<br/>graph/identifiers.ttl<br/>graph/titles.ttl<br/>graph/languages.ttl<br/>graph/descriptions.ttl<br/>graph/construction.ttl<br/>graph/subjects.ttl<br/>graph/images.ttl"]
     pubg --> pubttl["graph/publications.ttl"]
     pubttl --> pubag{{"Resolve publishers<br/>(publishers/build.py)"}}
     pubag --> publttl["graph/publishers.ttl"]
@@ -109,17 +109,17 @@ flowchart TD
     %% ---- CONSTRUCT ----
     abcsv --> abrq{{"artists-books.rq<br/>(SPARQL-Anything CONSTRUCT)"}}
     marc -->|"names of the files only"| abrq
-    cocc -->|"ab:constructedUsing join"| abrq
-    cdec --> abrq
-    socc -->|"ab:hasSubject join"| abrq
-    sdec --> abrq
-    assid -->|"ab:sourceImage join"| abrq
-    smedia --> abrq
     abrq --> abttl["graph/artists-books.ttl"]
-    cragents --> crrules{{"rules/*.ttl<br/>(see Titles, credits, related works, identifiers, languages and descriptions)"}}
+    cragents --> crrules{{"rules/*.ttl<br/>(see The rules)"}}
     marc --> crrules
     abcsv -->|"title, ISBN, language"| crrules
-    crrules --> crttl["graph/contributions.ttl<br/>graph/agents.ttl<br/>graph/related-works.ttl<br/>graph/identifiers.ttl<br/>graph/titles.ttl<br/>graph/languages.ttl<br/>graph/descriptions.ttl"]
+    cocc -->|"ab:constructedUsing"| crrules
+    cdec --> crrules
+    socc -->|"ab:hasSubject"| crrules
+    sdec --> crrules
+    assid -->|"ab:sourceImage"| crrules
+    smedia --> crrules
+    crrules --> crttl["graph/contributions.ttl<br/>graph/agents.ttl<br/>graph/related-works.ttl<br/>graph/identifiers.ttl<br/>graph/titles.ttl<br/>graph/languages.ttl<br/>graph/descriptions.ttl<br/>graph/construction.ttl<br/>graph/subjects.ttl<br/>graph/images.ttl"]
 
     classDef input fill:#e8f0fe,stroke:#4285f4,stroke-width:2px;
     classDef output fill:#e6f4ea,stroke:#34a853,stroke-width:2px;
@@ -142,9 +142,9 @@ heading — a single pass over the MARC, so every downstream step is a cheap
 CSV-to-CSV join), and the hand-curated `decisions.csv` is the call for each
 heading cluster (include? / concept id / category). `build-scheme.rq` joins the
 two into the SKOS scheme (`sources/construction-methods.ttl` /
-`sources/subject-terms.ttl`), and `artists-books.rq` joins the same two to
-attach an `ab:constructedUsing` / `ab:hasSubject` link from each book to the
-concepts its headings map to. See
+`sources/subject-terms.ttl`), and `rules/construction.ttl` and `rules/subjects.ttl`
+join the same two to attach an `ab:constructedUsing` / `ab:hasSubject` link from
+each book to the concepts its headings map to. See
 [`sources/construction/README.md`](../sources/construction/README.md) and
 [`sources/subjects/README.md`](../sources/subjects/README.md) for the
 mine → curate → build pipeline.
@@ -158,10 +158,10 @@ hand `decisions.csv`) into `creators/agents.csv`, which gives one agent URI and
 one label per person — plus a Zotero-creator fallback for books with no MARC. See
 [`sources/creators/README.md`](../sources/creators/README.md).
 
-### Titles, credits, related works, identifiers, languages and descriptions
+### The rules
 
-These are the first concerns built by **rules** rather than a construct query
-([`PLAN.md`](../PLAN.md)). `queries/marc.rq` and `queries/tables.rq` copy both MARC
+Most of what the graphs say about a book is built by **rules** rather than a construct
+query ([`PLAN.md`](../PLAN.md)). `queries/marc.rq` and `queries/tables.rq` copy both MARC
 directories and the tables that the rules need to RDF as they are.
 
 - `rules/titles.ttl` gives a book its title: the one set by hand in
@@ -187,20 +187,25 @@ directories and the tables that the rules need to RDF as they are.
   edition (250), summary (520) and links to images on other sites (856, #17). A book
   described in several parts, such as volumes and their box, has an extent for each, with
   the dimensions of that part.
+- `rules/construction.ttl` links a book to the construction methods, materials and genres
+  that its headings stand for (#86, #25), and `rules/subjects.ttl` to its topics and places
+  (#105).
+- `rules/images.ttl` gives a book its images on JSTOR's IIIF server, what each shows, and
+  a thumbnail (#9).
 
 `graph/provenance.trig` says which rule gave each statement, and which field and
-row each title, credit, related work, identifier, language or description came from. `make why-credited
-KEY=225WX3DB` shows the credits of one work. See [`rules/README.md`](../rules/README.md).
+row each title, credit, related work, identifier, language, description, concept or image
+came from. `make why-credited KEY=225WX3DB` shows the credits of one work. See [`rules/README.md`](../rules/README.md).
 
 ```mermaid
 flowchart TD
     marc["artists-books-marc/ + reference-works-marc/"]
-    tables["creators/agents.csv (see above)<br/>relators.csv<br/>titles/740-variant-titles.csv<br/>titles/display-titles.csv<br/>artists-books.csv<br/>reference-works.csv<br/>languages.csv"]
+    tables["creators/agents.csv (see above)<br/>relators.csv<br/>titles/740-variant-titles.csv<br/>titles/display-titles.csv<br/>artists-books.csv<br/>reference-works.csv<br/>languages.csv<br/>construction/ + subjects/ occurrences.csv, decisions.csv<br/>artstor-ssid.csv<br/>ssid-media.csv"]
 
     marc -->|"marc.rq"| copy["graph/source/<br/>(plain RDF copies)"]
     tables -->|"tables.rq"| copy
-    copy --> rules{{"rules/contributions.ttl<br/>rules/agents.ttl<br/>rules/related-works.ttl<br/>rules/identifiers.ttl<br/>rules/titles.ttl<br/>rules/languages.ttl<br/>rules/descriptions.ttl<br/>(tools/shacl-rules)"}}
-    rules --> crttl["graph/contributions.ttl<br/>graph/agents.ttl<br/>graph/related-works.ttl<br/>graph/identifiers.ttl<br/>graph/titles.ttl<br/>graph/languages.ttl<br/>graph/descriptions.ttl"]
+    copy --> rules{{"rules/contributions.ttl<br/>rules/agents.ttl<br/>rules/related-works.ttl<br/>rules/identifiers.ttl<br/>rules/titles.ttl<br/>rules/languages.ttl<br/>rules/descriptions.ttl<br/>rules/construction.ttl<br/>rules/subjects.ttl<br/>rules/images.ttl<br/>(tools/shacl-rules)"}}
+    rules --> crttl["graph/contributions.ttl<br/>graph/agents.ttl<br/>graph/related-works.ttl<br/>graph/identifiers.ttl<br/>graph/titles.ttl<br/>graph/languages.ttl<br/>graph/descriptions.ttl<br/>graph/construction.ttl<br/>graph/subjects.ttl<br/>graph/images.ttl"]
     rules --> prov["graph/provenance.trig"]
 
     classDef input fill:#e8f0fe,stroke:#4285f4,stroke-width:2px;
@@ -215,8 +220,8 @@ a JSTOR Forum SSID, and `harvest_media.py` follows the `stor.artstor.org`
 redirect chain to turn each SSID into an IIIF image identifier plus the master's
 pixel dimensions. Both CSVs are **frozen sources**, committed like
 `citations.ttl` — the harvest is a slow external job, not part of a normal build
-— and `artists-books.rq` joins them (canonical key → SSID → IIIF path) to attach
-`ab:sourceImage` / `ab:representativeImage`. Only 1,145 of the 7,920 books have
+— and `rules/images.ttl` joins them (canonical key → SSID → IIIF path) to attach
+`ab:sourceImage` / `ab:representativeImage`. Only 1,216 of the 7,924 books have
 any image. Where a record holds no cover the image is an interior view or the
 enclosure, so `ab:imageViewType` records which of the three it is, against the
 hand-written SKOS scheme `sources/image-view-types.ttl`. See
@@ -296,8 +301,8 @@ flowchart TD
 
 `*` `reference-works.rq` reads only the CSV. The creators (every 1xx/7xx field with
 its roles, #40), the OCLC number, the WorldCat page and the ISBN (#51) come from the
-same rules as the books', and the language from a rule of its own (see *Titles, credits,
-related works, identifiers, languages and descriptions* above).
+same rules as the books', and the language from a rule of its own (see *The rules*
+above).
 
 ## ③ Building the citation links
 
@@ -342,7 +347,7 @@ flowchart TD
     refttl["graph/reference-works.ttl"]
     pubttl["graph/publications.ttl"]
     publttl["graph/publishers.ttl"]
-    crttl["graph/contributions.ttl<br/>graph/agents.ttl<br/>graph/related-works.ttl<br/>graph/identifiers.ttl<br/>graph/titles.ttl<br/>graph/languages.ttl<br/>graph/descriptions.ttl"]
+    crttl["graph/contributions.ttl<br/>graph/agents.ttl<br/>graph/related-works.ttl<br/>graph/identifiers.ttl<br/>graph/titles.ttl<br/>graph/languages.ttl<br/>graph/descriptions.ttl<br/>graph/construction.ttl<br/>graph/subjects.ttl<br/>graph/images.ttl"]
     citttl["sources/citations.ttl"]
     cmttl["sources/construction-methods.ttl"]
     smttl["sources/subject-terms.ttl"]

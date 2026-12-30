@@ -20,7 +20,7 @@ CONSTRUCT {
 WHERE {
   SERVICE <x-sparql-anything:> {
     fxe:properties
-      fxe:content "name,class,file\nagents,Agent,sources/creators/agents.csv\nrelators,Relator,sources/relators.csv\n740-variant-titles,VariantTitle,sources/titles/740-variant-titles.csv\ndisplay-titles,DisplayTitle,sources/titles/display-titles.csv\nartists-books,ArtistsBook,sources/artists-books.csv\nreference-works,ReferenceWork,sources/reference-works.csv\nlanguages,Language,sources/languages.csv" ;
+      fxe:content "name,class,file\nagents,Agent,sources/creators/agents.csv\nrelators,Relator,sources/relators.csv\n740-variant-titles,VariantTitle,sources/titles/740-variant-titles.csv\ndisplay-titles,DisplayTitle,sources/titles/display-titles.csv\nartists-books,ArtistsBook,sources/artists-books.csv\nreference-works,ReferenceWork,sources/reference-works.csv\nlanguages,Language,sources/languages.csv\nconstruction-decisions,ConstructionDecision,sources/construction/decisions.csv\nconstruction-occurrences,ConstructionOccurrence,sources/construction/occurrences.csv\nsubject-decisions,SubjectDecision,sources/subjects/decisions.csv\nsubject-occurrences,SubjectOccurrence,sources/subjects/occurrences.csv\nartstor-ssid,ArtstorLink,sources/artstor-ssid.csv\nssid-media,ImageFile,sources/ssid-media.csv" ;
       fxe:media-type "text/csv" ;
       fxe:csv.headers "true" .
     ?table xyz:name ?name ; xyz:class ?className ; xyz:file ?file .

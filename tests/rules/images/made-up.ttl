@@ -1,0 +1,43 @@
+@base <https://dkglab.github.io/ns/artists-books/> .
+@prefix t: <https://dkglab.github.io/ns/artists-books/table#> .
+@prefix xyz: <http://sparql.xyz/facade-x/data/> .
+
+# Rows that we don't have yet. The works are made up, and this file is written by hand:
+# `make fixture` doesn't touch it.
+
+# Four SSIDs that give no image: a link that failed, an image that wasn't found, an SSID
+# that was never looked up, and one that no book has.
+<table/artstor-ssid/90001> a t:ArtstorLink ;
+  xyz:canonicalKey "MADEUP00" ; xyz:assetId "1" ; xyz:ssid "1" ; xyz:status "unexpected" .
+<table/ssid-media/90001> a t:ImageFile ;
+  xyz:ssid "1" ; xyz:iiifPath "/iiif/1.tif" ; xyz:width "10" ; xyz:height "20" ;
+  xyz:imageViewType "(Cover)" ; xyz:status "ok" .
+<table/artstor-ssid/90002> a t:ArtstorLink ;
+  xyz:canonicalKey "MADEUP00" ; xyz:assetId "2" ; xyz:ssid "2" ; xyz:status "ok" .
+<table/ssid-media/90002> a t:ImageFile ;
+  xyz:ssid "2" ; xyz:iiifPath "/iiif/2.tif" ; xyz:width "10" ; xyz:height "20" ;
+  xyz:imageViewType "(Cover)" ; xyz:status "forbidden" .
+<table/artstor-ssid/90003> a t:ArtstorLink ;
+  xyz:canonicalKey "MADEUP00" ; xyz:assetId "3" ; xyz:ssid "3" ; xyz:status "ok" .
+<table/ssid-media/90004> a t:ImageFile ;
+  xyz:ssid "4" ; xyz:iiifPath "/iiif/4.tif" ; xyz:width "10" ; xyz:height "20" ;
+  xyz:imageViewType "(Cover)" ; xyz:status "ok" .
+
+# Two images. The words for the first don't say what it shows, so the thumbnail, which is
+# made from it, doesn't say either. The first in number comes last as text.
+<table/artstor-ssid/90005> a t:ArtstorLink ;
+  xyz:canonicalKey "MADEUP01" ; xyz:assetId "9" ; xyz:ssid "9" ; xyz:status "ok" .
+<table/ssid-media/90005> a t:ImageFile ;
+  xyz:ssid "9" ; xyz:iiifPath "/iiif/9.tif" ; xyz:width "10" ; xyz:height "20" ;
+  xyz:imageViewType "(Installation view)" ; xyz:status "ok" .
+<table/artstor-ssid/90006> a t:ArtstorLink ;
+  xyz:canonicalKey "MADEUP01" ; xyz:assetId "10" ; xyz:ssid "10" ; xyz:status "ok" .
+<table/ssid-media/90006> a t:ImageFile ;
+  xyz:ssid "10" ; xyz:iiifPath "/iiif/10.tif" ; xyz:width "30" ; xyz:height "40" ;
+  xyz:imageViewType "(Cover)" ; xyz:status "ok" .
+
+# An image that nothing is said about.
+<table/artstor-ssid/90007> a t:ArtstorLink ;
+  xyz:canonicalKey "MADEUP02" ; xyz:assetId "11" ; xyz:ssid "11" ; xyz:status "ok" .
+<table/ssid-media/90007> a t:ImageFile ;
+  xyz:ssid "11" ; xyz:iiifPath "/iiif/11.tif" ; xyz:width "50" ; xyz:height "60" ; xyz:status "ok" .

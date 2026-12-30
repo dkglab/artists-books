@@ -1,0 +1,38 @@
+@base <https://dkglab.github.io/ns/artists-books/> .
+@prefix ab: <https://dkglab.github.io/ns/artists-books/> .
+@prefix bf: <http://id.loc.gov/ontologies/bibframe/> .
+@prefix bflc: <http://id.loc.gov/ontologies/bflc/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix m: <https://dkglab.github.io/ns/artists-books/marc#> .
+@prefix madsrdf: <http://www.loc.gov/mads/rdf/v1#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rule: <https://dkglab.github.io/ns/artists-books/rule/> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix t: <https://dkglab.github.io/ns/artists-books/table#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix xyz: <http://sparql.xyz/facade-x/data/> .
+
+<work/F6BF5MAF>
+  ab:hasSubject <subject/american-literature>
+    {| prov:wasDerivedFrom <table/subject-decisions/281> ; prov:wasDerivedFrom <table/subject-occurrences/4844> |}
+    {| prov:wasDerivedFrom <table/subject-decisions/604> ; prov:wasDerivedFrom <table/subject-occurrences/994> |}
+    {| sh:sourceRule rule:subject |} ;
+  ab:hasSubject <subject/united-states>
+    {| prov:wasDerivedFrom <table/subject-decisions/4> ; prov:wasDerivedFrom <table/subject-occurrences/3914> |}
+    {| sh:sourceRule rule:subject |} .
+
+<work/FSJCJQ4W>
+  ab:hasSubject <subject/cuba>
+    {| prov:wasDerivedFrom <table/subject-decisions/80> ; prov:wasDerivedFrom <table/subject-occurrences/4195> |}
+    {| sh:sourceRule rule:subject |} .
+
+<work/IVEFE799>
+  ab:hasSubject <subject/plants>
+    {| prov:wasDerivedFrom <table/subject-decisions/2065> ; prov:wasDerivedFrom <table/subject-occurrences/1811> |}
+    {| prov:wasDerivedFrom <table/subject-decisions/2599> ; prov:wasDerivedFrom <table/subject-occurrences/3102> |}
+    {| sh:sourceRule rule:subject |} .

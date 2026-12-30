@@ -72,7 +72,9 @@ graph/%.ttl: queries/%.rq | tools/sparql-anything/sparql-anything.jar
 MARC_DIRS := sources/marc/artists-books-marc sources/marc/reference-works-marc
 TABLES := sources/creators/agents.csv sources/relators.csv sources/titles/740-variant-titles.csv \
 sources/titles/display-titles.csv sources/artists-books.csv sources/reference-works.csv \
-sources/languages.csv
+sources/languages.csv sources/construction/decisions.csv sources/construction/occurrences.csv \
+sources/subjects/decisions.csv sources/subjects/occurrences.csv \
+sources/artstor-ssid.csv sources/ssid-media.csv
 SOURCE_GRAPH := graph/source/marc.nt graph/source/tables.nt
 
 source-graph: $(SOURCE_GRAPH)
@@ -115,12 +117,13 @@ tools/staged-build/check_rule_sets.py | tools/jena/bin/riot
 	@echo "$(RULES) are valid."
 	@touch $@
 
-# Most rules take their works from the records, agents.csv and display-titles.csv, not
-# from the lists of works, so a record left behind by a work that the dedup merged into
-# another would give credits and titles to a work that no other graph has.
-# check_works.py (~2 s) fails the build instead.
+# Most rules take their works from the records, agents.csv and the tables below, not from
+# the lists of works, so a record left behind by a work that the dedup merged into another
+# would give credits and subjects to a work that no other graph has. check_works.py (~2 s)
+# fails the build instead.
 graph/.works-checked: graph/source/marc.nt sources/creators/agents.csv \
-sources/titles/display-titles.csv \
+sources/titles/display-titles.csv sources/construction/occurrences.csv \
+sources/subjects/occurrences.csv sources/artstor-ssid.csv \
 sources/artists-books.csv sources/reference-works.csv \
 tools/staged-build/check_works.py tools/staged-build/check_copy.py
 	python3 tools/staged-build/check_works.py $<
@@ -136,6 +139,14 @@ tools/staged-build/check_titles.py tools/staged-build/check_copy.py
 	python3 tools/staged-build/check_titles.py
 	@touch $@
 
+# A conceptId is typed by hand. From one that can't be in an IRI, the rules would give no
+# book the concept, with no error. check_concepts.py fails the build instead.
+graph/.concepts-checked: sources/construction/decisions.csv sources/subjects/decisions.csv \
+tools/staged-build/check_concepts.py
+	@mkdir -p graph
+	python3 tools/staged-build/check_concepts.py
+	@touch $@
+
 # One run of the runner writes every rule set's graph. A stamp stands for the
 # run, because GNU Make 3.81, macOS's, has no grouped targets.
 #
@@ -145,7 +156,7 @@ graph/.rules-run: $(if $(filter-out $(wildcard $(RULE_OUTPUTS)),$(RULE_OUTPUTS))
 $(SOURCE_GRAPH) graph/.agents-checked rules $(RULES) graph/.rules-valid \
 tools/shacl-rules/Rules.java tools/shacl-rules/Skolemizer.java \
 tools/staged-build/check_provenance.py tools/staged-build/build_record.py \
-| $(RUNNER)/.built graph/.works-checked graph/.titles-checked
+| $(RUNNER)/.built graph/.works-checked graph/.titles-checked graph/.concepts-checked
 	@rm -f $@
 	java -Xmx3g -cp '$(RUNNER):tools/jena/lib/*' Rules \
 	  $(RULES:%=--rules %) $(SOURCE_GRAPH:%=--data %) \
@@ -188,32 +199,14 @@ why-credited: graph/.rules-run | tools/jena/bin/riot
 # ---- The construct queries -------------------------------------------------
 
 # The construct query reads these source files (its x-sparql-anything SERVICEs);
-# rebuild the graph when any of them changes. Of the MARC it needs only the directory,
-# because it reads the names of the files and not what is in them.
-#
-# artists-books.ttl also reads the construction occurrences + decisions CSVs to
-# attach ab:constructedUsing (#86), and the subjects occurrences + decisions CSVs
-# to attach ab:hasSubject (#105): each occurrences.csv maps a book's canonical key
-# to its heading clusters, each decisions.csv maps included clusters to concepts.
-# It also reads sources/artstor-ssid.csv + sources/ssid-media.csv to attach the
-# JSTOR IIIF imagery (#9), joining canonical key -> SSID -> IIIF identifier.
-# The concept URIs it emits resolve against sources/construction-methods.ttl,
-# sources/subject-terms.ttl and sources/image-view-types.ttl, which Fuseki loads
-# separately. A book's titles are rules/titles.ttl, who is credited on it is
-# rules/contributions.ttl, the works it is related to are rules/related-works.ttl, its
-# identifiers rules/identifiers.ttl, its languages rules/languages.ttl, and the rest of
-# its MARC record rules/descriptions.ttl. display-titles.csv and the names of the MARC
-# files are read only to see whether a book has a title.
+# rebuild the graph when any of them changes. All that is left in it is which books there
+# are, and which of them Sloane holds. Everything else about a book is in rules/, or in
+# publications.rq. display-titles.csv and the names of the MARC files are read only to see
+# whether a book has a title, so of the MARC it needs only the directory.
 graph/artists-books.ttl: \
 sources/artists-books.csv \
 sources/marc/artists-books-marc \
-sources/construction/occurrences.csv \
-sources/construction/decisions.csv \
-sources/subjects/occurrences.csv \
-sources/subjects/decisions.csv \
-sources/titles/display-titles.csv \
-sources/artstor-ssid.csv \
-sources/ssid-media.csv
+sources/titles/display-titles.csv
 
 graph/reference-works.ttl: sources/reference-works.csv
 
