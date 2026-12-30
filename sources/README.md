@@ -46,48 +46,42 @@ one — chosen per work by this precedence:**
 |---|---|---|---|
 | 1 | **lib 3** (group 2352415, *ABCI*) | The newest, richest citation index, maintained latest, and the library the **`Cited:` notes live in**. Choosing it means citation edges anchor on lib-3 keys with **zero bridging** — this is what dissolves the crosswalk. | Any work present in lib 3 |
 | 2 | **lib 2** (group 262987) | The older frozen index; use its key only for works that never migrated to lib 3 (no lib-3 successor). | Works in lib 2 but not lib 3 |
-| 3 | **lib 1** (personal, user 5818691) | The Sloane physical holdings; use its key only for held works that were never indexed in either group library. | Works in lib 1 only (~290 of the 1,341 held books) |
+| 3 | **lib 1** (personal, user 5818691) | The Sloane physical holdings; use its key only for held works that were never indexed in either group library. | Works in lib 1 only (335 of the 1,295 held works) |
 
 The precedence is essentially **forced by the data**, not a free choice: lib 3
 supersedes lib 2 (10,677 `owl:sameAs` links point lib-3 records back to lib-2
-predecessors), and only ~290 held books exist in no group library at all.
+predecessors), and only 335 held works have no record in a group library, or were
+held apart from it by a person's decision.
 
 **The non-canonical keys are kept as provenance, not discarded.** Each canonical
-node records the source item(s) it was deduplicated from — the losing
-lib-N keys — as `owl:sameAs` to their Zotero item URIs
-(`http://zotero.org/groups/<gid>/items/<key>` or
-`http://zotero.org/users/5818691/items/<key>`). The dedup step (Phase-0 task 2)
-emits these alongside the canonical key.
+work's row lists every record it was deduplicated from, the losing keys
+included, in the `sourceKeys` column of `artists-books.csv` or
+`reference-works.csv`. The graphs don't have them.
 
 **Held flag, not a separate graph.** UNC's physical holdings stay special only
 because we have *images* of them. Membership in lib 1's `Artists' Books
-Collection` (1,341) is recorded as a **property on the canonical node** (a held
-flag), *not* as a distinct held-books graph.
+Collection` (1,341 records, 1,295 works) is recorded as a **property on the
+canonical node** (`ab:heldBySloane`), *not* as a distinct held-books graph.
 
 ### URI consequences
 
 Minted URIs use the canonical key: `…/work/<canonicalKey>` for artists' books and
-reference works alike, since a work can be both (#113; see CLAUDE.md "URI minting").
+reference works alike, since a work can be both (#113; see CLAUDE.md, "What is in the graphs, and its IRIs").
 
-- **Reference works are unaffected.** The `Reference resources` collection (157)
-  lives in **lib 3**, so reference-work URIs already use lib-3 keys.
-- **Artists'-book URIs migrate.** The site historically built from lib 1, so
-  today's book URIs carry **lib-1** keys. Under lib-3-precedence the ~1,051 held
-  books that also exist in a group library move to their **lib-3** (or lib-2)
-  canonical key; only the ~290 held-only books keep a lib-1 key. This is an
-  accepted one-time break — the whole point of #82 is to make every cited book a
-  first-class node keyed the same way the citations already reference it.
+- **Reference works** all have lib-3 keys, because the `Reference resources`
+  collection (157 records, 155 works) is in **lib 3**.
+- **Artists' books** have a lib-3 key (7,590 rows of `artists-books.csv`), or else
+  a lib-2 (6) or lib-1 key (335). Before #82 the site was built from lib 1, so the IRIs of most
+  held books changed then, once.
 
-**Ordering constraint:** mint canonical AB/RW identity (Phase-0 task 2)
-**before** freezing `sources/citations.ttl` (task 3), or the citation edges point
-at keys that later move.
+A new canonical key would leave the citations in the frozen `citations.ttl`
+pointing at the old one, so make that file again after a dedup run that changes any.
 
 ### The dedup generator
 
-`tools/fuzzy-match/dedup.py` mints that canonical identity. It is one-time
-throwaway tooling (run once, review, commit; archived with the rest of
-`tools/fuzzy-match/` after Phase 0) and reads `zotero/zotero.sqlite` **directly**
-— no intermediate export CSVs, since the whole tool is about to be retired. It
+`tools/fuzzy-match/dedup.py` mints that canonical identity. Run it again after
+changing one of the hand-kept files below, then review and commit what it writes.
+It reads `zotero/zotero.sqlite` **directly**, with no intermediate export CSVs. It
 clusters records into one node per work using signals in **descending order of
 authority**, so a weaker signal never overrides a stronger one:
 
@@ -230,7 +224,7 @@ sourceKeys, <bibliographic fields…>`. `canonicalLib` is the library the chosen
 key came from; `held` is `true` when any source record is a Sloane physical
 holding (lib-1 *Artists' Books Collection* membership); `sourceKeys` lists every
 deduplicated record as `libN:KEY` tokens (canonical first), preserving the lib-2/
-lib-1 provenance the canonical key demotes to `sameAs`.
+lib-1 keys that the canonical key replaced.
 
 **Regenerate:**
 
@@ -258,16 +252,16 @@ Page numbers come straight from the note markup (#43/#44): a page inside
 `<strong>` is an image of the book (`ab:imagesOnPageNumber`), the rest are
 passing mentions (`ab:onPageNumber`). Each citation is
 `work/<refKey>/citation/<bookKey>` with `ab:citedBy`, `ab:cites`, an
-`rdfs:label` (the verbatim reference string), and its page triples — the same
-shape the old construct query emitted, now against canonical keys and with pages.
+`rdfs:label` (the verbatim reference string), and its page triples.
 
 Only confident, fully-resolved paragraphs are emitted; the uncertain (generic
 short titles like *Artists books*), unmatched, and orphaned ones go to
-`citations-review.csv` for a human to bless. Current: **5,022 citation edges**
-linking **3,896 artists' books** to **54 reference works**; 117 held for review,
-1 orphan (a work that is both a reference work and a cited book — it stays a
-reference node). `citations.ttl` is committed and loaded into Fuseki alongside
-the constructed graphs (wired in task 4); `graph/` is build output only, so
+`citations-review.csv` for a human to bless in the hand-owned
+`citations-decisions.csv`. Current: **5,030 citation edges** linking **3,901
+artists' books** to **55 reference works**; none waiting for review, 113
+paragraphs blocked by a `no`, and 1 orphan (a cited record that isn't in
+`artists-books.csv`, so there is no book to link to). `citations.ttl` is committed and loaded
+into Fuseki alongside the constructed graphs; `graph/` is build output only, so
 the frozen graph lives here under `sources/`.
 
 **Regenerate:**
@@ -312,9 +306,9 @@ lookup and are written with `assetId` = `ssid`. The parser once matched only the
 `SS…` shape and dropped them silently, leaving 67 books imageless even though
 JSTOR has their pictures (e.g. *Eternal friendship*, `FCVVSAWF`).
 
-Current: **1,233 of 1,234 links resolved**, covering **1,212 books** and 1,195
-distinct SSIDs (68 of them direct). Of the 1,127 SSIDs that came through
-redirects, 1,118 are in the Forum export; the other 9 are presumably assets
+Current: **1,237 of 1,238 links resolved**, covering **1,216 books** and 1,199
+distinct SSIDs (68 of them direct). Of the 1,131 SSIDs that came through
+redirects, 1,122 are in the Forum export; the other 9 are presumably assets
 added to Forum after that export was taken. The single
 failure is a cataloguing typo — `URPYB2MG`'s third 856 has a nine-digit asset ID
 (`SS33469_33469_425301913`) that resolves to *artstor-page-not-found*; the same
@@ -322,8 +316,8 @@ record's other three links resolve, so no book loses coverage.
 
 Two shapes to be aware of when consuming this file:
 
-- **A book may have several assets** (cover, interior, multi-volume): 1,166 links
-  over 1,145 books, so do not assume one row per book. (An earlier note here said
+- **A book may have several assets** (cover, interior, multi-volume): 1,237 links
+  over 1,216 books, so do not assume one row per book. (An earlier note here said
   to pick the asset whose Forum `Filename` ends in `1`/`001`; that rule does not
   hold — see `ssid-media.csv` below for what actually identifies the cover.)
 - **33 SSIDs are shared by more than one canonical key.** Most are dedup misses
@@ -402,9 +396,11 @@ ssid,uuid,datePath,iiifPath,width,height,filename,fileCount,imageViewType,status
 > `filename`/`fileCount`/`imageViewType` through from the Forum export (all 68
 > are in it, and every record's link count equals its `File Count`). Existing
 > rows are never touched. For any future SSIDs, the same by-hand route (see the
-> prompt in #168) plus `make -C sources ssid-media-import` is the way in.
+> prompt in #168) plus `make -C sources ssid-media-import` is the way in. Four more
+> came in that way for #262, so `ssid-media.csv` now has 1,190 images: all of the
+> SSIDs but the 9 below.
 
-**Of the 1,127 SSIDs harvested before that, all resolve and 1,118 have a IIIF path.** The remaining 9 are
+**Of the 1,127 SSIDs harvested by redirect, all resolve and 1,118 have a IIIF path.** The remaining 9 are
 `restricted`: the redirect chain gives their UUID and date partition, but every
 candidate identifier returns **403** from the IIIF tier (not 404 — the asset is
 access-restricted, not mis-guessed; a known-good path returns 200 in the same
@@ -431,11 +427,12 @@ The file name is not a reliable signal: `strip_tease_cover2.tif` and
 `presente_cover3.tif` are both covers despite the trailing digit.
 
 Reaching **image 2 or later requires the gated endpoint**, so the slipcase
-records cannot currently be corrected automatically. (The exception is the 68
-records in `ssid-iiif-links.csv`, whose later images were read by hand and are
+records cannot currently be corrected automatically. (The exception is the 72
+records with links in `ssid-iiif-links.csv`, whose later images were read by hand and are
 kept there, unused for now.) `imageViewType` is recorded
-verbatim and deliberately not interpreted here: `ab:coverImage` is still not in
-`docs/vocab.ttl` and the no-cover fallback policy is undecided.
+verbatim here. `rules/images.ttl` turns it into an `ab:imageViewType` (cover,
+interior or enclosure), and uses the image whichever it is, so a book with no
+cover image still has a thumbnail.
 
 ### The image tier is open, so the site transcludes rather than rehosts
 
@@ -446,10 +443,10 @@ origin, and `cors` is in the declared `supports`). Masters are 2400px on the lon
 edge, with 256px tiles at scale factors 1/2/4/8, `jpg`/`webp`, `maxArea` 10M.
 
 A browser can therefore render *and* deep-zoom these images straight from JSTOR,
-so there is no reason to copy them. Planned in three stages:
+so there is no reason to copy them. Of three stages, the site has the first:
 
-1. **Plain `<img>`** — index and book pages use `…/full/,400/0/default.jpg` and
-   `…/full/,1200/0/default.jpg`. No JavaScript, no manifest, no CORS needed.
+1. **Plain `<img>`** (done) — the grids use `…/full/,300/0/default.jpg` and the
+   book pages `…/full/,1200/0/default.jpg`. No JavaScript, no manifest, no CORS needed.
 2. **OpenSeadragon** — deep zoom on the book page, pointed straight at
    `info.json`. Still needs no manifest.
 3. **Mirador** *(maybe)* — worth adding only once a record has more than one
@@ -457,8 +454,8 @@ so there is no reason to copy them. Planned in three stages:
 
 Stages 2–3 want IIIF **Presentation** manifests, a different API from the Image
 API above; JSTOR does not publish them (its own manifests are the gated part), so
-we emit our own. A `views.yaml` entry renders `manifest.json` per book from the
-graph, each canvas pointing its image service at `https://www.jstor.org/iiif/…` —
+we would emit our own. A `views.yaml` entry would render `manifest.json` per book
+from the graph, each canvas pointing its image service at `https://www.jstor.org/iiif/…` —
 cross-domain image services are precisely what the Presentation API is for. Two
 side benefits: v3's `requiredStatement` is the right home for the Sloane rights
 line, and the manifest isolates the JSTOR dependency, so moving to self-hosted

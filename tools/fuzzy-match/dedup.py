@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Dedup the three Zotero libraries into canonical lists (issue #82, Phase 0, task 2).
+"""Dedup the three Zotero libraries into canonical lists (issue #82).
 
-One-time throwaway generator. The three libraries are frozen (see
-`sources/zotero/README.md`), so we reconcile cross-library identity **once** and
-snapshot the result as committed authoritative data:
+The three libraries are frozen (see `sources/zotero/README.md`), so the result is
+committed as authoritative data. Run this again (`make -C sources artists-books.csv`)
+after changing one of the hand-owned overlays below:
 
     sources/artists-books.csv   -- one row per canonical artists' book
     sources/reference-works.csv -- one row per canonical reference work
@@ -40,10 +40,7 @@ see the corrected value. Each row names a source record and field, the value
 Zotero has (`was`, checked, so a row can't silently apply to a changed record)
 and the value to use instead (empty to drop it).
 
-Unlike the old `match.py` (a pairwise lib-1 -> lib-3-cited bridge), this produces
-one node per work across all three libraries; it *replaces* the crosswalk rather
-than extending it. Reads `zotero.sqlite` directly -- no intermediate export CSVs,
-since the whole tool is archived after Phase 0.
+Reads `zotero.sqlite` directly, with no intermediate export CSVs.
 """
 import argparse
 import csv
