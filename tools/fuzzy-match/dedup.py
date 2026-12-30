@@ -720,6 +720,7 @@ def dedup(conn, scope_collections, exclude, do_fuzzy, extra_include=None, decisi
     skipped += union_by_identifier(uf, records, lambda r: r["oclcs"], "OCLC",
                                    splits, split_review, ISBN_MAX_BUCKET)
     union_by_signal(uf, records, title_author_key)
+    union_by_hand(uf, records, splits, split_review)
     for k, size in skipped:
         print(f"  skipped junk identifier {k!r} shared by {size} records", file=sys.stderr)
     for n in records:  # ensure singletons have a root
@@ -736,6 +737,76 @@ def dedup(conn, scope_collections, exclude, do_fuzzy, extra_include=None, decisi
     rows.sort(key=lambda r: (r["title"] or "").casefold())
     stats = {"merged": uf.same_merged, "blocked": len(uf.same_blocked)}
     return rows, review, split_review, stats
+
+
+def load_same_groups(path):
+    """The groups of the shared-OCLC overlay (artists-books-oclc-decisions.csv) that a
+    person marked 'same' (#214), as {groupId: [(canonicalKey, keep)]}; see oclc_review.py.
+
+    `keep` is 'yes' on the one book of the group whose key and Zotero details stay. The
+    review doesn't say which, so it is filled in by hand."""
+    groups = defaultdict(list)
+    if path:
+        with open(path, newline="") as fh:
+            for r in csv.DictReader(fh):
+                if (r.get("decision") or "").strip().lower() == "same":
+                    groups[r["groupId"]].append(
+                        (r["canonicalKey"], (r.get("keep") or "").strip().lower() == "yes"))
+    return {g: books for g, books in groups.items() if len(books) > 1}
+
+
+def merge_same(books, groups, splits):
+    """Merge the books that a person marked 'same' in the shared-OCLC review (#214).
+
+    The kept book's row stays as it is, and gets the source keys of the others, and
+    `held` if Sloane holds any of them. A group with no kept book is left alone."""
+    by_key = row_index(books)
+    cannot = [p for p, d in splits.items() if d in BLOCK_DECISIONS]
+    gone, waiting, merged = set(), [], 0
+    for group, members in groups.items():
+        keeps = {key for key, keep in members if keep}
+        if not keeps:
+            waiting.append(group)
+            continue
+        missing = [key for key, _ in members if key not in by_key]
+        if missing or len(keeps) > 1:
+            sys.exit(f"shared-OCLC group {group}: " + (f"{', '.join(missing)} is in no row"
+                     if missing else "more than one book is marked keep"))
+        kept = by_key[keeps.pop()]
+        rows = {id(by_key[key]): by_key[key] for key, _ in members}
+        nodes = [{parse_node(t) for t in r["sourceKeys"].split("; ")} for r in rows.values()]
+        for pair in cannot:
+            if len({i for i, ns in enumerate(nodes) if ns & pair}) > 1:
+                sys.exit(f"shared-OCLC group {group} is 'same', but a split decision keeps "
+                         f"{' and '.join(sorted(map(node_token, pair)))} apart")
+        others = [r for r in rows.values() if r is not kept]
+        if not others:
+            continue  # an earlier signal already merged them
+        kept["sourceKeys"] = join_tokens(kept["canonicalKey"], kept, *others)
+        if any(r["held"] for r in others):
+            kept["held"] = "true"
+        gone |= {id(r) for r in others}
+        merged += 1
+    print(f"\nshared-OCLC review: {merged} groups merged, {len(gone)} books fewer"
+          + (f"; no book marked keep yet in {', '.join(waiting)}" if waiting else ""),
+          file=sys.stderr)
+    return [b for b in books if id(b) not in gone]
+
+
+def union_by_hand(uf, records, splits, review):
+    """Apply each hand 'same' whose two records share no identifier, or only a refused
+    one: two editions with ISBNs of their own that a person counts as one work (#214)."""
+    for pair, decision in sorted(splits.items(), key=lambda s: sorted(map(node_token, s[0]))):
+        if decision != "same" or not all(n in records for n in pair):
+            continue
+        m, n = sorted(pair, key=precedence)
+        if uf.find(m) == uf.find(n):
+            continue
+        _log_pair(uf, records, m, n, "by", "hand", None, decision, review)
+        if uf.spans(uf.cannot, m, n):
+            _warn_unapplied(uf, m, n, "by", "hand")
+        else:
+            _union_on_id(uf, m, n, decision)
 
 
 # The cross-track overlay (#113). A blank decision, 'no' and 'unsure' keep both works.
@@ -794,7 +865,8 @@ def merge_tracks(books, refs, decisions):
             sys.exit(f"cross-track decision {ab}/{rw}: Sloane holds this book, so it can't "
                      f"leave the list of artists' books. Use 'both'.")
         else:
-            dropped[book["canonicalKey"]].append(ref)
+            if not any(ref is r for r in dropped[book["canonicalKey"]]):
+                dropped[book["canonicalKey"]].append(ref)
     for book, ref in dual.values():
         if book["canonicalKey"] in dropped:
             sys.exit(f"cross-track decisions: {book['canonicalKey']} is 'both' and 'reference'")
@@ -852,6 +924,8 @@ def main():
                     help="identifier unions refused on their titles (generated)")
     ap.add_argument("--split-decisions", help="hand-owned shared-identifier overlay "
                     "(artists-books-split-decisions.csv); optional")
+    ap.add_argument("--same-decisions", help="hand-owned shared-OCLC overlay "
+                    "(artists-books-oclc-decisions.csv); optional")
     ap.add_argument("--cross-decisions", help="hand-owned overlay of works in both lists "
                     "(cross-track-decisions.csv); optional")
     ap.add_argument("--corrections", help="hand-owned Zotero corrections overlay "
@@ -871,6 +945,7 @@ def main():
     refs, _, ref_split_review, ref_stats = dedup(conn, {3: [REF_COLLECTION[0]]}, exclude=None,
                                       do_fuzzy=False, splits=splits, corrections=corrections)
 
+    books = merge_same(books, load_same_groups(args.same_decisions), splits)
     books = merge_tracks(books, refs, load_cross_decisions(args.cross_decisions))
 
     write_csv(args.out_books, OUT_COLS, books)

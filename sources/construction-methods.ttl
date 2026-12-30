@@ -757,12 +757,12 @@ PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
 <https://dkglab.github.io/ns/artists-books/construction/pamphlet-binding>
         rdf:type         skos:Concept;
         rdfs:label       "Pamphlet binding"@en;
-        skos:altLabel    "Pamphlets."@en , "pamphlet bindings."@en , "Pamphlet bindings."@en;
+        skos:altLabel    "pamphlet bindings."@en , "Pamphlet bindings."@en;
         skos:broader     <https://dkglab.github.io/ns/artists-books/construction/category/structure-physical-format>;
         skos:exactMatch  <http://vocab.getty.edu/aat/300264218>;
         skos:inScheme    ab:construction-methods;
         skos:prefLabel   "Pamphlet binding"@en;
-        ab:matchKey      "pamphlets" , "pamphlet-bindings" .
+        ab:matchKey      "pamphlet-bindings" .
 
 <https://dkglab.github.io/ns/artists-books/construction/one-of-a-kind>
         rdf:type        skos:Concept;
