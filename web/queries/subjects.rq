@@ -44,7 +44,7 @@ WHERE {
   BIND(COALESCE(?prefLabel, ?rdfsLabel) AS ?label)
   # The sort key (#182): the label lower-cased with leading punctuation
   # dropped and Latin accents folded, computed once for every labelled node
-  # by queries/sort-keys.rq (graph/sort-keys.ttl). Ordered by plain code point.
+  # by rules/sort-keys.ttl (graph/sort-keys.ttl). Ordered by plain code point.
   ?concept ab:sortKey ?sortKey .
   # The index's A–Z section is the sort key's first letter ("[Anonymous]"
   # under A, "Éluard" under E); anything else (a leading digit) files under "#".

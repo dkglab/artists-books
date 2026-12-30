@@ -1,0 +1,76 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix rule: <https://dkglab.github.io/ns/artists-books/rule/> .
+@prefix table: <https://dkglab.github.io/ns/artists-books/table/> .
+@prefix issue: <https://github.com/dkglab/artists-books/issues/> .
+
+# Who the publishers named in graph/publications.ttl are.
+#
+# sources/publishers/build.py works that out, and writes it to publishers.csv: a row for
+# each name, or several if it names several agents. It takes the names from
+# graph/publications.ttl itself, so they are exactly the ones that rules/publications.ttl
+# gives. That is why this rule set is in the second run of the rules (ENRICHMENT in the
+# Makefile). Before that run, `mine.py --check` fails the build if the table is out of
+# date, so these rules don't look for the names again.
+#
+# An agent is one of three kinds:
+#   - an agent of agents.csv, such as a press that is also credited in a 710, or an artist
+#     who published the book;
+#   - a Wikidata item;
+#   - one with an IRI under publisher/, for all the others.
+
+rule:publishers a sh:RuleSet ;
+  rdfs:label "Publishers: who the publishers named are" ;
+  sh:hasRule
+    rule:publisher ,
+    rule:publisher-per-name ,
+    rule:publisher-agent .
+
+rule:publisher a sh:SPARQLRule ;
+  rdfs:label "Publisher of a publication" ;
+  dct:description """Links a publication to each agent that publishers.csv gives for a name in its bflc:simpleAgent. The name stays as it was catalogued. A name with no agent in the table, such as "the artist" for a book that credits nobody, gives no link.""" ;
+  dct:source table:publishers ;
+  dct:references issue:196, issue:197 ;
+  sh:runOnce true ;
+  sh:prefixes rule:prefixes ;
+  sh:construct """
+    CONSTRUCT { ?publication bf:agent ?agent ~ ?note {| prov:wasDerivedFrom ?row |} }
+    WHERE {
+      ?row a t:Publisher ; xyz:canonicalKey ?key ; xyz:group ?group ; xyz:agentUri ?agentUri .
+      BIND(IRI(CONCAT(STR(ab:), "work/", ?key, "/publication", IF(?group = "1", "", CONCAT("/", ?group)))) AS ?publication)
+      BIND(IRI(?agentUri) AS ?agent)
+      BIND(IRI(CONCAT(STR(ab:), "annotation/", SHA256(CONCAT("publisher ", STR(?row))))) AS ?note)
+    }
+  """ .
+
+rule:publisher-per-name a sh:SPARQLRule ;
+  rdfs:label "Publication with one agent for each publisher named" ;
+  dct:description """Marks a publication if each name in its bflc:simpleAgent has one agent of its own. The graph doesn't say which name is which agent, so only then may the site show the agents in place of the names. build.py decides it, in the perName column.""" ;
+  dct:source table:publishers ;
+  dct:references issue:197 ;
+  sh:runOnce true ;
+  sh:prefixes rule:prefixes ;
+  sh:construct """
+    CONSTRUCT { ?publication ab:agentPerName true ~ ?note {| prov:wasDerivedFrom ?row |} }
+    WHERE {
+      ?row a t:Publisher ; xyz:canonicalKey ?key ; xyz:group ?group ; xyz:perName "y" .
+      BIND(IRI(CONCAT(STR(ab:), "work/", ?key, "/publication", IF(?group = "1", "", CONCAT("/", ?group)))) AS ?publication)
+      BIND(IRI(CONCAT(STR(ab:), "annotation/", SHA256(CONCAT("publisher-per-name ", STR(?row))))) AS ?note)
+    }
+  """ .
+
+rule:publisher-agent a sh:SPARQLRule ;
+  rdfs:label "Agent from publishers.csv" ;
+  dct:description """Gives each publisher the label and key that build.py chose for it. An agent of agents.csv has them already, from rule:agent, and `mine.py --check` makes sure that they are the same. It has its link to Wikidata from rule:agent-wikidata too. No other agent needs one: it is a Wikidata item, or has none.""" ;
+  dct:source table:publishers ;
+  dct:references issue:187, issue:197 ;
+  sh:runOnce true ;
+  sh:prefixes rule:prefixes ;
+  sh:construct """
+    CONSTRUCT { ?agent a bf:Agent ; rdfs:label ?label ; ab:agentKey ?agentKey }
+    WHERE {
+      ?row a t:Publisher ; xyz:agentUri ?agentUri ; xyz:label ?label ; xyz:agentKey ?agentKey .
+      BIND(IRI(?agentUri) AS ?agent)
+    }
+  """ .

@@ -187,7 +187,7 @@ because lib 1 carries almost no `sameAs` (just 7 of its 1,341 books).
   per source record (`libN:KEY`) and field. `dedup.py` replaces the field as it
   reads the record, before any signal is computed, so the ISBN/OCLC/title
   merges, the canonical lists and everything built from them (the MARC
-  harvest's ISBN search, the construct queries' Zotero fallbacks) see the
+  harvest's ISBN search, the rules' Zotero fallbacks) see the
   corrected value. An empty `value` drops the field. `was` must be Zotero's
   value exactly: a row whose `was` no longer matches is reported as stale and
   not applied, and a row for a record in neither scope is reported as unused.

@@ -5,11 +5,12 @@ include ../jena/version.mk
 ENDPOINT := http://localhost:3030/artists-books/sparql
 
 # What the staged build adds (PLAN.md): a graph for each rule set, and the
-# provenance and build record. Those two are TriG, with a named graph each,
-# which a query sees only if it asks with GRAPH.
+# provenance and build record of each of the two runs. Those are TriG, with two named
+# graphs between them, which a query sees only if it asks with GRAPH.
 RULE_SETS := $(filter-out prefixes shape,$(patsubst ../../rules/%.ttl,%,$(wildcard ../../rules/*.ttl)))
 STAGED_FILES := $(RULE_SETS:%=../../graph/%.ttl) \
-$(if $(RULE_SETS),../../graph/provenance.trig ../../graph/build.trig)
+../../graph/provenance.trig ../../graph/build.trig \
+../../graph/enrich-provenance.trig ../../graph/enrich-build.trig
 
 # The extracted tree records no version of its own, and fuseki-server exists
 # whatever version installed it -- so a bump to JENA_VERSION would
@@ -35,9 +36,6 @@ start: fuseki-server
 	if [ ! -e run/fuseki.pid ]; then \
 	mkdir -p run; \
 	./fuseki-server --quiet \
-	--file=../../graph/publications.ttl \
-	--file=../../graph/publishers.ttl \
-	--file=../../graph/sort-keys.ttl \
 	--file=../../sources/citations.ttl \
 	--file=../../sources/construction-methods.ttl \
 	--file=../../sources/subject-terms.ttl \

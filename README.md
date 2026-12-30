@@ -52,8 +52,7 @@ The stages, and where each is documented in depth:
    (`queries/`) copy the sources to plain RDF, and small SHACL rules
    (`rules/`) turn that into [BIBFRAME](https://www.loc.gov/bibframe/) plus a
    custom `ab:` namespace in `graph/*.ttl`, recording where each statement
-   came from. The rules replace larger CONSTRUCT queries, of which two are
-   left, for who published a work, where and when. → [`PLAN.md`](PLAN.md), [`rules/README.md`](rules/README.md).
+   came from. The rules have replaced much larger CONSTRUCT queries. → [`PLAN.md`](PLAN.md), [`rules/README.md`](rules/README.md).
    The citation edges are not
    constructed here — they are the frozen `sources/citations.ttl` (issue #82): 5,022
    citations link 3,896 books to 54 reference works. Two parallel local

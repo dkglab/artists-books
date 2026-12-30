@@ -3,9 +3,10 @@ PREFIX fxe: <http://sparql.xyz/facade-x/engine/>
 PREFIX prov: <http://www.w3.org/ns/prov#>
 PREFIX t: <https://dkglab.github.io/ns/artists-books/table#>
 
-# The tables that the rules read, copied to RDF as they are: the two lists of
-# works, and the lookup tables that the rules join. The counterpart of marc.rq. To
-# add a table, add a line to the list below and its file to TABLES in the Makefile.
+# The tables that the rules read, copied to RDF as they are. The counterpart of marc.rq.
+# The Makefile runs it once for each list of tables, and gives it the list as ?_tables:
+# queries/tables.csv for the first run of the rules, and queries/enrich-tables.csv for
+# the second. To add a table, add a line to one of them.
 #
 #   <…/table/relators/5>   a t:Relator ; t:position 5 ;
 #                          prov:wasDerivedFrom <…/file/sources/relators.csv> ;
@@ -20,8 +21,7 @@ CONSTRUCT {
 WHERE {
   SERVICE <x-sparql-anything:> {
     fxe:properties
-      fxe:content "name,class,file\nagents,Agent,sources/creators/agents.csv\nrelators,Relator,sources/relators.csv\n740-variant-titles,VariantTitle,sources/titles/740-variant-titles.csv\ndisplay-titles,DisplayTitle,sources/titles/display-titles.csv\nartists-books,ArtistsBook,sources/artists-books.csv\nreference-works,ReferenceWork,sources/reference-works.csv\nlanguages,Language,sources/languages.csv\nconstruction-decisions,ConstructionDecision,sources/construction/decisions.csv\nconstruction-occurrences,ConstructionOccurrence,sources/construction/occurrences.csv\nsubject-decisions,SubjectDecision,sources/subjects/decisions.csv\nsubject-occurrences,SubjectOccurrence,sources/subjects/occurrences.csv\nartstor-ssid,ArtstorLink,sources/artstor-ssid.csv\nssid-media,ImageFile,sources/ssid-media.csv" ;
-      fxe:media-type "text/csv" ;
+      fxe:location ?_tables ;
       fxe:csv.headers "true" .
     ?table xyz:name ?name ; xyz:class ?className ; xyz:file ?file .
 

@@ -2,7 +2,7 @@
 """Fail unless the RDF copies of the sources say exactly what the sources say.
 
     python3 tools/staged-build/check_copy.py marc graph/source/marc.nt
-    python3 tools/staged-build/check_copy.py tables graph/source/tables.nt TABLE.csv...
+    python3 tools/staged-build/check_copy.py tables graph/source/tables.nt queries/tables.csv
 
 Works out every triple that queries/marc.rq or queries/tables.rq should give,
 directly from the XML or the CSVs, and compares that with the copy. This
@@ -11,7 +11,6 @@ catches a SPARQL Anything release that reads text differently, as 1.3.0 did
 """
 import csv
 import glob
-import re
 import sys
 import xml.etree.ElementTree as ET
 
@@ -74,15 +73,10 @@ def expected_marc():
                         yield from value(subfield, sf)
 
 
-def listed_tables():
-    """The (name, class, file) list that queries/tables.rq carries as a CSV."""
-    with open("queries/tables.rq", encoding="utf-8") as query:
-        content, = re.findall(r'fxe:content "(name,class,file[^"]*)"', query.read())
-    return [tuple(row) for row in csv.reader(content.split("\\n")[1:])]
-
-
-def expected_tables():
-    for name, row_class, path in listed_tables():
+def expected_tables(tables):
+    with open(tables, encoding="utf-8", newline="") as rows:
+        listed = [(row["name"], row["class"], row["file"]) for row in csv.DictReader(rows)]
+    for name, row_class, path in listed:
         with open(path, encoding="utf-8", newline="") as rows:
             for i, cells in enumerate(csv.DictReader(rows), 1):
                 row = iri(f"{AB}table/{name}/{i}")
@@ -95,10 +89,11 @@ def expected_tables():
 
 
 def main():
-    kind, copy, *files = sys.argv[1:]
-    expected = {"marc": expected_marc, "tables": expected_tables}[kind]
-    if kind == "tables" and set(files) != {path for _, _, path in listed_tables()}:
-        sys.exit("queries/tables.rq and the Makefile's TABLES list different files")
+    kind, copy, *tables = sys.argv[1:]
+
+    def expected():
+        return {"marc": expected_marc, "tables": expected_tables}[kind](*tables)
+
     # Hashes, since three million triples of text would take over 1 GB.
     want = {hash(t) for t in expected()}
     have = {hash(t) for t in triples(copy)}

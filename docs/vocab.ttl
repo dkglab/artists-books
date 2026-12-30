@@ -55,13 +55,13 @@ ab:agentKey a rdf:Property ;
 
 ab:agentPerName a rdf:Property ;
     rdfs:label "agent per name" ;
-    rdfs:comment "True of a bf:Publication whose bflc:simpleAgent names (the literal split on \";\") each resolved to one bf:agent of its own, no two to the same agent. The graph does not pair a name with its agent, so only such a publication's agents may be shown in place of its catalogued names. Absent otherwise. Emitted by queries/publishers.rq from sources/publishers/publishers.csv." ;
+    rdfs:comment "True of a bf:Publication whose bflc:simpleAgent names (the literal split on \";\") each resolved to one bf:agent of its own, no two to the same agent. The graph does not pair a name with its agent, so only such a publication's agents may be shown in place of its catalogued names. Absent otherwise. Emitted by rules/publishers.ttl from sources/publishers/publishers.csv." ;
     rdfs:domain bf:Publication ;
     rdfs:range xsd:boolean .
 
 ab:sortKey a rdf:Property ;
     rdfs:label "sort key" ;
-    rdfs:comment "The key an index orders a node by: its label (skos:prefLabel, else rdfs:label) lower-cased, with leading characters that are neither letters nor digits removed and Latin accents folded to their base letters, so that \"<Usus>, typography, and artists' books\" files under U and \"Álvarez\" among the A's. Compare keys by plain code point, not by a locale collation, which would ignore spaces and so lose word-by-word order. Computed for every labelled node by queries/sort-keys.rq into graph/sort-keys.ttl." ;
+    rdfs:comment "The key an index orders a node by: its label (skos:prefLabel, else rdfs:label) lower-cased, with leading characters that are neither letters nor digits removed and Latin accents folded to their base letters, so that \"<Usus>, typography, and artists' books\" files under U and \"Álvarez\" among the A's. Compare keys by plain code point, not by a locale collation, which would ignore spaces and so lose word-by-word order. Computed for every labelled node by rules/sort-keys.ttl into graph/sort-keys.ttl." ;
     rdfs:range xsd:string .
 
 ab:Citation a rdfs:Class ;
@@ -265,6 +265,14 @@ t:ArtstorLink a rdfs:Class ;
 t:ImageFile a rdfs:Class ;
     rdfs:label "Image file row" ;
     rdfs:comment "A row of sources/ssid-media.csv, which gives the place, size and description of the image of a JSTOR Forum record. The row, not the image, which is an ab:SourceImage." .
+
+t:DateDecision a rdfs:Class ;
+    rdfs:label "Date decision row" ;
+    rdfs:comment "A row of sources/dates/decisions.csv, which replaces a work's Zotero date by hand, or removes it if the row has none." .
+
+t:Publisher a rdfs:Class ;
+    rdfs:label "Publisher row" ;
+    rdfs:comment "A row of sources/publishers/publishers.csv, which says which agent a publisher named in a publication's bflc:simpleAgent is. The row, not the publisher, which is a bf:Agent." .
 
 t:position a rdf:Property ;
     rdfs:label "position" ;

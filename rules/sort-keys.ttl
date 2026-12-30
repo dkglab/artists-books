@@ -1,0 +1,56 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix rule: <https://dkglab.github.io/ns/artists-books/rule/> .
+@prefix graph: <https://dkglab.github.io/ns/artists-books/graph/> .
+@prefix file: <https://dkglab.github.io/ns/artists-books/file/sources/> .
+@prefix issue: <https://github.com/dkglab/artists-books/issues/> .
+
+# What the site's indexes are ordered by. A sort key is made from a label, wherever that
+# comes from, so this rule set is in the second run of the rules (ENRICHMENT in the
+# Makefile), which reads the graphs that the first run made, the citations and the SKOS
+# schemes. rule:sort-key is in layer 1, after rules/publishers.ttl has labelled the
+# publishers.
+#
+# This is the only copy of the folding. SPARQL has no functions of one's own, so the web
+# queries read the key (?x ab:sortKey ?sortKey) instead of working it out. Order by it as
+# plain text, which keeps an index word by word ("art brut" < "art history" < "artists").
+# A collation (arq:collation) wouldn't, because Java's ignores spaces.
+
+rule:sort-keys a sh:RuleSet ;
+  rdfs:label "Sort keys: what the site's indexes are ordered by" ;
+  sh:hasRule rule:sort-key .
+
+rule:sort-key a sh:SPARQLRule ;
+  rdfs:label "Sort key from a label" ;
+  dct:description """Gives everything that has a label a key to order it by: the label in lower case, without the punctuation it starts with, and with accented Latin letters turned into plain ones. "<Usus>, typography" becomes "usus>, typography", and "Øvstebø" becomes "ovstebo". So an index has a title under its first letter, and accented names among the others. The label is the skos:prefLabel if there is one, or else the rdfs:label. Nothing has more than one of either. If something did, its key would be the first of theirs.""" ;
+  dct:source graph:agents, graph:contributions, graph:descriptions, graph:languages,
+    graph:publishers, graph:related-works, graph:titles, graph:works,
+    file:citations.ttl, file:construction-methods.ttl, file:subject-terms.ttl, file:image-view-types.ttl ;
+  dct:references issue:182 ;
+  sh:layer 1 ;
+  sh:runOnce true ;
+  sh:prefixes rule:prefixes ;
+  sh:construct """
+    CONSTRUCT { ?node ab:sortKey ?sortKey }
+    WHERE {
+      SELECT ?node (MIN(?key) AS ?sortKey) WHERE {
+        { ?node skos:prefLabel ?label }
+        UNION
+        { ?node rdfs:label ?label FILTER NOT EXISTS { ?node skos:prefLabel ?preferred } }
+        BIND(REPLACE(LCASE(STR(?label)), "^[^\\\\p{L}\\\\p{N}]+", "") AS ?key0)
+        # Accents that are characters of their own, and then the letters that have one.
+        BIND(REPLACE(?key0, "\\\\p{M}", "") AS ?key1)
+        BIND(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(?key1,
+               "[àáâãäåāăą]", "a"), "æ", "ae"), "[çćĉċč]", "c"), "[ďđð]", "d"),
+               "[èéêëēĕėęě]", "e"), "[ĝğġģ]", "g"), "[ĥħ]", "h") AS ?key2)
+        BIND(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(?key2,
+               "[ìíîïĩīĭįı]", "i"), "ĵ", "j"), "ķ", "k"), "[ĺļľŀł]", "l"),
+               "[ñńņňŉŋ]", "n"), "[òóôõöøōŏő]", "o"), "œ", "oe") AS ?key3)
+        BIND(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(?key3,
+               "[ŕŗř]", "r"), "[śŝşšſ]", "s"), "ß", "ss"), "[ţťŧ]", "t"), "þ", "th"),
+               "[ùúûüũūŭůűų]", "u"), "ŵ", "w"), "[ýÿŷ]", "y") AS ?key4)
+        BIND(REPLACE(?key4, "[źżž]", "z") AS ?key)
+      } GROUP BY ?node
+    }
+  """ .

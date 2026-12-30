@@ -11,7 +11,7 @@ PREFIX xsd:     <http://www.w3.org/2001/XMLSchema#>
 # Feeds both the publishers index and the per-publisher detail page, so every
 # /publisher/ link on the book and reference pages resolves.
 #
-# The agents come from graph/publishers.ttl (queries/publishers.rq, from
+# The agents come from graph/publishers.ttl (rules/publishers.ttl, from
 # sources/publishers/publishers.csv). Each has one rdfs:label and one
 # ab:agentKey, so grouping by agent yields one row, and one page, each. A
 # press also credited in a 710 is the creator agent itself, so it can have a

@@ -1,0 +1,922 @@
+@base <https://dkglab.github.io/ns/artists-books/> .
+@prefix ab: <https://dkglab.github.io/ns/artists-books/> .
+@prefix bf: <http://id.loc.gov/ontologies/bibframe/> .
+@prefix bflc: <http://id.loc.gov/ontologies/bflc/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix m: <https://dkglab.github.io/ns/artists-books/marc#> .
+@prefix madsrdf: <http://www.loc.gov/mads/rdf/v1#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rule: <https://dkglab.github.io/ns/artists-books/rule/> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix t: <https://dkglab.github.io/ns/artists-books/table#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix xyz: <http://sparql.xyz/facade-x/data/> .
+
+<marc/book/6YWZ5K35/4>
+  m:position 4 ;
+  m:tag "008" ;
+  m:value "170810s196u    enk           000 p eng d" .
+
+<marc/book/6YWZ5K35/17/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Nottingham :" .
+
+<marc/book/6YWZ5K35/17/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "Tarasque Press," .
+
+<marc/book/6YWZ5K35/17/3>
+  m:code "c" ;
+  m:position 3 ;
+  m:value "[196-?]" .
+
+<marc/book/6YWZ5K35/17>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 17 ;
+  m:subfield <marc/book/6YWZ5K35/17/1> ;
+  m:subfield <marc/book/6YWZ5K35/17/2> ;
+  m:subfield <marc/book/6YWZ5K35/17/3> ;
+  m:tag "260" .
+
+<marc/book/6YWZ5K35>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/6YWZ5K35.xml> ;
+  m:field <marc/book/6YWZ5K35/17> ;
+  m:field <marc/book/6YWZ5K35/4> ;
+  m:key "6YWZ5K35" ;
+  m:track "book" .
+
+<marc/book/69DDF8IF/5>
+  m:position 5 ;
+  m:tag "008" ;
+  m:value "930504r19861985xxu084            vleng  " .
+
+<marc/book/69DDF8IF/13/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "United States :" .
+
+<marc/book/69DDF8IF/13/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "[s.n.," .
+
+<marc/book/69DDF8IF/13/3>
+  m:code "c" ;
+  m:position 3 ;
+  m:value "1985]" .
+
+<marc/book/69DDF8IF/13/4>
+  m:code "a" ;
+  m:position 4 ;
+  m:value "United States :" .
+
+<marc/book/69DDF8IF/13/5>
+  m:code "b" ;
+  m:position 5 ;
+  m:value "RCA/Columbia Pictures Home Video," .
+
+<marc/book/69DDF8IF/13/6>
+  m:code "c" ;
+  m:position 6 ;
+  m:value "[1986?]" .
+
+<marc/book/69DDF8IF/13>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 13 ;
+  m:subfield <marc/book/69DDF8IF/13/1> ;
+  m:subfield <marc/book/69DDF8IF/13/2> ;
+  m:subfield <marc/book/69DDF8IF/13/3> ;
+  m:subfield <marc/book/69DDF8IF/13/4> ;
+  m:subfield <marc/book/69DDF8IF/13/5> ;
+  m:subfield <marc/book/69DDF8IF/13/6> ;
+  m:tag "260" .
+
+<marc/book/69DDF8IF>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/69DDF8IF.xml> ;
+  m:field <marc/book/69DDF8IF/13> ;
+  m:field <marc/book/69DDF8IF/5> ;
+  m:key "69DDF8IF" ;
+  m:track "book" .
+
+<marc/book/E8XCM6LH/6>
+  m:position 6 ;
+  m:tag "008" ;
+  m:value "190212s2008    fr |||||      00| ||fre c" .
+
+<marc/book/E8XCM6LH/17/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Paris" .
+
+<marc/book/E8XCM6LH/17/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "Adrien Maeght Editeur" .
+
+<marc/book/E8XCM6LH/17/3>
+  m:code "c" ;
+  m:position 3 ;
+  m:value "2008" .
+
+<marc/book/E8XCM6LH/17>
+  m:ind1 " " ;
+  m:ind2 "1" ;
+  m:position 17 ;
+  m:subfield <marc/book/E8XCM6LH/17/1> ;
+  m:subfield <marc/book/E8XCM6LH/17/2> ;
+  m:subfield <marc/book/E8XCM6LH/17/3> ;
+  m:tag "264" .
+
+<marc/book/E8XCM6LH/18/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Talant, France" .
+
+<marc/book/E8XCM6LH/18/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "Les Doigts qui rêvent" .
+
+<marc/book/E8XCM6LH/18/3>
+  m:code "c" ;
+  m:position 3 ;
+  m:value "2008" .
+
+<marc/book/E8XCM6LH/18>
+  m:ind1 " " ;
+  m:ind2 "1" ;
+  m:position 18 ;
+  m:subfield <marc/book/E8XCM6LH/18/1> ;
+  m:subfield <marc/book/E8XCM6LH/18/2> ;
+  m:subfield <marc/book/E8XCM6LH/18/3> ;
+  m:tag "264" .
+
+<marc/book/E8XCM6LH>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/E8XCM6LH.xml> ;
+  m:field <marc/book/E8XCM6LH/17> ;
+  m:field <marc/book/E8XCM6LH/18> ;
+  m:field <marc/book/E8XCM6LH/6> ;
+  m:key "E8XCM6LH" ;
+  m:track "book" .
+
+<marc/book/REW7278Y/4>
+  m:position 4 ;
+  m:tag "008" ;
+  m:value "760130s1976    xx a          000 0 eng  " .
+
+<marc/book/REW7278Y/16/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "[s.l. :" .
+
+<marc/book/REW7278Y/16/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "S. Mihal] ;" .
+
+<marc/book/REW7278Y/16/3>
+  m:code "a" ;
+  m:position 3 ;
+  m:value "Rochester, N.Y. :" .
+
+<marc/book/REW7278Y/16/4>
+  m:code "b" ;
+  m:position 4 ;
+  m:value "distributed by Light Impressions Corp., by Light Impressions," .
+
+<marc/book/REW7278Y/16/5>
+  m:code "c" ;
+  m:position 5 ;
+  m:value "c1976." .
+
+<marc/book/REW7278Y/16>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 16 ;
+  m:subfield <marc/book/REW7278Y/16/1> ;
+  m:subfield <marc/book/REW7278Y/16/2> ;
+  m:subfield <marc/book/REW7278Y/16/3> ;
+  m:subfield <marc/book/REW7278Y/16/4> ;
+  m:subfield <marc/book/REW7278Y/16/5> ;
+  m:tag "260" .
+
+<marc/book/REW7278Y>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/REW7278Y.xml> ;
+  m:field <marc/book/REW7278Y/16> ;
+  m:field <marc/book/REW7278Y/4> ;
+  m:key "REW7278Y" ;
+  m:track "book" .
+
+<marc/book/RPQ8WPTA/5>
+  m:position 5 ;
+  m:tag "008" ;
+  m:value "060314s200u    pau           000 0 eng d" .
+
+<marc/book/RPQ8WPTA/12/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "[Philadelphia :" .
+
+<marc/book/RPQ8WPTA/12/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "Alice Austin," .
+
+<marc/book/RPQ8WPTA/12/3>
+  m:code "c" ;
+  m:position 3 ;
+  m:value "2005}" .
+
+<marc/book/RPQ8WPTA/12>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 12 ;
+  m:subfield <marc/book/RPQ8WPTA/12/1> ;
+  m:subfield <marc/book/RPQ8WPTA/12/2> ;
+  m:subfield <marc/book/RPQ8WPTA/12/3> ;
+  m:tag "260" .
+
+<marc/book/RPQ8WPTA>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/RPQ8WPTA.xml> ;
+  m:field <marc/book/RPQ8WPTA/12> ;
+  m:field <marc/book/RPQ8WPTA/5> ;
+  m:key "RPQ8WPTA" ;
+  m:track "book" .
+
+<marc/book/S4LK2R8J/7/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Racine, Wis. :" .
+
+<marc/book/S4LK2R8J/7/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "Chimera Farm Press," .
+
+<marc/book/S4LK2R8J/7/3>
+  m:code "c" ;
+  m:position 3 ;
+  m:value "1985." .
+
+<marc/book/S4LK2R8J/7>
+  m:ind1 " " ;
+  m:ind2 "1" ;
+  m:position 7 ;
+  m:subfield <marc/book/S4LK2R8J/7/1> ;
+  m:subfield <marc/book/S4LK2R8J/7/2> ;
+  m:subfield <marc/book/S4LK2R8J/7/3> ;
+  m:tag "264" .
+
+<marc/book/S4LK2R8J/8/1>
+  m:code "c" ;
+  m:position 1 ;
+  m:value "©1984" .
+
+<marc/book/S4LK2R8J/8>
+  m:ind1 " " ;
+  m:ind2 "1" ;
+  m:position 8 ;
+  m:subfield <marc/book/S4LK2R8J/8/1> ;
+  m:tag "264" .
+
+<marc/book/S4LK2R8J>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/S4LK2R8J.xml> ;
+  m:field <marc/book/S4LK2R8J/7> ;
+  m:field <marc/book/S4LK2R8J/8> ;
+  m:key "S4LK2R8J" ;
+  m:track "book" .
+
+<marc/book/SQ3TMN5P/6>
+  m:position 6 ;
+  m:tag "008" ;
+  m:value "130306s2011    xx ||| |      |   i|eng c" .
+
+<marc/book/SQ3TMN5P/20/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "[S.l.]" .
+
+<marc/book/SQ3TMN5P/20/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "Raking Leaves" .
+
+<marc/book/SQ3TMN5P/20/3>
+  m:code "c" ;
+  m:position 3 ;
+  m:value "2011" .
+
+<marc/book/SQ3TMN5P/20>
+  m:ind1 " " ;
+  m:ind2 "1" ;
+  m:position 20 ;
+  m:subfield <marc/book/SQ3TMN5P/20/1> ;
+  m:subfield <marc/book/SQ3TMN5P/20/2> ;
+  m:subfield <marc/book/SQ3TMN5P/20/3> ;
+  m:tag "264" .
+
+<marc/book/SQ3TMN5P/21/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Amsterdam" .
+
+<marc/book/SQ3TMN5P/21/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "IDEA Books[distributor]" .
+
+<marc/book/SQ3TMN5P/21/3>
+  m:code "c" ;
+  m:position 3 ;
+  m:value "2011" .
+
+<marc/book/SQ3TMN5P/21>
+  m:ind1 " " ;
+  m:ind2 "1" ;
+  m:position 21 ;
+  m:subfield <marc/book/SQ3TMN5P/21/1> ;
+  m:subfield <marc/book/SQ3TMN5P/21/2> ;
+  m:subfield <marc/book/SQ3TMN5P/21/3> ;
+  m:tag "264" .
+
+<marc/book/SQ3TMN5P/22/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Santa Monica" .
+
+<marc/book/SQ3TMN5P/22/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "Ram Publications[distributor]" .
+
+<marc/book/SQ3TMN5P/22/3>
+  m:code "c" ;
+  m:position 3 ;
+  m:value "2011" .
+
+<marc/book/SQ3TMN5P/22>
+  m:ind1 " " ;
+  m:ind2 "1" ;
+  m:position 22 ;
+  m:subfield <marc/book/SQ3TMN5P/22/1> ;
+  m:subfield <marc/book/SQ3TMN5P/22/2> ;
+  m:subfield <marc/book/SQ3TMN5P/22/3> ;
+  m:tag "264" .
+
+<marc/book/SQ3TMN5P>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/SQ3TMN5P.xml> ;
+  m:field <marc/book/SQ3TMN5P/20> ;
+  m:field <marc/book/SQ3TMN5P/21> ;
+  m:field <marc/book/SQ3TMN5P/22> ;
+  m:field <marc/book/SQ3TMN5P/6> ;
+  m:key "SQ3TMN5P" ;
+  m:track "book" .
+
+<marc/book/TWILX53Y/4>
+  m:position 4 ;
+  m:tag "008" ;
+  m:value "120504s2012    enka          000 0 eng d" .
+
+<marc/book/TWILX53Y/16/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Brighton, England :" .
+
+<marc/book/TWILX53Y/16/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "Photoworks," .
+
+<marc/book/TWILX53Y/16/3>
+  m:code "c" ;
+  m:position 3 ;
+  m:value "2012" .
+
+<marc/book/TWILX53Y/16>
+  m:ind1 " " ;
+  m:ind2 "1" ;
+  m:position 16 ;
+  m:subfield <marc/book/TWILX53Y/16/1> ;
+  m:subfield <marc/book/TWILX53Y/16/2> ;
+  m:subfield <marc/book/TWILX53Y/16/3> ;
+  m:tag "260" .
+
+<marc/book/TWILX53Y/17/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Brighton, England :" .
+
+<marc/book/TWILX53Y/17/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "Photoworks," .
+
+<marc/book/TWILX53Y/17/3>
+  m:code "c" ;
+  m:position 3 ;
+  m:value "©2012" .
+
+<marc/book/TWILX53Y/17>
+  m:ind1 " " ;
+  m:ind2 "1" ;
+  m:position 17 ;
+  m:subfield <marc/book/TWILX53Y/17/1> ;
+  m:subfield <marc/book/TWILX53Y/17/2> ;
+  m:subfield <marc/book/TWILX53Y/17/3> ;
+  m:tag "264" .
+
+<marc/book/TWILX53Y>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/TWILX53Y.xml> ;
+  m:field <marc/book/TWILX53Y/16> ;
+  m:field <marc/book/TWILX53Y/17> ;
+  m:field <marc/book/TWILX53Y/4> ;
+  m:key "TWILX53Y" ;
+  m:track "book" .
+
+<marc/book/VBBTJ22F/4>
+  m:position 4 ;
+  m:tag "008" ;
+  m:value "990720c19999999enkbx-p-o-----0---a0eng-c" .
+
+<marc/book/VBBTJ22F/19/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Harrow, England :" .
+
+<marc/book/VBBTJ22F/19/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "Gramophone Publications" .
+
+<marc/book/VBBTJ22F/19>
+  m:ind1 " " ;
+  m:ind2 "1" ;
+  m:position 19 ;
+  m:subfield <marc/book/VBBTJ22F/19/1> ;
+  m:subfield <marc/book/VBBTJ22F/19/2> ;
+  m:tag "264" .
+
+<marc/book/VBBTJ22F/20/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "London :" .
+
+<marc/book/VBBTJ22F/20/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "Songlines Publishing Ltd" .
+
+<marc/book/VBBTJ22F/20>
+  m:ind1 "2" ;
+  m:ind2 "1" ;
+  m:position 20 ;
+  m:subfield <marc/book/VBBTJ22F/20/1> ;
+  m:subfield <marc/book/VBBTJ22F/20/2> ;
+  m:tag "264" .
+
+<marc/book/VBBTJ22F/21/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "London :" .
+
+<marc/book/VBBTJ22F/21/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "Mark Allen Group" .
+
+<marc/book/VBBTJ22F/21>
+  m:ind1 "2" ;
+  m:ind2 "1" ;
+  m:position 21 ;
+  m:subfield <marc/book/VBBTJ22F/21/1> ;
+  m:subfield <marc/book/VBBTJ22F/21/2> ;
+  m:tag "264" .
+
+<marc/book/VBBTJ22F/22/1>
+  m:code "3" ;
+  m:position 1 ;
+  m:value "<2016-> :" .
+
+<marc/book/VBBTJ22F/22/2>
+  m:code "a" ;
+  m:position 2 ;
+  m:value "London :" .
+
+<marc/book/VBBTJ22F/22/3>
+  m:code "b" ;
+  m:position 3 ;
+  m:value "MA Music Leisure and Travel Ltd." .
+
+<marc/book/VBBTJ22F/22>
+  m:ind1 "3" ;
+  m:ind2 "1" ;
+  m:position 22 ;
+  m:subfield <marc/book/VBBTJ22F/22/1> ;
+  m:subfield <marc/book/VBBTJ22F/22/2> ;
+  m:subfield <marc/book/VBBTJ22F/22/3> ;
+  m:tag "264" .
+
+<marc/book/VBBTJ22F>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/VBBTJ22F.xml> ;
+  m:field <marc/book/VBBTJ22F/19> ;
+  m:field <marc/book/VBBTJ22F/20> ;
+  m:field <marc/book/VBBTJ22F/21> ;
+  m:field <marc/book/VBBTJ22F/22> ;
+  m:field <marc/book/VBBTJ22F/4> ;
+  m:key "VBBTJ22F" ;
+  m:track "book" .
+
+<marc/book/W8CEVX5V/4>
+  m:position 4 ;
+  m:tag "008" ;
+  m:value "030612t20022002gaua          000 0 eng d" .
+
+<marc/book/W8CEVX5V/11/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Atlanta, Ga. :" .
+
+<marc/book/W8CEVX5V/11/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "Nexus Press ;" .
+
+<marc/book/W8CEVX5V/11/3>
+  m:code "a" ;
+  m:position 3 ;
+  m:value "[Place of publication not identified] :" .
+
+<marc/book/W8CEVX5V/11/4>
+  m:code "b" ;
+  m:position 4 ;
+  m:value "Unica T," .
+
+<marc/book/W8CEVX5V/11/5>
+  m:code "c" ;
+  m:position 5 ;
+  m:value "[2002]" .
+
+<marc/book/W8CEVX5V/11>
+  m:ind1 " " ;
+  m:ind2 "1" ;
+  m:position 11 ;
+  m:subfield <marc/book/W8CEVX5V/11/1> ;
+  m:subfield <marc/book/W8CEVX5V/11/2> ;
+  m:subfield <marc/book/W8CEVX5V/11/3> ;
+  m:subfield <marc/book/W8CEVX5V/11/4> ;
+  m:subfield <marc/book/W8CEVX5V/11/5> ;
+  m:tag "264" .
+
+<marc/book/W8CEVX5V/12/1>
+  m:code "c" ;
+  m:position 1 ;
+  m:value "©2002." .
+
+<marc/book/W8CEVX5V/12>
+  m:ind1 " " ;
+  m:ind2 "4" ;
+  m:position 12 ;
+  m:subfield <marc/book/W8CEVX5V/12/1> ;
+  m:tag "264" .
+
+<marc/book/W8CEVX5V>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/W8CEVX5V.xml> ;
+  m:field <marc/book/W8CEVX5V/11> ;
+  m:field <marc/book/W8CEVX5V/12> ;
+  m:field <marc/book/W8CEVX5V/4> ;
+  m:key "W8CEVX5V" ;
+  m:track "book" .
+
+<marc/reference/23XXDBF4/4>
+  m:position 4 ;
+  m:tag "008" ;
+  m:value "840927s1984    wiuah    bc   001 0 eng  " .
+
+<marc/reference/23XXDBF4/17/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Mt. Horeb, WI :" .
+
+<marc/reference/23XXDBF4/17/2>
+  m:code "b" ;
+  m:position 2 ;
+  m:value "Perishable Press," .
+
+<marc/reference/23XXDBF4/17/3>
+  m:code "c" ;
+  m:position 3 ;
+  m:value "1984." .
+
+<marc/reference/23XXDBF4/17>
+  m:ind1 " " ;
+  m:ind2 " " ;
+  m:position 17 ;
+  m:subfield <marc/reference/23XXDBF4/17/1> ;
+  m:subfield <marc/reference/23XXDBF4/17/2> ;
+  m:subfield <marc/reference/23XXDBF4/17/3> ;
+  m:tag "260" .
+
+<marc/reference/23XXDBF4>
+  prov:wasDerivedFrom <file/sources/marc/reference-works-marc/23XXDBF4.xml> ;
+  m:field <marc/reference/23XXDBF4/17> ;
+  m:field <marc/reference/23XXDBF4/4> ;
+  m:key "23XXDBF4" ;
+  m:track "reference" .
+
+<table/artists-books/866>
+  xyz:canonicalKey "TWILX53Y" ;
+  xyz:canonicalLib "3" ;
+  xyz:creators "Antony Gormley" ;
+  xyz:date "0198-00-00 198-" ;
+  xyz:numPages "1 v. (un" ;
+  xyz:place "Newburyport, MA" ;
+  xyz:publisher "Journeyman Press" ;
+  xyz:sourceKeys "3:TWILX53Y; 2:6VT3SRW7" ;
+  xyz:title "Artist book" ;
+  a t:ArtistsBook ;
+  prov:wasDerivedFrom <file/sources/artists-books.csv> ;
+  t:position 866 .
+
+<table/artists-books/1245>
+  xyz:canonicalKey "W8CEVX5V" ;
+  xyz:canonicalLib "3" ;
+  xyz:creators "David Stairs" ;
+  xyz:date "1983-00-00 1983" ;
+  xyz:extra "Additional WorldCat records available" ;
+  xyz:held "true" ;
+  xyz:language "English" ;
+  xyz:place "[Place of publication not identified]" ;
+  xyz:publisher "David Stairs" ;
+  xyz:sourceKeys "3:W8CEVX5V; 2:BGKIXTGK; 1:ITFVWI5E" ;
+  xyz:title "Boundless" ;
+  xyz:url "http://www.worldcat.org/oclc/9032722" ;
+  a t:ArtistsBook ;
+  prov:wasDerivedFrom <file/sources/artists-books.csv> ;
+  t:position 1245 .
+
+<table/artists-books/1515>
+  xyz:canonicalKey "6YWZ5K35" ;
+  xyz:canonicalLib "3" ;
+  xyz:creators "Simon Cutts" ;
+  xyz:date "0000-00-00 0000 u" ;
+  xyz:extra "OCLC: 3368332" ;
+  xyz:language "English" ;
+  xyz:place "Nottingham" ;
+  xyz:publisher "Tarasque Press" ;
+  xyz:sourceKeys "3:6YWZ5K35; 2:9UCRT3AQ" ;
+  xyz:title "Claude Monet in his water-garden" ;
+  xyz:url "http://www.worldcat.org/oclc/3368332" ;
+  a t:ArtistsBook ;
+  prov:wasDerivedFrom <file/sources/artists-books.csv> ;
+  t:position 1515 .
+
+<table/artists-books/1615>
+  xyz:canonicalKey "9PPNQYXC" ;
+  xyz:canonicalLib "3" ;
+  xyz:creators "Steven Leiber" ;
+  xyz:date "0000-00-19 19" ;
+  xyz:extra "ID: VCU_ALMA21374746740001101" ;
+  xyz:sourceKeys "3:9PPNQYXC; 2:4NQUCVSI" ;
+  xyz:title "Conceptual art postcards" ;
+  a t:ArtistsBook ;
+  prov:wasDerivedFrom <file/sources/artists-books.csv> ;
+  t:position 1615 .
+
+<table/artists-books/2670>
+  xyz:canonicalKey "WRQZE662" ;
+  xyz:canonicalLib "3" ;
+  xyz:creators "John Eric Broaddus" ;
+  xyz:date "0000-00-00 n.d. mid-1980s" ;
+  xyz:numPages "104 leaves" ;
+  xyz:sourceKeys "3:WRQZE662; 2:HWR6HGN8" ;
+  xyz:title "France" ;
+  xyz:url "[No WorldCat record found, 9/21/21]" ;
+  a t:ArtistsBook ;
+  prov:wasDerivedFrom <file/sources/artists-books.csv> ;
+  t:position 2670 .
+
+<table/artists-books/3768>
+  xyz:canonicalKey "E8XCM6LH" ;
+  xyz:canonicalLib "3" ;
+  xyz:creators "Warja Honegger-Lavater; Warja Lavater; Charles Perrault; Warja Lavater; Warja Lavater" ;
+  xyz:date "1965-00-00 1965" ;
+  xyz:language "French" ;
+  xyz:place "Paris" ;
+  xyz:publisher "Adrien Maeght" ;
+  xyz:sourceKeys "3:E8XCM6LH; 2:BQHJAG5E" ;
+  xyz:title "Le petit Chaperon Rouge" ;
+  xyz:url "http://www.worldcat.org/oclc/1078703104" ;
+  a t:ArtistsBook ;
+  prov:wasDerivedFrom <file/sources/artists-books.csv> ;
+  t:position 3768 .
+
+<table/artists-books/4163>
+  xyz:canonicalKey "RPQ8WPTA" ;
+  xyz:canonicalLib "3" ;
+  xyz:creators "Alice Austin" ;
+  xyz:date "2005-00-00 2005" ;
+  xyz:place "Philadelphia, PA" ;
+  xyz:publisher "Alice Austin" ;
+  xyz:sourceKeys "3:RPQ8WPTA; 2:SJVCZ6DW" ;
+  xyz:title "Meatball math" ;
+  a t:ArtistsBook ;
+  prov:wasDerivedFrom <file/sources/artists-books.csv> ;
+  t:position 4163 .
+
+<table/artists-books/5501>
+  xyz:canonicalKey "S4LK2R8J" ;
+  xyz:canonicalLib "3" ;
+  xyz:creators "Caren Heft" ;
+  xyz:date "1985-00-00 1985" ;
+  xyz:extra "ID: VCU_ALMA21361824330001101" ;
+  xyz:place "Racine, WI" ;
+  xyz:publisher "Chimera Farm Press" ;
+  xyz:sourceKeys "3:S4LK2R8J; 2:9BFS772V" ;
+  xyz:title "River of passing" ;
+  a t:ArtistsBook ;
+  prov:wasDerivedFrom <file/sources/artists-books.csv> ;
+  t:position 5501 .
+
+<table/artists-books/5656>
+  xyz:canonicalKey "69DDF8IF" ;
+  xyz:canonicalLib "3" ;
+  xyz:date "2014-00-00 2014" ;
+  xyz:extra "ID: VCU_ALMA21453328500001101" ;
+  xyz:place "Richmond, VA" ;
+  xyz:publisher "Publisher not identified" ;
+  xyz:sourceKeys "3:69DDF8IF; 2:QZUBTVJ2" ;
+  xyz:title "Screen test" ;
+  a t:ArtistsBook ;
+  prov:wasDerivedFrom <file/sources/artists-books.csv> ;
+  t:position 5656 .
+
+<table/artists-books/5677>
+  xyz:canonicalKey "H2KM6DYY" ;
+  xyz:canonicalLib "3" ;
+  xyz:creators "Future Akins" ;
+  xyz:date "1982" ;
+  xyz:language "English" ;
+  xyz:publisher "Future Akins" ;
+  xyz:sourceKeys "3:H2KM6DYY; 2:ZS3MMAGI" ;
+  xyz:title "Secrets" ;
+  a t:ArtistsBook ;
+  prov:wasDerivedFrom <file/sources/artists-books.csv> ;
+  t:position 5677 .
+
+<table/artists-books/5960>
+  xyz:canonicalKey "VBBTJ22F" ;
+  xyz:canonicalLib "3" ;
+  xyz:creators "Susan Harlan; National Museum of Women in the Arts (U.S.); National Museum of Women in the Arts (U.S.); Library Fellows" ;
+  xyz:date "1993-00-00 1993" ;
+  xyz:language "English" ;
+  xyz:place "Washington, DC" ;
+  xyz:publisher "National Museum of Women in the Arts" ;
+  xyz:sourceKeys "3:VBBTJ22F; 2:A7FBTFUS" ;
+  xyz:title "Song lines" ;
+  xyz:url "http://www.worldcat.org/oclc/45902819" ;
+  a t:ArtistsBook ;
+  prov:wasDerivedFrom <file/sources/artists-books.csv> ;
+  t:position 5960 .
+
+<table/artists-books/6018>
+  xyz:canonicalKey "SQ3TMN5P" ;
+  xyz:canonicalLib "3" ;
+  xyz:creators "Bani Abidi" ;
+  xyz:date "2011-00-00 2011" ;
+  xyz:extra "ID: VCU_ALMA21432860480001101" ;
+  xyz:place "Place of publication not identified" ;
+  xyz:publisher "Raking Leaves" ;
+  xyz:sourceKeys "3:SQ3TMN5P; 2:SMT3NJN9" ;
+  xyz:title "Speech writer" ;
+  a t:ArtistsBook ;
+  prov:wasDerivedFrom <file/sources/artists-books.csv> ;
+  t:position 6018 .
+
+<table/artists-books/6225>
+  xyz:ISBN "0-916614-00-X" ;
+  xyz:canonicalKey "REW7278Y" ;
+  xyz:canonicalLib "3" ;
+  xyz:creators "Duane Michals" ;
+  xyz:date "0000-00-00 c1976" ;
+  xyz:numPages "[35]" ;
+  xyz:place "[s.l.] ; Rochester, NY" ;
+  xyz:publisher "S. Mihal ; Light Impressions Corp. by Light Impressions" ;
+  xyz:sourceKeys "3:REW7278Y; 2:D7R7FM3P" ;
+  xyz:title "Take one and see Mt Fujiyama, and other stories" ;
+  xyz:url "http://www.worldcat.org/oclc/958867591" ;
+  a t:ArtistsBook ;
+  prov:wasDerivedFrom <file/sources/artists-books.csv> ;
+  t:position 6225 .
+
+<table/date-decisions/1>
+  xyz:canonicalKey "9PPNQYXC" ;
+  xyz:date "19--" ;
+  xyz:note "Zotero \"19\": the VCU catalogue's century-only date, truncated" ;
+  a t:DateDecision ;
+  prov:wasDerivedFrom <file/sources/dates/decisions.csv> ;
+  t:position 1 .
+
+<table/date-decisions/8>
+  xyz:canonicalKey "6YWZ5K35" ;
+  xyz:note "Zotero \"0000 u\": an unknown 008 date copied into Zotero; the MARC record's 008 (196u) supplies the decade" ;
+  a t:DateDecision ;
+  prov:wasDerivedFrom <file/sources/dates/decisions.csv> ;
+  t:position 8 .
+
+<table/date-decisions/9>
+  xyz:canonicalKey "H2KM6DYY" ;
+  xyz:date "[1982]" ;
+  xyz:note "Zotero \"0000 uuuu\"; the year is in the Zotero publisher field (\"1982 Future Akins\")" ;
+  a t:DateDecision ;
+  prov:wasDerivedFrom <file/sources/dates/decisions.csv> ;
+  t:position 9 .
+
+<table/date-decisions/12>
+  xyz:canonicalKey "WRQZE662" ;
+  xyz:date "mid-1980s" ;
+  xyz:note "Zotero \"n.d. mid-1980s\"" ;
+  a t:DateDecision ;
+  prov:wasDerivedFrom <file/sources/dates/decisions.csv> ;
+  t:position 12 .
+
+<table/reference-works/148>
+  xyz:canonicalKey "23XXDBF4" ;
+  xyz:canonicalLib "3" ;
+  xyz:creators "Walter Hamady; University of Missouri--St. Louis; Gallery 210." ;
+  xyz:date "1984-00-00 1984" ;
+  xyz:language "English" ;
+  xyz:place "Mt. Horeb, WI" ;
+  xyz:publisher "Perishable Press" ;
+  xyz:shortTitle "Two decades of Hamady and the Perishable Press Limited" ;
+  xyz:sourceKeys "3:23XXDBF4; 2:2NSSKJMR" ;
+  xyz:title "Two decades of Hamady and the Perishable Press Limited: an anecdotally annotated check list for an exhibition at Gallery 210, University of Missouri/St. Louis, 3 October 1984 to 4 November 1984 entitled: Hamady's Perishable Press, a 20th anniversary sampling of handcrafted books." ;
+  a t:ReferenceWork ;
+  prov:wasDerivedFrom <file/sources/reference-works.csv> ;
+  t:position 148 .
+
+<work/6YWZ5K35>
+  a ab:ArtistsBook ;
+  ab:itemKey "6YWZ5K35" .
+
+<work/9PPNQYXC>
+  a ab:ArtistsBook ;
+  ab:itemKey "9PPNQYXC" .
+
+<work/23XXDBF4>
+  a ab:ReferenceWork ;
+  rdfs:label "Two decades of Hamady and the Perishable Press Limited: an anecdotally annotated check list for an exhibition at Gallery 210, University of Missouri/St. Louis, 3 October 1984 to 4 November 1984 entitled: Hamady's Perishable Press, a 20th anniversary sampling of handcrafted books." ;
+  ab:itemKey "23XXDBF4" .
+
+<work/69DDF8IF>
+  a ab:ArtistsBook ;
+  ab:itemKey "69DDF8IF" .
+
+<work/E8XCM6LH>
+  a ab:ArtistsBook ;
+  ab:itemKey "E8XCM6LH" .
+
+<work/H2KM6DYY>
+  a ab:ArtistsBook ;
+  ab:itemKey "H2KM6DYY" .
+
+<work/REW7278Y>
+  a ab:ArtistsBook ;
+  ab:itemKey "REW7278Y" .
+
+<work/RPQ8WPTA>
+  a ab:ArtistsBook ;
+  ab:itemKey "RPQ8WPTA" .
+
+<work/S4LK2R8J>
+  a ab:ArtistsBook ;
+  ab:itemKey "S4LK2R8J" .
+
+<work/SQ3TMN5P>
+  a ab:ArtistsBook ;
+  ab:itemKey "SQ3TMN5P" .
+
+<work/TWILX53Y>
+  a ab:ArtistsBook ;
+  ab:itemKey "TWILX53Y" .
+
+<work/VBBTJ22F>
+  a ab:ArtistsBook ;
+  ab:itemKey "VBBTJ22F" .
+
+<work/W8CEVX5V>
+  a ab:ArtistsBook ;
+  ab:heldBySloane "true"^^xsd:boolean ;
+  ab:itemKey "W8CEVX5V" .
+
+<work/WRQZE662>
+  a ab:ArtistsBook ;
+  ab:itemKey "WRQZE662" .

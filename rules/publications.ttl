@@ -1,0 +1,498 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix rule: <https://dkglab.github.io/ns/artists-books/rule/> .
+@prefix marctag: <https://dkglab.github.io/ns/artists-books/marc/tag/> .
+@prefix table: <https://dkglab.github.io/ns/artists-books/table/> .
+@prefix graph: <https://dkglab.github.io/ns/artists-books/graph/> .
+@prefix issue: <https://github.com/dkglab/artists-books/issues/> .
+
+# Who published a work, where and when. Books and reference works alike.
+#
+# Every work has a publication, /publication. A MARC record can name several places, each
+# with its own publishers, and then the work has one for each: /publication/2 and so on.
+# rules/publishers.ttl says later who the publishers named here are.
+#
+# The first rules decide whether a work's publications come from its MARC record or from
+# its row of artists-books.csv or reference-works.csv, which has Zotero's values. The
+# annotation on bf:provisionActivity says which, and names the $a and $b of each publication.
+# The rules after them read that, and don't decide again.
+#
+#   layer 4   works whose publication is Zotero's (rules/works.ttl gives the works in layer 3)
+#   layer 5   the others, from their records
+#   layer 6   what a record says of each publication: publisher, place, 008 date, country
+#   layer 7   Zotero's publisher and place, and the date in the record's $c, if still missing
+#   layer 8   the decade in the 008, if there is still no date
+#   layer 9   Zotero's date, if there is still none
+#   layer 10  the year of the date, for sorting
+
+rule:publications a sh:RuleSet ;
+  rdfs:label "Publications: who published a work, where and when" ;
+  sh:hasRule
+    rule:publication-zotero ,
+    rule:publication-other-edition ,
+    rule:publication-marc ,
+    rule:publisher-name-marc ,
+    rule:publisher-name-zotero ,
+    rule:publication-place-marc ,
+    rule:publication-place-zotero ,
+    rule:publication-country ,
+    rule:publication-date-008 ,
+    rule:publication-date-imprint ,
+    rule:publication-decade-008 ,
+    rule:publication-date-zotero ,
+    rule:publication-year .
+
+# ---- Whose publication it is ------------------------------------------------
+
+rule:publication-zotero a sh:SPARQLRule ;
+  rdfs:label "Publication of a work with no MARC record" ;
+  dct:description """Gives a work that has no MARC record a publication from its row of artists-books.csv or reference-works.csv, even if the row has no publisher, place or date.""" ;
+  dct:source table:artists-books, table:reference-works, graph:works ;
+  dct:references issue:21 ;
+  sh:layer 4 ;
+  sh:runOnce true ;
+  sh:prefixes rule:prefixes ;
+  sh:construct """
+    CONSTRUCT {
+      ?work bf:provisionActivity ?publication ~ ?note {| prov:wasDerivedFrom ?row |} .
+      ?publication a bf:Publication .
+    }
+    WHERE {
+      ?row a ?list ; xyz:canonicalKey ?key .
+      FILTER(?list IN (t:ArtistsBook, t:ReferenceWork))
+      ?work ab:itemKey ?key .
+      # A work in both lists has two rows. Only the book's is read.
+      FILTER NOT EXISTS { ?row a t:ReferenceWork . ?book a t:ArtistsBook ; xyz:canonicalKey ?key }
+      FILTER NOT EXISTS { ?record m:key ?key }
+      BIND(IRI(CONCAT(STR(?work), "/publication")) AS ?publication)
+      BIND(IRI(CONCAT(STR(ab:), "annotation/", SHA256(CONCAT("publication ", STR(?row))))) AS ?note)
+    }
+  """ .
+
+rule:publication-other-edition a sh:SPARQLRule ;
+  rdfs:label "Publication of a work whose MARC record is for another edition" ;
+  dct:description """Gives a work a publication from its row of artists-books.csv or reference-works.csv, and not from its MARC record, if their years are more than one apart. The record is then probably for another edition, or another work: a 2002 facsimile matched to a 1748 printing, or a DVD of a film with the same title. The harvest still needs fixing, because the title and the creators come from the same record. The record's years are those that its date would have, from the 008 or else the $c. Zotero's is the first in its date, or in the one that decisions.csv gives instead.""" ;
+  dct:source table:artists-books, table:reference-works, table:date-decisions, marctag:008, marctag:260, marctag:264, graph:works ;
+  dct:references issue:22, issue:193 ;
+  sh:layer 4 ;
+  sh:runOnce true ;
+  sh:prefixes rule:prefixes ;
+  sh:construct """
+    CONSTRUCT {
+      ?work bf:provisionActivity ?publication ~ ?note {| prov:wasDerivedFrom ?row |} .
+      ?publication a bf:Publication .
+    }
+    WHERE {
+      ?row a ?list ; xyz:canonicalKey ?key .
+      FILTER(?list IN (t:ArtistsBook, t:ReferenceWork))
+      ?work ab:itemKey ?key .
+      # A work in both lists can have two rows and two records. Only the book's are read.
+      FILTER NOT EXISTS { ?row a t:ReferenceWork . ?book a t:ArtistsBook ; xyz:canonicalKey ?key }
+      ?record m:key ?key .
+      FILTER NOT EXISTS { ?record m:track "reference" . ?book m:key ?key ; m:track "book" }
+
+      # Zotero's year. The date is chosen as in rule:publication-date-zotero.
+      OPTIONAL { ?row xyz:date ?own }
+      OPTIONAL {
+        ?decision a t:DateDecision ; xyz:canonicalKey ?key .
+        OPTIONAL { ?decision xyz:date ?decided }
+      }
+      BIND(IF(BOUND(?decision), ?decided, REPLACE(?own, "^[0-9]{4}-[0-9]{2}-[0-9]{2} ", "")) AS ?date)
+      FILTER(REGEX(?date, "(1[5-9]|20)[0-9]{2}"))
+      BIND(xsd:integer(REPLACE(?date, "^.*?((1[5-9]|20)[0-9]{2}).*$", "$1")) AS ?year)
+
+      # The record's. Read as in rule:publication-date-008.
+      OPTIONAL {
+        ?record m:field ?fixed .
+        ?fixed m:tag "008" ; m:value ?value .
+        BIND(SUBSTR(?value, 8, 4) AS ?date1)
+        BIND(SUBSTR(?value, 12, 4) AS ?date2)
+        FILTER(REGEX(?date1, "^[0-9]{4}$"))
+        BIND(IF(SUBSTR(?value, 7, 1) IN ("m", "i", "k") && REGEX(?date2, "^[0-9]{4}$")
+                  && ?date2 != "9999" && ?date2 > ?date1, ?date2, ?date1) AS ?last)
+      }
+      # Read as in rule:publication-date-imprint.
+      OPTIONAL {
+        ?record m:field ?field .
+        ?field m:tag ?tag ; m:ind2 ?ind2 ; m:position ?position ; m:subfield ?sc .
+        FILTER(?tag = "260" || (?tag = "264" && ?ind2 = "1"))
+        ?sc m:code "c" ; m:position ?place ; m:value ?text .
+        FILTER(REGEX(?text, "[0-9]{4}"))
+        FILTER NOT EXISTS {
+          ?record m:field ?other .
+          ?other m:tag ?otherTag ; m:ind2 ?otherInd2 ; m:position ?otherPosition ; m:subfield ?so .
+          FILTER(?otherTag = "260" || (?otherTag = "264" && ?otherInd2 = "1"))
+          ?so m:code "c" ; m:position ?otherPlace ; m:value ?otherText .
+          FILTER(REGEX(?otherText, "[0-9]{4}"))
+          FILTER(?otherPosition < ?position || (?otherPosition = ?position && ?otherPlace < ?place))
+        }
+        BIND(REPLACE(?text, "^[\\\\s\\\\S]*?([0-9]{4})[\\\\s\\\\S]*$", "$1") AS ?imprintYear)
+      }
+      FILTER(?year < xsd:integer(COALESCE(?date1, ?imprintYear)) - 1
+        || ?year > xsd:integer(COALESCE(?last, ?imprintYear)) + 1)
+
+      BIND(IRI(CONCAT(STR(?work), "/publication")) AS ?publication)
+      BIND(IRI(CONCAT(STR(ab:), "annotation/", SHA256(CONCAT("publication ", STR(?row))))) AS ?note)
+    }
+  """ .
+
+rule:publication-marc a sh:SPARQLRule ;
+  rdfs:label "Publications from a MARC 260 or 264" ;
+  dct:description """Gives any other work the publications in its MARC record: in its 260s, and in those 264s that are about publication, with 1 as the second indicator. The other 264s are about who made or distributed a book, or its copyright. A field names places ($a) and then the publishers there ($b), and can do so more than once. In "Ostfildern : Hatje Cantz ; Edmonton : Art Gallery of Alberta" there are two publications, but in "London ; New York : Phaidon" only one. So the first $a or $b of a field begins a publication, and so does an $a that comes between two $b, with no other $a since the first of them. A place with no publisher after it stays with the one before it ("Madrid : SEACEX ; Barcelona"). The first publication is /publication, and the others are /publication/2 and so on, in the record's order. A record with no $a or $b gives a publication too, because its date still counts.""" ;
+  dct:source marctag:260, marctag:264, graph:works ;
+  dct:references issue:21, issue:196 ;
+  sh:layer 5 ;
+  sh:runOnce true ;
+  sh:prefixes rule:prefixes ;
+  sh:construct """
+    CONSTRUCT {
+      ?work bf:provisionActivity ?publication ~ ?note {| prov:wasDerivedFrom ?record, ?subfield |} .
+      ?publication a bf:Publication .
+    }
+    WHERE {
+      ?record m:key ?key .
+      ?work ab:itemKey ?key .
+      # A work in both lists can have two records. Only the book's is read.
+      FILTER NOT EXISTS { ?record m:track "reference" . ?book m:key ?key ; m:track "book" }
+      # What rule:publication-other-edition gave.
+      FILTER NOT EXISTS { ?work bf:provisionActivity ?given }
+      OPTIONAL {
+        {
+          # Which publication each $a and $b belongs to: the number of them that begin one,
+          # up to and including this one.
+          SELECT ?record ?subfield (COUNT(DISTINCT ?start) AS ?number) WHERE {
+            ?record m:field ?field .
+            ?field m:tag ?tag ; m:ind2 ?ind2 ; m:position ?position ; m:subfield ?subfield .
+            FILTER(?tag = "260" || (?tag = "264" && ?ind2 = "1"))
+            ?subfield m:code ?code ; m:position ?place .
+            FILTER(?code IN ("a", "b"))
+
+            ?record m:field ?other .
+            ?other m:tag ?otherTag ; m:ind2 ?otherInd2 ; m:position ?otherPosition ; m:subfield ?start .
+            FILTER(?otherTag = "260" || (?otherTag = "264" && ?otherInd2 = "1"))
+            ?start m:code ?startCode ; m:position ?startPlace .
+            FILTER(?startCode IN ("a", "b"))
+            FILTER(?otherPosition < ?position || (?otherPosition = ?position && ?startPlace <= ?place))
+
+            FILTER(
+              # The first of its field,
+              NOT EXISTS {
+                ?other m:subfield ?s1 . ?s1 m:code ?c1 ; m:position ?p1 .
+                FILTER(?c1 IN ("a", "b") && ?p1 < ?startPlace)
+              }
+              # or an $a, with a $b before it, no $a since then, and a $b after it.
+              || (?startCode = "a"
+                && EXISTS {
+                  ?other m:subfield ?s2 . ?s2 m:code "b" ; m:position ?p2 .
+                  FILTER(?p2 < ?startPlace)
+                  FILTER NOT EXISTS {
+                    ?other m:subfield ?s3 . ?s3 m:code "a" ; m:position ?p3 .
+                    FILTER(?p2 < ?p3 && ?p3 < ?startPlace)
+                  }
+                }
+                && EXISTS {
+                  ?other m:subfield ?s4 . ?s4 m:code "b" ; m:position ?p4 .
+                  FILTER(?p4 > ?startPlace)
+                })
+            )
+          } GROUP BY ?record ?subfield
+        }
+      }
+      BIND(IF(COALESCE(?number, 1) = 1, "", CONCAT("/", STR(?number))) AS ?suffix)
+      BIND(IRI(CONCAT(STR(?work), "/publication", ?suffix)) AS ?publication)
+      BIND(IRI(CONCAT(STR(ab:), "annotation/", SHA256(CONCAT("publication ", STR(?record), ?suffix)))) AS ?note)
+    }
+  """ .
+
+# ---- Who published it ---------------------------------------------------------
+
+rule:publisher-name-marc a sh:SPARQLRule ;
+  rdfs:label "Publisher from a MARC 260 or 264 $b" ;
+  dct:description """Gives a publication the publishers named in its $b, with "; " between them. Brackets, "[u.a.]" and the punctuation at either end are left out, and so is a year that runs on from the $c ("Cranky Pants Press, c1999"). A final period goes too, unless it ends an abbreviation: a word of under four letters ("Co."), or one that begins like "Publ." or "Univ.". A name that only says there is none ("[s.n.]") is not used.""" ;
+  dct:source marctag:260, marctag:264 ;
+  dct:references issue:21, issue:194, issue:196 ;
+  sh:layer 6 ;
+  sh:runOnce true ;
+  sh:prefixes rule:prefixes ;
+  sh:construct """
+    CONSTRUCT { ?publication bflc:simpleAgent ?publisher ~ ?note {| prov:wasDerivedFrom ?field |} }
+    WHERE {
+      {
+        # In the order of the inner query, as in rule:title-marc. A publication's names are
+        # all in one field.
+        SELECT ?publication ?field (GROUP_CONCAT(DISTINCT ?name; separator="; ") AS ?publisher) WHERE {
+          SELECT ?publication ?field ?name WHERE {
+            ?work bf:provisionActivity ?publication .
+            ?from rdf:reifies <<( ?work bf:provisionActivity ?publication )>> ; prov:wasDerivedFrom ?subfield .
+            ?subfield m:code "b" ; m:position ?position ; m:value ?value .
+            ?field m:subfield ?subfield .
+            # The first line is as in rule:publication-place-marc.
+            BIND(REPLACE(REPLACE(REPLACE(?value, "(^|[^\\\\p{L}\\\\p{N}])\\\\[?(u\\\\.\\\\s*a|et al|etc)\\\\.\\\\]?", "$1"), "[\\\\[\\\\]]", ""), "^[\\\\s:;,]+|[\\\\s:;,/]+$", "") AS ?tidy)
+            BIND(REPLACE(?tidy, "((,\\\\s*|\\\\s+)(ca\\\\.\\\\s*|[c©])?[0-9]{4}\\\\??)+\\\\.?$", "") AS ?undated)
+            BIND(IF(REGEX(?undated, "[\\\\p{L}\\\\p{N}]{4}\\\\.$")
+                      && !REGEX(?undated, "(^|[^\\\\p{L}\\\\p{N}])(publ|corp|assoc|dept|univ|bros|verl|inst|internat|intl|natl|soc)[\\\\p{L}\\\\p{N}]*\\\\.$", "i"),
+                    REPLACE(?undated, "\\\\.$", ""), ?undated) AS ?name)
+            FILTER(?name != "")
+            FILTER(!REGEX(?name, "^s\\\\.\\\\s*n\\\\.?$|^sine nomine$|^no publisher|not ident|not idenf|nicht ermittel|non identifi|no identificad", "i"))
+          } ORDER BY ?publication ?position
+        } GROUP BY ?publication ?field
+      }
+      BIND(IRI(CONCAT(STR(ab:), "annotation/", SHA256(CONCAT("publisher-name ", STR(?publication))))) AS ?note)
+    }
+  """ .
+
+rule:publisher-name-zotero a sh:SPARQLRule ;
+  rdfs:label "Publisher from Zotero" ;
+  dct:description """Gives a work's publication the publisher in its row of artists-books.csv or reference-works.csv, if it has none yet. A work with several publications gets none from Zotero, whose one string would repeat the others' publishers. Many of the values were copied from a catalogue, and are cleaned like a $b, but not their final period. A note in brackets after a word goes in parentheses ("Vienna [Austria]"). One part of a list that only says there is no publisher is left out ("[s.n.] : Borowsky Center"). Values that need more than this are set by hand in sources/zotero/corrections.csv.""" ;
+  dct:source table:artists-books, table:reference-works, graph:works ;
+  dct:references issue:21, issue:194, issue:196 ;
+  sh:layer 7 ;
+  sh:runOnce true ;
+  sh:prefixes rule:prefixes ;
+  sh:construct """
+    CONSTRUCT { ?publication bflc:simpleAgent ?publisher ~ ?note {| prov:wasDerivedFrom ?row |} }
+    WHERE {
+      ?row a ?list ; xyz:canonicalKey ?key ; xyz:publisher ?value .
+      FILTER(?list IN (t:ArtistsBook, t:ReferenceWork))
+      # A work in both lists has two rows. Only the book's is read.
+      FILTER NOT EXISTS { ?row a t:ReferenceWork . ?book a t:ArtistsBook ; xyz:canonicalKey ?key }
+      ?work ab:itemKey ?key ; bf:provisionActivity ?publication .
+      FILTER NOT EXISTS { ?publication bflc:simpleAgent ?given }
+      FILTER NOT EXISTS { ?work bf:provisionActivity ?another . FILTER(?another != ?publication) }
+      # The year goes first, so that "[1982]" doesn't end up in parentheses.
+      BIND(REPLACE(?value, "((,\\\\s*|\\\\s+)\\\\[?(ca\\\\.\\\\s*|[c©])?[0-9]{4}\\\\??\\\\]?)+\\\\.?\\\\]?$", "") AS ?undated)
+      # From here to ?publisher, as in rule:publication-place-zotero.
+      BIND(REPLACE(?undated, "(^|[^\\\\p{L}\\\\p{N}])\\\\[?(u\\\\.\\\\s*a|et al|etc)\\\\.\\\\]?", "$1") AS ?listed)
+      # Each run of parts that only say there is none, but not the ";" or ":" after it. In
+      # "S.L. McCarney" or "RM Verlag, S.L." the letters are not a whole part.
+      BIND(REPLACE(?listed, "((^|[;:])\\\\s*\\\\[?\\\\s*(s\\\\.\\\\s*[ln]\\\\.?|sine (nomine|loco)|place of publication not identified|publisher (name )?not identified|unk?n?own)\\\\s*\\\\]?\\\\s*)+([;:]|$)", "$6", "i") AS ?known)
+      BIND(REPLACE(?known, "([^\\\\s\\\\[\\\\];:,]) \\\\[([^\\\\[\\\\]]+)(\\\\]|$)", "$1 ($2)") AS ?qualified)
+      BIND(REPLACE(REPLACE(?qualified, "[\\\\[\\\\]]", ""), "^[\\\\s:;,]+|[\\\\s:;,/]+$", "") AS ?publisher)
+      FILTER(?publisher != "")
+      FILTER(!REGEX(?publisher, "^(s\\\\.\\\\s*n|sine nomine|no publisher|publisher not identified|verlag nicht ermittelbar)\\\\.?$", "i"))
+      BIND(IRI(CONCAT(STR(ab:), "annotation/", SHA256(CONCAT("publisher-name ", STR(?row))))) AS ?note)
+    }
+  """ .
+
+# ---- Where --------------------------------------------------------------------
+
+rule:publication-place-marc a sh:SPARQLRule ;
+  rdfs:label "Place of publication from a MARC 260 or 264 $a" ;
+  dct:description """Gives a publication the places named in its $a, with "; " between them. They are cleaned like a $b, but keep a final period, because most that have one are abbreviations ("Calif."). A place that only says there is none ("[S.l.]"), or begins that way because a whole imprint is in the $a, is not used.""" ;
+  dct:source marctag:260, marctag:264 ;
+  dct:references issue:21, issue:194, issue:196 ;
+  sh:layer 6 ;
+  sh:runOnce true ;
+  sh:prefixes rule:prefixes ;
+  sh:construct """
+    CONSTRUCT { ?publication bflc:simplePlace ?places ~ ?note {| prov:wasDerivedFrom ?field |} }
+    WHERE {
+      {
+        # In the order of the inner query, as in rule:title-marc. A publication's places are
+        # all in one field.
+        SELECT ?publication ?field (GROUP_CONCAT(DISTINCT ?place; separator="; ") AS ?places) WHERE {
+          SELECT ?publication ?field ?place WHERE {
+            ?work bf:provisionActivity ?publication .
+            ?from rdf:reifies <<( ?work bf:provisionActivity ?publication )>> ; prov:wasDerivedFrom ?subfield .
+            ?subfield m:code "a" ; m:position ?position ; m:value ?value .
+            ?field m:subfield ?subfield .
+            # As in rule:publisher-name-marc.
+            BIND(REPLACE(REPLACE(REPLACE(?value, "(^|[^\\\\p{L}\\\\p{N}])\\\\[?(u\\\\.\\\\s*a|et al|etc)\\\\.\\\\]?", "$1"), "[\\\\[\\\\]]", ""), "^[\\\\s:;,]+|[\\\\s:;,/]+$", "") AS ?place)
+            FILTER(?place != "")
+            FILTER(!REGEX(?place, "^s\\\\.\\\\s*[ln]\\\\.?(\\\\s*[,:;].*)?$|^sine loco$|not ident|not idenf|nicht ermittel|non identifi|no identificad", "i"))
+          } ORDER BY ?publication ?position
+        } GROUP BY ?publication ?field
+      }
+      BIND(IRI(CONCAT(STR(ab:), "annotation/", SHA256(CONCAT("publication-place ", STR(?publication))))) AS ?note)
+    }
+  """ .
+
+rule:publication-place-zotero a sh:SPARQLRule ;
+  rdfs:label "Place of publication from Zotero" ;
+  dct:description """Gives a work's publication the place in its row of artists-books.csv or reference-works.csv, if it has none yet, and is the work's only one. The place is cleaned like Zotero's publisher, but nothing is taken for a year.""" ;
+  dct:source table:artists-books, table:reference-works, graph:works ;
+  dct:references issue:21, issue:194, issue:196 ;
+  sh:layer 7 ;
+  sh:runOnce true ;
+  sh:prefixes rule:prefixes ;
+  sh:construct """
+    CONSTRUCT { ?publication bflc:simplePlace ?place ~ ?note {| prov:wasDerivedFrom ?row |} }
+    WHERE {
+      ?row a ?list ; xyz:canonicalKey ?key ; xyz:place ?value .
+      FILTER(?list IN (t:ArtistsBook, t:ReferenceWork))
+      # A work in both lists has two rows. Only the book's is read.
+      FILTER NOT EXISTS { ?row a t:ReferenceWork . ?book a t:ArtistsBook ; xyz:canonicalKey ?key }
+      ?work ab:itemKey ?key ; bf:provisionActivity ?publication .
+      FILTER NOT EXISTS { ?publication bflc:simplePlace ?given }
+      FILTER NOT EXISTS { ?work bf:provisionActivity ?another . FILTER(?another != ?publication) }
+      # As in rule:publisher-name-zotero, which explains it.
+      BIND(REPLACE(?value, "(^|[^\\\\p{L}\\\\p{N}])\\\\[?(u\\\\.\\\\s*a|et al|etc)\\\\.\\\\]?", "$1") AS ?listed)
+      BIND(REPLACE(?listed, "((^|[;:])\\\\s*\\\\[?\\\\s*(s\\\\.\\\\s*[ln]\\\\.?|sine (nomine|loco)|place of publication not identified|publisher (name )?not identified|unk?n?own)\\\\s*\\\\]?\\\\s*)+([;:]|$)", "$6", "i") AS ?known)
+      BIND(REPLACE(?known, "([^\\\\s\\\\[\\\\];:,]) \\\\[([^\\\\[\\\\]]+)(\\\\]|$)", "$1 ($2)") AS ?qualified)
+      BIND(REPLACE(REPLACE(?qualified, "[\\\\[\\\\]]", ""), "^[\\\\s:;,]+|[\\\\s:;,/]+$", "") AS ?place)
+      FILTER(?place != "")
+      FILTER(!REGEX(?place, "^(s\\\\.\\\\s*[ln]|sine loco|place of publication not identified|erscheinungsort nicht ermittelbar)\\\\.?$", "i"))
+      BIND(IRI(CONCAT(STR(ab:), "annotation/", SHA256(CONCAT("publication-place ", STR(?row))))) AS ?note)
+    }
+  """ .
+
+rule:publication-country a sh:SPARQLRule ;
+  rdfs:label "Country of publication from a MARC 008" ;
+  dct:description """Gives a work's first publication the country, or the US state or the like, whose code is in positions 15-17 of its 008. The record has only one, which needn't be that of its other publications. The codes "xx" (unknown) and "vp" (various places) are not countries.""" ;
+  dct:source marctag:008 ;
+  dct:references issue:21, issue:196 ;
+  sh:layer 6 ;
+  sh:runOnce true ;
+  sh:prefixes rule:prefixes ;
+  sh:construct """
+    CONSTRUCT {
+      ?publication bf:place ?country ~ ?note {| prov:wasDerivedFrom ?field |} .
+      ?country a bf:Place .
+    }
+    WHERE {
+      ?work bf:provisionActivity ?publication .
+      FILTER(STR(?publication) = CONCAT(STR(?work), "/publication"))
+      ?from rdf:reifies <<( ?work bf:provisionActivity ?publication )>> ; prov:wasDerivedFrom ?record .
+      ?record m:field ?field .
+      ?field m:tag "008" ; m:value ?value .
+      BIND(REPLACE(SUBSTR(?value, 16, 3), "[\\\\s|]+", "") AS ?code)
+      FILTER(REGEX(?code, "^[a-z]{2,3}$") && !(?code IN ("xx", "vp")))
+      BIND(IRI(CONCAT("http://id.loc.gov/vocabulary/countries/", ?code)) AS ?country)
+      BIND(IRI(CONCAT(STR(ab:), "annotation/", SHA256(CONCAT("publication-country ", STR(?field))))) AS ?note)
+    }
+  """ .
+
+# ---- When ---------------------------------------------------------------------
+
+rule:publication-date-008 a sh:SPARQLRule ;
+  rdfs:label "Date of publication from a MARC 008" ;
+  dct:description """Gives every publication in a record the date in positions 7-10 of its 008, if that is a year. For something published over several years (type m, i or k in position 6), it is a range, "1972–1974", if positions 11-14 have a later year. The record has one date for them all.""" ;
+  dct:source marctag:008 ;
+  dct:references issue:21 ;
+  sh:layer 6 ;
+  sh:runOnce true ;
+  sh:prefixes rule:prefixes ;
+  sh:construct """
+    CONSTRUCT { ?publication bflc:simpleDate ?date ~ ?note {| prov:wasDerivedFrom ?field |} }
+    WHERE {
+      ?work bf:provisionActivity ?publication .
+      ?from rdf:reifies <<( ?work bf:provisionActivity ?publication )>> ; prov:wasDerivedFrom ?record .
+      ?record m:field ?field .
+      ?field m:tag "008" ; m:value ?value .
+      BIND(SUBSTR(?value, 8, 4) AS ?date1)
+      BIND(SUBSTR(?value, 12, 4) AS ?date2)
+      FILTER(REGEX(?date1, "^[0-9]{4}$"))
+      BIND(IF(SUBSTR(?value, 7, 1) IN ("m", "i", "k") && REGEX(?date2, "^[0-9]{4}$")
+                && ?date2 != "9999" && ?date2 > ?date1, CONCAT(?date1, "–", ?date2), ?date1) AS ?date)
+      BIND(IRI(CONCAT(STR(ab:), "annotation/", SHA256(CONCAT("publication-date ", STR(?publication))))) AS ?note)
+    }
+  """ .
+
+rule:publication-date-imprint a sh:SPARQLRule ;
+  rdfs:label "Date of publication from a MARC 260 or 264 $c" ;
+  dct:description """Gives every publication in a record the year in its $c, if the 008 gave none. A record made from a museum's or a website's data has no 008. The year is the first four digits, without the "c" or brackets around them. If more than one $c has a year, it is the first that counts.""" ;
+  dct:source marctag:260, marctag:264 ;
+  dct:references issue:21, issue:99 ;
+  sh:layer 7 ;
+  sh:runOnce true ;
+  sh:prefixes rule:prefixes ;
+  sh:construct """
+    CONSTRUCT { ?publication bflc:simpleDate ?date ~ ?note {| prov:wasDerivedFrom ?field |} }
+    WHERE {
+      ?work bf:provisionActivity ?publication .
+      FILTER NOT EXISTS { ?publication bflc:simpleDate ?given }
+      ?from rdf:reifies <<( ?work bf:provisionActivity ?publication )>> ; prov:wasDerivedFrom ?record .
+      ?record m:field ?field .
+      ?field m:tag ?tag ; m:ind2 ?ind2 ; m:position ?position ; m:subfield ?sc .
+      FILTER(?tag = "260" || (?tag = "264" && ?ind2 = "1"))
+      ?sc m:code "c" ; m:position ?place ; m:value ?text .
+      FILTER(REGEX(?text, "[0-9]{4}"))
+      FILTER NOT EXISTS {
+        ?record m:field ?other .
+        ?other m:tag ?otherTag ; m:ind2 ?otherInd2 ; m:position ?otherPosition ; m:subfield ?so .
+        FILTER(?otherTag = "260" || (?otherTag = "264" && ?otherInd2 = "1"))
+        ?so m:code "c" ; m:position ?otherPlace ; m:value ?otherText .
+        FILTER(REGEX(?otherText, "[0-9]{4}"))
+        FILTER(?otherPosition < ?position || (?otherPosition = ?position && ?otherPlace < ?place))
+      }
+      BIND(REPLACE(?text, "^[\\\\s\\\\S]*?([0-9]{4})[\\\\s\\\\S]*$", "$1") AS ?date)
+      BIND(IRI(CONCAT(STR(ab:), "annotation/", SHA256(CONCAT("publication-date ", STR(?publication))))) AS ?note)
+    }
+  """ .
+
+rule:publication-decade-008 a sh:SPARQLRule ;
+  rdfs:label "Decade of publication from a MARC 008" ;
+  dct:description """Gives every publication in a record the decade in its 008, if that names no year ("196u"), and neither does the $c. It is written as catalogues do, "196-?".""" ;
+  dct:source marctag:008 ;
+  dct:references issue:21 ;
+  sh:layer 8 ;
+  sh:runOnce true ;
+  sh:prefixes rule:prefixes ;
+  sh:construct """
+    CONSTRUCT { ?publication bflc:simpleDate ?date ~ ?note {| prov:wasDerivedFrom ?field |} }
+    WHERE {
+      ?work bf:provisionActivity ?publication .
+      FILTER NOT EXISTS { ?publication bflc:simpleDate ?given }
+      ?from rdf:reifies <<( ?work bf:provisionActivity ?publication )>> ; prov:wasDerivedFrom ?record .
+      ?record m:field ?field .
+      ?field m:tag "008" ; m:value ?value .
+      BIND(SUBSTR(?value, 8, 4) AS ?date1)
+      FILTER(REGEX(?date1, "^[0-9]{3}u$"))
+      BIND(CONCAT(SUBSTR(?date1, 1, 3), "-?") AS ?date)
+      BIND(IRI(CONCAT(STR(ab:), "annotation/", SHA256(CONCAT("publication-date ", STR(?publication))))) AS ?note)
+    }
+  """ .
+
+rule:publication-date-zotero a sh:SPARQLRule ;
+  rdfs:label "Date of publication from Zotero" ;
+  dct:description """Gives a work's publications the date in its row of artists-books.csv or reference-works.csv, if they have none yet. Zotero puts a date of its own before what was typed ("1996-00-00 [1996]"), which is left out. A few dates are set or removed by hand in sources/dates/decisions.csv. A range gets the same dash as one from an 008. Brackets go, and so does the "c" of a copyright date ("c1997"), but not that of a circa ("c. 1980"). A date that only says there is none ("n.d.") is not used.""" ;
+  dct:source table:artists-books, table:reference-works, table:date-decisions, graph:works ;
+  dct:references issue:21, issue:22, issue:194 ;
+  sh:layer 9 ;
+  sh:runOnce true ;
+  sh:prefixes rule:prefixes ;
+  sh:construct """
+    CONSTRUCT { ?publication bflc:simpleDate ?date ~ ?note {| prov:wasDerivedFrom ?row, ?decision |} }
+    WHERE {
+      ?row a ?list ; xyz:canonicalKey ?key .
+      FILTER(?list IN (t:ArtistsBook, t:ReferenceWork))
+      # A work in both lists has two rows. Only the book's is read.
+      FILTER NOT EXISTS { ?row a t:ReferenceWork . ?book a t:ArtistsBook ; xyz:canonicalKey ?key }
+      ?work ab:itemKey ?key ; bf:provisionActivity ?publication .
+      FILTER NOT EXISTS { ?publication bflc:simpleDate ?given }
+      # Chosen as in rule:publication-other-edition.
+      OPTIONAL { ?row xyz:date ?own }
+      OPTIONAL {
+        ?decision a t:DateDecision ; xyz:canonicalKey ?key .
+        OPTIONAL { ?decision xyz:date ?decided }
+      }
+      BIND(IF(BOUND(?decision), ?decided, REPLACE(?own, "^[0-9]{4}-[0-9]{2}-[0-9]{2} ", "")) AS ?chosen)
+      FILTER(!REGEX(?chosen, "^\\\\[?\\\\s*(n\\\\.?\\\\s*d|s\\\\.\\\\s*d|no date|undated|date of publication not identified)\\\\.?\\\\s*\\\\]?$", "i"))
+      BIND(REPLACE(REPLACE(REPLACE(?chosen,
+        "^\\\\[(.*)\\\\]$", "$1"),
+        "^c([0-9]{4})", "$1"),
+        "^([0-9]{4})-([0-9]{2}|[0-9]{4})?$", "$1–$2") AS ?date)
+      BIND(IRI(CONCAT(STR(ab:), "annotation/", SHA256(CONCAT("publication-date ", STR(?publication))))) AS ?note)
+    }
+  """ .
+
+rule:publication-year a sh:SPARQLRule ;
+  rdfs:label "Year of a date of publication" ;
+  dct:description """Gives a publication one year for its date, to sort and filter by. The site shows the date itself. It is the first year in the date ("1972 or 1973", "1972–1974"), or else the first of its decade ("199-?"). A date with neither ("19--") has none.""" ;
+  dct:source graph:publications ;
+  dct:references issue:22 ;
+  sh:layer 10 ;
+  sh:runOnce true ;
+  sh:prefixes rule:prefixes ;
+  sh:construct """
+    CONSTRUCT { ?publication bf:date ?normalized }
+    WHERE {
+      ?publication a bf:Publication ; bflc:simpleDate ?date .
+      FILTER(REGEX(?date, "(1[5-9]|20)([0-9]{2}|[0-9][-?uX])"))
+      BIND(IF(REGEX(?date, "(1[5-9]|20)[0-9]{2}"),
+        REPLACE(?date, "^.*?((1[5-9]|20)[0-9]{2}).*$", "$1"),
+        CONCAT(REPLACE(?date, "^.*?((1[5-9]|20)[0-9])[-?uX].*$", "$1"), "0")) AS ?year)
+      BIND(STRDT(?year, xsd:gYear) AS ?normalized)
+    }
+  """ .

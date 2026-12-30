@@ -1,0 +1,66 @@
+@base <https://dkglab.github.io/ns/artists-books/> .
+@prefix ab: <https://dkglab.github.io/ns/artists-books/> .
+@prefix bf: <http://id.loc.gov/ontologies/bibframe/> .
+@prefix bflc: <http://id.loc.gov/ontologies/bflc/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix m: <https://dkglab.github.io/ns/artists-books/marc#> .
+@prefix madsrdf: <http://www.loc.gov/mads/rdf/v1#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rule: <https://dkglab.github.io/ns/artists-books/rule/> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix t: <https://dkglab.github.io/ns/artists-books/table#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix xyz: <http://sparql.xyz/facade-x/data/> .
+
+<creator/a-h>
+  ab:sortKey "aaaaaaaaa ae ccccc ddd eeeeeeeee gggg hh"
+    {| sh:sourceRule rule:sort-key |} .
+
+<creator/decomposed>
+  ab:sortKey "zurich"
+    {| sh:sourceRule rule:sort-key |} .
+
+<creator/greek>
+  ab:sortKey "ωmega"
+    {| sh:sourceRule rule:sort-key |} .
+
+<creator/i-o>
+  ab:sortKey "iiiiiiiii j k lllll nnnnnn ooooooooo oe"
+    {| sh:sourceRule rule:sort-key |} .
+
+<creator/r-z>
+  ab:sortKey "rrr sssss ss ttt th uuuuuuuuuu w yyy zzz"
+    {| sh:sourceRule rule:sort-key |} .
+
+<creator/two>
+  ab:sortKey "alpha"
+    {| sh:sourceRule rule:sort-key |} .
+
+<subject/both>
+  ab:sortKey "zines"
+    {| sh:sourceRule rule:sort-key |} .
+
+<subject/preferred>
+  ab:sortKey "editions"
+    {| sh:sourceRule rule:sort-key |} .
+
+<work/MADEUP00>
+  ab:sortKey "usus>, typography"
+    {| sh:sourceRule rule:sort-key |} .
+
+<work/MADEUP01>
+  ab:sortKey "and another thing\""
+    {| sh:sourceRule rule:sort-key |} .
+
+<work/MADEUP02>
+  ab:sortKey "1984"
+    {| sh:sourceRule rule:sort-key |} .
+
+<work/MADEUP03>
+  ab:sortKey ""
+    {| sh:sourceRule rule:sort-key |} .

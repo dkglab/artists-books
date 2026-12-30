@@ -6,7 +6,7 @@ Reads sources/publishers/occurrences.csv (mine.py), the creator authority
 sources/publishers/wikidata.csv (wikidata.py) and the hand
 sources/publishers/decisions.csv, and writes
 
-  publishers.csv  the join table queries/publishers.rq reads: one row per
+  publishers.csv  the join table rules/publishers.ttl reads: one row per
                   credit (source, canonicalKey, group, position, name) with the
                   agent it resolves to (agentKey, agentUri, label, wikidata)
                   and how (basis). A credit with no agent has the agent

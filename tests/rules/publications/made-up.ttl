@@ -1,0 +1,195 @@
+@base <https://dkglab.github.io/ns/artists-books/> .
+@prefix ab: <https://dkglab.github.io/ns/artists-books/> .
+@prefix m: <https://dkglab.github.io/ns/artists-books/marc#> .
+@prefix t: <https://dkglab.github.io/ns/artists-books/table#> .
+@prefix xyz: <http://sparql.xyz/facade-x/data/> .
+
+# Fields and rows that we don't have yet, but that MARC allows or someone could add. The
+# works are made up, and this file is written by hand: `make fixture` doesn't touch it.
+
+# A work in both lists, with two rows and two records. Only the book's are read.
+<work/MADEUP00> ab:itemKey "MADEUP00" .
+<table/artists-books/900000> a t:ArtistsBook ; xyz:canonicalKey "MADEUP00" ; xyz:date "1990-00-00 1990" ; xyz:publisher "Book Press" .
+<table/reference-works/900000> a t:ReferenceWork ; xyz:canonicalKey "MADEUP00" ; xyz:date "1950-00-00 1950" ; xyz:publisher "Reference Press" ; xyz:place "Reference City" .
+<marc/book/MADEUP00> m:track "book" ; m:key "MADEUP00" ; m:field <marc/book/MADEUP00/1> .
+<marc/book/MADEUP00/1> m:tag "008" ; m:position 1 ; m:value "850101s1990    nyu           000 0 eng d" .
+<marc/reference/MADEUP00> m:track "reference" ; m:key "MADEUP00" ; m:field <marc/reference/MADEUP00/1> .
+<marc/reference/MADEUP00/1> m:tag "008" ; m:position 1 ; m:value "850101s1950    enk           000 0 eng d" .
+
+# The same without records: again, only the book's row.
+<work/MADEUP01> ab:itemKey "MADEUP01" .
+<table/artists-books/900001> a t:ArtistsBook ; xyz:canonicalKey "MADEUP01" ; xyz:date "0000-00-00 c1981-82" ; xyz:publisher "[S.l.] : [s.n.] ; A Press [Berlin] ; unknown ; B Press u.a., c1981" .
+<table/reference-works/900001> a t:ReferenceWork ; xyz:canonicalKey "MADEUP01" ; xyz:date "1950" ; xyz:place "Reference City" .
+
+# A row that is not a work, because it has no title.
+<table/artists-books/900002> a t:ArtistsBook ; xyz:canonicalKey "MADEUP02" ; xyz:date "1990" ; xyz:publisher "Nobody" .
+
+# Places and publishers: a second publication that only says it is unknown, a third, and a
+# place with no publisher after it, which stays with the third. A distributor's 264 is not
+# read. The 008 gives a decade, but the second $c a year.
+<work/MADEUP03> ab:itemKey "MADEUP03" .
+<table/artists-books/900003> a t:ArtistsBook ; xyz:canonicalKey "MADEUP03" ; xyz:date "1991" ; xyz:publisher "Zotero Press" .
+<marc/book/MADEUP03> m:track "book" ; m:key "MADEUP03" ;
+  m:field <marc/book/MADEUP03/1>, <marc/book/MADEUP03/2>, <marc/book/MADEUP03/3> .
+<marc/book/MADEUP03/1> m:tag "008" ; m:position 1 ; m:value "850101s199u    xx            000 0 eng d" .
+<marc/book/MADEUP03/2> m:tag "264" ; m:ind1 " " ; m:ind2 "2" ; m:position 2 ; m:subfield <marc/book/MADEUP03/2/1>, <marc/book/MADEUP03/2/2> .
+<marc/book/MADEUP03/2/1> m:code "b" ; m:position 1 ; m:value "A distributor," .
+<marc/book/MADEUP03/2/2> m:code "c" ; m:position 2 ; m:value "1960." .
+<marc/book/MADEUP03/3> m:tag "260" ; m:ind1 " " ; m:ind2 " " ; m:position 3 ;
+  m:subfield <marc/book/MADEUP03/3/1>, <marc/book/MADEUP03/3/2>, <marc/book/MADEUP03/3/3>, <marc/book/MADEUP03/3/4>,
+    <marc/book/MADEUP03/3/5>, <marc/book/MADEUP03/3/6>, <marc/book/MADEUP03/3/7>, <marc/book/MADEUP03/3/8>,
+    <marc/book/MADEUP03/3/9>, <marc/book/MADEUP03/3/10>, <marc/book/MADEUP03/3/11> .
+<marc/book/MADEUP03/3/1> m:code "a" ; m:position 1 ; m:value "London ;" .
+<marc/book/MADEUP03/3/2> m:code "a" ; m:position 2 ; m:value "New York [etc.] :" .
+<marc/book/MADEUP03/3/3> m:code "b" ; m:position 3 ; m:value "First Editions., c1991" .
+<marc/book/MADEUP03/3/4> m:code "b" ; m:position 4 ; m:value "Second Univ. ;" .
+<marc/book/MADEUP03/3/5> m:code "a" ; m:position 5 ; m:value "[S.l.] :" .
+<marc/book/MADEUP03/3/6> m:code "b" ; m:position 6 ; m:value "[s.n.] ;" .
+<marc/book/MADEUP03/3/7> m:code "a" ; m:position 7 ; m:value "Madrid :" .
+<marc/book/MADEUP03/3/8> m:code "b" ; m:position 8 ; m:value "Tercera Editorial ;" .
+<marc/book/MADEUP03/3/9> m:code "a" ; m:position 9 ; m:value "Barcelona," .
+<marc/book/MADEUP03/3/10> m:code "c" ; m:position 10 ; m:value "[199-?]," .
+<marc/book/MADEUP03/3/11> m:code "c" ; m:position 11 ; m:value "March 11, 1992." .
+
+
+# ---- Is the record for the same edition? Zotero's year may be one off, but not two.
+#
+# A range (type m): one year after its end is still near enough.
+<work/MADEUP04> ab:itemKey "MADEUP04" .
+<table/artists-books/900004> a t:ArtistsBook ; xyz:canonicalKey "MADEUP04" ; xyz:date "1975-00-00 1975" .
+<marc/book/MADEUP04> m:track "book" ; m:key "MADEUP04" ; m:field <marc/book/MADEUP04/1> .
+<marc/book/MADEUP04/1> m:tag "008" ; m:position 1 ; m:value "850101m19721974nyu           000 0 eng d" .
+
+# Two years after, and two before. The publication is Zotero's.
+<work/MADEUP05> ab:itemKey "MADEUP05" .
+<table/artists-books/900005> a t:ArtistsBook ; xyz:canonicalKey "MADEUP05" ; xyz:date "1992" .
+<marc/book/MADEUP05> m:track "book" ; m:key "MADEUP05" ; m:field <marc/book/MADEUP05/1> .
+<marc/book/MADEUP05/1> m:tag "008" ; m:position 1 ; m:value "850101s1990    nyu           000 0 eng d" .
+<work/MADEUP06> ab:itemKey "MADEUP06" .
+<table/artists-books/900006> a t:ArtistsBook ; xyz:canonicalKey "MADEUP06" ; xyz:date "1988" .
+<marc/book/MADEUP06> m:track "book" ; m:key "MADEUP06" ; m:field <marc/book/MADEUP06/1> .
+<marc/book/MADEUP06/1> m:tag "008" ; m:position 1 ; m:value "850101s1990    nyu           000 0 eng d" .
+
+# The other types that have a range.
+<work/MADEUP07> ab:itemKey "MADEUP07" .
+<table/artists-books/900007> a t:ArtistsBook ; xyz:canonicalKey "MADEUP07" ; xyz:date "1985" .
+<marc/book/MADEUP07> m:track "book" ; m:key "MADEUP07" ; m:field <marc/book/MADEUP07/1> .
+<marc/book/MADEUP07/1> m:tag "008" ; m:position 1 ; m:value "850101i19801985nyu           000 0 eng d" .
+<work/MADEUP08> ab:itemKey "MADEUP08" .
+<table/artists-books/900008> a t:ArtistsBook ; xyz:canonicalKey "MADEUP08" ; xyz:date "1985" .
+<marc/book/MADEUP08> m:track "book" ; m:key "MADEUP08" ; m:field <marc/book/MADEUP08/1> .
+<marc/book/MADEUP08/1> m:tag "008" ; m:position 1 ; m:value "850101k19801985nyu           000 0 eng d" .
+
+# Something still being published has 9999. That is not the end of a range, so 1990 is
+# too late, but 1980 is right.
+<work/MADEUP09> ab:itemKey "MADEUP09" .
+<table/artists-books/900009> a t:ArtistsBook ; xyz:canonicalKey "MADEUP09" ; xyz:date "1990" .
+<marc/book/MADEUP09> m:track "book" ; m:key "MADEUP09" ; m:field <marc/book/MADEUP09/1> .
+<marc/book/MADEUP09/1> m:tag "008" ; m:position 1 ; m:value "850101m19809999nyu           000 0 eng d" .
+<work/MADEUP10> ab:itemKey "MADEUP10" .
+<table/artists-books/900010> a t:ArtistsBook ; xyz:canonicalKey "MADEUP10" ; xyz:date "1980" .
+<marc/book/MADEUP10> m:track "book" ; m:key "MADEUP10" ; m:field <marc/book/MADEUP10/1> .
+<marc/book/MADEUP10/1> m:tag "008" ; m:position 1 ; m:value "850101m19809999nyu           000 0 eng d" .
+
+# A second date before the first is not the end of a range either.
+<work/MADEUP11> ab:itemKey "MADEUP11" .
+<table/artists-books/900011> a t:ArtistsBook ; xyz:canonicalKey "MADEUP11" ; xyz:date "1990" .
+<marc/book/MADEUP11> m:track "book" ; m:key "MADEUP11" ; m:field <marc/book/MADEUP11/1> .
+<marc/book/MADEUP11/1> m:tag "008" ; m:position 1 ; m:value "850101m19901985nyu           000 0 eng d" .
+
+# The date set by hand counts, and not Zotero's. A row with no date removes it.
+<work/MADEUP12> ab:itemKey "MADEUP12" .
+<table/artists-books/900012> a t:ArtistsBook ; xyz:canonicalKey "MADEUP12" ; xyz:date "1950" .
+<table/date-decisions/900012> a t:DateDecision ; xyz:canonicalKey "MADEUP12" ; xyz:date "1990" .
+<marc/book/MADEUP12> m:track "book" ; m:key "MADEUP12" ; m:field <marc/book/MADEUP12/1> .
+<marc/book/MADEUP12/1> m:tag "008" ; m:position 1 ; m:value "850101s1990    nyu           000 0 eng d" .
+<work/MADEUP13> ab:itemKey "MADEUP13" .
+<table/artists-books/900013> a t:ArtistsBook ; xyz:canonicalKey "MADEUP13" ; xyz:date "Paris" .
+<table/date-decisions/900013> a t:DateDecision ; xyz:canonicalKey "MADEUP13" .
+
+# The date that Zotero made of what was typed is not looked at.
+<work/MADEUP14> ab:itemKey "MADEUP14" .
+<table/artists-books/900014> a t:ArtistsBook ; xyz:canonicalKey "MADEUP14" ; xyz:date "1950-00-00 1990" .
+<marc/book/MADEUP14> m:track "book" ; m:key "MADEUP14" ; m:field <marc/book/MADEUP14/1> .
+<marc/book/MADEUP14/1> m:tag "008" ; m:position 1 ; m:value "850101s1990    nyu           000 0 eng d" .
+
+# The $c has another year than the 008. The 008's counts, so both records are for
+# another edition.
+<work/MADEUP15> ab:itemKey "MADEUP15" .
+<table/artists-books/900015> a t:ArtistsBook ; xyz:canonicalKey "MADEUP15" ; xyz:date "1980" .
+<marc/book/MADEUP15> m:track "book" ; m:key "MADEUP15" ; m:field <marc/book/MADEUP15/1>, <marc/book/MADEUP15/2> .
+<marc/book/MADEUP15/1> m:tag "008" ; m:position 1 ; m:value "850101s1990    nyu           000 0 eng d" .
+<marc/book/MADEUP15/2> m:tag "260" ; m:ind1 " " ; m:ind2 " " ; m:position 2 ; m:subfield <marc/book/MADEUP15/2/1> .
+<marc/book/MADEUP15/2/1> m:code "c" ; m:position 1 ; m:value "1980." .
+<work/MADEUP16> ab:itemKey "MADEUP16" .
+<table/artists-books/900016> a t:ArtistsBook ; xyz:canonicalKey "MADEUP16" ; xyz:date "1990" .
+<marc/book/MADEUP16> m:track "book" ; m:key "MADEUP16" ; m:field <marc/book/MADEUP16/1>, <marc/book/MADEUP16/2> .
+<marc/book/MADEUP16/1> m:tag "008" ; m:position 1 ; m:value "850101s1980    nyu           000 0 eng d" .
+<marc/book/MADEUP16/2> m:tag "260" ; m:ind1 " " ; m:ind2 " " ; m:position 2 ; m:subfield <marc/book/MADEUP16/2/1> .
+<marc/book/MADEUP16/2/1> m:code "c" ; m:position 1 ; m:value "1990." .
+
+# With no 008, it is the first year in a $c that counts: in the first field, or first in
+# its field, but after a $c with no year.
+<work/MADEUP17> ab:itemKey "MADEUP17" .
+<table/artists-books/900017> a t:ArtistsBook ; xyz:canonicalKey "MADEUP17" ; xyz:date "1990" .
+<marc/book/MADEUP17> m:track "book" ; m:key "MADEUP17" ; m:field <marc/book/MADEUP17/1>, <marc/book/MADEUP17/2> .
+<marc/book/MADEUP17/1> m:tag "260" ; m:ind1 " " ; m:ind2 " " ; m:position 1 ; m:subfield <marc/book/MADEUP17/1/1> .
+<marc/book/MADEUP17/1/1> m:code "c" ; m:position 1 ; m:value "c1990." .
+<marc/book/MADEUP17/2> m:tag "260" ; m:ind1 " " ; m:ind2 " " ; m:position 2 ; m:subfield <marc/book/MADEUP17/2/1> .
+<marc/book/MADEUP17/2/1> m:code "c" ; m:position 1 ; m:value "1980." .
+<work/MADEUP18> ab:itemKey "MADEUP18" .
+<table/artists-books/900018> a t:ArtistsBook ; xyz:canonicalKey "MADEUP18" ; xyz:date "1990" .
+<marc/book/MADEUP18> m:track "book" ; m:key "MADEUP18" ; m:field <marc/book/MADEUP18/1> .
+<marc/book/MADEUP18/1> m:tag "264" ; m:ind1 " " ; m:ind2 "1" ; m:position 1 ; m:subfield <marc/book/MADEUP18/1/1>, <marc/book/MADEUP18/1/2> .
+<marc/book/MADEUP18/1/1> m:code "c" ; m:position 1 ; m:value "1990," .
+<marc/book/MADEUP18/1/2> m:code "c" ; m:position 2 ; m:value "1980." .
+<work/MADEUP19> ab:itemKey "MADEUP19" .
+<table/artists-books/900019> a t:ArtistsBook ; xyz:canonicalKey "MADEUP19" ; xyz:date "1980" .
+<marc/book/MADEUP19> m:track "book" ; m:key "MADEUP19" ; m:field <marc/book/MADEUP19/1> .
+<marc/book/MADEUP19/1> m:tag "264" ; m:ind1 " " ; m:ind2 "1" ; m:position 1 ; m:subfield <marc/book/MADEUP19/1/1>, <marc/book/MADEUP19/1/2> .
+<marc/book/MADEUP19/1/1> m:code "c" ; m:position 1 ; m:value "[199-?]," .
+<marc/book/MADEUP19/1/2> m:code "c" ; m:position 2 ; m:value "1992." .
+
+# ---- Which $a goes with which $b?
+#
+# A distributor's 264 after the publisher's. The 008 has two letters for France.
+<work/MADEUP20> ab:itemKey "MADEUP20" .
+<marc/book/MADEUP20> m:track "book" ; m:key "MADEUP20" ; m:field <marc/book/MADEUP20/1>, <marc/book/MADEUP20/2>, <marc/book/MADEUP20/3> .
+<marc/book/MADEUP20/1> m:tag "008" ; m:position 1 ; m:value "850101s1990    fr            000 0 eng d" .
+<marc/book/MADEUP20/2> m:tag "264" ; m:ind1 " " ; m:ind2 "1" ; m:position 2 ; m:subfield <marc/book/MADEUP20/2/1>, <marc/book/MADEUP20/2/2> .
+<marc/book/MADEUP20/2/1> m:code "a" ; m:position 1 ; m:value "Paris :" .
+<marc/book/MADEUP20/2/2> m:code "b" ; m:position 2 ; m:value "Smith Co." .
+<marc/book/MADEUP20/3> m:tag "264" ; m:ind1 " " ; m:ind2 "2" ; m:position 3 ; m:subfield <marc/book/MADEUP20/3/1>, <marc/book/MADEUP20/3/2> .
+<marc/book/MADEUP20/3/1> m:code "a" ; m:position 1 ; m:value "Lyon :" .
+<marc/book/MADEUP20/3/2> m:code "b" ; m:position 2 ; m:value "A distributor" .
+
+# The $b first, and one of them twice: one publication. "vp" is not a country.
+<work/MADEUP21> ab:itemKey "MADEUP21" .
+<marc/book/MADEUP21> m:track "book" ; m:key "MADEUP21" ; m:field <marc/book/MADEUP21/1>, <marc/book/MADEUP21/2> .
+<marc/book/MADEUP21/1> m:tag "008" ; m:position 1 ; m:value "850101s1990    vp            000 0 eng d" .
+<marc/book/MADEUP21/2> m:tag "260" ; m:ind1 " " ; m:ind2 " " ; m:position 2 ; m:subfield <marc/book/MADEUP21/2/1>, <marc/book/MADEUP21/2/2>, <marc/book/MADEUP21/2/3>, <marc/book/MADEUP21/2/4> .
+<marc/book/MADEUP21/2/1> m:code "b" ; m:position 1 ; m:value "One," .
+<marc/book/MADEUP21/2/2> m:code "b" ; m:position 2 ; m:value "Two," .
+<marc/book/MADEUP21/2/3> m:code "b" ; m:position 3 ; m:value "One," .
+<marc/book/MADEUP21/2/4> m:code "a" ; m:position 4 ; m:value "London" .
+
+# Two places for one publisher, after another publication. In the third, the $a is a whole
+# imprint, and says that there is no place.
+<work/MADEUP22> ab:itemKey "MADEUP22" .
+<marc/book/MADEUP22> m:track "book" ; m:key "MADEUP22" ; m:field <marc/book/MADEUP22/1>, <marc/book/MADEUP22/2> .
+<marc/book/MADEUP22/1> m:tag "008" ; m:position 1 ; m:value "850101s1990    nyu           000 0 eng d" .
+<marc/book/MADEUP22/2> m:tag "260" ; m:ind1 " " ; m:ind2 " " ; m:position 2 ; m:subfield <marc/book/MADEUP22/2/1>, <marc/book/MADEUP22/2/2>, <marc/book/MADEUP22/2/3>, <marc/book/MADEUP22/2/4>, <marc/book/MADEUP22/2/5>, <marc/book/MADEUP22/2/6>, <marc/book/MADEUP22/2/7> .
+<marc/book/MADEUP22/2/1> m:code "a" ; m:position 1 ; m:value "Rome :" .
+<marc/book/MADEUP22/2/2> m:code "b" ; m:position 2 ; m:value "Editore [u.a.] ;" .
+<marc/book/MADEUP22/2/3> m:code "a" ; m:position 3 ; m:value "London ;" .
+<marc/book/MADEUP22/2/4> m:code "a" ; m:position 4 ; m:value "New York :" .
+<marc/book/MADEUP22/2/5> m:code "b" ; m:position 5 ; m:value "Phaidon ;" .
+<marc/book/MADEUP22/2/6> m:code "a" ; m:position 6 ; m:value "s. l. : s. n., 1979." .
+<marc/book/MADEUP22/2/7> m:code "b" ; m:position 7 ; m:value "No publisher" .
+
+# ---- What Zotero has when it is not a name, a place or a date.
+#
+<work/MADEUP23> ab:itemKey "MADEUP23" .
+<table/artists-books/900023> a t:ArtistsBook ; xyz:canonicalKey "MADEUP23" ; xyz:publisher "Place of publication not identified : C Press" ; xyz:place "Place of publication not identified ; Luxembourg [Luxembourg] ; Köln [u.a.]" ; xyz:date "1981-1982" .
+<work/MADEUP24> ab:itemKey "MADEUP24" .
+<table/artists-books/900024> a t:ArtistsBook ; xyz:canonicalKey "MADEUP24" ; xyz:publisher "No publisher." ; xyz:place "S.l.," ; xyz:date "0000-00-00 [n.d.]" .
