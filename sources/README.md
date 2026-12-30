@@ -273,16 +273,19 @@ paragraph, resolves **both ends to their canonical URI**:
 Page numbers come straight from the note markup (#43/#44): a page inside
 `<strong>` is an image of the book (`ab:imagesOnPageNumber`), the rest are
 passing mentions (`ab:onPageNumber`). Where a note doesn't have the bold, the
-`imagePages` column of `citations-decisions.csv` names the image pages (#232). Each citation is
+`imagePages` column of `citations-decisions.csv` names the image pages (#232).
+Not every "page" is a number: `XVII`, `Cover` and the plate `5A` are kept as written. A note
+is given as the page it is on (`84 n3` is page 84), and a paragraph with several citations run
+together is split into one for each (#257). Each citation is
 `work/<refKey>/citation/<bookKey>` with `ab:citedBy`, `ab:cites`, an
 `rdfs:label` (the verbatim reference string), and its page triples.
 
 Only confident, fully-resolved paragraphs are emitted; the uncertain (generic
 short titles like *Artists books*), unmatched, and orphaned ones go to
 `citations-review.csv` for a human to bless in the hand-owned
-`citations-decisions.csv`. Current: **5,012 citation edges** linking **3,879
+`citations-decisions.csv`. Current: **5,016 citation edges** linking **3,879
 artists' books** to **55 reference works**; none waiting for review, 113
-paragraphs blocked by a `no`, and 3 orphans (a cited record that isn't in
+paragraphs blocked by a `no`, and 4 orphans (a cited record that isn't in
 `artists-books.csv`, so there is no book to link to). `citations.ttl` is committed and loaded
 into Fuseki alongside the constructed graphs; `graph/` is build output only, so
 the frozen graph lives here under `sources/`.

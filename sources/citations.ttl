@@ -201,7 +201,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/3U57EW9N> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/3AYVXCN2> ;
     rdfs:label "Tetenbaum, Barbara. Half-life : 25 Years of Books by Barbara Tetenbaum & Triangular Press. Portland, Ore.: Triangular Press, 2005. pp.38, 39, 42 no.1, 45." ;
-    ab:onPageNumber "1" , "38" , "42" , "45" ;
+    ab:onPageNumber "38" , "42" , "45" ;
     ab:imagesOnPageNumber "39" .
 
 <https://dkglab.github.io/ns/artists-books/work/3U57EW9N/citation/3MR8E9RL> a ab:Citation ;
@@ -330,7 +330,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/3U57EW9N> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/HFB8E94B> ;
     rdfs:label "Tetenbaum, Barbara. Half-life : 25 Years of Books by Barbara Tetenbaum & Triangular Press. Portland, Ore.: Triangular Press, 2005. pp.20, 28, 29, 34, 42 no.2, 44." ;
-    ab:onPageNumber "2" , "20" , "28" , "34" , "42" , "44" ;
+    ab:onPageNumber "20" , "28" , "34" , "42" , "44" ;
     ab:imagesOnPageNumber "29" .
 
 <https://dkglab.github.io/ns/artists-books/work/3U57EW9N/citation/HFLPMJ4J> a ab:Citation ;
@@ -382,7 +382,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/3U57EW9N> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/NW5E5I2E> ;
     rdfs:label "Tetenbaum, Barbara. Half-life : 25 Years of Books by Barbara Tetenbaum & Triangular Press. Portland, Ore.: Triangular Press, 2005. pp.22, 24, 31, 36, 42 no.4, 45." ;
-    ab:onPageNumber "4" , "22" , "24" , "36" , "42" , "45" ;
+    ab:onPageNumber "22" , "24" , "36" , "42" , "45" ;
     ab:imagesOnPageNumber "31" .
 
 <https://dkglab.github.io/ns/artists-books/work/3U57EW9N/citation/P9AKEW2Q> a ab:Citation ;
@@ -1180,6 +1180,12 @@
     ab:onPageNumber "28" , "69" , "155" ;
     ab:imagesOnPageNumber "27" .
 
+<https://dkglab.github.io/ns/artists-books/work/65AK6JBW/citation/5VPEAK3V> a ab:Citation ;
+    ab:citedBy <https://dkglab.github.io/ns/artists-books/work/65AK6JBW> ;
+    ab:cites <https://dkglab.github.io/ns/artists-books/work/5VPEAK3V> ;
+    rdfs:label "Lauf, Cornelia. Artist/author : Contemporary Artists’ Books. New York: American Federation of Arts, 1998. p. 34." ;
+    ab:onPageNumber "34" .
+
 <https://dkglab.github.io/ns/artists-books/work/65AK6JBW/citation/6ERLW4N9> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/65AK6JBW> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/6ERLW4N9> ;
@@ -1274,7 +1280,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/65AK6JBW> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/97MW5BKY> ;
     rdfs:label "Lauf, Cornelia. Artist/author : Contemporary Artists’ Books. New York: American Federation of Arts, 1998. pp.69, 76 n16." ;
-    ab:onPageNumber "16" , "69" , "76" .
+    ab:onPageNumber "69" , "76" .
 
 <https://dkglab.github.io/ns/artists-books/work/65AK6JBW/citation/98NFNKRF> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/65AK6JBW> ;
@@ -1765,7 +1771,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/65AK6JBW> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/PG2FJF8P> ;
     rdfs:label "Lauf, Cornelia. Artist/author : Contemporary Artists’ Books. New York: American Federation of Arts, 1998. pp.57, 64, 73 n3, 74, 99, 155." ;
-    ab:onPageNumber "3" , "64" , "73" , "74" , "99" , "155" ;
+    ab:onPageNumber "64" , "73" , "74" , "99" , "155" ;
     ab:imagesOnPageNumber "57" .
 
 <https://dkglab.github.io/ns/artists-books/work/65AK6JBW/citation/PHC6BAIP> a ab:Citation ;
@@ -1898,7 +1904,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/65AK6JBW> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/TF8AQ3BM> ;
     rdfs:label "Lauf, Cornelia. Artist/author : Contemporary Artists’ Books. New York: American Federation of Arts, 1998. pp.38, 52 n.31." ;
-    ab:onPageNumber "31" , "38" , "52" .
+    ab:onPageNumber "38" , "52" .
 
 <https://dkglab.github.io/ns/artists-books/work/65AK6JBW/citation/THA5852Y> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/65AK6JBW> ;
@@ -2040,7 +2046,7 @@
     ab:cites <https://dkglab.github.io/ns/artists-books/work/WN7PEYGD> ;
     rdfs:label "Lauf, Cornelia. Artist/author : Contemporary Artists’ Books. New York: American Federation of Arts, 1998. pp.87n.70, 88, 157." ;
     ab:onPageNumber "88" , "157" ;
-    ab:imagesOnPageNumber "70" , "87" .
+    ab:imagesOnPageNumber "87" .
 
 <https://dkglab.github.io/ns/artists-books/work/65AK6JBW/citation/X235VHKL> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/65AK6JBW> ;
@@ -2157,7 +2163,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/65AK6JBW> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/ZNACNRQK> ;
     rdfs:label "Lauf, Cornelia. Artist/author : Contemporary Artists’ Books. New York: American Federation of Arts, 1998. pp.48-49, 53, 55 n.51." ;
-    ab:onPageNumber "51" , "53" , "55" ;
+    ab:onPageNumber "53" , "55" ;
     ab:imagesOnPageNumber "48-49" .
 
 <https://dkglab.github.io/ns/artists-books/work/65AK6JBW/citation/ZQ42IWLG> a ab:Citation ;
@@ -2220,7 +2226,8 @@
 <https://dkglab.github.io/ns/artists-books/work/75SCFJ8D/citation/3J6JT8P8> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/75SCFJ8D> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/3J6JT8P8> ;
-    rdfs:label "Wasserman, Krystyna. Book As Art VII: December 19, 1994-September 8, 1995, the National Museum of Women in the Arts, Washington, D.C. Washington, D.C: National Museum of Women in the Arts, 1995.pp. [Cover], 1." .
+    rdfs:label "Wasserman, Krystyna. Book As Art VII: December 19, 1994-September 8, 1995, the National Museum of Women in the Arts, Washington, D.C. Washington, D.C: National Museum of Women in the Arts, 1995.pp. [Cover], 1." ;
+    ab:onPageNumber "1" , "Cover" .
 
 <https://dkglab.github.io/ns/artists-books/work/75SCFJ8D/citation/4R2GK6QF> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/75SCFJ8D> ;
@@ -4890,7 +4897,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/A5RE4482> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/C53NQKXW> ;
     rdfs:label "Bury, Stephen. Artists’ Books : the Book as a Work of Art 1963-2000. London: Bernard Quaritch Ltd, 2015. pp.23 n31, 226." ;
-    ab:onPageNumber "23" , "31" , "226" .
+    ab:onPageNumber "23" , "226" .
 
 <https://dkglab.github.io/ns/artists-books/work/A5RE4482/citation/C5FC9WA6> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/A5RE4482> ;
@@ -7617,7 +7624,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/BCG5FURQ> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/4839UE47> ;
     rdfs:label "Drucker, Johanna. The Century of Artists’ Books. 2nd ed. New York City: Granary Books, 2004. p.332n.5.*" ;
-    ab:onPageNumber "5" , "332" .
+    ab:onPageNumber "332" .
 
 <https://dkglab.github.io/ns/artists-books/work/BCG5FURQ/citation/4AAGQBHE> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/BCG5FURQ> ;
@@ -7703,7 +7710,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/BCG5FURQ> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/5K8HTT8V> ;
     rdfs:label "Drucker, Johanna. The Century of Artists’ Books. 2nd ed. New York City: Granary Books, 2004. p.74, 120n9." ;
-    ab:onPageNumber "9" , "74" , "120" .
+    ab:onPageNumber "74" , "120" .
 
 <https://dkglab.github.io/ns/artists-books/work/BCG5FURQ/citation/5P9T36D2> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/BCG5FURQ> ;
@@ -7799,7 +7806,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/BCG5FURQ> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/7GUI3IJP> ;
     rdfs:label "Drucker, Johanna. The Century of Artists’ Books. 2nd ed. New York City: Granary Books, 2004. pp.272, 272-73, 313, 332 n.4." ;
-    ab:onPageNumber "4" , "272-73" , "313" , "332" ;
+    ab:onPageNumber "272-73" , "313" , "332" ;
     ab:imagesOnPageNumber "272" .
 
 <https://dkglab.github.io/ns/artists-books/work/BCG5FURQ/citation/7MNZHS9K> a ab:Citation ;
@@ -7832,7 +7839,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/BCG5FURQ> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/8DH7629L> ;
     rdfs:label "Drucker, Johanna. The Century of Artists’ Books. 2nd ed. New York City: Granary Books, 2004. p.158n.21." ;
-    ab:onPageNumber "21" , "158" .
+    ab:onPageNumber "158" .
 
 <https://dkglab.github.io/ns/artists-books/work/BCG5FURQ/citation/8FA7LQRF> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/BCG5FURQ> ;
@@ -7899,14 +7906,14 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/BCG5FURQ> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/9AXYH6VQ> ;
     rdfs:label "Drucker, Johanna. The Century of Artists’ Books. 2nd ed. New York City: Granary Books, 2004. pp.94, 95, 119n.2." ;
-    ab:onPageNumber "2" , "94" , "119" ;
+    ab:onPageNumber "94" , "119" ;
     ab:imagesOnPageNumber "95" .
 
 <https://dkglab.github.io/ns/artists-books/work/BCG5FURQ/citation/9CYT2PBI> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/BCG5FURQ> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/9CYT2PBI> ;
     rdfs:label "Drucker, Johanna. The Century of Artists’ Books. 2nd ed. New York City: Granary Books, 2004. pp.291-3, 292, 296, 120n.4." ;
-    ab:onPageNumber "4" , "120" , "291-3" , "296" ;
+    ab:onPageNumber "120" , "291-3" , "296" ;
     ab:imagesOnPageNumber "292" .
 
 <https://dkglab.github.io/ns/artists-books/work/BCG5FURQ/citation/9DAJEMHJ> a ab:Citation ;
@@ -7946,7 +7953,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/BCG5FURQ> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/9WE4399X> ;
     rdfs:label "Drucker, Johanna. The Century of Artists’ Books. 2nd ed. New York City: Granary Books, 2004. pp.109-11, 110, 120 n.11, 162." ;
-    ab:onPageNumber "11" , "109-11" , "120" , "162" ;
+    ab:onPageNumber "109-11" , "120" , "162" ;
     ab:imagesOnPageNumber "110" .
 
 <https://dkglab.github.io/ns/artists-books/work/BCG5FURQ/citation/A55HFMB6> a ab:Citation ;
@@ -8179,7 +8186,8 @@
 <https://dkglab.github.io/ns/artists-books/work/BCG5FURQ/citation/EMKZHECC> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/BCG5FURQ> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/EMKZHECC> ;
-    rdfs:label "Drucker, Johanna. The Century of Artists’ Books. 2nd ed. New York City: Granary Books, 2004. pp140, 140." .
+    rdfs:label "Drucker, Johanna. The Century of Artists’ Books. 2nd ed. New York City: Granary Books, 2004. pp140, 140." ;
+    ab:imagesOnPageNumber "140" .
 
 <https://dkglab.github.io/ns/artists-books/work/BCG5FURQ/citation/EXWYGIS9> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/BCG5FURQ> ;
@@ -8211,7 +8219,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/BCG5FURQ> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/FGI58BRN> ;
     rdfs:label "Drucker, Johanna. The Century of Artists’ Books. 2nd ed. New York City: Granary Books, 2004. pp.120n.4, 348-9, 348." ;
-    ab:onPageNumber "4" , "120" , "348-9" ;
+    ab:onPageNumber "120" , "348-9" ;
     ab:imagesOnPageNumber "348" .
 
 <https://dkglab.github.io/ns/artists-books/work/BCG5FURQ/citation/FV62XBKN> a ab:Citation ;
@@ -8238,7 +8246,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/BCG5FURQ> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/GDTEJGHY> ;
     rdfs:label "Drucker, Johanna. The Century of Artists’ Books. 2nd ed. New York City: Granary Books, 2004. pp.356 n.3." ;
-    ab:onPageNumber "3" , "356" .
+    ab:onPageNumber "356" .
 
 <https://dkglab.github.io/ns/artists-books/work/BCG5FURQ/citation/GGXTG7D7> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/BCG5FURQ> ;
@@ -8264,7 +8272,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/BCG5FURQ> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/GXDSNRAI> ;
     rdfs:label "Drucker, Johanna. The Century of Artists’ Books. 2nd ed. New York City: Granary Books, 2004. pp.148, 148-9, 158n.17, 198." ;
-    ab:onPageNumber "17" , "148-9" , "158" , "198" ;
+    ab:onPageNumber "148-9" , "158" , "198" ;
     ab:imagesOnPageNumber "148" .
 
 <https://dkglab.github.io/ns/artists-books/work/BCG5FURQ/citation/GYXELWPK> a ab:Citation ;
@@ -8319,7 +8327,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/BCG5FURQ> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/HEEYCSJ5> ;
     rdfs:label "Drucker, Johanna. The Century of Artists’ Books. 2nd ed. New York City: Granary Books, 2004. pp.313-14, 314, 332n.3." ;
-    ab:onPageNumber "3" , "313-14" , "332" ;
+    ab:onPageNumber "313-14" , "332" ;
     ab:imagesOnPageNumber "314" .
 
 <https://dkglab.github.io/ns/artists-books/work/BCG5FURQ/citation/HFZ5ILNE> a ab:Citation ;
@@ -8333,7 +8341,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/BCG5FURQ> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/HH5GIC3E> ;
     rdfs:label "Drucker, Johanna. The Century of Artists’ Books. 2nd ed. New York City: Granary Books, 2004. pp.187, 307n.38." ;
-    ab:onPageNumber "38" , "187" , "307" .
+    ab:onPageNumber "187" , "307" .
 
 <https://dkglab.github.io/ns/artists-books/work/BCG5FURQ/citation/HMXMZD7E> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/BCG5FURQ> ;
@@ -8346,7 +8354,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/BCG5FURQ> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/HPFMFF5Q> ;
     rdfs:label "Drucker, Johanna. The Century of Artists’ Books. 2nd ed. New York City: Granary Books, 2004. pp.123-126, 125, 283, 284n.4." ;
-    ab:onPageNumber "4" , "123-126" , "283" , "284" ;
+    ab:onPageNumber "123-126" , "283" , "284" ;
     ab:imagesOnPageNumber "125" .
 
 <https://dkglab.github.io/ns/artists-books/work/BCG5FURQ/citation/HUPRNU63> a ab:Citation ;
@@ -8379,7 +8387,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/BCG5FURQ> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/IBDLZ3YI> ;
     rdfs:label "Drucker, Johanna. The Century of Artists’ Books. 2nd ed. New York City: Granary Books, 2004. pp.252-55, 256n.18, 253." ;
-    ab:onPageNumber "18" , "252-55" , "256" ;
+    ab:onPageNumber "252-55" , "256" ;
     ab:imagesOnPageNumber "253" .
 
 <https://dkglab.github.io/ns/artists-books/work/BCG5FURQ/citation/IBESPZ3V> a ab:Citation ;
@@ -8579,7 +8587,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/BCG5FURQ> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/LF6WQR8M> ;
     rdfs:label "Drucker, Johanna. The Century of Artists’ Books. 2nd ed. New York City: Granary Books, 2004. pp.226 n.6." ;
-    ab:onPageNumber "6" , "226" .
+    ab:onPageNumber "226" .
 
 <https://dkglab.github.io/ns/artists-books/work/BCG5FURQ/citation/LMVSBWZH> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/BCG5FURQ> ;
@@ -8677,7 +8685,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/BCG5FURQ> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/NNTUG9PG> ;
     rdfs:label "Drucker, Johanna. The Century of Artists’ Books. 2nd ed. New York City: Granary Books, 2004. pp.79, 90 n.19, 344-45, 344, 356 n.4." ;
-    ab:onPageNumber "4" , "19" , "79" , "90" , "344-45" , "356" ;
+    ab:onPageNumber "79" , "90" , "344-45" , "356" ;
     ab:imagesOnPageNumber "344" .
 
 <https://dkglab.github.io/ns/artists-books/work/BCG5FURQ/citation/NT97YK5X> a ab:Citation ;
@@ -8757,7 +8765,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/BCG5FURQ> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/QKTQW8WP> ;
     rdfs:label "Drucker, Johanna. The Century of Artists’ Books. 2nd ed. New York City: Granary Books, 2004. pp.96, 97, 120n.4." ;
-    ab:onPageNumber "4" , "96" , "120" ;
+    ab:onPageNumber "96" , "120" ;
     ab:imagesOnPageNumber "97" .
 
 <https://dkglab.github.io/ns/artists-books/work/BCG5FURQ/citation/QN7HAY2T> a ab:Citation ;
@@ -8842,13 +8850,13 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/BCG5FURQ> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/S2TJIVE6> ;
     rdfs:label "Drucker, Johanna. The Century of Artists’ Books. 2nd ed. New York City: Granary Books, 2004. pp.17-18n.19, 65n.20." ;
-    ab:onPageNumber "17-18" , "19" , "20" , "65" .
+    ab:onPageNumber "17-18" , "65" .
 
 <https://dkglab.github.io/ns/artists-books/work/BCG5FURQ/citation/S9KYVWJ9> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/BCG5FURQ> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/S9KYVWJ9> ;
     rdfs:label "Drucker, Johanna. The Century of Artists’ Books. 2nd ed. New York City: Granary Books, 2004. pp.157n.8, 228-30, 229." ;
-    ab:onPageNumber "8" , "157" , "228-30" ;
+    ab:onPageNumber "157" , "228-30" ;
     ab:imagesOnPageNumber "229" .
 
 <https://dkglab.github.io/ns/artists-books/work/BCG5FURQ/citation/SQ34ACU7> a ab:Citation ;
@@ -8934,7 +8942,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/BCG5FURQ> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/TGKMIA82> ;
     rdfs:label "Drucker, Johanna. The Century of Artists’ Books. 2nd ed. New York City: Granary Books, 2004. p.256 n.16." ;
-    ab:onPageNumber "16" , "256" .
+    ab:onPageNumber "256" .
 
 <https://dkglab.github.io/ns/artists-books/work/BCG5FURQ/citation/TH3YPZMM> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/BCG5FURQ> ;
@@ -9000,7 +9008,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/BCG5FURQ> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/U83I6IQC> ;
     rdfs:label "Drucker, Johanna. The Century of Artists’ Books. 2nd ed. New York City: Granary Books, 2004. pp.18n.22, 88n.1, 165, 166." ;
-    ab:onPageNumber "1" , "18" , "22" , "88" , "165" ;
+    ab:onPageNumber "18" , "88" , "165" ;
     ab:imagesOnPageNumber "166" .
 
 <https://dkglab.github.io/ns/artists-books/work/BCG5FURQ/citation/UFWYWCME> a ab:Citation ;
@@ -9020,7 +9028,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/BCG5FURQ> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/URPYB2MG> ;
     rdfs:label "Drucker, Johanna. The Century of Artists’ Books. 2nd ed. New York City: Granary Books, 2004. pp.319-20, 332n.7." ;
-    ab:onPageNumber "7" , "319-20" , "332" .
+    ab:onPageNumber "319-20" , "332" .
 
 <https://dkglab.github.io/ns/artists-books/work/BCG5FURQ/citation/UYJCR3D4> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/BCG5FURQ> ;
@@ -9039,7 +9047,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/BCG5FURQ> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/V4PBZN95> ;
     rdfs:label "Drucker, Johanna. The Century of Artists’ Books. 2nd ed. New York City: Granary Books, 2004. pp.175, 195n.5, 205, 205." ;
-    ab:onPageNumber "5" , "175" , "195" ;
+    ab:onPageNumber "175" , "195" ;
     ab:imagesOnPageNumber "205" .
 
 <https://dkglab.github.io/ns/artists-books/work/BCG5FURQ/citation/V4ZMRT76> a ab:Citation ;
@@ -9071,7 +9079,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/BCG5FURQ> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/VDX4AFFI> ;
     rdfs:label "Drucker, Johanna. The Century of Artists’ Books. 2nd ed. New York City: Granary Books, 2004. p.333 n.9." ;
-    ab:onPageNumber "9" , "333" .
+    ab:onPageNumber "333" .
 
 <https://dkglab.github.io/ns/artists-books/work/BCG5FURQ/citation/VLHQY6G7> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/BCG5FURQ> ;
@@ -9116,7 +9124,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/BCG5FURQ> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/WDBVDSH6> ;
     rdfs:label "Drucker, Johanna. The Century of Artists’ Books. 2nd ed. New York City: Granary Books, 2004. pp.142, 202-3, 202, 226n14." ;
-    ab:onPageNumber "14" , "142" , "202-3" , "226" ;
+    ab:onPageNumber "142" , "202-3" , "226" ;
     ab:imagesOnPageNumber "202" .
 
 <https://dkglab.github.io/ns/artists-books/work/BCG5FURQ/citation/WDCKDSNI> a ab:Citation ;
@@ -9225,7 +9233,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/BCG5FURQ> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/XVFFMZT2> ;
     rdfs:label "Drucker, Johanna. The Century of Artists’ Books. 2nd ed. New York City: Granary Books, 2004. pp.109-11, 110, 120 n.11, 162." ;
-    ab:onPageNumber "11" , "109-11" , "120" , "162" ;
+    ab:onPageNumber "109-11" , "120" , "162" ;
     ab:imagesOnPageNumber "110" .
 
 <https://dkglab.github.io/ns/artists-books/work/BCG5FURQ/citation/XVVFPFPB> a ab:Citation ;
@@ -9271,7 +9279,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/BCG5FURQ> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/YQ38FVZH> ;
     rdfs:label "Drucker, Johanna. The Century of Artists’ Books. 2nd ed. New York City: Granary Books, 2004. pp. 114, 158n.23." ;
-    ab:onPageNumber "23" , "114" , "158" .
+    ab:onPageNumber "114" , "158" .
 
 <https://dkglab.github.io/ns/artists-books/work/BCG5FURQ/citation/YT75V57M> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/BCG5FURQ> ;
@@ -9302,7 +9310,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/BCG5FURQ> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/ZM6FU2ZZ> ;
     rdfs:label "Drucker, Johanna. The Century of Artists’ Books. 2nd ed. New York City: Granary Books, 2004. pp.157-158n.12." ;
-    ab:onPageNumber "12" , "157-158" .
+    ab:onPageNumber "157-158" .
 
 <https://dkglab.github.io/ns/artists-books/work/BCG5FURQ/citation/ZVD8CZWQ> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/BCG5FURQ> ;
@@ -9623,7 +9631,7 @@
     ab:cites <https://dkglab.github.io/ns/artists-books/work/KIIVBEWQ> ;
     rdfs:label "Hatch, Marilyn A. Resonance and Response : Artists’ Books from Special Collections, Wellesley College Library, June 15-18, 2005. Wellesley, Mass.: Wellesley College Library, 2005. pp. 64, 86, back cover." ;
     ab:onPageNumber "86" ;
-    ab:imagesOnPageNumber "64" .
+    ab:imagesOnPageNumber "64" , "back cover" .
 
 <https://dkglab.github.io/ns/artists-books/work/CR3NFXSJ/citation/KY9VGPHM> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/CR3NFXSJ> ;
@@ -9860,7 +9868,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/D2HD5CJR> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/26PVTKVK> ;
     rdfs:label "Courtney, Cathy. Speaking of Book Art: Interviews with British and American Book Artists. Los Altos Hills, Calif: Anderson-Lovelace, 1999. pp.5A, 173ff., 186." ;
-    ab:onPageNumber "5" , "173" , "186" .
+    ab:onPageNumber "5A" , "173" , "186" .
 
 <https://dkglab.github.io/ns/artists-books/work/D2HD5CJR/citation/2GJNJNVW> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/D2HD5CJR> ;
@@ -9872,7 +9880,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/D2HD5CJR> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/2N32KUVK> ;
     rdfs:label "Courtney, Cathy. Speaking of Book Art: Interviews with British and American Book Artists. Los Altos Hills, Calif: Anderson-Lovelace, 1999. p. 3B, 88, 96f." ;
-    ab:onPageNumber "3" , "88" , "96" .
+    ab:onPageNumber "3B" , "88" , "96" .
 
 <https://dkglab.github.io/ns/artists-books/work/D2HD5CJR/citation/2NNXIKGM> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/D2HD5CJR> ;
@@ -9973,7 +9981,8 @@
 <https://dkglab.github.io/ns/artists-books/work/D2HD5CJR/citation/59UG68U9> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/D2HD5CJR> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/59UG68U9> ;
-    rdfs:label "Courtney, Cathy. Speaking of Book Art: Interviews with British and American Book Artists. Los Altos Hills, Calif: Anderson-Lovelace, 1999. pg. 47" .
+    rdfs:label "Courtney, Cathy. Speaking of Book Art: Interviews with British and American Book Artists. Los Altos Hills, Calif: Anderson-Lovelace, 1999. pg. 47" ;
+    ab:onPageNumber "47" .
 
 <https://dkglab.github.io/ns/artists-books/work/D2HD5CJR/citation/5BPJJATC> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/D2HD5CJR> ;
@@ -10069,7 +10078,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/D2HD5CJR> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/7M7ZRRE2> ;
     rdfs:label "Courtney, Cathy. Speaking of Book Art: Interviews with British and American Book Artists. Los Altos Hills, Calif: Anderson-Lovelace, 1999. pp. 2A, 27f." ;
-    ab:onPageNumber "2" , "27" .
+    ab:onPageNumber "2A" , "27" .
 
 <https://dkglab.github.io/ns/artists-books/work/D2HD5CJR/citation/7MHJPXF5> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/D2HD5CJR> ;
@@ -10158,7 +10167,8 @@
 <https://dkglab.github.io/ns/artists-books/work/D2HD5CJR/citation/AB56J95U> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/D2HD5CJR> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/AB56J95U> ;
-    rdfs:label "Courtney, Cathy. Speaking of Book Art: Interviews with British and American Book Artists. Los Altos Hills, Calif: Anderson-Lovelace, 1999. pp.-232-33" .
+    rdfs:label "Courtney, Cathy. Speaking of Book Art: Interviews with British and American Book Artists. Los Altos Hills, Calif: Anderson-Lovelace, 1999. pp.-232-33" ;
+    ab:onPageNumber "232-33" .
 
 <https://dkglab.github.io/ns/artists-books/work/D2HD5CJR/citation/AEDGIFHG> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/D2HD5CJR> ;
@@ -10195,7 +10205,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/D2HD5CJR> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/BCIJ8482> ;
     rdfs:label "Courtney, Cathy. Speaking of Book Art: Interviews with British and American Book Artists. Los Altos Hills, Calif: Anderson-Lovelace, 1999. pp. 2B, 31." ;
-    ab:onPageNumber "2" , "31" .
+    ab:onPageNumber "2B" , "31" .
 
 <https://dkglab.github.io/ns/artists-books/work/D2HD5CJR/citation/BMEZEK9W> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/D2HD5CJR> ;
@@ -10224,7 +10234,8 @@
 <https://dkglab.github.io/ns/artists-books/work/D2HD5CJR/citation/CNM8P3DL> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/D2HD5CJR> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/CNM8P3DL> ;
-    rdfs:label "Courtney, Cathy. Speaking of Book Art: Interviews with British and American Book Artists. Los Altos Hills, Calif: Anderson-Lovelace, 1999.pgs. 8, 13, 18-19, 226, 231." .
+    rdfs:label "Courtney, Cathy. Speaking of Book Art: Interviews with British and American Book Artists. Los Altos Hills, Calif: Anderson-Lovelace, 1999.pgs. 8, 13, 18-19, 226, 231." ;
+    ab:onPageNumber "8" , "13" , "18-19" , "226" , "231" .
 
 <https://dkglab.github.io/ns/artists-books/work/D2HD5CJR/citation/CZBQ7WSF> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/D2HD5CJR> ;
@@ -10325,12 +10336,14 @@
 <https://dkglab.github.io/ns/artists-books/work/D2HD5CJR/citation/FA8L7DMN> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/D2HD5CJR> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/FA8L7DMN> ;
-    rdfs:label "Courtney, Cathy. Speaking of Book Art: Interviews with British and American Book Artists. Los Altos Hills, Calif: Anderson-Lovelace, 1999. pg. 8f." .
+    rdfs:label "Courtney, Cathy. Speaking of Book Art: Interviews with British and American Book Artists. Los Altos Hills, Calif: Anderson-Lovelace, 1999. pg. 8f." ;
+    ab:onPageNumber "8" .
 
 <https://dkglab.github.io/ns/artists-books/work/D2HD5CJR/citation/FF5MDDNP> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/D2HD5CJR> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/FF5MDDNP> ;
-    rdfs:label "Courtney, Cathy. Speaking of Book Art: Interviews with British and American Book Artists. Los Altos Hills, Calif: Anderson-Lovelace, 1999. pgs. 6, 18." .
+    rdfs:label "Courtney, Cathy. Speaking of Book Art: Interviews with British and American Book Artists. Los Altos Hills, Calif: Anderson-Lovelace, 1999. pgs. 6, 18." ;
+    ab:onPageNumber "6" , "18" .
 
 <https://dkglab.github.io/ns/artists-books/work/D2HD5CJR/citation/FGI58BRN> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/D2HD5CJR> ;
@@ -10394,7 +10407,8 @@
 <https://dkglab.github.io/ns/artists-books/work/D2HD5CJR/citation/IDHRKC7F> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/D2HD5CJR> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/IDHRKC7F> ;
-    rdfs:label "Courtney, Cathy. Speaking of Book Art: Interviews with British and American Book Artists. Los Altos Hills, Calif: Anderson-Lovelace, 1999. pg. 32" .
+    rdfs:label "Courtney, Cathy. Speaking of Book Art: Interviews with British and American Book Artists. Los Altos Hills, Calif: Anderson-Lovelace, 1999. pg. 32" ;
+    ab:onPageNumber "32" .
 
 <https://dkglab.github.io/ns/artists-books/work/D2HD5CJR/citation/IEJQJ5JC> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/D2HD5CJR> ;
@@ -10418,7 +10432,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/D2HD5CJR> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/IMFUJCFS> ;
     rdfs:label "Courtney, Cathy. Speaking of Book Art: Interviews with British and American Book Artists. Los Altos Hills, Calif: Anderson-Lovelace, 1999. p. 4A." ;
-    ab:onPageNumber "4" .
+    ab:onPageNumber "4A" .
 
 <https://dkglab.github.io/ns/artists-books/work/D2HD5CJR/citation/IQ6QZV8D> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/D2HD5CJR> ;
@@ -10465,7 +10479,8 @@
 <https://dkglab.github.io/ns/artists-books/work/D2HD5CJR/citation/JAKJEQFK> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/D2HD5CJR> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/JAKJEQFK> ;
-    rdfs:label "Courtney, Cathy. Speaking of Book Art: Interviews with British and American Book Artists. Los Altos Hills, Calif: Anderson-Lovelace, 1999. 178" .
+    rdfs:label "Courtney, Cathy. Speaking of Book Art: Interviews with British and American Book Artists. Los Altos Hills, Calif: Anderson-Lovelace, 1999. 178" ;
+    ab:onPageNumber "178" .
 
 <https://dkglab.github.io/ns/artists-books/work/D2HD5CJR/citation/JV5BMFBH> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/D2HD5CJR> ;
@@ -10476,7 +10491,8 @@
 <https://dkglab.github.io/ns/artists-books/work/D2HD5CJR/citation/JVWF5B3U> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/D2HD5CJR> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/JVWF5B3U> ;
-    rdfs:label "Courtney, Cathy. Speaking of Book Art: Interviews with British and American Book Artists. Los Altos Hills, Calif: Anderson-Lovelace, 1999. Plate 1A." .
+    rdfs:label "Courtney, Cathy. Speaking of Book Art: Interviews with British and American Book Artists. Los Altos Hills, Calif: Anderson-Lovelace, 1999. Plate 1A." ;
+    ab:imagesOnPageNumber "1A" .
 
 <https://dkglab.github.io/ns/artists-books/work/D2HD5CJR/citation/K6JKIVRE> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/D2HD5CJR> ;
@@ -10494,13 +10510,13 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/D2HD5CJR> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/KJUK2Z7F> ;
     rdfs:label "Courtney, Cathy. Speaking of Book Art: Interviews with British and American Book Artists. Los Altos Hills, Calif: Anderson-Lovelace, 1999. pp. 6A, 209." ;
-    ab:onPageNumber "6" , "209" .
+    ab:onPageNumber "6A" , "209" .
 
 <https://dkglab.github.io/ns/artists-books/work/D2HD5CJR/citation/KMQGUVP3> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/D2HD5CJR> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/KMQGUVP3> ;
     rdfs:label "Courtney, Cathy. Speaking of Book Art: Interviews with British and American Book Artists. Los Altos Hills, Calif: Anderson-Lovelace, 1999. pp. 5B, 178ff." ;
-    ab:onPageNumber "5" , "178" .
+    ab:onPageNumber "5B" , "178" .
 
 <https://dkglab.github.io/ns/artists-books/work/D2HD5CJR/citation/L6GC6ESI> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/D2HD5CJR> ;
@@ -10512,7 +10528,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/D2HD5CJR> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/M4D5U4TM> ;
     rdfs:label "Courtney, Cathy. Speaking of Book Art: Interviews with British and American Book Artists. Los Altos Hills, Calif: Anderson-Lovelace, 1999. p. 7B." ;
-    ab:onPageNumber "7" .
+    ab:onPageNumber "7B" .
 
 <https://dkglab.github.io/ns/artists-books/work/D2HD5CJR/citation/M5EZA6QP> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/D2HD5CJR> ;
@@ -10679,7 +10695,8 @@
 <https://dkglab.github.io/ns/artists-books/work/D2HD5CJR/citation/RLZL49AA> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/D2HD5CJR> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/RLZL49AA> ;
-    rdfs:label "Courtney, Cathy. Speaking of Book Art: Interviews with British and American Book Artists. Los Altos Hills, Calif: Anderson-Lovelace, 1999. 62, 148." .
+    rdfs:label "Courtney, Cathy. Speaking of Book Art: Interviews with British and American Book Artists. Los Altos Hills, Calif: Anderson-Lovelace, 1999. 62, 148." ;
+    ab:onPageNumber "62" , "148" .
 
 <https://dkglab.github.io/ns/artists-books/work/D2HD5CJR/citation/RZHGT7CC> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/D2HD5CJR> ;
@@ -10720,7 +10737,8 @@
 <https://dkglab.github.io/ns/artists-books/work/D2HD5CJR/citation/SN76A6DE> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/D2HD5CJR> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/SN76A6DE> ;
-    rdfs:label "Courtney, Cathy. Speaking of Book Art: Interviews with British and American Book Artists. Los Altos Hills, Calif: Anderson-Lovelace, 1999. pg 63." .
+    rdfs:label "Courtney, Cathy. Speaking of Book Art: Interviews with British and American Book Artists. Los Altos Hills, Calif: Anderson-Lovelace, 1999. pg 63." ;
+    ab:onPageNumber "63" .
 
 <https://dkglab.github.io/ns/artists-books/work/D2HD5CJR/citation/SQI98222> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/D2HD5CJR> ;
@@ -10749,7 +10767,8 @@
 <https://dkglab.github.io/ns/artists-books/work/D2HD5CJR/citation/TEP6B3C8> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/D2HD5CJR> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/TEP6B3C8> ;
-    rdfs:label "Courtney, Cathy. Speaking of Book Art: Interviews with British and American Book Artists. Los Altos Hills, Calif: Anderson-Lovelace, 1999. pg. 27" .
+    rdfs:label "Courtney, Cathy. Speaking of Book Art: Interviews with British and American Book Artists. Los Altos Hills, Calif: Anderson-Lovelace, 1999. pg. 27" ;
+    ab:onPageNumber "27" .
 
 <https://dkglab.github.io/ns/artists-books/work/D2HD5CJR/citation/TLNWV74C> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/D2HD5CJR> ;
@@ -10785,7 +10804,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/D2HD5CJR> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/UVHI935H> ;
     rdfs:label "Courtney, Cathy. Speaking of Book Art: Interviews with British and American Book Artists. Los Altos Hills, Calif: Anderson-Lovelace, 1999. pp. 6B, 217." ;
-    ab:onPageNumber "6" , "217" .
+    ab:onPageNumber "6B" , "217" .
 
 <https://dkglab.github.io/ns/artists-books/work/D2HD5CJR/citation/V5MFU6CB> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/D2HD5CJR> ;
@@ -10795,7 +10814,8 @@
 <https://dkglab.github.io/ns/artists-books/work/D2HD5CJR/citation/VD27FKX7> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/D2HD5CJR> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/VD27FKX7> ;
-    rdfs:label "Courtney, Cathy. Speaking of Book Art: Interviews with British and American Book Artists. Los Altos Hills, Calif: Anderson-Lovelace, 1999. pg. 122" .
+    rdfs:label "Courtney, Cathy. Speaking of Book Art: Interviews with British and American Book Artists. Los Altos Hills, Calif: Anderson-Lovelace, 1999. pg. 122" ;
+    ab:onPageNumber "122" .
 
 <https://dkglab.github.io/ns/artists-books/work/D2HD5CJR/citation/VIJUMKNE> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/D2HD5CJR> ;
@@ -10885,7 +10905,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/D2HD5CJR> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/XISATTGT> ;
     rdfs:label "Courtney, Cathy. Speaking of Book Art: Interviews with British and American Book Artists. Los Altos Hills, Calif: Anderson-Lovelace, 1999. pp.7A, 199." ;
-    ab:onPageNumber "7" , "199" .
+    ab:onPageNumber "7A" , "199" .
 
 <https://dkglab.github.io/ns/artists-books/work/D2HD5CJR/citation/XL5ECVPF> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/D2HD5CJR> ;
@@ -10956,7 +10976,8 @@
 <https://dkglab.github.io/ns/artists-books/work/D2HD5CJR/citation/ZNACNRQK> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/D2HD5CJR> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/ZNACNRQK> ;
-    rdfs:label "Courtney, Cathy. Speaking of Book Art: Interviews with British and American Book Artists. Los Altos Hills, Calif: Anderson-Lovelace, 1999. 95-96, 137." .
+    rdfs:label "Courtney, Cathy. Speaking of Book Art: Interviews with British and American Book Artists. Los Altos Hills, Calif: Anderson-Lovelace, 1999. 95-96, 137." ;
+    ab:onPageNumber "95-96" , "137" .
 
 <https://dkglab.github.io/ns/artists-books/work/D2HD5CJR/citation/ZSKK82KP> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/D2HD5CJR> ;
@@ -12555,6 +12576,11 @@
     rdfs:label "Tousley, Nancy, Felipe Ehrenberg, and Sally Alatalo. Learn to Read Art: Artists' Books. Hamilton, Ont: Art Gallery of Hamilton, 1990. p.10." ;
     ab:onPageNumber "10" .
 
+<https://dkglab.github.io/ns/artists-books/work/E8MAPXUI/citation/5VPEAK3V> a ab:Citation ;
+    ab:citedBy <https://dkglab.github.io/ns/artists-books/work/E8MAPXUI> ;
+    ab:cites <https://dkglab.github.io/ns/artists-books/work/5VPEAK3V> ;
+    rdfs:label "Tousley, Nancy, Felipe Ehrenberg, and Sally Alatalo. Learn to Read Art: Artists' Books. Hamilton, Ont: Art Gallery of Hamilton, 1990." .
+
 <https://dkglab.github.io/ns/artists-books/work/E8MAPXUI/citation/7YILJFPS> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/E8MAPXUI> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/7YILJFPS> ;
@@ -12659,7 +12685,8 @@
 <https://dkglab.github.io/ns/artists-books/work/EXVACFS7/citation/5QRC3Q24> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/EXVACFS7> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/5QRC3Q24> ;
-    rdfs:label "Wasserman, Krystyna. Book As Art Vi: December 6, 1993-May 20, 1994, the National Museum of Women in the Arts, Washington, D.c. Washington, D.C: The Museum, 1993. pp.[Cover], [2], [12]." .
+    rdfs:label "Wasserman, Krystyna. Book As Art Vi: December 6, 1993-May 20, 1994, the National Museum of Women in the Arts, Washington, D.c. Washington, D.C: The Museum, 1993. pp.[Cover], [2], [12]." ;
+    ab:onPageNumber "2" , "12" , "Cover" .
 
 <https://dkglab.github.io/ns/artists-books/work/EXVACFS7/citation/6RTVF4G9> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/EXVACFS7> ;
@@ -13824,13 +13851,13 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/FAEUXXHV> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/3MVXQPVI> ;
     rdfs:label "Phillpot, Clive. Booktrek: Selected Essays on Artists’ Books (1972-2010). Zurich: JRP/Ringier, 2013. pp.107-108, 121-122, 188, 191, 206 n.22." ;
-    ab:onPageNumber "22" , "107-108" , "121-122" , "188" , "191" , "206" .
+    ab:onPageNumber "107-108" , "121-122" , "188" , "191" , "206" .
 
 <https://dkglab.github.io/ns/artists-books/work/FAEUXXHV/citation/3QFQ3WIP> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/FAEUXXHV> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/3QFQ3WIP> ;
     rdfs:label "Phillpot, Clive. Booktrek: Selected Essays on Artists’ Books (1972-2010). Zurich: JRP/Ringier, 2013. pp.56 n.5, 77." ;
-    ab:onPageNumber "5" , "56" , "77" .
+    ab:onPageNumber "56" , "77" .
 
 <https://dkglab.github.io/ns/artists-books/work/FAEUXXHV/citation/43DAU5CW> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/FAEUXXHV> ;
@@ -13937,6 +13964,12 @@
     rdfs:label "Phillpot, Clive. Booktrek: Selected Essays on Artists’ Books (1972-2010). Zurich: JRP/Ringier, 2013. p.154." ;
     ab:onPageNumber "154" .
 
+<https://dkglab.github.io/ns/artists-books/work/FAEUXXHV/citation/5VPEAK3V> a ab:Citation ;
+    ab:citedBy <https://dkglab.github.io/ns/artists-books/work/FAEUXXHV> ;
+    ab:cites <https://dkglab.github.io/ns/artists-books/work/5VPEAK3V> ;
+    rdfs:label "Phillpot, Clive. Booktrek : Selected Essays on Artists’ Books (1972-2010). Zurich: JRP/Ringier , 2013. p.189." ;
+    ab:onPageNumber "189" .
+
 <https://dkglab.github.io/ns/artists-books/work/FAEUXXHV/citation/5YQD6GFR> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/FAEUXXHV> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/5YQD6GFR> ;
@@ -13990,7 +14023,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/FAEUXXHV> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/7YILJFPS> ;
     rdfs:label "Phillpot, Clive. Booktrek: Selected Essays on Artists’ Books (1972-2010). Zurich: JRP/Ringier, 2013. pp.91, 93, 96, 151, 152, 164 n.9, 187, 206 n.6, 216, 217, 221, 223, 225, 226, 233 n.10, n.1, n.17, n.19, n.21, n.26, n.29, n.35, n.37, n.39." ;
-    ab:onPageNumber "1" , "6" , "9" , "10" , "17" , "19" , "21" , "26" , "29" , "35" , "37" , "39" , "91" , "96" , "151" , "152" , "164" , "187" , "206" , "216" , "217" , "221" , "223" , "225" , "226" , "233" ;
+    ab:onPageNumber "91" , "96" , "151" , "152" , "164" , "187" , "206" , "216" , "217" , "221" , "223" , "225" , "226" , "233" ;
     ab:imagesOnPageNumber "93" .
 
 <https://dkglab.github.io/ns/artists-books/work/FAEUXXHV/citation/83MS2XUC> a ab:Citation ;
@@ -14003,7 +14036,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/FAEUXXHV> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/84GWVF9E> ;
     rdfs:label "Phillpot, Clive. Booktrek: Selected Essays on Artists’ Books (1972-2010). Zurich: JRP/Ringier, 2013. pp.194, 206 n.30, n.32." ;
-    ab:onPageNumber "30" , "32" , "194" , "206" .
+    ab:onPageNumber "194" , "206" .
 
 <https://dkglab.github.io/ns/artists-books/work/FAEUXXHV/citation/8A8LBYWM> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/FAEUXXHV> ;
@@ -14077,7 +14110,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/FAEUXXHV> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/9QHDV2FU> ;
     rdfs:label "Phillpot, Clive. Booktrek: Selected Essays on Artists’ Books (1972-2010). Zurich: JRP/Ringier, 2013. pp.158, 197, 207 n.35." ;
-    ab:onPageNumber "35" , "158" , "197" , "207" .
+    ab:onPageNumber "158" , "197" , "207" .
 
 <https://dkglab.github.io/ns/artists-books/work/FAEUXXHV/citation/A3KRCP6E> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/FAEUXXHV> ;
@@ -14137,7 +14170,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/FAEUXXHV> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/BKGHTBYL> ;
     rdfs:label "Phillpot, Clive. Booktrek: Selected Essays on Artists’ Books (1972-2010). Zurich: JRP/Ringier, 2013. pp.105, 259, 263, 266-267, 269 n.13." ;
-    ab:onPageNumber "13" , "105" , "259" , "263" , "266-267" , "269" .
+    ab:onPageNumber "105" , "259" , "263" , "266-267" , "269" .
 
 <https://dkglab.github.io/ns/artists-books/work/FAEUXXHV/citation/C4NIKENC> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/FAEUXXHV> ;
@@ -14149,7 +14182,8 @@
 <https://dkglab.github.io/ns/artists-books/work/FAEUXXHV/citation/CBTCIW8Y> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/FAEUXXHV> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/CBTCIW8Y> ;
-    rdfs:label "Phillpot, Clive. Booktrek: Selected Essays on Artists’ Books (1972-2010). Zurich: JRP/Ringier, 2013. pp106-107." .
+    rdfs:label "Phillpot, Clive. Booktrek: Selected Essays on Artists’ Books (1972-2010). Zurich: JRP/Ringier, 2013. pp106-107." ;
+    ab:onPageNumber "106-107" .
 
 <https://dkglab.github.io/ns/artists-books/work/FAEUXXHV/citation/CE8YTMRT> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/FAEUXXHV> ;
@@ -14405,14 +14439,14 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/FAEUXXHV> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/J3RXS2WM> ;
     rdfs:label "Phillpot, Clive. Booktrek: Selected Essays on Artists’ Books (1972-2010). Zurich: JRP/Ringier, 2013. pp.58, 105-106, 189, 258, 259, 261, 264, 269 n.2, 195." ;
-    ab:onPageNumber "2" , "105-106" , "189" , "195" , "258" , "259" , "261" , "264" , "269" ;
+    ab:onPageNumber "105-106" , "189" , "195" , "258" , "259" , "261" , "264" , "269" ;
     ab:imagesOnPageNumber "58" .
 
 <https://dkglab.github.io/ns/artists-books/work/FAEUXXHV/citation/J4KBNZ5L> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/FAEUXXHV> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/J4KBNZ5L> ;
     rdfs:label "Phillpot, Clive. Booktrek: Selected Essays on Artists’ Books (1972-2010). Zurich: JRP/Ringier, 2013. pp.123, 200, 207 n.41, n.42." ;
-    ab:onPageNumber "41" , "42" , "123" , "200" , "207" .
+    ab:onPageNumber "123" , "200" , "207" .
 
 <https://dkglab.github.io/ns/artists-books/work/FAEUXXHV/citation/JHAWI8FN> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/FAEUXXHV> ;
@@ -14582,7 +14616,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/FAEUXXHV> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/MUS2CDV5> ;
     rdfs:label "Phillpot, Clive. Booktrek: Selected Essays on Artists’ Books (1972-2010). Zurich: JRP/Ringier, 2013. pp.65, 72, 109, 178, 192, 198, 206 n.37." ;
-    ab:onPageNumber "37" , "65" , "109" , "178" , "192" , "198" , "206" ;
+    ab:onPageNumber "65" , "109" , "178" , "192" , "198" , "206" ;
     ab:imagesOnPageNumber "72" .
 
 <https://dkglab.github.io/ns/artists-books/work/FAEUXXHV/citation/MZ7WHRK2> a ab:Citation ;
@@ -14627,7 +14661,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/FAEUXXHV> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/NT97YK5X> ;
     rdfs:label "Phillpot, Clive. Booktrek: Selected Essays on Artists’ Books (1972-2010). Zurich: JRP/Ringier, 2013 pp.96, 152, 217, 221, 223, 224, 229, 232, 233 n.55." ;
-    ab:onPageNumber "55" , "96" , "152" , "217" , "221" , "223" , "224" , "229" , "233" ;
+    ab:onPageNumber "96" , "152" , "217" , "221" , "223" , "224" , "229" , "233" ;
     ab:imagesOnPageNumber "232" .
 
 <https://dkglab.github.io/ns/artists-books/work/FAEUXXHV/citation/P7G9EMNH> a ab:Citation ;
@@ -14744,7 +14778,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/FAEUXXHV> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/RFE9SSCQ> ;
     rdfs:label "Phillpot, Clive. Booktrek : Selected Essays on Artists’ Books (1972-2010). Zurich: JRP/Ringier , 2013. pp.27, 198, 207 n.39." ;
-    ab:onPageNumber "27" , "39" , "198" , "207" .
+    ab:onPageNumber "27" , "198" , "207" .
 
 <https://dkglab.github.io/ns/artists-books/work/FAEUXXHV/citation/RM5DW4YC> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/FAEUXXHV> ;
@@ -14762,7 +14796,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/FAEUXXHV> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/RTI72K87> ;
     rdfs:label "Phillpot, Clive. Booktrek : Selected Essays on Artists’ Books (1972-2010). Zurich: JRP/Ringier , 2013. pp. 15, 24, 28, 53, 71, 90-91, 96, 145, 149-152, 155-157, 159, 164, 176, 186-188, 192, 206 n.5, n.9, 208-219, 222, 225-227, 230, 233 n.1, n.15, n.17, n.22, n.23, n.27 n.32, 250." ;
-    ab:onPageNumber "1" , "5" , "9" , "15" , "17" , "22" , "23" , "27" , "28" , "32" , "53" , "71" , "90-91" , "96" , "145" , "149-152" , "155-157" , "159" , "164" , "176" , "186-188" , "192" , "206" , "208-219" , "222" , "225-227" , "230" , "233" , "250" ;
+    ab:onPageNumber "15" , "28" , "53" , "71" , "90-91" , "96" , "145" , "149-152" , "155-157" , "159" , "164" , "176" , "186-188" , "192" , "206" , "208-219" , "222" , "225-227" , "230" , "233" , "250" ;
     ab:imagesOnPageNumber "24" .
 
 <https://dkglab.github.io/ns/artists-books/work/FAEUXXHV/citation/RUT9L8JC> a ab:Citation ;
@@ -14806,7 +14840,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/FAEUXXHV> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/TF8AQ3BM> ;
     rdfs:label "Phillpot, Clive. Booktrek: Selected Essays on Artists’ Books (1972-2010). Zurich: JRP/Ringier, 2013. pp.194, 206 n.31, n.32." ;
-    ab:onPageNumber "31" , "32" , "194" , "206" .
+    ab:onPageNumber "194" , "206" .
 
 <https://dkglab.github.io/ns/artists-books/work/FAEUXXHV/citation/TPFWRCSZ> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/FAEUXXHV> ;
@@ -14885,6 +14919,12 @@
     ab:onPageNumber "27" , "43" , "103" ;
     ab:imagesOnPageNumber "29" .
 
+<https://dkglab.github.io/ns/artists-books/work/FAEUXXHV/citation/VDZ3BPCC> a ab:Citation ;
+    ab:citedBy <https://dkglab.github.io/ns/artists-books/work/FAEUXXHV> ;
+    ab:cites <https://dkglab.github.io/ns/artists-books/work/VDZ3BPCC> ;
+    rdfs:label "Phillpot, Clive. Booktrek: Selected Essays on Artists’ Books (1972-2010). Zurich: JRP/Ringier, 2013. pp.204, 207 n.44." ;
+    ab:onPageNumber "204" , "207" .
+
 <https://dkglab.github.io/ns/artists-books/work/FAEUXXHV/citation/VG5RVUD6> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/FAEUXXHV> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/VG5RVUD6> ;
@@ -14895,7 +14935,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/FAEUXXHV> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/VLCM2YLG> ;
     rdfs:label "Phillpot, Clive. Booktrek: Selected Essays on Artists’ Books (1972-2010). Zurich: JRP/Ringier, 2013. pp.199, 207 n.40." ;
-    ab:onPageNumber "40" , "199" , "207" .
+    ab:onPageNumber "199" , "207" .
 
 <https://dkglab.github.io/ns/artists-books/work/FAEUXXHV/citation/VR7PDUD5> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/FAEUXXHV> ;
@@ -15131,7 +15171,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/G7EEP5BC> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/2N5AY2W9> ;
     rdfs:label "Elger, Dietmar. Gerhard Richter : Books. New York, NY: Gregory R. Miller & Co., 2014. p.29 n8." ;
-    ab:onPageNumber "8" , "29" .
+    ab:onPageNumber "29" .
 
 <https://dkglab.github.io/ns/artists-books/work/G7EEP5BC/citation/3KFD9CQA> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/G7EEP5BC> ;
@@ -15144,7 +15184,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/G7EEP5BC> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/55X6RUG5> ;
     rdfs:label "Elger, Dietmar. Gerhard Richter : Books. New York, NY: Gregory R. Miller & Co., 2014. pp.19, 20, 21, 30 n.13, 51, 73, 74, 75, 76." ;
-    ab:onPageNumber "13" , "19" , "20" , "21" , "30" , "51" , "73" , "75" , "76" ;
+    ab:onPageNumber "19" , "20" , "21" , "30" , "51" , "73" , "75" , "76" ;
     ab:imagesOnPageNumber "74" .
 
 <https://dkglab.github.io/ns/artists-books/work/G7EEP5BC/citation/5TZLMY2H> a ab:Citation ;
@@ -15158,7 +15198,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/G7EEP5BC> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/5U3JE8DP> ;
     rdfs:label "Elger, Dietmar. Gerhard Richter : Books. New York, NY: Gregory R. Miller & Co., 2014. pp.101, 102, 103, 112 n17." ;
-    ab:onPageNumber "17" , "101" , "103" , "112" ;
+    ab:onPageNumber "101" , "103" , "112" ;
     ab:imagesOnPageNumber "102" .
 
 <https://dkglab.github.io/ns/artists-books/work/G7EEP5BC/citation/8WFNRA4D> a ab:Citation ;
@@ -15212,7 +15252,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/G7EEP5BC> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/ESLZ2BKS> ;
     rdfs:label "Elger, Dietmar. Gerhard Richter : Books. New York, NY: Gregory R. Miller & Co., 2014. pp.54, 55, 111 n6." ;
-    ab:onPageNumber "6" , "55" , "111" ;
+    ab:onPageNumber "55" , "111" ;
     ab:imagesOnPageNumber "54" .
 
 <https://dkglab.github.io/ns/artists-books/work/G7EEP5BC/citation/HUK5SEEK> a ab:Citation ;
@@ -15239,7 +15279,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/G7EEP5BC> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/MZKVHHZS> ;
     rdfs:label "Elger, Dietmar. Gerhard Richter : Books. New York, NY: Gregory R. Miller & Co., 2014. pp.17, 18, 59, 68, 99, 101, 103, 104, 105, 109, 110, 112 n19." ;
-    ab:onPageNumber "17" , "18" , "19" , "59" , "68" , "99" , "101" , "103" , "105" , "109" , "110" , "112" ;
+    ab:onPageNumber "17" , "18" , "59" , "68" , "99" , "101" , "103" , "105" , "109" , "110" , "112" ;
     ab:imagesOnPageNumber "104" .
 
 <https://dkglab.github.io/ns/artists-books/work/G7EEP5BC/citation/MZST6UEM> a ab:Citation ;
@@ -15274,7 +15314,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/G7EEP5BC> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/QXGIW9BG> ;
     rdfs:label "Elger, Dietmar. Gerhard Richter : Books. New York, NY: Gregory R. Miller & Co., 2014. p.29 n8." ;
-    ab:onPageNumber "8" , "29" .
+    ab:onPageNumber "29" .
 
 <https://dkglab.github.io/ns/artists-books/work/G7EEP5BC/citation/RDPQWSUU> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/G7EEP5BC> ;
@@ -15287,26 +15327,26 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/G7EEP5BC> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/RFPBS3QW> ;
     rdfs:label "Elger, Dietmar. Gerhard Richter : Books. New York, NY: Gregory R. Miller & Co., 2014. pp.20, 67, 69, 70, 71-73, 80, 85, 111 n10." ;
-    ab:onPageNumber "10" , "20" , "67" , "69" , "71-73" , "80" , "85" , "111" ;
+    ab:onPageNumber "20" , "67" , "69" , "71-73" , "80" , "85" , "111" ;
     ab:imagesOnPageNumber "70" .
 
 <https://dkglab.github.io/ns/artists-books/work/G7EEP5BC/citation/RI9GGZDM> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/G7EEP5BC> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/RI9GGZDM> ;
     rdfs:label "Elger, Dietmar. Gerhard Richter : Books. New York, NY: Gregory R. Miller & Co., 2014. pp.20, 111 n5." ;
-    ab:onPageNumber "5" , "20" , "111" .
+    ab:onPageNumber "20" , "111" .
 
 <https://dkglab.github.io/ns/artists-books/work/G7EEP5BC/citation/V7DQX58Q> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/G7EEP5BC> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/V7DQX58Q> ;
     rdfs:label "Elger, Dietmar. Gerhard Richter : Books. New York, NY: Gregory R. Miller & Co., 2014. p.29 n8." ;
-    ab:onPageNumber "8" , "29" .
+    ab:onPageNumber "29" .
 
 <https://dkglab.github.io/ns/artists-books/work/G7EEP5BC/citation/XVP7T3T4> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/G7EEP5BC> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/XVP7T3T4> ;
     rdfs:label "Elger, Dietmar. Gerhard Richter : Books. New York, NY: Gregory R. Miller & Co., 2014. pp.29 n12, 64, 91, 106." ;
-    ab:onPageNumber "12" , "29" , "64" , "106" ;
+    ab:onPageNumber "29" , "64" , "106" ;
     ab:imagesOnPageNumber "91" .
 
 <https://dkglab.github.io/ns/artists-books/work/GDNNXY63/citation/226R6HJK> a ab:Citation ;
@@ -17946,7 +17986,8 @@
 <https://dkglab.github.io/ns/artists-books/work/IFPZ7AL8/citation/CNM8P3DL> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/IFPZ7AL8> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/CNM8P3DL> ;
-    rdfs:label "Bright, Betty. No Longer Innocent: Book Art in America, 1960-1980. New York City: Granary Books, 2005. p.xv. *Mis-cited as Ananzi and Company." .
+    rdfs:label "Bright, Betty. No Longer Innocent: Book Art in America, 1960-1980. New York City: Granary Books, 2005. p.xv. *Mis-cited as Ananzi and Company." ;
+    ab:onPageNumber "xv" .
 
 <https://dkglab.github.io/ns/artists-books/work/IFPZ7AL8/citation/QCNY585V> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/IFPZ7AL8> ;
@@ -18473,7 +18514,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/JV2JKULL> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/7YILJFPS> ;
     rdfs:label "Taylor, Phil. Various Small Books: Referencing Various Small Books by Ed Ruscha. Cambridge, Massachusetts: MIT Press, 2013. pp.25, 27, 34, 89, 199, 201, 226, 273, 282 n.6, n.9, n.10, 283 n.22." ;
-    ab:onPageNumber "6" , "9" , "10" , "22" , "34" , "89" , "199" , "201" , "226" , "273" , "282" , "283" ;
+    ab:onPageNumber "34" , "89" , "199" , "201" , "226" , "273" , "282" , "283" ;
     ab:imagesOnPageNumber "25" , "27" .
 
 <https://dkglab.github.io/ns/artists-books/work/JV2JKULL/citation/85WYHSNW> a ab:Citation ;
@@ -18958,7 +18999,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/JV2JKULL> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/RTI72K87> ;
     rdfs:label "Taylor, Phil. Various Small Books: Referencing Various Small Books by Ed Ruscha. Cambridge, Massachusetts: MIT Press, 2013. pp.8, 9, 10-11, 14, 16-17, 20-23, 25, 27, 142, 158, 180, 188, 190, 210, 273, 281, 282 n.1, n.6." ;
-    ab:onPageNumber "1" , "6" , "8" , "10-11" , "14" , "16-17" , "20-23" , "142" , "158" , "180" , "188" , "190" , "210" , "273" , "281" , "282" ;
+    ab:onPageNumber "8" , "10-11" , "14" , "16-17" , "20-23" , "142" , "158" , "180" , "188" , "190" , "210" , "273" , "281" , "282" ;
     ab:imagesOnPageNumber "9" , "25" , "27" .
 
 <https://dkglab.github.io/ns/artists-books/work/JV2JKULL/citation/SF9U8DZF> a ab:Citation ;
@@ -19014,7 +19055,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/JV2JKULL> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/U2QU4SM9> ;
     rdfs:label "Taylor, Phil. Various Small Books: Referencing Various Small Books by Ed Ruscha. Cambridge, Massachusetts: MIT Press, 2013. pp.118, 232, 283 n.27." ;
-    ab:onPageNumber "27" , "118" , "232" , "283" .
+    ab:onPageNumber "118" , "232" , "283" .
 
 <https://dkglab.github.io/ns/artists-books/work/JV2JKULL/citation/UJ268JKW> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/JV2JKULL> ;
@@ -19226,7 +19267,8 @@
 <https://dkglab.github.io/ns/artists-books/work/KHX75Z8C/citation/GKS59E9H> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/KHX75Z8C> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/GKS59E9H> ;
-    rdfs:label "Wasserman, Krystyna. Book As Art V: September 14, 1992-February 19, 1993. Washington, D.C: National Museum of Women in the Arts, 1992, [Cover], [3], [6] ." .
+    rdfs:label "Wasserman, Krystyna. Book As Art V: September 14, 1992-February 19, 1993. Washington, D.C: National Museum of Women in the Arts, 1992, [Cover], [3], [6] ." ;
+    ab:onPageNumber "3" , "6" , "Cover" .
 
 <https://dkglab.github.io/ns/artists-books/work/KHX75Z8C/citation/GURP72QF> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/KHX75Z8C> ;
@@ -19918,7 +19960,8 @@
 <https://dkglab.github.io/ns/artists-books/work/LTE96PUD/citation/CVNSKV3B> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/LTE96PUD> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/CVNSKV3B> ;
-    rdfs:label "Kastner, Jeffrey. Artists Who Make Books. Edited by Andrew Roth, Philip Aarons, and Claire Lehmann. London: Phaidon, 2017. 203-204." .
+    rdfs:label "Kastner, Jeffrey. Artists Who Make Books. Edited by Andrew Roth, Philip Aarons, and Claire Lehmann. London: Phaidon, 2017. 203-204." ;
+    ab:onPageNumber "203-204" .
 
 <https://dkglab.github.io/ns/artists-books/work/LTE96PUD/citation/D6IRL33P> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/LTE96PUD> ;
@@ -19942,7 +19985,9 @@
 <https://dkglab.github.io/ns/artists-books/work/LTE96PUD/citation/HUK5SEEK> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/LTE96PUD> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/HUK5SEEK> ;
-    rdfs:label "Kastner, Jeffrey. Artists Who Make Books. Edited by Andrew Roth, Philip Aarons, and Claire Lehmann. London: Phaidon, 2017. 131, 235-236, 238." .
+    rdfs:label "Kastner, Jeffrey. Artists Who Make Books. Edited by Andrew Roth, Philip Aarons, and Claire Lehmann. London: Phaidon, 2017. 131, 235-236, 238." ;
+    ab:onPageNumber "131" , "238" ;
+    ab:imagesOnPageNumber "235-236" .
 
 <https://dkglab.github.io/ns/artists-books/work/LTE96PUD/citation/KRC6KPJK> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/LTE96PUD> ;
@@ -19960,7 +20005,8 @@
 <https://dkglab.github.io/ns/artists-books/work/LTE96PUD/citation/P7G9EMNH> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/LTE96PUD> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/P7G9EMNH> ;
-    rdfs:label "Kastner, Jeffrey. Artists Who Make Books. Edited by Andrew Roth, Philip Aarons, and Claire Lehmann. London: Phaidon, 2017. 293-294." .
+    rdfs:label "Kastner, Jeffrey. Artists Who Make Books. Edited by Andrew Roth, Philip Aarons, and Claire Lehmann. London: Phaidon, 2017. 293-294." ;
+    ab:onPageNumber "293-294" .
 
 <https://dkglab.github.io/ns/artists-books/work/LTE96PUD/citation/QHLJW45L> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/LTE96PUD> ;
@@ -20612,7 +20658,9 @@
 <https://dkglab.github.io/ns/artists-books/work/MN3CW7FZ/citation/ZDWKDQ4J> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/MN3CW7FZ> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/ZDWKDQ4J> ;
-    rdfs:label "Reed, Marcia, and Glenn Phillips. Artists and their books - books and their artists. Los Angeles: The Getty Research Institute, 2018. pp.viii, 164-165, 207." .
+    rdfs:label "Reed, Marcia, and Glenn Phillips. Artists and their books - books and their artists. Los Angeles: The Getty Research Institute, 2018. pp.viii, 164-165, 207." ;
+    ab:onPageNumber "207" ;
+    ab:imagesOnPageNumber "164-165" , "viii" .
 
 <https://dkglab.github.io/ns/artists-books/work/MN3CW7FZ/citation/ZE7E5GQC> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/MN3CW7FZ> ;
@@ -23705,7 +23753,8 @@
 <https://dkglab.github.io/ns/artists-books/work/R9TPTHIC/citation/LWKS44SL> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/R9TPTHIC> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/LWKS44SL> ;
-    rdfs:label "Elvehjem Museum of Art. Breaking the Bindings: American Book Art Now: an Exhibition of Creative Bookmaking Produced in the United States Since 1980, Elvehjem Museum of Art, 6 May-3 July 1983. Madison, Wis.: Elvehjem Museum of Art, 1983. [15]." .
+    rdfs:label "Elvehjem Museum of Art. Breaking the Bindings: American Book Art Now: an Exhibition of Creative Bookmaking Produced in the United States Since 1980, Elvehjem Museum of Art, 6 May-3 July 1983. Madison, Wis.: Elvehjem Museum of Art, 1983. [15]." ;
+    ab:onPageNumber "15" .
 
 <https://dkglab.github.io/ns/artists-books/work/R9TPTHIC/citation/M85WV25H> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/R9TPTHIC> ;
@@ -23933,7 +23982,8 @@
 <https://dkglab.github.io/ns/artists-books/work/R9TPTHIC/citation/XS348MSX> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/R9TPTHIC> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/XS348MSX> ;
-    rdfs:label "Elvehjem Museum of Art. Breaking the Bindings: American Book Art Now: an Exhibition of Creative Bookmaking Produced in the United States Since 1980, Elvehjem Museum of Art, 6 May-3 July 1983. Madison, Wis.: Elvehjem Museum of Art, 1983. [15]." .
+    rdfs:label "Elvehjem Museum of Art. Breaking the Bindings: American Book Art Now: an Exhibition of Creative Bookmaking Produced in the United States Since 1980, Elvehjem Museum of Art, 6 May-3 July 1983. Madison, Wis.: Elvehjem Museum of Art, 1983. [15]." ;
+    ab:onPageNumber "15" .
 
 <https://dkglab.github.io/ns/artists-books/work/R9TPTHIC/citation/Y85ESYZD> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/R9TPTHIC> ;
@@ -23975,7 +24025,9 @@
 <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/24YJ4MQA> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/24YJ4MQA> ;
-    rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp.XVII, 20, 38, 249, 250, 434." .
+    rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp.XVII, 20, 38, 249, 250, 434." ;
+    ab:onPageNumber "20" , "38" , "249" , "434" , "XVII" ;
+    ab:imagesOnPageNumber "250" .
 
 <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/25VIGEVV> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
@@ -24039,7 +24091,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/2DIJJUMU> ;
     rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp.84 n3, 429." ;
-    ab:onPageNumber "3" , "84" , "429" .
+    ab:onPageNumber "84" , "429" .
 
 <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/2DR97VQY> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
@@ -24170,7 +24222,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/3H95YXJT> ;
     rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp.270 n4, 431." ;
-    ab:onPageNumber "4" , "270" , "431" .
+    ab:onPageNumber "270" , "431" .
 
 <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/3JFV2IWW> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
@@ -24210,7 +24262,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/3SR4L26K> ;
     rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp.24 n2, 426." ;
-    ab:onPageNumber "2" , "24" , "426" .
+    ab:onPageNumber "24" , "426" .
 
 <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/3TFCLBQL> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
@@ -24262,7 +24314,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/43L9M8DY> ;
     rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp.34, 35, 110 n5, 434." ;
-    ab:onPageNumber "5" , "34" , "110" , "434" ;
+    ab:onPageNumber "34" , "110" , "434" ;
     ab:imagesOnPageNumber "35" .
 
 <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/43U6L9JY> a ab:Citation ;
@@ -24275,7 +24327,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/45RKVX3D> ;
     rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp.94 n4, 426." ;
-    ab:onPageNumber "4" , "94" , "426" .
+    ab:onPageNumber "94" , "426" .
 
 <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/45XV6KXD> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
@@ -24341,7 +24393,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/4KX29WU2> ;
     rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp.254 n2, 429." ;
-    ab:onPageNumber "2" , "254" , "429" .
+    ab:onPageNumber "254" , "429" .
 
 <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/4Q53JPKL> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
@@ -24353,7 +24405,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/4Q7TMQN4> ;
     rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp.268 n1, 431." ;
-    ab:onPageNumber "1" , "268" , "431" .
+    ab:onPageNumber "268" , "431" .
 
 <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/4RSL3RIG> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
@@ -24380,7 +24432,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/4XCRMD5D> ;
     rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp.189 n4, 431." ;
-    ab:onPageNumber "4" , "189" , "431" .
+    ab:onPageNumber "189" , "431" .
 
 <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/4XSQQILG> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
@@ -24406,7 +24458,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/53IT6RW2> ;
     rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp.235 n1, 429." ;
-    ab:onPageNumber "1" , "235" , "429" .
+    ab:onPageNumber "235" , "429" .
 
 <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/57PIV478> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
@@ -24418,7 +24470,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/57XE7IJI> ;
     rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp.109 n1 n2, 428." ;
-    ab:onPageNumber "1" , "2" , "109" , "428" .
+    ab:onPageNumber "109" , "428" .
 
 <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/586XPMRN> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
@@ -24458,7 +24510,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/5G8L95XM> ;
     rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp.143 n6, 291, 292, 430." ;
-    ab:onPageNumber "6" , "143" , "292" , "430" ;
+    ab:onPageNumber "143" , "292" , "430" ;
     ab:imagesOnPageNumber "291" .
 
 <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/5GGTCG4R> a ab:Citation ;
@@ -24472,7 +24524,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/5H3GWIB5> ;
     rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp.213 n9, 425." ;
-    ab:onPageNumber "9" , "213" , "425" .
+    ab:onPageNumber "213" , "425" .
 
 <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/5HWDYB7N> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
@@ -24529,15 +24581,15 @@
 <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/5VPEAK3V> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/5VPEAK3V> ;
-    rdfs:label "Lauf, Cornelia. Artist/author : Contemporary Artists’ Books. New York: American Federation of Arts, 1998. p. 34. Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp.156, 157, 430. Phillpot, Clive. Booktrek : Selected Essays on Artists’ Books (1972-2010). Zurich: JRP/Ringier , 2013. p.189. Tousley, Nancy, Felipe Ehrenberg, and Sally Alatalo. Learn to Read Art: Artists' Books. Hamilton, Ont: Art Gallery of Hamilton, 1990." ;
-    ab:onPageNumber "34" , "156" , "189" , "430" , "1960" , "1972-2010" , "1980" , "1990" , "2012" , "2013" ;
+    rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp.156, 157, 430." ;
+    ab:onPageNumber "156" , "430" ;
     ab:imagesOnPageNumber "157" .
 
 <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/5X4U4YAS> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/5X4U4YAS> ;
     rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp.16, 17, 28, 58, 73, 388 n1, 426." ;
-    ab:onPageNumber "1" , "17" , "28" , "73" , "388" , "426" ;
+    ab:onPageNumber "17" , "28" , "73" , "388" , "426" ;
     ab:imagesOnPageNumber "16" , "58" .
 
 <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/5ZL3VFEB> a ab:Citation ;
@@ -24551,7 +24603,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/63AQBNFB> ;
     rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp.92 n5, 426." ;
-    ab:onPageNumber "5" , "92" , "426" .
+    ab:onPageNumber "92" , "426" .
 
 <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/63PL2Y3P> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
@@ -24562,7 +24614,9 @@
 <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/64P9XQPI> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/64P9XQPI> ;
-    rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp. XVn1, 304, 305, 424." .
+    rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp. XVn1, 304, 305, 424." ;
+    ab:onPageNumber "305" , "424" , "XV" ;
+    ab:imagesOnPageNumber "304" .
 
 <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/658XBXEA> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
@@ -24764,13 +24818,15 @@
 <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/76ZS973B> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/76ZS973B> ;
-    rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp.XVIII, 223, 225, 226, 229, 432." .
+    rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp.XVIII, 223, 225, 226, 229, 432." ;
+    ab:onPageNumber "223" , "225" , "229" , "432" , "XVIII" ;
+    ab:imagesOnPageNumber "226" .
 
 <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/78H6IE4K> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/78H6IE4K> ;
     rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp.168 n1, 431." ;
-    ab:onPageNumber "1" , "168" , "431" .
+    ab:onPageNumber "168" , "431" .
 
 <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/78ZAIN9B> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
@@ -24887,7 +24943,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/7Z9B7RUI> ;
     rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp.215 n1, 425." ;
-    ab:onPageNumber "1" , "215" , "425" .
+    ab:onPageNumber "215" , "425" .
 
 <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/823HPJH6> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
@@ -24953,7 +25009,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/8G2IZE8P> ;
     rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp.233 n3, 429." ;
-    ab:onPageNumber "3" , "233" , "429" .
+    ab:onPageNumber "233" , "429" .
 
 <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/8G73PGV3> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
@@ -25009,7 +25065,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/8UGLUFVJ> ;
     rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp.314 n5, 434." ;
-    ab:onPageNumber "5" , "314" , "434" .
+    ab:onPageNumber "314" , "434" .
 
 <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/8WVNGZ5X> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
@@ -25067,7 +25123,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/94KFDYNH> ;
     rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp.223 n2, 432." ;
-    ab:onPageNumber "2" , "223" , "432" .
+    ab:onPageNumber "223" , "432" .
 
 <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/97TB53LZ> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
@@ -25139,7 +25195,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/9NSS6VFQ> ;
     rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp.92 n5, 426." ;
-    ab:onPageNumber "5" , "92" , "426" .
+    ab:onPageNumber "92" , "426" .
 
 <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/9NT5SWC2> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
@@ -25152,7 +25208,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/9QHDV2FU> ;
     rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp.143 n6, 433." ;
-    ab:onPageNumber "6" , "143" , "433" .
+    ab:onPageNumber "143" , "433" .
 
 <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/9TYDHVLJ> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
@@ -25185,7 +25241,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/A3KRCP6E> ;
     rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp.323 n1, 425." ;
-    ab:onPageNumber "1" , "323" , "425" .
+    ab:onPageNumber "323" , "425" .
 
 <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/A47C4CFB> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
@@ -25205,13 +25261,13 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/A4TW5DNZ> ;
     rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp.235 n3, 429." ;
-    ab:onPageNumber "3" , "235" , "429" .
+    ab:onPageNumber "235" , "429" .
 
 <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/A5436UZA> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/A5436UZA> ;
     rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp.54, 213 n6, 425." ;
-    ab:onPageNumber "6" , "54" , "213" , "425" .
+    ab:onPageNumber "54" , "213" , "425" .
 
 <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/A6WJ87G6> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
@@ -25284,7 +25340,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/AHVM3K6C> ;
     rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp.390 n10, 430." ;
-    ab:onPageNumber "10" , "390" , "430" .
+    ab:onPageNumber "390" , "430" .
 
 <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/AJKWNAID> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
@@ -25317,7 +25373,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/AMGD5TJT> ;
     rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp.229 n4, 428." ;
-    ab:onPageNumber "4" , "229" , "428" .
+    ab:onPageNumber "229" , "428" .
 
 <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/APAGA2SZ> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
@@ -25330,7 +25386,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/ASM8VPQK> ;
     rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp.84 n2, 429." ;
-    ab:onPageNumber "2" , "84" , "429" .
+    ab:onPageNumber "84" , "429" .
 
 <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/AVCA9AN3> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
@@ -25343,7 +25399,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/AXIHLZ45> ;
     rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp.254 n1, 429." ;
-    ab:onPageNumber "1" , "254" , "429" .
+    ab:onPageNumber "254" , "429" .
 
 <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/AXUY4KWE> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
@@ -25472,13 +25528,13 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/BTRD4SRI> ;
     rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp.295 n1, 426." ;
-    ab:onPageNumber "1" , "295" , "426" .
+    ab:onPageNumber "295" , "426" .
 
 <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/BV29DKAJ> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/BV29DKAJ> ;
     rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp.348 n1, 432." ;
-    ab:onPageNumber "1" , "348" , "432" .
+    ab:onPageNumber "348" , "432" .
 
 <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/BXHCPYE3> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
@@ -25563,7 +25619,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/CFQ39V9H> ;
     rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp.63 n4, 429." ;
-    ab:onPageNumber "4" , "63" , "429" .
+    ab:onPageNumber "63" , "429" .
 
 <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/CHA4MEW9> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
@@ -25713,7 +25769,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/DIGWXKR8> ;
     rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp.332 n2, 429." ;
-    ab:onPageNumber "2" , "332" , "429" .
+    ab:onPageNumber "332" , "429" .
 
 <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/DLTJ2HAJ> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
@@ -25779,7 +25835,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/E3LVUP6J> ;
     rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp.264 n4, 431." ;
-    ab:onPageNumber "4" , "264" , "431" .
+    ab:onPageNumber "264" , "431" .
 
 <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/E7QQC57G> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
@@ -25817,7 +25873,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/EL8CDJXQ> ;
     rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp.174, 323 n1, 426." ;
-    ab:onPageNumber "1" , "323" , "426" ;
+    ab:onPageNumber "323" , "426" ;
     ab:imagesOnPageNumber "174" .
 
 <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/EP6DUKZA> a ab:Citation ;
@@ -25857,12 +25913,13 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/ETNQWUMP> ;
     rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp.168 n4, 431." ;
-    ab:onPageNumber "4" , "168" , "431" .
+    ab:onPageNumber "168" , "431" .
 
 <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/EVX2HHQS> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/EVX2HHQS> ;
-    rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp.XV, XVI, 424." .
+    rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp.XV, XVI, 424." ;
+    ab:onPageNumber "424" , "XV" , "XVI" .
 
 <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/EW3YATHV> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
@@ -26122,7 +26179,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/GIF5XMAJ> ;
     rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp.108 n8, 428." ;
-    ab:onPageNumber "8" , "108" , "428" .
+    ab:onPageNumber "108" , "428" .
 
 <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/GM7RZG4E> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
@@ -26134,7 +26191,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/GP7K89C2> ;
     rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp.309 n3, 427." ;
-    ab:onPageNumber "3" , "309" , "427" .
+    ab:onPageNumber "309" , "427" .
 
 <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/GS37QDU8> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
@@ -26206,13 +26263,13 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/HHRI2NZ6> ;
     rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp.24 n2, 423." ;
-    ab:onPageNumber "2" , "24" , "423" .
+    ab:onPageNumber "24" , "423" .
 
 <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/HJQ3F4WZ> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/HJQ3F4WZ> ;
     rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp.240 n4, 429." ;
-    ab:onPageNumber "4" , "240" , "429" .
+    ab:onPageNumber "240" , "429" .
 
 <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/HKH9ZL93> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
@@ -26279,7 +26336,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/HVMLNM8K> ;
     rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp.179 n2, 423." ;
-    ab:onPageNumber "2" , "179" , "423" .
+    ab:onPageNumber "179" , "423" .
 
 <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/HWBKUN5D> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
@@ -26344,7 +26401,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/ICEENMJJ> ;
     rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp.271 n1, 431." ;
-    ab:onPageNumber "1" , "271" , "431" .
+    ab:onPageNumber "271" , "431" .
 
 <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/IDPLB3A4> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
@@ -26422,7 +26479,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/IS6QPL3A> ;
     rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp.72 n5, 73, 428." ;
-    ab:onPageNumber "5" , "72" , "428" ;
+    ab:onPageNumber "72" , "428" ;
     ab:imagesOnPageNumber "73" .
 
 <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/IU65YWHY> a ab:Citation ;
@@ -26495,7 +26552,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/J79GJD6N> ;
     rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp.390 n10, 434." ;
-    ab:onPageNumber "10" , "390" , "434" .
+    ab:onPageNumber "390" , "434" .
 
 <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/J9C2FXVI> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
@@ -26526,7 +26583,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/JHFEXWUY> ;
     rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp.32 n8, 427." ;
-    ab:onPageNumber "8" , "32" , "427" .
+    ab:onPageNumber "32" , "427" .
 
 <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/JJ5Q5U6A> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
@@ -26564,7 +26621,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/JQDU3U4S> ;
     rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp.69, 70 n4, 71, 72, 428." ;
-    ab:onPageNumber "4" , "69" , "70" , "72" , "428" ;
+    ab:onPageNumber "69" , "70" , "72" , "428" ;
     ab:imagesOnPageNumber "71" .
 
 <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/JR22GM34> a ab:Citation ;
@@ -26625,7 +26682,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/K3AEHJDR> ;
     rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp.295 n1, 430." ;
-    ab:onPageNumber "1" , "295" , "430" .
+    ab:onPageNumber "295" , "430" .
 
 <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/K49SGIYM> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
@@ -26711,7 +26768,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/KJTNXMKH> ;
     rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp.143 n6, 432." ;
-    ab:onPageNumber "6" , "143" , "432" .
+    ab:onPageNumber "143" , "432" .
 
 <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/KKRCJD7A> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
@@ -26898,7 +26955,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/LQYREUN2> ;
     rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp.189 n4, 431." ;
-    ab:onPageNumber "4" , "189" , "431" .
+    ab:onPageNumber "189" , "431" .
 
 <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/LS2E8M2B> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
@@ -26910,7 +26967,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/LT9934E3> ;
     rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp.179, 180 n1, 423." ;
-    ab:onPageNumber "1" , "180" , "423" ;
+    ab:onPageNumber "180" , "423" ;
     ab:imagesOnPageNumber "179" .
 
 <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/LU9R5HLL> a ab:Citation ;
@@ -27089,7 +27146,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/N3HLAT3X> ;
     rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp.229 n3, 428." ;
-    ab:onPageNumber "3" , "229" , "428" .
+    ab:onPageNumber "229" , "428" .
 
 <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/N3QLEVRA> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
@@ -27129,7 +27186,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/N7YYZ6F9> ;
     rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp.120 n5, 429." ;
-    ab:onPageNumber "5" , "120" , "429" .
+    ab:onPageNumber "120" , "429" .
 
 <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/N9T7Z3BE> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
@@ -27148,7 +27205,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/NDCVR7R9> ;
     rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp.218 n2, 425." ;
-    ab:onPageNumber "2" , "218" , "425" .
+    ab:onPageNumber "218" , "425" .
 
 <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/NE39QTZW> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
@@ -27179,7 +27236,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/NKRMZVCR> ;
     rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp.228 n4, 428." ;
-    ab:onPageNumber "4" , "228" , "428" .
+    ab:onPageNumber "228" , "428" .
 
 <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/NNE5PI89> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
@@ -27309,7 +27366,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/PFQZR46F> ;
     rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp. 92n11, 426." ;
-    ab:onPageNumber "11" , "92" , "426" .
+    ab:onPageNumber "92" , "426" .
 
 <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/PFUBE9GZ> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
@@ -27368,7 +27425,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/PSRVQR59> ;
     rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp.223 n2, 432." ;
-    ab:onPageNumber "2" , "223" , "432" .
+    ab:onPageNumber "223" , "432" .
 
 <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/PTRYIXUG> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
@@ -27411,7 +27468,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/PYEHD86T> ;
     rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp.218, 219 n3, 425." ;
-    ab:onPageNumber "3" , "219" , "425" ;
+    ab:onPageNumber "219" , "425" ;
     ab:imagesOnPageNumber "218" .
 
 <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/Q493YY88> a ab:Citation ;
@@ -27450,7 +27507,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/QBHY7ABM> ;
     rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp.235 n4, 429." ;
-    ab:onPageNumber "4" , "235" , "429" .
+    ab:onPageNumber "235" , "429" .
 
 <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/QC4DKLM2> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
@@ -27481,7 +27538,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/QEMBYT6G> ;
     rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp.235 n5, 429." ;
-    ab:onPageNumber "5" , "235" , "429" .
+    ab:onPageNumber "235" , "429" .
 
 <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/QF5F3QIZ> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
@@ -27551,7 +27608,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/QW7UDC24> ;
     rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp.268 n1, 431." ;
-    ab:onPageNumber "1" , "268" , "431" .
+    ab:onPageNumber "268" , "431" .
 
 <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/QWBVCNWR> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
@@ -27669,7 +27726,8 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/RTI72K87> ;
     rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp.XII n4, 20, 21, 22, 51, 55, 337, 402, 434." ;
-    ab:onPageNumber "21" , "22" , "434" .
+    ab:onPageNumber "20" , "22" , "55" , "337" , "402" , "434" , "XII" ;
+    ab:imagesOnPageNumber "21" , "51" .
 
 <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/RUT9L8JC> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
@@ -27714,13 +27772,13 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/S4WVIEDE> ;
     rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp.229 n3, 427." ;
-    ab:onPageNumber "3" , "229" , "427" .
+    ab:onPageNumber "229" , "427" .
 
 <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/S584JKBZ> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/S584JKBZ> ;
     rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp.81 n5, 82, 433." ;
-    ab:onPageNumber "5" , "81" , "433" ;
+    ab:onPageNumber "81" , "433" ;
     ab:imagesOnPageNumber "82" .
 
 <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/S5FVMWEL> a ab:Citation ;
@@ -27753,7 +27811,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/SHAPWTFU> ;
     rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp.79 n7, 424." ;
-    ab:onPageNumber "7" , "79" , "424" .
+    ab:onPageNumber "79" , "424" .
 
 <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/SHX6933L> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
@@ -27908,7 +27966,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/THA5852Y> ;
     rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp.20 n5, 23, 432." ;
-    ab:onPageNumber "5" , "20" , "432" ;
+    ab:onPageNumber "20" , "432" ;
     ab:imagesOnPageNumber "23" .
 
 <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/TN2GY2I2> a ab:Citation ;
@@ -27942,7 +28000,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/TVGXKZ8Y> ;
     rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp.240 n4, 241, 429." ;
-    ab:onPageNumber "4" , "240" , "429" ;
+    ab:onPageNumber "240" , "429" ;
     ab:imagesOnPageNumber "241" .
 
 <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/TWBVRS4W> a ab:Citation ;
@@ -28045,7 +28103,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/UK2FP3JV> ;
     rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp.270, 271 n1, 431." ;
-    ab:onPageNumber "1" , "270" , "271" , "431" .
+    ab:onPageNumber "270" , "271" , "431" .
 
 <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/UL3VRNF7> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
@@ -28182,7 +28240,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/VAT6ZD79> ;
     rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp.283 n1, 423." ;
-    ab:onPageNumber "1" , "283" , "423" .
+    ab:onPageNumber "283" , "423" .
 
 <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/VB8DF7YA> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
@@ -28211,8 +28269,8 @@
 <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/VDZ3BPCC> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/VDZ3BPCC> ;
-    rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp.367, 369, 433. Phillpot, Clive. Booktrek: Selected Essays on Artists’ Books (1972-2010). Zurich: JRP/Ringier, 2013. pp.204, 207 n.44." ;
-    ab:onPageNumber "44" , "204" , "207" , "369" , "433" , "1972-2010" , "2013" ;
+    rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp.367, 369, 433." ;
+    ab:onPageNumber "369" , "433" ;
     ab:imagesOnPageNumber "367" .
 
 <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/VE6WLSYJ> a ab:Citation ;
@@ -28321,7 +28379,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/VXVTNAQ2> ;
     rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp.229 n3, 428." ;
-    ab:onPageNumber "3" , "229" , "428" .
+    ab:onPageNumber "229" , "428" .
 
 <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/VZNQAM6P> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
@@ -28346,7 +28404,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/W3LDEBSB> ;
     rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp.279 n3, 423." ;
-    ab:onPageNumber "3" , "279" , "423" .
+    ab:onPageNumber "279" , "423" .
 
 <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/W4PTK73W> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
@@ -28366,7 +28424,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/W6ASFQ9T> ;
     rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp.229 n3, 428." ;
-    ab:onPageNumber "3" , "229" , "428" .
+    ab:onPageNumber "229" , "428" .
 
 <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/W8FU4ZCR> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
@@ -28542,7 +28600,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/XM3F2QXE> ;
     rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp.143 n6, 430." ;
-    ab:onPageNumber "6" , "143" , "430" .
+    ab:onPageNumber "143" , "430" .
 
 <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/XNVC6XR6> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
@@ -28554,7 +28612,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/XP9M2U3Q> ;
     rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp.143 n6, 430." ;
-    ab:onPageNumber "6" , "143" , "430" .
+    ab:onPageNumber "143" , "430" .
 
 <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/XP9RY9VH> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
@@ -28644,7 +28702,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/Y7PYT4A2> ;
     rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp.138 n5, 147, 432." ;
-    ab:onPageNumber "5" , "138" , "432" ;
+    ab:onPageNumber "138" , "432" ;
     ab:imagesOnPageNumber "147" .
 
 <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/Y7WG2WAJ> a ab:Citation ;
@@ -28757,7 +28815,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/YQYT3MVG> ;
     rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp.32 n8, 33, 429." ;
-    ab:onPageNumber "8" , "32" , "429" ;
+    ab:onPageNumber "32" , "429" ;
     ab:imagesOnPageNumber "33" .
 
 <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/YRK6S4NA> a ab:Citation ;
@@ -28793,7 +28851,8 @@
 <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/YVYCXTM4> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/YVYCXTM4> ;
-    rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp240 n4, .429." .
+    rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp240 n4, .429." ;
+    ab:onPageNumber "240" , "429" .
 
 <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/YWPGD3JK> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
@@ -28818,7 +28877,9 @@
 <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/YZGKLJQ9> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/YZGKLJQ9> ;
-    rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp.XIII, p20 n5, 23, 434." .
+    rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp.XIII, p20 n5, 23, 434." ;
+    ab:onPageNumber "20" , "434" , "XIII" ;
+    ab:imagesOnPageNumber "23" .
 
 <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/Z2LTNZNA> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
@@ -28838,7 +28899,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/Z6HFX4BE> ;
     rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp.163, 267 n2, 430." ;
-    ab:onPageNumber "2" , "267" , "430" ;
+    ab:onPageNumber "267" , "430" ;
     ab:imagesOnPageNumber "163" .
 
 <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/ZA9NEDB8> a ab:Citation ;
@@ -28891,7 +28952,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/ZI6PLQRW> ;
     rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp.32 n8, 33, 426." ;
-    ab:onPageNumber "8" , "32" , "426" ;
+    ab:onPageNumber "32" , "426" ;
     ab:imagesOnPageNumber "33" .
 
 <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/ZIKLIUXS> a ab:Citation ;
@@ -28904,7 +28965,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/ZJRVBJCW> ;
     rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp.32 n8, 424." ;
-    ab:onPageNumber "8" , "32" , "424" .
+    ab:onPageNumber "32" , "424" .
 
 <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/ZK7KARLD> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
@@ -28950,7 +29011,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/ZQWN2K7F> ;
     rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp.94 n2, 430." ;
-    ab:onPageNumber "2" , "94" , "430" .
+    ab:onPageNumber "94" , "430" .
 
 <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/ZRC7CN65> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
@@ -28969,7 +29030,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/ZTLPL5X3> ;
     rdfs:label "Moeglin-Delcroix, Anne. Esthétique Du Livre D’artiste 1960/1980 : Une Introduction à L'art Contemporain. Nouv. éd. rev. et augm. Marseille: Bibliothèque nationale de France, 2012. pp.79 n7, 425." ;
-    ab:onPageNumber "7" , "79" , "425" .
+    ab:onPageNumber "79" , "425" .
 
 <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF/citation/ZUYRHIMK> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/SGBJXYRF> ;
@@ -29208,7 +29269,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/STSHFPHF> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/IEJQJ5JC> ;
     rdfs:label "Drucker, Johanna. Druckworks 1972-2012 : 40 Years of Books and Projects. 1st ed. Chicago, Ill.: Epicenter, Center for Book and Paper Arts, 2012. pp.11, 14, 28, 58 n.5, 94, 98, 100, 106, 136." ;
-    ab:onPageNumber "5" , "14" , "28" , "58" , "94" , "98" , "100" , "106" , "136" ;
+    ab:onPageNumber "14" , "28" , "58" , "94" , "98" , "100" , "106" , "136" ;
     ab:imagesOnPageNumber "11" .
 
 <https://dkglab.github.io/ns/artists-books/work/STSHFPHF/citation/IIHLX67T> a ab:Citation ;
@@ -29301,7 +29362,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/STSHFPHF> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/MK25PC2D> ;
     rdfs:label "Drucker, Johanna. Druckworks 1972-2012 : 40 Years of Books and Projects. 1st ed. Chicago, Ill.: Epicenter, Center for Book and Paper Arts, 2012. pp. 12, 42, 44, 45-47, 58 n.5, 88, 90, 92, 101, 112, 116, 136." ;
-    ab:onPageNumber "5" , "12" , "42" , "44" , "58" , "88" , "90" , "92" , "101" , "112" , "116" , "136" ;
+    ab:onPageNumber "12" , "42" , "44" , "58" , "88" , "90" , "92" , "101" , "112" , "116" , "136" ;
     ab:imagesOnPageNumber "45-47" .
 
 <https://dkglab.github.io/ns/artists-books/work/STSHFPHF/citation/MX2RPR5W> a ab:Citation ;
@@ -29426,7 +29487,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/STSHFPHF> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/ZM6FU2ZZ> ;
     rdfs:label "Drucker, Johanna. Druckworks 1972-2012 : 40 Years of Books and Projects. 1st ed. Chicago, Ill.: Epicenter, Center for Book and Paper Arts, 2012. pp.32, 41, 58 n.5, 136." ;
-    ab:onPageNumber "5" , "41" , "58" , "136" ;
+    ab:onPageNumber "41" , "58" , "136" ;
     ab:imagesOnPageNumber "32" .
 
 <https://dkglab.github.io/ns/artists-books/work/SUH3PR5D/citation/24YJ4MQA> a ab:Citation ;
@@ -29811,8 +29872,7 @@
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/T5WUKIXI> ;
     ab:cites <https://dkglab.github.io/ns/artists-books/work/XP8YFKPR> ;
     rdfs:label "Tancock, John L. Multiples: the First Decade; [Catalogue]. [Philadelphia]: [Philadelphia Museum of Art; distributed by Boston Book and Art, Boston], 1971. p.[78], fig.43" ;
-    ab:onPageNumber "78" ;
-    ab:imagesOnPageNumber "43" .
+    ab:onPageNumber "78" .
 
 <https://dkglab.github.io/ns/artists-books/work/TWI7C9MN/citation/ZFXFXB83> a ab:Citation ;
     ab:citedBy <https://dkglab.github.io/ns/artists-books/work/TWI7C9MN> ;

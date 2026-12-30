@@ -43,7 +43,28 @@ BLOCK_DECISIONS = {"no", "unsure"}  # human says this citation is wrong -> don't
 # Page marker: "p." / "pp." not glued to a preceding word (avoids "esp.", "Press.")
 # and immediately followed by a page number (avoids the year's trailing period).
 PAGE_MARK = re.compile(r"(?<![A-Za-z])pp?\.\s*(?=\[?\d)", re.I)
-DIGIT_RUN = re.compile(r"\d+(?:\s*[-–]\s*\d+)?")  # "23" or "74-79" / en-dash
+
+# The rarer ways a page list starts (#257), tried in this order and only if there is
+# no PAGE_MARK: "pg. 47", "pp106", "pp.-232-33", "pp.XVII, 20", "pp.[Cover]"; then a
+# list straight after the year with no marker: "1999. 62, 148.", "1983. [15].",
+# "1999. Plate 1A.", which must be all that is left of the paragraph.
+ROMAN = r"(?:[ivxl]+|[IVXL]+)"
+RARE_MARKS = (
+    re.compile(r"(?<![A-Za-z])p(?:p|gs?)?\.?\s*-?(?=\[?(?:\d|[Cc]over\b|"
+               + ROMAN + r"(?:\s*n\.?\s*\d|,|\.\s*(?:\*|$))))"),
+    re.compile(r"(?<!\d)(?:19|20)\d\d[.,]\s*"
+               r"(?=[\[\d P](?:[\d\s,.\[\]–-]|[Cc]over|Plate|\d[A-Z])*$)"),
+)
+
+# Numbers in a page list that aren't pages: notes ("84 n3", "58 n.5", "42 no.1") and
+# figures ("fig.43"). The page that a note is on is kept.
+NOT_PAGE = re.compile(r"(?<![a-z])(?:no?|fig)\.?\s*\d+")
+# A second citation run on after the first one's pages: "433. Phillpot, Clive. ...".
+NEXT_CITATION = re.compile(r"(?<=\d)\.\s+(?=[A-Z][A-Za-z-]+, [A-Z][a-z])")
+# "23", "74-79" (or an en dash), a plate "5A", "XVII", "Cover", "back cover". The "f." or
+# "ff." of "173ff." is left off.
+PAGE = re.compile(r"\d+\s*[-–]\s*\d+|\d+(?:[A-Z](?![A-Za-z]))?"
+                  r"|(?<![A-Za-z])(?:" + ROMAN + r"|(?:back )?[Cc]over)(?![A-Za-z])")
 
 
 def norm_page(tok):
@@ -93,30 +114,64 @@ def load_book_index(path):
     return src2canon, title
 
 
+def find_pages(text):
+    """The pages named in a page list, each once, in order."""
+    return dedupe(norm_page(t) for t in PAGE.findall(NOT_PAGE.sub(" ", text)))
+
+
 def parse_pages(p):
     """(passing-mention pages, image pages) for one <p> citation element.
 
     Image pages are the page numbers marked <strong> (a photo of the book, #44);
     passing mentions are the remaining page numbers (#43). Both are read from the
-    page region only -- the run after the "pp." marker -- so the year and other
+    page region only -- the run after the "pp." marker, or what stands for one -- so the year and other
     numbers in the reference string are never mistaken for pages.
     """
     full = "".join(p.itertext())
-    marks = list(PAGE_MARK.finditer(full))
-    if not marks:
+    mark = next((m for m in (rx.search(full) for rx in (PAGE_MARK, *RARE_MARKS)) if m), None)
+    if not mark:
         return [], []
-    region = full[marks[0].end():]
-    all_pages = dedupe(norm_page(t) for t in DIGIT_RUN.findall(region))
+    region = full[mark.end():].split("*")[0]  # "193. *Mis-spelled ..."
+    all_pages = find_pages(region)
     region_set = set(all_pages)
-    image = dedupe(
-        norm_page(t)
-        for s in p.iter("strong")
-        for t in DIGIT_RUN.findall("".join(s.itertext()))
-    )
+    image = dedupe(t for s in p.iter("strong") for t in find_pages("".join(s.itertext())))
     image = [t for t in image if t in region_set]  # only bold *page* numbers count
     image_set = set(image)
     passing = [t for t in all_pages if t not in image_set]
     return passing, image
+
+
+def split_citations(p):
+    """The citations of one <p>, each as a <p> of its own (#257).
+
+    Nearly every paragraph is one citation, and is returned as it is. A few have
+    others run on after the first one's pages, and would give them all to one work.
+    """
+    full = "".join(p.itertext())
+    mark = PAGE_MARK.search(full)
+    cuts = [m.end() for m in NEXT_CITATION.finditer(full, mark.end())] if mark else []
+    if not cuts:
+        return [p]
+    runs = []  # (text, tag): the markup is flat enough that the innermost tag will do
+
+    def walk(el, tag):
+        runs.append((el.text or "", tag))
+        for child in el:
+            walk(child, child.tag if child.tag in ("em", "strong") else tag)
+            runs.append((child.tail or "", tag))
+
+    walk(p, "span")
+    parts = []
+    for start, end in zip([0] + cuts, cuts + [len(full)]):
+        part = ET.Element("p", n=p.get("n"), text=" ".join(full[start:end].split()))
+        at = 0
+        for text, tag in runs:
+            piece = text[max(start - at, 0):max(end - at, 0)]
+            at += len(text)
+            if piece:
+                ET.SubElement(part, tag).text = piece
+        parts.append(part)
+    return parts
 
 
 def load_paragraphs(notes_path):
@@ -124,7 +179,7 @@ def load_paragraphs(notes_path):
     out = []
     for note in ET.parse(notes_path).getroot().findall("note"):
         key = note.get("itemKey")
-        for p in note.findall("p"):
+        for p in (c for para in note.findall("p") for c in split_citations(para)):
             passing, image = parse_pages(p)
             out.append({
                 "citedItemKey": key,

@@ -319,8 +319,10 @@ WHERE {
           #     promised by SPARQL, but Snowman exposes no template sort function, so
           #     this is the only place to do it.
           #
-          # Pages sort on their leading integer, which keeps ranges ("97-99") in place;
-          # every page value in the citation graph starts with a digit.
+          # Pages sort on their leading integer, which keeps ranges ("97-99") in place.
+          # A few don't start with a digit (#257): "Cover" and roman numerals go before
+          # the numbers, and "back cover" after them. Each needs a number here, because
+          # one row with an error would leave the whole MIN of ?firstPage unbound.
           #
           # NB: ab:imagesOnPageNumber is an rdfs:subPropertyOf ab:onPageNumber, so under
           # a reasoner every image page would also match ?page and appear in *both*
@@ -334,7 +336,7 @@ WHERE {
                 {
                   SELECT DISTINCT ?citation ?page
                   WHERE { ?citation ab:onPageNumber ?page . }
-                  ORDER BY xsd:integer(REPLACE(STR(?page), "[^0-9].*$", ""))
+                  ORDER BY (IF(REGEX(STR(?page), "^[0-9]"), xsd:integer(REPLACE(STR(?page), "[^0-9].*$", "")), IF(STR(?page) = "back cover", 100000, 0))) ?page
                 }
               }
               GROUP BY ?citation
@@ -348,7 +350,7 @@ WHERE {
                 {
                   SELECT DISTINCT ?citation ?imagePage
                   WHERE { ?citation ab:imagesOnPageNumber ?imagePage . }
-                  ORDER BY xsd:integer(REPLACE(STR(?imagePage), "[^0-9].*$", ""))
+                  ORDER BY (IF(REGEX(STR(?imagePage), "^[0-9]"), xsd:integer(REPLACE(STR(?imagePage), "[^0-9].*$", "")), IF(STR(?imagePage) = "back cover", 100000, 0))) ?imagePage
                 }
               }
               GROUP BY ?citation
@@ -358,7 +360,7 @@ WHERE {
           # The citation's first page, over both lists: where the book sorts (#210).
           OPTIONAL {
             {
-              SELECT ?citation (MIN(xsd:integer(REPLACE(STR(?anyPage), "[^0-9].*$", ""))) AS ?firstPage)
+              SELECT ?citation (MIN(IF(REGEX(STR(?anyPage), "^[0-9]"), xsd:integer(REPLACE(STR(?anyPage), "[^0-9].*$", "")), IF(STR(?anyPage) = "back cover", 100000, 0))) AS ?firstPage)
               WHERE { ?citation ab:onPageNumber|ab:imagesOnPageNumber ?anyPage . }
               GROUP BY ?citation
             }
