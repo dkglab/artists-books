@@ -17,7 +17,7 @@ collections in its shared database:
                              neither set both schemes; `final` is the subject
                              row, `cons` the construction concept. A heading
                              that's also in pairs gets only its construction
-                             side here.
+                             side here. The New headings tab is in this queue.
   concepts/<id>   a subject concept's own decision. {prefLabel, category}: a
                   label for the whole concept, which every include=y row of
                   subjects/decisions.csv under it gets. {mergeInto}: the
@@ -57,6 +57,7 @@ CONS_CATEGORIES = {"material", "process-technique", "hand-papermaking-traditions
 FIELDS = ["include", "conceptId", "category", "prefLabel", "exactMatch", "note"]
 CONS_FIELDS = ["include", "conceptId", "category", "prefLabel", "note"]
 DRAFT = "auto-seeded draft; review"
+NEW = "new heading; review"
 
 
 def docs(folder):
@@ -129,7 +130,10 @@ def main(out_dir):
     c_raw, c_cols, c_rows = load(CONSTRUCTION)
     s_by = {r["cluster"]: r for r in s_rows}
     c_by = {r["cluster"]: r for r in c_rows}
-    labels = {r["cluster"]: r["labels"] for r in csv.DictReader(open(SHEET, newline="", encoding="utf-8"))}
+    # The headings of a row that a decision adds to the other file. A new heading
+    # is in neither sheet, only in the file that has its draft.
+    labels = {r["cluster"]: r["labels"] for r in s_rows + c_rows}
+    labels.update({r["cluster"]: r["labels"] for r in csv.DictReader(open(SHEET, newline="", encoding="utf-8"))})
     labels.update({r["cluster"]: r["labels"] for r in csv.DictReader(open(OVERLAP, newline="", encoding="utf-8"))})
     in_pairs = {r["cluster"] for r in csv.DictReader(open(SHEET, newline="", encoding="utf-8"))}
 
@@ -270,6 +274,7 @@ def main(out_dir):
     print(f"{len(changed)} row(s) changed, {merged} merged by {len(merges)} merge(s), {relabelled} relabelled by {len(overrides)} concept label(s)")
     print(f"finer categories kept in {FINE}: {len(fine)}")
     print(f"draft notes left: {sum(r['note'] == DRAFT for r in s_rows)}")
+    print(f"new headings left: {sum(r['note'].endswith(NEW) for r in s_rows + c_rows)}")
     print("decisions on the page: " + ", ".join(f"{k} {n}" for k, n in sorted(takes.items())))
 
 

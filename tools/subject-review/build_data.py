@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build data.json for the subject review page (issue #225).
 
-Three queues, all read from committed sources (run from the repo root):
+The queues, all read from committed sources (run from the repo root):
 
   pairs    the 1,113 headings in sources/subjects/pr164-review.csv, where
            Priya's pass in #164 differs from decisions.csv (Mert's pass and
@@ -14,6 +14,9 @@ Three queues, all read from committed sources (run from the repo root):
            Group 3 (Screen prints) is already settled. A heading also in
            `pairs` has its subject side decided there; here it gets only its
            construction side.
+           The headings of either decisions.csv whose note ends in 'new
+           heading; review' are in this queue too, in a tab of their own:
+           Claude drafted their rows (#302), and nobody has checked them.
   labels   subject concepts that share a label, and mis-cased labels.
 
 Each row carries the books that use the heading and the concept it sits
@@ -34,12 +37,14 @@ DECISIONS = "sources/subjects/decisions.csv"
 OCCURRENCES = "sources/subjects/occurrences.csv"
 OVERLAP = "sources/subjects/construction-overlap-review.csv"
 CONSTRUCTION = "sources/construction/decisions.csv"
+CONS_OCCURRENCES = "sources/construction/occurrences.csv"
 OLD = "sources/subjects/decisions_old.csv"
 BOOKS = "sources/artists-books.csv"
 FIELDS = ["include", "conceptId", "category", "prefLabel", "exactMatch", "note"]
 SITE = "https://dev-artists-books-bdhx.sprites.app"
 SAMPLE_BOOKS = 8
 DRAFT = "auto-seeded draft; review"
+NEW = "new heading; review"   # after any other note, such as "construction"
 # construction/build-scheme.rq's category table, in its rank order
 CONSTRUCTION_CATEGORIES = [
     ["material", "Materials"], ["process-technique", "Process/Technique"],
@@ -126,14 +131,47 @@ def heads(c, limit=10):
     return seen if limit is None else seen[:limit]
 
 
+def fold_label(s):
+    return s.strip().rstrip(".").casefold()
+
+
+def new_rows(dec, cons, cons_by_cluster, by_cluster):
+    """The headings with a drafted row that nobody has checked (NEW), as rows of
+    the overlap queue: the choice is the same, construction, subject, both or
+    neither."""
+    # A heading left out of construction may still match a concept by its label.
+    by_label = defaultdict(set)
+    for r in cons:
+        if r["include"] == "y" and r["conceptId"]:
+            for label in r["labels"].split(" | "):
+                by_label[fold_label(label)].add(r["conceptId"])
+    out = {}
+    for r in cons + dec:
+        k = r["cluster"]
+        if not r["note"].endswith(NEW) or k in out:
+            continue
+        s, c = by_cluster.get(k, {}), cons_by_cluster.get(k, {})
+        matches = set() if c.get("include") == "y" else {
+            m for label in r["labels"].split(" | ") for m in by_label[fold_label(label)]}
+        out[k] = {"q": "overlap", "id": doc_id("overlap", k), "g": "new", "group": "new",
+                  "cluster": k, "labels": r["labels"], "flags": [],
+                  "head": {f: s.get(f, "") for f in FIELDS},
+                  "cons": {f: c.get(f, "") for f in ["include", "conceptId", "category", "prefLabel", "note"]},
+                  "matches": sorted(matches), "prefill": ""}
+    return list(out.values())
+
+
 def main(out):
     titles = {r["canonicalKey"]: r["title"] for r in read_csv(BOOKS)}
     books = defaultdict(set)
     for r in read_csv(OCCURRENCES):
         books[r["cluster"]].add(r["canonicalKey"])
+    cons_books = defaultdict(set)
+    for r in read_csv(CONS_OCCURRENCES):
+        cons_books[r["cluster"]].add(r["canonicalKey"])
 
-    def with_books(row, cluster):
-        keys = sorted(books.get(cluster, ()), key=lambda k: titles.get(k, "").casefold())
+    def with_books(row, cluster, *more):
+        keys = sorted(set().union(books.get(cluster, ()), *more), key=lambda k: titles.get(k, "").casefold())
         row["nBooks"] = len(keys)
         row["books"] = [[k, titles.get(k, k)] for k in keys[:SAMPLE_BOOKS]]
         return row
@@ -206,6 +244,10 @@ def main(out):
         if k in pair_ids:
             row["pair"] = pair_ids[k]
         rows.append(with_books(row, k))
+
+    # Most of the new headings are in construction only, so its books count too.
+    for row in new_rows(dec, cons, cons_by_cluster, by_cluster):
+        rows.append(with_books(row, row["cluster"], cons_books.get(row["cluster"], ())))
 
     rows += label_rows(dec, concepts, books)
 

@@ -2,7 +2,7 @@
 
 The shared subject review page for issue #225, published as a claude.ai
 artifact (https://claude.ai/artifact/PoWThnZYgXgGKjc2qQeizw). Reviewers work
-through four queues on it at once, live:
+through these on it at once, live:
 
 - **Reconcile the two passes**: the 1,113 headings in
   `sources/subjects/pr164-review.csv`, where Priya's pass in #164 differs from
@@ -18,6 +18,12 @@ through four queues on it at once, live:
   The ~100 label-match pre-fills (#108) are held at `include=n`, off the site,
   until a decision here confirms them. The
   16 headings also in the first queue get only their construction side here.
+- **New headings**: the rows of either `decisions.csv` whose note ends in `new
+  heading; review`. They came with records harvested after the lists were made,
+  and Claude drafted their rows (#302). The choices are those of *Subject or
+  construction*, and each heading says which one keeps the draft. A decision
+  clears the note. The subdivided headings among them are only noted `complex`,
+  so they aren't here.
 - **Labels**: subject concepts that share a label (merge them, or keep them
   apart with distinct labels) and mis-cased labels, with a suggestion taken
   from the concept's own LCSH/FAST heading where one matches but for case.
