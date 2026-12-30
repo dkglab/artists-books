@@ -16,8 +16,9 @@ PREFIX xyz: <http://sparql.xyz/facade-x/data/>
 # runs this with KEY in place of the key below, over the built graphs, the
 # provenance, the rules, and the copies of the work's MARC and of the tables.
 # ?agentsRow is the row of agents.csv, not counting the header, that says who the
-# field names.
-SELECT ?name ?rule ?says ?file ?agentsRow WHERE {
+# field names. ?matchedBy is how sources/creators/build.py chose that agent, and
+# ?decisions the rows of decisions.csv it took (see sources/creators/README.md).
+SELECT ?name ?rule ?says ?file ?agentsRow ?matchedBy ?decisions WHERE {
   VALUES ?key { "225WX3DB" }
   BIND(IRI(CONCAT(STR(ab:), "work/", ?key)) AS ?work)
   ?work bf:contribution ?contribution .
@@ -27,7 +28,8 @@ SELECT ?name ?rule ?says ?file ?agentsRow WHERE {
     ?note rdf:reifies <<( ?work bf:contribution ?contribution )>> ; prov:wasDerivedFrom ?rowIri .
   }
   ?ruleIri rdfs:label ?rule .
-  ?rowIri a t:Agent ; t:position ?agentsRow ; xyz:tag ?tag ; xyz:name ?rowName .
+  ?rowIri a t:Agent ; t:position ?agentsRow ; xyz:tag ?tag ; xyz:name ?rowName ; xyz:matchedBy ?matchedBy .
+  OPTIONAL { ?rowIri xyz:decisions ?decisions }
   OPTIONAL {
     GRAPH <https://dkglab.github.io/ns/artists-books/graph/provenance> { ?note prov:wasDerivedFrom ?field }
     ?record m:field ?field ; prov:wasDerivedFrom ?fileIri .
