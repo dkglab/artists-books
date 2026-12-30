@@ -51,6 +51,9 @@ wd:Q7857846 a ab:ArtistsBook ;
     # a second node typed bf:VariantTitle, with the kind of variant (from the
     # 246 second indicator, or its $i) as a bf:variantType literal. (The variant
     # below is illustrative: the catalogued record for this book has no 246.)
+    # A 245 that starts with an article also gives a bflc:nonSortNum, the number
+    # of characters to skip when sorting ("4" for "The "), from its second
+    # indicator (#215). This title has none.
     bf:title [
         a bf:Title ;
         rdfs:label "Twentysix gasoline stations" ;

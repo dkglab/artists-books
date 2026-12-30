@@ -81,3 +81,24 @@
 <marc/reference/MADEUP04/2> m:tag "246" ; m:ind1 "3" ; m:ind2 " " ; m:position 2 ;
   m:subfield <marc/reference/MADEUP04/2/1> .
 <marc/reference/MADEUP04/2/1> m:code "a" ; m:position 1 ; m:value "Its variant" .
+
+# A 245 whose second indicator counts an article gives its title the number, once, though
+# the title has two parts. The 246's 4 is its kind, "cover", and not a number.
+<marc/book/MADEUP07> m:track "book" ; m:key "MADEUP07" ;
+  m:field <marc/book/MADEUP07/1>, <marc/book/MADEUP07/2> .
+<marc/book/MADEUP07/1> m:tag "245" ; m:ind1 "0" ; m:ind2 "4" ; m:position 1 ;
+  m:subfield <marc/book/MADEUP07/1/1>, <marc/book/MADEUP07/1/2> .
+<marc/book/MADEUP07/1/1> m:code "a" ; m:position 1 ; m:value "The title :" .
+<marc/book/MADEUP07/1/2> m:code "b" ; m:position 2 ; m:value "a subtitle /" .
+<marc/book/MADEUP07/2> m:tag "246" ; m:ind1 "3" ; m:ind2 "4" ; m:position 2 ;
+  m:subfield <marc/book/MADEUP07/2/1> .
+<marc/book/MADEUP07/2/1> m:code "a" ; m:position 1 ; m:value "Title of the cover" .
+
+# A 245 that lost to a title set by hand keeps its number, as a variant title. The title
+# set by hand gets none.
+<marc/book/MADEUP08> m:track "book" ; m:key "MADEUP08" ; m:field <marc/book/MADEUP08/1> .
+<marc/book/MADEUP08/1> m:tag "245" ; m:ind1 "0" ; m:ind2 "2" ; m:position 1 ;
+  m:subfield <marc/book/MADEUP08/1/1> .
+<marc/book/MADEUP08/1/1> m:code "a" ; m:position 1 ; m:value "L'exposition /" .
+<table/display-titles/900003> a t:DisplayTitle ; t:position 900003 ;
+  xyz:canonicalKey "MADEUP08" ; xyz:mainTitle "The artist's title" .

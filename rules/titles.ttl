@@ -131,14 +131,14 @@ rule:title-marc a sh:SPARQLRule ;
 
 rule:title-parts a sh:SPARQLRule ;
   rdfs:label "Parts of a MARC title" ;
-  dct:description """Gives each title from a 245 or 246 its parts: the main title from the $a, the subtitle from the $b, and the number and name of a part from the $n and $p. A part loses the punctuation that ends it, and one closing period, but not "...". All but the $a also lose what is before them, because some records put the "=" of a parallel title there.""" ;
+  dct:description """Gives each title from a 245 or 246 its parts: the main title from the $a, the subtitle from the $b, and the number and name of a part from the $n and $p. A part loses the punctuation that ends it, and one closing period, but not "...". All but the $a also lose what is before them, because some records put the "=" of a parallel title there. A title from a 245 also gets the number of characters at its start to skip when sorting, such as 4 for "The ", if the field's second indicator gives one. It is as catalogued, and some are wrong. A 246 has no such number, because its second indicator is the kind of variant.""" ;
   dct:source marctag:245, marctag:246 ;
-  dct:references issue:11, issue:20 ;
+  dct:references issue:11, issue:20, issue:215 ;
   sh:layer 2 ;
   sh:runOnce true ;
   sh:prefixes rule:prefixes ;
   sh:construct """
-    CONSTRUCT { ?title ?property ?part }
+    CONSTRUCT { ?title ?property ?part ; bflc:nonSortNum ?nonSort }
     WHERE {
       VALUES ?tag { "245" "246" }
       VALUES (?code ?property) {
@@ -152,6 +152,12 @@ rule:title-parts a sh:SPARQLRule ;
       BIND(REPLACE(?value, IF(?code = "a", "^\\\\s+|[\\\\s,;:/=]+$", "^[\\\\s,;:/=]+|[\\\\s,;:/=]+$"), "") AS ?trimmed)
       BIND(REPLACE(?trimmed, "(^|[^.])(\\\\.?)\\\\.$", "$1$2") AS ?part)
       FILTER(?part != "")
+      # A 0 or a blank means that there is nothing to skip. The number is a string, as in
+      # LC's own conversion of MARC to BIBFRAME.
+      OPTIONAL {
+        ?field m:tag "245" ; m:ind2 ?nonSort .
+        FILTER(REGEX(?nonSort, "^[1-9]$"))
+      }
     }
   """ .
 
