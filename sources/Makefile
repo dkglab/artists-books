@@ -36,13 +36,13 @@ zotero/notes.xml: zotero/notes_export.sh zotero/notes_export.sql zotero/notes_ex
 
 FUZZY := ../tools/fuzzy-match
 
-# One-time cross-library dedup (issue #82, Phase 0). Collapses the same work
+# Cross-library dedup (issue #82). Collapses the same work
 # catalogued across lib 1/2/3 into one canonical node (canonical key by
 # precedence lib 3 > lib 2 > lib 1; see README.md "Canonical key scheme") and
-# emits the authoritative artists'-book and reference-work lists plus a review
-# CSV of the uncertain lib-1 fuzzy attaches. Reads zotero/zotero.sqlite directly
+# emits the authoritative artists'-book and reference-work lists plus two review
+# CSVs, of the lib-1 fuzzy attaches and of the identifier check. Reads zotero/zotero.sqlite directly
 # (no intermediate export CSVs) and runs in the shared fuzzy-match venv. Grouped
-# target (&:) -- one recipe run produces all three files.
+# target (&:) -- one recipe run produces all four files.
 #
 # artists-books-dedup-review.csv is GENERATED (overwritten on every run). The
 # human review of those fuzzy attaches lives in a separate hand-owned overlay,
