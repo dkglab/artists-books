@@ -297,7 +297,7 @@ rule:publication-marc a sh:SPARQLRule ;
 
 rule:publisher-name-marc a sh:SPARQLRule ;
   rdfs:label "Publisher from a MARC 260 or 264 $b" ;
-  dct:description """Gives a publication the publishers named in its $b, with "; " between them. Brackets, "[u.a.]" and the punctuation at either end are left out, and so is a year that runs on from the $c ("Cranky Pants Press, c1999"). A final period goes too, unless it ends an abbreviation: a word of under four letters ("Co."), or one that begins like "Publ." or "Univ.". A name that only says there is none ("[s.n.]") is not used, and neither is a distributor's after the publisher's.""" ;
+  dct:description """Gives a publication the publishers named in its $b, with "; " between them. Brackets, "[u.a.]" and the punctuation at either end are left out, and so is a year that runs on from the $c ("Cranky Pants Press, c1999"). A final period goes too, unless it ends an abbreviation: a word of under four letters ("Co."), or one that begins like "Publ." or "Univ.". So does a closing parenthesis whose opening one is in another subfield ("(Atlanta, Ga. : $b Atlanta College of Art)"). A name that only says there is none ("[s.n.]") is not used, and neither is a distributor's after the publisher's.""" ;
   dct:source marctag:260, marctag:264 ;
   dct:references issue:21, issue:194, issue:196 ;
   sh:layer 7 ;
@@ -323,7 +323,8 @@ rule:publisher-name-marc a sh:SPARQLRule ;
             BIND(REPLACE(?own, "((,\\\\s*|\\\\s+)(ca\\\\.\\\\s*|[c©])?[0-9]{4}\\\\??)+\\\\.?$", "") AS ?undated)
             BIND(IF(REGEX(?undated, "[\\\\p{L}\\\\p{N}]{4}\\\\.$")
                       && !REGEX(?undated, "(^|[^\\\\p{L}\\\\p{N}])(publ|corp|assoc|dept|univ|bros|verl|inst|internat|intl|natl|soc)[\\\\p{L}\\\\p{N}]*\\\\.$", "i"),
-                    REPLACE(?undated, "\\\\.$", ""), ?undated) AS ?name)
+                    REPLACE(?undated, "\\\\.$", ""), ?undated) AS ?whole)
+            BIND(REPLACE(?whole, "^([^(]*[^(\\\\s])\\\\s*\\\\)$", "$1") AS ?name)
             FILTER(?name != "")
             FILTER(!REGEX(?name, "^s\\\\.\\\\s*n\\\\.?$|^sine nomine$|^no publisher|not ident|not idenf|nicht ermittel|non identifi|no identificad", "i"))
           } ORDER BY ?publication ?position

@@ -195,7 +195,8 @@ YAZ := ../tools/yaz-client
 # hit the Z39.50/SRU servers here.
 # Apply the hand-kept reject lists (marc/*-rejected.csv, #261) to the committed
 # record directories: delete the records they name, and any ISBN hit whose record
-# doesn't carry the ISBN. Only deletes files and needs no harvest state, unlike a
+# doesn't carry the ISBN. It also splits subfields that a catalogue flattened into
+# one (#276). It needs no harvest state, unlike a
 # --combine rebuild. The reject lists are deliberately not prerequisites of the
 # harvest targets, so editing one never triggers a re-harvest. Then re-mine
 # everything read from the records, because the build fails on a stale row of

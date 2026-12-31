@@ -575,10 +575,43 @@ def read_keyed_records(path):
     return [(k, rec) for rec in records if (k := record_key(rec)) is not None]
 
 
+# A subfield delimiter as some catalogues display it, with the subfield's code.
+# Only this character: a "$" or a "‡" can be real text, or a heading that
+# sources/subjects/decisions.csv already names as it is.
+LITERAL_DELIMITER = re.compile(r"\s*ǂ([a-z0-9])\s*")
+
+
+def split_literal_delimiters(rec):
+    """Give a record's fields the subfields that its catalogue flattened into the
+    text of another: $a "8 leaves : ǂb col. ill. ; ǂc 13 cm" becomes $a, $b and $c
+    (#276). Changes rec, and returns the number of subfields it split."""
+    n = 0
+    for df in rec.findall(f"{{{MARC_NS}}}datafield"):
+        for sf in df.findall(f"{{{MARC_NS}}}subfield"):
+            # [text, code, text, code, text ...]
+            parts = LITERAL_DELIMITER.split(sf.text or "")
+            if len(parts) == 1:
+                continue
+            n += 1
+            at = list(df).index(sf)
+            after, between = sf.tail, df.text
+            new = [(sf.get("code"), parts[0])] if parts[0] else []
+            new += zip(parts[1::2], parts[2::2])
+            df.remove(sf)
+            for i, (code, text) in enumerate(new):
+                el = ET.Element(f"{{{MARC_NS}}}subfield", code=code)
+                el.text = text
+                el.tail = between if i < len(new) - 1 else after
+                df.insert(at + i, el)
+    return n
+
+
 def record_document(rec):
     """One <record> serialized as a standalone <collection>-wrapped MARCXML doc,
     mirroring the collection structure so the queries' `?record a marc:record`
-    traversal is unchanged -- only the container holds a single record."""
+    traversal is unchanged -- only the container holds a single record. Every
+    record file is written from this, so the repair of literal delimiters is here."""
+    split_literal_delimiters(rec)
     coll = ET.Element(f"{{{MARC_NS}}}collection")
     coll.append(rec)
     return ET.tostring(coll, encoding="unicode", xml_declaration=True)
@@ -1582,7 +1615,10 @@ def prune(cfg):
     combine() does: a key whose harvested record is dropped gets its premerged
     record, else its manual one, unless that is rejected too. A fallback that is
     the very record on disk is kept, since combine() doesn't check identifiers
-    on pre-keyed records."""
+    on pre-keyed records.
+
+    It also splits any subfield with literal delimiters in a record it keeps
+    (split_literal_delimiters, #276), as writing the record anew would."""
     out = cfg["out"].rstrip("/")
     if not os.path.isdir(out):
         sys.exit(f"--prune needs a record directory, not {out}")
@@ -1590,7 +1626,7 @@ def prune(cfg):
     ET.register_namespace("", MARC_NS)
     fallbacks = load_fallbacks(rejects, cfg.get("premerged"), cfg["manual"])
     rowmap = {row_key(r): r for r in read_rows(cfg)}
-    removed, replaced = [], []
+    removed, replaced, repaired = [], [], []
     for name, data in iter_record_files(out):
         rec = ET.fromstring(data).find(f"{{{MARC_NS}}}record")
         if rec is None:
@@ -1603,6 +1639,10 @@ def prune(cfg):
         elif generic_title_refused(cfg, rec, rowmap.get(key), record_999(rec, "c")):
             why = "generic title fails the #193 guard"
         else:
+            if split_literal_delimiters(rec):
+                with open(os.path.join(out, name), "w", encoding="utf-8") as fh:
+                    fh.write(record_document(rec))
+                repaired.append(key)
             continue
         path = os.path.join(out, name)
         fallback = fallbacks.get(key)
@@ -1620,8 +1660,10 @@ def prune(cfg):
         print(f"  removed {key}: {why}")
     for key, why in replaced:
         print(f"  replaced {key} with its premerged/manual record: {why}")
+    for key in repaired:
+        print(f"  repaired {key}: split subfields at literal delimiters")
     print(f"pruned {len(removed)} records from {out}, "
-          f"replaced {len(replaced)} with a fallback")
+          f"replaced {len(replaced)} with a fallback, repaired {len(repaired)}")
 
 
 def decode_record(cfg, record):
@@ -2212,7 +2254,7 @@ if __name__ == "__main__":
     ap.add_argument("--prune", action="store_true",
                     help="only delete from the committed --out directory the records "
                     "the reject list names or whose identifier hit doesn't carry the "
-                    "identifier; needs no harvest state (#261)")
+                    "identifier, and split subfields with literal delimiters; needs no harvest state (#261)")
     ap.add_argument("--premerged", help="MARCXML of pre-keyed records (999 $a) to "
                     "skip during harvest and merge on combine (e.g. re-keyed held MARC)")
     ap.add_argument("--servers", help="comma-separated server names to query, in the "
