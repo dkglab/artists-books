@@ -62,7 +62,7 @@
 <marc/book/MADEUP03/1/8> m:code "z" ; m:position 8 ; m:value "https://www.librarystack.org/seven" .
 
 # Every kind of punctuation, and space before each value and after. The $e is something
-# that comes with the book, and is not used.
+# that comes with the book.
 <marc/book/MADEUP04> m:track "book" ; m:key "MADEUP04" ;
   m:field <marc/book/MADEUP04/1>, <marc/book/MADEUP04/2>, <marc/book/MADEUP04/3>, <marc/book/MADEUP04/4> .
 <marc/book/MADEUP04/1> m:tag "300" ; m:position 1 ;
@@ -70,7 +70,7 @@
 <marc/book/MADEUP04/1/1> m:code "a" ; m:position 1 ; m:value " 1 box /;: " .
 <marc/book/MADEUP04/1/2> m:code "b" ; m:position 2 ; m:value " ill. /;: " .
 <marc/book/MADEUP04/1/3> m:code "c" ; m:position 3 ; m:value " 9 cm /;:.+ " .
-<marc/book/MADEUP04/1/4> m:code "e" ; m:position 4 ; m:value "1 poster" .
+<marc/book/MADEUP04/1/4> m:code "e" ; m:position 4 ; m:value " + 1 poster /;:+ " .
 <marc/book/MADEUP04/2> m:tag "300" ; m:position 2 ; m:subfield <marc/book/MADEUP04/2/1> .
 <marc/book/MADEUP04/2/1> m:code "a" ; m:position 1 ; m:value "1 map" .
 <marc/book/MADEUP04/3> m:tag "250" ; m:position 3 ; m:subfield <marc/book/MADEUP04/3/1> .
@@ -103,3 +103,21 @@
 <marc/book/MADEUP06/2/1> m:code "a" ; m:position 1 ; m:value "1 box" .
 <marc/book/MADEUP06/2/2> m:code "e" ; m:position 2 ; m:value "1 key ;" .
 <marc/book/MADEUP06/2/3> m:code "c" ; m:position 3 ; m:value "42 cm" .
+
+# An extent that ends in a "+" with nothing after it, an $e with nothing in it, and
+# editions: one whose bracket is never closed, one with a $b, and one whose $b is missing.
+<marc/book/MADEUP07> m:track "book" ; m:key "MADEUP07" ;
+  m:field <marc/book/MADEUP07/1>, <marc/book/MADEUP07/2>, <marc/book/MADEUP07/3>, <marc/book/MADEUP07/4> .
+<marc/book/MADEUP07/1> m:tag "300" ; m:position 1 ;
+  m:subfield <marc/book/MADEUP07/1/1>, <marc/book/MADEUP07/1/2> .
+<marc/book/MADEUP07/1/1> m:code "a" ; m:position 1 ; m:value "188 S.+" .
+<marc/book/MADEUP07/1/2> m:code "e" ; m:position 2 ; m:value " + . " .
+<marc/book/MADEUP07/2> m:tag "250" ; m:position 2 ; m:subfield <marc/book/MADEUP07/2/1> .
+<marc/book/MADEUP07/2/1> m:code "a" ; m:position 1 ; m:value "[3d. ed. ; " .
+<marc/book/MADEUP07/3> m:tag "250" ; m:position 3 ;
+  m:subfield <marc/book/MADEUP07/3/1>, <marc/book/MADEUP07/3/2>, <marc/book/MADEUP07/3/3> .
+<marc/book/MADEUP07/3/1> m:code "a" ; m:position 1 ; m:value " Vydání první = " .
+<marc/book/MADEUP07/3/2> m:code "b" ; m:position 2 ; m:value " First edition. " .
+<marc/book/MADEUP07/3/3> m:code "3" ; m:position 3 ; m:value "Volume 1" .
+<marc/book/MADEUP07/4> m:tag "250" ; m:position 4 ; m:subfield <marc/book/MADEUP07/4/1> .
+<marc/book/MADEUP07/4/1> m:code "a" ; m:position 1 ; m:value "[Second] edition =" .

@@ -39,6 +39,8 @@ SELECT
   ?extent
   ?illustrativeContent
   ?dimensions
+  # What comes with the book (MARC 300 $e, #297), newline-separated.
+  (SAMPLE(?accompanyingMaterialAgg) AS ?accompanyingMaterial)
   ?edition
   # The summaries (MARC 520), TAB-separated, because some have newlines in them.
   (SAMPLE(?summariesAgg) AS ?summaries)
@@ -322,6 +324,8 @@ WHERE {
           WHERE {
             ?book bf:note ?languageNoteNode .
             ?languageNoteNode a bf:Note ; rdfs:label ?languageNoteLabel .
+            # The other notes with a label are of accompanying material (below).
+            FILTER NOT EXISTS { ?languageNoteNode a <http://id.loc.gov/vocabulary/mnotetype/accmat> }
           }
           ORDER BY ?book STR(?languageNoteNode)
         }
@@ -405,6 +409,24 @@ WHERE {
           }
           GROUP BY ?book ?icKey
           ORDER BY ?ic
+        }
+      }
+      GROUP BY ?book
+    }
+  }
+
+  # In the record's order, as the extents are.
+  OPTIONAL {
+    {
+      SELECT ?book (GROUP_CONCAT(?materialLabel; separator="\n") AS ?accompanyingMaterialAgg)
+      WHERE {
+        {
+          SELECT ?book ?materialLabel
+          WHERE {
+            ?book bf:note ?material .
+            ?material a <http://id.loc.gov/vocabulary/mnotetype/accmat> ; rdfs:label ?materialLabel .
+          }
+          ORDER BY ?book STR(?material)
         }
       }
       GROUP BY ?book

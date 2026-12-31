@@ -5,8 +5,8 @@
 @prefix marctag: <https://dkglab.github.io/ns/artists-books/marc/tag/> .
 @prefix issue: <https://github.com/dkglab/artists-books/issues/> .
 
-# What a book is like, as its MARC record describes it: its extent, illustrations and
-# dimensions (300), its edition (250), a summary (520), and where else there are images
+# What a book is like, as its MARC record describes it: its extent, illustrations,
+# dimensions and what comes with it (300), its edition (250), a summary (520), and where else there are images
 # of it (856). Books only. A reference work's record has these fields too, but nothing
 # uses them.
 #
@@ -14,19 +14,20 @@
 # the wooden box that they come in. Each gives the book an extent of its own.
 
 rule:descriptions a sh:RuleSet ;
-  rdfs:label "Descriptions: a book's extent, illustrations, dimensions, edition, summary and images elsewhere" ;
+  rdfs:label "Descriptions: a book's extent, illustrations, dimensions, accompanying material, edition, summary and images elsewhere" ;
   sh:hasRule
     rule:extent ,
     rule:illustrative-content ,
     rule:dimensions ,
     rule:part-dimensions ,
+    rule:accompanying-material ,
     rule:edition ,
     rule:summary ,
     rule:images-elsewhere .
 
 rule:extent a sh:SPARQLRule ;
   rdfs:label "Extent from a MARC 300" ;
-  dct:description """Gives a book an extent for each 300, such as "64 unnumbered pages" or "1 wooden box". The first is /extent, and the others are /extent/2 and so on: the number says which of the record's 300s it is. The text is the $a. If there are more in the field, they are put together, each with the unit after it in a $f ("1.5 linear feet (3 boxes)"). A few records have notes in 300s of their own, such as an artist's statement. A 300 is taken for a note, and not used, if it is only an $a that ends in a period, and another 300 gives dimensions.""" ;
+  dct:description """Gives a book an extent for each 300, such as "64 unnumbered pages" or "1 wooden box". The first is /extent, and the others are /extent/2 and so on: the number says which of the record's 300s it is. The text is the $a. If there are more in the field, they are put together, each with the unit after it in a $f ("1.5 linear feet (3 boxes)"). The punctuation at the end is dropped, with the "+" that two records have there. A few records have notes in 300s of their own, such as an artist's statement. A 300 is taken for a note, and not used, if it is only an $a that ends in a period, and another 300 gives dimensions.""" ;
   dct:source marctag:300 ;
   sh:runOnce true ;
   sh:prefixes rule:prefixes ;
@@ -56,7 +57,7 @@ rule:extent a sh:SPARQLRule ;
             FILTER(?code = "a" || (?code = "f" && EXISTS {
               ?field m:subfield ?sa . ?sa m:code "a" ; m:position ?before . FILTER(?before = ?position - 1)
             }))
-            BIND(REPLACE(?value, "^\\\\s+|[\\\\s:;/]+$", "") AS ?part)
+            BIND(REPLACE(?value, "^\\\\s+|[\\\\s:;/+]+$", "") AS ?part)
             FILTER(?part != "")
           } ORDER BY ?field ?position
         } GROUP BY ?field
@@ -93,7 +94,7 @@ rule:illustrative-content a sh:SPARQLRule ;
 
 rule:dimensions a sh:SPARQLRule ;
   rdfs:label "Dimensions from a MARC 300 $c" ;
-  dct:description """Gives a book each 300 $c, such as "28 x 17 cm". They are as the cataloguer wrote them, except for the punctuation at the end, which includes the "+" that leads to an $e. The $e is something that comes with the book, such as a booklet. A $c after it is the size of that, and is not used.""" ;
+  dct:description """Gives a book each 300 $c, such as "28 x 17 cm". They are as the cataloguer wrote them, except for the punctuation at the end, which includes the "+" that leads to an $e. The $e is something that comes with the book, such as a booklet, and rule:accompanying-material gives that. A $c after it is the size of the booklet, and is not used here.""" ;
   dct:source marctag:300 ;
   sh:runOnce true ;
   sh:prefixes rule:prefixes ;
@@ -134,20 +135,76 @@ rule:part-dimensions a sh:SPARQLRule ;
     }
   """ .
 
+rule:accompanying-material a sh:SPARQLRule ;
+  rdfs:label "Accompanying material from a MARC 300 $e" ;
+  dct:description """Gives a book a note for each 300 with an $e, which is something that comes with the book, such as "1 audio disc (digital ; 4 3/4 in.)" or "1 booklet." The note has LC's type for accompanying material, which tells it from a note about languages. It is /accompanying-material, or /accompanying-material/2 and so on, with the number of the extent from the same 300. A $c after the $e is the size of the same thing, and is put after it. A "+" at the start is dropped, because it only joins the $e to what is before it. A final period stays, as in rule:illustrative-content.""" ;
+  dct:source marctag:300 ;
+  dct:references issue:297 ;
+  sh:runOnce true ;
+  sh:prefixes rule:prefixes ;
+  sh:construct """
+    CONSTRUCT {
+      ?work bf:note ?material ~ ?note {| prov:wasDerivedFrom ?field |} .
+      ?material a bf:Note, <http://id.loc.gov/vocabulary/mnotetype/accmat> ; rdfs:label ?text .
+    }
+    WHERE {
+      {
+        # Which of the record's 300s this is, as in rule:extent.
+        SELECT ?record ?field (COUNT(DISTINCT ?upTo) AS ?number) WHERE {
+          ?field m:tag "300" ; m:position ?position .
+          ?record m:field ?field ; m:track "book" ; m:field ?upTo .
+          ?upTo m:tag "300" ; m:position ?other .
+          FILTER(?other <= ?position)
+        } GROUP BY ?record ?field
+      }
+      {
+        # In the order of the inner query, as in rule:title-marc.
+        SELECT ?field (GROUP_CONCAT(?part; separator=" ") AS ?joined) WHERE {
+          SELECT ?field ?part WHERE {
+            ?field m:tag "300" ; m:subfield ?s .
+            ?s m:code ?code ; m:position ?position ; m:value ?value .
+            FILTER(?code = "e" || (?code = "c" && EXISTS {
+              ?field m:subfield ?se . ?se m:code "e" ; m:position ?before . FILTER(?before < ?position)
+            }))
+            BIND(REPLACE(?value, "^\\\\s+|\\\\s+$", "") AS ?part)
+          } ORDER BY ?field ?position
+        } GROUP BY ?field
+      }
+      BIND(REPLACE(?joined, "^[\\\\s+]+|[\\\\s:;/+]+$", "") AS ?text)
+      FILTER(REGEX(?text, "[^\\\\s.]"))
+      ?record m:key ?key .
+      BIND(IRI(CONCAT(STR(ab:), "work/", ?key)) AS ?work)
+      BIND(IRI(CONCAT(STR(?work), "/accompanying-material", IF(?number = 1, "", CONCAT("/", STR(?number))))) AS ?material)
+      BIND(IRI(CONCAT(STR(ab:), "annotation/", SHA256(CONCAT("accompanying-material ", STR(?field))))) AS ?note)
+    }
+  """ .
+
 rule:edition a sh:SPARQLRule ;
   rdfs:label "Edition from a MARC 250" ;
-  dct:description """Gives a book the $a of each 250, such as "First edition", without the punctuation at the end.""" ;
+  dct:description """Gives a book the $a of each 250 with the $b that continues it, such as "First edition" or "Vydání první = First edition", without the punctuation at the end. If a square bracket is left open ("[3d. ed."), it is closed, and the period before it stays.""" ;
   dct:source marctag:250 ;
+  dct:references issue:297 ;
   sh:runOnce true ;
   sh:prefixes rule:prefixes ;
   sh:construct """
     CONSTRUCT { ?work bf:editionStatement ?edition ~ ?note {| prov:wasDerivedFrom ?field |} }
     WHERE {
-      ?record m:track "book" ; m:key ?key ; m:field ?field .
-      ?field m:tag "250" ; m:subfield ?s .
-      ?s m:code "a" ; m:value ?value .
-      BIND(REPLACE(?value, "^\\\\s+|[\\\\s.;:/]+$", "") AS ?edition)
+      {
+        # In the order of the inner query, as in rule:title-marc.
+        SELECT ?field (GROUP_CONCAT(?part; separator=" ") AS ?joined) WHERE {
+          SELECT ?field ?part WHERE {
+            ?field m:tag "250" ; m:subfield ?s .
+            ?s m:code ?code ; m:position ?position ; m:value ?value .
+            FILTER(?code = "a" || ?code = "b")
+            BIND(REPLACE(?value, "^\\\\s+|\\\\s+$", "") AS ?part)
+          } ORDER BY ?field ?position
+        } GROUP BY ?field
+      }
+      BIND(IF(REGEX(?joined, "\\\\[[^\\\\]]*$"),
+        CONCAT(REPLACE(?joined, "[\\\\s;:/=]+$", ""), "]"),
+        REPLACE(?joined, "[\\\\s.;:/=]+$", "")) AS ?edition)
       FILTER(?edition != "")
+      ?record m:track "book" ; m:key ?key ; m:field ?field .
       BIND(IRI(CONCAT(STR(ab:), "work/", ?key)) AS ?work)
       BIND(IRI(CONCAT(STR(ab:), "annotation/", SHA256(CONCAT("edition ", STR(?field), " ", ?edition)))) AS ?note)
     }

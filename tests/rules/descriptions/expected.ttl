@@ -258,7 +258,7 @@
   bf:dimensions "25 cm"
     {| prov:wasDerivedFrom <marc/book/IW7ZEUI4/16> |}
     {| sh:sourceRule rule:dimensions |} ;
-  bf:editionStatement "[1"
+  bf:editionStatement "[1. Aufl.]"
     {| prov:wasDerivedFrom <marc/book/IW7ZEUI4/14> |}
     {| sh:sourceRule rule:edition |} ;
   bf:extent <work/IW7ZEUI4/extent>
@@ -380,6 +380,14 @@
     {| prov:wasDerivedFrom <marc/book/MADEUP03/1> |}
     {| sh:sourceRule rule:images-elsewhere |} .
 
+<work/MADEUP04/accompanying-material>
+  a bf:Note
+    {| sh:sourceRule rule:accompanying-material |} ;
+  a <http://id.loc.gov/vocabulary/mnotetype/accmat>
+    {| sh:sourceRule rule:accompanying-material |} ;
+  rdfs:label "1 poster"
+    {| sh:sourceRule rule:accompanying-material |} .
+
 <work/MADEUP04/extent/2>
   a bf:Extent
     {| sh:sourceRule rule:extent |} ;
@@ -416,9 +424,28 @@
   bf:illustrativeContent "ill."
     {| prov:wasDerivedFrom <marc/book/MADEUP04/1> |}
     {| sh:sourceRule rule:illustrative-content |} ;
+  bf:note <work/MADEUP04/accompanying-material>
+    {| prov:wasDerivedFrom <marc/book/MADEUP04/1> |}
+    {| sh:sourceRule rule:accompanying-material |} ;
   bf:summary <work/MADEUP04/summary>
     {| prov:wasDerivedFrom <marc/book/MADEUP04/4> |}
     {| sh:sourceRule rule:summary |} .
+
+<work/MADEUP06/accompanying-material/2>
+  a bf:Note
+    {| sh:sourceRule rule:accompanying-material |} ;
+  a <http://id.loc.gov/vocabulary/mnotetype/accmat>
+    {| sh:sourceRule rule:accompanying-material |} ;
+  rdfs:label "1 key ; 42 cm"
+    {| sh:sourceRule rule:accompanying-material |} .
+
+<work/MADEUP06/accompanying-material>
+  a bf:Note
+    {| sh:sourceRule rule:accompanying-material |} ;
+  a <http://id.loc.gov/vocabulary/mnotetype/accmat>
+    {| sh:sourceRule rule:accompanying-material |} ;
+  rdfs:label "1 booklet (8 pages ; 41 cm)"
+    {| sh:sourceRule rule:accompanying-material |} .
 
 <work/MADEUP06/extent/2>
   a bf:Extent
@@ -443,6 +470,32 @@
     {| sh:sourceRule rule:extent |} ;
   bf:extent <work/MADEUP06/extent>
     {| prov:wasDerivedFrom <marc/book/MADEUP06/1> |}
+    {| sh:sourceRule rule:extent |} ;
+  bf:note <work/MADEUP06/accompanying-material/2>
+    {| prov:wasDerivedFrom <marc/book/MADEUP06/2> |}
+    {| sh:sourceRule rule:accompanying-material |} ;
+  bf:note <work/MADEUP06/accompanying-material>
+    {| prov:wasDerivedFrom <marc/book/MADEUP06/1> |}
+    {| sh:sourceRule rule:accompanying-material |} .
+
+<work/MADEUP07/extent>
+  a bf:Extent
+    {| sh:sourceRule rule:extent |} ;
+  rdfs:label "188 S."
+    {| sh:sourceRule rule:extent |} .
+
+<work/MADEUP07>
+  bf:editionStatement "Vydání první = First edition"
+    {| prov:wasDerivedFrom <marc/book/MADEUP07/3> |}
+    {| sh:sourceRule rule:edition |} ;
+  bf:editionStatement "[3d. ed.]"
+    {| prov:wasDerivedFrom <marc/book/MADEUP07/2> |}
+    {| sh:sourceRule rule:edition |} ;
+  bf:editionStatement "[Second] edition"
+    {| prov:wasDerivedFrom <marc/book/MADEUP07/4> |}
+    {| sh:sourceRule rule:edition |} ;
+  bf:extent <work/MADEUP07/extent>
+    {| prov:wasDerivedFrom <marc/book/MADEUP07/1> |}
     {| sh:sourceRule rule:extent |} .
 
 <work/N9DX63MC/extent/2>
@@ -626,6 +679,14 @@
     {| prov:wasDerivedFrom <marc/book/V28C8GLQ/19> |}
     {| sh:sourceRule rule:illustrative-content |} .
 
+<work/WD7GKC3E/accompanying-material>
+  a bf:Note
+    {| sh:sourceRule rule:accompanying-material |} ;
+  a <http://id.loc.gov/vocabulary/mnotetype/accmat>
+    {| sh:sourceRule rule:accompanying-material |} ;
+  rdfs:label "1 booklet (30 unnumbered pages ; 18 cm)"
+    {| sh:sourceRule rule:accompanying-material |} .
+
 <work/WD7GKC3E/extent>
   a bf:Extent
     {| sh:sourceRule rule:extent |} ;
@@ -641,7 +702,10 @@
     {| sh:sourceRule rule:extent |} ;
   bf:illustrativeContent "chiefly color illustrations"
     {| prov:wasDerivedFrom <marc/book/WD7GKC3E/13> |}
-    {| sh:sourceRule rule:illustrative-content |} .
+    {| sh:sourceRule rule:illustrative-content |} ;
+  bf:note <work/WD7GKC3E/accompanying-material>
+    {| prov:wasDerivedFrom <marc/book/WD7GKC3E/13> |}
+    {| sh:sourceRule rule:accompanying-material |} .
 
 <work/Z2EKDXCQ/extent>
   a bf:Extent
