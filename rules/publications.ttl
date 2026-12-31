@@ -417,19 +417,22 @@ rule:distribution-zotero a sh:SPARQLRule ;
 
 rule:publication-place-marc a sh:SPARQLRule ;
   rdfs:label "Place of publication or distribution from a MARC 260 or 264 $a" ;
-  dct:description """Gives a publication or a distribution the places named in its $a, with "; " between them. They are cleaned like a $b, but keep a final period, because most that have one are abbreviations ("Calif."). A place that only says there is none ("[S.l.]"), or begins that way because a whole imprint is in the $a, is not used.""" ;
+  dct:description """Gives a publication or a distribution the places named in its $a, with "; " between them. They are cleaned like a $b, but keep a final period, because most that have one are abbreviations ("Calif."). A place that only says there is none ("[S.l.]"), or begins that way because a whole imprint is in the $a, is not used. A street address or box number after a place ("Paris (53, rue de Seine, 75006)") is left out, and the whole text is then the schema:location too. Only one in parentheses can be told from the place, by a digit or "Box" in it; "Dunsyre (Lanark.)" stays as it is, and so does "Berlin, Grunewaldstr. 76".""" ;
   dct:source marctag:260, marctag:264 ;
-  dct:references issue:21, issue:194, issue:196 ;
+  dct:references issue:21, issue:194, issue:196, issue:275 ;
   sh:layer 7 ;
   sh:runOnce true ;
   sh:prefixes rule:prefixes ;
   sh:construct """
-    CONSTRUCT { ?publication bflc:simplePlace ?places ~ ?note {| prov:wasDerivedFrom ?field |} }
+    CONSTRUCT {
+      ?publication bflc:simplePlace ?places ~ ?note {| prov:wasDerivedFrom ?field |} .
+      ?publication schema:location ?location ~ ?note .
+    }
     WHERE {
       {
         # In the order of the inner query, as in rule:title-marc. A publication's places are
         # all in one field.
-        SELECT ?publication ?field (GROUP_CONCAT(DISTINCT ?place; separator="; ") AS ?places) WHERE {
+        SELECT ?publication ?field (GROUP_CONCAT(DISTINCT ?place; separator="; ") AS ?full) WHERE {
           SELECT ?publication ?field ?place WHERE {
             ?work bf:provisionActivity ?publication .
             ?from rdf:reifies <<( ?work bf:provisionActivity ?publication )>> ; prov:wasDerivedFrom ?subfield .
@@ -442,20 +445,26 @@ rule:publication-place-marc a sh:SPARQLRule ;
           } ORDER BY ?publication ?position
         } GROUP BY ?publication ?field
       }
+      BIND(REPLACE(?full, "([^\\\\s])\\\\s*\\\\([^()]*([0-9]|Box )[^()]*\\\\)", "$1") AS ?places)
+      # Left unbound if nothing was left out, and then there is no schema:location.
+      BIND(IF(?places != ?full, ?full, ?none) AS ?location)
       BIND(IRI(CONCAT(STR(ab:), "annotation/", SHA256(CONCAT("publication-place ", STR(?publication))))) AS ?note)
     }
   """ .
 
 rule:publication-place-zotero a sh:SPARQLRule ;
   rdfs:label "Place of publication from Zotero" ;
-  dct:description """Gives a work's publication the place in its row of artists-books.csv or reference-works.csv, if it has none yet, and is the work's only one. It gets none if the record gives that place to a distributor. The place is cleaned like Zotero's publisher, but nothing is taken for a year.""" ;
+  dct:description """Gives a work's publication the place in its row of artists-books.csv or reference-works.csv, if it has none yet, and is the work's only one. It gets none if the record gives that place to a distributor. The place is cleaned like Zotero's publisher, but nothing is taken for a year. An address in parentheses is left out as in rule:publication-place-marc.""" ;
   dct:source table:artists-books, table:reference-works, graph:works ;
-  dct:references issue:21, issue:194, issue:196 ;
+  dct:references issue:21, issue:194, issue:196, issue:275 ;
   sh:layer 8 ;
   sh:runOnce true ;
   sh:prefixes rule:prefixes ;
   sh:construct """
-    CONSTRUCT { ?publication bflc:simplePlace ?place ~ ?note {| prov:wasDerivedFrom ?row |} }
+    CONSTRUCT {
+      ?publication bflc:simplePlace ?place ~ ?note {| prov:wasDerivedFrom ?row |} .
+      ?publication schema:location ?location ~ ?note .
+    }
     WHERE {
       ?row a ?list ; xyz:canonicalKey ?key ; xyz:place ?value .
       FILTER(?list IN (t:ArtistsBook, t:ReferenceWork))
@@ -469,7 +478,9 @@ rule:publication-place-zotero a sh:SPARQLRule ;
       BIND(REPLACE(?value, "(^|[^\\\\p{L}\\\\p{N}])\\\\[?(u\\\\.\\\\s*a|et al|etc)\\\\.\\\\]?", "$1") AS ?listed)
       BIND(REPLACE(?listed, "((^|[;:])\\\\s*\\\\[?\\\\s*(s\\\\.\\\\s*[ln]\\\\.?|sine (nomine|loco)|place of publication not identified|publisher (name )?not identified|unk?n?own)\\\\s*\\\\]?\\\\s*)+([;:]|$)", "$6", "i") AS ?known)
       BIND(REPLACE(?known, "([^\\\\s\\\\[\\\\];:,]) \\\\[([^\\\\[\\\\]]+)(\\\\]|$)", "$1 ($2)") AS ?qualified)
-      BIND(REPLACE(REPLACE(?qualified, "[\\\\[\\\\]]", ""), "^[\\\\s:;,]+|[\\\\s:;,/]+$", "") AS ?place)
+      BIND(REPLACE(REPLACE(?qualified, "[\\\\[\\\\]]", ""), "^[\\\\s:;,]+|[\\\\s:;,/]+$", "") AS ?full)
+      BIND(REPLACE(?full, "([^\\\\s])\\\\s*\\\\([^()]*([0-9]|Box )[^()]*\\\\)", "$1") AS ?place)
+      BIND(IF(?place != ?full, ?full, ?none) AS ?location)
       FILTER(?place != "")
       FILTER NOT EXISTS {
         ?work bf:provisionActivity ?distribution .
