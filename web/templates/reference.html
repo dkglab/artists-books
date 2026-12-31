@@ -58,6 +58,13 @@
   <dd>{{ . }}</dd>
   {{ end }}
 
+  {{ with .accompanyingMaterial }}
+  <dt>Accompanying material</dt>
+  {{- range (split . "\n") }}
+  <dd>{{ . }}</dd>
+  {{- end }}
+  {{ end }}
+
   {{ with .isbns }}
   <dt>ISBN</dt>
   <dd>{{ . }}</dd>

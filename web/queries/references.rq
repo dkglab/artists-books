@@ -40,6 +40,8 @@ SELECT
   ?imprint
   ?date
   (GROUP_CONCAT(DISTINCT STR(?languageDisplay); separator=", ") AS ?language)
+  # What comes with the work (MARC 300 $e, #297), newline-separated.
+  (SAMPLE(?accompanyingMaterialAgg) AS ?accompanyingMaterial)
   # One OCLC number per reference work (a single 001), so SAMPLE, not concat.
   (SAMPLE(?oclcNumbers) AS ?oclcNumber)
   (SAMPLE(?worldcatLinks) AS ?worldcatLink)
@@ -264,6 +266,24 @@ WHERE {
       COALESCE(?languageLabel, REPLACE(STR(?languageValue), "^.*/", ""))
       AS ?languageDisplay
     )
+  }
+
+  # In the record's order, as in artists-books.rq.
+  OPTIONAL {
+    {
+      SELECT ?reference (GROUP_CONCAT(?materialLabel; separator="\n") AS ?accompanyingMaterialAgg)
+      WHERE {
+        {
+          SELECT ?reference ?materialLabel
+          WHERE {
+            ?reference bf:note ?material .
+            ?material a <http://id.loc.gov/vocabulary/mnotetype/accmat> ; rdfs:label ?materialLabel .
+          }
+          ORDER BY ?reference STR(?material)
+        }
+      }
+      GROUP BY ?reference
+    }
   }
 
   OPTIONAL {

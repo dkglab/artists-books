@@ -33,7 +33,7 @@ the sets of a run share one graph and run in layers, lowest first.
 | `related-works` | the works that a book contains, derives from or belongs to | books | 0–1 |
 | `identifiers` | OCLC number, WorldCat page and ISBN | both | 0–2, 4 |
 | `languages` | a work's languages, and a book's original languages and language notes | both | 0, 4–5 |
-| `descriptions` | extent, illustrations, dimensions, accompanying material, edition, summary, and images on other sites | books | 0–1 |
+| `descriptions` | extent, illustrations, dimensions, accompanying material, edition, summary, and images on other sites | books. Accompanying material: both | 0–1 |
 | `construction` | how a book is made, and what its genre is | books | 0–1 |
 | `subjects` | what a book is about | books | 0 |
 | `images` | the images from JSTOR, and a thumbnail | books | 0–2 |

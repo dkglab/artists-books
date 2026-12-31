@@ -7,8 +7,8 @@
 
 # What a book is like, as its MARC record describes it: its extent, illustrations,
 # dimensions and what comes with it (300), its edition (250), a summary (520), and where else there are images
-# of it (856). Books only. A reference work's record has these fields too, but nothing
-# uses them.
+# of it (856). Books only, except for what comes with the work, which both kinds have. A
+# reference work's record has the other fields too, but nothing uses them.
 #
 # A record has one 300 for each thing that a cataloguer described: the 30 volumes, and
 # the wooden box that they come in. Each gives the book an extent of its own.
@@ -137,7 +137,7 @@ rule:part-dimensions a sh:SPARQLRule ;
 
 rule:accompanying-material a sh:SPARQLRule ;
   rdfs:label "Accompanying material from a MARC 300 $e" ;
-  dct:description """Gives a book a note for each 300 with an $e, which is something that comes with the book, such as "1 audio disc (digital ; 4 3/4 in.)" or "1 booklet." The note has LC's type for accompanying material, which tells it from a note about languages. It is /accompanying-material, or /accompanying-material/2 and so on, with the number of the extent from the same 300. A $c after the $e is the size of the same thing, and is put after it. A "+" at the start is dropped, because it only joins the $e to what is before it. A final period stays, as in rule:illustrative-content.""" ;
+  dct:description """Gives a book or a reference work a note for each 300 with an $e, which is something that comes with it, such as "1 audio disc (digital ; 4 3/4 in.)" or "1 booklet." The note has LC's type for accompanying material, which tells it from a note about languages. It is /accompanying-material, or /accompanying-material/2 and so on, with the number of its 300, as for a book's extents. A $c after the $e is the size of the same thing, and is put after it. A "+" at the start is dropped, because it only joins the $e to what is before it. A final period stays, as in rule:illustrative-content.""" ;
   dct:source marctag:300 ;
   dct:references issue:297 ;
   sh:runOnce true ;
@@ -152,7 +152,7 @@ rule:accompanying-material a sh:SPARQLRule ;
         # Which of the record's 300s this is, as in rule:extent.
         SELECT ?record ?field (COUNT(DISTINCT ?upTo) AS ?number) WHERE {
           ?field m:tag "300" ; m:position ?position .
-          ?record m:field ?field ; m:track "book" ; m:field ?upTo .
+          ?record m:field ?field ; m:field ?upTo .
           ?upTo m:tag "300" ; m:position ?other .
           FILTER(?other <= ?position)
         } GROUP BY ?record ?field

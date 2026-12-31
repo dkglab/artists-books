@@ -431,6 +431,19 @@
     {| prov:wasDerivedFrom <marc/book/MADEUP04/4> |}
     {| sh:sourceRule rule:summary |} .
 
+<work/MADEUP05/accompanying-material>
+  a bf:Note
+    {| sh:sourceRule rule:accompanying-material |} ;
+  a <http://id.loc.gov/vocabulary/mnotetype/accmat>
+    {| sh:sourceRule rule:accompanying-material |} ;
+  rdfs:label "1 videodisc"
+    {| sh:sourceRule rule:accompanying-material |} .
+
+<work/MADEUP05>
+  bf:note <work/MADEUP05/accompanying-material>
+    {| prov:wasDerivedFrom <marc/reference/MADEUP05/1> |}
+    {| sh:sourceRule rule:accompanying-material |} .
+
 <work/MADEUP06/accompanying-material/2>
   a bf:Note
     {| sh:sourceRule rule:accompanying-material |} ;
