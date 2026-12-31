@@ -5,7 +5,7 @@ The page (index.html, published as a claude.ai artifact) keeps one document
 per item in its `decisions` collection:
 
   dedup.<lib1Key>  {decision, notes, ...}       -> artists-books-dedup-decisions.csv
-                                                   (twin set from the current
+                                                   (twin and twinCluster set from the current
                                                    artists-books-dedup-review.csv)
   oclc.<groupId>   {nodes: {key: decision}, notes, ...}
                                                 -> artists-books-oclc-decisions.csv
@@ -74,7 +74,8 @@ def main(folder):
     # there is about that twin: record it, and dedup.py applies the decision only
     # while the matcher still picks the same twin (#262).
     with open(DEDUP_REVIEW, newline="", encoding="utf-8") as f:
-        twins = {r["lib1Key"]: f"{r['twinLib']}:{r['twinKey']}" for r in csv.DictReader(f)}
+        sheet = {r["lib1Key"]: r for r in csv.DictReader(f)}
+    twins = {k: f"{r['twinLib']}:{r['twinKey']}" for k, r in sheet.items()}
     for r in rows:
         d = docs.pop("dedup." + r["lib1Key"], None)
         if d is None:
@@ -88,6 +89,12 @@ def main(folder):
             changes.append(f"dedup {r['lib1Key']}: {r['decision'] or '-'} -> {dec or '-'}"
                            + (" (notes changed)" if r["notes"] != notes else "")
                            + (f" (twin {r['twin'] or '-'} -> {twin})" if r["twin"] != twin else ""))
+            # The records that were one work with the twin, for a 'no' or 'unsure' (#269).
+            # Only a new decision or twin sets it: an old decision pulled again hasn't
+            # been reviewed again, and setting it would hide dedup.py's warning.
+            if (r["decision"], r["twin"]) != (dec, twin):
+                r["twinCluster"] = (sheet.get(r["lib1Key"], {}).get("twinCluster", "")
+                                    if dec in ("no", "unsure") else "")
             r["decision"], r["notes"], r["twin"] = dec, notes, twin
     save(DEDUP, cols, rows)
 

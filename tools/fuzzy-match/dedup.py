@@ -44,6 +44,7 @@ Reads `zotero.sqlite` directly, with no intermediate export CSVs.
 """
 import argparse
 import csv
+import os
 import sqlite3
 import sys
 from collections import defaultdict
@@ -125,6 +126,13 @@ class UnionFind:
         self.logged = set()  # identifier refusals already written to the review
         self.same_merged = 0  # identifier unions a hand 'same' made
         self.same_blocked = set()  # cluster pairs whose 'same' a 'no'/'unsure' held apart
+        self.warnings = []  # rows of the warnings sheet (#269)
+
+    def warn(self, kind, nodes, message):
+        """Print a warning, and keep it for the warnings sheet."""
+        print(f"  {message}", file=sys.stderr)
+        self.warnings.append({"kind": kind, "records": "; ".join(map(node_token, nodes)),
+                              "message": message})
 
     def find(self, x):
         if x not in self.parent:
@@ -279,9 +287,10 @@ def load_sameas(conn):
 def load_decisions(path):
     """Load the hand-owned review-decisions overlay, keyed by lib1Key.
 
-    Returns {lib1Key: (decision, twin)} for rows carrying a recorded decision
-    ('same' / 'no' / 'unsure'), where twin is the `twin` column, the record the
-    decision was made against as `twinLib:twinKey`. Blank/unreviewed rows -- and
+    Returns {lib1Key: (decision, twin, twinCluster)} for rows carrying a recorded
+    decision ('same' / 'no' / 'unsure'), where twin is the `twin` column, the record
+    the decision was made against as `twinLib:twinKey`, and twinCluster the records
+    that were one work with it then (twin_cluster). Blank/unreviewed rows -- and
     a missing or unspecified file -- yield no override, so every fuzzy attach
     auto-merges as before. A decision is about one pairing, and the pairing can
     change (a record edited in Zotero, a split decision moving the lib-1 book out
@@ -301,7 +310,8 @@ def load_decisions(path):
         for r in csv.DictReader(fh):
             d = (r.get("decision") or "").strip().lower()
             if d:
-                decisions[r["lib1Key"]] = (d, (r.get("twin") or "").strip())
+                decisions[r["lib1Key"]] = (d, (r.get("twin") or "").strip(),
+                                           (r.get("twinCluster") or "").strip())
     return decisions
 
 
@@ -506,8 +516,9 @@ def _warn_unapplied(uf, m, n, label, ident):
     if pair in uf.same_blocked:  # the same pair again, on another identifier
         return
     uf.same_blocked.add(pair)
-    print(f"  'same' decision not applied ({label} {ident}): {node_token(m)} / "
-          f"{node_token(n)} are held apart by a 'no' or 'unsure' decision", file=sys.stderr)
+    uf.warn("same-not-applied", (m, n),
+            f"'same' decision not applied ({label} {ident}): {node_token(m)} / "
+            f"{node_token(n)} are held apart by a 'no' or 'unsure' decision")
 
 
 def _cluster_titles(uf, records, n):
@@ -570,6 +581,13 @@ SPLIT_BLOCKED = "split"  # fuzzy attach refused by a split-decisions 'no'/'unsur
 STALE = "stale"  # a decision recorded against another twin: held apart until re-reviewed
 
 
+def twin_cluster(uf, twin):
+    """The group-library records that are one work with a twin, as `libN:KEY; ...`.
+    Lib-1 records are left out, since the fuzzy pass itself adds those."""
+    return "; ".join(node_token(n) for n in sorted(uf.component(twin), key=precedence)
+                     if n[0] != 1)
+
+
 def fuzzy_residual(uf, records, review, decisions):
     """Attach lib-1 nodes still in a lib-1-only cluster to a group twin by fuzzy
     title (author+year re-ranked). The exact signals (sameAs/ISBN/OCLC/title+
@@ -582,7 +600,13 @@ def fuzzy_residual(uf, records, review, decisions):
     default that a wrong merge is harder to undo than a missed one. 'same' and
     unreviewed keys attach as before. A decision whose recorded twin is not the
     candidate the matcher picks now is stale: it is not applied, and the book is
-    held apart (as 'unsure' would) until a person reviews the new pairing."""
+    held apart (as 'unsure' would) until a person reviews the new pairing.
+
+    A split or merge can also change which work the same twin belongs to (#269). A
+    'no' made while the twin was wrongly merged into another work may be wrong once
+    it is split off. So a 'no' or 'unsure' whose twin's cluster has changed is
+    reported. It still holds the book apart. A 'same' isn't checked, since the book
+    is still the twin's, whatever else the twin is merged with."""
     group_nodes = [n for n in records if n[0] in (2, 3)]
     group_recs = [records[n] for n in group_nodes]
     title_choices = [rec["ntitle"] for rec in group_recs]  # index-aligned
@@ -595,16 +619,23 @@ def fuzzy_residual(uf, records, review, decisions):
         cand, conf = _fuzzy(abc, group_nodes, group_recs, title_choices)
         if cand is None:
             continue
-        decision, twin = decisions.get(n[1], ("", ""))
+        decision, twin, recorded = decisions.get(n[1], ("", "", ""))
+        cluster = twin_cluster(uf, cand)
         if decision and twin != node_token(cand):
-            print(f"  decision {decision!r} for lib-1 {n[1]} was made against twin "
-                  f"{twin or '(none recorded)'}, but the matcher now picks "
-                  f"{node_token(cand)}; held apart until re-reviewed", file=sys.stderr)
+            uf.warn("twin-changed", (n, cand),
+                    f"decision {decision!r} for lib-1 {n[1]} was made against twin "
+                    f"{twin or '(none recorded)'}, but the matcher now picks "
+                    f"{node_token(cand)}; held apart until re-reviewed")
             decision = STALE
+        elif decision in BLOCK_DECISIONS and recorded != cluster:
+            uf.warn("twin-cluster-changed", (n, cand),
+                    f"decision {decision!r} for lib-1 {n[1]} was made when its twin's work was "
+                    f"{recorded or '(none recorded)'}, but it is now {cluster}; still held "
+                    f"apart: review it again, and set its twinCluster to the new value")
         if decision not in BLOCK_DECISIONS | {STALE} and not uf.union(n, cand):
             decision = SPLIT_BLOCKED  # a hand split decision keeps the two apart
         review.append({
-            "lib1Key": n[1], "twinKey": cand[1], "twinLib": cand[0],
+            "lib1Key": n[1], "twinKey": cand[1], "twinLib": cand[0], "twinCluster": cluster,
             "method": "fuzzy", "confidence": f"{conf:.3f}",
             "review": "yes" if conf < REVIEW_BELOW else "",
             "lib1Title": abc.get("title") or "", "twinTitle": records[cand].get("title") or "",
@@ -666,11 +697,12 @@ def build_clusters(uf, records, provenance):
             ruled_out |= {uf.find(x) for x, y in uf.cannot if y == nb and x in records}
             roots -= ruled_out
         if len(roots) != 1:
-            print(f"  sameAs neighbour {node_token(nb)} links records in {linked} "
-                  f"clusters and is left out of all of them: add a 'no' split decision "
-                  f"pairing it with "
-                  f"{', '.join(node_token(n) for n in sorted(claims[nb], key=precedence))} "
-                  f"for each work it is not", file=sys.stderr)
+            linking = sorted(claims[nb], key=precedence)
+            uf.warn("sameas-neighbour-left-out", (nb, *linking),
+                    f"sameAs neighbour {node_token(nb)} links records in {linked} "
+                    f"clusters and is left out of all of them: add a 'no' split decision "
+                    f"pairing it with {', '.join(map(node_token, linking))} "
+                    f"for each work it is not")
             continue
         clusters[roots.pop()]["allnodes"].add(nb)
     return clusters
@@ -711,8 +743,9 @@ def dedup(conn, scope_collections, exclude, do_fuzzy, extra_include=None, decisi
         provenance[a].add(b)
         provenance[b].add(a)
         if a in records and b in records and not uf.union(a, b):  # in-scope <-> in-scope
-            print(f"  sameAs {node_token(a)} = {node_token(b)} not followed: a 'no' or "
-                  f"'unsure' split decision keeps their clusters apart", file=sys.stderr)
+            uf.warn("sameas-refused", (a, b),
+                    f"sameAs {node_token(a)} = {node_token(b)} not followed: a 'no' or "
+                    f"'unsure' split decision keeps their clusters apart")
     # 2-4. high-precision bibliographic dedup across all libraries (catches the
     # duplicates sameAs misses, e.g. two lib-2 records of one work).
     skipped = union_by_identifier(uf, records, lambda r: r["isbns"], "ISBN",
@@ -735,7 +768,8 @@ def dedup(conn, scope_collections, exclude, do_fuzzy, extra_include=None, decisi
     rows = [canonical_row(c["members"], c["allnodes"], records)
             for c in clusters.values() if c["members"]]
     rows.sort(key=lambda r: (r["title"] or "").casefold())
-    stats = {"merged": uf.same_merged, "blocked": len(uf.same_blocked)}
+    stats = {"merged": uf.same_merged, "blocked": len(uf.same_blocked),
+             "warnings": uf.warnings}
     return rows, review, split_review, stats
 
 
@@ -897,6 +931,33 @@ def merge_tracks(books, refs, decisions):
     return [b for b in books if b["canonicalKey"] not in dropped]
 
 
+def report_moved(path, rows, marc_dir):
+    """Name each MARC record whose work lost source records to another work (#269).
+
+    A split leaves the record with the key it had, though it may be the other half's.
+    check_works.py finds a record whose key has left the list, and check_held.py
+    Sloane's, but nothing finds a harvested one whose key is still there. It takes the
+    list from before this run to see it, so it is reported only by the run that makes
+    the split. `path` is that list: call this before it is overwritten."""
+    if not marc_dir or not os.path.exists(path):
+        return
+    now = {r["canonicalKey"]: set(r["sourceKeys"].split("; ")) for r in rows}
+    work_of = {token: key for key, tokens in now.items() for token in tokens}
+    with open(path, newline="", encoding="utf-8-sig") as fh:
+        before = list(csv.DictReader(fh))
+    for r in before:
+        key = r["canonicalKey"]
+        record = os.path.join(marc_dir, f"{key}.xml")
+        if key not in now or not os.path.exists(record):
+            continue
+        lost = [t for t in r["sourceKeys"].split("; ") if work_of.get(t, key) != key]
+        if lost:
+            print(f"  check {record}: its work no longer includes "
+                  + ", ".join(f"{t} (now in {work_of[t]})" for t in lost)
+                  + ". If the record is that work's, move it: see \"A split doesn't move "
+                  "the MARC\" in sources/README.md", file=sys.stderr)
+
+
 def write_csv(path, cols, rows):
     with open(path, "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=cols, extrasaction="ignore")
@@ -938,6 +999,11 @@ def main():
                     "(artists-books-dedup-decisions.csv); optional")
     ap.add_argument("--split-review", required=True,
                     help="identifier unions refused on their titles (generated)")
+    ap.add_argument("--warnings", required=True,
+                    help="decisions and sameAs links not applied as they stand (generated)")
+    ap.add_argument("--books-marc", help="the books' MARC record directory, to report the "
+                    "records that a split may have left with the wrong work; optional")
+    ap.add_argument("--refs-marc", help="the same for the reference works; optional")
     ap.add_argument("--split-decisions", help="hand-owned shared-identifier overlay "
                     "(artists-books-split-decisions.csv); optional")
     ap.add_argument("--same-decisions", help="hand-owned shared-OCLC overlay "
@@ -964,11 +1030,13 @@ def main():
     books = merge_same(books, load_same_groups(args.same_decisions), splits)
     books = merge_tracks(books, refs, load_cross_decisions(args.cross_decisions))
 
+    report_moved(args.out_books, books, args.books_marc)
+    report_moved(args.out_refs, refs, args.refs_marc)
     write_csv(args.out_books, OUT_COLS, books)
     write_csv(args.out_refs, OUT_COLS, refs)
     write_csv(args.review,
               ["lib1Key", "twinKey", "twinLib", "method", "confidence", "review",
-               "lib1Title", "twinTitle"], review)
+               "lib1Title", "twinTitle", "twinCluster"], review)
     # One review for both tracks: the decisions overlay is keyed by source keys,
     # so a row decided here applies to whichever track the pair is in.
     for r in split_review:
@@ -978,6 +1046,11 @@ def main():
     write_csv(args.split_review,
               ["keyA", "titleA", "keyB", "titleB", "identifier", "similarity", "decision",
                "track"], split_review + ref_split_review)
+    warnings = [w | {"track": track}
+                for track, s in (("artists-books", stats), ("reference-works", ref_stats))
+                for w in s["warnings"]]
+    write_csv(args.warnings, ["kind", "records", "message", "track"],
+              sorted(warnings, key=lambda w: (w["track"], w["kind"], w["records"])))
 
     summarize("artists-books", books, review)
     summarize_splits(split_review, stats)

@@ -78,7 +78,7 @@ flowchart TD
     zotero --> dedup{{"dedup.py<br/>(lib 1 ∪ 2 ∪ 3)"}}
     abddec["artists-books-dedup-decisions.csv<br/>artists-books-split-decisions.csv"] --> dedup
     dedup --> lists["artists-books.csv<br/>reference-works.csv<br/>(canonical lists)"]
-    dedup -.-> abdrev["artists-books-dedup-review.csv<br/>artists-books-split-review.csv"]
+    dedup -.-> abdrev["artists-books-dedup-review.csv<br/>artists-books-split-review.csv<br/>artists-books-dedup-warnings.csv"]
     abdrev -.-> abddec
 
     lists --> harvest{{"marc_harvest.py"}}
