@@ -357,3 +357,38 @@
 <marc/book/MADEUP41/1/1> m:code "a" ; m:position 1 ; m:value "London :" .
 <marc/book/MADEUP41/1/2> m:code "b" ; m:position 2 ; m:value "Distributed by One :" .
 <marc/book/MADEUP41/1/3> m:code "b" ; m:position 3 ; m:value "Two" .
+
+# A place with an address (#275). It is left out only if it is in parentheses and has a digit
+# or "Box " in it, and follows a place.
+<work/MADEUP42> ab:itemKey "MADEUP42" .
+<marc/book/MADEUP42> m:track "book" ; m:key "MADEUP42" ; m:field <marc/book/MADEUP42/1> .
+<marc/book/MADEUP42/1> m:tag "264" ; m:ind1 " " ; m:ind2 "1" ; m:position 1 ; m:subfield <marc/book/MADEUP42/1/1>, <marc/book/MADEUP42/1/2>, <marc/book/MADEUP42/1/3> .
+<marc/book/MADEUP42/1/1> m:code "a" ; m:position 1 ; m:value "Paris (53, rue de Seine, 75006) ;" .
+<marc/book/MADEUP42/1/2> m:code "a" ; m:position 2 ; m:value "Berkeley, Calif. (P.O. Box V, Berkeley) :" .
+<marc/book/MADEUP42/1/3> m:code "b" ; m:position 3 ; m:value "One" .
+<work/MADEUP43> ab:itemKey "MADEUP43" .
+<marc/book/MADEUP43> m:track "book" ; m:key "MADEUP43" ; m:field <marc/book/MADEUP43/1> .
+<marc/book/MADEUP43/1> m:tag "264" ; m:ind1 " " ; m:ind2 "1" ; m:position 1 ; m:subfield <marc/book/MADEUP43/1/1>, <marc/book/MADEUP43/1/2> .
+<marc/book/MADEUP43/1/1> m:code "a" ; m:position 1 ; m:value "Dunsyre (Lanark.) :" .
+<marc/book/MADEUP43/1/2> m:code "b" ; m:position 2 ; m:value "One" .
+<work/MADEUP44> ab:itemKey "MADEUP44" .
+<marc/book/MADEUP44> m:track "book" ; m:key "MADEUP44" ; m:field <marc/book/MADEUP44/1> .
+<marc/book/MADEUP44/1> m:tag "264" ; m:ind1 " " ; m:ind2 "1" ; m:position 1 ; m:subfield <marc/book/MADEUP44/1/1>, <marc/book/MADEUP44/1/2> .
+<marc/book/MADEUP44/1/1> m:code "a" ; m:position 1 ; m:value "(53, rue de Seine) :" .
+<marc/book/MADEUP44/1/2> m:code "b" ; m:position 2 ; m:value "One" .
+<work/MADEUP45> ab:itemKey "MADEUP45" .
+<marc/book/MADEUP45> m:track "book" ; m:key "MADEUP45" ; m:field <marc/book/MADEUP45/1> .
+<marc/book/MADEUP45/1> m:tag "264" ; m:ind1 " " ; m:ind2 "1" ; m:position 1 ; m:subfield <marc/book/MADEUP45/1/1>, <marc/book/MADEUP45/1/2> .
+<marc/book/MADEUP45/1/1> m:code "a" ; m:position 1 ; m:value "Berlin, Grunewaldstr. 76 :" .
+<marc/book/MADEUP45/1/2> m:code "b" ; m:position 2 ; m:value "One" .
+<work/MADEUP46> ab:itemKey "MADEUP46" .
+<marc/book/MADEUP46> m:track "book" ; m:key "MADEUP46" ; m:field <marc/book/MADEUP46/1> .
+<marc/book/MADEUP46/1> m:tag "264" ; m:ind1 " " ; m:ind2 "2" ; m:position 1 ; m:subfield <marc/book/MADEUP46/1/1>, <marc/book/MADEUP46/1/2> .
+<marc/book/MADEUP46/1/1> m:code "a" ; m:position 1 ; m:value "Santa Monica, Calif. (Box V) :" .
+<marc/book/MADEUP46/1/2> m:code "b" ; m:position 2 ; m:value "One" .
+<work/MADEUP47> ab:itemKey "MADEUP47" ; a ab:ArtistsBook .
+<table/artists-books/900047> a t:ArtistsBook ; xyz:canonicalKey "MADEUP47" ; xyz:place "Tucson, AZ (502 Deone Circle, Tucson, AZ 85704-6922)" .
+<work/MADEUP48> ab:itemKey "MADEUP48" ; a ab:ArtistsBook .
+<table/artists-books/900048> a t:ArtistsBook ; xyz:canonicalKey "MADEUP48" ; xyz:place "Newport (R.I.)" .
+<work/MADEUP49> ab:itemKey "MADEUP49" ; a ab:ArtistsBook .
+<table/artists-books/900049> a t:ArtistsBook ; xyz:canonicalKey "MADEUP49" ; xyz:place "Berkeley (Box V)" .
