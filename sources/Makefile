@@ -42,7 +42,7 @@ FUZZY := ../tools/fuzzy-match
 # emits the authoritative artists'-book and reference-work lists plus two review
 # CSVs, of the lib-1 fuzzy attaches and of the identifier check. Reads zotero/zotero.sqlite directly
 # (no intermediate export CSVs) and runs in the shared fuzzy-match venv. Grouped
-# target (&:) -- one recipe run produces all four files.
+# target (&:) -- one recipe run produces all five files.
 #
 # artists-books-dedup-review.csv is GENERATED (overwritten on every run). The
 # human review of those fuzzy attaches lives in a separate hand-owned overlay,
@@ -61,6 +61,8 @@ FUZZY := ../tools/fuzzy-match
 # (keyA, keyB) source keys, says 'same' (merge after all) or 'no'/'unsure'
 # (distinct). A 'no' also holds against sameAs and every other signal, so it is
 # how to split any wrong merge, not only an identifier one.
+# artists-books-dedup-warnings.csv is GENERATED too (#269): the decisions and sameAs
+# links that the run didn't apply as they stand. It has only a header if there are none.
 # artists-books-oclc-decisions.csv (hand-owned, #214) merges the books of a group
 # marked 'same' into the one marked 'yes' in `keep`.
 # cross-track-decisions.csv (hand-owned, #113) joins the two lists: a work that is
@@ -70,7 +72,7 @@ FUZZY := ../tools/fuzzy-match
 # ISBN that is another book's) as each record is read, since zotero.sqlite stays
 # frozen as the historical record: sourceKey,field,was,value,note.
 artists-books.csv reference-works.csv artists-books-dedup-review.csv \
-		artists-books-split-review.csv &: \
+		artists-books-split-review.csv artists-books-dedup-warnings.csv &: \
 		$(FUZZY)/dedup.py $(FUZZY)/match.py artists-books-dedup-decisions.csv \
 		artists-books-split-decisions.csv artists-books-oclc-decisions.csv \
 		cross-track-decisions.csv \
@@ -82,6 +84,9 @@ artists-books.csv reference-works.csv artists-books-dedup-review.csv \
 		--review artists-books-dedup-review.csv \
 		--decisions artists-books-dedup-decisions.csv \
 		--split-review artists-books-split-review.csv \
+		--warnings artists-books-dedup-warnings.csv \
+		--books-marc marc/artists-books-marc \
+		--refs-marc marc/reference-works-marc \
 		--split-decisions artists-books-split-decisions.csv \
 		--same-decisions artists-books-oclc-decisions.csv \
 		--cross-decisions cross-track-decisions.csv \
