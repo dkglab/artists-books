@@ -521,6 +521,18 @@ a book it can be the other one. Harvest it from a CSV with the ISBN blanked, so 
 only its title and creator are searched. *Détour de chant* (`U3F38GW8`) has no record
 yet, and a residual run that searches its ISBN will find another catalogue.
 
+### Subfields flattened into one (#276)
+
+A few records, mostly SCAD's, come with a field's subfields flattened into the
+text of one, as a catalogue displays them: 260 `$a`
+`[Berkeley, Calif.] : ǂb Tiny Splendor, ǂc [2014?]`. `split_literal_delimiters()`
+splits such a subfield at each `ǂ` and its code. It runs whenever a record file is
+written, so a re-harvest or `--combine` can't bring one back, and `marc-prune` runs
+it on the committed records. The build fails if a `ǂ` is left in any record. It
+leaves `‡` and `$` alone: K10plus's record for `BSL77PGF` has a whole heading in
+`‡`s, which `sources/subjects/decisions.csv` excludes as it is, and a `$` can be
+real text.
+
 ### The match review page (#264)
 
 Records a person has to judge (a possibly wrong match, a title call, a dedup

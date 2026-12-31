@@ -392,3 +392,17 @@
 <table/artists-books/900048> a t:ArtistsBook ; xyz:canonicalKey "MADEUP48" ; xyz:place "Newport (R.I.)" .
 <work/MADEUP49> ab:itemKey "MADEUP49" ; a ab:ArtistsBook .
 <table/artists-books/900049> a t:ArtistsBook ; xyz:canonicalKey "MADEUP49" ; xyz:place "Berkeley (Box V)" .
+
+# An imprint in parentheses that runs over from the $c, as in K9WECGPB (#276). Its closing
+# parenthesis goes, but not that of a name with both.
+<work/MADEUP50> ab:itemKey "MADEUP50" .
+<marc/book/MADEUP50> m:track "book" ; m:key "MADEUP50" ; m:field <marc/book/MADEUP50/1> .
+<marc/book/MADEUP50/1> m:tag "260" ; m:ind1 " " ; m:ind2 " " ; m:position 1 ; m:subfield <marc/book/MADEUP50/1/1>, <marc/book/MADEUP50/1/2>, <marc/book/MADEUP50/1/3>, <marc/book/MADEUP50/1/4> .
+<marc/book/MADEUP50/1/1> m:code "a" ; m:position 1 ; m:value "[Place of publication not identified] :" .
+<marc/book/MADEUP50/1/2> m:code "b" ; m:position 2 ; m:value "[publisher not identified]," .
+<marc/book/MADEUP50/1/3> m:code "c" ; m:position 3 ; m:value "2002. (Atlanta, Ga. :" .
+<marc/book/MADEUP50/1/4> m:code "b" ; m:position 4 ; m:value "One Press)" .
+<work/MADEUP51> ab:itemKey "MADEUP51" .
+<marc/book/MADEUP51> m:track "book" ; m:key "MADEUP51" ; m:field <marc/book/MADEUP51/1> .
+<marc/book/MADEUP51/1> m:tag "260" ; m:ind1 " " ; m:ind2 " " ; m:position 1 ; m:subfield <marc/book/MADEUP51/1/1> .
+<marc/book/MADEUP51/1/1> m:code "b" ; m:position 1 ; m:value "One Press (Atlanta)" .

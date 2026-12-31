@@ -1751,6 +1751,35 @@
     {| prov:wasDerivedFrom <table/artists-books/900049> |}
     {| sh:sourceRule rule:publication-zotero |} .
 
+<work/MADEUP50/publication>
+  bflc:simpleAgent "One Press"
+    {| prov:wasDerivedFrom <marc/book/MADEUP50/1> |}
+    {| sh:sourceRule rule:publisher-name-marc |} ;
+  bflc:simpleDate "2002"
+    {| prov:wasDerivedFrom <marc/book/MADEUP50/1> |}
+    {| sh:sourceRule rule:publication-date-imprint |} ;
+  bf:date "2002"^^xsd:gYear
+    {| sh:sourceRule rule:publication-year |} ;
+  a bf:Publication
+    {| sh:sourceRule rule:publication-marc |} .
+
+<work/MADEUP50>
+  bf:provisionActivity <work/MADEUP50/publication>
+    {| prov:wasDerivedFrom <marc/book/MADEUP50/1/1> ; prov:wasDerivedFrom <marc/book/MADEUP50/1/2> ; prov:wasDerivedFrom <marc/book/MADEUP50/1/4> ; prov:wasDerivedFrom <marc/book/MADEUP50> |}
+    {| sh:sourceRule rule:publication-marc |} .
+
+<work/MADEUP51/publication>
+  bflc:simpleAgent "One Press (Atlanta)"
+    {| prov:wasDerivedFrom <marc/book/MADEUP51/1> |}
+    {| sh:sourceRule rule:publisher-name-marc |} ;
+  a bf:Publication
+    {| sh:sourceRule rule:publication-marc |} .
+
+<work/MADEUP51>
+  bf:provisionActivity <work/MADEUP51/publication>
+    {| prov:wasDerivedFrom <marc/book/MADEUP51/1/1> ; prov:wasDerivedFrom <marc/book/MADEUP51> |}
+    {| sh:sourceRule rule:publication-marc |} .
+
 <work/NT97YK5X/distribution>
   bflc:simpleAgent "Wittenborn"
     {| prov:wasDerivedFrom <marc/book/NT97YK5X/10> |}

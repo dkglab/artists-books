@@ -164,6 +164,15 @@ tools/staged-build/check_titles.py tools/staged-build/check_copy.py
 	python3 tools/staged-build/check_titles.py
 	@touch $@
 
+# Some catalogues flatten a field's subfields into the text of one, and the rules would take
+# it all for a place or an extent, with no error (#276). check_delimiters.py (~1 s) fails
+# the build instead.
+graph/.delimiters-checked: $(MARC_DIRS) $(foreach d,$(MARC_DIRS),$(wildcard $(d)/*.xml)) \
+tools/staged-build/check_delimiters.py tools/staged-build/check_copy.py
+	@mkdir -p graph
+	python3 tools/staged-build/check_delimiters.py
+	@touch $@
+
 # A conceptId is typed by hand. From one that can't be in an IRI, the rules would give no
 # book the concept, with no error. Nor would an added term whose cluster has no decision.
 # check_concepts.py fails the build instead.
@@ -228,7 +237,8 @@ tools/staged-build/check_provenance.py tools/staged-build/build_record.py \
 # FORCE, when an output has been deleted since the last run, runs the rules again.
 graph/.rules-run: $(if $(filter-out $(wildcard $(RULE_OUTPUTS)),$(RULE_OUTPUTS)),FORCE) \
 $(SOURCE_GRAPH) graph/.agents-checked $(TRANSFORM:%=rules/%.ttl) $(RUN_TOOLS) \
-graph/.works-checked graph/.titles-checked graph/.concepts-checked graph/.headings-checked
+graph/.works-checked graph/.titles-checked graph/.concepts-checked graph/.headings-checked \
+graph/.delimiters-checked
 	$(call run-rules,$(TRANSFORM),$(SOURCE_GRAPH),$(SOURCE_GRAPH),,$(MARC_DIRS) $(TABLES) \
 	  queries/marc.rq queries/tables.rq queries/tables.csv)
 
