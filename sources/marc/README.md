@@ -202,7 +202,8 @@ It differs from every other server in the chain in three ways worth knowing:
 
 - **Credentials.** eHive's API needs a clientId/clientSecret/trackingId triple
   (Edit My Profile > API Keys in the eHive account), read from
-  `EHIVE_CLIENT_ID`, `EHIVE_CLIENT_SECRET` and `EHIVE_TRACKING_ID`. They are
+  `EHIVE_CLIENT_ID`, `EHIVE_CLIENT_SECRET` and `EHIVE_TRACKING_ID` in the
+  environment, or else from `~/.config/ehive.env` (`NAME=value` lines). They are
   secrets and must stay out of the repo. `ehive_client.py` holds the
   authorization dance — a POST that answers **303 with the access grant in a
   response header** (following the redirect loses it), then a GET to the token

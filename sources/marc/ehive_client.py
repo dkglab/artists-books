@@ -22,10 +22,13 @@ The token expires on a fixed clock, after which eHive answers 401; get_json()
 re-authorizes once and retries, so a long harvest doesn't die at the token's
 lifetime boundary.
 
-Credentials come from the environment, never from the repo -- eHive's own docs
+Credentials come from outside the repo, never from it -- eHive's own docs
 call these secrets, and sources/ is committed:
 
     EHIVE_CLIENT_ID, EHIVE_CLIENT_SECRET, EHIVE_TRACKING_ID
+
+or, for any that isn't set there, from ~/.config/ehive.env, which has a
+NAME=value line for each. Keep that file readable by its owner only (chmod 600).
 
 Generated at Edit My Profile > API Keys in the eHive account. Probe the
 connection (and discover an account's shape) with:
@@ -48,6 +51,8 @@ AUTHORIZE = f"{BASE}/api/oauth2/v2/authorize"
 TOKEN = f"{BASE}/api/oauth2/v2/token"
 
 TIMEOUT = 30
+
+CREDENTIALS_FILE = os.path.expanduser("~/.config/ehive.env")
 
 
 class EHiveError(RuntimeError):
@@ -76,13 +81,21 @@ def _request(url, headers, method="GET", data=None):
 
 
 def credentials():
-    """(clientId, clientSecret, trackingId) from the environment."""
+    """(clientId, clientSecret, trackingId) from the environment, or else from
+    CREDENTIALS_FILE."""
+    saved = {}
+    if os.path.exists(CREDENTIALS_FILE):
+        with open(CREDENTIALS_FILE, encoding="utf-8") as fh:
+            for line in fh:
+                name, eq, value = line.strip().partition("=")
+                if eq and not name.startswith("#"):
+                    saved[name.strip()] = value.strip().strip("'\"")
     keys = ("EHIVE_CLIENT_ID", "EHIVE_CLIENT_SECRET", "EHIVE_TRACKING_ID")
-    vals = [os.environ.get(k, "").strip() for k in keys]
+    vals = [(os.environ.get(k) or saved.get(k, "")).strip() for k in keys]
     missing = [k for k, v in zip(keys, vals) if not v]
     if missing:
         raise EHiveError(
-            "missing eHive credentials in the environment: " + ", ".join(missing)
+            f"missing eHive credentials (environment or {CREDENTIALS_FILE}): " + ", ".join(missing)
             + "\n(generate them at Edit My Profile > API Keys, then export them;"
             " they must not be written into the repo)")
     return tuple(vals)

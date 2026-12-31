@@ -251,7 +251,8 @@ SERVERS = [
     # it. conn is an API path, not a host: the account is the search scope, so
     # this is the one server whose "catalogue" is a single institution's holdings.
     # Needs EHIVE_CLIENT_ID / EHIVE_CLIENT_SECRET / EHIVE_TRACKING_ID in the
-    # environment (see ehive_client.py); with none set the server is skipped.
+    # environment or ~/.config/ehive.env (see ehive_client.py); with none set
+    # the server is skipped.
     # No isbn keytype: eHive's isbn_issn is on ~12% of records and its search is
     # relevance-ranked full text, so an ISBN probe is not the exact-identifier
     # lookup the trusted IDENTIFIER_KEYS path assumes.
