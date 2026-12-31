@@ -53,9 +53,9 @@ rule:title-by-hand a sh:SPARQLRule ;
 
 rule:title-marc a sh:SPARQLRule ;
   rdfs:label "Titles from a MARC 245 or 246" ;
-  dct:description """Gives a book the title in its 245, and a variant title for each 246: what the cover or the spine says, a parallel title, and so on. If the book's title was set by hand, the 245 becomes a variant title, so that the catalogue's title is not lost. A field that says the same as the title set by hand is dropped, and so is a 245 that differs from it only in punctuation or spaces. One rule reads both fields, so that their text is put together in one way. A title is the $a, $b, $n and $p, in the record's order, with new punctuation between them. The $c (who made the book) and $h (its medium) are not part of it, but a square bracket that is closed in the $c is closed in the title.""" ;
+  dct:description """Gives a book the title in its 245, and a variant title for each 246: what the cover or the spine says, a parallel title, and so on. If the book's title was set by hand, the 245 becomes a variant title, so that the catalogue's title is not lost. A field that says the same as the title set by hand is dropped, and so is a 245 that differs from it only in punctuation or spaces. One rule reads both fields, so that their text is put together in one way. A title is the $a, $b, $n and $p, in the record's order, with new punctuation between them. An initialism at the end of a part keeps its period. The $c (who made the book) and $h (its medium) are not part of it, but a square bracket that is closed in the $c is closed in the title.""" ;
   dct:source marctag:245, marctag:246 ;
-  dct:references issue:11, issue:20, issue:217, issue:263 ;
+  dct:references issue:11, issue:20, issue:217, issue:263, issue:289 ;
   sh:layer 1 ;
   sh:runOnce true ;
   sh:prefixes rule:prefixes ;
@@ -70,7 +70,8 @@ rule:title-marc a sh:SPARQLRule ;
       {
         # GROUP_CONCAT takes the parts in the order of the inner query. SPARQL doesn't
         # promise that, so the fixture has titles with three and four parts.
-        SELECT ?field (GROUP_CONCAT(?piece; separator="") AS ?label) WHERE {
+        # After an initialism, the ". " before a part doesn't add a second period.
+        SELECT ?field (REPLACE(GROUP_CONCAT(?piece; separator=""), "(\\\\p{Lu})\\\\.\\\\. ", "$1. ") AS ?label) WHERE {
           SELECT ?field ?piece WHERE {
             VALUES ?tag { "245" "246" }
             VALUES ?code { "a" "b" "n" "p" }
@@ -85,7 +86,10 @@ rule:title-marc a sh:SPARQLRule ;
             # that some German records have around a leading article.
             BIND(REPLACE(?value, "[\\u0098\\u009C]", "") AS ?text)
             BIND(REPLACE(?text, IF(?code = "a", "^\\\\s+|[\\\\s,;:/=]+$", "^[\\\\s,;:/=]+|[\\\\s,;:/=]+$"), "") AS ?trimmed)
-            BIND(REPLACE(?trimmed, "(^|[^.])(\\\\.?)\\\\.$", "$1$2") AS ?whole)
+            # The closing period of an initialism is part of it: "S.M.S.", "Rochester, N. Y."
+            # (#289). One capital is not enough: the period of "Journeys of J." ends the field.
+            BIND(IF(REGEX(?trimmed, "(^|[^\\\\p{L}\\\\p{N}])\\\\p{Lu}\\\\.\\\\s*\\\\p{Lu}\\\\.$"), ?trimmed,
+                    REPLACE(?trimmed, "(^|[^.])(\\\\.?)\\\\.$", "$1$2")) AS ?whole)
             FILTER(?whole != "")
             # A bracket that the cataloguer closed in the $c is closed at the end of the last
             # part before it: "[Contents $c Patrick Anderson]" is "[Contents]".
@@ -152,9 +156,9 @@ rule:title-marc a sh:SPARQLRule ;
 
 rule:title-parts a sh:SPARQLRule ;
   rdfs:label "Parts of a MARC title" ;
-  dct:description """Gives each title from a 245 or 246 its parts: the main title from the $a, the subtitle from the $b, and the number and name of a part from the $n and $p. A part loses the punctuation that ends it, and one closing period, but not "...". All but the $a also lose what is before them, because some records put the "=" of a parallel title there. The last part before the $c gets the closing bracket that was in the $c, if one was. A title from a 245 also gets the number of characters at its start to skip when sorting, such as 4 for "The ", if the field's second indicator gives one. It is as catalogued, and some are wrong. A 246 has no such number, because its second indicator is the kind of variant.""" ;
+  dct:description """Gives each title from a 245 or 246 its parts: the main title from the $a, the subtitle from the $b, and the number and name of a part from the $n and $p. A part loses the punctuation that ends it, and one closing period, but not "..." or the period of an initialism such as "S.M.S.". All but the $a also lose what is before them, because some records put the "=" of a parallel title there. The last part before the $c gets the closing bracket that was in the $c, if one was. A title from a 245 also gets the number of characters at its start to skip when sorting, such as 4 for "The ", if the field's second indicator gives one. It is as catalogued, and some are wrong. A 246 has no such number, because its second indicator is the kind of variant.""" ;
   dct:source marctag:245, marctag:246 ;
-  dct:references issue:11, issue:20, issue:215, issue:217 ;
+  dct:references issue:11, issue:20, issue:215, issue:217, issue:289 ;
   sh:layer 2 ;
   sh:runOnce true ;
   sh:prefixes rule:prefixes ;
@@ -172,7 +176,8 @@ rule:title-parts a sh:SPARQLRule ;
       # Cleaned as in rule:title-marc.
       BIND(REPLACE(?value, "[\\u0098\\u009C]", "") AS ?text)
       BIND(REPLACE(?text, IF(?code = "a", "^\\\\s+|[\\\\s,;:/=]+$", "^[\\\\s,;:/=]+|[\\\\s,;:/=]+$"), "") AS ?trimmed)
-      BIND(REPLACE(?trimmed, "(^|[^.])(\\\\.?)\\\\.$", "$1$2") AS ?whole)
+      BIND(IF(REGEX(?trimmed, "(^|[^\\\\p{L}\\\\p{N}])\\\\p{Lu}\\\\.\\\\s*\\\\p{Lu}\\\\.$"), ?trimmed,
+              REPLACE(?trimmed, "(^|[^.])(\\\\.?)\\\\.$", "$1$2")) AS ?whole)
       FILTER(?whole != "")
       BIND(EXISTS {
         ?field m:subfield ?sc, ?so .

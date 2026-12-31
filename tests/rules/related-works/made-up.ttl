@@ -46,3 +46,51 @@
 <marc/book/MADEUP00/5> m:tag "740" ; m:ind1 "0" ; m:ind2 " " ; m:position 5 ;
   m:subfield <marc/book/MADEUP00/5/1> .
 <marc/book/MADEUP00/5/1> m:code "n" ; m:position 1 ; m:value "No. 5." .
+
+# An initialism that ends a title keeps its period (#289), here in a 730, a $t and a 740,
+# with or without spaces and other punctuation after it.
+<marc/book/MADEUP01> m:track "book" ; m:key "MADEUP01" ;
+  m:field <marc/book/MADEUP01/1>, <marc/book/MADEUP01/2>, <marc/book/MADEUP01/3>, <marc/book/MADEUP01/4>, <marc/book/MADEUP01/5>, <marc/book/MADEUP01/6>, <marc/book/MADEUP01/7>, <marc/book/MADEUP01/8>, <marc/book/MADEUP01/9>, <marc/book/MADEUP01/10>, <marc/book/MADEUP01/11> .
+<marc/book/MADEUP01/1> m:tag "730" ; m:ind1 "0" ; m:ind2 " " ; m:position 1 ;
+  m:subfield <marc/book/MADEUP01/1/1>, <marc/book/MADEUP01/1/2> .
+<marc/book/MADEUP01/1/1> m:code "a" ; m:position 1 ; m:value "Bible." .
+<marc/book/MADEUP01/1/2> m:code "p" ; m:position 2 ; m:value "N.T." .
+# One in the middle has a single period after it: "Bible. O.T. Psalms".
+<marc/book/MADEUP01/2> m:tag "730" ; m:ind1 "0" ; m:ind2 " " ; m:position 2 ;
+  m:subfield <marc/book/MADEUP01/2/1>, <marc/book/MADEUP01/2/2>, <marc/book/MADEUP01/2/3> .
+<marc/book/MADEUP01/2/1> m:code "a" ; m:position 1 ; m:value "Bible." .
+<marc/book/MADEUP01/2/2> m:code "p" ; m:position 2 ; m:value "O.T." .
+<marc/book/MADEUP01/2/3> m:code "p" ; m:position 3 ; m:value "Psalms." .
+<marc/book/MADEUP01/3> m:tag "700" ; m:ind1 "1" ; m:ind2 " " ; m:position 3 ;
+  m:subfield <marc/book/MADEUP01/3/1>, <marc/book/MADEUP01/3/2> .
+<marc/book/MADEUP01/3/1> m:code "a" ; m:position 1 ; m:value "Doe, A." .
+<marc/book/MADEUP01/3/2> m:code "t" ; m:position 2 ; m:value "Letters from the U. S. /" .
+<marc/book/MADEUP01/4> m:tag "740" ; m:ind1 "0" ; m:ind2 " " ; m:position 4 ;
+  m:subfield <marc/book/MADEUP01/4/1> .
+<marc/book/MADEUP01/4/1> m:code "a" ; m:position 1 ; m:value "Two days in L.A. ;" .
+# But a word in capitals and one letter are not an initialism, in any of the three.
+<marc/book/MADEUP01/5> m:tag "740" ; m:ind1 "0" ; m:ind2 " " ; m:position 5 ;
+  m:subfield <marc/book/MADEUP01/5/1> .
+<marc/book/MADEUP01/5/1> m:code "a" ; m:position 1 ; m:value "ALPHABET. A." .
+<marc/book/MADEUP01/6> m:tag "730" ; m:ind1 "0" ; m:ind2 " " ; m:position 6 ;
+  m:subfield <marc/book/MADEUP01/6/1> .
+<marc/book/MADEUP01/6/1> m:code "a" ; m:position 1 ; m:value "ALPHABET. B." .
+<marc/book/MADEUP01/7> m:tag "700" ; m:ind1 "1" ; m:ind2 " " ; m:position 7 ;
+  m:subfield <marc/book/MADEUP01/7/1>, <marc/book/MADEUP01/7/2> .
+<marc/book/MADEUP01/7/1> m:code "a" ; m:position 1 ; m:value "Doe, A." .
+<marc/book/MADEUP01/7/2> m:code "t" ; m:position 2 ; m:value "ALPHABET. C." .
+# A 740 repeats a $t whether or not both have the period.
+<marc/book/MADEUP01/8> m:tag "700" ; m:ind1 "1" ; m:ind2 " " ; m:position 8 ;
+  m:subfield <marc/book/MADEUP01/8/1>, <marc/book/MADEUP01/8/2> .
+<marc/book/MADEUP01/8/1> m:code "a" ; m:position 1 ; m:value "Doe, A." .
+<marc/book/MADEUP01/8/2> m:code "t" ; m:position 2 ; m:value "S.O.S." .
+<marc/book/MADEUP01/9> m:tag "740" ; m:ind1 "0" ; m:ind2 " " ; m:position 9 ;
+  m:subfield <marc/book/MADEUP01/9/1> .
+<marc/book/MADEUP01/9/1> m:code "a" ; m:position 1 ; m:value "S.O.S" .
+<marc/book/MADEUP01/10> m:tag "700" ; m:ind1 "1" ; m:ind2 " " ; m:position 10 ;
+  m:subfield <marc/book/MADEUP01/10/1>, <marc/book/MADEUP01/10/2> .
+<marc/book/MADEUP01/10/1> m:code "a" ; m:position 1 ; m:value "Doe, A." .
+<marc/book/MADEUP01/10/2> m:code "t" ; m:position 2 ; m:value "R.S.V.P" .
+<marc/book/MADEUP01/11> m:tag "740" ; m:ind1 "0" ; m:ind2 " " ; m:position 11 ;
+  m:subfield <marc/book/MADEUP01/11/1> .
+<marc/book/MADEUP01/11/1> m:code "a" ; m:position 1 ; m:value "R.S.V.P." .

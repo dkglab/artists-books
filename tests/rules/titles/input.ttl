@@ -432,6 +432,48 @@
   m:key "FD64WRST" ;
   m:track "book" .
 
+<marc/book/GJWIV73Y/3/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Guide to collision services in Rochester, N. Y." .
+
+<marc/book/GJWIV73Y/3>
+  m:ind1 "1" ;
+  m:ind2 "0" ;
+  m:position 3 ;
+  m:subfield <marc/book/GJWIV73Y/3/1> ;
+  m:tag "245" .
+
+<marc/book/GJWIV73Y>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/GJWIV73Y.xml> ;
+  m:field <marc/book/GJWIV73Y/3> ;
+  m:key "GJWIV73Y" ;
+  m:track "book" .
+
+<marc/book/I2STJT6D/12/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "P. I. I. T. L. /" .
+
+<marc/book/I2STJT6D/12/2>
+  m:code "c" ;
+  m:position 2 ;
+  m:value "James Lee Byars." .
+
+<marc/book/I2STJT6D/12>
+  m:ind1 "1" ;
+  m:ind2 "0" ;
+  m:position 12 ;
+  m:subfield <marc/book/I2STJT6D/12/1> ;
+  m:subfield <marc/book/I2STJT6D/12/2> ;
+  m:tag "245" .
+
+<marc/book/I2STJT6D>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/I2STJT6D.xml> ;
+  m:field <marc/book/I2STJT6D/12> ;
+  m:key "I2STJT6D" ;
+  m:track "book" .
+
 <marc/book/I7UXXXA8/10/1>
   m:code "a" ;
   m:position 1 ;
@@ -480,6 +522,37 @@
   m:field <marc/book/I7UXXXA8/11> ;
   m:field <marc/book/I7UXXXA8/12> ;
   m:key "I7UXXXA8" ;
+  m:track "book" .
+
+<marc/book/JEGSK39S/16/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "L. A. P." .
+
+<marc/book/JEGSK39S/16>
+  m:ind1 "3" ;
+  m:ind2 " " ;
+  m:position 16 ;
+  m:subfield <marc/book/JEGSK39S/16/1> ;
+  m:tag "246" .
+
+<marc/book/JEGSK39S/17/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Loretta's acronym primer" .
+
+<marc/book/JEGSK39S/17>
+  m:ind1 "3" ;
+  m:ind2 "0" ;
+  m:position 17 ;
+  m:subfield <marc/book/JEGSK39S/17/1> ;
+  m:tag "246" .
+
+<marc/book/JEGSK39S>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/JEGSK39S.xml> ;
+  m:field <marc/book/JEGSK39S/16> ;
+  m:field <marc/book/JEGSK39S/17> ;
+  m:key "JEGSK39S" ;
   m:track "book" .
 
 <marc/book/JI4GP99I/12/1>
@@ -949,6 +1022,24 @@
   prov:wasDerivedFrom <file/sources/marc/artists-books-marc/YSB4I3ST.xml> ;
   m:field <marc/book/YSB4I3ST/14> ;
   m:key "YSB4I3ST" ;
+  m:track "book" .
+
+<marc/book/Z78UMVQG/22/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "S.M.S." .
+
+<marc/book/Z78UMVQG/22>
+  m:ind1 "0" ;
+  m:ind2 "0" ;
+  m:position 22 ;
+  m:subfield <marc/book/Z78UMVQG/22/1> ;
+  m:tag "245" .
+
+<marc/book/Z78UMVQG>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/Z78UMVQG.xml> ;
+  m:field <marc/book/Z78UMVQG/22> ;
+  m:key "Z78UMVQG" ;
   m:track "book" .
 
 <marc/book/ZHUPSJFV/17/1>

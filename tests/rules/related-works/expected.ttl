@@ -262,6 +262,26 @@
     {| prov:wasDerivedFrom <marc/book/G9QRMM3T/55> |}
     {| sh:sourceRule rule:relation-stated |} .
 
+<work/I2STJT6D/related-work/7148b62928c116c4408c5654441d6d8aa89c883b3ad090b04530dc5998c9651f>
+  a bf:Work
+    {| sh:sourceRule rule:related-title-740 |} ;
+  rdfs:label "P.I.I.T.L."
+    {| sh:sourceRule rule:related-title-740 |} .
+
+<work/I2STJT6D/related-work/bb32fd4582e8168fa7751b5a5cbdbdf969c3378b779c6d3e260e78fb7917e88d>
+  a bf:Work
+    {| sh:sourceRule rule:related-title-740 |} ;
+  rdfs:label "Perfect is in the Louvre"
+    {| sh:sourceRule rule:related-title-740 |} .
+
+<work/I2STJT6D>
+  bf:relatedTo <work/I2STJT6D/related-work/7148b62928c116c4408c5654441d6d8aa89c883b3ad090b04530dc5998c9651f>
+    {| prov:wasDerivedFrom <marc/book/I2STJT6D/16> |}
+    {| sh:sourceRule rule:related-title-740 |} ;
+  bf:relatedTo <work/I2STJT6D/related-work/bb32fd4582e8168fa7751b5a5cbdbdf969c3378b779c6d3e260e78fb7917e88d>
+    {| prov:wasDerivedFrom <marc/book/I2STJT6D/17> |}
+    {| sh:sourceRule rule:related-title-740 |} .
+
 <work/IZE38BDN/related-work/b14203d3d409bcad1358552cce16a921c65ad9871682a40429bc6b33f5e6a068/relation/container-of-work>
   bf:associatedResource <work/IZE38BDN/related-work/b14203d3d409bcad1358552cce16a921c65ad9871682a40429bc6b33f5e6a068>
     {| sh:sourceRule rule:relation-contained |} ;
@@ -389,6 +409,120 @@
     {| sh:sourceRule rule:relation-contained |} ;
   bf:relation <work/MADEUP00/related-work/e9a57c7e1ce04b28403b038f8752310e2f59222538edb25ffada139aad061a46/relation/container-of-work>
     {| prov:wasDerivedFrom <marc/book/MADEUP00/2> |}
+    {| sh:sourceRule rule:relation-contained |} .
+
+<work/MADEUP01/related-work/5bf6064ddca07db686d0ad759c210d421c5ac9bdf7a5243266827a8e4816f373>
+  a bf:Work
+    {| sh:sourceRule rule:related-work-730 |} ;
+  rdfs:label "Bible. O.T. Psalms"
+    {| sh:sourceRule rule:related-work-730 |} .
+
+<work/MADEUP01/related-work/74f32817fac60f6b202481a3b5e1e4a0611f771287d62f79f675958eda69453e>
+  a bf:Work
+    {| sh:sourceRule rule:related-work-730 |} ;
+  rdfs:label "ALPHABET. B"
+    {| sh:sourceRule rule:related-work-730 |} .
+
+<work/MADEUP01/related-work/321edd12c80e07cedcd04b5d5b9c0f5b0935d945c38a0dc08448bbc1d5cd8419>
+  a bf:Work
+    {| sh:sourceRule rule:related-work-name-title |} ;
+  rdfs:label "Letters from the U. S."
+    {| sh:sourceRule rule:related-work-name-title |} .
+
+<work/MADEUP01/related-work/410c14d5ef82627480189e7ec92776926162e19de7f012e09da624d37e3a75c7>
+  a bf:Work
+    {| sh:sourceRule rule:related-work-name-title |} ;
+  rdfs:label "S.O.S."
+    {| sh:sourceRule rule:related-work-name-title |} .
+
+<work/MADEUP01/related-work/47070235c0a204451aee172f24b32c87b55ddc7f7e247b6dbe209837913aeb43>
+  a bf:Work
+    {| sh:sourceRule rule:related-title-740 |} ;
+  rdfs:label "Two days in L.A."
+    {| sh:sourceRule rule:related-title-740 |} .
+
+<work/MADEUP01/related-work/ab1d9345ea9669def8cb1db9da884db4d296e2409dd868a8a037cf5f7bf47eb0>
+  a bf:Work
+    {| sh:sourceRule rule:related-work-name-title |} ;
+  rdfs:label "ALPHABET. C"
+    {| sh:sourceRule rule:related-work-name-title |} .
+
+<work/MADEUP01/related-work/b3ebeb9962c8c77fd336a539d70440ad28e175ad3482d23fbede319908bf0353>
+  a bf:Work
+    {| sh:sourceRule rule:related-work-name-title |} ;
+  rdfs:label "R.S.V.P"
+    {| sh:sourceRule rule:related-work-name-title |} .
+
+<work/MADEUP01/related-work/c254a4852057e3db080d780d7445855ced1eddeb8e232ec420e22cab21d09775>
+  a bf:Work
+    {| sh:sourceRule rule:related-work-730 |} ;
+  rdfs:label "Bible. N.T."
+    {| sh:sourceRule rule:related-work-730 |} .
+
+<work/MADEUP01/related-work/d1e6db33763352f5caf96e00958e54874446756013fffae5753af9a961dd88ba>
+  a bf:Work
+    {| sh:sourceRule rule:related-title-740 |} ;
+  rdfs:label "ALPHABET. A"
+    {| sh:sourceRule rule:related-title-740 |} .
+
+<work/MADEUP01>
+  bf:relatedTo <work/MADEUP01/related-work/5bf6064ddca07db686d0ad759c210d421c5ac9bdf7a5243266827a8e4816f373>
+    {| prov:wasDerivedFrom <marc/book/MADEUP01/2> |}
+    {| sh:sourceRule rule:related-work-730 |} ;
+  bf:relatedTo <work/MADEUP01/related-work/74f32817fac60f6b202481a3b5e1e4a0611f771287d62f79f675958eda69453e>
+    {| prov:wasDerivedFrom <marc/book/MADEUP01/6> |}
+    {| sh:sourceRule rule:related-work-730 |} ;
+  bf:relatedTo <work/MADEUP01/related-work/321edd12c80e07cedcd04b5d5b9c0f5b0935d945c38a0dc08448bbc1d5cd8419>
+    {| prov:wasDerivedFrom <marc/book/MADEUP01/3> |}
+    {| sh:sourceRule rule:related-work-name-title |} ;
+  bf:relatedTo <work/MADEUP01/related-work/410c14d5ef82627480189e7ec92776926162e19de7f012e09da624d37e3a75c7>
+    {| prov:wasDerivedFrom <marc/book/MADEUP01/8> |}
+    {| sh:sourceRule rule:related-work-name-title |} ;
+  bf:relatedTo <work/MADEUP01/related-work/47070235c0a204451aee172f24b32c87b55ddc7f7e247b6dbe209837913aeb43>
+    {| prov:wasDerivedFrom <marc/book/MADEUP01/4> |}
+    {| sh:sourceRule rule:related-title-740 |} ;
+  bf:relatedTo <work/MADEUP01/related-work/ab1d9345ea9669def8cb1db9da884db4d296e2409dd868a8a037cf5f7bf47eb0>
+    {| prov:wasDerivedFrom <marc/book/MADEUP01/7> |}
+    {| sh:sourceRule rule:related-work-name-title |} ;
+  bf:relatedTo <work/MADEUP01/related-work/b3ebeb9962c8c77fd336a539d70440ad28e175ad3482d23fbede319908bf0353>
+    {| prov:wasDerivedFrom <marc/book/MADEUP01/10> |}
+    {| sh:sourceRule rule:related-work-name-title |} ;
+  bf:relatedTo <work/MADEUP01/related-work/c254a4852057e3db080d780d7445855ced1eddeb8e232ec420e22cab21d09775>
+    {| prov:wasDerivedFrom <marc/book/MADEUP01/1> |}
+    {| sh:sourceRule rule:related-work-730 |} ;
+  bf:relatedTo <work/MADEUP01/related-work/d1e6db33763352f5caf96e00958e54874446756013fffae5753af9a961dd88ba>
+    {| prov:wasDerivedFrom <marc/book/MADEUP01/5> |}
+    {| sh:sourceRule rule:related-title-740 |} .
+
+<work/SAW274AQ/related-work/43ab1aab5d3d10c6b846ff7c842d193eebfcd2f5f9ad849b3030ee38bea6b59b/contribution/percival-jo>
+  bf:agent <creator/percival-jo>
+    {| sh:sourceRule rule:related-work-creator |} ;
+  a bflc:PrimaryContribution
+    {| sh:sourceRule rule:related-work-creator |} .
+
+<work/SAW274AQ/related-work/43ab1aab5d3d10c6b846ff7c842d193eebfcd2f5f9ad849b3030ee38bea6b59b/relation/container-of-work>
+  bf:associatedResource <work/SAW274AQ/related-work/43ab1aab5d3d10c6b846ff7c842d193eebfcd2f5f9ad849b3030ee38bea6b59b>
+    {| sh:sourceRule rule:relation-contained |} ;
+  bf:relationship <relationship/container-of-work>
+    {| sh:sourceRule rule:relation-contained |} ;
+  a bf:Relation
+    {| sh:sourceRule rule:relation-contained |} .
+
+<work/SAW274AQ/related-work/43ab1aab5d3d10c6b846ff7c842d193eebfcd2f5f9ad849b3030ee38bea6b59b>
+  bf:contribution <work/SAW274AQ/related-work/43ab1aab5d3d10c6b846ff7c842d193eebfcd2f5f9ad849b3030ee38bea6b59b/contribution/percival-jo>
+    {| prov:wasDerivedFrom <marc/book/SAW274AQ/21> ; prov:wasDerivedFrom <table/agents/8720> |}
+    {| sh:sourceRule rule:related-work-creator |} ;
+  a bf:Work
+    {| sh:sourceRule rule:related-work-name-title |} ;
+  rdfs:label "Journeys of J"
+    {| sh:sourceRule rule:related-work-name-title |} .
+
+<work/SAW274AQ>
+  bf:relatedTo <work/SAW274AQ/related-work/43ab1aab5d3d10c6b846ff7c842d193eebfcd2f5f9ad849b3030ee38bea6b59b>
+    {| prov:wasDerivedFrom <marc/book/SAW274AQ/21> |}
+    {| sh:sourceRule rule:related-work-name-title |} ;
+  bf:relation <work/SAW274AQ/related-work/43ab1aab5d3d10c6b846ff7c842d193eebfcd2f5f9ad849b3030ee38bea6b59b/relation/container-of-work>
+    {| prov:wasDerivedFrom <marc/book/SAW274AQ/21> |}
     {| sh:sourceRule rule:relation-contained |} .
 
 <work/SBHTIS7I/related-work/c671a487112b46b8f1de671e63e68de706d778fdcbda690c1fd7425fe6e5a2f9/contribution/n50015746>

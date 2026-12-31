@@ -2,6 +2,7 @@
 @prefix ab: <https://dkglab.github.io/ns/artists-books/> .
 @prefix bf: <http://id.loc.gov/ontologies/bibframe/> .
 @prefix bflc: <http://id.loc.gov/ontologies/bflc/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
 @prefix m: <https://dkglab.github.io/ns/artists-books/marc#> .
 @prefix madsrdf: <http://www.loc.gov/mads/rdf/v1#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
@@ -728,6 +729,37 @@
   m:key "G9QRMM3T" ;
   m:track "book" .
 
+<marc/book/I2STJT6D/16/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "P.I.I.T.L." .
+
+<marc/book/I2STJT6D/16>
+  m:ind1 "0" ;
+  m:ind2 "1" ;
+  m:position 16 ;
+  m:subfield <marc/book/I2STJT6D/16/1> ;
+  m:tag "740" .
+
+<marc/book/I2STJT6D/17/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Perfect is in the Louvre." .
+
+<marc/book/I2STJT6D/17>
+  m:ind1 "0" ;
+  m:ind2 "1" ;
+  m:position 17 ;
+  m:subfield <marc/book/I2STJT6D/17/1> ;
+  m:tag "740" .
+
+<marc/book/I2STJT6D>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/I2STJT6D.xml> ;
+  m:field <marc/book/I2STJT6D/16> ;
+  m:field <marc/book/I2STJT6D/17> ;
+  m:key "I2STJT6D" ;
+  m:track "book" .
+
 <marc/book/IZE38BDN/22/1>
   m:code "a" ;
   m:position 1 ;
@@ -923,6 +955,30 @@
   m:field <marc/book/QTTVFKWK/23> ;
   m:field <marc/book/QTTVFKWK/24> ;
   m:key "QTTVFKWK" ;
+  m:track "book" .
+
+<marc/book/SAW274AQ/21/1>
+  m:code "a" ;
+  m:position 1 ;
+  m:value "Percival, Jo." .
+
+<marc/book/SAW274AQ/21/2>
+  m:code "t" ;
+  m:position 2 ;
+  m:value "Journeys of J." .
+
+<marc/book/SAW274AQ/21>
+  m:ind1 "1" ;
+  m:ind2 "2" ;
+  m:position 21 ;
+  m:subfield <marc/book/SAW274AQ/21/1> ;
+  m:subfield <marc/book/SAW274AQ/21/2> ;
+  m:tag "700" .
+
+<marc/book/SAW274AQ>
+  prov:wasDerivedFrom <file/sources/marc/artists-books-marc/SAW274AQ.xml> ;
+  m:field <marc/book/SAW274AQ/21> ;
+  m:key "SAW274AQ" ;
   m:track "book" .
 
 <marc/book/SBHTIS7I/21/1>
@@ -1920,6 +1976,20 @@
   a t:Agent ;
   prov:wasDerivedFrom <file/sources/creators/agents.csv> ;
   t:position 8496 .
+
+<table/agents/8720>
+  xyz:agentKey "percival-jo" ;
+  xyz:agentUri "https://dkglab.github.io/ns/artists-books/creator/percival-jo" ;
+  xyz:canonicalKey "SAW274AQ" ;
+  xyz:label "Percival, Jo" ;
+  xyz:matchedBy "new" ;
+  xyz:name "Percival, Jo" ;
+  xyz:position "21" ;
+  xyz:source "book" ;
+  xyz:tag "700" ;
+  a t:Agent ;
+  prov:wasDerivedFrom <file/sources/creators/agents.csv> ;
+  t:position 8720 .
 
 <table/agents/9008>
   xyz:agentKey "n50049746" ;
