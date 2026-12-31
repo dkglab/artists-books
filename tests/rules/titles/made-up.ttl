@@ -140,3 +140,17 @@
   m:subfield <marc/book/MADEUP12/1/1>, <marc/book/MADEUP12/1/2> .
 <marc/book/MADEUP12/1/1> m:code "a" ; m:position 1 ; m:value "Frame[ D /" .
 <marc/book/MADEUP12/1/2> m:code "c" ; m:position 2 ; m:value "[by an artist]" .
+
+# An initialism that ends a part of a title keeps its period (#289), and has only the one
+# before the next part: "Made in the U.S.A.: a book about N. Y. Part 1".
+<marc/book/MADEUP13> m:track "book" ; m:key "MADEUP13" ;
+  m:field <marc/book/MADEUP13/1>, <marc/book/MADEUP13/2> .
+<marc/book/MADEUP13/1> m:tag "245" ; m:ind1 "0" ; m:ind2 "0" ; m:position 1 ;
+  m:subfield <marc/book/MADEUP13/1/1>, <marc/book/MADEUP13/1/2>, <marc/book/MADEUP13/1/3> .
+<marc/book/MADEUP13/1/1> m:code "a" ; m:position 1 ; m:value "Made in the U.S.A. :" .
+<marc/book/MADEUP13/1/2> m:code "b" ; m:position 2 ; m:value "a book about N. Y." .
+<marc/book/MADEUP13/1/3> m:code "n" ; m:position 3 ; m:value "Part 1 /" .
+# But a word in capitals and one letter are not an initialism.
+<marc/book/MADEUP13/2> m:tag "246" ; m:ind1 "3" ; m:ind2 " " ; m:position 2 ;
+  m:subfield <marc/book/MADEUP13/2/1> .
+<marc/book/MADEUP13/2/1> m:code "a" ; m:position 1 ; m:value "ALPHABET. A." .

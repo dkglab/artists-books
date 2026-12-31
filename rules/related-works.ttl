@@ -18,6 +18,10 @@
 # another book, or with a book in the collection. Its IRI has a hash of its title,
 # not a slug, because these titles are long, full of punctuation and often not in
 # Latin script. Changing what is hashed changes the IRIs.
+#
+# A title loses the punctuation that ends its field, but an initialism keeps its last
+# period: "P.I.I.T.L.", "Bible. N.T." (#289). It takes two capitals to be one, because the
+# period of "Journeys of J." only ends the field.
 
 rule:related-works a sh:RuleSet ;
   rdfs:label "Related works: what a book contains, derives from or belongs to" ;
@@ -35,7 +39,7 @@ rule:related-title-740 a sh:SPARQLRule ;
   rdfs:label "Related work, or variant title, from a MARC 740" ;
   dct:description """Relates a book to the work that a 740 names. A few 740s are really another title of the book itself. 740-variant-titles.csv lists those by hand, and they become variant titles instead. One rule does both, so that a field can't be both or neither. A 740 that repeats the $t of a 700, 710 or 711 in its record is dropped, because that field says more about the work.""" ;
   dct:source marctag:740, marctag:700, marctag:710, marctag:711, table:740-variant-titles ;
-  dct:references issue:32 ;
+  dct:references issue:32, issue:289 ;
   sh:runOnce true ;
   sh:prefixes rule:prefixes ;
   sh:construct """
@@ -52,7 +56,7 @@ rule:related-title-740 a sh:SPARQLRule ;
       {
         # Every part but the last keeps its punctuation: "Tabe. #11". They are in
         # order for the reason given in rule:related-work-730.
-        SELECT ?field (REPLACE(GROUP_CONCAT(?part; separator=" "), "[\\\\s.,;:/]+$", "") AS ?title) WHERE {
+        SELECT ?field (GROUP_CONCAT(?part; separator=" ") AS ?whole) WHERE {
           SELECT ?field ?part WHERE {
             VALUES ?code { "a" "n" }
             ?field m:tag "740" ; m:subfield ?s .
@@ -61,13 +65,15 @@ rule:related-title-740 a sh:SPARQLRule ;
           } ORDER BY ?field ?position
         } GROUP BY ?field
       }
+      BIND(REPLACE(?whole, IF(REGEX(?whole, "(^|[^\\\\p{L}\\\\p{N}])\\\\p{Lu}\\\\.\\\\s*\\\\p{Lu}\\\\.[\\\\s,;:/]*$"), "[\\\\s,;:/]+$", "[\\\\s.,;:/]+$"), "") AS ?title)
       FILTER(?title != "")
       FILTER NOT EXISTS {
+        # Without any closing period, because one of the two fields may leave it out.
         VALUES ?tag { "700" "710" "711" }
         ?record m:field ?other .
         ?other m:tag ?tag ; m:subfield ?st .
         ?st m:code "t" ; m:value ?t .
-        FILTER(LCASE(REPLACE(?t, "^\\\\s+|[\\\\s.,;:/]+$", "")) = LCASE(?title))
+        FILTER(LCASE(REPLACE(?t, "^\\\\s+|[\\\\s.,;:/]+$", "")) = LCASE(REPLACE(?title, "[.]+$", "")))
       }
       OPTIONAL {
         ?row a t:VariantTitle ; xyz:canonicalKey ?key ; xyz:title ?title .
@@ -88,7 +94,7 @@ rule:related-work-730 a sh:SPARQLRule ;
   rdfs:label "Related work from a MARC 730" ;
   dct:description """Relates a book to the work whose uniform title a 730 gives: mostly the serial that it was issued in (Journal of artists' books. No. 35 (Supplement)), or a text that it uses (the Bible). The title is every $a, $n and $p. The other subfields describe a version of the work, not the work.""" ;
   dct:source marctag:730 ;
-  dct:references issue:32 ;
+  dct:references issue:32, issue:289 ;
   sh:runOnce true ;
   sh:prefixes rule:prefixes ;
   sh:construct """
@@ -100,15 +106,16 @@ rule:related-work-730 a sh:SPARQLRule ;
       ?record m:track "book" ; m:key ?key ; m:field ?field .
       {
         # The parts lose their closing periods, and the separator gives them back,
-        # but for the last: "Bible. O.T. Job XXXVIII". GROUP_CONCAT takes them in the
+        # but for the last: "Bible. O.T. Job XXXVIII". An initialism keeps its own, so
+        # the separator's is dropped after one. GROUP_CONCAT takes them in the
         # order of the inner query. SPARQL doesn't promise that, so the fixture has
         # that title.
-        SELECT ?field (GROUP_CONCAT(?part; separator=". ") AS ?title) WHERE {
+        SELECT ?field (REPLACE(GROUP_CONCAT(?part; separator=". "), "(\\\\p{Lu})\\\\.\\\\. ", "$1. ") AS ?title) WHERE {
           SELECT ?field ?part WHERE {
             VALUES ?code { "a" "n" "p" }
             ?field m:tag "730" ; m:subfield ?s .
             ?s m:code ?code ; m:position ?position ; m:value ?value .
-            BIND(REPLACE(?value, "^\\\\s+|[\\\\s.,;:/]+$", "") AS ?part)
+            BIND(REPLACE(?value, IF(REGEX(?value, "(^|[^\\\\p{L}\\\\p{N}])\\\\p{Lu}\\\\.\\\\s*\\\\p{Lu}\\\\.[\\\\s,;:/]*$"), "^\\\\s+|[\\\\s,;:/]+$", "^\\\\s+|[\\\\s.,;:/]+$"), "") AS ?part)
           } ORDER BY ?field ?position
         } GROUP BY ?field
       }
@@ -124,7 +131,7 @@ rule:related-work-name-title a sh:SPARQLRule ;
   rdfs:label "Related work from a MARC name/title field" ;
   dct:description """Relates a book to the work that a 700, 710 or 711 with a $t names. The title is the $t alone, because the subfields after it describe a version of the work. A field with a $5 is about one library's copy, so it is left out.""" ;
   dct:source marctag:700, marctag:710, marctag:711 ;
-  dct:references issue:32, issue:145 ;
+  dct:references issue:32, issue:145, issue:289 ;
   sh:runOnce true ;
   sh:prefixes rule:prefixes ;
   sh:construct """
@@ -140,7 +147,7 @@ rule:related-work-name-title a sh:SPARQLRule ;
       ?st m:code "t" ; m:value ?t .
       FILTER NOT EXISTS { ?field m:subfield/m:code "5" }
       BIND(REPLACE(?a, "^\\\\s+|[\\\\s.,;:/]+$", "") AS ?name)
-      BIND(REPLACE(?t, "^\\\\s+|[\\\\s.,;:/]+$", "") AS ?title)
+      BIND(REPLACE(?t, IF(REGEX(?t, "(^|[^\\\\p{L}\\\\p{N}])\\\\p{Lu}\\\\.\\\\s*\\\\p{Lu}\\\\.[\\\\s,;:/]*$"), "^\\\\s+|[\\\\s,;:/]+$", "^\\\\s+|[\\\\s.,;:/]+$"), "") AS ?title)
       FILTER(?title != "")
       BIND(IRI(CONCAT(STR(ab:), "work/", ?key)) AS ?work)
       # The name is hashed too, so that two people's works of one title stay apart.

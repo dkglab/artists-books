@@ -313,6 +313,38 @@
     {| prov:wasDerivedFrom <marc/book/FD64WRST/12> |}
     {| sh:sourceRule rule:title-marc |} .
 
+<work/GJWIV73Y/title>
+  bf:mainTitle "Guide to collision services in Rochester, N. Y."
+    {| sh:sourceRule rule:title-parts |} ;
+  a bf:Title
+    {| sh:sourceRule rule:title-marc |} ;
+  rdfs:label "Guide to collision services in Rochester, N. Y."
+    {| sh:sourceRule rule:title-marc |} .
+
+<work/GJWIV73Y>
+  bf:title <work/GJWIV73Y/title>
+    {| prov:wasDerivedFrom <marc/book/GJWIV73Y/3> |}
+    {| sh:sourceRule rule:title-marc |} ;
+  rdfs:label "Guide to collision services in Rochester, N. Y."
+    {| prov:wasDerivedFrom <marc/book/GJWIV73Y/3> |}
+    {| sh:sourceRule rule:book-label |} .
+
+<work/I2STJT6D/title>
+  bf:mainTitle "P. I. I. T. L."
+    {| sh:sourceRule rule:title-parts |} ;
+  a bf:Title
+    {| sh:sourceRule rule:title-marc |} ;
+  rdfs:label "P. I. I. T. L."
+    {| sh:sourceRule rule:title-marc |} .
+
+<work/I2STJT6D>
+  bf:title <work/I2STJT6D/title>
+    {| prov:wasDerivedFrom <marc/book/I2STJT6D/12> |}
+    {| sh:sourceRule rule:title-marc |} ;
+  rdfs:label "P. I. I. T. L."
+    {| prov:wasDerivedFrom <marc/book/I2STJT6D/12> |}
+    {| sh:sourceRule rule:book-label |} .
+
 <work/I7UXXXA8/title>
   bf:mainTitle "Lessonsfrom the South"
     {| sh:sourceRule rule:title-parts |} ;
@@ -350,6 +382,32 @@
   rdfs:label "Lessonsfrom the South"
     {| prov:wasDerivedFrom <marc/book/I7UXXXA8/10> |}
     {| sh:sourceRule rule:book-label |} .
+
+<work/JEGSK39S/variant-title/731f8329a26e8f58c300422dafb7a6f5887fb5557a02d132f0d139c3106b78cd>
+  bf:mainTitle "Loretta's acronym primer"
+    {| sh:sourceRule rule:title-parts |} ;
+  bf:variantType "portion"
+    {| sh:sourceRule rule:title-marc |} ;
+  a bf:VariantTitle
+    {| sh:sourceRule rule:title-marc |} ;
+  rdfs:label "Loretta's acronym primer"
+    {| sh:sourceRule rule:title-marc |} .
+
+<work/JEGSK39S/variant-title/c5ac8f6ce9caf3becf1f5011451b922f955ef6d008e67005b4f705e48665c76f>
+  bf:mainTitle "L. A. P."
+    {| sh:sourceRule rule:title-parts |} ;
+  a bf:VariantTitle
+    {| sh:sourceRule rule:title-marc |} ;
+  rdfs:label "L. A. P."
+    {| sh:sourceRule rule:title-marc |} .
+
+<work/JEGSK39S>
+  bf:title <work/JEGSK39S/variant-title/731f8329a26e8f58c300422dafb7a6f5887fb5557a02d132f0d139c3106b78cd>
+    {| prov:wasDerivedFrom <marc/book/JEGSK39S/17> |}
+    {| sh:sourceRule rule:title-marc |} ;
+  bf:title <work/JEGSK39S/variant-title/c5ac8f6ce9caf3becf1f5011451b922f955ef6d008e67005b4f705e48665c76f>
+    {| prov:wasDerivedFrom <marc/book/JEGSK39S/16> |}
+    {| sh:sourceRule rule:title-marc |} .
 
 <work/JI4GP99I/title>
   bf:mainTitle "Book 1980 - 1985"
@@ -717,6 +775,37 @@
     {| prov:wasDerivedFrom <marc/book/MADEUP12/1> |}
     {| sh:sourceRule rule:book-label |} .
 
+<work/MADEUP13/title>
+  bf:mainTitle "Made in the U.S.A."
+    {| sh:sourceRule rule:title-parts |} ;
+  bf:partNumber "Part 1"
+    {| sh:sourceRule rule:title-parts |} ;
+  bf:subtitle "a book about N. Y."
+    {| sh:sourceRule rule:title-parts |} ;
+  a bf:Title
+    {| sh:sourceRule rule:title-marc |} ;
+  rdfs:label "Made in the U.S.A.: a book about N. Y. Part 1"
+    {| sh:sourceRule rule:title-marc |} .
+
+<work/MADEUP13/variant-title/e84af25b3c1e367958861e1ad05298895b6a2fc7e171de99f9972c649b902900>
+  bf:mainTitle "ALPHABET. A"
+    {| sh:sourceRule rule:title-parts |} ;
+  a bf:VariantTitle
+    {| sh:sourceRule rule:title-marc |} ;
+  rdfs:label "ALPHABET. A"
+    {| sh:sourceRule rule:title-marc |} .
+
+<work/MADEUP13>
+  bf:title <work/MADEUP13/title>
+    {| prov:wasDerivedFrom <marc/book/MADEUP13/1> |}
+    {| sh:sourceRule rule:title-marc |} ;
+  bf:title <work/MADEUP13/variant-title/e84af25b3c1e367958861e1ad05298895b6a2fc7e171de99f9972c649b902900>
+    {| prov:wasDerivedFrom <marc/book/MADEUP13/2> |}
+    {| sh:sourceRule rule:title-marc |} ;
+  rdfs:label "Made in the U.S.A.: a book about N. Y. Part 1"
+    {| prov:wasDerivedFrom <marc/book/MADEUP13/1> |}
+    {| sh:sourceRule rule:book-label |} .
+
 <work/MP5E5D44/title>
   bf:mainTitle "Gesammelte Werke"
     {| sh:sourceRule rule:title-parts |} ;
@@ -981,6 +1070,22 @@
     {| sh:sourceRule rule:title-marc |} ;
   rdfs:label "Formats: in octavo ..."
     {| prov:wasDerivedFrom <marc/book/YSB4I3ST/14> |}
+    {| sh:sourceRule rule:book-label |} .
+
+<work/Z78UMVQG/title>
+  bf:mainTitle "S.M.S."
+    {| sh:sourceRule rule:title-parts |} ;
+  a bf:Title
+    {| sh:sourceRule rule:title-marc |} ;
+  rdfs:label "S.M.S."
+    {| sh:sourceRule rule:title-marc |} .
+
+<work/Z78UMVQG>
+  bf:title <work/Z78UMVQG/title>
+    {| prov:wasDerivedFrom <marc/book/Z78UMVQG/22> |}
+    {| sh:sourceRule rule:title-marc |} ;
+  rdfs:label "S.M.S."
+    {| prov:wasDerivedFrom <marc/book/Z78UMVQG/22> |}
     {| sh:sourceRule rule:book-label |} .
 
 <work/ZHUPSJFV/variant-title/70cb7f5820996e5d324f18d89bfe76f612c5ac5e599ad6dd365d01c66b857b50>
