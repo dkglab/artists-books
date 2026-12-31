@@ -31,8 +31,10 @@ $(CLASSES)/.built: Rules.java Skolemizer.java RulesTest.java | ../jena/bin/riot
 
 FORCE:
 
+# One test parses a query of 4,000 triples. Jena's parser is recursive, and with the
+# default stack it sometimes overflows ("bad sh:construct ...: null").
 test: $(CLASSES)/.built $(SUITE)/.fetched
-	java -cp '$(CLASSES):$(JENA)/*' RulesTest $(SUITE)/$(W3C_TESTS)
+	java -Xss16m -cp '$(CLASSES):$(JENA)/*' RulesTest $(SUITE)/$(W3C_TESTS)
 
 $(SUITE)/.fetched:
 	rm -rf w3c-*
