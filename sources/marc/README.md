@@ -429,6 +429,32 @@ the designer. So it is asked only when a record is selected. `--prune` and
 The stamps of the records already committed were corrected from `title-author`
 to `title`. The local manifest under `harvest/` still has the old ones.
 
+### The year of a title match (#272)
+
+A strong title match used to be taken whatever its date, so a later edition, a
+digital copy or another work with the same title could stand for the book.
+`year_ok()` now checks every title hit, with or without the author. A record is
+fine if any of its years is within one of the CSV's: a 260/264 `$c`, the 008's
+date1, or its date2, which in a reprint is the original's date. Otherwise:
+
+- more than ten years off (`YEAR_FAR`), it is refused, whoever published it;
+- two to ten years off, it is refused only if both sides name a publisher and
+  the names share no distinctive word. At that distance the catalogue and Zotero
+  are often dating one book differently.
+
+A side with no year passes, as before. Identifier hits aren't checked. Below the
+trusted window, `verify_deep` still wants a year within one as well.
+
+Run over the 3,366 title-matched records of books that Sloane doesn't hold, it
+refuses 105: 79 for the distance and 26 for the publisher. A limit of one year
+would have refused nearly twice as many, and many of those were the right book. It does refuse
+some right ones, such as *Stells*, which Zotero dates 2006 and K10plus 1978. So,
+like `author_ok()`, it is asked only when a record is selected, and `--prune`
+and `--combine` don't apply it. The 105 stay where they are, as cases on the
+match review page (below) under #193 or #272. It would also refuse three of the
+reference works' records (`7R3A9H3R`, `FQZJCLQ9`, `UPDTSD36`), which have no
+review page.
+
 ### Rejecting a wrong record (#261)
 
 Two rules keep a record from being harvested, or from coming back once it has

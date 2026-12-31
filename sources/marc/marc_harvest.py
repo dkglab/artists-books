@@ -829,6 +829,9 @@ def select_record(cfg, key, probelist, rowmap, window=None, server=None):
             # The server wasn't asked for the author, so check it here (#229).
             if keytype == "title" and not author_ok(cfg, el, rowmap[key]):
                 continue
+            # Nor for the year, which verify_title doesn't ask of a strong match (#272).
+            if not year_ok(cfg, el, rowmap[key]):
+                continue
             deep = window is not None and rank > window
             if deep:
                 if verify_deep(cfg, el, rowmap[key]):
@@ -1833,13 +1836,90 @@ def author_ok(cfg, record, row):
     return bool(rspan and cspan and spans_agree(rspan, cspan, DEEP_YEAR_SLACK))
 
 
+# How far a title hit's year may be from the CSV's before the record is another
+# edition or another work, whoever published it (#272). Nearer than that, a
+# catalogue and Zotero often just date one book differently.
+YEAR_FAR = 10
+# Words that don't tell one publisher from another, with the stand-ins for none
+# ("s.n.", "Publisher not identified", "The artist").
+PUBLISHER_WORDS = CORPORATE_WORDS | set(
+    "publisher publishers publishing publications published pub not identified "
+    "sn artist artists author authors self edition editions editore editeur "
+    "ed eds verlag verl galerie galleria galeria book studios inc ltd co "
+    "company distributed distributor printed by the and of for in at with "
+    "der die das und de la le les du des et il di del el".split())
+
+
+def publisher_words(text):
+    """The words of a publisher statement that tell it from another, folded,
+    with the initials of each name ("Visual Studies Workshop" is also "vsw")."""
+    words = set()
+    for name in re.split(r"[;:]", text or ""):
+        toks = fold(name).split()
+        new = {t for t in toks if len(t) > 1 and t not in PUBLISHER_WORDS}
+        words |= new
+        if len(toks) > 2 and new:
+            words.add("".join(t[0] for t in toks))
+    return words
+
+
+def record_years(rec):
+    """Every year span the record gives for the book: record_year_span, each
+    year in a 260/264 $c, and the 008's date1 and date2. Date2 is the original's
+    date in a reprint (008/06 "r") and the copyright date in a "t". In an "e" it
+    is a month and day, so it is left out. A set or a doubtful date ("m", "q")
+    covers all the years between the two."""
+    spans = [record_year_span(rec)]
+    for tag in ("260", "264"):
+        for c in _subfields(rec, tag, ("c",)):
+            spans += [year_span(y) for y in re.findall(r"\d{4}", c)]
+    for cf in rec.findall(f"{{{MARC_NS}}}controlfield"):
+        if cf.get("tag") == "008":
+            f = cf.text or ""
+            first = year_span(f[7:11])
+            second = year_span(f[11:15]) if f[6:7] != "e" else None
+            spans += [first, second]
+            if f[6:7] in ("m", "q") and first and second and second[1] < 9999:
+                spans.append((first[0], second[1]))
+    return [s for s in spans if s]
+
+
+def year_ok(cfg, record, row):
+    """The year check for a title-keyed hit (#272), so that a later edition, a
+    digital copy or another work with the same title and author isn't taken for
+    the book. True if either side has no year, or any of the record's years
+    (record_years) is within DEEP_YEAR_SLACK of the CSV's. A record further off
+    is refused if it is more than YEAR_FAR years away, or if both sides name a
+    publisher and the names share no word (publisher_words).
+
+    Like author_ok, it is asked only when a record is selected, never by prune()
+    or combine(): it refuses some records of the right book, and those a person
+    has kept must stay."""
+    rec = parse_record(cfg, record) if isinstance(record, bytes) else record
+    if rec is None:
+        return False
+    cspan = year_span(row.get("date") or "")
+    rspans = record_years(rec)
+    if not (cspan and rspans):
+        return True
+    if any(spans_agree(r, cspan, DEEP_YEAR_SLACK) for r in rspans):
+        return True
+    if not any(spans_agree(r, cspan, YEAR_FAR) for r in rspans):
+        return False
+    theirs = publisher_words("; ".join(
+        _subfields(rec, "260", ("b",)) + _subfields(rec, "264", ("b",))))
+    ours = publisher_words(row.get("publisher") or "")
+    return not (theirs and ours) or bool(theirs & ours)
+
+
 def verify_title(cfg, record, row):
     """True if a title-keyed record plausibly describes the CSV item.
 
-    A strong title match is taken on its own; in the weak band the publication
-    year must corroborate. (Author surname is deliberately not used as a
-    corroborator: corporate "surnames" like "Press" match unrelated records --
-    e.g. "The artist publisher" wrongly matching "The artist in Edo".)"""
+    A strong title match is taken on its own (select_record asks year_ok and
+    author_ok besides); in the weak band the publication year must corroborate.
+    (Author surname is deliberately not used as a corroborator: corporate
+    "surnames" like "Press" match unrelated records -- e.g. "The artist
+    publisher" wrongly matching "The artist in Edo".)"""
     rtitle, rmain, _rauthors, ryear = decode_record(cfg, record)
     ctitle = norm(row.get("title") or "")
     cmain = main_title(row.get("title") or "")
