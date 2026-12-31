@@ -223,7 +223,7 @@ beneath it. Every other triple has its rule.
 | `bf:contribution` | the 1xx or 7xx **and** the row of `agents.csv`, or for a Zotero creator, that row alone |
 | `bf:identifiedBy`, `foaf:isPrimaryTopicOf` | the 001 and 003, or the 035. For an ISBN, the work's row |
 | `bf:language`, and a `bf:note` about languages | the 008, 041 or 546, or the work's row, with that of `languages.csv` if it has one |
-| `bf:extent`, `bf:illustrativeContent`, `bf:dimensions`, `bf:editionStatement`, `bf:summary`, `ab:imagesAt` | the 300, 250, 520 or 856 |
+| `bf:extent`, a `bf:note` of accompanying material, `bf:illustrativeContent`, `bf:dimensions`, `bf:editionStatement`, `bf:summary`, `ab:imagesAt` | the 300, 250, 520 or 856 |
 | `bf:relatedTo`, `bf:relation`, and a related work's `schema:sameAs` and `madsrdf:isIdentifiedByAuthority` | the 7xx |
 | `ab:constructedUsing`, `bf:genreForm`, `ab:hasSubject` | the field of the heading, its row of an `occurrences.csv`, and the row of a `decisions.csv` that gave it a concept |
 | `ab:sourceImage`, `ab:representativeImage` | the rows of `artstor-ssid.csv` and `ssid-media.csv` |

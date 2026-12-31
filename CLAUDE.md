@@ -135,7 +135,7 @@ BIBFRAME, with an `ab:` namespace of our own (`https://dkglab.github.io/ns/artis
 | Publishers and distributors, as the `bf:agent` of either (#197) | a creator agent, a Wikidata item or `publisher/<slug>` | `publishers` |
 | OCLC number, ISBN | `…/oclc`, `…/identifier` | `identifiers` |
 | Languages, original languages, language notes (#26, #144) | LC's IRI, `…/original-language`, `…/language-note`, `…/language-note/2` | `languages` |
-| Extents, summaries | `…/extent`, `…/extent/2`, `…/summary` | `descriptions` |
+| Extents, summaries, accompanying material (#297) | `…/extent`, `…/extent/2`, `…/summary`, `…/accompanying-material` | `descriptions` |
 | Related works (#32) and how they are related | `…/related-work/<sha256>`, and `/relation/<slug>` under that | `related-works` |
 | Images, a thumbnail (#9) | `…/image/<ssid>`, `…/thumbnail` | `images` |
 | Concepts | `construction/<conceptId>`, `subject/<conceptId>`, `image-view/<name>` | the SKOS schemes |
@@ -154,6 +154,7 @@ BIBFRAME, with an `ab:` namespace of our own (`https://dkglab.github.io/ns/artis
 - **`bflc:simpleDate` is the date as recorded**, and the site shows it. `bf:date` is one `xsd:gYear` made from it (#22), **only** for sorting and filtering. The homepage cards carry it as `data-year`.
 - **A related work belongs to one book**, and isn't reconciled with the others. Its creator is credited on the book itself only if the field's ind2 is 2, which means that the book *contains* the work, and not if the book is based on it. The links from a related work to its own copies in the collection are worked out in `web/queries/artists-books.rq`: a book by the same agent with the same normalized title. That query starts from the related works in a sub-SELECT of their own (0.2 s), because Jena's own join order takes about 10 s.
 - **`/extent/3` counts the record's 300s**, so there can be a gap where one was a misplaced note. A book with several extents has the `bf:dimensions` of each on it, besides its own.
+- **A `bf:note` is about languages or accompanying material.** Only the second has the type `mnotetype/accmat`, so a query for language notes must leave that out.
 - **An image's dimensions are the master's**, not those of the file at `schema:contentUrl`, because JSTOR rounds the sizes that it derives.
 - **`ab:imagesAt`** (#17) links only to the sites on the list in `rule:images-elsewhere`. A new one also needs a site name in `web/queries/artists-books.rq`.
 - **Construction categories have an `ab:categoryRank`**, their order in the BARD glossary, which the construction index and facet sort by (#120).

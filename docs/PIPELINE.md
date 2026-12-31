@@ -192,7 +192,7 @@ What each set reads:
 | `related-works` | 700–711, 730, 740 | `creators/agents`, `titles/740-variant-titles` | what a book contains, is based on or was issued in (#32) |
 | `identifiers` | 001, 003, 035 | `artists-books`, `reference-works` | OCLC number and WorldCat page (#222), and the ISBN that Zotero has |
 | `languages` | 008, 041, 546 | `languages`, `artists-books`, `reference-works` | languages, original languages and language notes (#26, #144) |
-| `descriptions` | 250, 300, 520, 856 | | edition, extent, dimensions, summary, and images on other sites (#17) |
+| `descriptions` | 250, 300, 520, 856 | | edition, extent, dimensions, accompanying material (#297), summary, and images on other sites (#17) |
 | `construction` | 340, 650–655 | `construction/` and `subjects/occurrences`, `construction/decisions`, `construction/additions` | how a book is made, and its genre (#86, #25) |
 | `subjects` | 650, 651 | `subjects/occurrences`, `subjects/decisions` | its topics and places (#105) |
 | `images` | | `artstor-ssid`, `ssid-media` | its images from JSTOR, what each shows, and a thumbnail (#9) |
